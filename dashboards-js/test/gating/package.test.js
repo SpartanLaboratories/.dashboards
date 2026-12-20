@@ -1,4 +1,5 @@
-// Guards the package's manifest against what the design states for module 1, each test set's binding to its script,
+// Guards the package's manifest against what the design states for module 1, the layout of test/ (the six sets'
+// folders, no other folder, and no test file directly in test/), each set's script, the script that runs all six,
 // and the type check's script. It reads the files as they are in the tree, so it runs with nothing installed.
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
@@ -45,6 +46,7 @@ describe("package.json", () => {
   });
 
   it("has no dependency at run time", () => {
+    // npm reads bundledDependencies as another spelling of bundleDependencies, so the case refuses both.
     const fields = [
       "dependencies",
       "optionalDependencies",
@@ -95,6 +97,9 @@ describe("package.json", () => {
         faults.push(`test/${entry.name} is in no test set`);
       }
     }
+    // Each glob is in double quotes so that it reaches Node whole and Node expands its ** itself, through sh on
+    // Linux and through cmd.exe on Windows, the shells npm runs a script in. Unquoted, sh would expand a glob that
+    // matches a file by itself, reading ** as *.
     for (const set of sets) {
       const expected = `node --test "test/${set}/**/*.test.js"`;
       const script = manifest.scripts?.[`test:${set}`];

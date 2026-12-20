@@ -28,6 +28,9 @@ describe("package-lock.json", () => {
     assert.ok(typescript !== undefined, `package-lock.json has no entry node_modules/typescript: ${remedy}`);
     const compilers = Object.entries(typescript.optionalDependencies ?? {});
     assert.ok(compilers.length > 0, `typescript lists no compiler package in package-lock.json: ${remedy}`);
+    // typescript's entry names each compiler package under optionalDependencies at one exact version, not a range,
+    // so the entry of that name must carry that very version; a missing entry reads as undefined and fails as a
+    // different version does.
     const missing = compilers
       .filter(([name, version]) => lock.packages[`node_modules/${name}`]?.version !== version)
       .map(([name, version]) => `${name}@${version}`);

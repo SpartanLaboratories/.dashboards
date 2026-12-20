@@ -1,10 +1,12 @@
 name: CI
 
-# The names of the job's two runs, "dashboards-js (Linux)" and "dashboards-js (Windows)", are the checks that the
-# ruleset on main requires. The ruleset is a repository setting outside the tree, so rename a run only together with
-# it. The triggers have no path filter, the job has no `if:` and the step that runs the test sets has no condition,
-# because a workflow that a filter skips leaves its required checks pending, and a job or a step that an `if:` skips
-# reports success. workflow_dispatch is a run of a branch that has no pull request; it satisfies no required check.
+# The names of the job's two runs, "dashboards-js (Linux)" and "dashboards-js (Windows)", are the names under which
+# the ruleset on main requires the two checks. The ruleset is a repository setting outside the tree, applied by hand
+# once the workflow has first run and reported the names, and nothing requires the checks before it is applied; so
+# rename a run only together with it. The triggers have no path filter, the job has no `if:` and the step that runs
+# the test sets has no condition, because a workflow that a filter skips leaves its required checks pending, and a job
+# or a step that an `if:` skips reports success. workflow_dispatch is a run of a branch that has no pull request; it
+# satisfies no required check.
 on:
   push:
     branches: [main]
@@ -23,11 +25,13 @@ permissions:
   contents: read
 
 # Every action is pinned to the commit of the release named beside it. Every checkout sets persist-credentials to
-# false, so no later step holds the token. The job's limit only ends a job that hangs.
+# false, so the clone's git configuration keeps no token for npm, its scripts or the compiler to read in the steps
+# after it. setup-node is still handed the workflow's token, by the default of its own token input, to download Node.
 jobs:
   dashboards-js:
     name: dashboards-js (${{ matrix.system }})
     runs-on: ${{ matrix.runner }}
+    # The limit only ends a job that hangs.
     timeout-minutes: 15
     # Both runs always finish, so both checks always report. The test sets run on Linux and on Windows. The type check
     # runs on Windows, the desktop the design builds in full, where the install also proves that the committed lock
@@ -49,13 +53,19 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      # Node is the floor itself, so a call to an API of a later 22.x release fails here. Nothing is cached: four
-      # packages install in seconds, and a cache that carried node_modules from one system to another would install
-      # the wrong compiler.
+      # Node is the floor itself, so a call to an API of a later 22.x release fails here. Nothing is cached: the
+      # Windows run installs four packages in seconds and the Linux run installs none. setup-node caches npm's
+      # downloads by itself once the package.json at the repository's root, the only one it reads for this, names npm
+      # under devEngines.packageManager or packageManager; dashboards-js/package.json does not count.
+      # package-manager-cache is false so that it never does, should such a file come, and no run depends on a
+      # cache's state. No step caches node_modules either: carried from one system to another, it would bring the
+      # wrong compiler.
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: "22.12.0"
           package-manager-cache: false
+      # No install comes before the test sets, and the Linux run never installs: the tests import only Node's own
+      # modules, so a test that imports a package fails here.
       - name: Test sets
         run: npm test
       # The install and the type check run whatever the tests' outcome, so a failing test and a type error both

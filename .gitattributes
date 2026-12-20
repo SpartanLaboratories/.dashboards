@@ -1,6 +1,7 @@
 # Every text file has LF endings in the repository and in every checkout, on Windows too.
 * text=auto eol=lf
-# Windows command scripts keep CRLF; the Gradle wrapper's shell script keeps LF.
+# Windows command scripts are stored with LF in the repository too, and every checkout gets them with CRLF; the
+# Gradle wrapper's shell script has LF in both.
 *.bat text eol=crlf
 *.cmd text eol=crlf
 gradlew text eol=lf

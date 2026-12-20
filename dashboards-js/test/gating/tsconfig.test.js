@@ -15,6 +15,9 @@ import { describe, it } from "node:test";
  * @property {readonly string[]} [exclude]
  */
 
+// JSON.parse reads the file, so the file stays plain JSON, with no comment and no trailing comma, though the compiler
+// accepts both: either one fails this file as it loads, with a SyntaxError, before any case runs. The count of the
+// key compilerOptions below relies on it.
 const text = readFileSync(new URL("../../tsconfig.json", import.meta.url), "utf8");
 /** @type {TsConfig} */
 const config = JSON.parse(text);
@@ -90,7 +93,9 @@ describe("tsconfig.json", () => {
         faults.push(`${option} is not true`);
       }
     }
-    // The eight checks strict turns on, and the two TypeScript 7.1.2 has on by default, are on unless set to false.
+    // The eight checks strict turns on, and the two others TypeScript 7.1.2 has on by default that a file can turn
+    // off, are on unless set to false. alwaysStrict is on by default too, and 7.1.2 refuses it set to false, so it is
+    // not listed.
     const onUnlessFalse = [
       "noImplicitAny",
       "noImplicitThis",

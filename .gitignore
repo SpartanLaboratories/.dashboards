@@ -14,5 +14,5 @@ desktop.ini
 *.swp
 *.swo
 *~
-# No bin/, build/ or out/ is ignored: dashboards-js/bin/ is source. The Gradle build adds its own outputs, by lines
-# that do not catch dashboards-js/bin/.
+# No bin/, build/ or out/ is ignored: dashboards-js/bin/ is source. The change that adds the Gradle build adds the
+# lines for its outputs here, written so that none catches dashboards-js/bin/.
