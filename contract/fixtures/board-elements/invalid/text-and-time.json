@@ -1,0 +1,13 @@
+{
+  "schema": "board-elements/1",
+  "kind": "work-board",
+  "title": "A Text with text and a time",
+  "footer": [
+    {
+      "kind": "Text",
+      "key": "updated-at",
+      "text": "Updated",
+      "time": "2026-12-20T14:07:00Z"
+    }
+  ]
+}

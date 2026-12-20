@@ -1,0 +1,18 @@
+{
+  "schema": "board-elements/1",
+  "kind": "work-board",
+  "title": "A Card with no title",
+  "tabs": [
+    {
+      "kind": "Tab",
+      "key": "tab-one",
+      "text": "One",
+      "children": [
+        {
+          "kind": "Card",
+          "key": "card-summary"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "schema": "board-elements/1",
+  "kind": "work-board",
+  "title": "A toggle of nothing",
+  "header": [
+    {
+      "kind": "Button",
+      "key": "toggle-details",
+      "action": {
+        "kind": "toggle",
+        "target": "details"
+      },
+      "text": "Details"
+    }
+  ]
+}

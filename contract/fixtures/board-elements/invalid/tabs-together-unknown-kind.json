@@ -1,0 +1,17 @@
+{
+  "schema": "board-elements/1",
+  "kind": "work-board",
+  "title": "A Tab and then an element of a later kind in the header",
+  "header": [
+    {
+      "kind": "Tab",
+      "key": "tab-inner",
+      "text": "Inner"
+    },
+    {
+      "kind": "Gauge",
+      "key": "dial",
+      "value": 40
+    }
+  ]
+}

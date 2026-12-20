@@ -1,0 +1,15 @@
+{
+  "schema": "board-elements/1",
+  "kind": "work-board",
+  "title": "A size on an element that is no child of a canvas",
+  "header": [
+    {
+      "kind": "Box",
+      "key": "header-mark",
+      "size": {
+        "width": 24,
+        "height": 24
+      }
+    }
+  ]
+}

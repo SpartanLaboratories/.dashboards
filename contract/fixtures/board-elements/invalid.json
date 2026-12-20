@@ -1,0 +1,350 @@
+[
+  {
+    "file": "wrong-schema.json",
+    "keyword": "const",
+    "at": "/schema",
+    "about": "The document names another major, board-elements/2."
+  },
+  {
+    "file": "no-title.json",
+    "keyword": "required",
+    "at": "",
+    "about": "The document has no title."
+  },
+  {
+    "file": "key-not-string.json",
+    "keyword": "type",
+    "at": "/tabs/0/key",
+    "about": "A Tab's key is a number."
+  },
+  {
+    "file": "blank-key.json",
+    "keyword": "pattern",
+    "at": "/tabs/0/children/0/key",
+    "about": "A Card's key is the empty string."
+  },
+  {
+    "file": "no-kind.json",
+    "keyword": "discriminator",
+    "at": "/header/0",
+    "about": "A header element has no kind."
+  },
+  {
+    "file": "card-without-title.json",
+    "keyword": "required",
+    "at": "/tabs/0/children/0",
+    "about": "A Card has no text, its title."
+  },
+  {
+    "file": "stamp-with-milliseconds.json",
+    "keyword": "pattern",
+    "at": "/footer/0/time",
+    "about": "A Text's time carries milliseconds: 2026-12-20T14:07:00.000Z."
+  },
+  {
+    "file": "negative-value.json",
+    "keyword": "minimum",
+    "at": "/tabs/0/children/0/parts/1/value",
+    "about": "A ShareBar part's value is -1."
+  },
+  {
+    "file": "select-no-keys.json",
+    "keyword": "minItems",
+    "at": "/header/0/action/keys",
+    "about": "A select action names no key."
+  },
+  {
+    "file": "link-not-http.json",
+    "keyword": "pattern",
+    "at": "/header/0/action/href",
+    "about": "An openLink action's href is javascript:void(0), neither https: nor http:."
+  },
+  {
+    "file": "board-key-too-long.json",
+    "keyword": "maxLength",
+    "at": "/header/0/action/board",
+    "about": "An openBoard action's key is 161 characters long and meets the key's pattern."
+  },
+  {
+    "file": "no-key.json",
+    "keyword": "required",
+    "at": "/header/0",
+    "about": "A Chip in the header has no key."
+  },
+  {
+    "file": "key-with-no-break-space.json",
+    "keyword": "pattern",
+    "at": "/header/0/key",
+    "about": "A Chip's key holds a no-break space, U+00A0, which ECMA-262 counts as white space."
+  },
+  {
+    "file": "key-with-byte-order-mark.json",
+    "keyword": "pattern",
+    "at": "/header/0/key",
+    "about": "A Chip's key holds U+FEFF, the byte order mark, which ECMA-262 counts as white space."
+  },
+  {
+    "file": "value-not-whole.json",
+    "keyword": "type",
+    "at": "/tabs/0/children/0/value",
+    "about": "A StatBar's value is 2.5, a number that is not whole."
+  },
+  {
+    "file": "tabs-hold-a-card.json",
+    "keyword": "const",
+    "at": "/tabs/0/kind",
+    "about": "The board's Tabs hold a Card."
+  },
+  {
+    "file": "legends-hold-a-card.json",
+    "keyword": "const",
+    "at": "/legends/0/kind",
+    "about": "The board's Legends hold a Card."
+  },
+  {
+    "file": "path-climbs.json",
+    "keyword": "pattern",
+    "at": "/header/0/action/path",
+    "about": "An openFile action's path, docs/../../notes.md, climbs out of the repository."
+  },
+  {
+    "file": "key-twice.json",
+    "rule": "key-once",
+    "at": "/header/1/key",
+    "about": "Two header elements carry the key header-fact."
+  },
+  {
+    "file": "key-twice-part.json",
+    "rule": "key-once",
+    "at": "/tabs/0/children/0/parts/0/key",
+    "about": "A header Chip and a Bar's part carry the key tests; the part's is the second."
+  },
+  {
+    "file": "key-twice-slot.json",
+    "rule": "key-once",
+    "at": "/tabs/0/children/0/slots/0/key",
+    "about": "A header Chip and a SlotBar's slot carry the key reviews; the slot's is the second."
+  },
+  {
+    "file": "key-twice-step.json",
+    "rule": "key-once",
+    "at": "/tabs/0/children/0/steps/0/key",
+    "about": "A header Chip and a StepBar's step carry the key plan; the step's is the second."
+  },
+  {
+    "file": "key-twice-across-lists.json",
+    "rule": "key-once",
+    "at": "/footer/0/key",
+    "about": "An inspector entry's Text and the footer's Text carry the key note; the footer is written first, and its key is the second, since the inspector comes before the footer in the order of keys."
+  },
+  {
+    "file": "key-twice-own-and-child.json",
+    "rule": "key-once",
+    "at": "/header/0/children/0/key",
+    "about": "A Group and its Chip carry the key facts; the Group's children are written before its key, and the Chip's key is the second, since an element's own key comes before what it holds."
+  },
+  {
+    "file": "key-twice-on-and-off.json",
+    "rule": "key-once",
+    "at": "/header/0/onChildren/0/key",
+    "about": "A Label in what a Switch shows off and one in what it shows on carry the key scale-label; onChildren is written first, and its Label's key is the second, since offChildren comes before onChildren."
+  },
+  {
+    "file": "key-twice-tabs-and-inspector.json",
+    "rule": "key-once",
+    "at": "/inspector/0/children/0/key",
+    "about": "A Tab's Text and an inspector entry's Text carry the key note; the inspector is written first, and its key is the second, since the Tabs come before the inspector in the order of keys."
+  },
+  {
+    "file": "key-twice-inspector-and-legends.json",
+    "rule": "key-once",
+    "at": "/legends/0/key",
+    "about": "An inspector entry's Text and a Legend carry the key note; the Legends are written first, and the Legend's key is the second, since the inspector comes before the Legends in the order of keys."
+  },
+  {
+    "file": "key-twice-legends-and-footer.json",
+    "rule": "key-once",
+    "at": "/footer/0/key",
+    "about": "A Legend and the footer's Text carry the key note; the footer is written first, and its key is the second, since the Legends come before the footer in the order of keys."
+  },
+  {
+    "file": "key-twice-own-and-part.json",
+    "rule": "key-once",
+    "at": "/header/0/parts/0/key",
+    "about": "A Bar and its part carry the key tests; the Bar's parts are written before its key, and the part's key is the second, since an element's own key comes before the keys of its parts."
+  },
+  {
+    "file": "key-twice-unknown-kind.json",
+    "rule": "key-once",
+    "at": "/header/1/key",
+    "newer": [
+      "/header/0"
+    ],
+    "about": "An element of the kind Gauge, which this major does not hold, and a Chip after it carry the key dial; a reader counts the key of an element of a kind it does not know, so the Chip's is the second."
+  },
+  {
+    "file": "target-missing.json",
+    "rule": "key-target",
+    "at": "/header/0/action/target",
+    "about": "A toggle action names the key details, which no element of the document carries."
+  },
+  {
+    "file": "arrow-to-part.json",
+    "rule": "key-target",
+    "at": "/tabs/0/children/1/marks/0/to",
+    "about": "An Arrow names tests-passing, the key of a Bar's part, which no element carries."
+  },
+  {
+    "file": "tracer-to-nothing.json",
+    "rule": "key-target",
+    "at": "/tabs/0/children/0/marks/0/to",
+    "about": "A Tracer names timeline-build, a key that no element, part, slot or step carries."
+  },
+  {
+    "file": "target-in-unknown-kind.json",
+    "rule": "key-target",
+    "at": "/header/1/action/target",
+    "newer": [
+      "/header/0"
+    ],
+    "about": "A toggle names gauge-details, a Disclosure inside an element of the kind Gauge, which this major does not hold; a reader reads nothing such an element holds, so no element it reads carries that key."
+  },
+  {
+    "file": "target-in-unknown-field.json",
+    "rule": "key-target",
+    "at": "/header/1/action/target",
+    "newer": [
+      "/header/0"
+    ],
+    "about": "A toggle names note-details, a Disclosure in the children of a Text, a field this major's Text does not take; a reader reads no field an element's kind does not take, so no element it reads carries that key."
+  },
+  {
+    "file": "tracer-to-unknown-field.json",
+    "rule": "key-target",
+    "at": "/tabs/0/children/1/marks/0/to",
+    "newer": [
+      "/tabs/0/children/0"
+    ],
+    "about": "A Tracer names tests-passing, the key of a part in the parts of a Card, a field this major's Card does not take; a reader reads no field an element's kind does not take, so no part it reads carries that key."
+  },
+  {
+    "file": "target-wrong-kind.json",
+    "rule": "target-kind",
+    "at": "/header/0/action/target",
+    "about": "A showTab action names a Disclosure."
+  },
+  {
+    "file": "toggle-wrong-kind.json",
+    "rule": "target-kind",
+    "at": "/header/0/action/target",
+    "about": "A toggle action names a Tab."
+  },
+  {
+    "file": "set-switch-wrong-kind.json",
+    "rule": "target-kind",
+    "at": "/header/0/action/target",
+    "about": "A setSwitch action names a Disclosure."
+  },
+  {
+    "file": "toggle-unknown-kind.json",
+    "rule": "target-kind",
+    "at": "/header/1/action/target",
+    "newer": [
+      "/header/0"
+    ],
+    "about": "A toggle names dial, an element of the kind Gauge, which this major does not hold and which is no Disclosure."
+  },
+  {
+    "file": "tab-among-others.json",
+    "rule": "tabs-together",
+    "at": "/tabs/0/children/0/children/1",
+    "about": "A Group's children hold a Tab and a Card."
+  },
+  {
+    "file": "tabs-together-header.json",
+    "rule": "tabs-together",
+    "at": "/header/0",
+    "about": "The header holds a Chip, a Tab and a Label; the Chip is the first element that is not a Tab."
+  },
+  {
+    "file": "tabs-together-footer.json",
+    "rule": "tabs-together",
+    "at": "/footer/1",
+    "about": "The footer holds a Tab and then a Text."
+  },
+  {
+    "file": "tabs-together-inspector.json",
+    "rule": "tabs-together",
+    "at": "/inspector/0/children/1",
+    "about": "An inspector entry's children hold a Tab and then a Label."
+  },
+  {
+    "file": "tabs-together-off.json",
+    "rule": "tabs-together",
+    "at": "/header/0/offChildren/1",
+    "about": "What a Switch shows off holds a Tab and then a Label."
+  },
+  {
+    "file": "tabs-together-on.json",
+    "rule": "tabs-together",
+    "at": "/header/0/onChildren/0",
+    "about": "What a Switch shows on holds a Label and then a Tab."
+  },
+  {
+    "file": "tabs-together-unknown-kind.json",
+    "rule": "tabs-together",
+    "at": "/header/1",
+    "newer": [
+      "/header/1"
+    ],
+    "about": "The header holds a Tab and then an element of the kind Gauge, which this major does not hold and which is no Tab."
+  },
+  {
+    "file": "canvas-child-unplaced.json",
+    "rule": "canvas-place",
+    "at": "/tabs/0/children/0/children/1",
+    "about": "A child of a Group placed as a canvas carries no at."
+  },
+  {
+    "file": "at-off-canvas.json",
+    "rule": "canvas-place",
+    "at": "/tabs/0/children/0/children/0/children/0/at",
+    "about": "A Box carries at inside a Group that stands on a canvas, and the Box is no child of the canvas."
+  },
+  {
+    "file": "size-off-canvas.json",
+    "rule": "canvas-place",
+    "at": "/header/0/size",
+    "about": "A Box in the header carries a size."
+  },
+  {
+    "file": "text-and-time.json",
+    "rule": "text-or-time",
+    "at": "/footer/0",
+    "about": "A Text holds both text and time."
+  },
+  {
+    "file": "text-without-text-or-time.json",
+    "rule": "text-or-time",
+    "at": "/footer/0",
+    "about": "A Text holds neither text nor time."
+  },
+  {
+    "file": "stat-over-total.json",
+    "rule": "bar-bounds",
+    "at": "/tabs/0/children/0/value",
+    "about": "A StatBar's value is 9 and its total 8."
+  },
+  {
+    "file": "slots-over-max.json",
+    "rule": "bar-bounds",
+    "at": "/tabs/0/children/0/slots",
+    "about": "A SlotBar holds 3 slots and its max is 2."
+  },
+  {
+    "file": "subject-twice.json",
+    "rule": "subject-once",
+    "at": "/inspector/1/subject",
+    "about": "The inspector holds two entries for the selection key row:gating."
+  }
+]

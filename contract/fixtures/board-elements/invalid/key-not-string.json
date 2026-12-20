@@ -1,0 +1,12 @@
+{
+  "schema": "board-elements/1",
+  "kind": "work-board",
+  "title": "A key that is a number",
+  "tabs": [
+    {
+      "kind": "Tab",
+      "key": 7,
+      "text": "One"
+    }
+  ]
+}

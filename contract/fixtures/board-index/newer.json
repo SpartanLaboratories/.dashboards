@@ -1,0 +1,16 @@
+[
+  {
+    "file": "unknown-board-kind.json",
+    "newer": [
+      "/repositories/0/boards/0/kind"
+    ],
+    "about": "A board of the kind system-board, which this major does not hold."
+  },
+  {
+    "file": "unknown-field.json",
+    "newer": [
+      "/repositories/0/boards/0"
+    ],
+    "about": "A board with the field pinned, which this major does not hold."
+  }
+]

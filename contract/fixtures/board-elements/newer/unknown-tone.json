@@ -1,0 +1,13 @@
+{
+  "schema": "board-elements/1",
+  "kind": "work-board",
+  "title": "A later tone",
+  "header": [
+    {
+      "kind": "Chip",
+      "key": "header-fact",
+      "tone": "sunset",
+      "text": "12 issues"
+    }
+  ]
+}

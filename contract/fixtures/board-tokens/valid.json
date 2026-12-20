@@ -1,0 +1,6 @@
+[
+  {
+    "file": "other-values.json",
+    "about": "Every name of the major, each tone's light and dark values exchanged, so that every tone whose two values differ holds other values (good, warning, serious and critical hold one value in both themes and keep it): the names are promised, the values are not."
+  }
+]

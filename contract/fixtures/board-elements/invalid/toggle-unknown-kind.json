@@ -1,0 +1,21 @@
+{
+  "schema": "board-elements/1",
+  "kind": "work-board",
+  "title": "A toggle of an element of a later kind",
+  "header": [
+    {
+      "kind": "Gauge",
+      "key": "dial",
+      "value": 40
+    },
+    {
+      "kind": "Button",
+      "key": "toggle-dial",
+      "text": "Dial",
+      "action": {
+        "kind": "toggle",
+        "target": "dial"
+      }
+    }
+  ]
+}

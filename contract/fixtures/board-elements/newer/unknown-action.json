@@ -1,0 +1,16 @@
+{
+  "schema": "board-elements/1",
+  "kind": "work-board",
+  "title": "A later action",
+  "header": [
+    {
+      "kind": "Chip",
+      "key": "header-fact",
+      "action": {
+        "kind": "copyText",
+        "text": "12 issues"
+      },
+      "text": "12 issues"
+    }
+  ]
+}

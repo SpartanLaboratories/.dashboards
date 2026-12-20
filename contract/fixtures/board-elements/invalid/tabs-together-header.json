@@ -1,0 +1,22 @@
+{
+  "schema": "board-elements/1",
+  "kind": "work-board",
+  "title": "A Chip, a Tab and a Label in the header",
+  "header": [
+    {
+      "kind": "Chip",
+      "key": "header-fact",
+      "text": "12 issues"
+    },
+    {
+      "kind": "Tab",
+      "key": "tab-inner",
+      "text": "Inner"
+    },
+    {
+      "kind": "Label",
+      "key": "header-label",
+      "text": "main"
+    }
+  ]
+}

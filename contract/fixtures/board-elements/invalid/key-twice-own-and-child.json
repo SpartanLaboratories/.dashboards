@@ -1,0 +1,18 @@
+{
+  "schema": "board-elements/1",
+  "kind": "work-board",
+  "title": "One key on a Group and on its child, the child written first",
+  "header": [
+    {
+      "kind": "Group",
+      "children": [
+        {
+          "kind": "Chip",
+          "key": "facts",
+          "text": "12 issues"
+        }
+      ],
+      "key": "facts"
+    }
+  ]
+}

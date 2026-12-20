@@ -1,0 +1,1672 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://spartanlaboratories.github.io/.dashboards/contract/schema/board-elements/1.schema.json",
+  "title": "board-elements/1",
+  "description": "One board as elements of SpartanUI's vocabulary, with no look. A writer of this major writes only what this schema states, 'kind' first in every element, mark, action and placement, and every field at its default left out. A reader accepts this major and refuses any other. It ignores a field, a mark, an action or a placement it does not know, a field that an element's kind does not take among them, and the at and size of a child of a Group whose placement it does not know; takes the default for a tone, a text role, a state or another named value it does not know; draws a board of a kind it does not know as any other; and draws an element of a kind it does not know as one line, 'This part could not be drawn from the board's data; the rest of the board is unaffected.', reading of it its kind and its key alone and keeping the rest of the document. It refuses a document that breaks a rule of contract/README.md that this schema cannot state. The contract's README states the rule for versions in full.",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "board-elements/1"
+    },
+    "kind": {
+      "description": "The kind of board. The top level is no element, mark, action or placement, so its kind names the board's.",
+      "enum": [
+        "plan-board",
+        "work-board",
+        "org-work-board"
+      ]
+    },
+    "title": {
+      "description": "The board's title.",
+      "type": "string"
+    },
+    "header": {
+      "$ref": "#/$defs/children"
+    },
+    "tabs": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Tab"
+      }
+    },
+    "inspector": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/inspectorEntry"
+      }
+    },
+    "legends": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Legend"
+      }
+    },
+    "footer": {
+      "$ref": "#/$defs/children"
+    }
+  },
+  "required": [
+    "schema",
+    "kind",
+    "title"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "elementKey": {
+      "title": "The key of an element",
+      "description": "A string of one character or more, none of them white space, used once in its document (rule key-once) and the same in every document written while the element is the same element. A part, a slot and a step carry keys of the same form, counted with the elements' keys.",
+      "type": "string",
+      "pattern": "^\\S+$"
+    },
+    "selectionKey": {
+      "title": "A selection key",
+      "description": "What a selection holds, such as an issue, a Row or a day: a string that holds a character other than white space.",
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "documentKey": {
+      "title": "The key of a data document",
+      "description": "Where a board's data document stands under the address of its index: the owner's login and the repository's name in lower case, then the data file's path in its repository, ending in .json, at most 160 characters in all. A '!' stands before a repository's name that begins with '.', '_' or '-', or whose part before its first dot is a name Windows reserves, and nowhere else. Every segment, a '!' apart, holds only ASCII lower-case letters, digits, '.', '_' and '-' and does not end with '.'; a segment with no '!' also begins with none of '.', '_' and '-' and has no part before its first dot that Windows reserves.",
+      "type": "string",
+      "pattern": "^(?!(?:con|prn|aux|nul|com[1-9]|lpt[1-9])[./])[a-z0-9](?:[a-z0-9._-]*[a-z0-9_-])?/(?:(?!(?:con|prn|aux|nul|com[1-9]|lpt[1-9])[./])[a-z0-9](?:[a-z0-9._-]*[a-z0-9_-])?|!(?=[._-]|(?:con|prn|aux|nul|com[1-9]|lpt[1-9])[./])[a-z0-9._-]*[a-z0-9_-])(?:/(?!(?:con|prn|aux|nul|com[1-9]|lpt[1-9])[./])[a-z0-9](?:[a-z0-9._-]*[a-z0-9_-])?)*/(?!(?:con|prn|aux|nul|com[1-9]|lpt[1-9])\\.)[a-z0-9][a-z0-9._-]*\\.json$",
+      "maxLength": 160
+    },
+    "stamp": {
+      "title": "A time",
+      "description": "A whole-second UTC stamp, written YYYY-MM-DDTHH:MM:SSZ, such as 2026-12-20T14:07:00Z: a capital T and a capital Z, with no fraction of a second and no offset.",
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+    },
+    "tone": {
+      "title": "A tone",
+      "description": "A tone name of the token sets, contract/tokens/tokens.json, which give each tone its colour in the light and the dark theme.",
+      "enum": [
+        "system-1",
+        "system-2",
+        "system-3",
+        "system-4",
+        "system-5",
+        "system-6",
+        "system-7",
+        "system-8",
+        "system-9",
+        "system-10",
+        "system-11",
+        "system-12",
+        "plain",
+        "neutral",
+        "strong-neutral",
+        "good",
+        "warning",
+        "serious",
+        "critical",
+        "accent",
+        "work-planning-a",
+        "work-planning-b",
+        "work-build-a",
+        "work-build-b",
+        "work-checking-a",
+        "work-checking-b",
+        "work-landing-a",
+        "work-landing-b",
+        "work-other-a",
+        "work-other-b",
+        "locality-repository",
+        "locality-organization",
+        "locality-parent-organization",
+        "locality-external",
+        "test-set-gating",
+        "test-set-component",
+        "test-set-integration",
+        "test-set-deterministic",
+        "test-set-e2e",
+        "test-set-nonfunctional",
+        "test-set-uat",
+        "background",
+        "surface"
+      ]
+    },
+    "textRole": {
+      "title": "A text role",
+      "description": "A text role name of the token sets.",
+      "enum": [
+        "title",
+        "heading",
+        "body",
+        "label",
+        "caption",
+        "figure",
+        "code"
+      ]
+    },
+    "state": {
+      "title": "A state",
+      "description": "A state name of the token sets.",
+      "enum": [
+        "planned",
+        "live"
+      ]
+    },
+    "point": {
+      "title": "A place",
+      "description": "A place on a canvas, or a point of a Line: whole numbers from the top left.",
+      "type": "object",
+      "properties": {
+        "x": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "y": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "x",
+        "y"
+      ],
+      "additionalProperties": false
+    },
+    "extent": {
+      "title": "A size",
+      "description": "A size on a canvas, in whole numbers.",
+      "type": "object",
+      "properties": {
+        "width": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "width",
+        "height"
+      ],
+      "additionalProperties": false
+    },
+    "part": {
+      "title": "A part of a bar",
+      "description": "A part of a Bar, a ShareBar or a Timeline.",
+      "type": "object",
+      "properties": {
+        "key": {
+          "$ref": "#/$defs/elementKey"
+        },
+        "value": {
+          "description": "Its value, a whole number.",
+          "type": "integer",
+          "minimum": 0
+        },
+        "text": {
+          "description": "Its name.",
+          "type": "string"
+        },
+        "tone": {
+          "description": "Its tone. Left out, it is the tone of the bar that holds it.",
+          "$ref": "#/$defs/tone"
+        }
+      },
+      "required": [
+        "key",
+        "value"
+      ],
+      "additionalProperties": false
+    },
+    "slot": {
+      "title": "A slot of a SlotBar",
+      "description": "One outcome of a SlotBar.",
+      "type": "object",
+      "properties": {
+        "key": {
+          "$ref": "#/$defs/elementKey"
+        },
+        "text": {
+          "description": "Its name.",
+          "type": "string"
+        },
+        "tone": {
+          "description": "Its tone. Left out, it is the tone of the SlotBar that holds it.",
+          "$ref": "#/$defs/tone"
+        }
+      },
+      "required": [
+        "key"
+      ],
+      "additionalProperties": false
+    },
+    "step": {
+      "title": "A step of a StepBar",
+      "type": "object",
+      "properties": {
+        "key": {
+          "$ref": "#/$defs/elementKey"
+        },
+        "text": {
+          "description": "Its name.",
+          "type": "string"
+        },
+        "status": {
+          "description": "Where the step stands.",
+          "enum": [
+            "done",
+            "current",
+            "todo"
+          ],
+          "default": "todo"
+        }
+      },
+      "required": [
+        "key"
+      ],
+      "additionalProperties": false
+    },
+    "pillSide": {
+      "title": "A side of a DualStatePill",
+      "type": "object",
+      "properties": {
+        "text": {
+          "description": "The state word.",
+          "type": "string"
+        },
+        "glyph": {
+          "description": "Its glyph.",
+          "type": "string"
+        },
+        "tone": {
+          "description": "Its tone. Left out, it is the tone of the DualStatePill that holds it.",
+          "$ref": "#/$defs/tone"
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "additionalProperties": false
+    },
+    "inspectorEntry": {
+      "title": "An entry of the inspector",
+      "description": "What the inspector shows for one selection key. The inspector holds one entry at most for a key (rule subject-once).",
+      "type": "object",
+      "properties": {
+        "subject": {
+          "description": "The selection key it is shown for.",
+          "$ref": "#/$defs/selectionKey"
+        },
+        "text": {
+          "description": "Its heading.",
+          "type": "string"
+        },
+        "children": {
+          "description": "Its body.",
+          "$ref": "#/$defs/children"
+        }
+      },
+      "required": [
+        "subject"
+      ],
+      "additionalProperties": false
+    },
+    "children": {
+      "title": "A list of elements",
+      "description": "A list that holds a Tab holds Tabs alone (rule tabs-together).",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/element"
+      }
+    },
+    "common": {
+      "title": "The fields every element takes",
+      "type": "object",
+      "properties": {
+        "key": {
+          "$ref": "#/$defs/elementKey"
+        },
+        "tone": {
+          "description": "Its tone.",
+          "$ref": "#/$defs/tone",
+          "default": "neutral"
+        },
+        "state": {
+          "description": "Whether it is there yet.",
+          "$ref": "#/$defs/state",
+          "default": "live"
+        },
+        "subject": {
+          "description": "The selection key it shows: it is marked while the selection holds that key.",
+          "$ref": "#/$defs/selectionKey"
+        },
+        "at": {
+          "description": "Its place on a canvas: on a child of a Group placed as a canvas, and on no other element (rule canvas-place). A reader ignores it on a child of a Group whose placement it does not know.",
+          "$ref": "#/$defs/point"
+        },
+        "size": {
+          "description": "Its size on a canvas, on such a child alone (rule canvas-place); a reader ignores it where it ignores at. Left out, it is the element's own measure.",
+          "$ref": "#/$defs/extent"
+        },
+        "marks": {
+          "description": "The marks that stand on it.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/mark"
+          }
+        },
+        "action": {
+          "description": "What choosing it does.",
+          "$ref": "#/$defs/action"
+        }
+      },
+      "required": [
+        "key"
+      ]
+    },
+    "element": {
+      "title": "An element",
+      "description": "One of the 31 kinds of element, told apart by its 'kind'.",
+      "type": "object",
+      "discriminator": {
+        "propertyName": "kind"
+      },
+      "oneOf": [
+        {
+          "$ref": "#/$defs/Box"
+        },
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "$ref": "#/$defs/Image"
+        },
+        {
+          "$ref": "#/$defs/Line"
+        },
+        {
+          "$ref": "#/$defs/Group"
+        },
+        {
+          "$ref": "#/$defs/Panel"
+        },
+        {
+          "$ref": "#/$defs/Card"
+        },
+        {
+          "$ref": "#/$defs/TextBoard"
+        },
+        {
+          "$ref": "#/$defs/Cell"
+        },
+        {
+          "$ref": "#/$defs/Row"
+        },
+        {
+          "$ref": "#/$defs/Orbit"
+        },
+        {
+          "$ref": "#/$defs/Tab"
+        },
+        {
+          "$ref": "#/$defs/Disclosure"
+        },
+        {
+          "$ref": "#/$defs/Tile"
+        },
+        {
+          "$ref": "#/$defs/CodeBlock"
+        },
+        {
+          "$ref": "#/$defs/Label"
+        },
+        {
+          "$ref": "#/$defs/Pill"
+        },
+        {
+          "$ref": "#/$defs/Chip"
+        },
+        {
+          "$ref": "#/$defs/Badge"
+        },
+        {
+          "$ref": "#/$defs/Tag"
+        },
+        {
+          "$ref": "#/$defs/CodeLabel"
+        },
+        {
+          "$ref": "#/$defs/DualStatePill"
+        },
+        {
+          "$ref": "#/$defs/Bar"
+        },
+        {
+          "$ref": "#/$defs/ShareBar"
+        },
+        {
+          "$ref": "#/$defs/SlotBar"
+        },
+        {
+          "$ref": "#/$defs/StatBar"
+        },
+        {
+          "$ref": "#/$defs/StepBar"
+        },
+        {
+          "$ref": "#/$defs/Timeline"
+        },
+        {
+          "$ref": "#/$defs/Legend"
+        },
+        {
+          "$ref": "#/$defs/Switch"
+        },
+        {
+          "$ref": "#/$defs/Button"
+        }
+      ]
+    },
+    "Box": {
+      "title": "Box",
+      "description": "A rectangle in its tone.",
+      "type": "object",
+      "$ref": "#/$defs/common",
+      "properties": {
+        "kind": {
+          "const": "Box"
+        },
+        "corners": {
+          "description": "The form of its corners.",
+          "enum": [
+            "square",
+            "rounded",
+            "round"
+          ],
+          "default": "square"
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "unevaluatedProperties": false
+    },
+    "Text": {
+      "title": "Text",
+      "description": "A run of text, or a time. It holds exactly one of 'text' and 'time' (rule text-or-time).",
+      "type": "object",
+      "$ref": "#/$defs/common",
+      "properties": {
+        "kind": {
+          "const": "Text"
+        },
+        "text": {
+          "description": "The text.",
+          "type": "string"
+        },
+        "time": {
+          "description": "A time, which each renderer shows in its reader's zone.",
+          "$ref": "#/$defs/stamp"
+        },
+        "role": {
+          "description": "The role the text is set in.",
+          "$ref": "#/$defs/textRole",
+          "default": "body"
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "unevaluatedProperties": false
+    },
+    "Image": {
+      "title": "Image",
+      "description": "A picture.",
+      "type": "object",
+      "$ref": "#/$defs/common",
+      "properties": {
+        "kind": {
+          "const": "Image"
+        },
+        "text": {
+          "description": "What the picture shows, said to assistive technology and drawn where the picture cannot be.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "text"
+      ],
+      "unevaluatedProperties": false
+    },
+    "Line": {
+      "title": "Line",
+      "description": "A line through its points.",
+      "type": "object",
+      "$ref": "#/$defs/common",
+      "properties": {
+        "kind": {
+          "const": "Line"
+        },
+        "points": {
+          "description": "Its points, relative to the Line's own place. Left out for a short horizontal Line.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/point"
+          },
+          "minItems": 2
+        },
+        "heads": {
+          "description": "The ends that carry a head.",
+          "enum": [
+            "none",
+            "start",
+            "end",
+            "both"
+          ],
+          "default": "none"
+        },
+        "curved": {
+          "description": "Whether it is drawn as a curve through its points.",
+          "type": "boolean",
+          "default": false
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "unevaluatedProperties": false
+    },
+    "Group": {
+      "title": "Group",
+      "description": "Elements placed together.",
+      "type": "object",
+      "$ref": "#/$defs/common",
+      "properties": {
+        "kind": {
+          "const": "Group"
+        },
+        "place": {
+          "description": "How its children are placed.",
+          "$ref": "#/$defs/placement",
+          "default": {
+            "kind": "column"
+          }
+        },
+        "children": {
+          "description": "The elements it places.",
+          "$ref": "#/$defs/children"
+        },
+        "background": {
+          "description": "Whether a Box in the Group's tone stands behind its children.",
+          "type": "boolean",
+          "default": false
+        },
+        "scroll": {
+          "description": "Whether its children scroll inside it.",
+          "type": "boolean",
+          "default": false
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "unevaluatedProperties": false
+    },
+    "Panel": {
+      "title": "Panel",
+      "description": "A titled part of a board.",
+      "type": "object",
+      "$ref": "#/$defs/common",
+      "properties": {
+        "kind": {
+          "const": "Panel"
+        },
+        "text": {
+          "description": "Its heading's title. Absent where its first child is its heading.",
+          "type": "string"
+        },
+        "children": {
+          "description": "Its body.",
+          "$ref": "#/$defs/children"
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "unevaluatedProperties": false
+    },
+    "Card": {
+      "title": "Card",
+      "description": "A titled surface.",
+      "type": "object",
+      "$ref": "#/$defs/common",
+      "properties": {
+        "kind": {
+          "const": "Card"
+        },
+        "text": {
+          "description": "Its title.",
+          "type": "string"
+        },
+        "children": {
+          "description": "Its body and the Labels it carries.",
+          "$ref": "#/$defs/children"
+        }
+      },
+      "required": [
+        "kind",
+        "text"
+      ],
+      "unevaluatedProperties": false
+    },
+    "TextBoard": {
+      "title": "TextBoard",
+      "description": "A surface of running text.",
+      "type": "object",
+      "$ref": "#/$defs/common",
+      "properties": {
+        "kind": {
+          "const": "TextBoard"
+        },
+        "text": {
+          "description": "Its text.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "text"
+      ],
+      "unevaluatedProperties": false
+    },
+    "Cell": {
+      "title": "Cell",
+      "description": "One cell of a Row.",
+      "type": "object",
+      "$ref": "#/$defs/common",
+      "properties": {
+        "kind": {
+          "const": "Cell"
+        },
+        "text": {
+          "description": "Its text.",
+          "type": "string"
+        },
+        "children": {
+          "description": "What it holds.",
+          "$ref": "#/$defs/children"
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "unevaluatedProperties": false
+    },
+    "Row": {
+      "title": "Row",
+      "description": "One subject with its Cells.",
+      "type": "object",
+      "$ref": "#/$defs/common",
+      "properties": {
+        "kind": {
+          "const": "Row"
+        },
+        "text": {
+          "description": "Its subject's name.",
+          "type": "string"
+        },
+        "children": {
+          "description": "Its Cells.",
+          "$ref": "#/$defs/children"
+        }
+      },
+      "required": [
+        "kind",
+        "text"
+      ],
+      "unevaluatedProperties": false
+    },
+    "Orbit": {
+      "title": "Orbit",
+      "description": "Items on tracks around a centre.",
+      "type": "object",
+      "$ref": "#/$defs/common",
+      "properties": {
+        "kind": {
+          "const": "Orbit"
+        },
+        "text": {
+          "description": "Its centre's text.",
+          "type": "string"
+        },
+        "children": {
+          "description": "One Group per track, the innermost first, each Group's children the items on that track.",
+          "$ref": "#/$defs/children"
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "unevaluatedProperties": false
+    },
+    "Tab": {
+      "title": "Tab",
+      "description": "One of the bodies a tablist shows one at a time. A list of elements that holds a Tab holds Tabs alone (rule tabs-together), the first shown until a showTab action shows another.",
+      "type": "object",
+      "$ref": "#/$defs/common",
+      "properties": {
+        "kind": {
+          "const": "Tab"
+        },
+        "text": {
+          "description": "Its heading.",
+          "type": "string"
+        },
+        "children": {
+          "description": "Its body.",
+          "$ref": "#/$defs/children"
+        }
+      },
+      "required": [
+        "kind",
+        "text"
+      ],
+      "unevaluatedProperties": false
+    },
+    "Disclosure": {
+      "title": "Disclosure",
+      "description": "A heading that shows or hides its body.",
+      "type": "object",
+      "$ref": "#/$defs/common",
+      "properties": {
+        "kind": {
+          "const": "Disclosure"
+        },
+        "text": {
+          "description": "Its heading.",
+          "type": "string"
+        },
+        "open": {
+          "description": "Whether it starts open.",
+          "type": "boolean",
+          "default": false
+        },
+        "children": {
+          "description": "Its body.",
+          "$ref": "#/$defs/children"
+        }
+      },
+      "required": [
+        "kind",
+        "text"
+      ],
+      "unevaluatedProperties": false
+    },
+    "Tile": {
+      "title": "Tile",
+      "description": "A figure with its title.",
+      "type": "object",
+      "$ref": "#/$defs/common",
+      "properties": {
+        "kind": {
+          "const": "Tile"
+        },
+        "text": {
+          "description": "Its title.",
+          "type": "string"
+        },
+        "figure": {
+          "description": "The figure, as written.",
+          "type": "string"
+        },
+        "children": {
+          "description": "Its Legend's entries, or the Bar that draws the figure's parts.",
+          "$ref": "#/$defs/children"
+        }
+      },
+      "required": [
+        "kind",
+        "text",
+        "figure"
+      ],
+      "unevaluatedProperties": false
+    },
+    "CodeBlock": {
+      "title": "CodeBlock",
+      "description": "A block of code.",
+      "type": "object",
+      "$ref": "#/$defs/common",
+      "properties": {
+        "kind": {
+          "const": "CodeBlock"
+        },
+        "text": {
+          "description": "The code, verbatim.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "text"
+      ],
+      "unevaluatedProperties": false
+    },
+    "Label": {
+      "title": "Label",
+      "description": "A short text that names or states one thing.",
+      "type": "object",
+      "$ref": "#/$defs/common",
+      "properties": {
+        "kind": {
+          "const": "Label"
+        },
+        "text": {
+          "description": "Its text.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "text"
+      ],
+      "unevaluatedProperties": false
+    },
+    "Pill": {
+      "title": "Pill",
+      "description": "A state word, with a glyph.",
+      "type": "object",
+      "$ref": "#/$defs/common",
+      "properties": {
+        "kind": {
+          "const": "Pill"
+        },
+        "text": {
+          "description": "The state word.",
+          "type": "string"
+        },
+        "glyph": {
+          "description": "Its glyph.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "text"
+      ],
+      "unevaluatedProperties": false
+    },
+    "Chip": {
+      "title": "Chip",
+      "description": "A short fact.",
+      "type": "object",
+      "$ref": "#/$defs/common",
+      "properties": {
+        "kind": {
+          "const": "Chip"
+        },
+        "text": {
+          "description": "Its text.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "text"
+      ],
+      "unevaluatedProperties": false
+    },
+    "Badge": {
+      "title": "Badge",
+      "description": "A short mark of text on what carries it.",
+      "type": "object",
+      "$ref": "#/$defs/common",
+      "properties": {
+        "kind": {
+          "const": "Badge"
+        },
+        "text": {
+          "description": "Its text.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "text"
+      ],
+      "unevaluatedProperties": false
+    },
+    "Tag": {
+      "title": "Tag",
+      "description": "A short text that classes what carries it.",
+      "type": "object",
+      "$ref": "#/$defs/common",
+      "properties": {
+        "kind": {
+          "const": "Tag"
+        },
+        "text": {
+          "description": "Its text.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "text"
+      ],
+      "unevaluatedProperties": false
+    },
+    "CodeLabel": {
+      "title": "CodeLabel",
+      "description": "A short piece of code in a line of text.",
+      "type": "object",
+      "$ref": "#/$defs/common",
+      "properties": {
+        "kind": {
+          "const": "CodeLabel"
+        },
+        "text": {
+          "description": "The code.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "text"
+      ],
+      "unevaluatedProperties": false
+    },
+    "DualStatePill": {
+      "title": "DualStatePill",
+      "description": "A pill of two sides, each with its own state word.",
+      "type": "object",
+      "$ref": "#/$defs/common",
+      "properties": {
+        "kind": {
+          "const": "DualStatePill"
+        },
+        "first": {
+          "description": "Its first side.",
+          "$ref": "#/$defs/pillSide"
+        },
+        "second": {
+          "description": "Its second side.",
+          "$ref": "#/$defs/pillSide"
+        }
+      },
+      "required": [
+        "kind",
+        "first",
+        "second"
+      ],
+      "unevaluatedProperties": false
+    },
+    "Bar": {
+      "title": "Bar",
+      "description": "A bar of parts, each drawn at its value.",
+      "type": "object",
+      "$ref": "#/$defs/common",
+      "properties": {
+        "kind": {
+          "const": "Bar"
+        },
+        "parts": {
+          "description": "Its parts.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/part"
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "kind",
+        "parts"
+      ],
+      "unevaluatedProperties": false
+    },
+    "ShareBar": {
+      "title": "ShareBar",
+      "description": "A bar of parts, each drawn at its share of the total, which a renderer works out.",
+      "type": "object",
+      "$ref": "#/$defs/common",
+      "properties": {
+        "kind": {
+          "const": "ShareBar"
+        },
+        "parts": {
+          "description": "Its parts.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/part"
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "kind",
+        "parts"
+      ],
+      "unevaluatedProperties": false
+    },
+    "SlotBar": {
+      "title": "SlotBar",
+      "description": "A bar of a fixed number of slots. The slots past its outcomes, up to 'max', are empty (rule bar-bounds).",
+      "type": "object",
+      "$ref": "#/$defs/common",
+      "properties": {
+        "kind": {
+          "const": "SlotBar"
+        },
+        "max": {
+          "description": "The number of slots.",
+          "type": "integer",
+          "minimum": 1
+        },
+        "slots": {
+          "description": "The outcomes, in order.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/slot"
+          }
+        }
+      },
+      "required": [
+        "kind",
+        "max"
+      ],
+      "unevaluatedProperties": false
+    },
+    "StatBar": {
+      "title": "StatBar",
+      "description": "A value out of a total. The value is not above the total (rule bar-bounds).",
+      "type": "object",
+      "$ref": "#/$defs/common",
+      "properties": {
+        "kind": {
+          "const": "StatBar"
+        },
+        "value": {
+          "description": "The value.",
+          "type": "integer",
+          "minimum": 0
+        },
+        "total": {
+          "description": "The total.",
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "kind",
+        "value",
+        "total"
+      ],
+      "unevaluatedProperties": false
+    },
+    "StepBar": {
+      "title": "StepBar",
+      "description": "The steps of one thing, in order.",
+      "type": "object",
+      "$ref": "#/$defs/common",
+      "properties": {
+        "kind": {
+          "const": "StepBar"
+        },
+        "steps": {
+          "description": "Its steps.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/step"
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "kind",
+        "steps"
+      ],
+      "unevaluatedProperties": false
+    },
+    "Timeline": {
+      "title": "Timeline",
+      "description": "Spans of time, in order.",
+      "type": "object",
+      "$ref": "#/$defs/common",
+      "properties": {
+        "kind": {
+          "const": "Timeline"
+        },
+        "parts": {
+          "description": "Its parts, each part's value in whole seconds.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/part"
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "kind",
+        "parts"
+      ],
+      "unevaluatedProperties": false
+    },
+    "Legend": {
+      "title": "Legend",
+      "description": "The meaning of the tones and Lines beside it.",
+      "type": "object",
+      "$ref": "#/$defs/common",
+      "properties": {
+        "kind": {
+          "const": "Legend"
+        },
+        "text": {
+          "description": "Its heading.",
+          "type": "string"
+        },
+        "children": {
+          "description": "Its entries, each a Group of a swatch Box, or a short Line, and a Text.",
+          "$ref": "#/$defs/children"
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "unevaluatedProperties": false
+    },
+    "Switch": {
+      "title": "Switch",
+      "description": "A control of two positions, with what it shows in each.",
+      "type": "object",
+      "$ref": "#/$defs/common",
+      "properties": {
+        "kind": {
+          "const": "Switch"
+        },
+        "text": {
+          "description": "Its label.",
+          "type": "string"
+        },
+        "on": {
+          "description": "Its starting position.",
+          "type": "boolean",
+          "default": false
+        },
+        "offChildren": {
+          "description": "What it shows while it is off.",
+          "$ref": "#/$defs/children"
+        },
+        "onChildren": {
+          "description": "What it shows while it is on.",
+          "$ref": "#/$defs/children"
+        }
+      },
+      "required": [
+        "kind",
+        "text"
+      ],
+      "unevaluatedProperties": false
+    },
+    "Button": {
+      "title": "Button",
+      "description": "A control that carries an action.",
+      "type": "object",
+      "$ref": "#/$defs/common",
+      "properties": {
+        "kind": {
+          "const": "Button"
+        },
+        "text": {
+          "description": "Its text.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "text"
+      ],
+      "unevaluatedProperties": false
+    },
+    "mark": {
+      "title": "A mark",
+      "description": "One of the seven kinds of mark, told apart by its 'kind'. A mark stands on an element and is never a child.",
+      "type": "object",
+      "discriminator": {
+        "propertyName": "kind"
+      },
+      "oneOf": [
+        {
+          "$ref": "#/$defs/Ring"
+        },
+        {
+          "$ref": "#/$defs/Pulse"
+        },
+        {
+          "$ref": "#/$defs/RingPulse"
+        },
+        {
+          "$ref": "#/$defs/FillPulse"
+        },
+        {
+          "$ref": "#/$defs/FullPulse"
+        },
+        {
+          "$ref": "#/$defs/Arrow"
+        },
+        {
+          "$ref": "#/$defs/Tracer"
+        }
+      ]
+    },
+    "Ring": {
+      "title": "Ring",
+      "description": "A ring around the element it stands on.",
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "Ring"
+        },
+        "tone": {
+          "description": "Its tone. Left out, it is the tone of the element it stands on.",
+          "$ref": "#/$defs/tone"
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "additionalProperties": false
+    },
+    "Pulse": {
+      "title": "Pulse",
+      "description": "A pulse on the element it stands on.",
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "Pulse"
+        },
+        "tone": {
+          "description": "Its tone. Left out, it is the tone of the element it stands on.",
+          "$ref": "#/$defs/tone"
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "additionalProperties": false
+    },
+    "RingPulse": {
+      "title": "RingPulse",
+      "description": "A Pulse drawn as a ring around the element it stands on.",
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "RingPulse"
+        },
+        "tone": {
+          "description": "Its tone. Left out, it is the tone of the element it stands on.",
+          "$ref": "#/$defs/tone"
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "additionalProperties": false
+    },
+    "FillPulse": {
+      "title": "FillPulse",
+      "description": "A Pulse drawn as the fill of the element it stands on.",
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "FillPulse"
+        },
+        "tone": {
+          "description": "Its tone. Left out, it is the tone of the element it stands on.",
+          "$ref": "#/$defs/tone"
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "additionalProperties": false
+    },
+    "FullPulse": {
+      "title": "FullPulse",
+      "description": "A Pulse drawn as both the ring and the fill of the element it stands on.",
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "FullPulse"
+        },
+        "tone": {
+          "description": "Its tone. Left out, it is the tone of the element it stands on.",
+          "$ref": "#/$defs/tone"
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "additionalProperties": false
+    },
+    "Arrow": {
+      "title": "Arrow",
+      "description": "An arrow from the element it stands on to another (rule key-target).",
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "Arrow"
+        },
+        "to": {
+          "description": "The key of the element it ends at.",
+          "$ref": "#/$defs/elementKey"
+        },
+        "tone": {
+          "description": "Its tone. Left out, it is the tone of the element it stands on.",
+          "$ref": "#/$defs/tone"
+        }
+      },
+      "required": [
+        "kind",
+        "to"
+      ],
+      "additionalProperties": false
+    },
+    "Tracer": {
+      "title": "Tracer",
+      "description": "A line from a summary figure, the element it stands on, to what the figure was drawn from (rule key-target).",
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "Tracer"
+        },
+        "to": {
+          "description": "The key of the element, part, slot or step it was drawn from.",
+          "$ref": "#/$defs/elementKey"
+        },
+        "text": {
+          "description": "The value it carries.",
+          "type": "string"
+        },
+        "tone": {
+          "description": "Its tone. Left out, it is the tone of the element it stands on.",
+          "$ref": "#/$defs/tone"
+        }
+      },
+      "required": [
+        "kind",
+        "to",
+        "text"
+      ],
+      "additionalProperties": false
+    },
+    "action": {
+      "title": "An action",
+      "description": "What choosing an element does, told apart by its 'kind'. Each value an action carries is written in the document (a key, an address, a file's path or, for setSwitch, a position), so an action never needs the board's data.",
+      "type": "object",
+      "discriminator": {
+        "propertyName": "kind"
+      },
+      "oneOf": [
+        {
+          "$ref": "#/$defs/action-select"
+        },
+        {
+          "$ref": "#/$defs/action-showTab"
+        },
+        {
+          "$ref": "#/$defs/action-toggle"
+        },
+        {
+          "$ref": "#/$defs/action-setSwitch"
+        },
+        {
+          "$ref": "#/$defs/action-openBoard"
+        },
+        {
+          "$ref": "#/$defs/action-openLink"
+        },
+        {
+          "$ref": "#/$defs/action-openFile"
+        }
+      ]
+    },
+    "action-select": {
+      "title": "select",
+      "description": "Replaces the selection with these keys.",
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "select"
+        },
+        "keys": {
+          "description": "The selection keys it chooses.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/selectionKey"
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "kind",
+        "keys"
+      ],
+      "additionalProperties": false
+    },
+    "action-showTab": {
+      "title": "showTab",
+      "description": "Shows a Tab in its place, in place of the one shown.",
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "showTab"
+        },
+        "target": {
+          "description": "The key of the Tab (rules key-target and target-kind).",
+          "$ref": "#/$defs/elementKey"
+        }
+      },
+      "required": [
+        "kind",
+        "target"
+      ],
+      "additionalProperties": false
+    },
+    "action-toggle": {
+      "title": "toggle",
+      "description": "Shows or hides a Disclosure's body.",
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "toggle"
+        },
+        "target": {
+          "description": "The key of the Disclosure (rules key-target and target-kind).",
+          "$ref": "#/$defs/elementKey"
+        }
+      },
+      "required": [
+        "kind",
+        "target"
+      ],
+      "additionalProperties": false
+    },
+    "action-setSwitch": {
+      "title": "setSwitch",
+      "description": "Sets a Switch to a position.",
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "setSwitch"
+        },
+        "target": {
+          "description": "The key of the Switch (rules key-target and target-kind).",
+          "$ref": "#/$defs/elementKey"
+        },
+        "on": {
+          "description": "The position.",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "kind",
+        "target",
+        "on"
+      ],
+      "additionalProperties": false
+    },
+    "action-openBoard": {
+      "title": "openBoard",
+      "description": "Opens a board.",
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "openBoard"
+        },
+        "board": {
+          "description": "The key of the board's first data document in the index.",
+          "$ref": "#/$defs/documentKey"
+        }
+      },
+      "required": [
+        "kind",
+        "board"
+      ],
+      "additionalProperties": false
+    },
+    "action-openLink": {
+      "title": "openLink",
+      "description": "Opens an address.",
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "openLink"
+        },
+        "href": {
+          "description": "An absolute https: or http: address.",
+          "type": "string",
+          "pattern": "^https?://\\S+$"
+        }
+      },
+      "required": [
+        "kind",
+        "href"
+      ],
+      "additionalProperties": false
+    },
+    "action-openFile": {
+      "title": "openFile",
+      "description": "Opens or names a file of the board's own repository.",
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "openFile"
+        },
+        "path": {
+          "description": "The file's path in its repository, with '/' between its segments: none empty, none '.' or '..', no '/' at either end, and no backslash anywhere.",
+          "type": "string",
+          "pattern": "^(?!(?:[^/]*/)*\\.{1,2}(?:/|$))[^/\\\\]+(?:/[^/\\\\]+)*$"
+        }
+      },
+      "required": [
+        "kind",
+        "path"
+      ],
+      "additionalProperties": false
+    },
+    "placement": {
+      "title": "A placement",
+      "description": "How a Group places its children, told apart by its 'kind'.",
+      "type": "object",
+      "discriminator": {
+        "propertyName": "kind"
+      },
+      "oneOf": [
+        {
+          "$ref": "#/$defs/placement-column"
+        },
+        {
+          "$ref": "#/$defs/placement-wrap"
+        },
+        {
+          "$ref": "#/$defs/placement-grid"
+        },
+        {
+          "$ref": "#/$defs/placement-canvas"
+        }
+      ]
+    },
+    "placement-column": {
+      "title": "column",
+      "description": "One child under another. The default.",
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "column"
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "additionalProperties": false
+    },
+    "placement-wrap": {
+      "title": "wrap",
+      "description": "A wrapping line.",
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "wrap"
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "additionalProperties": false
+    },
+    "placement-grid": {
+      "title": "grid",
+      "description": "A grid of columns.",
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "grid"
+        },
+        "columns": {
+          "description": "The number of columns.",
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "kind",
+        "columns"
+      ],
+      "additionalProperties": false
+    },
+    "placement-canvas": {
+      "title": "canvas",
+      "description": "A canvas of a set size. Each child carries 'at' and may carry 'size' (rule canvas-place).",
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "canvas"
+        },
+        "width": {
+          "description": "The canvas's width.",
+          "type": "integer",
+          "minimum": 1
+        },
+        "height": {
+          "description": "The canvas's height.",
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "kind",
+        "width",
+        "height"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

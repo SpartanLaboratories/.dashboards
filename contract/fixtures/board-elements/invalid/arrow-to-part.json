@@ -1,0 +1,34 @@
+{
+  "schema": "board-elements/1",
+  "kind": "work-board",
+  "title": "An Arrow to a part of a Bar, which no element carries",
+  "tabs": [
+    {
+      "kind": "Tab",
+      "key": "tab-one",
+      "text": "One",
+      "children": [
+        {
+          "kind": "Bar",
+          "key": "bar-tests",
+          "parts": [
+            {
+              "key": "tests-passing",
+              "value": 27
+            }
+          ]
+        },
+        {
+          "kind": "Box",
+          "key": "box-note",
+          "marks": [
+            {
+              "kind": "Arrow",
+              "to": "tests-passing"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+[
+  {
+    "file": "wrong-schema.json",
+    "keyword": "const",
+    "at": "/schema",
+    "about": "The index names another major, board-index/2."
+  },
+  {
+    "file": "no-revision.json",
+    "keyword": "required",
+    "at": "/repositories/0/boards/0/documents/0",
+    "about": "A data document has no revision."
+  },
+  {
+    "file": "upper-case-revision.json",
+    "keyword": "pattern",
+    "at": "/repositories/0/boards/0/documents/0/revision",
+    "about": "A revision is written in upper case."
+  },
+  {
+    "file": "dot-led-repository-key.json",
+    "keyword": "pattern",
+    "at": "/repositories/0/boards/0/documents/0/key",
+    "about": "A key holds a repository's name that begins with a dot, with no '!' before it: example-owner/.example-boards/docs/plans/board.json."
+  },
+  {
+    "file": "key-too-long.json",
+    "keyword": "maxLength",
+    "at": "/repositories/0/boards/0/documents/0/key",
+    "about": "A key is 161 characters long and meets the key's pattern."
+  },
+  {
+    "file": "owner-too-long.json",
+    "keyword": "maxLength",
+    "at": "/repositories/0/owner",
+    "about": "An owner's login is 40 characters long."
+  },
+  {
+    "file": "no-documents.json",
+    "keyword": "minItems",
+    "at": "/repositories/0/boards/0/documents",
+    "about": "A board names no data document."
+  },
+  {
+    "file": "live-not-boolean.json",
+    "keyword": "type",
+    "at": "/repositories/0/boards/0/live",
+    "about": "A board's live is the string yes."
+  },
+  {
+    "file": "relative-file.json",
+    "keyword": "pattern",
+    "at": "/repositories/0/boards/0/documents/0/file",
+    "about": "A data document's file is a relative path, docs/plans/board.json, and no file: URL."
+  },
+  {
+    "file": "key-twice.json",
+    "rule": "document-key-once",
+    "at": "/repositories/0/boards/1/documents/0/key",
+    "about": "Two boards name the data document example-owner/example-repo/docs/plans/board.json."
+  },
+  {
+    "file": "key-twice-across-repositories.json",
+    "rule": "document-key-once",
+    "at": "/repositories/1/boards/0/documents/0/key",
+    "about": "A board of two repositories names the data document example-owner/example-repo/docs/plans/board.json: a key stands once in the whole index, not once in each repository."
+  },
+  {
+    "file": "repository-twice.json",
+    "rule": "repository-once",
+    "at": "/repositories/1",
+    "about": "Example-Owner/example-repo stands after example-owner/example-repo, the same repository whatever the case; its board names a data document of another path, so no key stands twice."
+  }
+]

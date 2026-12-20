@@ -105,7 +105,7 @@ later unit, as built:
 
 | Follow-up | Where it lands | What it brings |
 |---|---|---|
-| The workflow's first two runs, `dashboards-js (Linux)` and `dashboards-js (Windows)`, both passing, the Windows run's install and type check among their steps | The change's pull request, before it merges | Acceptance 3 of [`plan.md`](plan.md#requirements) shown, and assumptions P2, P4, P5 and P6 settled; what a failed run, another check name or no run at all calls for is in section 8 |
+| **Closed** ([pull request 37][pr37]; section 8). The workflow's first two runs, `dashboards-js (Linux)` and `dashboards-js (Windows)`, both passing, the Windows run's install and type check among their steps | The change's pull request, before it merges | Acceptance 3 of [`plan.md`](plan.md#requirements) shown, and assumptions P2, P4, P5 and P6 settled; what a failed run, another check name or no run at all calls for is in section 8 |
 | The repository settings `CONTRIBUTING.md` names to apply: the ruleset on `main` requiring the two checks, branches up to date, no force push and no deletion; head branches deleted on merge; the branch-update button; Actions, if it was turned off | The repository's settings, by hand, once the workflow has reported its two checks | Continuous integration that gates every merge to `main` |
 | Node 22 leaves maintenance on 2027-04-30: the floor moves to the Node 24 line, `engines.node` and the manifest's gating test's floor with it, `@types/node` to the 24 line, and both runs to that floor | A change of its own; [#13][i13] plans how it stands to module 1's first release if that lands later | Module 1 on a maintained Node line |
 | A TypeScript release after 7.1.2, or another `@types/node` | A change of its own, the manifest and the lock file together, from a tree with no `node_modules`; for a TypeScript release, the two lists of checks in the gating test of `tsconfig.json`, and the comment above the second, which names 7.1.2 and `alwaysStrict`, compared with the release's `tsc --all` in the same change | The check on the newer compiler, with whatever its new errors ask, and its new checks held as the present ones are |
@@ -134,6 +134,16 @@ the settings that keep the check whole.
 No assumption of [`plan.md`](plan.md#assumptions) has failed. P1 and P3 hold in the build. P2, P4, P5 and P6 rest on
 what only continuous integration runs, and the workflow's first two runs, on the change's pull request, settle them
 (section 6).
+
+> **Settled 2026-12-20 ([pull request 37][pr37]):** the workflow's first two runs passed. On the pull request (its
+> head `41f7945`), `dashboards-js (Linux)` and `dashboards-js (Windows)` both passed at Node 22.12.0, and both passed
+> again on `main` after it merged as `0b137e8`, so P5 and P6 hold. In both runs `npm test` ran the gating set's
+> fifteen cases, all passing, beside the five sets' globs that match no file, the Windows run's through `cmd.exe`, so
+> P4 holds; a set's own script for a set with no test, run alone, is in neither run, as P4 says. Each time, the
+> Windows run installed four packages from the lock file written on Linux and the type check after the install
+> passed, so P2 holds. The bullets of P2, P4, P5 and P6 below, which read "to be confirmed", and acceptance item 3 of
+> [`final-implementation.md`](final-implementation.md#acceptance), which reads "Not shown yet", are no longer
+> current: that item is shown.
 
 - **P1, TypeScript 7.1.2 reads the package's JSDoc, the `lib` names and every option of the type check: held.** 7.1.2
   takes every option and both `lib` names of `tsconfig.json` and checks the three gating test files
@@ -174,3 +184,4 @@ what only continuous integration runs, and the workflow's first two runs, on the
 [i23]: https://github.com/SpartanLaboratories/.dashboards/issues/23
 [i24]: https://github.com/SpartanLaboratories/.dashboards/issues/24
 [i33]: https://github.com/SpartanLaboratories/.dashboards/issues/33
+[pr37]: https://github.com/SpartanLaboratories/.dashboards/pull/37

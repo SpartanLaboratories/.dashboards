@@ -1,8 +1,8 @@
 {
   "slug": "dashboards",
   "version": null,
-  "asIs": {"ref": "feat/issue-4-repository-foundation", "sha": "d1d9303", "date": "2026-12-20T13:02:26Z"},
-  "lastAmended": {"issue": 4, "title": "The repository and the JavaScript package", "sha": "d1d9303"},
-  "written": {"sha": "d1d930329d34774b43ffa7f2b5d68529a7b8bc86"},
-  "consumers": {"computed": {"sha": "d1d9303", "from": "git and the sibling checkouts"}, "checkedAt": "2026-12-20T13:58:59Z", "scanned": {"read": 5, "noCheckout": 7, "noCheckoutPublic": ["KotlinBottools", "GeneralTools", "MagicBot", "MyGameTools", "MyGameServer", "MyGameClient", "RivenFell"]}, "systems": []}
+  "asIs": {"ref": "feat/issue-5-contract", "sha": "a39f82f", "date": "2026-12-20T21:22:33Z"},
+  "lastAmended": {"issue": 5, "title": "The contract", "sha": "a39f82f"},
+  "written": {"sha": "a39f82f1e19563e0b9319c33004c7be03352c155"},
+  "consumers": {"computed": {"sha": "a39f82f", "from": "git and the sibling checkouts"}, "checkedAt": "2026-12-20T22:52:50Z", "scanned": {"read": 5, "noCheckout": 7, "noCheckoutPublic": ["KotlinBottools", "GeneralTools", "MagicBot", "MyGameTools", "MyGameServer", "MyGameClient", "RivenFell"]}, "systems": []}
 }

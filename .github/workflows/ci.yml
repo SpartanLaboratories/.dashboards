@@ -53,10 +53,11 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      # Node is the floor itself, so a call to an API of a later 22.x release fails here. Nothing is cached: the
-      # Windows run installs four packages in seconds and the Linux run installs none. setup-node caches npm's
-      # downloads by itself once the package.json at the repository's root, the only one it reads for this, names npm
-      # under devEngines.packageManager or packageManager; dashboards-js/package.json does not count.
+      # Node is the floor itself, so a call to an API of a later 22.x release fails here. Nothing is cached: each run
+      # installs nine packages from the lock file in seconds (the checker and its compiler for the run's system, the
+      # Node type definitions and theirs, the JSON Schema validator and its four). setup-node caches npm's downloads by
+      # itself once the package.json at the repository's root, the only one it reads for this, names npm under
+      # devEngines.packageManager or packageManager; dashboards-js/package.json does not count.
       # package-manager-cache is false so that it never does, should such a file come, and no run depends on a
       # cache's state. No step caches node_modules either: carried from one system to another, it would bring the
       # wrong compiler.
@@ -64,16 +65,16 @@ jobs:
         with:
           node-version: "22.12.0"
           package-manager-cache: false
-      # No install comes before the test sets, and the Linux run never installs: the tests import only Node's own
-      # modules, so a test that imports a package fails here.
-      - name: Test sets
-        run: npm test
-      # The install and the type check run whatever the tests' outcome, so a failing test and a type error both
-      # report. The type check runs only after an install that succeeded.
+      # The install comes first in both runs: the contract's tests import the JSON Schema validator, the one package a
+      # test may import, and npm ci installs it from the lock file. If the install fails, the test sets do not run and
+      # the run fails.
       - name: Install
         id: install
-        if: ${{ !cancelled() && matrix.typecheck }}
         run: npm ci
+      - name: Test sets
+        run: npm test
+      # The type check runs whatever the tests' outcome, so a failing test and a type error both report, and only after
+      # an install that succeeded.
       - name: Type check
         if: ${{ !cancelled() && matrix.typecheck && steps.install.outcome == 'success' }}
         run: npm run typecheck

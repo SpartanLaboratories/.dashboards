@@ -1,0 +1,16 @@
+{
+  "schema": "board-elements/1",
+  "kind": "work-board",
+  "title": "A select of nothing",
+  "header": [
+    {
+      "kind": "Chip",
+      "key": "header-fact",
+      "action": {
+        "kind": "select",
+        "keys": []
+      },
+      "text": "12 issues"
+    }
+  ]
+}

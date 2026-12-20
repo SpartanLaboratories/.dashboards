@@ -8,25 +8,45 @@
       "kind": "repo",
       "parent": null,
       "status": "built",
-      "function": "One repository for dashboards, apart from any one way of drawing them: the repository's foundation and the empty dashboards-js package with its test sets, type check and continuous integration are built; the contract and every module's code are planned.",
+      "function": "One repository for dashboards, apart from any one way of drawing them: the repository's foundation, the dashboards-js package with no source file yet but its test sets, type check and continuous integration, and the contract as data are built; every module's code is planned.",
       "paths": [
         "."
       ],
       "version": null,
-      "asIs": {"ref": "feat/issue-4-repository-foundation", "sha": "d1d9303", "date": "2026-12-20T13:02:26Z"},
-      "lastAmended": {"issue": 4, "sha": "d1d9303"},
+      "asIs": {"ref": "feat/issue-5-contract", "sha": "a39f82f", "date": "2026-12-20T21:22:33Z"},
+      "lastAmended": {"issue": 5, "sha": "a39f82f"},
       "board": "index.html",
       "dsl": "workspace.dsl",
       "partPaths": {
-        "repo.js.manifest": ["dashboards-js/package.json", "dashboards-js/package-lock.json"],
-        "repo.js.sets": ["dashboards-js/test/"],
-        "repo.js.typecheck": ["dashboards-js/tsconfig.json"],
-        "repo.js.ci": [".github/workflows/ci.yml"],
-        "repo.js.elements": ["dashboards-js/src/elements/"],
-        "repo.js.kinds": ["dashboards-js/src/kinds/"],
-        "repo.js.boards": ["dashboards-js/src/boards/"],
-        "repo.js.preview": ["dashboards-js/src/preview/"],
-        "repo.js.tooling": ["dashboards-js/src/cli/", "dashboards-js/bin/"]
+        "repo.js.manifest": [
+          "dashboards-js/package.json",
+          "dashboards-js/package-lock.json"
+        ],
+        "repo.js.sets": [
+          "dashboards-js/test/"
+        ],
+        "repo.js.typecheck": [
+          "dashboards-js/tsconfig.json"
+        ],
+        "repo.js.ci": [
+          ".github/workflows/ci.yml"
+        ],
+        "repo.js.elements": [
+          "dashboards-js/src/elements/"
+        ],
+        "repo.js.kinds": [
+          "dashboards-js/src/kinds/"
+        ],
+        "repo.js.boards": [
+          "dashboards-js/src/boards/"
+        ],
+        "repo.js.preview": [
+          "dashboards-js/src/preview/"
+        ],
+        "repo.js.tooling": [
+          "dashboards-js/src/cli/",
+          "dashboards-js/bin/"
+        ]
       }
     },
     {
@@ -35,7 +55,7 @@
       "kind": "system",
       "parent": null,
       "status": "built",
-      "function": "Module 1: the abstractions of dashboards in JavaScript; built so far as a private package with no source file yet, its six test sets, its type check over JSDoc and its job in continuous integration.",
+      "function": "Module 1: the abstractions of dashboards in JavaScript; built so far as a private package with no source file yet, its six test sets, which hold the contract too, its type check over JSDoc and its job in continuous integration.",
       "paths": [
         "dashboards-js/"
       ],
@@ -47,20 +67,21 @@
       "c4": {
         "workspace.dsl": "repo.js"
       },
-      "asIs": {"ref": "feat/issue-4-repository-foundation", "sha": "d1d9303", "date": "2026-12-20T13:02:26Z"},
-      "lastAmended": {"issue": 4, "sha": "d1d9303"}
+      "asIs": {"ref": "feat/issue-5-contract", "sha": "a39f82f", "date": "2026-12-20T21:22:33Z"},
+      "lastAmended": {"issue": 5, "sha": "a39f82f"}
     },
     {
       "slug": "contract",
       "name": "the contract",
       "kind": "system",
       "parent": null,
-      "status": "planned",
-      "function": "The form of the documents the modules exchange or are held to, as data: the schemas, the token sets and the palette, and the fixtures; its folder holds only its README so far.",
+      "status": "built",
+      "function": "The form of the documents the modules exchange or are held to, as data: the JSON Schemas board-elements/1, board-index/1 and board-tokens/1, the token document, the documents to test against with their records, and a pinned copy of SpartanUI's vocabulary.",
       "paths": [
         "contract/schema/",
         "contract/tokens/",
-        "contract/fixtures/"
+        "contract/fixtures/",
+        "contract/vocabulary/"
       ],
       "version": null,
       "plannedBy": {
@@ -69,7 +90,7 @@
       },
       "c4": {
         "workspace.dsl": "repo.contract"
-      }
+      }, "asIs": {"ref": "feat/issue-5-contract", "sha": "a39f82f", "date": "2026-12-20T21:22:33Z"}, "lastAmended": {"issue": 5, "sha": "a39f82f"}
     }
   ]
 }

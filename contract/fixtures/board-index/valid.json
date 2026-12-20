@@ -1,0 +1,14 @@
+[
+  {
+    "file": "empty.json",
+    "about": "An index of no repository."
+  },
+  {
+    "file": "every-board-kind.json",
+    "about": "Three repositories of example-owner, one board of each kind: .example-boards, whose key takes the '!', with a plan-board that follows a live run; example-repo with a work-board; example-org with an org-work-board made of two data documents. The file: URLs and the revisions are made up."
+  },
+  {
+    "file": "one-name-two-owners.json",
+    "about": "Two repositories of one name, example-repo, under two owners: two repositories, since a repository is its owner and its name together."
+  }
+]

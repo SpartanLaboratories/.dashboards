@@ -1,0 +1,6 @@
+{
+  "schema": "board-elements/1",
+  "kind": "work-board",
+  "title": "A board with a later field",
+  "theme": "dark"
+}

@@ -1,0 +1,31 @@
+{
+  "schema": "board-elements/1",
+  "kind": "work-board",
+  "title": "One key in a Tab and in an inspector entry, the inspector written first",
+  "inspector": [
+    {
+      "subject": "row:gating",
+      "children": [
+        {
+          "kind": "Text",
+          "key": "note",
+          "text": "The gating set."
+        }
+      ]
+    }
+  ],
+  "tabs": [
+    {
+      "kind": "Tab",
+      "key": "tab-one",
+      "text": "One",
+      "children": [
+        {
+          "kind": "Text",
+          "key": "note",
+          "text": "Made from the board's data."
+        }
+      ]
+    }
+  ]
+}

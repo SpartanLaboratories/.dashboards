@@ -1,0 +1,312 @@
+{
+  "schema": "board-elements/1",
+  "kind": "work-board",
+  "title": "Example repository: bars and marks",
+  "tabs": [
+    {
+      "kind": "Tab",
+      "key": "tab-bars",
+      "text": "Bars",
+      "children": [
+        {
+          "kind": "Bar",
+          "key": "bar-sizes",
+          "marks": [
+            {
+              "kind": "Ring",
+              "tone": "accent"
+            }
+          ],
+          "parts": [
+            {
+              "key": "bar-sizes-small",
+              "value": 4,
+              "text": "small",
+              "tone": "work-planning-a"
+            },
+            {
+              "key": "bar-sizes-large",
+              "value": 9,
+              "text": "large",
+              "tone": "work-build-a"
+            }
+          ]
+        },
+        {
+          "kind": "ShareBar",
+          "key": "share-kinds",
+          "marks": [
+            {
+              "kind": "Pulse",
+              "tone": "warning"
+            }
+          ],
+          "parts": [
+            {
+              "key": "share-kinds-planning",
+              "value": 3,
+              "text": "planning"
+            },
+            {
+              "key": "share-kinds-build",
+              "value": 5,
+              "text": "build"
+            }
+          ]
+        },
+        {
+          "kind": "SlotBar",
+          "key": "slots-reviews",
+          "marks": [
+            {
+              "kind": "RingPulse",
+              "tone": "good"
+            }
+          ],
+          "max": 5,
+          "slots": [
+            {
+              "key": "slots-reviews-1",
+              "text": "passed",
+              "tone": "good"
+            },
+            {
+              "key": "slots-reviews-2",
+              "text": "failed",
+              "tone": "critical"
+            }
+          ]
+        },
+        {
+          "kind": "StatBar",
+          "key": "stat-tests",
+          "marks": [
+            {
+              "kind": "FillPulse",
+              "tone": "accent"
+            }
+          ],
+          "value": 27,
+          "total": 29
+        },
+        {
+          "kind": "StepBar",
+          "key": "steps-issue",
+          "marks": [
+            {
+              "kind": "FullPulse",
+              "tone": "accent"
+            }
+          ],
+          "steps": [
+            {
+              "key": "steps-issue-plan",
+              "text": "Plan",
+              "status": "done"
+            },
+            {
+              "key": "steps-issue-build",
+              "text": "Build",
+              "status": "current"
+            },
+            {
+              "key": "steps-issue-land",
+              "text": "Land"
+            }
+          ]
+        },
+        {
+          "kind": "Timeline",
+          "key": "timeline-issue",
+          "parts": [
+            {
+              "key": "timeline-issue-planning",
+              "value": 5400,
+              "text": "planning",
+              "tone": "work-planning-a"
+            },
+            {
+              "key": "timeline-issue-build",
+              "value": 12600,
+              "text": "build",
+              "tone": "work-build-a"
+            }
+          ]
+        },
+        {
+          "kind": "Tile",
+          "key": "tile-build-time",
+          "marks": [
+            {
+              "kind": "Tracer",
+              "to": "timeline-issue-build",
+              "text": "3 h 30 min",
+              "tone": "system-1"
+            }
+          ],
+          "text": "Build time",
+          "figure": "3 h 30 min"
+        },
+        {
+          "kind": "Group",
+          "key": "map",
+          "place": {
+            "kind": "canvas",
+            "width": 640,
+            "height": 480
+          },
+          "children": [
+            {
+              "kind": "Box",
+              "key": "map-contract",
+              "at": {
+                "x": 40,
+                "y": 60
+              },
+              "marks": [
+                {
+                  "kind": "Arrow",
+                  "to": "map-elements",
+                  "tone": "strong-neutral"
+                }
+              ]
+            },
+            {
+              "kind": "Box",
+              "key": "map-elements",
+              "at": {
+                "x": 360,
+                "y": 60
+              },
+              "size": {
+                "width": 200,
+                "height": 120
+              }
+            },
+            {
+              "kind": "Line",
+              "key": "map-link",
+              "at": {
+                "x": 140,
+                "y": 200
+              },
+              "points": [
+                {
+                  "x": 0,
+                  "y": 0
+                },
+                {
+                  "x": 110,
+                  "y": 40
+                },
+                {
+                  "x": 220,
+                  "y": 0
+                }
+              ],
+              "heads": "end",
+              "curved": true
+            }
+          ]
+        },
+        {
+          "kind": "SlotBar",
+          "key": "slots-checks",
+          "max": 2,
+          "slots": [
+            {
+              "key": "slots-checks-1",
+              "text": "passed",
+              "tone": "good"
+            },
+            {
+              "key": "slots-checks-2",
+              "text": "passed",
+              "tone": "good"
+            }
+          ]
+        },
+        {
+          "kind": "StatBar",
+          "key": "stat-reviews",
+          "value": 3,
+          "total": 3
+        }
+      ]
+    }
+  ],
+  "legends": [
+    {
+      "kind": "Legend",
+      "key": "legend-work",
+      "text": "Kinds of work",
+      "children": [
+        {
+          "kind": "Group",
+          "key": "legend-work-planning",
+          "place": {
+            "kind": "wrap"
+          },
+          "children": [
+            {
+              "kind": "Box",
+              "key": "legend-work-planning-swatch",
+              "tone": "work-planning-a"
+            },
+            {
+              "kind": "Text",
+              "key": "legend-work-planning-name",
+              "text": "planning",
+              "role": "label"
+            }
+          ]
+        },
+        {
+          "kind": "Group",
+          "key": "legend-work-build",
+          "place": {
+            "kind": "wrap"
+          },
+          "children": [
+            {
+              "kind": "Box",
+              "key": "legend-work-build-swatch",
+              "tone": "work-build-a"
+            },
+            {
+              "kind": "Text",
+              "key": "legend-work-build-name",
+              "text": "build",
+              "role": "label"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "Legend",
+      "key": "legend-lines",
+      "children": [
+        {
+          "kind": "Group",
+          "key": "legend-lines-link",
+          "place": {
+            "kind": "wrap"
+          },
+          "children": [
+            {
+              "kind": "Line",
+              "key": "legend-lines-link-line"
+            },
+            {
+              "kind": "Text",
+              "key": "legend-lines-link-name",
+              "text": "depends on",
+              "role": "label"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

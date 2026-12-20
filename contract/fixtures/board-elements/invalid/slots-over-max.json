@@ -1,0 +1,30 @@
+{
+  "schema": "board-elements/1",
+  "kind": "work-board",
+  "title": "A SlotBar holding more slots than its max",
+  "tabs": [
+    {
+      "kind": "Tab",
+      "key": "tab-one",
+      "text": "One",
+      "children": [
+        {
+          "kind": "SlotBar",
+          "key": "slots-reviews",
+          "max": 2,
+          "slots": [
+            {
+              "key": "slots-reviews-1"
+            },
+            {
+              "key": "slots-reviews-2"
+            },
+            {
+              "key": "slots-reviews-3"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

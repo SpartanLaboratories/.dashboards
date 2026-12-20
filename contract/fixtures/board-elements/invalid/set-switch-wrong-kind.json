@@ -1,0 +1,22 @@
+{
+  "schema": "board-elements/1",
+  "kind": "work-board",
+  "title": "A setSwitch of a Disclosure",
+  "header": [
+    {
+      "kind": "Button",
+      "key": "set-details",
+      "text": "Details",
+      "action": {
+        "kind": "setSwitch",
+        "target": "details",
+        "on": true
+      }
+    },
+    {
+      "kind": "Disclosure",
+      "key": "details",
+      "text": "Details"
+    }
+  ]
+}

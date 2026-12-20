@@ -1,0 +1,38 @@
+{
+  "schema": "board-elements/1",
+  "kind": "work-board",
+  "title": "A Tracer to a part in a field that a Card does not take",
+  "tabs": [
+    {
+      "kind": "Tab",
+      "key": "tab-one",
+      "text": "One",
+      "children": [
+        {
+          "kind": "Card",
+          "key": "card-tests",
+          "text": "Tests",
+          "parts": [
+            {
+              "key": "tests-passing",
+              "value": 27
+            }
+          ]
+        },
+        {
+          "kind": "Tile",
+          "key": "tile-tests",
+          "text": "Tests",
+          "figure": "27",
+          "marks": [
+            {
+              "kind": "Tracer",
+              "to": "tests-passing",
+              "text": "27"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

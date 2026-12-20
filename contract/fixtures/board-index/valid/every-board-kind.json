@@ -1,0 +1,65 @@
+{
+  "schema": "board-index/1",
+  "repositories": [
+    {
+      "owner": "example-owner",
+      "name": ".example-boards",
+      "boards": [
+        {
+          "kind": "plan-board",
+          "title": "Example plan",
+          "documents": [
+            {
+              "key": "example-owner/!.example-boards/docs/plans/1-example/plan.json",
+              "revision": "1111111111111111111111111111111111111111111111111111111111111111",
+              "file": "file:///home/example/.example-boards/docs/plans/1-example/plan.json"
+            }
+          ],
+          "html": "file:///home/example/.example-boards/docs/plans/1-example/dashboard.html",
+          "live": true
+        }
+      ]
+    },
+    {
+      "owner": "example-owner",
+      "name": "example-repo",
+      "boards": [
+        {
+          "kind": "work-board",
+          "title": "Example repository: work",
+          "documents": [
+            {
+              "key": "example-owner/example-repo/docs/plans/board.json",
+              "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "file": "file:///home/example/example-repo/docs/plans/board.json"
+            }
+          ],
+          "html": "file:///home/example/example-repo/docs/plans/index.html"
+        }
+      ]
+    },
+    {
+      "owner": "example-owner",
+      "name": "example-org",
+      "boards": [
+        {
+          "kind": "org-work-board",
+          "title": "Example organization: work",
+          "documents": [
+            {
+              "key": "example-owner/example-org/docs/plans/org-board.json",
+              "revision": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+              "file": "file:///home/example/example-org/docs/plans/org-board.json"
+            },
+            {
+              "key": "example-owner/example-org/docs/plans/org-issues.json",
+              "revision": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+              "file": "file:///home/example/example-org/docs/plans/org-issues.json"
+            }
+          ],
+          "html": "file:///home/example/example-org/docs/plans/org-board.html"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+[
+  {
+    "file": "minimal.json",
+    "about": "The least a document holds: schema, kind and title alone."
+  },
+  {
+    "file": "containers.json",
+    "about": "The containers: a header of a Chip and a Label; two Tabs; a Panel holding a Card with a Badge, a TextBoard, a CodeBlock, a Disclosure that starts open, a Group placed as a grid of three columns with a Box behind its children, holding Tiles (one holding a ShareBar), a Row of Cells and an Orbit of two tracks; a Panel holding a Group that leaves place out, a column, scrolls and holds a Cell with text; a footer Text."
+  },
+  {
+    "file": "labels-and-controls.json",
+    "about": "Labels and controls: a Group placed as a wrapping line of Text and a CodeLabel; Text in the default role and in the roles caption, code and title, and a Text holding a time; a Label, a Pill with its glyph, a Chip, a Tag, a DualStatePill, a Box with rounded corners and an Image; a Switch with what it shows off and on, and a Button that sets it."
+  },
+  {
+    "file": "bars-and-marks.json",
+    "about": "Bars and marks: a Bar, a ShareBar, a SlotBar with two outcomes of five, a StatBar, a StepBar of three steps (done, current, and one that leaves status out) and a Timeline; a Group placed as a canvas of 640 by 480 holding two Boxes at their places, one with a size, and a curved Line with a head at its end; every mark, each with a tone of its own: a Ring, a Pulse, a RingPulse, a FillPulse and a FullPulse, each on its own element, an Arrow from one Box to the other, and a Tracer from a Tile's figure to a Timeline's part; a SlotBar holding as many slots as its max and a StatBar at its total; two Legends, one of swatch Boxes, one of a short Line."
+  },
+  {
+    "file": "actions-and-selection.json",
+    "about": "Actions and selection: every action, a select of one key and of several (a day choosing its issues), showTab, toggle, setSwitch, openBoard, openLink and openFile; elements naming a subject; the inspector with two entries; elements in the planned state; tones of each family: a system slot, a status, the accent, a kind of work and a ramp step."
+  }
+]

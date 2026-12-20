@@ -1,0 +1,27 @@
+{
+  "schema": "board-elements/1",
+  "kind": "work-board",
+  "title": "A Tracer from a key that nothing carries",
+  "tabs": [
+    {
+      "kind": "Tab",
+      "key": "tab-one",
+      "text": "One",
+      "children": [
+        {
+          "kind": "Tile",
+          "key": "tile-time",
+          "text": "Time",
+          "figure": "3 h",
+          "marks": [
+            {
+              "kind": "Tracer",
+              "to": "timeline-build",
+              "text": "3 h"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

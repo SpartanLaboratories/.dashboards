@@ -3,11 +3,11 @@ window.dashboardLive&&window.dashboardLive("board",
 {
   "schema": "work-board/1",
   "repo": "SpartanLaboratories/.dashboards",
-  "generated": "2026-12-20T14:02:25Z",
+  "generated": "2026-12-20T22:56:02Z",
   "asOf": "2026-12-20",
   "tree": {
-    "ref": "feat/issue-4-repository-foundation",
-    "sha": "d1d9303"
+    "ref": "feat/issue-5-contract",
+    "sha": "a39f82f"
   },
   "links": {
     "repoBoard": "../dashboards/index.html"
@@ -26,7 +26,7 @@ window.dashboardLive&&window.dashboardLive("board",
       "name": "the contract",
       "slot": 2,
       "top": "the contract",
-      "status": "planned",
+      "status": "built",
       "board": null
     },
     {
@@ -60,23 +60,23 @@ window.dashboardLive&&window.dashboardLive("board",
       "branch": null,
       "system": null,
       "step": "implementation",
-      "detail": "0 of 10 units landed; #4 in progress; #5 up next.",
+      "detail": "1 of 10 units landed; #5 in progress; #6 up next.",
       "since": "2026-12-20T01:34:57Z",
-      "updated": "2026-12-20T01:34:57Z",
+      "updated": "2026-12-20T14:12:14Z",
       "qa": [],
       "qaMax": 3,
       "status": "building",
       "fixOf": null,
       "landed": null,
       "reconciliation": {
-        "state": "planned",
-        "landed": 0,
+        "state": "partial",
+        "landed": 1,
         "total": 10
       },
       "active": false,
       "chain": {
         "total": 10,
-        "landed": 0,
+        "landed": 1,
         "dropped": 0,
         "deferred": 0,
         "left": 0,
@@ -84,17 +84,17 @@ window.dashboardLive&&window.dashboardLive("board",
         "done": false,
         "current": [
           {
-            "issue": 4,
-            "slug": "repository-foundation",
+            "issue": 5,
+            "slug": "contract",
             "step": "document"
           }
         ],
         "next": {
-          "issue": 5,
-          "slug": "contract",
+          "issue": 6,
+          "slug": "js-elements",
           "blockedBy": [
             {
-              "issue": 4
+              "issue": 5
             }
           ]
         },
@@ -103,13 +103,13 @@ window.dashboardLive&&window.dashboardLive("board",
             "n": 1,
             "issue": 4,
             "name": "The repository and the JavaScript package",
-            "state": "current"
+            "state": "done"
           },
           {
             "n": 2,
             "issue": 5,
             "name": "The contract",
-            "state": "todo"
+            "state": "current"
           },
           {
             "n": 3,
@@ -169,24 +169,24 @@ window.dashboardLive&&window.dashboardLive("board",
     {
       "issue": 4,
       "title": "The repository and the JavaScript package",
-      "state": "OPEN",
+      "state": "CLOSED",
       "created": null,
       "parent": 1,
       "waitsOn": [],
       "blocks": [
         {
           "issue": 5,
-          "hold": "blocks"
+          "hold": "enables"
         }
       ],
       "board": "1-contract-and-dashboards-js/4-repository-foundation/dashboard.html",
       "folder": "1-contract-and-dashboards-js/4-repository-foundation/",
-      "branch": "feat/issue-4-repository-foundation",
+      "branch": null,
       "system": "dashboards",
-      "step": "document",
-      "detail": "The state boards are being built at the commit the change was completed in.",
-      "since": "2026-12-20T13:02:44Z",
-      "updated": "2026-12-20T13:51:50Z",
+      "step": "landed",
+      "detail": "The change is merged to main by pull request 37; its two checks passed on Linux and Windows.",
+      "since": "2026-12-20T14:08:54Z",
+      "updated": "2026-12-20T14:08:54Z",
       "qa": [
         {
           "pass": 1,
@@ -241,15 +241,20 @@ window.dashboardLive&&window.dashboardLive("board",
         }
       ],
       "qaMax": 3,
-      "status": "building",
+      "status": "landed",
       "fixOf": null,
-      "landed": null,
+      "landed": {
+        "pr": 37,
+        "merge": "0b137e82b51ca0d702c95865bc3556a45ab3e7c7",
+        "version": null,
+        "date": "2026-12-20"
+      },
       "reconciliation": {
         "state": "as-built",
         "landed": null,
         "total": null
       },
-      "active": true,
+      "active": false,
       "systemName": ".dashboards",
       "run": {
         "visits": [
@@ -360,9 +365,36 @@ window.dashboardLive&&window.dashboardLive("board",
             "from": "2026-12-20T12:37:44Z",
             "to": "2026-12-20T13:02:44Z",
             "ms": 1500000
+          },
+          {
+            "step": "document",
+            "label": "Document",
+            "family": "landing",
+            "shade": 0,
+            "from": "2026-12-20T13:02:44Z",
+            "to": "2026-12-20T14:05:49Z",
+            "ms": 3785000
+          },
+          {
+            "step": "landing",
+            "label": "Landing",
+            "family": "landing",
+            "shade": 50,
+            "from": "2026-12-20T14:05:49Z",
+            "to": "2026-12-20T14:06:01Z",
+            "ms": 12000
+          },
+          {
+            "step": "merge",
+            "label": "Merge",
+            "family": "landing",
+            "shade": 100,
+            "from": "2026-12-20T14:06:01Z",
+            "to": "2026-12-20T14:07:29Z",
+            "ms": 88000
           }
         ],
-        "activeMs": 13839000,
+        "activeMs": 17724000,
         "untimed": 1,
         "rows": 10,
         "asBuilt": {
@@ -406,7 +438,7 @@ window.dashboardLive&&window.dashboardLive("board",
           }
         ],
         "sized": "2026-12-20T01:34:57Z",
-        "merged": null
+        "merged": "2026-12-20T14:07:29Z"
       },
       "group": "1",
       "order": 1
@@ -420,7 +452,7 @@ window.dashboardLive&&window.dashboardLive("board",
       "waitsOn": [
         {
           "issue": 4,
-          "build": "blocking",
+          "build": "clear",
           "locality": "local-repository"
         }
       ],
@@ -430,26 +462,227 @@ window.dashboardLive&&window.dashboardLive("board",
           "hold": "blocks"
         }
       ],
-      "board": null,
-      "folder": null,
-      "branch": null,
+      "board": "1-contract-and-dashboards-js/5-contract/dashboard.html",
+      "folder": "1-contract-and-dashboards-js/5-contract/",
+      "branch": "feat/issue-5-contract",
       "system": "contract",
-      "step": null,
-      "detail": "Filed as #5; its run has not started.",
-      "qa": [],
-      "qaMax": null,
-      "status": "next",
-      "landed": null,
-      "reconciliation": null,
-      "active": false,
-      "next": true,
-      "blockedBy": [
+      "step": "document",
+      "detail": "The state boards are being brought up to date at the commit the change was completed in.",
+      "since": "2026-12-20T21:22:48Z",
+      "updated": "2026-12-20T22:45:36Z",
+      "qa": [
         {
-          "issue": 4
+          "pass": 1,
+          "verdict": "changes-requested",
+          "date": "2026-12-20",
+          "at": "2026-12-20T17:34:39Z",
+          "findings": {
+            "documentation": 0,
+            "test": 6,
+            "code": 1
+          },
+          "severity": {
+            "minor": 0,
+            "other": 7
+          },
+          "route": "re-plan-then-remediation",
+          "note": "Six test findings and one in the code: most single requirements of the three schemas, the patterns and half the branches of the rules beyond them could change with no case failing; the core was held as a short list of banned keywords; with a SpartanUI checkout beside the repository the kinds were never held to the pinned copy; two fields stood in no valid document; and the contract did not say which key a refusal of a key used twice names. The plan was revised first, and the fixes added the requirement lists, a closed list of keywords, an invalid document for each branch, the integration case for the checkout and the order of keys."
+        },
+        {
+          "pass": 2,
+          "verdict": "changes-requested",
+          "date": "2026-12-20",
+          "at": "2026-12-20T19:16:07Z",
+          "findings": {
+            "documentation": 0,
+            "test": 3,
+            "code": 3
+          },
+          "severity": {
+            "minor": 2,
+            "other": 4
+          },
+          "route": "re-plan-then-remediation",
+          "note": "Three test findings and three in the code: the form each field refers to, each default's value and which documents the folders must hold were held by no case; the contract did not say whether the rules reach what an element of a later kind holds; one invalid document's title named the opposite case; and the README's list of what two schemas agree on lacked the board kinds. The plan was revised first, and the fixes added those holds, the list of every folder's files with their SHA-256, the rule for a later kind's element, the title and the README's sentence."
+        },
+        {
+          "pass": 3,
+          "verdict": "changes-requested",
+          "date": "2026-12-20",
+          "at": "2026-12-20T21:20:11Z",
+          "findings": {
+            "documentation": 0,
+            "test": 0,
+            "code": 1
+          },
+          "severity": {
+            "minor": 1,
+            "other": 0
+          },
+          "route": "on-the-spot",
+          "note": "No test finding and one in the code: three rows of the plan's table of invalid documents named a Chip where the documents hold a Button. It was corrected on the spot in the plan; nothing under the contract or the package changed, and 58 cases pass with one skipped by design.",
+          "inPlace": "fixed"
         }
       ],
+      "qaMax": 3,
+      "status": "building",
+      "fixOf": null,
+      "landed": null,
+      "reconciliation": {
+        "state": "as-built",
+        "landed": null,
+        "total": null
+      },
+      "active": true,
       "systemName": "the contract",
-      "run": null,
+      "run": {
+        "visits": [
+          {
+            "step": "interview",
+            "label": "Interview",
+            "family": "planning",
+            "shade": 33,
+            "from": "2026-12-20T14:12:14Z",
+            "to": "2026-12-20T14:39:01Z",
+            "ms": 1607000
+          },
+          {
+            "step": "research",
+            "label": "Research",
+            "family": "planning",
+            "shade": 67,
+            "from": "2026-12-20T14:56:12Z",
+            "to": "2026-12-20T15:36:45Z",
+            "ms": 2433000
+          },
+          {
+            "step": "plan",
+            "label": "Plan",
+            "family": "planning",
+            "shade": 100,
+            "from": "2026-12-20T15:36:45Z",
+            "to": "2026-12-20T16:48:36Z",
+            "ms": 4311000
+          },
+          {
+            "step": "branch",
+            "label": "Branch",
+            "family": "build",
+            "shade": 0,
+            "from": "2026-12-20T16:48:36Z",
+            "to": "2026-12-20T16:49:04Z",
+            "ms": 28000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-12-20T16:49:04Z",
+            "to": "2026-12-20T17:10:44Z",
+            "ms": 1300000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 1",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-20T17:10:44Z",
+            "to": "2026-12-20T17:34:39Z",
+            "ms": 1435000
+          },
+          {
+            "step": "remediation",
+            "label": "Resolution",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-20T17:34:39Z",
+            "to": "2026-12-20T18:48:28Z",
+            "ms": 4429000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 2",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-20T18:48:28Z",
+            "to": "2026-12-20T19:16:07Z",
+            "ms": 1659000
+          },
+          {
+            "step": "remediation",
+            "label": "Resolution of Quality Review 2",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-20T19:16:07Z",
+            "to": "2026-12-20T20:38:43Z",
+            "ms": 4956000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 3",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-20T20:38:43Z",
+            "to": "2026-12-20T21:20:11Z",
+            "ms": 2488000
+          },
+          {
+            "step": "remediation",
+            "label": "Correction of Quality Review 3",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-20T21:20:11Z",
+            "to": "2026-12-20T21:22:48Z",
+            "ms": 157000
+          }
+        ],
+        "activeMs": 24803000,
+        "untimed": 1,
+        "rows": 8,
+        "asBuilt": {
+          "amended": 6,
+          "as-planned": 1,
+          "deviated": 1
+        },
+        "qa": [
+          {
+            "pass": 1,
+            "verdict": "changes-requested",
+            "at": "2026-12-20T17:34:39Z",
+            "findings": {
+              "documentation": 0,
+              "test": 6,
+              "code": 1
+            },
+            "route": "re-plan-then-remediation"
+          },
+          {
+            "pass": 2,
+            "verdict": "changes-requested",
+            "at": "2026-12-20T19:16:07Z",
+            "findings": {
+              "documentation": 0,
+              "test": 3,
+              "code": 3
+            },
+            "route": "re-plan-then-remediation"
+          },
+          {
+            "pass": 3,
+            "verdict": "changes-requested",
+            "at": "2026-12-20T21:20:11Z",
+            "findings": {
+              "documentation": 0,
+              "test": 0,
+              "code": 1
+            },
+            "route": "on-the-spot"
+          }
+        ],
+        "sized": "2026-12-20T14:12:14Z",
+        "merged": null
+      },
       "group": "1",
       "order": 2
     },
@@ -488,10 +721,16 @@ window.dashboardLive&&window.dashboardLive("board",
       "detail": "Filed as #6; its run has not started.",
       "qa": [],
       "qaMax": null,
-      "status": "not-started",
+      "status": "next",
       "landed": null,
       "reconciliation": null,
       "active": false,
+      "next": true,
+      "blockedBy": [
+        {
+          "issue": 5
+        }
+      ],
       "systemName": "dashboards-js",
       "run": null,
       "group": "1",
@@ -804,7 +1043,7 @@ window.dashboardLive&&window.dashboardLive("board",
         },
         {
           "issue": 5,
-          "title": null
+          "title": "The contract"
         },
         {
           "issue": 6,

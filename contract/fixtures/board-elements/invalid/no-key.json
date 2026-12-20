@@ -1,0 +1,11 @@
+{
+  "schema": "board-elements/1",
+  "kind": "work-board",
+  "title": "An element with no key",
+  "header": [
+    {
+      "kind": "Chip",
+      "text": "12 issues"
+    }
+  ]
+}

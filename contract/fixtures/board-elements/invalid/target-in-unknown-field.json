@@ -1,0 +1,28 @@
+{
+  "schema": "board-elements/1",
+  "kind": "work-board",
+  "title": "A toggle of a Disclosure in a field that a Text does not take",
+  "header": [
+    {
+      "kind": "Text",
+      "key": "note",
+      "text": "Made from the board's data.",
+      "children": [
+        {
+          "kind": "Disclosure",
+          "key": "note-details",
+          "text": "Details"
+        }
+      ]
+    },
+    {
+      "kind": "Button",
+      "key": "show-note",
+      "text": "Details",
+      "action": {
+        "kind": "toggle",
+        "target": "note-details"
+      }
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "schema": "board-elements/1",
+  "kind": "work-board",
+  "title": "A Text with neither text nor a time",
+  "footer": [
+    {
+      "kind": "Text",
+      "key": "updated-at"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "schema": "board-elements/1",
+  "kind": "work-board",
+  "title": "A Tab and then a Label in an inspector entry",
+  "inspector": [
+    {
+      "subject": "row:gating",
+      "children": [
+        {
+          "kind": "Tab",
+          "key": "tab-inner",
+          "text": "Inner"
+        },
+        {
+          "kind": "Label",
+          "key": "gating-label",
+          "text": "gating"
+        }
+      ]
+    }
+  ]
+}

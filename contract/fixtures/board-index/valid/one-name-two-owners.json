@@ -1,0 +1,41 @@
+{
+  "schema": "board-index/1",
+  "repositories": [
+    {
+      "owner": "example-owner",
+      "name": "example-repo",
+      "boards": [
+        {
+          "kind": "work-board",
+          "title": "Example repository: work",
+          "documents": [
+            {
+              "key": "example-owner/example-repo/docs/plans/board.json",
+              "revision": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+              "file": "file:///home/example/example-owner/example-repo/docs/plans/board.json"
+            }
+          ],
+          "html": "file:///home/example/example-owner/example-repo/docs/plans/index.html"
+        }
+      ]
+    },
+    {
+      "owner": "other-owner",
+      "name": "example-repo",
+      "boards": [
+        {
+          "kind": "work-board",
+          "title": "Example repository of another owner: work",
+          "documents": [
+            {
+              "key": "other-owner/example-repo/docs/plans/board.json",
+              "revision": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+              "file": "file:///home/example/other-owner/example-repo/docs/plans/board.json"
+            }
+          ],
+          "html": "file:///home/example/other-owner/example-repo/docs/plans/index.html"
+        }
+      ]
+    }
+  ]
+}

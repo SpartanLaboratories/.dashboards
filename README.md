@@ -10,7 +10,9 @@ is what every module is held to.
 ## Status
 
 Nothing is released. `dashboards-js` is at `0.1.0-SNAPSHOT` and holds no source yet: its test sets, its type check and
-its continuous integration exist. Modules 2 to 4 are planned, and each waits for something:
+its continuous integration exist. The contract's schemas, token sets and the documents every module is tested against
+are in [`contract/`](contract/README.md), with the tests that hold them. Modules 2 to 4 are planned, and each waits for
+something:
 
 - module 1 waits for nothing outside the repository;
 - modules 2 and 3 wait for the organization's build framework,
@@ -32,25 +34,28 @@ Only `dashboards-js/` exists. The other folders are named as the design plans th
 
 The package needs Node 22.12.0 or a later release. From `dashboards-js/`:
 
-- `npm test` runs every test set, with nothing installed;
+- `npm ci` installs the package's development dependencies from the lock file (the checker, the Node type
+  definitions and the JSON Schema validator the tests use), and comes first;
+- `npm test` then runs every test set;
 - `npm run test:<set>` runs one set: `gating`, `component`, `integration`, `deterministic`, `e2e` or `nonfunctional`;
-- `npm ci`, then `npm run typecheck`, runs the type check: TypeScript over the package's JSDoc.
+- `npm run typecheck` runs the type check: TypeScript over the package's JSDoc.
 
 [`CONTRIBUTING.md`](CONTRIBUTING.md#build-and-test-commands) has the commands as a table, and
 [the lock file's rules](CONTRIBUTING.md#the-lock-file).
 
 ## Continuous integration
 
-[`.github/workflows/ci.yml`](.github/workflows/ci.yml) runs the test sets on Linux and on Windows at Node 22.12.0, and
-the type check on Windows, on every push and pull request to `main`.
+[`.github/workflows/ci.yml`](.github/workflows/ci.yml) installs from the lock file and runs the test sets on Linux and
+on Windows at Node 22.12.0, and the type check on Windows, on every push and pull request to `main`.
 [`CONTRIBUTING.md`](CONTRIBUTING.md#continuous-integration) says what its checks are.
 
 ## Documentation
 
 - [`docs/plans/`](docs/README.md) holds each issue's planning documents, among them the repository's design,
   [`docs/plans/1-contract-and-dashboards-js/architecture.md`](docs/plans/1-contract-and-dashboards-js/architecture.md).
-- [`contract/`](contract/README.md) will hold the form of the documents the modules exchange or are held to, as data.
-  It is empty until the contract's own work.
+- [`contract/`](contract/README.md) holds the form of the documents the modules exchange or are held to, as data: the
+  JSON Schemas `board-elements/1`, `board-index/1` and `board-tokens/1`, the token sets and the palette, and the
+  documents every module is tested against.
 - State boards: [`docs/dashboards/`](docs/dashboards/index.html) shows the repository's systems as built at a named commit,
   with planned systems drawn dashed.
 - Work boards: [`docs/plans/`](docs/plans/index.html) holds the plans, one folder per issue, and the boards that show how

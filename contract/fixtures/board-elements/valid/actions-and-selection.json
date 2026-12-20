@@ -1,0 +1,188 @@
+{
+  "schema": "board-elements/1",
+  "kind": "plan-board",
+  "title": "Example plan: actions and selection",
+  "header": [
+    {
+      "kind": "Chip",
+      "key": "header-issue",
+      "tone": "system-3",
+      "subject": "example-owner/example-repo#12",
+      "action": {
+        "kind": "select",
+        "keys": [
+          "example-owner/example-repo#12"
+        ]
+      },
+      "text": "example-owner/example-repo#12"
+    }
+  ],
+  "tabs": [
+    {
+      "kind": "Tab",
+      "key": "tab-work",
+      "text": "Work",
+      "children": [
+        {
+          "kind": "Button",
+          "key": "day-button",
+          "subject": "day:2026-12-20",
+          "action": {
+            "kind": "select",
+            "keys": [
+              "example-owner/example-repo#12",
+              "example-owner/example-repo#13"
+            ]
+          },
+          "text": "20 December"
+        },
+        {
+          "kind": "Button",
+          "key": "show-notes",
+          "action": {
+            "kind": "showTab",
+            "target": "tab-notes"
+          },
+          "text": "Notes"
+        },
+        {
+          "kind": "Button",
+          "key": "toggle-details",
+          "action": {
+            "kind": "toggle",
+            "target": "details"
+          },
+          "text": "Details"
+        },
+        {
+          "kind": "Disclosure",
+          "key": "details",
+          "text": "Details",
+          "children": [
+            {
+              "kind": "Text",
+              "key": "details-text",
+              "state": "planned",
+              "text": "Not built yet."
+            }
+          ]
+        },
+        {
+          "kind": "Button",
+          "key": "set-scale",
+          "tone": "accent",
+          "action": {
+            "kind": "setSwitch",
+            "target": "scale",
+            "on": false
+          },
+          "text": "By week"
+        },
+        {
+          "kind": "Switch",
+          "key": "scale",
+          "text": "Show by day",
+          "on": true
+        },
+        {
+          "kind": "Button",
+          "key": "open-board",
+          "action": {
+            "kind": "openBoard",
+            "board": "example-owner/!.example-boards/docs/plans/1-example/plan.json"
+          },
+          "text": "The example plan"
+        },
+        {
+          "kind": "Button",
+          "key": "open-link",
+          "action": {
+            "kind": "openLink",
+            "href": "https://example.com/issues/12"
+          },
+          "text": "The issue"
+        },
+        {
+          "kind": "Button",
+          "key": "open-file",
+          "action": {
+            "kind": "openFile",
+            "path": "docs/plans/1-example/plan.md"
+          },
+          "text": "plan.md"
+        },
+        {
+          "kind": "Row",
+          "key": "row-gating",
+          "tone": "test-set-gating",
+          "state": "planned",
+          "subject": "row:gating",
+          "action": {
+            "kind": "select",
+            "keys": [
+              "row:gating"
+            ]
+          },
+          "text": "gating",
+          "children": [
+            {
+              "kind": "Cell",
+              "key": "row-gating-state",
+              "children": [
+                {
+                  "kind": "Pill",
+                  "key": "row-gating-pill",
+                  "tone": "good",
+                  "text": "passing",
+                  "glyph": "✓"
+                }
+              ]
+            },
+            {
+              "kind": "Cell",
+              "key": "row-gating-work",
+              "tone": "work-build-a",
+              "text": "build"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "Tab",
+      "key": "tab-notes",
+      "text": "Notes",
+      "children": [
+        {
+          "kind": "TextBoard",
+          "key": "notes-text",
+          "text": "No notes yet."
+        }
+      ]
+    }
+  ],
+  "inspector": [
+    {
+      "subject": "example-owner/example-repo#12",
+      "text": "example-owner/example-repo#12",
+      "children": [
+        {
+          "kind": "Text",
+          "key": "inspector-issue-text",
+          "text": "The example issue."
+        }
+      ]
+    },
+    {
+      "subject": "row:gating",
+      "text": "gating",
+      "children": [
+        {
+          "kind": "Text",
+          "key": "inspector-row-text",
+          "text": "The gating set's cases."
+        }
+      ]
+    }
+  ]
+}

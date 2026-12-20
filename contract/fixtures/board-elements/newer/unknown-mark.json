@@ -1,0 +1,17 @@
+{
+  "schema": "board-elements/1",
+  "kind": "work-board",
+  "title": "A later mark",
+  "header": [
+    {
+      "kind": "Chip",
+      "key": "header-fact",
+      "marks": [
+        {
+          "kind": "Halo"
+        }
+      ],
+      "text": "12 issues"
+    }
+  ]
+}

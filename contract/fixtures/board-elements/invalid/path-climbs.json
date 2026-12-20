@@ -1,0 +1,16 @@
+{
+  "schema": "board-elements/1",
+  "kind": "work-board",
+  "title": "A file's path that climbs out of the repository",
+  "header": [
+    {
+      "kind": "Button",
+      "key": "open-notes",
+      "text": "Notes",
+      "action": {
+        "kind": "openFile",
+        "path": "docs/../../notes.md"
+      }
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "schema": "board-elements/1",
+  "kind": "work-board",
+  "title": "A later value of a named field",
+  "tabs": [
+    {
+      "kind": "Tab",
+      "key": "tab-one",
+      "text": "One",
+      "children": [
+        {
+          "kind": "Box",
+          "key": "swatch",
+          "corners": "bevelled"
+        }
+      ]
+    }
+  ]
+}

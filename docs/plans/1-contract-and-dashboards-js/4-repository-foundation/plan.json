@@ -8,7 +8,7 @@
   "title": "The repository and the JavaScript package",
   "issueTitle": "The repository and the JavaScript package",
   "function": "The repository holds its licence, a README that is its title alone, and its systems design. This unit lays the root files (the README, `CHANGELOG.md` with its Unreleased section, `CONTRIBUTING.md` with the four version lines, `.gitignore`, `.gitattributes` and `.editorconfig`), the `dashboards-js` package, empty at `0.1.0-SNAPSHOT`, with one folder per named test set, its type check and its job in continuous integration, and `contract/` and `docs/` as empty folders with their READMEs, and it names the repository settings to apply. It is unit 1 of #1 and waits for nothing.",
-  "status": "building",
+  "status": "built",
   "sized": "2026-12-20T01:34:57Z",
   "parent": {
     "issue": 1,
@@ -21,7 +21,578 @@
     "sha": "3be708d",
     "date": "2026-12-19"
   },
-  "asBuilt": null,
+  "asBuilt": {
+    "sha": "0b137e82b51ca0d702c95865bc3556a45ab3e7c7",
+    "merge": "0b137e82b51ca0d702c95865bc3556a45ab3e7c7",
+    "pr": 37,
+    "date": "2026-12-20",
+    "at": "2026-12-20T14:07:29Z",
+    "commits": [
+      {
+        "sha": "5f49fb6",
+        "at": "2026-12-20T02:11:10Z",
+        "step": "research"
+      },
+      {
+        "sha": "7a5038b",
+        "at": "2026-12-20T02:22:54Z",
+        "step": "research"
+      },
+      {
+        "sha": "51b608b",
+        "at": "2026-12-20T02:45:27Z",
+        "step": "research"
+      }
+    ],
+    "footprint": {
+      "computed": {
+        "base": "3be708d",
+        "merge": "0b137e8",
+        "from": "git diff --numstat --no-renames"
+      },
+      "totals": {
+        "files": 41,
+        "add": 43984,
+        "del": 1,
+        "byKind": {
+          "code": {
+            "files": 9,
+            "add": 355,
+            "del": 0
+          },
+          "build": {
+            "files": 6,
+            "add": 596,
+            "del": 0
+          },
+          "documents": {
+            "files": 13,
+            "add": 6158,
+            "del": 1
+          },
+          "boards": {
+            "files": 13,
+            "add": 36875,
+            "del": 0
+          }
+        }
+      },
+      "tree": [
+        {
+          "path": "docs/",
+          "files": 22,
+          "add": 42764,
+          "del": 0,
+          "kinds": {
+            "documents": 5889,
+            "boards": 36875
+          },
+          "system": null,
+          "children": [
+            {
+              "path": "docs/plans/",
+              "files": 17,
+              "add": 39553,
+              "del": 0,
+              "kinds": {
+                "documents": 5876,
+                "boards": 33677
+              },
+              "system": null,
+              "children": [
+                {
+                  "path": "docs/plans/1-contract-and-dashboards-js/",
+                  "files": 14,
+                  "add": 35137,
+                  "del": 0,
+                  "kinds": {
+                    "documents": 5876,
+                    "boards": 29261
+                  },
+                  "system": null,
+                  "children": [
+                    {
+                      "path": "docs/plans/1-contract-and-dashboards-js/4-repository-foundation/",
+                      "files": 11,
+                      "add": 22059,
+                      "del": 0,
+                      "kinds": {
+                        "documents": 5876,
+                        "boards": 16183
+                      },
+                      "system": null
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "path": "docs/dashboards/",
+              "files": 4,
+              "add": 3198,
+              "del": 0,
+              "kinds": {
+                "boards": 3198
+              },
+              "system": null
+            }
+          ]
+        },
+        {
+          "path": "dashboards-js/",
+          "files": 11,
+          "add": 810,
+          "del": 0,
+          "kinds": {
+            "code": 355,
+            "build": 455
+          },
+          "system": "dashboards-js",
+          "children": [
+            {
+              "path": "dashboards-js/test/",
+              "files": 8,
+              "add": 333,
+              "del": 0,
+              "kinds": {
+                "code": 333
+              },
+              "system": "dashboards-js",
+              "children": [
+                {
+                  "path": "dashboards-js/test/gating/",
+                  "files": 3,
+                  "add": 333,
+                  "del": 0,
+                  "kinds": {
+                    "code": 333
+                  },
+                  "system": "dashboards-js"
+                },
+                {
+                  "path": "dashboards-js/test/component/",
+                  "files": 1,
+                  "add": 0,
+                  "del": 0,
+                  "kinds": {
+                    "code": 0
+                  },
+                  "system": "dashboards-js"
+                },
+                {
+                  "path": "dashboards-js/test/deterministic/",
+                  "files": 1,
+                  "add": 0,
+                  "del": 0,
+                  "kinds": {
+                    "code": 0
+                  },
+                  "system": "dashboards-js"
+                },
+                {
+                  "path": "dashboards-js/test/e2e/",
+                  "files": 1,
+                  "add": 0,
+                  "del": 0,
+                  "kinds": {
+                    "code": 0
+                  },
+                  "system": "dashboards-js"
+                },
+                {
+                  "path": "dashboards-js/test/integration/",
+                  "files": 1,
+                  "add": 0,
+                  "del": 0,
+                  "kinds": {
+                    "code": 0
+                  },
+                  "system": "dashboards-js"
+                },
+                {
+                  "path": "dashboards-js/test/nonfunctional/",
+                  "files": 1,
+                  "add": 0,
+                  "del": 0,
+                  "kinds": {
+                    "code": 0
+                  },
+                  "system": "dashboards-js"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "path": ".github/",
+          "files": 1,
+          "add": 79,
+          "del": 0,
+          "kinds": {
+            "build": 79
+          },
+          "system": null,
+          "children": [
+            {
+              "path": ".github/workflows/",
+              "files": 1,
+              "add": 79,
+              "del": 0,
+              "kinds": {
+                "build": 79
+              },
+              "system": null
+            }
+          ]
+        },
+        {
+          "path": "contract/",
+          "files": 1,
+          "add": 19,
+          "del": 0,
+          "kinds": {
+            "documents": 19
+          },
+          "system": null
+        }
+      ],
+      "largest": [
+        {
+          "path": "docs/plans/1-contract-and-dashboards-js/4-repository-foundation/dashboard.html",
+          "add": 9146,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-contract-and-dashboards-js/dashboard.html",
+          "add": 8111,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-contract-and-dashboards-js/4-repository-foundation/plan.js",
+          "add": 3520,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-contract-and-dashboards-js/4-repository-foundation/plan.json",
+          "add": 3517,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/index.html",
+          "add": 3047,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/index.html",
+          "add": 2727,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-contract-and-dashboards-js/plan.js",
+          "add": 2485,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-contract-and-dashboards-js/plan.json",
+          "add": 2482,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-contract-and-dashboards-js/4-repository-foundation/plan.md",
+          "add": 1248,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-contract-and-dashboards-js/4-repository-foundation/superseded/plan-2026-12-20-3.md",
+          "add": 1228,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-contract-and-dashboards-js/4-repository-foundation/superseded/plan-2026-12-20-2.md",
+          "add": 1167,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-contract-and-dashboards-js/4-repository-foundation/superseded/plan-2026-12-20.md",
+          "add": 1060,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/plans/board.js",
+          "add": 846,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/board.json",
+          "add": 843,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-contract-and-dashboards-js/4-repository-foundation/research/jsdoc-type-check.md",
+          "add": 530,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "dashboards-js/package-lock.json",
+          "add": 430,
+          "del": 0,
+          "bin": false,
+          "kind": "build",
+          "system": "dashboards-js"
+        },
+        {
+          "path": "docs/plans/1-contract-and-dashboards-js/4-repository-foundation/final-implementation.md",
+          "add": 304,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-contract-and-dashboards-js/4-repository-foundation/consequences.md",
+          "add": 176,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "CONTRIBUTING.md",
+          "add": 166,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-contract-and-dashboards-js/4-repository-foundation/research/README.md",
+          "add": 163,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "dashboards-js/test/gating/package.test.js",
+          "add": 147,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "dashboards-js"
+        },
+        {
+          "path": "dashboards-js/test/gating/tsconfig.test.js",
+          "add": 143,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "dashboards-js"
+        },
+        {
+          "path": ".github/workflows/ci.yml",
+          "add": 79,
+          "del": 0,
+          "bin": false,
+          "kind": "build",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/systems.json",
+          "add": 75,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/workspace.dsl",
+          "add": 68,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "README.md",
+          "add": 65,
+          "del": 1,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "dashboards-js/test/gating/package-lock.test.js",
+          "add": 43,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "dashboards-js"
+        },
+        {
+          "path": ".editorconfig",
+          "add": 25,
+          "del": 0,
+          "bin": false,
+          "kind": "build",
+          "system": null
+        },
+        {
+          "path": "dashboards-js/package.json",
+          "add": 25,
+          "del": 0,
+          "bin": false,
+          "kind": "build",
+          "system": "dashboards-js"
+        },
+        {
+          "path": "dashboards-js/tsconfig.json",
+          "add": 22,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "dashboards-js"
+        },
+        {
+          "path": ".gitattributes",
+          "add": 19,
+          "del": 0,
+          "bin": false,
+          "kind": "build",
+          "system": null
+        },
+        {
+          "path": "CHANGELOG.md",
+          "add": 19,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "contract/README.md",
+          "add": 19,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": ".gitignore",
+          "add": 18,
+          "del": 0,
+          "bin": false,
+          "kind": "build",
+          "system": null
+        },
+        {
+          "path": "docs/README.md",
+          "add": 13,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/state.json",
+          "add": 8,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "dashboards-js/test/component/.gitkeep",
+          "add": 0,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "dashboards-js"
+        },
+        {
+          "path": "dashboards-js/test/deterministic/.gitkeep",
+          "add": 0,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "dashboards-js"
+        },
+        {
+          "path": "dashboards-js/test/e2e/.gitkeep",
+          "add": 0,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "dashboards-js"
+        },
+        {
+          "path": "dashboards-js/test/integration/.gitkeep",
+          "add": 0,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "dashboards-js"
+        },
+        {
+          "path": "dashboards-js/test/nonfunctional/.gitkeep",
+          "add": 0,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "dashboards-js"
+        }
+      ],
+      "rest": {
+        "files": 0,
+        "add": 0,
+        "del": 0
+      }
+    }
+  },
   "systems": [
     {
       "slug": "dashboards",
@@ -49,10 +620,10 @@
     }
   ],
   "wip": {
-    "step": "document",
-    "since": "2026-12-20T13:02:44Z",
-    "updated": "2026-12-20T14:04:46Z",
-    "detail": "Document: 6 of 6 stages done; every stage done.",
+    "step": "landed",
+    "since": "2026-12-20T14:08:54Z",
+    "updated": "2026-12-20T14:08:54Z",
+    "detail": "The change is merged to main by pull request 37; its two checks passed on Linux and Windows.",
     "steps": [
       "sizing",
       "interview",
@@ -67,9 +638,7 @@
       "merge",
       "landed"
     ],
-    "current": [
-      "built"
-    ],
+    "current": [],
     "questions": [],
     "research": null,
     "interview": [],
@@ -337,9 +906,8 @@
     },
     "open": [],
     "event": {
-      "name": "document",
-      "at": "2026-12-20T14:04:46Z",
-      "note": "6 of 6 stages done"
+      "name": "landed",
+      "at": "2026-12-20T14:08:54Z"
     },
     "history": {
       "sizing": [
@@ -1012,6 +1580,98 @@
             }
           ]
         }
+      ],
+      "document": [
+        {
+          "since": "2026-12-20T13:02:44Z",
+          "ended": "2026-12-20T14:05:49Z",
+          "endedBy": "landing",
+          "to": "landing",
+          "event": {
+            "name": "document",
+            "at": "2026-12-20T14:04:46Z",
+            "note": "6 of 6 stages done"
+          },
+          "detail": "Document: 6 of 6 stages done; every stage done.",
+          "document": {
+            "tasks": [
+              {
+                "id": "documentation-review",
+                "name": "Documentation review",
+                "state": "done",
+                "started": "2026-12-20T13:02:44Z",
+                "finished": "2026-12-20T13:13:24Z",
+                "report": "The documentation check found ten places where a comment in the workflow, the editor settings or a gating test gives no reason or an inexact one. They are being corrected; no behaviour changes."
+              },
+              {
+                "id": "reconcile-documentation",
+                "name": "Reconcile the documentation",
+                "state": "done",
+                "started": "2026-12-20T13:13:24Z",
+                "finished": "2026-12-20T13:27:07Z",
+                "report": "The comments of the workflow, the root files and the gating tests now give each setting its reason, exactly; no behaviour changed, and the fifteen gating tests and the type check still pass. The plan is reconciled with the build next."
+              },
+              {
+                "id": "reconcile-plan",
+                "name": "Reconcile the plan and its consequences",
+                "state": "done",
+                "started": "2026-12-20T13:27:07Z",
+                "finished": "2026-12-20T13:49:38Z",
+                "report": "The record of the build and the consequences are reconciled with the tree: seven of the eight acceptance items are met, and the eighth, the two runs on Linux and Windows, is settled by the pull request. Each assumption has its outcome or the follow-up that confirms it, and no point is left open."
+              },
+              {
+                "id": "readme-changelog",
+                "name": "README and CHANGELOG",
+                "state": "done",
+                "started": "2026-12-20T13:49:38Z",
+                "finished": "2026-12-20T13:51:48Z",
+                "report": "The README and the CHANGELOG entry hold against the tree as built and needed no change; two sentences of CONTRIBUTING were made exact, on the ruleset and on one compiler check."
+              },
+              {
+                "id": "state-boards",
+                "name": "State boards",
+                "state": "done",
+                "started": "2026-12-20T13:51:50Z",
+                "finished": "2026-12-20T14:04:42Z"
+              },
+              {
+                "id": "document-landing",
+                "name": "Document commit",
+                "state": "done",
+                "started": "2026-12-20T14:04:42Z",
+                "finished": "2026-12-20T14:04:46Z"
+              }
+            ]
+          }
+        }
+      ],
+      "landing": [
+        {
+          "since": "2026-12-20T14:05:49Z",
+          "ended": "2026-12-20T14:06:01Z",
+          "endedBy": "merge",
+          "to": "merge",
+          "event": {
+            "name": "landing",
+            "at": "2026-12-20T14:05:49Z",
+            "note": "land accepted"
+          },
+          "detail": "The change and its documents are committed and pushed; the pull request is being opened."
+        }
+      ],
+      "merge": [
+        {
+          "since": "2026-12-20T14:06:01Z",
+          "ended": "2026-12-20T14:08:54Z",
+          "endedBy": "landed",
+          "to": "landed",
+          "event": {
+            "name": "merge",
+            "at": "2026-12-20T14:06:01Z",
+            "note": "merging PR #37"
+          },
+          "detail": "The pull request is open and its two checks are running."
+        }
       ]
     },
     "next": null,
@@ -1177,6 +1837,13 @@
       "date": "2026-12-20",
       "ref": "plan.md#design",
       "note": "the plan's own alternatives, from its design, its non-goals and the research on the type check"
+    },
+    {
+      "column": "built",
+      "label": "Merged",
+      "date": "2026-12-20",
+      "ref": "PR #37",
+      "note": "merged as 0b137e8"
     }
   ],
   "trail": [
@@ -1392,6 +2059,23 @@
       "date": "2026-12-20",
       "column": "built",
       "label": "Document: every stage done"
+    },
+    {
+      "date": "2026-12-20",
+      "column": "built",
+      "label": "Landing: the land accepted"
+    },
+    {
+      "date": "2026-12-20",
+      "column": "built",
+      "label": "Merge: merging it in PR #37",
+      "ref": "PR #37"
+    },
+    {
+      "date": "2026-12-20",
+      "column": "built",
+      "label": "Landed in PR #37, merge 0b137e8",
+      "ref": "PR #37"
     }
   ],
   "rows": [
@@ -1420,6 +2104,69 @@
           "link": "../architecture.md#11-decomposition"
         }
       ],
+      "verdict": {
+        "kind": "build",
+        "statements": [
+          {
+            "text": "The README is rewritten from its one-line title into the project's first account: its purpose, its status, the four modules, module 1's commands, continuous integration, the documentation, contributing and the licence.",
+            "ref": "plan.md#readmemd",
+            "excerpt": {
+              "ref": "plan.md#readmemd",
+              "heading": "`README.md`",
+              "paragraph": "Rewritten from its one line. It ends with a newline. Its sections, in order:",
+              "hash": "310d56287ea1"
+            }
+          },
+          {
+            "text": "It describes as existing only what exists: module 1's empty package, its test sets, its type check and its continuous integration.",
+            "ref": "plan.md#readmemd",
+            "excerpt": {
+              "ref": "plan.md#readmemd",
+              "heading": "`README.md`",
+              "paragraph": "Rewritten from its one line. It ends with a newline. Its sections, in order:",
+              "hash": "310d56287ea1"
+            }
+          },
+          {
+            "text": "It names modules 2 to 4 as planned, each with what it waits for.",
+            "ref": "plan.md#readmemd",
+            "excerpt": {
+              "ref": "plan.md#readmemd",
+              "heading": "`README.md`",
+              "paragraph": "Rewritten from its one line. It ends with a newline. Its sections, in order:",
+              "hash": "310d56287ea1"
+            }
+          },
+          {
+            "text": "It words the modules as the design's requirements do, with no name that `boards.md` does not hold yet.",
+            "ref": "plan.md#readmemd",
+            "excerpt": {
+              "ref": "plan.md#readmemd",
+              "heading": "`README.md`",
+              "paragraph": "Rewritten from its one line. It ends with a newline. Its sections, in order:",
+              "hash": "310d56287ea1"
+            }
+          }
+        ],
+        "defense": "Docs only. The README becomes the project's first account, as the organization's rule asks when a module and its commands arrive, and follows the build framework's README as the newest repository of the same form. It describes as existing only what the change builds and leaves every later module's part to that module's own unit.",
+        "steps": [
+          {
+            "id": "S5.readme",
+            "what": "Rewrite `README.md` from its one line into eight sections: the purpose, the status, the modules as planned, building and testing `dashboards-js`, continuous integration, the documentation, contributing and the licence.",
+            "files": [
+              "README.md"
+            ],
+            "check": "S6: the commit scan with every list and the word search find nothing; every link resolves",
+            "link": "plan.md#readmemd"
+          }
+        ],
+        "tests": [],
+        "risks": [
+          "A README that used a name `boards.md` does not hold yet would break the rule that `boards.md` gains it first: the file words around those names, and S6's word search checks it."
+        ],
+        "source": "plan.md, `README.md` and S5",
+        "link": "plan.md#readmemd"
+      },
       "asBuilt": {
         "state": "amended",
         "statements": [
@@ -1485,69 +2232,6 @@
         "commits": [
           "f29254f"
         ]
-      },
-      "verdict": {
-        "kind": "build",
-        "statements": [
-          {
-            "text": "The README is rewritten from its one-line title into the project's first account: its purpose, its status, the four modules, module 1's commands, continuous integration, the documentation, contributing and the licence.",
-            "ref": "plan.md#readmemd",
-            "excerpt": {
-              "ref": "plan.md#readmemd",
-              "heading": "`README.md`",
-              "paragraph": "Rewritten from its one line. It ends with a newline. Its sections, in order:",
-              "hash": "310d56287ea1"
-            }
-          },
-          {
-            "text": "It describes as existing only what exists: module 1's empty package, its test sets, its type check and its continuous integration.",
-            "ref": "plan.md#readmemd",
-            "excerpt": {
-              "ref": "plan.md#readmemd",
-              "heading": "`README.md`",
-              "paragraph": "Rewritten from its one line. It ends with a newline. Its sections, in order:",
-              "hash": "310d56287ea1"
-            }
-          },
-          {
-            "text": "It names modules 2 to 4 as planned, each with what it waits for.",
-            "ref": "plan.md#readmemd",
-            "excerpt": {
-              "ref": "plan.md#readmemd",
-              "heading": "`README.md`",
-              "paragraph": "Rewritten from its one line. It ends with a newline. Its sections, in order:",
-              "hash": "310d56287ea1"
-            }
-          },
-          {
-            "text": "It words the modules as the design's requirements do, with no name that `boards.md` does not hold yet.",
-            "ref": "plan.md#readmemd",
-            "excerpt": {
-              "ref": "plan.md#readmemd",
-              "heading": "`README.md`",
-              "paragraph": "Rewritten from its one line. It ends with a newline. Its sections, in order:",
-              "hash": "310d56287ea1"
-            }
-          }
-        ],
-        "defense": "Docs only. The README becomes the project's first account, as the organization's rule asks when a module and its commands arrive, and follows the build framework's README as the newest repository of the same form. It describes as existing only what the change builds and leaves every later module's part to that module's own unit.",
-        "steps": [
-          {
-            "id": "S5.readme",
-            "what": "Rewrite `README.md` from its one line into eight sections: the purpose, the status, the modules as planned, building and testing `dashboards-js`, continuous integration, the documentation, contributing and the licence.",
-            "files": [
-              "README.md"
-            ],
-            "check": "S6: the commit scan with every list and the word search find nothing; every link resolves",
-            "link": "plan.md#readmemd"
-          }
-        ],
-        "tests": [],
-        "risks": [
-          "A README that used a name `boards.md` does not hold yet would break the rule that `boards.md` gains it first: the file words around those names, and S6's word search checks it."
-        ],
-        "source": "plan.md, `README.md` and S5",
-        "link": "plan.md#readmemd"
       }
     },
     {
@@ -1576,53 +2260,6 @@
           "link": "../architecture.md#88-the-organizations-rules"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "statements": [
-          {
-            "text": "`CHANGELOG.md` was created in the Keep a Changelog 1.1.0 layout, its header linking the organization's versioning rule.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#what-was-built",
-            "excerpt": {
-              "ref": "final-implementation.md#what-was-built",
-              "heading": "What was built",
-              "paragraph": "Every file of File-by-file changes, with the settings, scripts, cases, messages and texts the plan gives, and with the line comments and links of Deviations. `LICENSE` and the design are unchanged.",
-              "hash": "27573691d296"
-            }
-          },
-          {
-            "text": "The unit's entry is the one bullet under `## [Unreleased]` and `### Added`.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#acceptance",
-            "excerpt": {
-              "ref": "final-implementation.md#acceptance",
-              "heading": "Acceptance",
-              "paragraph": "The eight items of Requirements, \"Acceptance\":",
-              "hash": "18c5a47e02f5"
-            }
-          },
-          {
-            "text": "Its header announces a module's own section at its release; none is used yet.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#what-was-built",
-            "excerpt": {
-              "ref": "final-implementation.md#what-was-built",
-              "heading": "What was built",
-              "paragraph": "Every file of File-by-file changes, with the settings, scripts, cases, messages and texts the plan gives, and with the line comments and links of Deviations. `LICENSE` and the design are unchanged.",
-              "hash": "27573691d296"
-            }
-          }
-        ],
-        "summary": null,
-        "changes": [],
-        "files": [
-          "CHANGELOG.md"
-        ],
-        "tests": "No test reads it; the commit scan found nothing.",
-        "commits": [
-          "f29254f"
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -1673,6 +2310,53 @@
         "risks": [],
         "source": "plan.md, `CHANGELOG.md` and S5",
         "link": "plan.md#changelogmd"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "statements": [
+          {
+            "text": "`CHANGELOG.md` was created in the Keep a Changelog 1.1.0 layout, its header linking the organization's versioning rule.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#what-was-built",
+            "excerpt": {
+              "ref": "final-implementation.md#what-was-built",
+              "heading": "What was built",
+              "paragraph": "Every file of File-by-file changes, with the settings, scripts, cases, messages and texts the plan gives, and with the line comments and links of Deviations. `LICENSE` and the design are unchanged.",
+              "hash": "27573691d296"
+            }
+          },
+          {
+            "text": "The unit's entry is the one bullet under `## [Unreleased]` and `### Added`.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#acceptance",
+            "excerpt": {
+              "ref": "final-implementation.md#acceptance",
+              "heading": "Acceptance",
+              "paragraph": "The eight items of Requirements, \"Acceptance\":",
+              "hash": "18c5a47e02f5"
+            }
+          },
+          {
+            "text": "Its header announces a module's own section at its release; none is used yet.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#what-was-built",
+            "excerpt": {
+              "ref": "final-implementation.md#what-was-built",
+              "heading": "What was built",
+              "paragraph": "Every file of File-by-file changes, with the settings, scripts, cases, messages and texts the plan gives, and with the line comments and links of Deviations. `LICENSE` and the design are unchanged.",
+              "hash": "27573691d296"
+            }
+          }
+        ],
+        "summary": null,
+        "changes": [],
+        "files": [
+          "CHANGELOG.md"
+        ],
+        "tests": "No test reads it; the commit scan found nothing.",
+        "commits": [
+          "f29254f"
+        ]
       }
     },
     {
@@ -1719,6 +2403,110 @@
           "wins": "If the parts of a module came to change at very different paces."
         }
       ],
+      "verdict": {
+        "kind": "build",
+        "statements": [
+          {
+            "text": "`CONTRIBUTING.md` links the organization's guide and adds only what is this repository's own, restating nothing of the guide.",
+            "ref": "plan.md#contributingmd",
+            "excerpt": {
+              "ref": "plan.md#contributingmd",
+              "heading": "`CONTRIBUTING.md`",
+              "paragraph": "Its first paragraph links the organization's guide (<https://github.com/SpartanLaboratories/.github/blob/main/CONTRIBUTING.md>: issues, branching, Conventional Commits, pull requests, merge commits, versioning and deployment environments) and says that this file adds what is specific to this repository. It restates nothing of the guide. Its sections, in order:",
+              "hash": "3a3803546d4e"
+            }
+          },
+          {
+            "text": "It names the four version lines and where each is set: `version` in `dashboards-js/package.json`; one value in the scripts of `dashboards-core` and `dashboards-desktop`; one value in the scripts of the four Compose projects; and `app-spartan-desktop`'s script.",
+            "ref": "plan.md#contributingmd",
+            "excerpt": {
+              "ref": "plan.md#contributingmd",
+              "heading": "`CONTRIBUTING.md`",
+              "paragraph": "Its first paragraph links the organization's guide (<https://github.com/SpartanLaboratories/.github/blob/main/CONTRIBUTING.md>: issues, branching, Conventional Commits, pull requests, merge commits, versioning and deployment environments) and says that this file adds what is specific to this repository. It restates nothing of the guide. Its sections, in order:",
+              "hash": "3a3803546d4e"
+            }
+          },
+          {
+            "text": "Each line stays at `0.1.0-SNAPSHOT` until its first release, as `0.1.0`.",
+            "ref": "plan.md#contributingmd",
+            "excerpt": {
+              "ref": "plan.md#contributingmd",
+              "heading": "`CONTRIBUTING.md`",
+              "paragraph": "Its first paragraph links the organization's guide (<https://github.com/SpartanLaboratories/.github/blob/main/CONTRIBUTING.md>: issues, branching, Conventional Commits, pull requests, merge commits, versioning and deployment environments) and says that this file adds what is specific to this repository. It restates nothing of the guide. Its sections, in order:",
+              "hash": "3a3803546d4e"
+            }
+          },
+          {
+            "text": "Each release is tagged `<artifactId>-<version>`, from `dashboards-js-<version>` to `app-spartan-desktop-<version>`.",
+            "ref": "plan.md#contributingmd",
+            "excerpt": {
+              "ref": "plan.md#contributingmd",
+              "heading": "`CONTRIBUTING.md`",
+              "paragraph": "Its first paragraph links the organization's guide (<https://github.com/SpartanLaboratories/.github/blob/main/CONTRIBUTING.md>: issues, branching, Conventional Commits, pull requests, merge commits, versioning and deployment environments) and says that this file adds what is specific to this repository. It restates nothing of the guide. Its sections, in order:",
+              "hash": "3a3803546d4e"
+            }
+          },
+          {
+            "text": "A fix to `dashboards-js` moves MinorChange and never takes a trailing letter.",
+            "ref": "plan.md#contributingmd",
+            "excerpt": {
+              "ref": "plan.md#contributingmd",
+              "heading": "`CONTRIBUTING.md`",
+              "paragraph": "Its first paragraph links the organization's guide (<https://github.com/SpartanLaboratories/.github/blob/main/CONTRIBUTING.md>: issues, branching, Conventional Commits, pull requests, merge commits, versioning and deployment environments) and says that this file adds what is specific to this repository. It restates nothing of the guide. Its sections, in order:",
+              "hash": "3a3803546d4e"
+            }
+          },
+          {
+            "text": "It gives module 1's coding rules, among them the JSDoc forms the checker no longer reads.",
+            "ref": "plan.md#contributingmd",
+            "excerpt": {
+              "ref": "plan.md#contributingmd",
+              "heading": "`CONTRIBUTING.md`",
+              "paragraph": "Its first paragraph links the organization's guide (<https://github.com/SpartanLaboratories/.github/blob/main/CONTRIBUTING.md>: issues, branching, Conventional Commits, pull requests, merge commits, versioning and deployment environments) and says that this file adds what is specific to this repository. It restates nothing of the guide. Its sections, in order:",
+              "hash": "3a3803546d4e"
+            }
+          },
+          {
+            "text": "It gives module 1's build and test commands.",
+            "ref": "plan.md#contributingmd",
+            "excerpt": {
+              "ref": "plan.md#contributingmd",
+              "heading": "`CONTRIBUTING.md`",
+              "paragraph": "Its first paragraph links the organization's guide (<https://github.com/SpartanLaboratories/.github/blob/main/CONTRIBUTING.md>: issues, branching, Conventional Commits, pull requests, merge commits, versioning and deployment environments) and says that this file adds what is specific to this repository. It restates nothing of the guide. Its sections, in order:",
+              "hash": "3a3803546d4e"
+            }
+          },
+          {
+            "text": "It gives the rules that keep the lock file whole: regenerated only from a tree with no `node_modules`, and never with optional dependencies left out.",
+            "ref": "plan.md#contributingmd",
+            "excerpt": {
+              "ref": "plan.md#contributingmd",
+              "heading": "`CONTRIBUTING.md`",
+              "paragraph": "Its first paragraph links the organization's guide (<https://github.com/SpartanLaboratories/.github/blob/main/CONTRIBUTING.md>: issues, branching, Conventional Commits, pull requests, merge commits, versioning and deployment environments) and says that this file adds what is specific to this repository. It restates nothing of the guide. Its sections, in order:",
+              "hash": "3a3803546d4e"
+            }
+          }
+        ],
+        "defense": "Docs only. `CONTRIBUTING.md` supplements the organization's guide with what is this repository's own and restates none of it: the layout, module 1's coding rules and commands, the lock file's rules, continuous integration, commit scopes, the four version lines and the settings. It is where the versioning rule asks a repository whose modules carry their own versions to say where each is set.",
+        "steps": [
+          {
+            "id": "S5.contributing",
+            "what": "Create `CONTRIBUTING.md` in eight sections, from the layout to the repository settings, linking the organization's guide first.",
+            "files": [
+              "CONTRIBUTING.md"
+            ],
+            "check": "S6: the commit scan with every list and the word search find nothing; every link resolves",
+            "link": "plan.md#contributingmd"
+          }
+        ],
+        "tests": [],
+        "risks": [
+          "A lock file regenerated over `node_modules` can lose the other systems' compilers with npm 10: the file's rules keep it from being written, and the gating test fails one that was.",
+          "A check renamed apart from the ruleset would leave every pull request waiting: the file says a run is renamed only together with the ruleset."
+        ],
+        "source": "plan.md, `CONTRIBUTING.md` and S5",
+        "link": "plan.md#contributingmd"
+      },
       "asBuilt": {
         "state": "amended",
         "statements": [
@@ -1839,110 +2627,6 @@
         "commits": [
           "f29254f"
         ]
-      },
-      "verdict": {
-        "kind": "build",
-        "statements": [
-          {
-            "text": "`CONTRIBUTING.md` links the organization's guide and adds only what is this repository's own, restating nothing of the guide.",
-            "ref": "plan.md#contributingmd",
-            "excerpt": {
-              "ref": "plan.md#contributingmd",
-              "heading": "`CONTRIBUTING.md`",
-              "paragraph": "Its first paragraph links the organization's guide (<https://github.com/SpartanLaboratories/.github/blob/main/CONTRIBUTING.md>: issues, branching, Conventional Commits, pull requests, merge commits, versioning and deployment environments) and says that this file adds what is specific to this repository. It restates nothing of the guide. Its sections, in order:",
-              "hash": "3a3803546d4e"
-            }
-          },
-          {
-            "text": "It names the four version lines and where each is set: `version` in `dashboards-js/package.json`; one value in the scripts of `dashboards-core` and `dashboards-desktop`; one value in the scripts of the four Compose projects; and `app-spartan-desktop`'s script.",
-            "ref": "plan.md#contributingmd",
-            "excerpt": {
-              "ref": "plan.md#contributingmd",
-              "heading": "`CONTRIBUTING.md`",
-              "paragraph": "Its first paragraph links the organization's guide (<https://github.com/SpartanLaboratories/.github/blob/main/CONTRIBUTING.md>: issues, branching, Conventional Commits, pull requests, merge commits, versioning and deployment environments) and says that this file adds what is specific to this repository. It restates nothing of the guide. Its sections, in order:",
-              "hash": "3a3803546d4e"
-            }
-          },
-          {
-            "text": "Each line stays at `0.1.0-SNAPSHOT` until its first release, as `0.1.0`.",
-            "ref": "plan.md#contributingmd",
-            "excerpt": {
-              "ref": "plan.md#contributingmd",
-              "heading": "`CONTRIBUTING.md`",
-              "paragraph": "Its first paragraph links the organization's guide (<https://github.com/SpartanLaboratories/.github/blob/main/CONTRIBUTING.md>: issues, branching, Conventional Commits, pull requests, merge commits, versioning and deployment environments) and says that this file adds what is specific to this repository. It restates nothing of the guide. Its sections, in order:",
-              "hash": "3a3803546d4e"
-            }
-          },
-          {
-            "text": "Each release is tagged `<artifactId>-<version>`, from `dashboards-js-<version>` to `app-spartan-desktop-<version>`.",
-            "ref": "plan.md#contributingmd",
-            "excerpt": {
-              "ref": "plan.md#contributingmd",
-              "heading": "`CONTRIBUTING.md`",
-              "paragraph": "Its first paragraph links the organization's guide (<https://github.com/SpartanLaboratories/.github/blob/main/CONTRIBUTING.md>: issues, branching, Conventional Commits, pull requests, merge commits, versioning and deployment environments) and says that this file adds what is specific to this repository. It restates nothing of the guide. Its sections, in order:",
-              "hash": "3a3803546d4e"
-            }
-          },
-          {
-            "text": "A fix to `dashboards-js` moves MinorChange and never takes a trailing letter.",
-            "ref": "plan.md#contributingmd",
-            "excerpt": {
-              "ref": "plan.md#contributingmd",
-              "heading": "`CONTRIBUTING.md`",
-              "paragraph": "Its first paragraph links the organization's guide (<https://github.com/SpartanLaboratories/.github/blob/main/CONTRIBUTING.md>: issues, branching, Conventional Commits, pull requests, merge commits, versioning and deployment environments) and says that this file adds what is specific to this repository. It restates nothing of the guide. Its sections, in order:",
-              "hash": "3a3803546d4e"
-            }
-          },
-          {
-            "text": "It gives module 1's coding rules, among them the JSDoc forms the checker no longer reads.",
-            "ref": "plan.md#contributingmd",
-            "excerpt": {
-              "ref": "plan.md#contributingmd",
-              "heading": "`CONTRIBUTING.md`",
-              "paragraph": "Its first paragraph links the organization's guide (<https://github.com/SpartanLaboratories/.github/blob/main/CONTRIBUTING.md>: issues, branching, Conventional Commits, pull requests, merge commits, versioning and deployment environments) and says that this file adds what is specific to this repository. It restates nothing of the guide. Its sections, in order:",
-              "hash": "3a3803546d4e"
-            }
-          },
-          {
-            "text": "It gives module 1's build and test commands.",
-            "ref": "plan.md#contributingmd",
-            "excerpt": {
-              "ref": "plan.md#contributingmd",
-              "heading": "`CONTRIBUTING.md`",
-              "paragraph": "Its first paragraph links the organization's guide (<https://github.com/SpartanLaboratories/.github/blob/main/CONTRIBUTING.md>: issues, branching, Conventional Commits, pull requests, merge commits, versioning and deployment environments) and says that this file adds what is specific to this repository. It restates nothing of the guide. Its sections, in order:",
-              "hash": "3a3803546d4e"
-            }
-          },
-          {
-            "text": "It gives the rules that keep the lock file whole: regenerated only from a tree with no `node_modules`, and never with optional dependencies left out.",
-            "ref": "plan.md#contributingmd",
-            "excerpt": {
-              "ref": "plan.md#contributingmd",
-              "heading": "`CONTRIBUTING.md`",
-              "paragraph": "Its first paragraph links the organization's guide (<https://github.com/SpartanLaboratories/.github/blob/main/CONTRIBUTING.md>: issues, branching, Conventional Commits, pull requests, merge commits, versioning and deployment environments) and says that this file adds what is specific to this repository. It restates nothing of the guide. Its sections, in order:",
-              "hash": "3a3803546d4e"
-            }
-          }
-        ],
-        "defense": "Docs only. `CONTRIBUTING.md` supplements the organization's guide with what is this repository's own and restates none of it: the layout, module 1's coding rules and commands, the lock file's rules, continuous integration, commit scopes, the four version lines and the settings. It is where the versioning rule asks a repository whose modules carry their own versions to say where each is set.",
-        "steps": [
-          {
-            "id": "S5.contributing",
-            "what": "Create `CONTRIBUTING.md` in eight sections, from the layout to the repository settings, linking the organization's guide first.",
-            "files": [
-              "CONTRIBUTING.md"
-            ],
-            "check": "S6: the commit scan with every list and the word search find nothing; every link resolves",
-            "link": "plan.md#contributingmd"
-          }
-        ],
-        "tests": [],
-        "risks": [
-          "A lock file regenerated over `node_modules` can lose the other systems' compilers with npm 10: the file's rules keep it from being written, and the gating test fails one that was.",
-          "A check renamed apart from the ruleset would leave every pull request waiting: the file says a run is renamed only together with the ruleset."
-        ],
-        "source": "plan.md, `CONTRIBUTING.md` and S5",
-        "link": "plan.md#contributingmd"
       }
     },
     {
@@ -1978,79 +2662,6 @@
           "link": "plan.md#the-root-files"
         }
       ],
-      "asBuilt": {
-        "state": "amended",
-        "statements": [
-          {
-            "text": "`.gitattributes` gives every text file LF on every system, Windows command scripts CRLF in a checkout, and marks jars, images and fonts binary; its comment says where each line ending is.",
-            "state": "amended",
-            "ref": "final-implementation.md#d1-gitattributes-where-the-windows-command-scripts-have-crlf",
-            "excerpt": {
-              "ref": "final-implementation.md#d1-gitattributes-where-the-windows-command-scripts-have-crlf",
-              "heading": "D1. `.gitattributes`: where the Windows command scripts have CRLF",
-              "paragraph": "Departs from: The root files, the exact text of `.gitattributes`, whose third line is \"# Windows command scripts keep CRLF; the Gradle wrapper's shell script keeps LF.\" · As built: \"# Windows command scripts are stored with LF in the repository too, and every checkout gets them with CRLF; the\" / \"# Gradle wrapper's shell script has LF in both.\" Every attribute is the plan's. · Why: `text eol=crlf` stores a file with LF, as for every text file, and writes CRLF only in a checkout, so \"keep CRLF\" would say that the repository holds them with CRLF. `gradlew text eol=lf` has LF in both. · Based …",
-              "hash": "188078533fc8"
-            }
-          },
-          {
-            "text": "`.gitignore` ignores `node_modules/`, npm's debug logs and the systems' and editors' own files.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#what-was-built",
-            "excerpt": {
-              "ref": "final-implementation.md#what-was-built",
-              "heading": "What was built",
-              "paragraph": "Every file of File-by-file changes, with the settings, scripts, cases, messages and texts the plan gives, and with the line comments and links of Deviations. `LICENSE` and the design are unchanged.",
-              "hash": "27573691d296"
-            }
-          },
-          {
-            "text": "`.gitignore` ignores no `bin/`, `build/` or `out/`; its closing comment says the change that adds the Gradle build adds its lines here, none catching `dashboards-js/bin/`, and no test reads the file.",
-            "state": "amended",
-            "ref": "final-implementation.md#d2-gitignore-the-closing-comment-names-the-change-that-adds-the-gradle-build",
-            "excerpt": {
-              "ref": "final-implementation.md#d2-gitignore-the-closing-comment-names-the-change-that-adds-the-gradle-build",
-              "heading": "D2. `.gitignore`: the closing comment names the change that adds the Gradle build",
-              "paragraph": "Departs from: The root files, the exact text of `.gitignore`, whose closing comment's second sentence is \"The Gradle build adds its own outputs, by lines that do not catch dashboards-js/bin/.\" · As built: \"The change that adds the Gradle build adds the lines for its outputs here, written so that none catches dashboards-js/bin/.\" The first sentence and every pattern are the plan's. · Why: the tree has no Gradle build, and Gradle writes no line of the file: the sentence states what the change that brings the build does to the file, where that change makes it. · Based on: the seam with the …",
-              "hash": "aa3ade2901d5"
-            }
-          },
-          {
-            "text": "`.editorconfig` has every setting of the plan, with a comment on each of its two exceptions, JSON's long lines and Markdown's trailing spaces.",
-            "state": "amended",
-            "ref": "final-implementation.md#d3-editorconfig-its-two-exceptions-carry-their-reasons",
-            "excerpt": {
-              "ref": "final-implementation.md#d3-editorconfig-its-two-exceptions-carry-their-reasons",
-              "heading": "D3. `.editorconfig`: its two exceptions carry their reasons",
-              "paragraph": "Departs from: The root files, the exact text of `.editorconfig`, which has no comment, and Documentation impact, level 1: \"`.editorconfig` has none\". · As built: above `[*.json]`, \"# JSON cannot break a string across lines, and npm writes its files itself: the manifest's test script and the lock\" / \"# file's package addresses run past the limit.\"; above `[*.md]`, \"# Markdown keeps trailing white space: two spaces at the end of a line are a hard line break.\" Every setting is the plan's. · Why: each of the two sections sets aside a rule the file states for every file, the 120 columns and the …",
-              "hash": "cbdd1f6f88ba"
-            }
-          }
-        ],
-        "summary": null,
-        "changes": [
-          {
-            "what": "No test reads `.gitignore` or `.gitattributes`: their comments state their rules, recorded as a known gap.",
-            "why": "The first review asked for a test of the two files; module 1's tests hold only the package's own files, which the Gradle build does not share.",
-            "when": "Resolution of Quality Review 1",
-            "ref": "bc10402"
-          },
-          {
-            "what": "The three files' comments: where Windows command scripts have CRLF, which change adds the Gradle build's lines, and why JSON and Markdown are exceptions.",
-            "why": "Each comment states its rule exactly where a reader meets the setting; no setting changed.",
-            "when": "Document step: reconciling the documentation",
-            "link": "final-implementation.md#d1-gitattributes-where-the-windows-command-scripts-have-crlf"
-          }
-        ],
-        "files": [
-          ".gitattributes",
-          ".gitignore",
-          ".editorconfig"
-        ],
-        "tests": "No test reads them; a known gap in the consequences.",
-        "commits": [
-          "bc10402"
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -2130,6 +2741,79 @@
         ],
         "source": "plan.md, The root files and S1",
         "link": "plan.md#s1--the-root-files"
+      },
+      "asBuilt": {
+        "state": "amended",
+        "statements": [
+          {
+            "text": "`.gitattributes` gives every text file LF on every system, Windows command scripts CRLF in a checkout, and marks jars, images and fonts binary; its comment says where each line ending is.",
+            "state": "amended",
+            "ref": "final-implementation.md#d1-gitattributes-where-the-windows-command-scripts-have-crlf",
+            "excerpt": {
+              "ref": "final-implementation.md#d1-gitattributes-where-the-windows-command-scripts-have-crlf",
+              "heading": "D1. `.gitattributes`: where the Windows command scripts have CRLF",
+              "paragraph": "Departs from: The root files, the exact text of `.gitattributes`, whose third line is \"# Windows command scripts keep CRLF; the Gradle wrapper's shell script keeps LF.\" · As built: \"# Windows command scripts are stored with LF in the repository too, and every checkout gets them with CRLF; the\" / \"# Gradle wrapper's shell script has LF in both.\" Every attribute is the plan's. · Why: `text eol=crlf` stores a file with LF, as for every text file, and writes CRLF only in a checkout, so \"keep CRLF\" would say that the repository holds them with CRLF. `gradlew text eol=lf` has LF in both. · Based …",
+              "hash": "188078533fc8"
+            }
+          },
+          {
+            "text": "`.gitignore` ignores `node_modules/`, npm's debug logs and the systems' and editors' own files.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#what-was-built",
+            "excerpt": {
+              "ref": "final-implementation.md#what-was-built",
+              "heading": "What was built",
+              "paragraph": "Every file of File-by-file changes, with the settings, scripts, cases, messages and texts the plan gives, and with the line comments and links of Deviations. `LICENSE` and the design are unchanged.",
+              "hash": "27573691d296"
+            }
+          },
+          {
+            "text": "`.gitignore` ignores no `bin/`, `build/` or `out/`; its closing comment says the change that adds the Gradle build adds its lines here, none catching `dashboards-js/bin/`, and no test reads the file.",
+            "state": "amended",
+            "ref": "final-implementation.md#d2-gitignore-the-closing-comment-names-the-change-that-adds-the-gradle-build",
+            "excerpt": {
+              "ref": "final-implementation.md#d2-gitignore-the-closing-comment-names-the-change-that-adds-the-gradle-build",
+              "heading": "D2. `.gitignore`: the closing comment names the change that adds the Gradle build",
+              "paragraph": "Departs from: The root files, the exact text of `.gitignore`, whose closing comment's second sentence is \"The Gradle build adds its own outputs, by lines that do not catch dashboards-js/bin/.\" · As built: \"The change that adds the Gradle build adds the lines for its outputs here, written so that none catches dashboards-js/bin/.\" The first sentence and every pattern are the plan's. · Why: the tree has no Gradle build, and Gradle writes no line of the file: the sentence states what the change that brings the build does to the file, where that change makes it. · Based on: the seam with the …",
+              "hash": "aa3ade2901d5"
+            }
+          },
+          {
+            "text": "`.editorconfig` has every setting of the plan, with a comment on each of its two exceptions, JSON's long lines and Markdown's trailing spaces.",
+            "state": "amended",
+            "ref": "final-implementation.md#d3-editorconfig-its-two-exceptions-carry-their-reasons",
+            "excerpt": {
+              "ref": "final-implementation.md#d3-editorconfig-its-two-exceptions-carry-their-reasons",
+              "heading": "D3. `.editorconfig`: its two exceptions carry their reasons",
+              "paragraph": "Departs from: The root files, the exact text of `.editorconfig`, which has no comment, and Documentation impact, level 1: \"`.editorconfig` has none\". · As built: above `[*.json]`, \"# JSON cannot break a string across lines, and npm writes its files itself: the manifest's test script and the lock\" / \"# file's package addresses run past the limit.\"; above `[*.md]`, \"# Markdown keeps trailing white space: two spaces at the end of a line are a hard line break.\" Every setting is the plan's. · Why: each of the two sections sets aside a rule the file states for every file, the 120 columns and the …",
+              "hash": "cbdd1f6f88ba"
+            }
+          }
+        ],
+        "summary": null,
+        "changes": [
+          {
+            "what": "No test reads `.gitignore` or `.gitattributes`: their comments state their rules, recorded as a known gap.",
+            "why": "The first review asked for a test of the two files; module 1's tests hold only the package's own files, which the Gradle build does not share.",
+            "when": "Resolution of Quality Review 1",
+            "ref": "bc10402"
+          },
+          {
+            "what": "The three files' comments: where Windows command scripts have CRLF, which change adds the Gradle build's lines, and why JSON and Markdown are exceptions.",
+            "why": "Each comment states its rule exactly where a reader meets the setting; no setting changed.",
+            "when": "Document step: reconciling the documentation",
+            "link": "final-implementation.md#d1-gitattributes-where-the-windows-command-scripts-have-crlf"
+          }
+        ],
+        "files": [
+          ".gitattributes",
+          ".gitignore",
+          ".editorconfig"
+        ],
+        "tests": "No test reads them; a known gap in the consequences.",
+        "commits": [
+          "bc10402"
+        ]
       }
     },
     {
@@ -2166,65 +2850,6 @@
           "link": "plan.md#non-goals"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "statements": [
-          {
-            "text": "`dashboards-js/package.json` names the private package `@spartanlaboratories/dashboards` at `0.1.0-SNAPSHOT`, field for field as planned.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#what-was-built",
-            "excerpt": {
-              "ref": "final-implementation.md#what-was-built",
-              "heading": "What was built",
-              "paragraph": "Every file of File-by-file changes, with the settings, scripts, cases, messages and texts the plan gives, and with the line comments and links of Deviations. `LICENSE` and the design are unchanged.",
-              "hash": "27573691d296"
-            }
-          },
-          {
-            "text": "It is ES modules, with `engines.node` `>=22.12.0`.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#what-was-built",
-            "excerpt": {
-              "ref": "final-implementation.md#what-was-built",
-              "heading": "What was built",
-              "paragraph": "Every file of File-by-file changes, with the settings, scripts, cases, messages and texts the plan gives, and with the line comments and links of Deviations. `LICENSE` and the design are unchanged.",
-              "hash": "27573691d296"
-            }
-          },
-          {
-            "text": "It has no dependency at run time; its two development dependencies are pinned exactly.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#what-was-built",
-            "excerpt": {
-              "ref": "final-implementation.md#what-was-built",
-              "heading": "What was built",
-              "paragraph": "Every file of File-by-file changes, with the settings, scripts, cases, messages and texts the plan gives, and with the line comments and links of Deviations. `LICENSE` and the design are unchanged.",
-              "hash": "27573691d296"
-            }
-          },
-          {
-            "text": "It holds no source file, and no `main`, `exports` or `bin` field.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#what-was-built",
-            "excerpt": {
-              "ref": "final-implementation.md#what-was-built",
-              "heading": "What was built",
-              "paragraph": "Every file of File-by-file changes, with the settings, scripts, cases, messages and texts the plan gives, and with the line comments and links of Deviations. `LICENSE` and the design are unchanged.",
-              "hash": "27573691d296"
-            }
-          }
-        ],
-        "summary": null,
-        "changes": [],
-        "files": [
-          "dashboards-js/package.json",
-          "dashboards-js/package-lock.json"
-        ],
-        "tests": "gating: `package.test.js`, nine cases.",
-        "commits": [
-          "2f24e38"
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -2299,6 +2924,65 @@
         ],
         "source": "plan.md, The package's manifest, S2 and S3",
         "link": "plan.md#the-packages-manifest"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "statements": [
+          {
+            "text": "`dashboards-js/package.json` names the private package `@spartanlaboratories/dashboards` at `0.1.0-SNAPSHOT`, field for field as planned.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#what-was-built",
+            "excerpt": {
+              "ref": "final-implementation.md#what-was-built",
+              "heading": "What was built",
+              "paragraph": "Every file of File-by-file changes, with the settings, scripts, cases, messages and texts the plan gives, and with the line comments and links of Deviations. `LICENSE` and the design are unchanged.",
+              "hash": "27573691d296"
+            }
+          },
+          {
+            "text": "It is ES modules, with `engines.node` `>=22.12.0`.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#what-was-built",
+            "excerpt": {
+              "ref": "final-implementation.md#what-was-built",
+              "heading": "What was built",
+              "paragraph": "Every file of File-by-file changes, with the settings, scripts, cases, messages and texts the plan gives, and with the line comments and links of Deviations. `LICENSE` and the design are unchanged.",
+              "hash": "27573691d296"
+            }
+          },
+          {
+            "text": "It has no dependency at run time; its two development dependencies are pinned exactly.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#what-was-built",
+            "excerpt": {
+              "ref": "final-implementation.md#what-was-built",
+              "heading": "What was built",
+              "paragraph": "Every file of File-by-file changes, with the settings, scripts, cases, messages and texts the plan gives, and with the line comments and links of Deviations. `LICENSE` and the design are unchanged.",
+              "hash": "27573691d296"
+            }
+          },
+          {
+            "text": "It holds no source file, and no `main`, `exports` or `bin` field.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#what-was-built",
+            "excerpt": {
+              "ref": "final-implementation.md#what-was-built",
+              "heading": "What was built",
+              "paragraph": "Every file of File-by-file changes, with the settings, scripts, cases, messages and texts the plan gives, and with the line comments and links of Deviations. `LICENSE` and the design are unchanged.",
+              "hash": "27573691d296"
+            }
+          }
+        ],
+        "summary": null,
+        "changes": [],
+        "files": [
+          "dashboards-js/package.json",
+          "dashboards-js/package-lock.json"
+        ],
+        "tests": "gating: `package.test.js`, nine cases.",
+        "commits": [
+          "2f24e38"
+        ]
       }
     },
     {
@@ -2343,80 +3027,6 @@
           "link": "plan.md#design"
         }
       ],
-      "asBuilt": {
-        "state": "deviated",
-        "statements": [
-          {
-            "text": "Six set folders sit under `dashboards-js/test/`, the five without a test each holding a `.gitkeep` alone.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#what-was-built",
-            "excerpt": {
-              "ref": "final-implementation.md#what-was-built",
-              "heading": "What was built",
-              "paragraph": "Every file of File-by-file changes, with the settings, scripts, cases, messages and texts the plan gives, and with the line comments and links of Deviations. `LICENSE` and the design are unchanged.",
-              "hash": "27573691d296"
-            }
-          },
-          {
-            "text": "`npm test` and each `npm run test:<set>` run through a quoted glob with nothing installed, and pass: fifteen gating cases, none in the other five sets.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#measurements",
-            "excerpt": {
-              "ref": "final-implementation.md#measurements",
-              "heading": "Measurements",
-              "paragraph": "",
-              "hash": "34503040ff47"
-            }
-          },
-          {
-            "text": "The gating set holds three test files, not one: `package.test.js` the manifest, the exact pins and each set's binding to its folder and script; `package-lock.test.js` the lock file; and `tsconfig.test.js` the type check's configuration.",
-            "state": "deviated",
-            "ref": "final-implementation.md#what-was-built",
-            "excerpt": {
-              "ref": "final-implementation.md#what-was-built",
-              "heading": "What was built",
-              "paragraph": "Every file of File-by-file changes, with the settings, scripts, cases, messages and texts the plan gives, and with the line comments and links of Deviations. `LICENSE` and the design are unchanged.",
-              "hash": "27573691d296"
-            }
-          }
-        ],
-        "summary": null,
-        "changes": [
-          {
-            "what": "The gating set split into one test file per file under test: the lock file's suite moved to `package-lock.test.js`, `tsconfig.test.js` added, and a case binding each set to its folder and script added to `package.test.js`.",
-            "why": "The first review found two suites in one file, no case on the set scripts and nothing holding the type check's settings.",
-            "when": "Resolution of Quality Review 1",
-            "ref": "5a8a0f5"
-          },
-          {
-            "what": "Module 1's test sets read none of the repository's own files: the workflow, `.gitignore` and `.gitattributes` have no test.",
-            "why": "The first review asked for tests of them; they are shared with the Gradle build, and the plan records them as known gaps instead.",
-            "when": "Resolution of Quality Review 1",
-            "ref": "5a8a0f5"
-          },
-          {
-            "what": "Comments in `package.test.js` and `package-lock.test.js` give their reasons: the layout of `test/`, npm's second spelling of a field, the quoted globs and why versions compare exactly.",
-            "why": "The documentation check found a comment with no reason or an inexact one; no case changed.",
-            "when": "Document step: reconciling the documentation",
-            "link": "final-implementation.md#d4-packagetestjs-its-opening-comment-names-the-layout-of-test-and-two-comments-give-reasons"
-          }
-        ],
-        "files": [
-          "dashboards-js/test/gating/package.test.js",
-          "dashboards-js/test/gating/package-lock.test.js",
-          "dashboards-js/test/gating/tsconfig.test.js",
-          "dashboards-js/test/component/.gitkeep",
-          "dashboards-js/test/integration/.gitkeep",
-          "dashboards-js/test/deterministic/.gitkeep",
-          "dashboards-js/test/e2e/.gitkeep",
-          "dashboards-js/test/nonfunctional/.gitkeep"
-        ],
-        "tests": "gating: three files, fifteen cases (9 + 1 + 5), each seen failing once; the other five sets hold none.",
-        "commits": [
-          "2f24e38",
-          "5a8a0f5"
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -2493,6 +3103,80 @@
         ],
         "source": "plan.md, The test sets and S2",
         "link": "plan.md#the-test-sets"
+      },
+      "asBuilt": {
+        "state": "deviated",
+        "statements": [
+          {
+            "text": "Six set folders sit under `dashboards-js/test/`, the five without a test each holding a `.gitkeep` alone.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#what-was-built",
+            "excerpt": {
+              "ref": "final-implementation.md#what-was-built",
+              "heading": "What was built",
+              "paragraph": "Every file of File-by-file changes, with the settings, scripts, cases, messages and texts the plan gives, and with the line comments and links of Deviations. `LICENSE` and the design are unchanged.",
+              "hash": "27573691d296"
+            }
+          },
+          {
+            "text": "`npm test` and each `npm run test:<set>` run through a quoted glob with nothing installed, and pass: fifteen gating cases, none in the other five sets.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#measurements",
+            "excerpt": {
+              "ref": "final-implementation.md#measurements",
+              "heading": "Measurements",
+              "paragraph": "",
+              "hash": "34503040ff47"
+            }
+          },
+          {
+            "text": "The gating set holds three test files, not one: `package.test.js` the manifest, the exact pins and each set's binding to its folder and script; `package-lock.test.js` the lock file; and `tsconfig.test.js` the type check's configuration.",
+            "state": "deviated",
+            "ref": "final-implementation.md#what-was-built",
+            "excerpt": {
+              "ref": "final-implementation.md#what-was-built",
+              "heading": "What was built",
+              "paragraph": "Every file of File-by-file changes, with the settings, scripts, cases, messages and texts the plan gives, and with the line comments and links of Deviations. `LICENSE` and the design are unchanged.",
+              "hash": "27573691d296"
+            }
+          }
+        ],
+        "summary": null,
+        "changes": [
+          {
+            "what": "The gating set split into one test file per file under test: the lock file's suite moved to `package-lock.test.js`, `tsconfig.test.js` added, and a case binding each set to its folder and script added to `package.test.js`.",
+            "why": "The first review found two suites in one file, no case on the set scripts and nothing holding the type check's settings.",
+            "when": "Resolution of Quality Review 1",
+            "ref": "5a8a0f5"
+          },
+          {
+            "what": "Module 1's test sets read none of the repository's own files: the workflow, `.gitignore` and `.gitattributes` have no test.",
+            "why": "The first review asked for tests of them; they are shared with the Gradle build, and the plan records them as known gaps instead.",
+            "when": "Resolution of Quality Review 1",
+            "ref": "5a8a0f5"
+          },
+          {
+            "what": "Comments in `package.test.js` and `package-lock.test.js` give their reasons: the layout of `test/`, npm's second spelling of a field, the quoted globs and why versions compare exactly.",
+            "why": "The documentation check found a comment with no reason or an inexact one; no case changed.",
+            "when": "Document step: reconciling the documentation",
+            "link": "final-implementation.md#d4-packagetestjs-its-opening-comment-names-the-layout-of-test-and-two-comments-give-reasons"
+          }
+        ],
+        "files": [
+          "dashboards-js/test/gating/package.test.js",
+          "dashboards-js/test/gating/package-lock.test.js",
+          "dashboards-js/test/gating/tsconfig.test.js",
+          "dashboards-js/test/component/.gitkeep",
+          "dashboards-js/test/integration/.gitkeep",
+          "dashboards-js/test/deterministic/.gitkeep",
+          "dashboards-js/test/e2e/.gitkeep",
+          "dashboards-js/test/nonfunctional/.gitkeep"
+        ],
+        "tests": "gating: three files, fifteen cases (9 + 1 + 5), each seen failing once; the other five sets hold none.",
+        "commits": [
+          "2f24e38",
+          "5a8a0f5"
+        ]
       }
     },
     {
@@ -2553,92 +3237,6 @@
           "link": "research/README.md#summary"
         }
       ],
-      "asBuilt": {
-        "state": "amended",
-        "statements": [
-          {
-            "text": "`npm run typecheck` runs `tsc -p .` with TypeScript 7.1.2 over the three gating test files, emits nothing, and exits 2 on a planted type error.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#acceptance",
-            "excerpt": {
-              "ref": "final-implementation.md#acceptance",
-              "heading": "Acceptance",
-              "paragraph": "The eight items of Requirements, \"Acceptance\":",
-              "hash": "18c5a47e02f5"
-            }
-          },
-          {
-            "text": "TypeScript 7.1.2 and `@types/node` 22.20.8 are the only development dependencies, pinned exactly.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#what-was-built",
-            "excerpt": {
-              "ref": "final-implementation.md#what-was-built",
-              "heading": "What was built",
-              "paragraph": "Every file of File-by-file changes, with the settings, scripts, cases, messages and texts the plan gives, and with the line comments and links of Deviations. `LICENSE` and the design are unchanged.",
-              "hash": "27573691d296"
-            }
-          },
-          {
-            "text": "The lock file lists the compiler of each of 21 systems, each at 7.1.2.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#measurements",
-            "excerpt": {
-              "ref": "final-implementation.md#measurements",
-              "heading": "Measurements",
-              "paragraph": "",
-              "hash": "34503040ff47"
-            }
-          },
-          {
-            "text": "`tsconfig.json` is as planned, and a gating test of its own holds it: no `extends` or `exclude`, every setting in one `compilerOptions` object named once however it is spelt, the checks held by name, `noCheck` refused, and the `typecheck` script held to `tsc -p .`.",
-            "state": "amended",
-            "ref": "final-implementation.md#what-was-built",
-            "excerpt": {
-              "ref": "final-implementation.md#what-was-built",
-              "heading": "What was built",
-              "paragraph": "Every file of File-by-file changes, with the settings, scripts, cases, messages and texts the plan gives, and with the line comments and links of Deviations. `LICENSE` and the design are unchanged.",
-              "hash": "27573691d296"
-            }
-          }
-        ],
-        "summary": null,
-        "changes": [
-          {
-            "what": "`tsconfig.test.js` holds the settings that keep the type check from passing on nothing, and `tsconfig.json` stays plain JSON.",
-            "why": "The first review found nothing held the type check's settings.",
-            "when": "Resolution of Quality Review 1",
-            "ref": "5a8a0f5"
-          },
-          {
-            "what": "The gating test holds the checks by name, refuses `noCheck` and an `extends` field, and holds the `typecheck` script to `tsc -p .`; what it does not hold is a known gap.",
-            "why": "The second review showed a configuration that checks less passing every case.",
-            "when": "Resolution of Quality Review 2",
-            "ref": "5a8a0f5"
-          },
-          {
-            "what": "The case that holds every setting in `tsconfig.json` itself also fails the key `compilerOptions` named more than once, at any depth and however it is spelt.",
-            "why": "The third review showed a second `compilerOptions` object switching the check off while every case passed; the finding was held in the test.",
-            "when": "Resolution of Quality Review 3",
-            "ref": "5a8a0f5"
-          },
-          {
-            "what": "Two comments in `tsconfig.test.js`: why the file stays plain JSON, and which checks on by default the list names.",
-            "why": "The documentation check found an inexact count of the checks on by default; the lists are unchanged.",
-            "when": "Document step: reconciling the documentation",
-            "link": "final-implementation.md#d6-tsconfigtestjs-the-plain-json-the-file-is-read-as-and-the-checks-on-by-default"
-          }
-        ],
-        "files": [
-          "dashboards-js/tsconfig.json",
-          "dashboards-js/package-lock.json",
-          "dashboards-js/test/gating/tsconfig.test.js"
-        ],
-        "tests": "gating: `tsconfig.test.js`, five cases; `package.test.js`'s case on the `typecheck` script; `package-lock.test.js`, one case.",
-        "commits": [
-          "2f24e38",
-          "5a8a0f5"
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -2732,6 +3330,92 @@
         ],
         "source": "plan.md, The type check and S3; research/README.md, Summary",
         "link": "plan.md#the-type-check"
+      },
+      "asBuilt": {
+        "state": "amended",
+        "statements": [
+          {
+            "text": "`npm run typecheck` runs `tsc -p .` with TypeScript 7.1.2 over the three gating test files, emits nothing, and exits 2 on a planted type error.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#acceptance",
+            "excerpt": {
+              "ref": "final-implementation.md#acceptance",
+              "heading": "Acceptance",
+              "paragraph": "The eight items of Requirements, \"Acceptance\":",
+              "hash": "18c5a47e02f5"
+            }
+          },
+          {
+            "text": "TypeScript 7.1.2 and `@types/node` 22.20.8 are the only development dependencies, pinned exactly.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#what-was-built",
+            "excerpt": {
+              "ref": "final-implementation.md#what-was-built",
+              "heading": "What was built",
+              "paragraph": "Every file of File-by-file changes, with the settings, scripts, cases, messages and texts the plan gives, and with the line comments and links of Deviations. `LICENSE` and the design are unchanged.",
+              "hash": "27573691d296"
+            }
+          },
+          {
+            "text": "The lock file lists the compiler of each of 21 systems, each at 7.1.2.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#measurements",
+            "excerpt": {
+              "ref": "final-implementation.md#measurements",
+              "heading": "Measurements",
+              "paragraph": "",
+              "hash": "34503040ff47"
+            }
+          },
+          {
+            "text": "`tsconfig.json` is as planned, and a gating test of its own holds it: no `extends` or `exclude`, every setting in one `compilerOptions` object named once however it is spelt, the checks held by name, `noCheck` refused, and the `typecheck` script held to `tsc -p .`.",
+            "state": "amended",
+            "ref": "final-implementation.md#what-was-built",
+            "excerpt": {
+              "ref": "final-implementation.md#what-was-built",
+              "heading": "What was built",
+              "paragraph": "Every file of File-by-file changes, with the settings, scripts, cases, messages and texts the plan gives, and with the line comments and links of Deviations. `LICENSE` and the design are unchanged.",
+              "hash": "27573691d296"
+            }
+          }
+        ],
+        "summary": null,
+        "changes": [
+          {
+            "what": "`tsconfig.test.js` holds the settings that keep the type check from passing on nothing, and `tsconfig.json` stays plain JSON.",
+            "why": "The first review found nothing held the type check's settings.",
+            "when": "Resolution of Quality Review 1",
+            "ref": "5a8a0f5"
+          },
+          {
+            "what": "The gating test holds the checks by name, refuses `noCheck` and an `extends` field, and holds the `typecheck` script to `tsc -p .`; what it does not hold is a known gap.",
+            "why": "The second review showed a configuration that checks less passing every case.",
+            "when": "Resolution of Quality Review 2",
+            "ref": "5a8a0f5"
+          },
+          {
+            "what": "The case that holds every setting in `tsconfig.json` itself also fails the key `compilerOptions` named more than once, at any depth and however it is spelt.",
+            "why": "The third review showed a second `compilerOptions` object switching the check off while every case passed; the finding was held in the test.",
+            "when": "Resolution of Quality Review 3",
+            "ref": "5a8a0f5"
+          },
+          {
+            "what": "Two comments in `tsconfig.test.js`: why the file stays plain JSON, and which checks on by default the list names.",
+            "why": "The documentation check found an inexact count of the checks on by default; the lists are unchanged.",
+            "when": "Document step: reconciling the documentation",
+            "link": "final-implementation.md#d6-tsconfigtestjs-the-plain-json-the-file-is-read-as-and-the-checks-on-by-default"
+          }
+        ],
+        "files": [
+          "dashboards-js/tsconfig.json",
+          "dashboards-js/package-lock.json",
+          "dashboards-js/test/gating/tsconfig.test.js"
+        ],
+        "tests": "gating: `tsconfig.test.js`, five cases; `package.test.js`'s case on the `typecheck` script; `package-lock.test.js`, one case.",
+        "commits": [
+          "2f24e38",
+          "5a8a0f5"
+        ]
       }
     },
     {
@@ -2785,6 +3469,100 @@
           "wins": "If a later unit's code wants a newer line: it is added as a further matrix entry, the two check names unchanged."
         }
       ],
+      "verdict": {
+        "kind": "build",
+        "statements": [
+          {
+            "text": "One job, `dashboards-js`, runs in two runs, `dashboards-js (Linux)` and `dashboards-js (Windows)`, on every push and pull request to `main`.",
+            "ref": "plan.md#the-workflow",
+            "excerpt": {
+              "ref": "plan.md#the-workflow",
+              "heading": "The workflow",
+              "paragraph": "`.github/workflows/ci.yml`, the repository's continuous integration and its first workflow (the project site's unit, #23, adds the Pages workflow beside it):",
+              "hash": "93916db18482"
+            }
+          },
+          {
+            "text": "Both runs use Node 22.12.0, the floor itself.",
+            "ref": "plan.md#the-workflow",
+            "excerpt": {
+              "ref": "plan.md#the-workflow",
+              "heading": "The workflow",
+              "paragraph": "`.github/workflows/ci.yml`, the repository's continuous integration and its first workflow (the project site's unit, #23, adds the Pages workflow beside it):",
+              "hash": "93916db18482"
+            }
+          },
+          {
+            "text": "Both runs run every test set with nothing installed.",
+            "ref": "plan.md#the-workflow",
+            "excerpt": {
+              "ref": "plan.md#the-workflow",
+              "heading": "The workflow",
+              "paragraph": "`.github/workflows/ci.yml`, the repository's continuous integration and its first workflow (the project site's unit, #23, adds the Pages workflow beside it):",
+              "hash": "93916db18482"
+            }
+          },
+          {
+            "text": "The Windows run then installs from the lock file and runs the type check, whatever the tests' outcome.",
+            "ref": "plan.md#the-workflow",
+            "excerpt": {
+              "ref": "plan.md#the-workflow",
+              "heading": "The workflow",
+              "paragraph": "`.github/workflows/ci.yml`, the repository's continuous integration and its first workflow (the project site's unit, #23, adds the Pages workflow beside it):",
+              "hash": "93916db18482"
+            }
+          },
+          {
+            "text": "Every action is pinned to the commit of its release.",
+            "ref": "plan.md#the-workflow",
+            "excerpt": {
+              "ref": "plan.md#the-workflow",
+              "heading": "The workflow",
+              "paragraph": "`.github/workflows/ci.yml`, the repository's continuous integration and its first workflow (the project site's unit, #23, adds the Pages workflow beside it):",
+              "hash": "93916db18482"
+            }
+          },
+          {
+            "text": "Nothing is cached between runs.",
+            "ref": "plan.md#the-workflow",
+            "excerpt": {
+              "ref": "plan.md#the-workflow",
+              "heading": "The workflow",
+              "paragraph": "`.github/workflows/ci.yml`, the repository's continuous integration and its first workflow (the project site's unit, #23, adds the Pages workflow beside it):",
+              "hash": "93916db18482"
+            }
+          }
+        ],
+        "defense": "The repository's first workflow, one job: both runs test the floor itself with nothing installed, and the Windows run, the desktop the design builds in full, also proves that the committed lock file installs the compiler there. It follows the build framework's workflow: pinned actions, no credentials left behind, read-only permissions and a time limit.",
+        "steps": [
+          {
+            "id": "S4.workflow",
+            "what": "Write `.github/workflows/ci.yml`: the job `dashboards-js` in two runs, Linux and Windows, at Node 22.12.0, the Windows run installing and type-checking whatever the tests' outcome.",
+            "files": [
+              ".github/workflows/ci.yml"
+            ],
+            "check": "the change's pull request reports `dashboards-js (Linux)` and `dashboards-js (Windows)`, both passing",
+            "link": "plan.md#the-workflow"
+          },
+          {
+            "id": "S4.pins",
+            "what": "Pin `actions/checkout` and `actions/setup-node` to their releases' commits, each release named in a comment.",
+            "files": [
+              ".github/workflows/ci.yml"
+            ],
+            "check": "`git ls-remote --tags` shows each tag still names that commit",
+            "link": "plan.md#s4--continuous-integration"
+          }
+        ],
+        "tests": [],
+        "risks": [
+          "A run renamed apart from the ruleset leaves every pull request waiting: the workflow's comment and `CONTRIBUTING.md` both say a run is renamed only together with it.",
+          "The `-latest` runners move to new images over time: Node is pinned by the setup step, and a runner that breaks a run is then pinned to a named image.",
+          "An outage of the Node download or the npm registry fails a run: rerunning it is the remedy."
+        ],
+        "source": "plan.md, The workflow and S4",
+        "link": "plan.md#the-workflow"
+      },
       "asBuilt": {
         "state": "amended",
         "statements": [
@@ -2883,100 +3661,6 @@
         "commits": [
           "c2d99b7"
         ]
-      },
-      "verdict": {
-        "kind": "build",
-        "statements": [
-          {
-            "text": "One job, `dashboards-js`, runs in two runs, `dashboards-js (Linux)` and `dashboards-js (Windows)`, on every push and pull request to `main`.",
-            "ref": "plan.md#the-workflow",
-            "excerpt": {
-              "ref": "plan.md#the-workflow",
-              "heading": "The workflow",
-              "paragraph": "`.github/workflows/ci.yml`, the repository's continuous integration and its first workflow (the project site's unit, #23, adds the Pages workflow beside it):",
-              "hash": "93916db18482"
-            }
-          },
-          {
-            "text": "Both runs use Node 22.12.0, the floor itself.",
-            "ref": "plan.md#the-workflow",
-            "excerpt": {
-              "ref": "plan.md#the-workflow",
-              "heading": "The workflow",
-              "paragraph": "`.github/workflows/ci.yml`, the repository's continuous integration and its first workflow (the project site's unit, #23, adds the Pages workflow beside it):",
-              "hash": "93916db18482"
-            }
-          },
-          {
-            "text": "Both runs run every test set with nothing installed.",
-            "ref": "plan.md#the-workflow",
-            "excerpt": {
-              "ref": "plan.md#the-workflow",
-              "heading": "The workflow",
-              "paragraph": "`.github/workflows/ci.yml`, the repository's continuous integration and its first workflow (the project site's unit, #23, adds the Pages workflow beside it):",
-              "hash": "93916db18482"
-            }
-          },
-          {
-            "text": "The Windows run then installs from the lock file and runs the type check, whatever the tests' outcome.",
-            "ref": "plan.md#the-workflow",
-            "excerpt": {
-              "ref": "plan.md#the-workflow",
-              "heading": "The workflow",
-              "paragraph": "`.github/workflows/ci.yml`, the repository's continuous integration and its first workflow (the project site's unit, #23, adds the Pages workflow beside it):",
-              "hash": "93916db18482"
-            }
-          },
-          {
-            "text": "Every action is pinned to the commit of its release.",
-            "ref": "plan.md#the-workflow",
-            "excerpt": {
-              "ref": "plan.md#the-workflow",
-              "heading": "The workflow",
-              "paragraph": "`.github/workflows/ci.yml`, the repository's continuous integration and its first workflow (the project site's unit, #23, adds the Pages workflow beside it):",
-              "hash": "93916db18482"
-            }
-          },
-          {
-            "text": "Nothing is cached between runs.",
-            "ref": "plan.md#the-workflow",
-            "excerpt": {
-              "ref": "plan.md#the-workflow",
-              "heading": "The workflow",
-              "paragraph": "`.github/workflows/ci.yml`, the repository's continuous integration and its first workflow (the project site's unit, #23, adds the Pages workflow beside it):",
-              "hash": "93916db18482"
-            }
-          }
-        ],
-        "defense": "The repository's first workflow, one job: both runs test the floor itself with nothing installed, and the Windows run, the desktop the design builds in full, also proves that the committed lock file installs the compiler there. It follows the build framework's workflow: pinned actions, no credentials left behind, read-only permissions and a time limit.",
-        "steps": [
-          {
-            "id": "S4.workflow",
-            "what": "Write `.github/workflows/ci.yml`: the job `dashboards-js` in two runs, Linux and Windows, at Node 22.12.0, the Windows run installing and type-checking whatever the tests' outcome.",
-            "files": [
-              ".github/workflows/ci.yml"
-            ],
-            "check": "the change's pull request reports `dashboards-js (Linux)` and `dashboards-js (Windows)`, both passing",
-            "link": "plan.md#the-workflow"
-          },
-          {
-            "id": "S4.pins",
-            "what": "Pin `actions/checkout` and `actions/setup-node` to their releases' commits, each release named in a comment.",
-            "files": [
-              ".github/workflows/ci.yml"
-            ],
-            "check": "`git ls-remote --tags` shows each tag still names that commit",
-            "link": "plan.md#s4--continuous-integration"
-          }
-        ],
-        "tests": [],
-        "risks": [
-          "A run renamed apart from the ruleset leaves every pull request waiting: the workflow's comment and `CONTRIBUTING.md` both say a run is renamed only together with it.",
-          "The `-latest` runners move to new images over time: Node is pinned by the setup step, and a runner that breaks a run is then pinned to a named image.",
-          "An outage of the Node download or the npm registry fails a run: rerunning it is the remedy."
-        ],
-        "source": "plan.md, The workflow and S4",
-        "link": "plan.md#the-workflow"
       }
     },
     {
@@ -3012,6 +3696,48 @@
           "link": "../architecture.md#10-alternatives-considered"
         }
       ],
+      "verdict": {
+        "kind": "build",
+        "statements": [
+          {
+            "text": "`contract/` holds only its README, which says what the contract is for and its planned layout, empty until the contract's own unit.",
+            "ref": "plan.md#contract-and-docs",
+            "excerpt": {
+              "ref": "plan.md#contract-and-docs",
+              "heading": "`contract/` and `docs/`",
+              "paragraph": "`contract/README.md`. What the contract is for: the form of the documents the modules exchange or are held to, data only, read as files by both toolchains, with no build module and no version line of its own. Its planned layout: `schema/` (the JSON Schemas, among them `board-elements/1` and `board-index/1`), `tokens/` (the token sets and the palette) and `fixtures/`, as the architecture's §5 and §6.1 give them, empty until the contract's own unit (#5). The rule for versions in one line: a document names its schema, and a schema's major is its version. It uses none of the names `boards.md` …",
+              "hash": "a8bd6a2b91e5"
+            }
+          },
+          {
+            "text": "`docs/README.md` sits beside `docs/plans/` and says what `docs/` holds now and what later work adds.",
+            "ref": "plan.md#contract-and-docs",
+            "excerpt": {
+              "ref": "plan.md#contract-and-docs",
+              "heading": "`contract/` and `docs/`",
+              "paragraph": "`contract/README.md`. What the contract is for: the form of the documents the modules exchange or are held to, data only, read as files by both toolchains, with no build module and no version line of its own. Its planned layout: `schema/` (the JSON Schemas, among them `board-elements/1` and `board-index/1`), `tokens/` (the token sets and the palette) and `fixtures/`, as the architecture's §5 and §6.1 give them, empty until the contract's own unit (#5). The rule for versions in one line: a document names its schema, and a schema's major is its version. It uses none of the names `boards.md` …",
+              "hash": "a8bd6a2b91e5"
+            }
+          }
+        ],
+        "defense": "Docs only. Each folder gets a README saying what it holds now and what later work adds; the contract's schemas, tokens and fixtures are its own unit's.",
+        "steps": [
+          {
+            "id": "S5.folders",
+            "what": "Write `contract/README.md`, the contract's purpose and planned layout, and `docs/README.md`, what `docs/` holds now and what arrives later.",
+            "files": [
+              "contract/README.md",
+              "docs/README.md"
+            ],
+            "check": "S6: the commit scan with every list and the word search find nothing; every link resolves",
+            "link": "plan.md#contract-and-docs"
+          }
+        ],
+        "tests": [],
+        "risks": [],
+        "source": "plan.md, `contract/` and `docs/`, and S5",
+        "link": "plan.md#contract-and-docs"
+      },
       "asBuilt": {
         "state": "amended",
         "statements": [
@@ -3057,48 +3783,6 @@
           "f29254f",
           "d1d9303"
         ]
-      },
-      "verdict": {
-        "kind": "build",
-        "statements": [
-          {
-            "text": "`contract/` holds only its README, which says what the contract is for and its planned layout, empty until the contract's own unit.",
-            "ref": "plan.md#contract-and-docs",
-            "excerpt": {
-              "ref": "plan.md#contract-and-docs",
-              "heading": "`contract/` and `docs/`",
-              "paragraph": "`contract/README.md`. What the contract is for: the form of the documents the modules exchange or are held to, data only, read as files by both toolchains, with no build module and no version line of its own. Its planned layout: `schema/` (the JSON Schemas, among them `board-elements/1` and `board-index/1`), `tokens/` (the token sets and the palette) and `fixtures/`, as the architecture's §5 and §6.1 give them, empty until the contract's own unit (#5). The rule for versions in one line: a document names its schema, and a schema's major is its version. It uses none of the names `boards.md` …",
-              "hash": "a8bd6a2b91e5"
-            }
-          },
-          {
-            "text": "`docs/README.md` sits beside `docs/plans/` and says what `docs/` holds now and what later work adds.",
-            "ref": "plan.md#contract-and-docs",
-            "excerpt": {
-              "ref": "plan.md#contract-and-docs",
-              "heading": "`contract/` and `docs/`",
-              "paragraph": "`contract/README.md`. What the contract is for: the form of the documents the modules exchange or are held to, data only, read as files by both toolchains, with no build module and no version line of its own. Its planned layout: `schema/` (the JSON Schemas, among them `board-elements/1` and `board-index/1`), `tokens/` (the token sets and the palette) and `fixtures/`, as the architecture's §5 and §6.1 give them, empty until the contract's own unit (#5). The rule for versions in one line: a document names its schema, and a schema's major is its version. It uses none of the names `boards.md` …",
-              "hash": "a8bd6a2b91e5"
-            }
-          }
-        ],
-        "defense": "Docs only. Each folder gets a README saying what it holds now and what later work adds; the contract's schemas, tokens and fixtures are its own unit's.",
-        "steps": [
-          {
-            "id": "S5.folders",
-            "what": "Write `contract/README.md`, the contract's purpose and planned layout, and `docs/README.md`, what `docs/` holds now and what arrives later.",
-            "files": [
-              "contract/README.md",
-              "docs/README.md"
-            ],
-            "check": "S6: the commit scan with every list and the word search find nothing; every link resolves",
-            "link": "plan.md#contract-and-docs"
-          }
-        ],
-        "tests": [],
-        "risks": [],
-        "source": "plan.md, `contract/` and `docs/`, and S5",
-        "link": "plan.md#contract-and-docs"
       }
     },
     {
@@ -3134,6 +3818,59 @@
           "link": "plan.md#non-goals"
         }
       ],
+      "verdict": {
+        "kind": "build",
+        "statements": [
+          {
+            "text": "`CONTRIBUTING.md` names the settings already in place: the repository public, and merge commits only.",
+            "ref": "plan.md#the-repository-settings",
+            "excerpt": {
+              "ref": "plan.md#the-repository-settings",
+              "heading": "The repository settings",
+              "paragraph": "Named in `CONTRIBUTING.md`, applied by hand outside the tree.",
+              "hash": "cd85e8dd89c9"
+            }
+          },
+          {
+            "text": "It names the settings to apply by hand: a ruleset on `main` that requires a pull request and the two checks, the branch up to date, no force push and no deletion; head branches deleted on merge; and the branch-update button.",
+            "ref": "plan.md#the-repository-settings",
+            "excerpt": {
+              "ref": "plan.md#the-repository-settings",
+              "heading": "The repository settings",
+              "paragraph": "Named in `CONTRIBUTING.md`, applied by hand outside the tree.",
+              "hash": "cd85e8dd89c9"
+            }
+          },
+          {
+            "text": "The ruleset is applied once the workflow has reported its two checks.",
+            "ref": "plan.md#the-repository-settings",
+            "excerpt": {
+              "ref": "plan.md#the-repository-settings",
+              "heading": "The repository settings",
+              "paragraph": "Named in `CONTRIBUTING.md`, applied by hand outside the tree.",
+              "hash": "cd85e8dd89c9"
+            }
+          }
+        ],
+        "defense": "Docs only. The settings are written down where every contributor reads them, in three lists, in place, to apply and later; applying them is a step outside the change, after the workflow's first report on `main`.",
+        "steps": [
+          {
+            "id": "S5.contributing",
+            "what": "Name the settings in `CONTRIBUTING.md`: in place, to apply (the ruleset on `main`, head branches deleted on merge, the branch-update button, Actions if turned off) and later.",
+            "files": [
+              "CONTRIBUTING.md"
+            ],
+            "check": "S6: the commit scan with every list and the word search find nothing; every link resolves",
+            "link": "plan.md#the-repository-settings"
+          }
+        ],
+        "tests": [],
+        "risks": [
+          "Until the settings are applied, continuous integration gates nothing: the change's own pull request is merged only on two passing checks, ruleset or not."
+        ],
+        "source": "plan.md, The repository settings and S5",
+        "link": "plan.md#the-repository-settings"
+      },
       "asBuilt": {
         "state": "amended",
         "statements": [
@@ -3187,59 +3924,6 @@
         "commits": [
           "f29254f"
         ]
-      },
-      "verdict": {
-        "kind": "build",
-        "statements": [
-          {
-            "text": "`CONTRIBUTING.md` names the settings already in place: the repository public, and merge commits only.",
-            "ref": "plan.md#the-repository-settings",
-            "excerpt": {
-              "ref": "plan.md#the-repository-settings",
-              "heading": "The repository settings",
-              "paragraph": "Named in `CONTRIBUTING.md`, applied by hand outside the tree.",
-              "hash": "cd85e8dd89c9"
-            }
-          },
-          {
-            "text": "It names the settings to apply by hand: a ruleset on `main` that requires a pull request and the two checks, the branch up to date, no force push and no deletion; head branches deleted on merge; and the branch-update button.",
-            "ref": "plan.md#the-repository-settings",
-            "excerpt": {
-              "ref": "plan.md#the-repository-settings",
-              "heading": "The repository settings",
-              "paragraph": "Named in `CONTRIBUTING.md`, applied by hand outside the tree.",
-              "hash": "cd85e8dd89c9"
-            }
-          },
-          {
-            "text": "The ruleset is applied once the workflow has reported its two checks.",
-            "ref": "plan.md#the-repository-settings",
-            "excerpt": {
-              "ref": "plan.md#the-repository-settings",
-              "heading": "The repository settings",
-              "paragraph": "Named in `CONTRIBUTING.md`, applied by hand outside the tree.",
-              "hash": "cd85e8dd89c9"
-            }
-          }
-        ],
-        "defense": "Docs only. The settings are written down where every contributor reads them, in three lists, in place, to apply and later; applying them is a step outside the change, after the workflow's first report on `main`.",
-        "steps": [
-          {
-            "id": "S5.contributing",
-            "what": "Name the settings in `CONTRIBUTING.md`: in place, to apply (the ruleset on `main`, head branches deleted on merge, the branch-update button, Actions if turned off) and later.",
-            "files": [
-              "CONTRIBUTING.md"
-            ],
-            "check": "S6: the commit scan with every list and the word search find nothing; every link resolves",
-            "link": "plan.md#the-repository-settings"
-          }
-        ],
-        "tests": [],
-        "risks": [
-          "Until the settings are applied, continuous integration gates nothing: the change's own pull request is merged only on two passing checks, ruleset or not."
-        ],
-        "source": "plan.md, The repository settings and S5",
-        "link": "plan.md#the-repository-settings"
       }
     }
   ],
@@ -3318,7 +4002,15 @@
         "why": "The workflow has not run on GitHub yet, so what only continuous integration runs is still to be confirmed.",
         "when": "Document step: reconciling the plan and its consequences"
       }
-    ]
+    ],
+    "dump": {
+      "computed": {
+        "base": "3be708d",
+        "merge": "0b137e8",
+        "from": "git"
+      },
+      "dumps": []
+    }
   },
   "tests": {
     "updated": "2026-12-20T13:01:00Z",
@@ -3513,5 +4205,8 @@
     "boards": {
       "dashboards": "../../../dashboards/index.html"
     }
+  },
+  "issueBoards": {
+    "5": "../5-contract/dashboard.html"
   }
 }
