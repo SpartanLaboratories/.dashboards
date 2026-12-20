@@ -1,0 +1,25 @@
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+indent_size = 2
+max_line_length = 120
+
+[*.{kt,kts}]
+indent_size = 4
+
+[*.{bat,cmd}]
+end_of_line = crlf
+
+# JSON cannot break a string across lines, and npm writes its files itself: the manifest's test script and the lock
+# file's package addresses run past the limit.
+[*.json]
+max_line_length = off
+
+# Markdown keeps trailing white space: two spaces at the end of a line are a hard line break.
+[*.md]
+trim_trailing_whitespace = false

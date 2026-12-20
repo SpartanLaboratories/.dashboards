@@ -1,0 +1,18 @@
+# Dependencies
+node_modules/
+# npm's debug logs
+npm-debug.log*
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+# Editor and IDE files
+.idea/
+*.iml
+.vscode/
+.fleet/
+*.swp
+*.swo
+*~
+# No bin/, build/ or out/ is ignored: dashboards-js/bin/ is source. The change that adds the Gradle build adds the
+# lines for its outputs here, written so that none catches dashboards-js/bin/.

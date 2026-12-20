@@ -1,0 +1,75 @@
+{
+  "repo": "SpartanLaboratories/.dashboards",
+  "updated": "2026-12-20",
+  "systems": [
+    {
+      "slug": "dashboards",
+      "name": ".dashboards",
+      "kind": "repo",
+      "parent": null,
+      "status": "built",
+      "function": "One repository for dashboards, apart from any one way of drawing them: the repository's foundation and the empty dashboards-js package with its test sets, type check and continuous integration are built; the contract and every module's code are planned.",
+      "paths": [
+        "."
+      ],
+      "version": null,
+      "asIs": {"ref": "feat/issue-4-repository-foundation", "sha": "d1d9303", "date": "2026-12-20T13:02:26Z"},
+      "lastAmended": {"issue": 4, "sha": "d1d9303"},
+      "board": "index.html",
+      "dsl": "workspace.dsl",
+      "partPaths": {
+        "repo.js.manifest": ["dashboards-js/package.json", "dashboards-js/package-lock.json"],
+        "repo.js.sets": ["dashboards-js/test/"],
+        "repo.js.typecheck": ["dashboards-js/tsconfig.json"],
+        "repo.js.ci": [".github/workflows/ci.yml"],
+        "repo.js.elements": ["dashboards-js/src/elements/"],
+        "repo.js.kinds": ["dashboards-js/src/kinds/"],
+        "repo.js.boards": ["dashboards-js/src/boards/"],
+        "repo.js.preview": ["dashboards-js/src/preview/"],
+        "repo.js.tooling": ["dashboards-js/src/cli/", "dashboards-js/bin/"]
+      }
+    },
+    {
+      "slug": "dashboards-js",
+      "name": "dashboards-js",
+      "kind": "system",
+      "parent": null,
+      "status": "built",
+      "function": "Module 1: the abstractions of dashboards in JavaScript; built so far as a private package with no source file yet, its six test sets, its type check over JSDoc and its job in continuous integration.",
+      "paths": [
+        "dashboards-js/"
+      ],
+      "version": "0.1.0-SNAPSHOT",
+      "plannedBy": {
+        "issue": 1,
+        "architecture": "docs/plans/1-contract-and-dashboards-js/architecture.md"
+      },
+      "c4": {
+        "workspace.dsl": "repo.js"
+      },
+      "asIs": {"ref": "feat/issue-4-repository-foundation", "sha": "d1d9303", "date": "2026-12-20T13:02:26Z"},
+      "lastAmended": {"issue": 4, "sha": "d1d9303"}
+    },
+    {
+      "slug": "contract",
+      "name": "the contract",
+      "kind": "system",
+      "parent": null,
+      "status": "planned",
+      "function": "The form of the documents the modules exchange or are held to, as data: the schemas, the token sets and the palette, and the fixtures; its folder holds only its README so far.",
+      "paths": [
+        "contract/schema/",
+        "contract/tokens/",
+        "contract/fixtures/"
+      ],
+      "version": null,
+      "plannedBy": {
+        "issue": 1,
+        "architecture": "docs/plans/1-contract-and-dashboards-js/architecture.md"
+      },
+      "c4": {
+        "workspace.dsl": "repo.contract"
+      }
+    }
+  ]
+}

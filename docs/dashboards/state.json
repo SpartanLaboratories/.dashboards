@@ -1,0 +1,8 @@
+{
+  "slug": "dashboards",
+  "version": null,
+  "asIs": {"ref": "feat/issue-4-repository-foundation", "sha": "d1d9303", "date": "2026-12-20T13:02:26Z"},
+  "lastAmended": {"issue": 4, "title": "The repository and the JavaScript package", "sha": "d1d9303"},
+  "written": {"sha": "d1d930329d34774b43ffa7f2b5d68529a7b8bc86"},
+  "consumers": {"computed": {"sha": "d1d9303", "from": "git and the sibling checkouts"}, "checkedAt": "2026-12-20T13:58:59Z", "scanned": {"read": 5, "noCheckout": 7, "noCheckoutPublic": ["KotlinBottools", "GeneralTools", "MagicBot", "MyGameTools", "MyGameServer", "MyGameClient", "RivenFell"]}, "systems": []}
+}

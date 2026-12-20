@@ -1,0 +1,25 @@
+{
+  "name": "@spartanlaboratories/dashboards",
+  "version": "0.1.0-SNAPSHOT",
+  "description": "The abstractions of dashboards, apart from any one way of drawing them, in JavaScript",
+  "license": "Apache-2.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "test": "node --test \"test/gating/**/*.test.js\" \"test/component/**/*.test.js\" \"test/integration/**/*.test.js\" \"test/deterministic/**/*.test.js\" \"test/e2e/**/*.test.js\" \"test/nonfunctional/**/*.test.js\"",
+    "test:gating": "node --test \"test/gating/**/*.test.js\"",
+    "test:component": "node --test \"test/component/**/*.test.js\"",
+    "test:integration": "node --test \"test/integration/**/*.test.js\"",
+    "test:deterministic": "node --test \"test/deterministic/**/*.test.js\"",
+    "test:e2e": "node --test \"test/e2e/**/*.test.js\"",
+    "test:nonfunctional": "node --test \"test/nonfunctional/**/*.test.js\"",
+    "typecheck": "tsc -p ."
+  },
+  "devDependencies": {
+    "@types/node": "22.20.8",
+    "typescript": "7.1.2"
+  }
+}
