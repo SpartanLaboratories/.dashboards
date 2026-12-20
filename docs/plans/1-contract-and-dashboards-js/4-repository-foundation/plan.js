@@ -4209,7 +4209,8 @@ window.dashboardLive&&window.dashboardLive("plan",
     }
   },
   "issueBoards": {
-    "5": "../5-contract/dashboard.html"
+    "5": "../5-contract/dashboard.html",
+    "6": "../6-js-elements/dashboard.html"
   }
 }
 );

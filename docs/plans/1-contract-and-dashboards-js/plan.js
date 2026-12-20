@@ -44,8 +44,8 @@ window.dashboardLive&&window.dashboardLive("plan",
   "wip": {
     "step": "implementation",
     "since": "2026-12-20T01:34:57Z",
-    "updated": "2026-12-20T14:12:14Z",
-    "detail": "1 of 10 units landed; #5 in progress; #6 up next.",
+    "updated": "2026-12-20T23:06:42Z",
+    "detail": "2 of 10 units landed; #6 in progress; #7 up next.",
     "steps": [
       "sizing",
       "interview",
@@ -59,7 +59,7 @@ window.dashboardLive&&window.dashboardLive("plan",
       "landed"
     ],
     "current": [
-      "contract.built"
+      "js-elements.built"
     ],
     "questions": [],
     "research": null,
@@ -70,7 +70,7 @@ window.dashboardLive&&window.dashboardLive("plan",
     "open": [],
     "event": null,
     "history": {},
-    "next": "js-elements",
+    "next": "js-preview",
     "qa": [],
     "qaMax": 3,
     "waitingOn": null,
@@ -136,6 +136,16 @@ window.dashboardLive&&window.dashboardLive("plan",
       "date": "2026-12-20",
       "column": "built",
       "label": "#5 started"
+    },
+    {
+      "date": "2026-12-20",
+      "column": "built",
+      "label": "#5 landed"
+    },
+    {
+      "date": "2026-12-20",
+      "column": "built",
+      "label": "#6 started"
     }
   ],
   "rows": [
@@ -563,1180 +573,7 @@ window.dashboardLive&&window.dashboardLive("plan",
         "board": "5-contract/dashboard.html",
         "dates": {
           "created": "2026-12-20",
-          "landed": null
-        },
-        "live": {
-          "step": "document",
-          "since": "2026-12-20T21:22:48Z",
-          "updated": "2026-12-20T22:58:17Z",
-          "detail": "Document: 6 of 6 stages done; every stage done.",
-          "steps": [
-            "sizing",
-            "interview",
-            "research",
-            "plan",
-            "branch",
-            "implementation",
-            "qa",
-            "remediation",
-            "document",
-            "landing",
-            "merge",
-            "landed"
-          ],
-          "waitingOn": null,
-          "resume": null,
-          "qa": [
-            {
-              "pass": 1,
-              "verdict": "changes-requested",
-              "date": "2026-12-20",
-              "at": "2026-12-20T17:34:39Z",
-              "findings": {
-                "documentation": 0,
-                "test": 6,
-                "code": 1
-              },
-              "severity": {
-                "minor": 0,
-                "other": 7
-              },
-              "route": "re-plan-then-remediation",
-              "note": "Six test findings and one in the code: most single requirements of the three schemas, the patterns and half the branches of the rules beyond them could change with no case failing; the core was held as a short list of banned keywords; with a SpartanUI checkout beside the repository the kinds were never held to the pinned copy; two fields stood in no valid document; and the contract did not say which key a refusal of a key used twice names. The plan was revised first, and the fixes added the requirement lists, a closed list of keywords, an invalid document for each branch, the integration case for the checkout and the order of keys."
-            },
-            {
-              "pass": 2,
-              "verdict": "changes-requested",
-              "date": "2026-12-20",
-              "at": "2026-12-20T19:16:07Z",
-              "findings": {
-                "documentation": 0,
-                "test": 3,
-                "code": 3
-              },
-              "severity": {
-                "minor": 2,
-                "other": 4
-              },
-              "route": "re-plan-then-remediation",
-              "note": "Three test findings and three in the code: the form each field refers to, each default's value and which documents the folders must hold were held by no case; the contract did not say whether the rules reach what an element of a later kind holds; one invalid document's title named the opposite case; and the README's list of what two schemas agree on lacked the board kinds. The plan was revised first, and the fixes added those holds, the list of every folder's files with their SHA-256, the rule for a later kind's element, the title and the README's sentence."
-            },
-            {
-              "pass": 3,
-              "verdict": "changes-requested",
-              "date": "2026-12-20",
-              "at": "2026-12-20T21:20:11Z",
-              "findings": {
-                "documentation": 0,
-                "test": 0,
-                "code": 1
-              },
-              "severity": {
-                "minor": 1,
-                "other": 0
-              },
-              "route": "on-the-spot",
-              "note": "No test finding and one in the code: three rows of the plan's table of invalid documents named a Chip where the documents hold a Button. It was corrected on the spot in the plan; nothing under the contract or the package changed, and 58 cases pass with one skipped by design."
-            }
-          ],
-          "qaMax": 3,
-          "status": "building",
-          "branch": "feat/issue-5-contract",
-          "event": {
-            "name": "document",
-            "at": "2026-12-20T22:58:17Z",
-            "note": "6 of 6 stages done"
-          },
-          "interview": [
-            {
-              "text": "How should the tests check the schemas and the fixtures, given that the tests run today with nothing installed?",
-              "options": [
-                "A widely used validator installed and run inside the test sets",
-                "A widely used validator as a check of its own after the install",
-                "A validator of the schemas own keywords, written in the repository"
-              ],
-              "answer": null,
-              "asked": "2026-12-20T14:39:01Z",
-              "answered": "2026-12-20T14:56:12Z"
-            },
-            {
-              "text": "May the committed text of this work use the names the vocabulary file does not hold yet?",
-              "options": [
-                "Word around them, as the repository foundation did",
-                "Use them now, with a dated note in the design",
-                "Wait until the vocabulary file holds them",
-                "Build with them now and land once the vocabulary file holds them"
-              ],
-              "answer": null,
-              "asked": "2026-12-20T14:39:01Z",
-              "answered": "2026-12-20T14:56:12Z"
-            }
-          ],
-          "plan": {
-            "state": "re-pass",
-            "from": "qa",
-            "pass": 2,
-            "since": "2026-12-20T19:16:07Z"
-          },
-          "stages": [
-            {
-              "id": "S1",
-              "name": "The validator",
-              "state": "done",
-              "rows": [
-                "fixtures",
-                "documents"
-              ],
-              "brief": "Ajv pinned for the tests, installed before the test sets in both runs, and the rules on installs revised",
-              "kind": "work",
-              "steps": [
-                {
-                  "id": "pin",
-                  "name": "Ajv 8.20.0, the manifest and the lock file together",
-                  "state": "done",
-                  "finished": "2026-12-20T16:50:41Z"
-                },
-                {
-                  "id": "ci",
-                  "name": "the install before the test sets in both runs, and the workflow's comments",
-                  "state": "done",
-                  "finished": "2026-12-20T16:50:45Z"
-                },
-                {
-                  "id": "rules",
-                  "name": "the coding rule on tests, the commands and the lines on installs",
-                  "state": "done",
-                  "finished": "2026-12-20T16:50:45Z"
-                }
-              ],
-              "ref": "plan.md#s1--the-validator",
-              "started": "2026-12-20T16:49:04Z",
-              "finished": "2026-12-20T16:50:57Z",
-              "report": "Ajv 8.20.0 is pinned exactly as a development dependency of dashboards-js, with its four packages in the lock file at the versions planned (fast-deep-equal 3.1.3, fast-uri 3.1.9, json-schema-traverse 1.0.0, require-from-string 2.0.2), installed from a tree with no node_modules: nine packages in all. The workflow installs before the test sets in both runs, with no condition on the install or on the test sets, and the type check keeps its condition. CONTRIBUTING.md and the README now say that npm ci comes first. After npm ci, npm test passes on Node 22.24.0 with the fifteen gating cases the tree already had."
-            },
-            {
-              "id": "S2",
-              "name": "The schemas",
-              "state": "done",
-              "rows": [
-                "element-schema",
-                "index-schema",
-                "store-layout",
-                "versions"
-              ],
-              "brief": "The three schemas of the contract, valid 2020-12 that compiles strictly, with the layout's key rule and each field's default",
-              "kind": "work",
-              "steps": [
-                {
-                  "id": "elements",
-                  "name": "board-elements/1",
-                  "state": "done",
-                  "finished": "2026-12-20T16:55:17Z"
-                },
-                {
-                  "id": "index",
-                  "name": "board-index/1 and the key rule",
-                  "state": "done",
-                  "finished": "2026-12-20T16:55:17Z"
-                },
-                {
-                  "id": "tokens-schema",
-                  "name": "board-tokens/1",
-                  "state": "done",
-                  "finished": "2026-12-20T16:55:17Z"
-                },
-                {
-                  "id": "support",
-                  "name": "the tests' helper module",
-                  "state": "done",
-                  "finished": "2026-12-20T16:55:31Z"
-                },
-                {
-                  "id": "schema-test",
-                  "name": "the schemas' test",
-                  "state": "done",
-                  "finished": "2026-12-20T16:56:42Z"
-                }
-              ],
-              "ref": "plan.md#s2--the-schemas",
-              "started": "2026-12-20T16:50:57Z",
-              "finished": "2026-12-20T16:56:42Z",
-              "report": "The three schemas are in contract/schema/: board-elements/1 (31 kinds of element, 7 marks, 7 actions and 4 placements, each union told apart by its kind), board-index/1 with the rule for a data document's key, and board-tokens/1. Each is valid JSON Schema 2020-12 and compiles under Ajv's strict mode; board-elements/1 states its twelve defaults and board-index/1 its one. The tests' helper module and the schemas' test are in dashboards-js/test/gating/contract/: 14 cases pass on Node 22.24.0, the key's rule accepting its 15 keys and refusing its 31, and the type check passes over both files. Three small departures from the plan's letter in the helper module are recorded."
-            },
-            {
-              "id": "S3",
-              "name": "The token sets and the palette",
-              "state": "done",
-              "rows": [
-                "tokens"
-              ],
-              "brief": "The boards' tones, text roles and states as one document, held to the colour coding",
-              "kind": "work",
-              "steps": [
-                {
-                  "id": "tokens",
-                  "name": "contract/tokens/tokens.json",
-                  "state": "done",
-                  "finished": "2026-12-20T16:56:49Z"
-                },
-                {
-                  "id": "tokens-test",
-                  "name": "the tokens' test",
-                  "state": "done",
-                  "finished": "2026-12-20T16:57:45Z"
-                }
-              ],
-              "ref": "plan.md#s3--the-token-sets-and-the-palette",
-              "started": "2026-12-20T16:56:42Z",
-              "finished": "2026-12-20T16:57:45Z",
-              "report": "contract/tokens/tokens.json holds the 43 tones, each with its light and its dark value, the seven text roles and the two states, at the values planned. Its test passes its six cases on Node 22.24.0: the document is valid and holds each name once, the twelve system slots stand at the colour coding's values, none is in a status spectrum, each is at least 3:1 against its theme's surface, the names equal those of board-elements/1 in the same order, and each ramp tone is its share of the plain ink mixed into the surface, a half rounded up."
-            },
-            {
-              "id": "S4",
-              "name": "The documents to test against",
-              "state": "done",
-              "rows": [
-                "fixtures",
-                "versions",
-                "store-layout"
-              ],
-              "brief": "Valid, invalid and newer documents for each schema, and the fixture boards' empty index, each held to its record",
-              "kind": "work",
-              "steps": [
-                {
-                  "id": "elements-docs",
-                  "name": "the board-elements/1 documents and records",
-                  "state": "done",
-                  "finished": "2026-12-20T17:02:02Z"
-                },
-                {
-                  "id": "index-docs",
-                  "name": "the board-index/1 documents and records",
-                  "state": "done",
-                  "finished": "2026-12-20T17:02:02Z"
-                },
-                {
-                  "id": "tokens-docs",
-                  "name": "the board-tokens/1 documents and records",
-                  "state": "done",
-                  "finished": "2026-12-20T17:02:02Z"
-                },
-                {
-                  "id": "boards",
-                  "name": "the fixture boards' index",
-                  "state": "done",
-                  "finished": "2026-12-20T17:02:02Z"
-                },
-                {
-                  "id": "fixtures-test",
-                  "name": "the documents' test",
-                  "state": "done",
-                  "finished": "2026-12-20T17:02:02Z"
-                }
-              ],
-              "ref": "plan.md#s4--the-documents-to-test-against",
-              "started": "2026-12-20T16:57:45Z",
-              "finished": "2026-12-20T17:02:02Z",
-              "report": "contract/fixtures/ holds the documents every module is tested against: for board-elements/1, 5 valid, 19 invalid and 11 newer documents; for board-index/1, 2, 11 and 2; for board-tokens/1, 1, 6 and 2; each folder with its record beside it, and the fixture boards' index, which lists no board yet. Every one of the 38 terms, every shared field, placement, action and board kind stands in a valid document. Each invalid document gives one error of its record's keyword at its record's place, or breaks its one rule beyond the schema; each newer document is refused only where its record says it is newer. The documents' test passes its nine cases on Node 22.24.0, and the type check passes."
-            },
-            {
-              "id": "S5",
-              "name": "The vocabulary check",
-              "state": "done",
-              "rows": [
-                "vocabulary-check"
-              ],
-              "brief": "Every kind of the contract a term of SpartanUI's vocabulary, and every term a kind",
-              "kind": "work",
-              "steps": [
-                {
-                  "id": "copy",
-                  "name": "the pinned copy of ui.md and its record",
-                  "state": "done",
-                  "finished": "2026-12-20T17:02:02Z"
-                },
-                {
-                  "id": "vocabulary-test",
-                  "name": "the vocabulary's tests, in the gating set and the integration set",
-                  "state": "done",
-                  "finished": "2026-12-20T17:02:36Z"
-                }
-              ],
-              "ref": "plan.md#s5--the-vocabulary-check",
-              "started": "2026-12-20T17:02:02Z",
-              "finished": "2026-12-20T17:02:36Z",
-              "report": "contract/vocabulary/ holds a byte-for-byte copy of SpartanUI's docs/nomenclature/ui.md at commit 721762d, with the record of where it was copied from and its SHA-256, which was computed and found equal to the planned one before the copy was written. The vocabulary's test passes its three cases on Node 22.24.0: the copy is verbatim, each of the contract's 38 kinds is a term of the vocabulary, and each of the copy's 38 terms is a kind of the contract. It was run reading the pinned copy and, with SPARTAN_CHECKOUT_SPARTANUI set, reading a SpartanUI checkout. The package's whole run is now 47 cases, all passing."
-            },
-            {
-              "id": "S6",
-              "name": "The documents",
-              "state": "done",
-              "rows": [
-                "documents",
-                "versions"
-              ],
-              "brief": "The contract's README, the README, the contributing guide's path rule, the CHANGELOG and the foundation's first runs recorded",
-              "kind": "work",
-              "steps": [
-                {
-                  "id": "contract-readme",
-                  "name": "contract/README.md",
-                  "state": "done",
-                  "finished": "2026-12-20T17:05:10Z"
-                },
-                {
-                  "id": "readme",
-                  "name": "README.md",
-                  "state": "done",
-                  "finished": "2026-12-20T17:05:10Z"
-                },
-                {
-                  "id": "contributing",
-                  "name": "the path rule in CONTRIBUTING.md",
-                  "state": "done",
-                  "finished": "2026-12-20T17:05:10Z"
-                },
-                {
-                  "id": "changelog",
-                  "name": "CHANGELOG.md",
-                  "state": "done",
-                  "finished": "2026-12-20T17:05:10Z"
-                },
-                {
-                  "id": "foundation",
-                  "name": "the foundation's consequences.md",
-                  "state": "done",
-                  "finished": "2026-12-20T17:05:10Z"
-                }
-              ],
-              "ref": "plan.md#s6--the-documents",
-              "started": "2026-12-20T17:02:36Z",
-              "finished": "2026-12-20T17:05:21Z",
-              "report": "contract/README.md is rewritten for what landed: the folders, the schemas, the rule for versions in full, the form of a board-elements/1 document, the rules beyond the schemas by their ids, the documents under one address with the rule for a key, the token sets, the documents to test against and the vocabulary check with how the copy is refreshed. The README's status and its line on contract/ describe what exists, CONTRIBUTING.md gains the path rule for the contract's tests, and the CHANGELOG has the unit's entry under Unreleased. The repository foundation's record takes its three additions: the closed mark on the follow-up its first runs close, the dated note that its assumptions P2, P4, P5 and P6 held, and the link to pull request 37; no other line of it changed."
-            },
-            {
-              "id": "S7",
-              "name": "The checks",
-              "state": "done",
-              "rows": [],
-              "brief": "From a clean copy the install, the test sets and the type check pass, each case is seen failing once, and the scans and links are clean",
-              "kind": "check",
-              "steps": [
-                {
-                  "id": "clean-copy",
-                  "name": "npm ci, npm test and npm run typecheck from a clean copy",
-                  "state": "done",
-                  "finished": "2026-12-20T17:06:42Z"
-                },
-                {
-                  "id": "failing",
-                  "name": "each case seen failing once",
-                  "state": "done",
-                  "finished": "2026-12-20T17:07:03Z"
-                },
-                {
-                  "id": "scan",
-                  "name": "the commit scan and the word search",
-                  "state": "done",
-                  "finished": "2026-12-20T17:07:38Z"
-                },
-                {
-                  "id": "links",
-                  "name": "every relative and outside link checked",
-                  "state": "done",
-                  "finished": "2026-12-20T17:08:09Z"
-                }
-              ],
-              "ref": "plan.md#s7--the-checks",
-              "started": "2026-12-20T17:05:21Z",
-              "finished": "2026-12-20T17:08:36Z",
-              "report": "From a clean copy of the tree (133 files, no node_modules), on Linux with Node 22.24.0: npm ci installed nine packages from the lock file; npm test passed its 47 cases, the foundation's 15 and the contract's 32; each of the six set scripts passed; the type check exited 0 and lists the five files of test/gating/contract/ among its inputs. Each of the 28 planted changes failed its case, and the other cases the plan names, and every case passed again once it was undone. The commit scan with its four lists found nothing in the unit's files, and the word search found none of the barred names save the one identifier the plan excepts, in the plan alone. Every relative link resolves; the outside links on this repository's pages answered, and those to other hosts could not be requested from the build's machine. Nothing was run on Windows or on Node 22.12.0: those are continuous integration's two runs on the pull request.",
-              "result": "passed"
-            }
-          ],
-          "remediation": {
-            "pass": 3,
-            "route": "on-the-spot",
-            "steps": [
-              {
-                "name": "Correct three rows of the plan's table",
-                "state": "done",
-                "finished": "2026-12-20T21:20:14Z",
-                "report": "The three rows of the plan's table of invalid documents now name a Button, as the documents hold. Nothing else changed. The tests were run again: 59 cases, 58 pass and one is skipped by design, and the type check passes."
-              }
-            ]
-          },
-          "document": {
-            "tasks": [
-              {
-                "id": "documentation-review",
-                "name": "Documentation review",
-                "state": "done",
-                "started": "2026-12-20T21:22:48Z",
-                "finished": "2026-12-20T21:35:59Z",
-                "report": "The documentation check found fourteen places where a comment of the tests' helper, a schema's description or a record's line leaves something out or says it inexactly. They are being corrected; no behaviour changes."
-              },
-              {
-                "id": "reconcile-documentation",
-                "name": "Reconcile the documentation",
-                "state": "done",
-                "started": "2026-12-20T21:35:59Z",
-                "finished": "2026-12-20T22:01:43Z",
-                "report": "The comments of the tests' helper and of the test files, and the descriptions in the three schemas, now say exactly what each function, list and field does; two looks found fourteen places each. No behaviour changed: the tests and the type check still pass, and the schemas differ only in their descriptions. The plan is reconciled with the build next."
-              },
-              {
-                "id": "reconcile-plan",
-                "name": "Reconcile the plan and its consequences",
-                "state": "done",
-                "started": "2026-12-20T22:01:43Z",
-                "finished": "2026-12-20T22:43:20Z",
-                "report": "The record of the build and the consequences are reconciled with the tree: eight of the nine acceptance items are met, and the ninth, the two runs on Linux and Windows, is settled by the pull request. Seven departures from the plan's wording are recorded, each with its reason, and every point the reviews left open is settled as a follow-up or a known gap. The README and the CHANGELOG are checked next."
-              },
-              {
-                "id": "readme-changelog",
-                "name": "README and CHANGELOG",
-                "state": "done",
-                "started": "2026-12-20T22:43:20Z",
-                "finished": "2026-12-20T22:45:34Z",
-                "report": "The README, CONTRIBUTING and the CHANGELOG entry hold against the tree as built and needed no change. The region markers in the three long test files now take the form the organization's rule gives."
-              },
-              {
-                "id": "state-boards",
-                "name": "State boards",
-                "state": "done",
-                "started": "2026-12-20T22:45:36Z",
-                "finished": "2026-12-20T22:58:10Z"
-              },
-              {
-                "id": "document-landing",
-                "name": "Document commit",
-                "state": "done",
-                "started": "2026-12-20T22:58:10Z",
-                "finished": "2026-12-20T22:58:17Z"
-              }
-            ]
-          },
-          "history": {
-            "sizing": [
-              {
-                "since": null,
-                "ended": "2026-12-20T14:12:14Z",
-                "endedBy": "sized",
-                "to": "interview"
-              }
-            ],
-            "interview": [
-              {
-                "since": "2026-12-20T14:12:14Z",
-                "ended": "2026-12-20T14:39:01Z",
-                "endedBy": "halted",
-                "to": "interview",
-                "event": {
-                  "name": "sized",
-                  "at": "2026-12-20T14:12:14Z"
-                },
-                "detail": "Sized; the interview starts.",
-                "interview": [
-                  {
-                    "text": "How should the tests check the schemas and the fixtures, given that the tests run today with nothing installed?",
-                    "options": [
-                      "A widely used validator installed and run inside the test sets",
-                      "A widely used validator as a check of its own after the install",
-                      "A validator of the schemas own keywords, written in the repository"
-                    ],
-                    "answer": null,
-                    "asked": "2026-12-20T14:39:01Z",
-                    "answered": "2026-12-20T14:56:12Z"
-                  },
-                  {
-                    "text": "May the committed text of this work use the names the vocabulary file does not hold yet?",
-                    "options": [
-                      "Word around them, as the repository foundation did",
-                      "Use them now, with a dated note in the design",
-                      "Wait until the vocabulary file holds them",
-                      "Build with them now and land once the vocabulary file holds them"
-                    ],
-                    "answer": null,
-                    "asked": "2026-12-20T14:39:01Z",
-                    "answered": "2026-12-20T14:56:12Z"
-                  }
-                ],
-                "held": true
-              }
-            ],
-            "research": [
-              {
-                "since": "2026-12-20T14:56:12Z",
-                "ended": "2026-12-20T15:36:45Z",
-                "endedBy": "researched",
-                "to": "plan",
-                "event": {
-                  "name": "verification-started",
-                  "at": "2026-12-20T15:08:42Z"
-                },
-                "detail": "Research: verifying 3 findings.",
-                "research": {
-                  "phase": "complete",
-                  "drafted": 3,
-                  "since": {
-                    "planning": "2026-12-20T14:56:14Z",
-                    "research": "2026-12-20T14:56:30Z",
-                    "verification": "2026-12-20T15:08:42Z",
-                    "complete": "2026-12-20T15:36:45Z"
-                  }
-                },
-                "questions": [
-                  {
-                    "question": "schema-dialect-and-validation",
-                    "rows": [
-                      "element-schema",
-                      "index-schema",
-                      "fixtures",
-                      "versions"
-                    ],
-                    "findings": "research/schema-dialect-and-validation.md",
-                    "state": "complete",
-                    "started": "2026-12-20T14:56:30Z",
-                    "returned": "2026-12-20T15:08:35Z"
-                  },
-                  {
-                    "question": "element-json-form",
-                    "rows": [
-                      "element-schema",
-                      "versions"
-                    ],
-                    "findings": "research/element-json-form.md",
-                    "state": "complete",
-                    "started": "2026-12-20T14:56:30Z",
-                    "returned": "2026-12-20T15:08:37Z"
-                  },
-                  {
-                    "question": "index-name-and-keys",
-                    "rows": [
-                      "store-layout",
-                      "index-schema"
-                    ],
-                    "findings": "research/index-name-and-keys.md",
-                    "state": "complete",
-                    "started": "2026-12-20T14:56:30Z",
-                    "returned": "2026-12-20T15:08:38Z"
-                  }
-                ]
-              }
-            ],
-            "plan": [
-              {
-                "since": "2026-12-20T15:36:45Z",
-                "ended": "2026-12-20T16:48:36Z",
-                "endedBy": "plan-accepted",
-                "to": "branch",
-                "event": {
-                  "name": "plan-stage",
-                  "at": "2026-12-20T16:47:50Z"
-                },
-                "detail": "The plan is accepted in seven stages, each field's default stated in the schemas and held by the tests, and the consequences record the seams the contract fixes for the JavaScript and Kotlin units, the follow-ups and the known gaps.",
-                "plan": {
-                  "state": "re-pass",
-                  "from": "parent",
-                  "since": "2026-12-20T15:36:45Z",
-                  "stages": [
-                    {
-                      "id": "re-pass",
-                      "state": "done",
-                      "started": "2026-12-20T15:36:45Z",
-                      "finished": "2026-12-20T15:42:42Z",
-                      "report": "The slice holds against main as the repository foundation was built, and its open points are settled: the schemas in JSON Schema 2020-12 checked by Ajv 8.20.0 in the package's tests, the form of an element, and the index's name and keys."
-                    },
-                    {
-                      "id": "write",
-                      "state": "done",
-                      "started": "2026-12-20T15:42:42Z",
-                      "finished": "2026-12-20T16:07:52Z",
-                      "report": "The draft makes the contract in seven stages: Ajv 8.20.0 pinned and installed before the test sets in both runs of continuous integration, the three schemas, the token document, the documents to test against, the check of the kinds against SpartanUI's vocabulary, the documents with the repository foundation's record of its first runs, and a final check."
-                    },
-                    {
-                      "id": "check",
-                      "state": "done",
-                      "started": "2026-12-20T16:07:52Z",
-                      "finished": "2026-12-20T16:40:04Z",
-                      "report": "The plan is accepted: the contract publishes nothing yet, pins the form of its three schemas, the rules beyond them, the documents to test against and the token document for the JavaScript and Kotlin units that read them, and records what its tests do not hold.",
-                      "result": "accepted"
-                    },
-                    {
-                      "id": "consequences",
-                      "state": "done",
-                      "started": "2026-12-20T16:40:04Z",
-                      "finished": "2026-12-20T16:47:50Z",
-                      "report": "The plan is accepted in seven stages, each field's default stated in the schemas and held by the tests, and the consequences record the seams the contract fixes for the JavaScript and Kotlin units, the follow-ups and the known gaps."
-                    },
-                    {
-                      "id": "report",
-                      "state": "done",
-                      "started": "2026-12-20T16:47:50Z",
-                      "finished": "2026-12-20T16:48:36Z",
-                      "report": "The plan is accepted with no call left open: seven stages, from the validator and continuous integration through the three schemas, the token sets, the documents the tests run against and the vocabulary check, to a final check; what the change leaves behind is recorded."
-                    }
-                  ]
-                }
-              }
-            ],
-            "branch": [
-              {
-                "since": "2026-12-20T16:48:36Z",
-                "ended": "2026-12-20T16:49:04Z",
-                "endedBy": "branch-cut",
-                "to": "implementation",
-                "event": {
-                  "name": "plan-accepted",
-                  "at": "2026-12-20T16:48:36Z"
-                },
-                "detail": "The plan is accepted with no call left open: seven stages, from the validator and continuous integration through the three schemas, the token sets, the documents the tests run against and the vocabulary check, to a final check; what the change leaves behind is recorded.",
-                "branch": "feat/issue-5-contract"
-              }
-            ],
-            "implementation": [
-              {
-                "since": "2026-12-20T16:49:04Z",
-                "ended": "2026-12-20T17:10:44Z",
-                "endedBy": "qa-pass",
-                "to": "qa",
-                "event": {
-                  "name": "implementation-stage",
-                  "at": "2026-12-20T17:08:36Z",
-                  "note": "S7 reported done; Quality Review next"
-                },
-                "detail": "From a clean copy of the tree (133 files, no node_modules), on Linux with Node 22.24.0: npm ci installed nine packages from the lock file; npm test passed its 47 cases, the foundation's 15 and the contract's 32; each of the six set scripts passed; the type check exited 0 and lists the five files of test/gating/contract/ among its inputs. Each of the 28 planted changes failed its case, and the other cases the plan names, and every case passed again once it was undone. The commit scan with its four lists found nothing in the unit's files, and the word search found none of the barred names save the one identifier the plan excepts, in the plan alone. Every relative link resolves; the outside links on this repository's pages answered, and those to other hosts could not be requested from the build's machine. Nothing was run on Windows or on Node 22.12.0: those are continuous integration's two runs on the pull request.",
-                "stages": [
-                  {
-                    "id": "S1",
-                    "name": "The validator",
-                    "state": "done",
-                    "rows": [
-                      "fixtures",
-                      "documents"
-                    ],
-                    "brief": "Ajv pinned for the tests, installed before the test sets in both runs, and the rules on installs revised",
-                    "kind": "work",
-                    "steps": [
-                      {
-                        "id": "pin",
-                        "name": "Ajv 8.20.0, the manifest and the lock file together",
-                        "state": "done",
-                        "finished": "2026-12-20T16:50:41Z"
-                      },
-                      {
-                        "id": "ci",
-                        "name": "the install before the test sets in both runs, and the workflow's comments",
-                        "state": "done",
-                        "finished": "2026-12-20T16:50:45Z"
-                      },
-                      {
-                        "id": "rules",
-                        "name": "the coding rule on tests, the commands and the lines on installs",
-                        "state": "done",
-                        "finished": "2026-12-20T16:50:45Z"
-                      }
-                    ],
-                    "ref": "plan.md#s1--the-validator",
-                    "started": "2026-12-20T16:49:04Z",
-                    "finished": "2026-12-20T16:50:57Z",
-                    "report": "Ajv 8.20.0 is pinned exactly as a development dependency of dashboards-js, with its four packages in the lock file at the versions planned (fast-deep-equal 3.1.3, fast-uri 3.1.9, json-schema-traverse 1.0.0, require-from-string 2.0.2), installed from a tree with no node_modules: nine packages in all. The workflow installs before the test sets in both runs, with no condition on the install or on the test sets, and the type check keeps its condition. CONTRIBUTING.md and the README now say that npm ci comes first. After npm ci, npm test passes on Node 22.24.0 with the fifteen gating cases the tree already had."
-                  },
-                  {
-                    "id": "S2",
-                    "name": "The schemas",
-                    "state": "done",
-                    "rows": [
-                      "element-schema",
-                      "index-schema",
-                      "store-layout",
-                      "versions"
-                    ],
-                    "brief": "The three schemas of the contract, valid 2020-12 that compiles strictly, with the layout's key rule and each field's default",
-                    "kind": "work",
-                    "steps": [
-                      {
-                        "id": "elements",
-                        "name": "board-elements/1",
-                        "state": "done",
-                        "finished": "2026-12-20T16:55:17Z"
-                      },
-                      {
-                        "id": "index",
-                        "name": "board-index/1 and the key rule",
-                        "state": "done",
-                        "finished": "2026-12-20T16:55:17Z"
-                      },
-                      {
-                        "id": "tokens-schema",
-                        "name": "board-tokens/1",
-                        "state": "done",
-                        "finished": "2026-12-20T16:55:17Z"
-                      },
-                      {
-                        "id": "support",
-                        "name": "the tests' helper module",
-                        "state": "done",
-                        "finished": "2026-12-20T16:55:31Z"
-                      },
-                      {
-                        "id": "schema-test",
-                        "name": "the schemas' test",
-                        "state": "done",
-                        "finished": "2026-12-20T16:56:42Z"
-                      }
-                    ],
-                    "ref": "plan.md#s2--the-schemas",
-                    "started": "2026-12-20T16:50:57Z",
-                    "finished": "2026-12-20T16:56:42Z",
-                    "report": "The three schemas are in contract/schema/: board-elements/1 (31 kinds of element, 7 marks, 7 actions and 4 placements, each union told apart by its kind), board-index/1 with the rule for a data document's key, and board-tokens/1. Each is valid JSON Schema 2020-12 and compiles under Ajv's strict mode; board-elements/1 states its twelve defaults and board-index/1 its one. The tests' helper module and the schemas' test are in dashboards-js/test/gating/contract/: 14 cases pass on Node 22.24.0, the key's rule accepting its 15 keys and refusing its 31, and the type check passes over both files. Three small departures from the plan's letter in the helper module are recorded."
-                  },
-                  {
-                    "id": "S3",
-                    "name": "The token sets and the palette",
-                    "state": "done",
-                    "rows": [
-                      "tokens"
-                    ],
-                    "brief": "The boards' tones, text roles and states as one document, held to the colour coding",
-                    "kind": "work",
-                    "steps": [
-                      {
-                        "id": "tokens",
-                        "name": "contract/tokens/tokens.json",
-                        "state": "done",
-                        "finished": "2026-12-20T16:56:49Z"
-                      },
-                      {
-                        "id": "tokens-test",
-                        "name": "the tokens' test",
-                        "state": "done",
-                        "finished": "2026-12-20T16:57:45Z"
-                      }
-                    ],
-                    "ref": "plan.md#s3--the-token-sets-and-the-palette",
-                    "started": "2026-12-20T16:56:42Z",
-                    "finished": "2026-12-20T16:57:45Z",
-                    "report": "contract/tokens/tokens.json holds the 43 tones, each with its light and its dark value, the seven text roles and the two states, at the values planned. Its test passes its six cases on Node 22.24.0: the document is valid and holds each name once, the twelve system slots stand at the colour coding's values, none is in a status spectrum, each is at least 3:1 against its theme's surface, the names equal those of board-elements/1 in the same order, and each ramp tone is its share of the plain ink mixed into the surface, a half rounded up."
-                  },
-                  {
-                    "id": "S4",
-                    "name": "The documents to test against",
-                    "state": "done",
-                    "rows": [
-                      "fixtures",
-                      "versions",
-                      "store-layout"
-                    ],
-                    "brief": "Valid, invalid and newer documents for each schema, and the fixture boards' empty index, each held to its record",
-                    "kind": "work",
-                    "steps": [
-                      {
-                        "id": "elements-docs",
-                        "name": "the board-elements/1 documents and records",
-                        "state": "done",
-                        "finished": "2026-12-20T17:02:02Z"
-                      },
-                      {
-                        "id": "index-docs",
-                        "name": "the board-index/1 documents and records",
-                        "state": "done",
-                        "finished": "2026-12-20T17:02:02Z"
-                      },
-                      {
-                        "id": "tokens-docs",
-                        "name": "the board-tokens/1 documents and records",
-                        "state": "done",
-                        "finished": "2026-12-20T17:02:02Z"
-                      },
-                      {
-                        "id": "boards",
-                        "name": "the fixture boards' index",
-                        "state": "done",
-                        "finished": "2026-12-20T17:02:02Z"
-                      },
-                      {
-                        "id": "fixtures-test",
-                        "name": "the documents' test",
-                        "state": "done",
-                        "finished": "2026-12-20T17:02:02Z"
-                      }
-                    ],
-                    "ref": "plan.md#s4--the-documents-to-test-against",
-                    "started": "2026-12-20T16:57:45Z",
-                    "finished": "2026-12-20T17:02:02Z",
-                    "report": "contract/fixtures/ holds the documents every module is tested against: for board-elements/1, 5 valid, 19 invalid and 11 newer documents; for board-index/1, 2, 11 and 2; for board-tokens/1, 1, 6 and 2; each folder with its record beside it, and the fixture boards' index, which lists no board yet. Every one of the 38 terms, every shared field, placement, action and board kind stands in a valid document. Each invalid document gives one error of its record's keyword at its record's place, or breaks its one rule beyond the schema; each newer document is refused only where its record says it is newer. The documents' test passes its nine cases on Node 22.24.0, and the type check passes."
-                  },
-                  {
-                    "id": "S5",
-                    "name": "The vocabulary check",
-                    "state": "done",
-                    "rows": [
-                      "vocabulary-check"
-                    ],
-                    "brief": "Every kind of the contract a term of SpartanUI's vocabulary, and every term a kind",
-                    "kind": "work",
-                    "steps": [
-                      {
-                        "id": "copy",
-                        "name": "the pinned copy of ui.md and its record",
-                        "state": "done",
-                        "finished": "2026-12-20T17:02:02Z"
-                      },
-                      {
-                        "id": "vocabulary-test",
-                        "name": "the vocabulary's test",
-                        "state": "done",
-                        "finished": "2026-12-20T17:02:36Z"
-                      }
-                    ],
-                    "ref": "plan.md#s5--the-vocabulary-check",
-                    "started": "2026-12-20T17:02:02Z",
-                    "finished": "2026-12-20T17:02:36Z",
-                    "report": "contract/vocabulary/ holds a byte-for-byte copy of SpartanUI's docs/nomenclature/ui.md at commit 721762d, with the record of where it was copied from and its SHA-256, which was computed and found equal to the planned one before the copy was written. The vocabulary's test passes its three cases on Node 22.24.0: the copy is verbatim, each of the contract's 38 kinds is a term of the vocabulary, and each of the copy's 38 terms is a kind of the contract. It was run reading the pinned copy and, with SPARTAN_CHECKOUT_SPARTANUI set, reading a SpartanUI checkout. The package's whole run is now 47 cases, all passing."
-                  },
-                  {
-                    "id": "S6",
-                    "name": "The documents",
-                    "state": "done",
-                    "rows": [
-                      "documents",
-                      "versions"
-                    ],
-                    "brief": "The contract's README, the README, the contributing guide's path rule, the CHANGELOG and the foundation's first runs recorded",
-                    "kind": "work",
-                    "steps": [
-                      {
-                        "id": "contract-readme",
-                        "name": "contract/README.md",
-                        "state": "done",
-                        "finished": "2026-12-20T17:05:10Z"
-                      },
-                      {
-                        "id": "readme",
-                        "name": "README.md",
-                        "state": "done",
-                        "finished": "2026-12-20T17:05:10Z"
-                      },
-                      {
-                        "id": "contributing",
-                        "name": "the path rule in CONTRIBUTING.md",
-                        "state": "done",
-                        "finished": "2026-12-20T17:05:10Z"
-                      },
-                      {
-                        "id": "changelog",
-                        "name": "CHANGELOG.md",
-                        "state": "done",
-                        "finished": "2026-12-20T17:05:10Z"
-                      },
-                      {
-                        "id": "foundation",
-                        "name": "the foundation's consequences.md",
-                        "state": "done",
-                        "finished": "2026-12-20T17:05:10Z"
-                      }
-                    ],
-                    "ref": "plan.md#s6--the-documents",
-                    "started": "2026-12-20T17:02:36Z",
-                    "finished": "2026-12-20T17:05:21Z",
-                    "report": "contract/README.md is rewritten for what landed: the folders, the schemas, the rule for versions in full, the form of a board-elements/1 document, the rules beyond the schemas by their ids, the documents under one address with the rule for a key, the token sets, the documents to test against and the vocabulary check with how the copy is refreshed. The README's status and its line on contract/ describe what exists, CONTRIBUTING.md gains the path rule for the contract's tests, and the CHANGELOG has the unit's entry under Unreleased. The repository foundation's record takes its three additions: the closed mark on the follow-up its first runs close, the dated note that its assumptions P2, P4, P5 and P6 held, and the link to pull request 37; no other line of it changed."
-                  },
-                  {
-                    "id": "S7",
-                    "name": "The checks",
-                    "state": "done",
-                    "rows": [],
-                    "brief": "From a clean copy the install, the test sets and the type check pass, each case is seen failing once, and the scans and links are clean",
-                    "kind": "check",
-                    "steps": [
-                      {
-                        "id": "clean-copy",
-                        "name": "npm ci, npm test and npm run typecheck from a clean copy",
-                        "state": "done",
-                        "finished": "2026-12-20T17:06:42Z"
-                      },
-                      {
-                        "id": "failing",
-                        "name": "each case seen failing once",
-                        "state": "done",
-                        "finished": "2026-12-20T17:07:03Z"
-                      },
-                      {
-                        "id": "scan",
-                        "name": "the commit scan and the word search",
-                        "state": "done",
-                        "finished": "2026-12-20T17:07:38Z"
-                      },
-                      {
-                        "id": "links",
-                        "name": "every link resolves",
-                        "state": "done",
-                        "finished": "2026-12-20T17:08:09Z"
-                      }
-                    ],
-                    "ref": "plan.md#s7--the-checks",
-                    "started": "2026-12-20T17:05:21Z",
-                    "finished": "2026-12-20T17:08:36Z",
-                    "report": "From a clean copy of the tree (133 files, no node_modules), on Linux with Node 22.24.0: npm ci installed nine packages from the lock file; npm test passed its 47 cases, the foundation's 15 and the contract's 32; each of the six set scripts passed; the type check exited 0 and lists the five files of test/gating/contract/ among its inputs. Each of the 28 planted changes failed its case, and the other cases the plan names, and every case passed again once it was undone. The commit scan with its four lists found nothing in the unit's files, and the word search found none of the barred names save the one identifier the plan excepts, in the plan alone. Every relative link resolves; the outside links on this repository's pages answered, and those to other hosts could not be requested from the build's machine. Nothing was run on Windows or on Node 22.12.0: those are continuous integration's two runs on the pull request.",
-                    "result": "passed"
-                  }
-                ]
-              }
-            ],
-            "qa": [
-              {
-                "since": "2026-12-20T17:10:44Z",
-                "ended": "2026-12-20T17:34:39Z",
-                "endedBy": "qa-pass",
-                "to": "remediation",
-                "event": {
-                  "name": "qa-pass",
-                  "at": "2026-12-20T17:10:44Z",
-                  "note": "Quality Review 1: running"
-                },
-                "detail": "Quality Review 1 running.",
-                "qa": [
-                  {
-                    "pass": 1,
-                    "verdict": "changes-requested",
-                    "date": "2026-12-20",
-                    "at": "2026-12-20T17:34:39Z",
-                    "findings": {
-                      "documentation": 0,
-                      "test": 6,
-                      "code": 1
-                    },
-                    "severity": {
-                      "minor": 0,
-                      "other": 7
-                    },
-                    "route": "re-plan-then-remediation",
-                    "note": "Six test findings and one in the code: most single requirements of the three schemas, the patterns and half the branches of the rules beyond them could change with no case failing; the core was held as a short list of banned keywords; with a SpartanUI checkout beside the repository the kinds were never held to the pinned copy; two fields stood in no valid document; and the contract did not say which key a refusal of a key used twice names. The plan was revised first, and the fixes added the requirement lists, a closed list of keywords, an invalid document for each branch, the integration case for the checkout and the order of keys."
-                  }
-                ]
-              },
-              {
-                "since": "2026-12-20T18:48:28Z",
-                "ended": "2026-12-20T19:16:07Z",
-                "endedBy": "qa-pass",
-                "to": "remediation",
-                "event": {
-                  "name": "qa-pass",
-                  "at": "2026-12-20T18:48:28Z",
-                  "note": "Quality Review 2: running"
-                },
-                "detail": "Quality Review 2 running.",
-                "qa": [
-                  {
-                    "pass": 2,
-                    "verdict": "changes-requested",
-                    "date": "2026-12-20",
-                    "at": "2026-12-20T19:16:07Z",
-                    "findings": {
-                      "documentation": 0,
-                      "test": 3,
-                      "code": 3
-                    },
-                    "severity": {
-                      "minor": 2,
-                      "other": 4
-                    },
-                    "route": "re-plan-then-remediation",
-                    "note": "Three test findings and three in the code: the form each field refers to, each default's value and which documents the folders must hold were held by no case; the contract did not say whether the rules reach what an element of a later kind holds; one invalid document's title named the opposite case; and the README's list of what two schemas agree on lacked the board kinds. The plan was revised first, and the fixes added those holds, the list of every folder's files with their SHA-256, the rule for a later kind's element, the title and the README's sentence."
-                  }
-                ]
-              },
-              {
-                "since": "2026-12-20T20:38:43Z",
-                "ended": "2026-12-20T21:20:11Z",
-                "endedBy": "qa-pass",
-                "to": "remediation",
-                "event": {
-                  "name": "qa-pass",
-                  "at": "2026-12-20T20:38:43Z",
-                  "note": "Quality Review 3: running"
-                },
-                "detail": "Quality Review 3 running.",
-                "qa": [
-                  {
-                    "pass": 3,
-                    "verdict": "changes-requested",
-                    "date": "2026-12-20",
-                    "at": "2026-12-20T21:20:11Z",
-                    "findings": {
-                      "documentation": 0,
-                      "test": 0,
-                      "code": 1
-                    },
-                    "severity": {
-                      "minor": 1,
-                      "other": 0
-                    },
-                    "route": "on-the-spot",
-                    "note": "No test finding and one in the code: three rows of the plan's table of invalid documents named a Chip where the documents hold a Button. It was corrected on the spot in the plan; nothing under the contract or the package changed, and 58 cases pass with one skipped by design."
-                  }
-                ]
-              }
-            ],
-            "remediation": [
-              {
-                "since": "2026-12-20T17:34:39Z",
-                "ended": "2026-12-20T18:48:28Z",
-                "endedBy": "qa-pass",
-                "to": "qa",
-                "event": {
-                  "name": "implementation-stage",
-                  "at": "2026-12-20T18:48:25Z",
-                  "note": "2 of 2 stages done"
-                },
-                "detail": "The twelve fixes are built. The tests now run 57 cases: 56 pass and one, the check against a sibling vocabulary checkout, is skipped where none stands and passes where one does. The type check passes, and each of the 45 planted changes failed the cases the plan names.",
-                "remediation": {
-                  "pass": 1,
-                  "route": "re-plan-then-remediation",
-                  "steps": [
-                    {
-                      "name": "Revise the plan for the review's findings",
-                      "state": "done",
-                      "started": "2026-12-20T17:35:11Z",
-                      "finished": "2026-12-20T18:33:27Z",
-                      "report": "The plan now takes all seven findings of the first review: each schema's requirements and patterns are held place by place, every branch of each rule has an invalid document, the schemas keep to a closed list of keywords, the kinds are always checked against the pinned vocabulary copy, and the contract states the order in which keys are counted."
-                    },
-                    {
-                      "name": "Build the fixes",
-                      "state": "done",
-                      "started": "2026-12-20T18:33:27Z",
-                      "finished": "2026-12-20T18:48:25Z",
-                      "report": "The twelve fixes are built. The tests now run 57 cases: 56 pass and one, the check against a sibling vocabulary checkout, is skipped where none stands and passes where one does. The type check passes, and each of the 45 planted changes failed the cases the plan names."
-                    }
-                  ]
-                },
-                "qa": [
-                  {
-                    "pass": 1,
-                    "verdict": "changes-requested",
-                    "date": "2026-12-20",
-                    "at": "2026-12-20T17:34:39Z",
-                    "findings": {
-                      "documentation": 0,
-                      "test": 6,
-                      "code": 1
-                    },
-                    "severity": {
-                      "minor": 0,
-                      "other": 7
-                    },
-                    "route": "re-plan-then-remediation",
-                    "note": "Six test findings and one in the code: most single requirements of the three schemas, the patterns and half the branches of the rules beyond them could change with no case failing; the core was held as a short list of banned keywords; with a SpartanUI checkout beside the repository the kinds were never held to the pinned copy; two fields stood in no valid document; and the contract did not say which key a refusal of a key used twice names. The plan was revised first, and the fixes added the requirement lists, a closed list of keywords, an invalid document for each branch, the integration case for the checkout and the order of keys."
-                  }
-                ]
-              },
-              {
-                "since": "2026-12-20T19:16:07Z",
-                "ended": "2026-12-20T20:38:43Z",
-                "endedBy": "qa-pass",
-                "to": "qa",
-                "event": {
-                  "name": "implementation-stage",
-                  "at": "2026-12-20T20:38:41Z",
-                  "note": "2 of 2 stages done"
-                },
-                "detail": "The ten fixes are built. The tests now run 59 cases: 58 pass and one, the check against a sibling vocabulary checkout, is skipped where none stands and passes where one does. The type check passes, in the tree and in a clean copy installed from the lock file. Each of the 73 planted changes failed the cases the plan names, and the build no longer departs from the plan.",
-                "remediation": {
-                  "pass": 2,
-                  "route": "re-plan-then-remediation",
-                  "steps": [
-                    {
-                      "name": "Revise the plan for the second review's findings",
-                      "state": "done",
-                      "started": "2026-12-20T19:16:10Z",
-                      "finished": "2026-12-20T20:29:17Z",
-                      "report": "The plan now takes the second review's six findings: the tests hold each field's form and each default's value by its place, a list holds every recorded document, and the contract states that a reader reads an element of a kind it does not know for its kind and key alone. Every sentence that says a test holds something was checked by a planted change or narrowed."
-                    },
-                    {
-                      "name": "Build the fixes",
-                      "state": "done",
-                      "started": "2026-12-20T20:29:17Z",
-                      "finished": "2026-12-20T20:38:41Z",
-                      "report": "The ten fixes are built. The tests now run 59 cases: 58 pass and one, the check against a sibling vocabulary checkout, is skipped where none stands and passes where one does. The type check passes, in the tree and in a clean copy installed from the lock file. Each of the 73 planted changes failed the cases the plan names, and the build no longer departs from the plan."
-                    }
-                  ]
-                },
-                "qa": [
-                  {
-                    "pass": 2,
-                    "verdict": "changes-requested",
-                    "date": "2026-12-20",
-                    "at": "2026-12-20T19:16:07Z",
-                    "findings": {
-                      "documentation": 0,
-                      "test": 3,
-                      "code": 3
-                    },
-                    "severity": {
-                      "minor": 2,
-                      "other": 4
-                    },
-                    "route": "re-plan-then-remediation",
-                    "note": "Three test findings and three in the code: the form each field refers to, each default's value and which documents the folders must hold were held by no case; the contract did not say whether the rules reach what an element of a later kind holds; one invalid document's title named the opposite case; and the README's list of what two schemas agree on lacked the board kinds. The plan was revised first, and the fixes added those holds, the list of every folder's files with their SHA-256, the rule for a later kind's element, the title and the README's sentence."
-                  }
-                ]
-              },
-              {
-                "since": "2026-12-20T21:20:11Z",
-                "ended": "2026-12-20T21:22:48Z",
-                "endedBy": "document",
-                "to": "document",
-                "event": {
-                  "name": "implementation-stage",
-                  "at": "2026-12-20T21:20:14Z",
-                  "note": "1 of 1 stage done"
-                },
-                "detail": "The three rows of the plan's table of invalid documents now name a Button, as the documents hold. Nothing else changed. The tests were run again: 59 cases, 58 pass and one is skipped by design, and the type check passes.",
-                "remediation": {
-                  "pass": 3,
-                  "route": "on-the-spot",
-                  "steps": [
-                    {
-                      "name": "Correct three rows of the plan's table",
-                      "state": "done",
-                      "finished": "2026-12-20T21:20:14Z",
-                      "report": "The three rows of the plan's table of invalid documents now name a Button, as the documents hold. Nothing else changed. The tests were run again: 59 cases, 58 pass and one is skipped by design, and the type check passes."
-                    }
-                  ]
-                },
-                "qa": [
-                  {
-                    "pass": 3,
-                    "verdict": "changes-requested",
-                    "date": "2026-12-20",
-                    "at": "2026-12-20T21:20:11Z",
-                    "findings": {
-                      "documentation": 0,
-                      "test": 0,
-                      "code": 1
-                    },
-                    "severity": {
-                      "minor": 1,
-                      "other": 0
-                    },
-                    "route": "on-the-spot",
-                    "note": "No test finding and one in the code: three rows of the plan's table of invalid documents named a Chip where the documents hold a Button. It was corrected on the spot in the plan; nothing under the contract or the package changed, and 58 cases pass with one skipped by design."
-                  }
-                ]
-              }
-            ]
-          },
-          "rowNames": {
-            "element-schema": "The `board-elements/1` schema",
-            "index-schema": "The `board-index/1` schema",
-            "store-layout": "The store layout",
-            "tokens": "The token sets and the palette",
-            "fixtures": "The valid and invalid fixtures",
-            "versions": "The rule for versions",
-            "vocabulary-check": "The element kinds held to the vocabulary",
-            "documents": "The README, `contract/README.md` and the CHANGELOG"
-          }
+          "landed": "2026-12-20"
         },
         "tests": {
           "updated": "2026-12-20T21:20:11Z",
@@ -2041,10 +878,19 @@ window.dashboardLive&&window.dashboardLive("plan",
               "from": "2026-12-20T21:20:11Z",
               "to": "2026-12-20T21:22:48Z",
               "ms": 157000
+            },
+            {
+              "step": "document",
+              "label": "Document",
+              "family": "landing",
+              "shade": 0,
+              "from": "2026-12-20T21:22:48Z",
+              "to": "2026-12-20T23:02:41Z",
+              "ms": 5993000
             }
           ],
-          "activeMs": 24803000,
-          "untimed": 1,
+          "activeMs": 30796000,
+          "untimed": 2,
           "rows": 8,
           "asBuilt": {
             "amended": 6,
@@ -2087,7 +933,36 @@ window.dashboardLive&&window.dashboardLive("plan",
             }
           ],
           "sized": "2026-12-20T14:12:14Z",
-          "merged": null
+          "merged": "2026-12-20T23:02:03Z"
+        },
+        "dump": {
+          "merge": "405e6ac",
+          "dumps": 0,
+          "changed": false,
+          "lines": [
+            0,
+            0
+          ],
+          "classes": [
+            0,
+            0
+          ],
+          "members": [
+            0,
+            0
+          ],
+          "added": {
+            "classes": 0,
+            "members": 0
+          },
+          "removed": {
+            "classes": 0,
+            "members": 0
+          }
+        },
+        "landing": {
+          "pr": 38,
+          "merge": "405e6ac7a551a2d695305948a09c62cb4cbef61b"
         }
       },
       "gap": {
@@ -2192,8 +1067,8 @@ window.dashboardLive&&window.dashboardLive("plan",
         ]
       },
       "asBuilt": {
-        "state": "pending",
-        "summary": "#5's run has started; it is not merged yet."
+        "state": "landed",
+        "summary": "#5 landed through PR #38 as 405e6ac."
       }
     },
     {
@@ -2210,11 +1085,63 @@ window.dashboardLive&&window.dashboardLive("plan",
           5
         ],
         "branch": null,
-        "folder": null,
-        "board": null,
+        "folder": "6-js-elements/",
+        "board": "6-js-elements/dashboard.html",
         "dates": {
           "created": "2026-12-20",
           "landed": null
+        },
+        "live": {
+          "step": "interview",
+          "since": "2026-12-20T23:06:42Z",
+          "updated": "2026-12-20T23:06:42Z",
+          "detail": "Sized; the interview starts.",
+          "steps": [
+            "sizing",
+            "interview",
+            "research",
+            "plan",
+            "branch",
+            "implementation",
+            "qa",
+            "remediation",
+            "document",
+            "landing",
+            "merge",
+            "landed"
+          ],
+          "waitingOn": null,
+          "resume": null,
+          "qa": [],
+          "qaMax": 3,
+          "status": "planned",
+          "branch": null,
+          "event": {
+            "name": "sized",
+            "at": "2026-12-20T23:06:42Z"
+          },
+          "history": {
+            "sizing": [
+              {
+                "since": null,
+                "ended": "2026-12-20T23:06:42Z",
+                "endedBy": "sized",
+                "to": "interview"
+              }
+            ]
+          }
+        },
+        "run": {
+          "visits": [],
+          "activeMs": null,
+          "untimed": 1,
+          "rows": 11,
+          "asBuilt": {
+            "pending": 11
+          },
+          "qa": [],
+          "sized": "2026-12-20T23:06:42Z",
+          "merged": null
         }
       },
       "gap": {
@@ -2283,7 +1210,7 @@ window.dashboardLive&&window.dashboardLive("plan",
       },
       "asBuilt": {
         "state": "pending",
-        "summary": "Filed as #6; its run has not started."
+        "summary": "#6's run has started; it is not merged yet."
       }
     },
     {

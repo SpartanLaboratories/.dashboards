@@ -631,11 +631,11 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
 {
   "schema": "work-board/1",
   "repo": "SpartanLaboratories/.dashboards",
-  "generated": "2026-12-20T22:56:02Z",
+  "generated": "2026-12-20T23:13:23Z",
   "asOf": "2026-12-20",
   "tree": {
-    "ref": "feat/issue-5-contract",
-    "sha": "a39f82f"
+    "ref": "feat/issue-6-js-elements",
+    "sha": "405e6ac"
   },
   "links": {
     "repoBoard": "../dashboards/index.html"
@@ -688,9 +688,9 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "branch": null,
       "system": null,
       "step": "implementation",
-      "detail": "1 of 10 units landed; #5 in progress; #6 up next.",
+      "detail": "2 of 10 units landed; #6 in progress; #7 up next.",
       "since": "2026-12-20T01:34:57Z",
-      "updated": "2026-12-20T14:12:14Z",
+      "updated": "2026-12-20T23:06:42Z",
       "qa": [],
       "qaMax": 3,
       "status": "building",
@@ -698,13 +698,13 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "landed": null,
       "reconciliation": {
         "state": "partial",
-        "landed": 1,
+        "landed": 2,
         "total": 10
       },
       "active": false,
       "chain": {
         "total": 10,
-        "landed": 1,
+        "landed": 2,
         "dropped": 0,
         "deferred": 0,
         "left": 0,
@@ -712,17 +712,17 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         "done": false,
         "current": [
           {
-            "issue": 5,
-            "slug": "contract",
-            "step": "document"
+            "issue": 6,
+            "slug": "js-elements",
+            "step": "interview"
           }
         ],
         "next": {
-          "issue": 6,
-          "slug": "js-elements",
+          "issue": 7,
+          "slug": "js-preview",
           "blockedBy": [
             {
-              "issue": 5
+              "issue": 6
             }
           ]
         },
@@ -737,13 +737,13 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
             "n": 2,
             "issue": 5,
             "name": "The contract",
-            "state": "current"
+            "state": "done"
           },
           {
             "n": 3,
             "issue": 6,
             "name": "Elements and the board-kind registry, in JavaScript",
-            "state": "todo"
+            "state": "current"
           },
           {
             "n": 4,
@@ -1074,7 +1074,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
     {
       "issue": 5,
       "title": "The contract",
-      "state": "OPEN",
+      "state": "CLOSED",
       "created": null,
       "parent": 1,
       "waitsOn": [
@@ -1087,17 +1087,17 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "blocks": [
         {
           "issue": 6,
-          "hold": "blocks"
+          "hold": "enables"
         }
       ],
       "board": "1-contract-and-dashboards-js/5-contract/dashboard.html",
       "folder": "1-contract-and-dashboards-js/5-contract/",
-      "branch": "feat/issue-5-contract",
+      "branch": null,
       "system": "contract",
-      "step": "document",
-      "detail": "The state boards are being brought up to date at the commit the change was completed in.",
-      "since": "2026-12-20T21:22:48Z",
-      "updated": "2026-12-20T22:45:36Z",
+      "step": "landed",
+      "detail": "The change is merged to main by pull request 38; its two checks passed on Linux and Windows, with the install before the test sets in both.",
+      "since": "2026-12-20T23:02:41Z",
+      "updated": "2026-12-20T23:02:41Z",
       "qa": [
         {
           "pass": 1,
@@ -1153,15 +1153,20 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         }
       ],
       "qaMax": 3,
-      "status": "building",
+      "status": "landed",
       "fixOf": null,
-      "landed": null,
+      "landed": {
+        "pr": 38,
+        "merge": "405e6ac7a551a2d695305948a09c62cb4cbef61b",
+        "version": null,
+        "date": "2026-12-20"
+      },
       "reconciliation": {
         "state": "as-built",
         "landed": null,
         "total": null
       },
-      "active": true,
+      "active": false,
       "systemName": "the contract",
       "run": {
         "visits": [
@@ -1263,10 +1268,19 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
             "from": "2026-12-20T21:20:11Z",
             "to": "2026-12-20T21:22:48Z",
             "ms": 157000
+          },
+          {
+            "step": "document",
+            "label": "Document",
+            "family": "landing",
+            "shade": 0,
+            "from": "2026-12-20T21:22:48Z",
+            "to": "2026-12-20T23:02:41Z",
+            "ms": 5993000
           }
         ],
-        "activeMs": 24803000,
-        "untimed": 1,
+        "activeMs": 30796000,
+        "untimed": 2,
         "rows": 8,
         "asBuilt": {
           "amended": 6,
@@ -1309,7 +1323,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
           }
         ],
         "sized": "2026-12-20T14:12:14Z",
-        "merged": null
+        "merged": "2026-12-20T23:02:03Z"
       },
       "group": "1",
       "order": 2
@@ -1323,7 +1337,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "waitsOn": [
         {
           "issue": 5,
-          "build": "blocking",
+          "build": "clear",
           "locality": "local-repository"
         }
       ],
@@ -1341,26 +1355,34 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
           "hold": "blocks"
         }
       ],
-      "board": null,
-      "folder": null,
+      "board": "1-contract-and-dashboards-js/6-js-elements/dashboard.html",
+      "folder": "1-contract-and-dashboards-js/6-js-elements/",
       "branch": null,
       "system": "dashboards-js",
-      "step": null,
-      "detail": "Filed as #6; its run has not started.",
+      "step": "interview",
+      "detail": "Sized; the interview starts.",
+      "since": "2026-12-20T23:06:42Z",
+      "updated": "2026-12-20T23:06:42Z",
       "qa": [],
-      "qaMax": null,
-      "status": "next",
+      "qaMax": 3,
+      "status": "planning",
+      "fixOf": null,
       "landed": null,
       "reconciliation": null,
-      "active": false,
-      "next": true,
-      "blockedBy": [
-        {
-          "issue": 5
-        }
-      ],
+      "active": true,
       "systemName": "dashboards-js",
-      "run": null,
+      "run": {
+        "visits": [],
+        "activeMs": null,
+        "untimed": 1,
+        "rows": 11,
+        "asBuilt": {
+          "pending": 11
+        },
+        "qa": [],
+        "sized": "2026-12-20T23:06:42Z",
+        "merged": null
+      },
       "group": "1",
       "order": 3
     },
@@ -1391,10 +1413,16 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "detail": "Filed as #7; its run has not started.",
       "qa": [],
       "qaMax": null,
-      "status": "not-started",
+      "status": "next",
       "landed": null,
       "reconciliation": null,
       "active": false,
+      "next": true,
+      "blockedBy": [
+        {
+          "issue": 6
+        }
+      ],
       "systemName": "dashboards-js",
       "run": null,
       "group": "1",
@@ -1675,7 +1703,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         },
         {
           "issue": 6,
-          "title": null
+          "title": "Elements and the board-kind registry, in JavaScript"
         },
         {
           "issue": 7,
