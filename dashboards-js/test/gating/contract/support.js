@@ -1,12 +1,15 @@
 // What the tests of the contract share: reading a file of the contract, one way to build the validator, the keywords
 // of the schemas' core, the folders' records, the checks of the rules beyond the schemas, the defaults the schemas
 // state, the check of a writer's form and the terms of a vocabulary file. It reads files only: it writes nothing and
-// fetches nothing. Its name does not end in .test.js, so no test set runs it as a test.
+// fetches nothing. Each function keeps no state between calls, and each list or map one returns is new and is not
+// changed after it is returned; an element or a value given in one is the caller's own. Its name does not end in
+// .test.js, so no test set runs it as a test.
 import { createHash } from "node:crypto";
 import { readFileSync, readdirSync } from "node:fs";
 import { isDeepStrictEqual } from "node:util";
 import { Ajv2020 } from "ajv/dist/2020.js";
 
+//region Types
 /** @typedef {import("ajv/dist/2020.js").SchemaObject} SchemaObject */
 /** @typedef {import("ajv/dist/2020.js").ErrorObject} ErrorObject */
 /** @typedef {import("ajv/dist/2020.js").ValidateFunction} ValidateFunction */
@@ -23,19 +26,22 @@ import { Ajv2020 } from "ajv/dist/2020.js";
 /**
  * An entry of a folder's record.
  * @typedef {object} FixtureRecord
- * @property {string} file
- * @property {string} about
- * @property {string} [keyword]
- * @property {string} [rule]
- * @property {string} [at]
- * @property {readonly string[]} [newer]
+ * @property {string} file  the document's file name in its folder
+ * @property {string} about  what the document shows
+ * @property {string} [keyword]  of an invalid document, the schema keyword that refuses it
+ * @property {string} [rule]  of an invalid document, the id of the rule beyond the schema that it breaks
+ * @property {string} [at]  of an invalid document, the place of the refusal or of the break, a JSON Pointer
+ * @property {readonly string[]} [newer]  the places of what the document holds that the major does not, JSON
+ *   Pointers: of a newer document, and of an invalid one that breaks a rule and holds such a thing
  */
 /**
  * An element of a board-elements/1 document, with its place and its parent.
  * @typedef {object} Placed
- * @property {{ readonly [key: string]: Json }} element
- * @property {string} at
- * @property {{ readonly [key: string]: Json } | undefined} parent
+ * @property {{ readonly [key: string]: Json }} element  the element, the document's own object
+ * @property {string} at  its place, a JSON Pointer
+ * @property {{ readonly [key: string]: Json } | undefined} parent  the element whose children, offChildren or
+ *   onChildren hold it; undefined for an element of the top level's header, tabs, legends or footer, or of an
+ *   inspector entry's children, which no element holds
  */
 /**
  * What a reader of a major reads of a board-elements/1 document: for each kind of element of the major, the fields of
@@ -44,7 +50,9 @@ import { Ajv2020 } from "ajv/dist/2020.js";
  * @property {ReadonlyMap<string, { readonly lists: readonly string[]; readonly keyed: readonly string[] }>} kinds
  * @property {readonly string[]} placements
  */
+//endregion
 
+//region The lists the checks read
 // The fields that hold elements, and those that hold what carries a key of its own, in the order of keys. Each is
 // read on the kinds whose definition names it, and on no other.
 const CHILD_LISTS = ["children", "offChildren", "onChildren"];
@@ -57,9 +65,13 @@ const TARGET_KINDS = new Map([
   ["setSwitch", "Switch"],
 ]);
 
-// The core of JSON Schema 2020-12 the contract's schemas keep to: the keywords that never refuse a document by
-// themselves (the identifiers, the annotations, and the applicators whose refusals come from what they apply), and
-// those by which a schema refuses a document.
+/**
+ * The keywords of the core of JSON Schema 2020-12 the contract's schemas keep to that never refuse a document by
+ * themselves: the identifiers, the annotations, and the applicators whose refusals come from what they apply. With
+ * REFUSING_KEYWORDS, the whole core: a keyword in neither list is outside it. The list is fixed and shared by the
+ * tests that import it: no caller changes it.
+ * @type {readonly string[]}
+ */
 export const SCHEMA_KEYWORDS = [
   "$schema",
   "$id",
@@ -73,6 +85,12 @@ export const SCHEMA_KEYWORDS = [
   "items",
   "oneOf",
 ];
+/**
+ * The keywords of the core of JSON Schema 2020-12 the contract's schemas keep to by which a schema refuses a
+ * document. With SCHEMA_KEYWORDS, the whole core. The list is fixed and shared by the tests that import it: no caller
+ * changes it.
+ * @type {readonly string[]}
+ */
 export const REFUSING_KEYWORDS = [
   "type",
   "required",
@@ -86,7 +104,9 @@ export const REFUSING_KEYWORDS = [
   "minimum",
   "minItems",
 ];
+//endregion
 
+//region Values and places
 /**
  * @param {Json | undefined} value
  * @returns {value is { readonly [key: string]: Json }}
@@ -152,7 +172,9 @@ function inDocumentOrder(document, problems) {
   const placeOf = (problem) => places.get(problem.at) ?? places.size;
   return problems.toSorted((first, second) => placeOf(first) - placeOf(second));
 }
+//endregion
 
+//region Reading the contract, and the validator
 /**
  * The address of a file of the contract.
  * @param {string} path  the file's path below contract/, with / between its segments
@@ -163,11 +185,12 @@ export function contractUrl(path) {
 }
 
 /**
- * A JSON file of the contract, parsed.
+ * A JSON file of the contract, read as UTF-8 and parsed. A byte order mark is not skipped: a file that opens with
+ * one, which no document of the contract does, is not JSON to JSON.parse.
  * @param {string} path  the file's path below contract/
  * @returns {Json}
- * @throws Node's error for a file it cannot read, and JSON.parse's SyntaxError for one that is not JSON: either is a
- *   defect of the tree.
+ * @throws Node's error for a file it cannot read, and JSON.parse's SyntaxError for one that is not JSON or that opens
+ *   with a byte order mark: either is a defect of the tree.
  */
 export function readContractJson(path) {
   return JSON.parse(readFileSync(contractUrl(path), "utf8"));
@@ -208,7 +231,12 @@ export function listJson(folder) {
 /**
  * A new validator, built the one way the contract's tests build it: strict, so that it refuses what the meta-schema
  * lets through; with every error of a document, so that a record's place can be checked against all of them; and
- * with the discriminator, which turns a union of kinds into one error at its place. Nothing is fetched.
+ * with the discriminator, which checks an element, a mark, an action or a placement against the one definition its
+ * kind names, not against every branch of its union. So a kind outside the union, or no kind, gives one discriminator
+ * error at the object's place, and a fault of a known kind gives that kind's own errors alone: one at the object's
+ * place for each required field that is missing and for each field its kind does not take, and, for a field of the
+ * wrong form, errors at that field alone, one for each keyword it breaks (a value of -1.5 where a whole number from 0
+ * stands gives a type error and a minimum error). Nothing is fetched.
  * @returns {Ajv2020}
  */
 export function createAjv() {
@@ -229,11 +257,15 @@ export function readSchema(name) {
   }
   return schema;
 }
+//endregion
 
+//region The folders' records, and the schemas' refusals
 /**
- * A folder's record: its entries in their shape, and a fault for each entry out of it. An entry is out of its shape
- * with no file or no about; an invalid one with neither or both of keyword and rule, with no at, or with newer places
- * beside a keyword; a newer one with no newer.
+ * A folder's record: its entries in their shape, and at least one fault for each entry out of it, which is not among
+ * the entries. An entry is out of its shape when it is no object, has no file or no about (each a string that is not
+ * empty), has a keyword, a rule or an at that is no string, or carries a newer that is no array of strings or that
+ * holds no place; an invalid one also with neither or both of keyword and rule, with no at, or with newer places
+ * beside a keyword; a newer one also with no newer. A record that is no array gives one fault and no entry.
  * @param {SchemaName} name
  * @param {Group} group
  * @returns {{ readonly entries: readonly FixtureRecord[]; readonly faults: readonly string[] }}
@@ -277,6 +309,8 @@ export function readRecord(name, group) {
     let places;
     if (newer !== undefined) {
       if (Array.isArray(newer) && newer.every((place) => typeof place === "string")) {
+        // every() has found each place a string, so the filter keeps them all: what it does is give the entry a list
+        // of its own, apart from the parsed record's.
         places = newer.filter((place) => typeof place === "string");
       } else {
         found.push("has a newer that is no array of strings");
@@ -297,6 +331,8 @@ export function readRecord(name, group) {
     if ((group === "newer" || newer !== undefined) && (places === undefined || places.length === 0)) {
       found.push("has no newer");
     }
+    // found already holds a fault for a file or an about that is no string, so the two typeof tests never decide
+    // alone: they are there for the type check, which reads file and about as strings below only after them.
     if (found.length > 0 || typeof file !== "string" || typeof about !== "string") {
       faults.push(...found.map((fault) => `${where} ${fault}`));
       return;
@@ -334,8 +370,8 @@ function errorWords(error) {
 
 /**
  * Holds a schema's refusal of an invalid document to its record. Empty when an error carries the keyword at the
- * place and every error lies at that place or below it; otherwise one fault per error out of place, or one that
- * names the missing refusal.
+ * place and every error lies at that place or below it; otherwise one fault per error out of place, and one that
+ * names the missing refusal where no error carries the keyword at the place.
  * @param {readonly ErrorObject[]} errors  the validator's errors for the document
  * @param {string} keyword  the keyword the record names
  * @param {string} at  the place the record names, a JSON Pointer
@@ -368,7 +404,9 @@ export function newerFaults(errors, places) {
     .filter((error) => !places.some((place) => liesAt(error.instancePath, place)))
     .map((error) => `an error outside what is newer (${places.join(", ")}): ${errorWords(error)}`);
 }
+//endregion
 
+//region What a schema, a document and a vocabulary file hold
 /**
  * The enum of a definition of a schema.
  * @param {SchemaObject} schema
@@ -391,7 +429,8 @@ export function enumOf(schema, def) {
  * @param {SchemaObject} schema
  * @param {"element" | "mark" | "action" | "placement"} union
  * @returns {readonly string[]}
- * @throws a TypeError when a branch is not a $ref to a definition with that const: a defect of the schema.
+ * @throws a TypeError when the union has no oneOf, or when a branch is not a $ref to a definition with that const:
+ *   a defect of the schema.
  */
 export function kindsOf(schema, union) {
   /** @type {unknown} */
@@ -502,7 +541,9 @@ export function termsOf(text) {
   }
   return terms;
 }
+//endregion
 
+//region The rules beyond the schemas
 /**
  * The breaks of tabs-together in one list of elements.
  * @param {Json | undefined} list
@@ -811,7 +852,9 @@ export function tokenProblems(document, names) {
   }
   return inDocumentOrder(document, problems);
 }
+//endregion
 
+//region Defaults, and a writer's form
 /**
  * Every place in a schema that states a default, as a JSON Pointer into the schema, with the default, in document
  * order. It does not look inside a default, an enum or a const, which hold values and no schema.
@@ -894,10 +937,13 @@ function defaultFaults(object, defaults, at) {
  * which is that tone's default: the element's own tone, or, where it writes none, the default that common states,
  * read from the same map of common's defaults. For a board-index/1 document: one for each field of a board written
  * at the default that board states. A field is at its default when it compares equal to it by isDeepStrictEqual. Each
- * fault names the place and the field. What it cannot read as a document gives no fault.
+ * fault names the place and the field. What it cannot read as a document gives no fault. A schema that is not
+ * board-index/1 is read as board-elements/1.
  * @param {Json} document
- * @param {SchemaObject} schema  the document's schema
+ * @param {SchemaObject} schema  the document's schema, board-elements/1 or board-index/1
  * @returns {readonly string[]}
+ * @throws as majorOf, a TypeError, for a document that is an object beside a schema that is neither of the two, such
+ *   as board-tokens/1, which holds no union of elements.
  */
 export function writerFaults(document, schema) {
   /** @type {string[]} */
@@ -968,3 +1014,4 @@ export function writerFaults(document, schema) {
   }
   return faults;
 }
+//endregion

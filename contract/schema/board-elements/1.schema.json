@@ -9,6 +9,7 @@
       "const": "board-elements/1"
     },
     "kind": {
+      "description": "The kind of board. The top level is no element, mark, action or placement, so its kind names the board's.",
       "enum": [
         "plan-board",
         "work-board",
@@ -16,6 +17,7 @@
       ]
     },
     "title": {
+      "description": "The board's title.",
       "type": "string"
     },
     "header": {
@@ -52,7 +54,7 @@
   "$defs": {
     "elementKey": {
       "title": "The key of an element",
-      "description": "A string with no white space, used once in its document (rule key-once) and the same in every document written while the element is the same element. A part, a slot and a step carry keys of the same form, counted with the elements' keys.",
+      "description": "A string of one character or more, none of them white space, used once in its document (rule key-once) and the same in every document written while the element is the same element. A part, a slot and a step carry keys of the same form, counted with the elements' keys.",
       "type": "string",
       "pattern": "^\\S+$"
     },
@@ -64,14 +66,14 @@
     },
     "documentKey": {
       "title": "The key of a data document",
-      "description": "Where a board's data document stands under the address of its index: the owner's login and the repository's name in lower case, then the data file's path in its repository, ending in .json. A '!' stands before a repository's name that begins with '.', '_' or '-', or whose part before its first dot is a name Windows reserves.",
+      "description": "Where a board's data document stands under the address of its index: the owner's login and the repository's name in lower case, then the data file's path in its repository, ending in .json, at most 160 characters in all. A '!' stands before a repository's name that begins with '.', '_' or '-', or whose part before its first dot is a name Windows reserves, and nowhere else. Every segment, a '!' apart, holds only ASCII lower-case letters, digits, '.', '_' and '-' and does not end with '.'; a segment with no '!' also begins with none of '.', '_' and '-' and has no part before its first dot that Windows reserves.",
       "type": "string",
       "pattern": "^(?!(?:con|prn|aux|nul|com[1-9]|lpt[1-9])[./])[a-z0-9](?:[a-z0-9._-]*[a-z0-9_-])?/(?:(?!(?:con|prn|aux|nul|com[1-9]|lpt[1-9])[./])[a-z0-9](?:[a-z0-9._-]*[a-z0-9_-])?|!(?=[._-]|(?:con|prn|aux|nul|com[1-9]|lpt[1-9])[./])[a-z0-9._-]*[a-z0-9_-])(?:/(?!(?:con|prn|aux|nul|com[1-9]|lpt[1-9])[./])[a-z0-9](?:[a-z0-9._-]*[a-z0-9_-])?)*/(?!(?:con|prn|aux|nul|com[1-9]|lpt[1-9])\\.)[a-z0-9][a-z0-9._-]*\\.json$",
       "maxLength": 160
     },
     "stamp": {
       "title": "A time",
-      "description": "A whole-second UTC stamp.",
+      "description": "A whole-second UTC stamp, written YYYY-MM-DDTHH:MM:SSZ, such as 2026-12-20T14:07:00Z: a capital T and a capital Z, with no fraction of a second and no offset.",
       "type": "string",
       "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
     },
@@ -1397,7 +1399,7 @@
     },
     "action": {
       "title": "An action",
-      "description": "What choosing an element does, told apart by its 'kind'. Each value is a key or an address in the document.",
+      "description": "What choosing an element does, told apart by its 'kind'. Each value an action carries is written in the document (a key, an address, a file's path or, for setSwitch, a position), so an action never needs the board's data.",
       "type": "object",
       "discriminator": {
         "propertyName": "kind"
@@ -1559,7 +1561,7 @@
           "const": "openFile"
         },
         "path": {
-          "description": "The file's path in its repository, with '/' between its segments: none empty, none '.' or '..', no '/' at either end.",
+          "description": "The file's path in its repository, with '/' between its segments: none empty, none '.' or '..', no '/' at either end, and no backslash anywhere.",
           "type": "string",
           "pattern": "^(?!(?:[^/]*/)*\\.{1,2}(?:/|$))[^/\\\\]+(?:/[^/\\\\]+)*$"
         }

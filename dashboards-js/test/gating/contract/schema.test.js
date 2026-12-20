@@ -12,6 +12,7 @@ import { createAjv, defaultsIn, readSchema, REFUSING_KEYWORDS, SCHEMA_KEYWORDS }
 /** @typedef {import("./support.js").SchemaName} SchemaName */
 /** @typedef {import("./support.js").Json} Json */
 
+//region What the cases share
 /** @type {readonly SchemaName[]} */
 const NAMES = ["board-elements", "board-index", "board-tokens"];
 const DIALECT = "https://json-schema.org/draft/2020-12/schema";
@@ -32,7 +33,8 @@ function compileFault(compile) {
 }
 
 /**
- * A definition of a schema, by the $ref that names it; undefined for a $ref to no definition.
+ * A definition of a schema, by the $ref that names it: its name, and the definition, undefined where $defs holds none
+ * of that name. Undefined for a value that is no string beginning #/$defs/.
  * @param {SchemaObject} schema
  * @param {unknown} ref
  * @returns {{ readonly name: string; readonly def: SchemaObject | undefined } | undefined}
@@ -113,7 +115,9 @@ function wordsOf(value) {
  * @property {Readonly<Record<string, string>>} refs
  * @property {Readonly<Record<string, Lists>>} patterns
  */
+//endregion
 
+//region What the contract lists of each schema
 // A revision as the index writes it, the SHA-256 of a data document's bytes.
 const DIGEST = "66ff105dd8e314424cdb9d181be410ec083747cb8e91f998a9dd93a89417529c";
 
@@ -278,7 +282,8 @@ const HELD = new Map([
         "/$defs/action-openBoard/properties/board": "documentKey",
       },
       patterns: {
-        // U+0085 and U+200B are no white space of ECMA-262; U+00A0, U+3000, U+FEFF and U+2028 are.
+        // U+0085 and U+200B are neither white space nor a line terminator of ECMA-262, so \S matches them; U+00A0,
+        // U+3000 and U+FEFF are white space and U+2028 is a line terminator, and \s matches both.
         "/$defs/elementKey": {
           accepted: [
             "a",
@@ -458,7 +463,9 @@ const HELD = new Map([
     },
   ],
 ]);
+//endregion
 
+//region The cases of each schema
 for (const name of NAMES) {
   describe(`contract/schema/${name}/1.schema.json`, () => {
     const schema = readSchema(name);
@@ -619,7 +626,7 @@ for (const name of NAMES) {
       const faults = [];
       /**
        * Holds what the schema states at each place to the list, a place on either side that the other lacks included.
-       * @param {string} what  what a place does: "requires" or "names"
+       * @param {string} what  what a place does, as a fault's words: "requires", "names" or "refers to"
        * @param {ReadonlyMap<string, readonly string[]>} stated  what the schema states, by place
        * @param {Readonly<Record<string, readonly string[]>>} listed  what the list gives, by place
        * @param {boolean} ordered  whether the order of the names counts
@@ -710,7 +717,9 @@ for (const name of NAMES) {
     });
   });
 }
+//endregion
 
+//region The unions of board-elements/1, what it holds alike with board-index/1, and the key of a data document
 describe("contract/schema/board-elements/1.schema.json, its unions and what it holds alike with board-index/1", () => {
   const elements = readSchema("board-elements");
   const index = readSchema("board-index");
@@ -802,9 +811,10 @@ describe("contract/schema/board-index/1.schema.json, its key of a data document"
     const tooLong = `${prefix}${"a".repeat(161 - prefix.length - suffix.length)}${suffix}`;
     assert.equal(longest.length, 160);
     assert.equal(tooLong.length, 161);
-    // Accepted: this repository's own keys, with the ! before a name that begins with a dot; a ! before a name
-    // Windows reserves, alone or before a dot, and before a name that begins with _ or -; names that only begin like
-    // a reserved one (com10, auxiliary, aux_notes, con1); the shortest key; a dot inside a segment.
+    // Accepted: this repository's own keys and those of two other repositories of the organization, with the !
+    // before a name that begins with a dot; a ! before a name Windows reserves, alone or before a dot, and before a
+    // name that begins with _ or -; names that only begin like a reserved one (com10, auxiliary, aux_notes, con1);
+    // the shortest key; a dot inside a segment.
     const accepted = [
       "spartanlaboratories/!.dashboards/docs/plans/1-contract-and-dashboards-js/5-contract/plan.json",
       "spartanlaboratories/!.dashboards/docs/plans/1-contract-and-dashboards-js/4-repository-foundation/plan.json",
@@ -869,7 +879,9 @@ describe("contract/schema/board-index/1.schema.json, its key of a data document"
     }
   });
 });
+//endregion
 
+//region The defaults each schema states
 /**
  * The defaults each schema states: each place, a JSON Pointer into the schema, with its value. board-tokens/1 states
  * none, so a default it gains fails its case.
@@ -938,3 +950,4 @@ for (const [name, listed] of DEFAULTS) {
     });
   });
 }
+//endregion

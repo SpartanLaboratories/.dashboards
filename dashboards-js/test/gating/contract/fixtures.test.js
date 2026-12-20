@@ -35,6 +35,7 @@ import {
 /** @typedef {import("./support.js").Json} Json */
 /** @typedef {import("./support.js").Problem} Problem */
 
+//region What the cases share
 /** @type {readonly SchemaName[]} */
 const NAMES = ["board-elements", "board-index", "board-tokens"];
 /** @type {readonly Group[]} */
@@ -127,8 +128,9 @@ function problemWords(problems) {
 }
 
 /**
- * Every file and every name under a folder of the contract: the files by their paths below the folder, with /
- * between the segments, and the name of each file and folder met on the way.
+ * Every file and every folder under a folder of the contract, by their paths below it, with / between the segments:
+ * the files alone, and, as names, the files and the folders together. Each folder is read in the order of its entries'
+ * names, a folder before what it holds.
  * @param {string} folder  the folder's path below contract/
  * @returns {{ readonly files: readonly string[]; readonly names: readonly string[] }}
  */
@@ -286,7 +288,9 @@ function unwritten(schema, written, name) {
   }
   return missing;
 }
+//endregion
 
+//region The list of the folders' files
 /**
  * Every file of each schema's folder of documents, by its path below contract/fixtures/<schema name>/, with the SHA-256
  * of its bytes: the documents every module is tested against and their records. A document or a record changes, comes
@@ -418,11 +422,13 @@ const MANIFEST = new Map([
       ["newer/unknown-tone.json", "126d167e5467bffd33822ff9ce3b3021c5693c01a761ac949bbc88a5a367be4f"],
       ["newer.json", "d60d48c079586321625458abfccf95446c95c06c9da0ef714b9f498a60616bc9"],
       ["valid/other-values.json", "5634ed500c234fe10007bfee04a9cf1c418f5525d3e59e75adb84ad7fb0a9803"],
-      ["valid.json", "d3bc71f5195914858e32bd412d2c0bf4b4312e71f6b1bac3cd3df8e08c4bc8d9"],
+      ["valid.json", "c3023fd8c5bab663fc3cd3c7b32dcab2da5a1f788310f3fbe602967163e2a2fb"],
     ],
   ],
 ]);
+//endregion
 
+//region The cases
 describe("contract/fixtures/", () => {
   /** @type {Map<SchemaName, ValidateFunction>} */
   const validators = new Map();
@@ -920,3 +926,4 @@ describe("contract/fixtures/", () => {
     );
   });
 });
+//endregion

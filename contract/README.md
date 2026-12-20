@@ -112,7 +112,7 @@ the fields its own kind adds:
 
 | Field | Form | Default | Taken by |
 |---|---|---|---|
-| `key` | a string with no white space | none: required | every element |
+| `key` | a string of one character or more, none of them white space | none: required | every element |
 | `tone` | a tone name of the [token sets](#the-token-sets) | `neutral` | every element |
 | `state` | `planned` or `live` | `live` | every element |
 | `subject` | a selection key | none | every element |
@@ -151,8 +151,9 @@ element's `marks`, never a child, so that a reader that does not know a mark dra
 | `Arrow` | the element it starts from | `to`, required: the key of the element it ends at; `tone` |
 | `Tracer` | the element it starts from, a summary figure | `to`, required: the key of the element, part, slot or step the figure was drawn from; `text`, required: the value it carries; `tone` |
 
-**The actions.** An element carries at most one. Each value is a key or an address in the document, so an action
-never needs the board's data. A reader treats an action it does not know as none.
+**The actions.** An element carries at most one. Each value an action carries is written in the document (a key, an
+address, a file's path or, for `setSwitch`, a position), so an action never needs the board's data. A reader treats an
+action it does not know as none.
 
 | Action | Its fields, all required | What it does |
 |---|---|---|
@@ -162,7 +163,7 @@ never needs the board's data. A reader treats an action it does not know as none
 | `setSwitch` | `target`, a Switch's key; `on`, a boolean | sets that Switch to the position |
 | `openBoard` | `board`, the key of a board's first data document in the index | opens that board |
 | `openLink` | `href`, an absolute `https:` or `http:` address | opens the address |
-| `openFile` | `path`, a file of the board's own repository, by its path there with `/` between its segments | opens or names the file |
+| `openFile` | `path`, a file of the board's own repository, by its path there with `/` between its segments and no backslash | opens or names the file |
 
 An element may also name one selection key, its `subject`, and is marked while the selection holds that key. Nothing
 is implied between the two: an element that both shows a key and chooses it carries both. A selection key is an
@@ -289,7 +290,7 @@ closed; the values follow the boards' colour coding and are not promised.
     `locality-parent-organization` and `locality-external`;
   - the ramp of the test sets: `test-set-gating`, `test-set-component`, `test-set-integration`,
     `test-set-deterministic`, `test-set-e2e`, `test-set-nonfunctional` and `test-set-uat`;
-  - the two surfaces the slots were checked against, `background` and `surface`.
+  - the two surfaces, `background` and `surface`; the system slots were checked against `surface`.
 - **The text roles**: `title`, `heading`, `body` (the default), `label`, `caption`, `figure` and `code`.
 - **The states**: `planned`, not there yet and drawn dashed, and `live`, the default.
 - **One set of neutrals.** The palette holds one value per tone and theme, the cool neutrals of the repository and

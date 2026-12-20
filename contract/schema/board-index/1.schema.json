@@ -37,7 +37,7 @@
     },
     "documentKey": {
       "title": "The key of a data document",
-      "description": "Where a board's data document stands under the address of its index: the owner's login and the repository's name in lower case, then the data file's path in its repository, ending in .json. A '!' stands before a repository's name that begins with '.', '_' or '-', or whose part before its first dot is a name Windows reserves.",
+      "description": "Where a board's data document stands under the address of its index: the owner's login and the repository's name in lower case, then the data file's path in its repository, ending in .json, at most 160 characters in all. A '!' stands before a repository's name that begins with '.', '_' or '-', or whose part before its first dot is a name Windows reserves, and nowhere else. Every segment, a '!' apart, holds only ASCII lower-case letters, digits, '.', '_' and '-' and does not end with '.'; a segment with no '!' also begins with none of '.', '_' and '-' and has no part before its first dot that Windows reserves.",
       "type": "string",
       "pattern": "^(?!(?:con|prn|aux|nul|com[1-9]|lpt[1-9])[./])[a-z0-9](?:[a-z0-9._-]*[a-z0-9_-])?/(?:(?!(?:con|prn|aux|nul|com[1-9]|lpt[1-9])[./])[a-z0-9](?:[a-z0-9._-]*[a-z0-9_-])?|!(?=[._-]|(?:con|prn|aux|nul|com[1-9]|lpt[1-9])[./])[a-z0-9._-]*[a-z0-9_-])(?:/(?!(?:con|prn|aux|nul|com[1-9]|lpt[1-9])[./])[a-z0-9](?:[a-z0-9._-]*[a-z0-9_-])?)*/(?!(?:con|prn|aux|nul|com[1-9]|lpt[1-9])\\.)[a-z0-9][a-z0-9._-]*\\.json$",
       "maxLength": 160
@@ -50,7 +50,7 @@
     },
     "fileUrl": {
       "title": "A place on the machine",
-      "description": "An absolute file: URL, read back through the runtime and never compared as a string.",
+      "description": "An absolute file: URL that begins with 'file://' in lower case, as Node's url.pathToFileURL(path).href and the JVM's Path.toUri() write it, read back through the runtime and never compared as a string.",
       "type": "string",
       "pattern": "^file://"
     },

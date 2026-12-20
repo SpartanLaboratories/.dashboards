@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://spartanlaboratories.github.io/.dashboards/contract/schema/board-tokens/1.schema.json",
   "title": "board-tokens/1",
-  "description": "The boards' tones, each with its colour in the light and the dark theme, their text roles and their states. The names are promised by this major; the values follow the boards' colour coding and are not. A reader accepts this major, ignores a name or a field it does not know, and refuses a document that lacks a name of this major or holds one twice.",
+  "description": "The boards' tones, each with its colour in the light and the dark theme, their text roles and their states. The names are promised by this major; the values follow the boards' colour coding and are not. A reader accepts this major and refuses any other; it ignores a name or a field it does not know, and refuses a document that lacks a name of this major or holds one twice.",
   "type": "object",
   "properties": {
     "schema": {
