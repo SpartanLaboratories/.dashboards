@@ -380,8 +380,8 @@ a JVM test ever validates the fixtures against the schemas, `networknt/json-sche
     no fragment)" (§8.2.1.1); "Note that this URI is an identifier and not necessarily a network locator" (§8.2.1);
     "MUST be a URI (containing a scheme) and this URI MUST be normalized" (§8.1.1).
     <https://json-schema.org/draft/2020-12/json-schema-core>.
-14. **Hyperjump's stable output.** "Only the `FLAG` output format is part of the Stable API. Additional [output
-    formats](#output-formats) are included as part of the Experimental API." README of `@hyperjump/json-schema` 1.18.1, from its published
+14. **Hyperjump's stable output.** "Only the `FLAG` output format is part of the Stable API. Additional output
+    formats are included as part of the Experimental API." README of `@hyperjump/json-schema` 1.18.1, from its published
     tarball; <https://github.com/hyperjump-io/json-schema>.
 15. **cfworker's background and errors.** "Cloudflare workers do not have APIs required by [Ajv](https://ajv.js.org/)
     schema compilation (`eval` or `new Function(code)`)." `dist/esm/types.d.ts`: `export interface OutputUnit {`
