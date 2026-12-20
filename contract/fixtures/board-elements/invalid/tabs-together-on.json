@@ -1,0 +1,24 @@
+{
+  "schema": "board-elements/1",
+  "kind": "work-board",
+  "title": "A Label and then a Tab in what a Switch shows on",
+  "header": [
+    {
+      "kind": "Switch",
+      "key": "scale",
+      "text": "Scale",
+      "onChildren": [
+        {
+          "kind": "Label",
+          "key": "scale-label",
+          "text": "By hours"
+        },
+        {
+          "kind": "Tab",
+          "key": "tab-inner",
+          "text": "Inner"
+        }
+      ]
+    }
+  ]
+}

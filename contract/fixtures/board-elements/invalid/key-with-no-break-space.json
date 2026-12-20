@@ -1,0 +1,12 @@
+{
+  "schema": "board-elements/1",
+  "kind": "work-board",
+  "title": "A key that holds a no-break space",
+  "header": [
+    {
+      "kind": "Chip",
+      "key": "header\u00a0fact",
+      "text": "12 issues"
+    }
+  ]
+}

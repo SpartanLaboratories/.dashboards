@@ -1,0 +1,24 @@
+{
+  "schema": "board-elements/1",
+  "kind": "work-board",
+  "title": "One key in the inspector and in the footer, the footer written first",
+  "footer": [
+    {
+      "kind": "Text",
+      "key": "note",
+      "text": "Made from the board's data."
+    }
+  ],
+  "inspector": [
+    {
+      "subject": "row:gating",
+      "children": [
+        {
+          "kind": "Text",
+          "key": "note",
+          "text": "The gating set."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schema": "board-index/1",
+  "repositories": [
+    {
+      "owner": "example-owner",
+      "name": ".example-boards",
+      "boards": [
+        {
+          "kind": "work-board",
+          "title": "Example repository: work",
+          "documents": [
+            {
+              "key": "example-owner/.example-boards/docs/plans/board.json",
+              "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "file": "file:///home/example/.example-boards/docs/plans/board.json"
+            }
+          ],
+          "html": "file:///home/example/.example-boards/docs/plans/index.html"
+        }
+      ]
+    }
+  ]
+}

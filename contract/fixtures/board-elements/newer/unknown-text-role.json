@@ -1,0 +1,13 @@
+{
+  "schema": "board-elements/1",
+  "kind": "work-board",
+  "title": "A later text role",
+  "footer": [
+    {
+      "kind": "Text",
+      "key": "footer-note",
+      "text": "Made from the plan's data.",
+      "role": "display"
+    }
+  ]
+}

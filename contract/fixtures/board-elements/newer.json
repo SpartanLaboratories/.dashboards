@@ -1,0 +1,79 @@
+[
+  {
+    "file": "unknown-kind.json",
+    "newer": [
+      "/header/0"
+    ],
+    "about": "An element of the kind Gauge, which this major does not hold and which is no term of the vocabulary. A reader reads of it its kind and its key alone: not its value, its Arrow or its action, nor the Disclosure and the Box at a place it holds. A Chip's Arrow names it."
+  },
+  {
+    "file": "unknown-element-field.json",
+    "newer": [
+      "/tabs/0/children/0"
+    ],
+    "about": "A Card with the field emphasis, which this major does not hold."
+  },
+  {
+    "file": "unknown-top-field.json",
+    "newer": [
+      ""
+    ],
+    "about": "The top-level field theme, which this major does not hold."
+  },
+  {
+    "file": "unknown-mark.json",
+    "newer": [
+      "/header/0/marks/0"
+    ],
+    "about": "A mark of the kind Halo, which this major does not hold."
+  },
+  {
+    "file": "unknown-action.json",
+    "newer": [
+      "/header/0/action"
+    ],
+    "about": "An action of the kind copyText, which this major does not hold."
+  },
+  {
+    "file": "unknown-placement.json",
+    "newer": [
+      "/tabs/0/children/0/place"
+    ],
+    "about": "A placement of the kind stack, which this major does not hold; its child carries at and size, which a reader ignores with the placement."
+  },
+  {
+    "file": "unknown-tone.json",
+    "newer": [
+      "/header/0/tone"
+    ],
+    "about": "The tone sunset, which this major does not hold."
+  },
+  {
+    "file": "unknown-text-role.json",
+    "newer": [
+      "/footer/0/role"
+    ],
+    "about": "The text role display, which this major does not hold."
+  },
+  {
+    "file": "unknown-state.json",
+    "newer": [
+      "/header/0/state"
+    ],
+    "about": "The state archived, which this major does not hold."
+  },
+  {
+    "file": "unknown-named-value.json",
+    "newer": [
+      "/tabs/0/children/0/corners"
+    ],
+    "about": "A Box's corners are bevelled, a value this major does not hold."
+  },
+  {
+    "file": "unknown-board-kind.json",
+    "newer": [
+      "/kind"
+    ],
+    "about": "The board kind system-board, which this major does not hold."
+  }
+]

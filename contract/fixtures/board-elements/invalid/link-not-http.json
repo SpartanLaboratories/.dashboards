@@ -1,0 +1,16 @@
+{
+  "schema": "board-elements/1",
+  "kind": "work-board",
+  "title": "A link that is no address",
+  "header": [
+    {
+      "kind": "Chip",
+      "key": "header-fact",
+      "action": {
+        "kind": "openLink",
+        "href": "javascript:void(0)"
+      },
+      "text": "12 issues"
+    }
+  ]
+}

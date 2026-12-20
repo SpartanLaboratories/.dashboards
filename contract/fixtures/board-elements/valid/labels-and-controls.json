@@ -1,0 +1,133 @@
+{
+  "schema": "board-elements/1",
+  "kind": "org-work-board",
+  "title": "Example organization: labels and controls",
+  "tabs": [
+    {
+      "kind": "Tab",
+      "key": "tab-labels",
+      "text": "Labels",
+      "children": [
+        {
+          "kind": "Group",
+          "key": "sentence",
+          "place": {
+            "kind": "wrap"
+          },
+          "children": [
+            {
+              "kind": "Text",
+              "key": "sentence-title",
+              "text": "Testing the package",
+              "role": "title"
+            },
+            {
+              "kind": "Text",
+              "key": "sentence-caption",
+              "text": "From dashboards-js/",
+              "role": "caption"
+            },
+            {
+              "kind": "Text",
+              "key": "sentence-start",
+              "text": "Run"
+            },
+            {
+              "kind": "CodeLabel",
+              "key": "sentence-code",
+              "text": "npm test"
+            },
+            {
+              "kind": "Text",
+              "key": "sentence-end",
+              "text": "after the install, or one file with"
+            },
+            {
+              "kind": "Text",
+              "key": "sentence-command",
+              "text": "node --test",
+              "role": "code"
+            }
+          ]
+        },
+        {
+          "kind": "Text",
+          "key": "updated-at",
+          "time": "2026-12-20T14:07:00Z"
+        },
+        {
+          "kind": "Label",
+          "key": "label-module",
+          "text": "module 1"
+        },
+        {
+          "kind": "Pill",
+          "key": "pill-state",
+          "text": "open",
+          "glyph": "○"
+        },
+        {
+          "kind": "Chip",
+          "key": "chip-count",
+          "text": "12 issues"
+        },
+        {
+          "kind": "Tag",
+          "key": "tag-kind",
+          "text": "feature"
+        },
+        {
+          "kind": "DualStatePill",
+          "key": "pill-review",
+          "first": {
+            "text": "planned",
+            "glyph": "✓",
+            "tone": "good"
+          },
+          "second": {
+            "text": "built"
+          }
+        },
+        {
+          "kind": "Box",
+          "key": "swatch",
+          "corners": "rounded"
+        },
+        {
+          "kind": "Image",
+          "key": "logo",
+          "text": "The organization's mark"
+        },
+        {
+          "kind": "Switch",
+          "key": "scale-switch",
+          "text": "Show by day",
+          "offChildren": [
+            {
+              "kind": "Text",
+              "key": "scale-off-text",
+              "text": "One column per week."
+            }
+          ],
+          "onChildren": [
+            {
+              "kind": "Text",
+              "key": "scale-on-text",
+              "text": "One column per day."
+            }
+          ]
+        },
+        {
+          "kind": "Button",
+          "key": "scale-button",
+          "text": "By day",
+          "action": {
+            "kind": "setSwitch",
+            "target": "scale-switch",
+            "on": true
+          }
+        }
+      ]
+    }
+  ]
+}

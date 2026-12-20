@@ -1,0 +1,149 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://spartanlaboratories.github.io/.dashboards/contract/schema/board-index/1.schema.json",
+  "title": "board-index/1",
+  "description": "The boards of a set of checkouts, and where each of their data documents stands under the address of this index. A reader resolves each key against the index's own address, which ends in '/', and never makes or parses a key. A writer leaves out a field at its default. A reader accepts this major and refuses any other; it ignores a field it does not know and hands off a board of a kind it does not know. It refuses an index that names one data document's key or one repository twice.",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "board-index/1"
+    },
+    "repositories": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/repository"
+      }
+    }
+  },
+  "required": [
+    "schema",
+    "repositories"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "owner": {
+      "title": "A repository's owner",
+      "description": "The owner's login, as GitHub has it.",
+      "type": "string",
+      "pattern": "^[A-Za-z0-9](?:[A-Za-z0-9]|-(?=[A-Za-z0-9]))*$",
+      "maxLength": 39
+    },
+    "name": {
+      "title": "A repository's name",
+      "description": "The repository's name, as GitHub has it.",
+      "type": "string",
+      "pattern": "^[A-Za-z0-9._-]+$",
+      "maxLength": 100
+    },
+    "documentKey": {
+      "title": "The key of a data document",
+      "description": "Where a board's data document stands under the address of its index: the owner's login and the repository's name in lower case, then the data file's path in its repository, ending in .json. A '!' stands before a repository's name that begins with '.', '_' or '-', or whose part before its first dot is a name Windows reserves.",
+      "type": "string",
+      "pattern": "^(?!(?:con|prn|aux|nul|com[1-9]|lpt[1-9])[./])[a-z0-9](?:[a-z0-9._-]*[a-z0-9_-])?/(?:(?!(?:con|prn|aux|nul|com[1-9]|lpt[1-9])[./])[a-z0-9](?:[a-z0-9._-]*[a-z0-9_-])?|!(?=[._-]|(?:con|prn|aux|nul|com[1-9]|lpt[1-9])[./])[a-z0-9._-]*[a-z0-9_-])(?:/(?!(?:con|prn|aux|nul|com[1-9]|lpt[1-9])[./])[a-z0-9](?:[a-z0-9._-]*[a-z0-9_-])?)*/(?!(?:con|prn|aux|nul|com[1-9]|lpt[1-9])\\.)[a-z0-9][a-z0-9._-]*\\.json$",
+      "maxLength": 160
+    },
+    "revision": {
+      "title": "A revision",
+      "description": "The lowercase hexadecimal SHA-256 of a data document's bytes, the same from every copy and every host.",
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "fileUrl": {
+      "title": "A place on the machine",
+      "description": "An absolute file: URL, read back through the runtime and never compared as a string.",
+      "type": "string",
+      "pattern": "^file://"
+    },
+    "repository": {
+      "title": "A repository",
+      "description": "A repository and its boards. A repository stands once in the index, its owner and name compared whatever their case (rule repository-once).",
+      "type": "object",
+      "properties": {
+        "owner": {
+          "$ref": "#/$defs/owner"
+        },
+        "name": {
+          "$ref": "#/$defs/name"
+        },
+        "boards": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/board"
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "owner",
+        "name",
+        "boards"
+      ],
+      "additionalProperties": false
+    },
+    "board": {
+      "title": "A board",
+      "type": "object",
+      "properties": {
+        "kind": {
+          "description": "The kind of board.",
+          "enum": [
+            "plan-board",
+            "work-board",
+            "org-work-board"
+          ]
+        },
+        "title": {
+          "description": "The board's title.",
+          "type": "string"
+        },
+        "documents": {
+          "description": "The data documents it is made from, the first the one that names it.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/document"
+          },
+          "minItems": 1
+        },
+        "html": {
+          "description": "Where its HTML board is on the machine.",
+          "$ref": "#/$defs/fileUrl"
+        },
+        "live": {
+          "description": "Whether it follows a live run.",
+          "type": "boolean",
+          "default": false
+        }
+      },
+      "required": [
+        "kind",
+        "title",
+        "documents",
+        "html"
+      ],
+      "additionalProperties": false
+    },
+    "document": {
+      "title": "A data document",
+      "description": "One data document of a board. Its key stands once in the index (rule document-key-once).",
+      "type": "object",
+      "properties": {
+        "key": {
+          "$ref": "#/$defs/documentKey"
+        },
+        "revision": {
+          "$ref": "#/$defs/revision"
+        },
+        "file": {
+          "description": "Where it is on the machine.",
+          "$ref": "#/$defs/fileUrl"
+        }
+      },
+      "required": [
+        "key",
+        "revision",
+        "file"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

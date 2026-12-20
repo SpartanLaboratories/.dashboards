@@ -1,0 +1,24 @@
+{
+  "schema": "board-elements/1",
+  "kind": "work-board",
+  "title": "One key in an inspector entry and on a Legend, the Legend written first",
+  "legends": [
+    {
+      "kind": "Legend",
+      "key": "note",
+      "text": "Sets"
+    }
+  ],
+  "inspector": [
+    {
+      "subject": "row:gating",
+      "children": [
+        {
+          "kind": "Text",
+          "key": "note",
+          "text": "The gating set."
+        }
+      ]
+    }
+  ]
+}

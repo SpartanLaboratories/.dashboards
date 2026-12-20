@@ -1,0 +1,16 @@
+{
+  "schema": "board-elements/1",
+  "kind": "work-board",
+  "title": "A board's key that is too long",
+  "header": [
+    {
+      "kind": "Chip",
+      "key": "header-fact",
+      "action": {
+        "kind": "openBoard",
+        "board": "example-owner/example-repo/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/plan.json"
+      },
+      "text": "The other board"
+    }
+  ]
+}

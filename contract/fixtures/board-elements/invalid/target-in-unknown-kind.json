@@ -1,0 +1,27 @@
+{
+  "schema": "board-elements/1",
+  "kind": "work-board",
+  "title": "A toggle of a Disclosure that an element of a later kind holds",
+  "header": [
+    {
+      "kind": "Gauge",
+      "key": "gauge-build",
+      "children": [
+        {
+          "kind": "Disclosure",
+          "key": "gauge-details",
+          "text": "Details"
+        }
+      ]
+    },
+    {
+      "kind": "Button",
+      "key": "show-details",
+      "text": "Details",
+      "action": {
+        "kind": "toggle",
+        "target": "gauge-details"
+      }
+    }
+  ]
+}

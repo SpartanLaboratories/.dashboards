@@ -1,0 +1,23 @@
+{
+  "schema": "board-elements/1",
+  "kind": "work-board",
+  "title": "A toggle of a Tab",
+  "header": [
+    {
+      "kind": "Button",
+      "key": "toggle-one",
+      "text": "One",
+      "action": {
+        "kind": "toggle",
+        "target": "tab-one"
+      }
+    }
+  ],
+  "tabs": [
+    {
+      "kind": "Tab",
+      "key": "tab-one",
+      "text": "One"
+    }
+  ]
+}

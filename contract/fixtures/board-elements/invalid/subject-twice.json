@@ -1,0 +1,15 @@
+{
+  "schema": "board-elements/1",
+  "kind": "work-board",
+  "title": "Two inspector entries for one key",
+  "inspector": [
+    {
+      "subject": "row:gating",
+      "text": "gating"
+    },
+    {
+      "subject": "row:gating",
+      "text": "gating, again"
+    }
+  ]
+}

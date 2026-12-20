@@ -1,0 +1,19 @@
+{
+  "schema": "board-elements/1",
+  "kind": "work-board",
+  "title": "One key on a Legend and in the footer, the footer written first",
+  "footer": [
+    {
+      "kind": "Text",
+      "key": "note",
+      "text": "Made from the board's data."
+    }
+  ],
+  "legends": [
+    {
+      "kind": "Legend",
+      "key": "note",
+      "text": "Sets"
+    }
+  ]
+}

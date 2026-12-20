@@ -1,0 +1,16 @@
+[
+  {
+    "file": "unknown-tone.json",
+    "newer": [
+      "/tones/43"
+    ],
+    "about": "A tone named system-13, which this major does not hold, after every name of the major."
+  },
+  {
+    "file": "unknown-field.json",
+    "newer": [
+      "/tones/0"
+    ],
+    "about": "A tone with the field contrast, which this major does not hold."
+  }
+]

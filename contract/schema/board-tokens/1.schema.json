@@ -1,0 +1,182 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://spartanlaboratories.github.io/.dashboards/contract/schema/board-tokens/1.schema.json",
+  "title": "board-tokens/1",
+  "description": "The boards' tones, each with its colour in the light and the dark theme, their text roles and their states. The names are promised by this major; the values follow the boards' colour coding and are not. A reader accepts this major, ignores a name or a field it does not know, and refuses a document that lacks a name of this major or holds one twice.",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "board-tokens/1"
+    },
+    "tones": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/tone"
+      }
+    },
+    "textRoles": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/textRole"
+      }
+    },
+    "states": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/state"
+      }
+    }
+  },
+  "required": [
+    "schema",
+    "tones",
+    "textRoles",
+    "states"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "colour": {
+      "title": "A colour",
+      "description": "An sRGB colour as #rrggbb, in lower case.",
+      "type": "string",
+      "pattern": "^#[0-9a-f]{6}$"
+    },
+    "title": {
+      "title": "A title",
+      "description": "What a name stands for, in a few words.",
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "toneName": {
+      "title": "A tone's name",
+      "description": "The tone names of this major, each held once (rule names-once).",
+      "enum": [
+        "system-1",
+        "system-2",
+        "system-3",
+        "system-4",
+        "system-5",
+        "system-6",
+        "system-7",
+        "system-8",
+        "system-9",
+        "system-10",
+        "system-11",
+        "system-12",
+        "plain",
+        "neutral",
+        "strong-neutral",
+        "good",
+        "warning",
+        "serious",
+        "critical",
+        "accent",
+        "work-planning-a",
+        "work-planning-b",
+        "work-build-a",
+        "work-build-b",
+        "work-checking-a",
+        "work-checking-b",
+        "work-landing-a",
+        "work-landing-b",
+        "work-other-a",
+        "work-other-b",
+        "locality-repository",
+        "locality-organization",
+        "locality-parent-organization",
+        "locality-external",
+        "test-set-gating",
+        "test-set-component",
+        "test-set-integration",
+        "test-set-deterministic",
+        "test-set-e2e",
+        "test-set-nonfunctional",
+        "test-set-uat",
+        "background",
+        "surface"
+      ]
+    },
+    "textRoleName": {
+      "title": "A text role's name",
+      "description": "The text role names of this major, each held once (rule names-once).",
+      "enum": [
+        "title",
+        "heading",
+        "body",
+        "label",
+        "caption",
+        "figure",
+        "code"
+      ]
+    },
+    "stateName": {
+      "title": "A state's name",
+      "description": "The state names of this major, each held once (rule names-once).",
+      "enum": [
+        "planned",
+        "live"
+      ]
+    },
+    "tone": {
+      "title": "A tone",
+      "type": "object",
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/toneName"
+        },
+        "title": {
+          "$ref": "#/$defs/title"
+        },
+        "light": {
+          "description": "Its colour in the light theme.",
+          "$ref": "#/$defs/colour"
+        },
+        "dark": {
+          "description": "Its colour in the dark theme.",
+          "$ref": "#/$defs/colour"
+        }
+      },
+      "required": [
+        "name",
+        "title",
+        "light",
+        "dark"
+      ],
+      "additionalProperties": false
+    },
+    "textRole": {
+      "title": "A text role",
+      "type": "object",
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/textRoleName"
+        },
+        "title": {
+          "$ref": "#/$defs/title"
+        }
+      },
+      "required": [
+        "name",
+        "title"
+      ],
+      "additionalProperties": false
+    },
+    "state": {
+      "title": "A state",
+      "type": "object",
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/stateName"
+        },
+        "title": {
+          "$ref": "#/$defs/title"
+        }
+      },
+      "required": [
+        "name",
+        "title"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

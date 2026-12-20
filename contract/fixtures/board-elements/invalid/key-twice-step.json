@@ -1,0 +1,30 @@
+{
+  "schema": "board-elements/1",
+  "kind": "work-board",
+  "title": "One key on an element and on a step of a StepBar",
+  "header": [
+    {
+      "kind": "Chip",
+      "key": "plan",
+      "text": "Plan"
+    }
+  ],
+  "tabs": [
+    {
+      "kind": "Tab",
+      "key": "tab-one",
+      "text": "One",
+      "children": [
+        {
+          "kind": "StepBar",
+          "key": "steps-work",
+          "steps": [
+            {
+              "key": "plan"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

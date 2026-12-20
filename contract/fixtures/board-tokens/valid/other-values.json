@@ -1,0 +1,303 @@
+{
+  "schema": "board-tokens/1",
+  "tones": [
+    {
+      "name": "system-1",
+      "title": "blue",
+      "light": "#3987e5",
+      "dark": "#2a78d6"
+    },
+    {
+      "name": "system-2",
+      "title": "purple",
+      "light": "#8a44d8",
+      "dark": "#653184"
+    },
+    {
+      "name": "system-3",
+      "title": "teal",
+      "light": "#1f8089",
+      "dark": "#0d7680"
+    },
+    {
+      "name": "system-4",
+      "title": "indigo",
+      "light": "#b4bef5",
+      "dark": "#1d2660"
+    },
+    {
+      "name": "system-5",
+      "title": "orchid",
+      "light": "#a86fb8",
+      "dark": "#9656aa"
+    },
+    {
+      "name": "system-6",
+      "title": "sky",
+      "light": "#31b5f4",
+      "dark": "#1a9ec7"
+    },
+    {
+      "name": "system-7",
+      "title": "harbour",
+      "light": "#9ae2f4",
+      "dark": "#203d4b"
+    },
+    {
+      "name": "system-8",
+      "title": "violet",
+      "light": "#c790d0",
+      "dark": "#7700c7"
+    },
+    {
+      "name": "system-9",
+      "title": "lagoon",
+      "light": "#11978e",
+      "dark": "#008a81"
+    },
+    {
+      "name": "system-10",
+      "title": "cobalt",
+      "light": "#245eff",
+      "dark": "#7780f8"
+    },
+    {
+      "name": "system-11",
+      "title": "iris",
+      "light": "#8365bd",
+      "dark": "#271ea9"
+    },
+    {
+      "name": "system-12",
+      "title": "fjord",
+      "light": "#00c7ba",
+      "dark": "#09534e"
+    },
+    {
+      "name": "plain",
+      "title": "plain ink",
+      "light": "#eef1f6",
+      "dark": "#0e1420"
+    },
+    {
+      "name": "neutral",
+      "title": "neutral",
+      "light": "#8a93a5",
+      "dark": "#7d879a"
+    },
+    {
+      "name": "strong-neutral",
+      "title": "strong neutral",
+      "light": "#b8c0ce",
+      "dark": "#4a5468"
+    },
+    {
+      "name": "good",
+      "title": "good",
+      "light": "#0ca30c",
+      "dark": "#0ca30c"
+    },
+    {
+      "name": "warning",
+      "title": "warning",
+      "light": "#fab219",
+      "dark": "#fab219"
+    },
+    {
+      "name": "serious",
+      "title": "serious",
+      "light": "#ec835a",
+      "dark": "#ec835a"
+    },
+    {
+      "name": "critical",
+      "title": "critical",
+      "light": "#d03b3b",
+      "dark": "#d03b3b"
+    },
+    {
+      "name": "accent",
+      "title": "accent",
+      "light": "#a58bff",
+      "dark": "#6d47e0"
+    },
+    {
+      "name": "work-planning-a",
+      "title": "planning, first end",
+      "light": "#3a7fd0",
+      "dark": "#5596de"
+    },
+    {
+      "name": "work-planning-b",
+      "title": "planning, second end",
+      "light": "#80b6f0",
+      "dark": "#1d5cab"
+    },
+    {
+      "name": "work-build-a",
+      "title": "build, first end",
+      "light": "#1a8a8c",
+      "dark": "#1f9294"
+    },
+    {
+      "name": "work-build-b",
+      "title": "build, second end",
+      "light": "#4cc4c2",
+      "dark": "#0c5c61"
+    },
+    {
+      "name": "work-checking-a",
+      "title": "checking, first end",
+      "light": "#a35cbd",
+      "dark": "#b67ad0"
+    },
+    {
+      "name": "work-checking-b",
+      "title": "checking, second end",
+      "light": "#d095e6",
+      "dark": "#84409f"
+    },
+    {
+      "name": "work-landing-a",
+      "title": "landing, first end",
+      "light": "#b8c4fa",
+      "dark": "#2e3d99"
+    },
+    {
+      "name": "work-landing-b",
+      "title": "landing, second end",
+      "light": "#d4dcfd",
+      "dark": "#1d2870"
+    },
+    {
+      "name": "work-other-a",
+      "title": "other work, first end",
+      "light": "#6d7179",
+      "dark": "#9d9fa5"
+    },
+    {
+      "name": "work-other-b",
+      "title": "other work, second end",
+      "light": "#eef1f6",
+      "dark": "#0e1420"
+    },
+    {
+      "name": "locality-repository",
+      "title": "this repository",
+      "light": "#464b53",
+      "dark": "#c8c9cc"
+    },
+    {
+      "name": "locality-organization",
+      "title": "this organization",
+      "light": "#787c83",
+      "dark": "#91949a"
+    },
+    {
+      "name": "locality-parent-organization",
+      "title": "the parent organization",
+      "light": "#aeb1b7",
+      "dark": "#555a62"
+    },
+    {
+      "name": "locality-external",
+      "title": "external",
+      "light": "#eef1f6",
+      "dark": "#0e1420"
+    },
+    {
+      "name": "test-set-gating",
+      "title": "gating",
+      "light": "#42474f",
+      "dark": "#ccced1"
+    },
+    {
+      "name": "test-set-component",
+      "title": "component",
+      "light": "#60646c",
+      "dark": "#abadb2"
+    },
+    {
+      "name": "test-set-integration",
+      "title": "integration",
+      "light": "#7e8289",
+      "dark": "#8a8d93"
+    },
+    {
+      "name": "test-set-deterministic",
+      "title": "deterministic",
+      "light": "#989ca2",
+      "dark": "#6d7178"
+    },
+    {
+      "name": "test-set-e2e",
+      "title": "e2e",
+      "light": "#aeb1b7",
+      "dark": "#555a62"
+    },
+    {
+      "name": "test-set-nonfunctional",
+      "title": "nonfunctional",
+      "light": "#c3c6cc",
+      "dark": "#3e424c"
+    },
+    {
+      "name": "test-set-uat",
+      "title": "uat",
+      "light": "#eef1f6",
+      "dark": "#0e1420"
+    },
+    {
+      "name": "background",
+      "title": "background",
+      "light": "#10141b",
+      "dark": "#f3f5f8"
+    },
+    {
+      "name": "surface",
+      "title": "Card surface",
+      "light": "#171c25",
+      "dark": "#fcfcfd"
+    }
+  ],
+  "textRoles": [
+    {
+      "name": "title",
+      "title": "a board's title"
+    },
+    {
+      "name": "heading",
+      "title": "a Panel's, a Tab's or a Card's heading"
+    },
+    {
+      "name": "body",
+      "title": "running text"
+    },
+    {
+      "name": "label",
+      "title": "a short text that names or states one thing"
+    },
+    {
+      "name": "caption",
+      "title": "the small capitals over a fact"
+    },
+    {
+      "name": "figure",
+      "title": "a Tile's figure"
+    },
+    {
+      "name": "code",
+      "title": "code, in monospace"
+    }
+  ],
+  "states": [
+    {
+      "name": "planned",
+      "title": "not there yet, drawn dashed"
+    },
+    {
+      "name": "live",
+      "title": "there"
+    }
+  ]
+}

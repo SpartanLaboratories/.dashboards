@@ -1,0 +1,12 @@
+{
+  "schema": "board-elements/1",
+  "kind": "work-board",
+  "title": "A key that holds the character U+FEFF",
+  "header": [
+    {
+      "kind": "Chip",
+      "key": "header\ufefffact",
+      "text": "12 issues"
+    }
+  ]
+}

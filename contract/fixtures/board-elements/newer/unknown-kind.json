@@ -1,0 +1,48 @@
+{
+  "schema": "board-elements/1",
+  "kind": "work-board",
+  "title": "An element of a later kind",
+  "header": [
+    {
+      "kind": "Gauge",
+      "key": "header-gauge",
+      "value": 40,
+      "marks": [
+        {
+          "kind": "Arrow",
+          "to": "gauge-needle"
+        }
+      ],
+      "action": {
+        "kind": "toggle",
+        "target": "gauge-details"
+      },
+      "children": [
+        {
+          "kind": "Disclosure",
+          "key": "gauge-details",
+          "text": "Details"
+        },
+        {
+          "kind": "Box",
+          "key": "gauge-needle",
+          "at": {
+            "x": 12,
+            "y": 4
+          }
+        }
+      ]
+    },
+    {
+      "kind": "Chip",
+      "key": "header-fact",
+      "text": "12 issues",
+      "marks": [
+        {
+          "kind": "Arrow",
+          "to": "header-gauge"
+        }
+      ]
+    }
+  ]
+}

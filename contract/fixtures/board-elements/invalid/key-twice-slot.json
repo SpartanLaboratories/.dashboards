@@ -1,0 +1,31 @@
+{
+  "schema": "board-elements/1",
+  "kind": "work-board",
+  "title": "One key on an element and on a slot of a SlotBar",
+  "header": [
+    {
+      "kind": "Chip",
+      "key": "reviews",
+      "text": "2 reviews"
+    }
+  ],
+  "tabs": [
+    {
+      "kind": "Tab",
+      "key": "tab-one",
+      "text": "One",
+      "children": [
+        {
+          "kind": "SlotBar",
+          "key": "slots-reviews",
+          "max": 3,
+          "slots": [
+            {
+              "key": "reviews"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

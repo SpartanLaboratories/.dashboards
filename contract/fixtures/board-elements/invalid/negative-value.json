@@ -1,0 +1,28 @@
+{
+  "schema": "board-elements/1",
+  "kind": "work-board",
+  "title": "A part below zero",
+  "tabs": [
+    {
+      "kind": "Tab",
+      "key": "tab-one",
+      "text": "One",
+      "children": [
+        {
+          "kind": "ShareBar",
+          "key": "share-kinds",
+          "parts": [
+            {
+              "key": "share-kinds-planning",
+              "value": 3
+            },
+            {
+              "key": "share-kinds-build",
+              "value": -1
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,204 @@
+{
+  "schema": "board-elements/1",
+  "kind": "plan-board",
+  "title": "Example plan: the containers",
+  "header": [
+    {
+      "kind": "Chip",
+      "key": "header-issue",
+      "text": "example-owner/example-repo#12"
+    },
+    {
+      "kind": "Label",
+      "key": "header-branch",
+      "text": "feat/issue-12-example"
+    }
+  ],
+  "tabs": [
+    {
+      "kind": "Tab",
+      "key": "tab-plan",
+      "text": "Plan",
+      "children": [
+        {
+          "kind": "Panel",
+          "key": "panel-overview",
+          "text": "Overview",
+          "children": [
+            {
+              "kind": "Card",
+              "key": "card-summary",
+              "text": "Summary",
+              "children": [
+                {
+                  "kind": "Badge",
+                  "key": "card-summary-badge",
+                  "text": "3"
+                }
+              ]
+            },
+            {
+              "kind": "TextBoard",
+              "key": "overview-text",
+              "text": "The plan adds one module and its tests."
+            },
+            {
+              "kind": "CodeBlock",
+              "key": "overview-command",
+              "text": "npm ci\nnpm test"
+            },
+            {
+              "kind": "Disclosure",
+              "key": "overview-details",
+              "text": "Details",
+              "open": true,
+              "children": [
+                {
+                  "kind": "Text",
+                  "key": "overview-details-text",
+                  "text": "Shown from the start."
+                }
+              ]
+            },
+            {
+              "kind": "Group",
+              "key": "overview-tiles",
+              "background": true,
+              "place": {
+                "kind": "grid",
+                "columns": 3
+              },
+              "children": [
+                {
+                  "kind": "Tile",
+                  "key": "tile-stages",
+                  "text": "Stages",
+                  "figure": "7"
+                },
+                {
+                  "kind": "Tile",
+                  "key": "tile-tests",
+                  "text": "Tests",
+                  "figure": "29",
+                  "children": [
+                    {
+                      "kind": "ShareBar",
+                      "key": "tile-tests-shares",
+                      "parts": [
+                        {
+                          "key": "tile-tests-passing",
+                          "value": 27,
+                          "text": "passing"
+                        },
+                        {
+                          "key": "tile-tests-failing",
+                          "value": 2,
+                          "text": "failing"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "Tile",
+                  "key": "tile-files",
+                  "text": "Files",
+                  "figure": "84"
+                }
+              ]
+            },
+            {
+              "kind": "Row",
+              "key": "row-schemas",
+              "text": "The schemas",
+              "children": [
+                {
+                  "kind": "Cell",
+                  "key": "row-schemas-state",
+                  "text": "built"
+                },
+                {
+                  "kind": "Cell",
+                  "key": "row-schemas-owner",
+                  "children": [
+                    {
+                      "kind": "Label",
+                      "key": "row-schemas-owner-label",
+                      "text": "contract"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "Orbit",
+              "key": "orbit-systems",
+              "text": "Systems",
+              "children": [
+                {
+                  "kind": "Group",
+                  "key": "orbit-track-1",
+                  "children": [
+                    {
+                      "kind": "Label",
+                      "key": "orbit-item-contract",
+                      "text": "contract"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Group",
+                  "key": "orbit-track-2",
+                  "children": [
+                    {
+                      "kind": "Label",
+                      "key": "orbit-item-elements",
+                      "text": "elements"
+                    },
+                    {
+                      "kind": "Label",
+                      "key": "orbit-item-preview",
+                      "text": "preview"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "Tab",
+      "key": "tab-consequences",
+      "text": "Consequences",
+      "children": [
+        {
+          "kind": "Panel",
+          "key": "panel-consequences",
+          "children": [
+            {
+              "kind": "Group",
+              "key": "consequences-column",
+              "scroll": true,
+              "children": [
+                {
+                  "kind": "Cell",
+                  "key": "consequences-cell",
+                  "text": "Nothing is published yet."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "footer": [
+    {
+      "kind": "Text",
+      "key": "footer-note",
+      "text": "Made from the plan's data."
+    }
+  ]
+}

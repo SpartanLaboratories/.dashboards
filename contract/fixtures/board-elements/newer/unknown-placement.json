@@ -1,0 +1,36 @@
+{
+  "schema": "board-elements/1",
+  "kind": "work-board",
+  "title": "A later placement, whose child carries a place and a size",
+  "tabs": [
+    {
+      "kind": "Tab",
+      "key": "tab-one",
+      "text": "One",
+      "children": [
+        {
+          "kind": "Group",
+          "key": "pile",
+          "place": {
+            "kind": "stack"
+          },
+          "children": [
+            {
+              "kind": "Label",
+              "key": "pile-label",
+              "text": "one",
+              "at": {
+                "x": 0,
+                "y": 0
+              },
+              "size": {
+                "width": 80,
+                "height": 24
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

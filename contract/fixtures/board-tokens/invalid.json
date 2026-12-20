@@ -1,0 +1,38 @@
+[
+  {
+    "file": "wrong-schema.json",
+    "keyword": "const",
+    "at": "/schema",
+    "about": "The document names another major, board-tokens/2."
+  },
+  {
+    "file": "upper-case-colour.json",
+    "keyword": "pattern",
+    "at": "/tones/0/light",
+    "about": "A tone's light value is written in upper case, #2A78D6."
+  },
+  {
+    "file": "no-dark.json",
+    "keyword": "required",
+    "at": "/tones/1",
+    "about": "A tone has no dark value."
+  },
+  {
+    "file": "title-not-string.json",
+    "keyword": "type",
+    "at": "/tones/2/title",
+    "about": "A tone's title is a number."
+  },
+  {
+    "file": "name-twice.json",
+    "rule": "names-once",
+    "at": "/tones/3/name",
+    "about": "The tone system-3 stands twice."
+  },
+  {
+    "file": "name-missing.json",
+    "rule": "names-once",
+    "at": "/states",
+    "about": "The states lack live."
+  }
+]

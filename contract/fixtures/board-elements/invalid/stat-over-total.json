@@ -1,0 +1,20 @@
+{
+  "schema": "board-elements/1",
+  "kind": "work-board",
+  "title": "A StatBar above its total",
+  "tabs": [
+    {
+      "kind": "Tab",
+      "key": "tab-one",
+      "text": "One",
+      "children": [
+        {
+          "kind": "StatBar",
+          "key": "stat-tests",
+          "value": 9,
+          "total": 8
+        }
+      ]
+    }
+  ]
+}

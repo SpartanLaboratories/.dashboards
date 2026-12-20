@@ -1,0 +1,37 @@
+{
+  "schema": "board-elements/1",
+  "kind": "work-board",
+  "title": "A canvas child with no place",
+  "tabs": [
+    {
+      "kind": "Tab",
+      "key": "tab-one",
+      "text": "One",
+      "children": [
+        {
+          "kind": "Group",
+          "key": "map",
+          "place": {
+            "kind": "canvas",
+            "width": 640,
+            "height": 480
+          },
+          "children": [
+            {
+              "kind": "Box",
+              "key": "map-contract",
+              "at": {
+                "x": 40,
+                "y": 60
+              }
+            },
+            {
+              "kind": "Box",
+              "key": "map-elements"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
