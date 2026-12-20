@@ -27,9 +27,9 @@ their first unit on. Neither starts the other.
 - The code is plain JavaScript in ES modules. A relative import carries its `.js` extension, which `nodenext`
   resolution requires.
 - Types are written as JSDoc and checked by the type check. Nothing is compiled or emitted.
-- The package has no dependency at run time. Its only dependencies are the checker and the Node type definitions, for
-  development only, each pinned to an exact version. The manifest's gating test fails a manifest that adds a dependency
-  at run time, or a development dependency with a range.
+- The package has no dependency at run time. Its only dependencies are for development, each pinned to an exact
+  version: the checker, the Node type definitions and the JSON Schema validator the tests use. The manifest's gating
+  test fails a manifest that adds a dependency at run time, or a development dependency with a range.
 - No file uses the JSDoc forms the checker no longer reads:
   - `@enum`;
   - `@class` and constructor functions;
@@ -37,8 +37,10 @@ their first unit on. Neither starts the other.
   - Closure function types, such as `function(string): void`;
   - a value's name used as a type;
   - `@overload` on an arrow function or a function expression, which the checker ignores without an error.
-- Tests use `node:test` and `node:assert/strict`, and import nothing that `npm ci` installs, so that they run with
-  nothing installed.
+- Tests use `node:test` and `node:assert/strict`. A test imports Node's own modules, the package's own files, and, of
+  what `npm ci` installs, only the JSON Schema validator, as `import { Ajv2020 } from "ajv/dist/2020.js";` (the default
+  import and the path without `.js` fail the type check). So the test sets run after `npm ci`. Code under `src/` and
+  `bin/` imports no package.
 - A test file is named `*.test.js` and sits in `test/<set>/`, at the path of the module it tests below `src/`, with one
   test file per module under test. A test of the package's own files sits at the path of the file below the package
   root.
@@ -64,9 +66,9 @@ All of them run from `dashboards-js/`:
 
 | Command | What it does |
 |---|---|
-| `npm test` | every test set, with nothing installed |
-| `npm run test:<set>` | one test set |
-| `npm ci` | installs the checker and the Node type definitions from the lock file |
+| `npm ci` | installs the checker, the Node type definitions and the JSON Schema validator from the lock file; first |
+| `npm test` | every test set; needs `npm ci` first |
+| `npm run test:<set>` | one test set; needs `npm ci` first |
 | `npm run typecheck` | the type check, `tsc -p .`; needs `npm ci` first |
 
 Node 22.12.0 is the floor; a later release runs them too. The commands of later modules arrive with them.
@@ -85,9 +87,9 @@ not. So:
 ## Continuous integration
 
 `.github/workflows/ci.yml` runs one job, `dashboards-js`, in two runs: `dashboards-js (Linux)` on `ubuntu-latest` and
-`dashboards-js (Windows)` on `windows-latest`, both at Node 22.12.0. Each runs every test set with nothing installed;
-the Windows run then installs from the lock file and runs the type check. No test reads the workflow: a change to it
-keeps the rules below by hand.
+`dashboards-js (Windows)` on `windows-latest`, both at Node 22.12.0. Each installs from the lock file, then runs every
+test set; the Windows run then runs the type check, after an install that succeeded and whatever the tests' outcome. No
+test reads the workflow: a change to it keeps the rules below by hand.
 
 - **The runs' names are a contract.** They are the names under which the ruleset on `main` requires the two checks,
   once it is applied after the workflow's first run (Repository settings, below). The ruleset is a repository setting

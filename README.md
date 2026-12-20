@@ -32,17 +32,19 @@ Only `dashboards-js/` exists. The other folders are named as the design plans th
 
 The package needs Node 22.12.0 or a later release. From `dashboards-js/`:
 
-- `npm test` runs every test set, with nothing installed;
+- `npm ci` installs the package's development dependencies from the lock file (the checker, the Node type
+  definitions and the JSON Schema validator the tests use), and comes first;
+- `npm test` then runs every test set;
 - `npm run test:<set>` runs one set: `gating`, `component`, `integration`, `deterministic`, `e2e` or `nonfunctional`;
-- `npm ci`, then `npm run typecheck`, runs the type check: TypeScript over the package's JSDoc.
+- `npm run typecheck` runs the type check: TypeScript over the package's JSDoc.
 
 [`CONTRIBUTING.md`](CONTRIBUTING.md#build-and-test-commands) has the commands as a table, and
 [the lock file's rules](CONTRIBUTING.md#the-lock-file).
 
 ## Continuous integration
 
-[`.github/workflows/ci.yml`](.github/workflows/ci.yml) runs the test sets on Linux and on Windows at Node 22.12.0, and
-the type check on Windows, on every push and pull request to `main`.
+[`.github/workflows/ci.yml`](.github/workflows/ci.yml) installs from the lock file and runs the test sets on Linux and
+on Windows at Node 22.12.0, and the type check on Windows, on every push and pull request to `main`.
 [`CONTRIBUTING.md`](CONTRIBUTING.md#continuous-integration) says what its checks are.
 
 ## Documentation
