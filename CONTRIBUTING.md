@@ -44,6 +44,13 @@ their first unit on. Neither starts the other.
 - A test file is named `*.test.js` and sits in `test/<set>/`, at the path of the module it tests below `src/`, with one
   test file per module under test. A test of the package's own files sits at the path of the file below the package
   root.
+- A test of the contract's files sits in `test/<set>/contract/`, at the path of the folder it tests below `contract/`
+  (`test/gating/contract/schema.test.js` for `contract/schema/`), and reaches the contract by
+  `new URL("../../../../contract/…", import.meta.url)` from its own place. What the contract's tests share sits in
+  `test/gating/contract/support.js`, beside the gating tests, a module whose name does not end in `.test.js`, which no
+  set runs; a test of another set imports it from there. A test that reads another repository's checkout, such as
+  SpartanUI's beside this one, is an integration test: it is skipped, with its reason, where that checkout is not there
+  and no variable names one, and it fails where a variable names a folder that does not hold the file it reads.
 - The test sets are `gating`, `component`, `integration`, `deterministic`, `e2e` and `nonfunctional`. uat is an
   assessment, not a test the runner runs, and has no folder.
 - `test/` holds the six set folders and no other folder, and no test file outside them. Each set runs through its own
