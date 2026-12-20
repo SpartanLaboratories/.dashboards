@@ -52,8 +52,9 @@ their first unit on. Neither starts the other.
   and emits nothing. Its gating test holds these settings by name, and no other: no `extends` and no `exclude` field;
   the key `compilerOptions` named once in the file, since the compiler merges two such objects; the three globs of
   `include`; `allowJs`, `checkJs`, `noEmit`, `strict` and the seven checks set beside `strict`, each `true`; none of
-  the checks that `strict` or the compiler turns on by default set to `false`; `noCheck` not `true`; and `types`
-  `["node"]`. A change to any other setting is checked against this rule by hand.
+  the checks that `strict` or the compiler turns on by default set to `false`, save `alwaysStrict`, which the compiler
+  itself refuses set to `false`; `noCheck` not `true`; and `types` `["node"]`. A change to any other setting is
+  checked against this rule by hand.
 - The `typecheck` script is `tsc -p .`, with no option of its own: an option on its command line would override
   `tsconfig.json`. The manifest's gating test fails any other script.
 
@@ -88,8 +89,9 @@ not. So:
 the Windows run then installs from the lock file and runs the type check. No test reads the workflow: a change to it
 keeps the rules below by hand.
 
-- **The runs' names are a contract.** They are the checks the ruleset on `main` requires. The ruleset is a repository
-  setting outside the tree, so a run is renamed only together with it.
+- **The runs' names are a contract.** They are the names under which the ruleset on `main` requires the two checks,
+  once it is applied after the workflow's first run (Repository settings, below). The ruleset is a repository setting
+  outside the tree, so a run is renamed only together with it.
 - **No path filter, no job-level `if:`, and no condition on the step that runs the test sets.** A workflow that a
   filter skips leaves its required checks pending, and a job or a step that an `if:` skips reports success.
 - **Every action is pinned** to the commit of a release, with the release in a comment on the same line. To move a
