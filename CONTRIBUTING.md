@@ -1,0 +1,164 @@
+# Contributing to .dashboards
+
+.dashboards follows the organization's [contributing guide](https://github.com/SpartanLaboratories/.github/blob/main/CONTRIBUTING.md):
+issues, branching, Conventional Commits, pull requests, merge commits, versioning and deployment environments. This file
+adds what is specific to this repository.
+
+## Layout
+
+The repository is planned as four modules, of which only the first is present today:
+
+| Module | Folders | Present |
+|---|---|---|
+| 1, the abstractions of dashboards in JavaScript | `dashboards-js/` | yes |
+| 2, the Kotlin library | `dashboards-core/`, `dashboards-desktop/` | not yet |
+| 3, the Compose applications for the desktop and the web | `app-compose/`, `app-compose-desktop/`, `app-compose-web/`, `app-compose-server/` | not yet |
+| 4, the desktop application drawn with SpartanUI | `app-spartan-desktop/` | not yet |
+
+- `contract/` is the data every module is held to. It has no build of its own.
+- `docs/` holds the planning documents.
+- `.github/workflows/ci.yml` is the repository's continuous integration.
+
+Two toolchains build the repository: Node builds and tests `dashboards-js`, and Gradle builds the Kotlin modules from
+their first unit on. Neither starts the other.
+
+## Coding rules for `dashboards-js`
+
+- The code is plain JavaScript in ES modules. A relative import carries its `.js` extension, which `nodenext`
+  resolution requires.
+- Types are written as JSDoc and checked by the type check. Nothing is compiled or emitted.
+- The package has no dependency at run time. Its only dependencies are the checker and the Node type definitions, for
+  development only, each pinned to an exact version. The manifest's gating test fails a manifest that adds a dependency
+  at run time, or a development dependency with a range.
+- No file uses the JSDoc forms the checker no longer reads:
+  - `@enum`;
+  - `@class` and constructor functions;
+  - the `?` type;
+  - Closure function types, such as `function(string): void`;
+  - a value's name used as a type;
+  - `@overload` on an arrow function or a function expression, which the checker ignores without an error.
+- Tests use `node:test` and `node:assert/strict`, and import nothing that `npm ci` installs, so that they run with
+  nothing installed.
+- A test file is named `*.test.js` and sits in `test/<set>/`, at the path of the module it tests below `src/`, with one
+  test file per module under test. A test of the package's own files sits at the path of the file below the package
+  root.
+- The test sets are `gating`, `component`, `integration`, `deterministic`, `e2e` and `nonfunctional`. uat is an
+  assessment, not a test the runner runs, and has no folder.
+- `test/` holds the six set folders and no other folder, and no test file outside them. Each set runs through its own
+  script, `test:<set>`, and `npm test` runs all six. The manifest's gating test fails a folder, a test file or a
+  script that breaks this.
+- `tsconfig.json` is plain JSON, with no comment, and holds every setting itself, in one `compilerOptions` object, with
+  no `extends`. It checks every `.js` file of `src/`, `bin/` and `test/`, strictly, with none of its checks turned off,
+  and emits nothing. Its gating test holds these settings by name, and no other: no `extends` and no `exclude` field;
+  the key `compilerOptions` named once in the file, since the compiler merges two such objects; the three globs of
+  `include`; `allowJs`, `checkJs`, `noEmit`, `strict` and the seven checks set beside `strict`, each `true`; none of
+  the checks that `strict` or the compiler turns on by default set to `false`; `noCheck` not `true`; and `types`
+  `["node"]`. A change to any other setting is checked against this rule by hand.
+- The `typecheck` script is `tsc -p .`, with no option of its own: an option on its command line would override
+  `tsconfig.json`. The manifest's gating test fails any other script.
+
+## Build and test commands
+
+All of them run from `dashboards-js/`:
+
+| Command | What it does |
+|---|---|
+| `npm test` | every test set, with nothing installed |
+| `npm run test:<set>` | one test set |
+| `npm ci` | installs the checker and the Node type definitions from the lock file |
+| `npm run typecheck` | the type check, `tsc -p .`; needs `npm ci` first |
+
+Node 22.12.0 is the floor; a later release runs them too. The commands of later modules arrive with them.
+
+## The lock file
+
+`dashboards-js/package-lock.json` holds the checker's compiler for every system, and its gating test fails when it does
+not. So:
+
+- regenerate it only from a tree with no `node_modules`: delete `node_modules` first;
+- never install with optional dependencies left out (`--omit=optional`, `--no-optional`, or `optional=false` in an
+  `.npmrc`): the compiler is an optional dependency;
+- move a pin with an exact version, `npm install --save-exact --save-dev <package>@<version>` from a tree with no
+  `node_modules`, in a change of its own, the manifest and the lock file together.
+
+## Continuous integration
+
+`.github/workflows/ci.yml` runs one job, `dashboards-js`, in two runs: `dashboards-js (Linux)` on `ubuntu-latest` and
+`dashboards-js (Windows)` on `windows-latest`, both at Node 22.12.0. Each runs every test set with nothing installed;
+the Windows run then installs from the lock file and runs the type check. No test reads the workflow: a change to it
+keeps the rules below by hand.
+
+- **The runs' names are a contract.** They are the checks the ruleset on `main` requires. The ruleset is a repository
+  setting outside the tree, so a run is renamed only together with it.
+- **No path filter, no job-level `if:`, and no condition on the step that runs the test sets.** A workflow that a
+  filter skips leaves its required checks pending, and a job or a step that an `if:` skips reports success.
+- **Every action is pinned** to the commit of a release, with the release in a comment on the same line. To move a
+  pin, read the release's commit with `git ls-remote --tags https://github.com/<owner>/<repository>` (for an annotated
+  tag, the line whose name ends in `^{}`), or with `gh api repos/<owner>/<repository>/commits/<tag> --jq .sha`, and
+  change both. Check as well that the new release of `actions/setup-node` still caches nothing with the workflow's
+  inputs.
+- **No dependency cache**, for the reason in the workflow's comment.
+
+## Commit scopes
+
+`build`, `ci`, `docs`, `dashboards-js` and `contract`, and the scopes later modules add as they arrive.
+
+## Versioning
+
+The repository has four version lines. Each is set in one place, and the artifacts of a line share its version:
+
+| Line | Where it is set | Shared by |
+|---|---|---|
+| `dashboards-js` | `version` in `dashboards-js/package.json` | `dashboards-js` alone |
+| the Kotlin library | the build scripts of `dashboards-core` and `dashboards-desktop`, one value in both, until the organization's build framework holds the values a library's modules share (follow-up F13 of the design) | `dashboards-core` and `dashboards-desktop` |
+| the Compose applications | the build scripts of `app-compose`, `app-compose-desktop`, `app-compose-web` and `app-compose-server`, one value in all four | those four projects |
+| the desktop application drawn with SpartanUI | the build script of `app-spartan-desktop` | `app-spartan-desktop` alone |
+
+The modules of the last three lines are named as their own work will create them: none exists yet.
+
+- Each line is at `0.1.0-SNAPSHOT` until its first release, as `0.1.0`. Before `1.0.0`, a breaking change is a feature
+  release, as SpartanGraphics reads 0.x, until a deliberate `1.0.0`.
+- A release is tagged `dashboards-js-<version>`, `dashboards-core-<version>`, `dashboards-desktop-<version>`,
+  `app-compose-<version>` or `app-spartan-desktop-<version>`.
+- A fix to `dashboards-js` moves MinorChange and never takes a trailing letter, which npm would read as a pre-release
+  ordered below the plain version. The manifest's gating test refuses one.
+- A `build:`, `ci:`, `docs:` or `test:` change moves no version.
+- The contract has no line of its own: a schema's major is its version. A change to it moves the version of each
+  module whose consumer would see a difference.
+- Each module version has its own section of `CHANGELOG.md`.
+
+## Repository settings
+
+The settings are outside the tree and are applied by hand.
+
+**In place:**
+
+- the repository is public;
+- merge commits only, with squash and rebase merging off, as the organization's
+  [merge strategy](https://github.com/SpartanLaboratories/.github/blob/main/CONTRIBUTING.md#merge-strategy) requires.
+
+**To apply:**
+
+- a ruleset on `main`, the default branch:
+  - changes only through a pull request;
+  - the two status checks `dashboards-js (Linux)` and `dashboards-js (Windows)` required, from GitHub Actions;
+  - the branch up to date with `main` before merging;
+  - no force push;
+  - no deletion;
+- "Automatically delete head branches" on;
+- "Always suggest updating pull request branches" on, for the branch-update button and its "Update with rebase", which
+  the organization's [pull requests](https://github.com/SpartanLaboratories/.github/blob/main/CONTRIBUTING.md#pull-requests)
+  section asks for;
+- Actions enabled, if it has been turned off.
+
+The ruleset can name its two checks once the workflow has reported them, so it is applied after the workflow's first
+run. Until the settings are applied, continuous integration runs and gates nothing.
+
+**Later:**
+
+- a second approving review becomes required once a second person is on the repository, as the same section of the
+  organization's guide has it;
+- the Pages source arrives with the project site
+  ([#23](https://github.com/SpartanLaboratories/.dashboards/issues/23));
+- the Gradle build ([#14](https://github.com/SpartanLaboratories/.dashboards/issues/14)) adds its checks to the
+  ruleset's list.
