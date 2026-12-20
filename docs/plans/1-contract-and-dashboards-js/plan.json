@@ -42,8 +42,8 @@
   "wip": {
     "step": "implementation",
     "since": "2026-12-20T01:34:57Z",
-    "updated": "2026-12-20T01:34:57Z",
-    "detail": "0 of 10 units landed; #4 in progress; #5 up next.",
+    "updated": "2026-12-20T14:12:14Z",
+    "detail": "1 of 10 units landed; #5 in progress; #6 up next.",
     "steps": [
       "sizing",
       "interview",
@@ -57,7 +57,7 @@
       "landed"
     ],
     "current": [
-      "repository-foundation.built"
+      "contract.built"
     ],
     "questions": [],
     "research": null,
@@ -68,7 +68,7 @@
     "open": [],
     "event": null,
     "history": {},
-    "next": "contract",
+    "next": "js-elements",
     "qa": [],
     "qaMax": 3,
     "waitingOn": null,
@@ -124,6 +124,16 @@
       "date": "2026-12-20",
       "column": "built",
       "label": "#4 started"
+    },
+    {
+      "date": "2026-12-20",
+      "column": "built",
+      "label": "#4 landed"
+    },
+    {
+      "date": "2026-12-20",
+      "column": "built",
+      "label": "#5 started"
     }
   ],
   "rows": [
@@ -143,1103 +153,9 @@
         "board": "4-repository-foundation/dashboard.html",
         "dates": {
           "created": "2026-12-20",
-          "landed": null
+          "landed": "2026-12-20"
         },
         "versions": "dashboards-js 0.1.0-SNAPSHOT (new, unreleased)",
-        "live": {
-          "step": "document",
-          "since": "2026-12-20T13:02:44Z",
-          "updated": "2026-12-20T14:04:46Z",
-          "detail": "Document: 6 of 6 stages done; every stage done.",
-          "steps": [
-            "sizing",
-            "interview",
-            "research",
-            "plan",
-            "branch",
-            "implementation",
-            "qa",
-            "remediation",
-            "document",
-            "landing",
-            "merge",
-            "landed"
-          ],
-          "waitingOn": null,
-          "resume": null,
-          "qa": [
-            {
-              "pass": 1,
-              "verdict": "changes-requested",
-              "date": "2026-12-20",
-              "at": "2026-12-20T03:35:03Z",
-              "findings": {
-                "documentation": 0,
-                "test": 5,
-                "code": 0
-              },
-              "severity": {
-                "minor": 1,
-                "other": 4
-              },
-              "route": "re-plan-then-remediation",
-              "note": "Five test findings and none in the code: no test of the workflow or of `.gitignore` and `.gitattributes`, no case on the set scripts, nothing holding the type check's settings, and two suites in one file. The plan was revised to keep module 1's tests to the package's own files, recording the first two as known gaps, and the fixes added the binding case and two gating test files."
-            },
-            {
-              "pass": 2,
-              "verdict": "changes-requested",
-              "date": "2026-12-20",
-              "at": "2026-12-20T04:11:08Z",
-              "findings": {
-                "documentation": 0,
-                "test": 1,
-                "code": 0
-              },
-              "severity": {
-                "minor": 0,
-                "other": 1
-              },
-              "route": "re-plan-then-remediation",
-              "note": "One test finding and none in the code: the gating test of `tsconfig.json` let a configuration that checks less pass, with `noCheck`, an `extends` field or a check removed. The plan was revised to hold those settings by name and the `typecheck` script to `tsc -p .`, the rest recorded as a known gap."
-            },
-            {
-              "pass": 3,
-              "verdict": "changes-requested",
-              "date": "2026-12-20",
-              "at": "2026-12-20T05:00:22Z",
-              "findings": {
-                "documentation": 0,
-                "test": 1,
-                "code": 0
-              },
-              "severity": {
-                "minor": 0,
-                "other": 1
-              },
-              "route": "re-plan-then-remediation",
-              "note": "One test finding and none in the code: a `tsconfig.json` naming `compilerOptions` twice could switch the check off while every case passed. It was held in the test: the case now fails the key named more than once, however it is spelt, and fifteen cases still pass."
-            }
-          ],
-          "qaMax": 3,
-          "status": "building",
-          "branch": "feat/issue-4-repository-foundation",
-          "event": {
-            "name": "document",
-            "at": "2026-12-20T14:04:46Z",
-            "note": "6 of 6 stages done"
-          },
-          "asked": [
-            {
-              "step": "remediation",
-              "text": "How should the last test finding be cleared: a settings file that names its options block twice passes the test of the type check settings?",
-              "options": [
-                "Hold it in the test: the settings file names its options block once",
-                "Record it as a known gap in the documents",
-                "Leave the change as it stands"
-              ],
-              "answer": null,
-              "asked": "2026-12-20T05:00:36Z",
-              "answered": "2026-12-20T12:37:44Z"
-            }
-          ],
-          "plan": {
-            "state": "re-pass",
-            "from": "qa",
-            "pass": 2,
-            "since": "2026-12-20T04:11:08Z"
-          },
-          "stages": [
-            {
-              "id": "S1",
-              "name": "The root files",
-              "state": "done",
-              "rows": [
-                "root-files"
-              ],
-              "brief": "Line endings, ignored files and editor settings that every later file follows",
-              "kind": "work",
-              "steps": [
-                {
-                  "id": "gitattributes",
-                  "name": ".gitattributes",
-                  "state": "done",
-                  "finished": "2026-12-20T03:16:36Z"
-                },
-                {
-                  "id": "gitignore",
-                  "name": ".gitignore",
-                  "state": "done",
-                  "finished": "2026-12-20T03:16:36Z"
-                },
-                {
-                  "id": "editorconfig",
-                  "name": ".editorconfig",
-                  "state": "done",
-                  "finished": "2026-12-20T03:16:36Z"
-                }
-              ],
-              "ref": "plan.md#s1--the-root-files",
-              "started": "2026-12-20T03:15:00Z",
-              "finished": "2026-12-20T03:16:36Z",
-              "report": "The three root files are in place: .gitattributes gives every text file LF endings on every system, .gitignore keeps node_modules and editor files out and leaves bin/ as source, and .editorconfig sets two spaces, four for Kotlin, and 120 columns."
-            },
-            {
-              "id": "S2",
-              "name": "The package and its test sets",
-              "state": "done",
-              "rows": [
-                "js-package",
-                "test-sets"
-              ],
-              "brief": "An empty, private package whose six test sets run with Node alone, its manifest held to module 1's design",
-              "kind": "work",
-              "steps": [
-                {
-                  "id": "manifest",
-                  "name": "the package's manifest",
-                  "state": "done",
-                  "finished": "2026-12-20T03:17:00Z"
-                },
-                {
-                  "id": "sets",
-                  "name": "the six set folders",
-                  "state": "done",
-                  "finished": "2026-12-20T03:17:00Z"
-                },
-                {
-                  "id": "gating",
-                  "name": "the gating test's manifest cases",
-                  "state": "done",
-                  "finished": "2026-12-20T03:17:00Z"
-                },
-                {
-                  "id": "scripts",
-                  "name": "the test scripts and the gating case that binds each set to its script",
-                  "state": "done",
-                  "finished": "2026-12-20T03:17:14Z"
-                }
-              ],
-              "ref": "plan.md#s2--the-package-and-its-test-sets",
-              "started": "2026-12-20T03:16:36Z",
-              "finished": "2026-12-20T03:17:14Z",
-              "report": "dashboards-js is an empty, private package at 0.1.0-SNAPSHOT with a folder for each of the six test sets. The gating test holds its manifest to six points of the design (name, ES modules, private, the Node floor, no dependency at run time, the version form). npm test and each of the six set scripts pass with nothing installed on Node 22.24.0: six tests in the gating set, none in the other five."
-            },
-            {
-              "id": "S3",
-              "name": "The type check",
-              "state": "done",
-              "rows": [
-                "type-check",
-                "js-package",
-                "test-sets"
-              ],
-              "brief": "A pinned compiler that checks the package's JSDoc, from a lock file that installs it on every system",
-              "kind": "work",
-              "steps": [
-                {
-                  "id": "pins",
-                  "name": "the checker and the Node type definitions, pinned exactly",
-                  "state": "done",
-                  "finished": "2026-12-20T03:17:21Z"
-                },
-                {
-                  "id": "lock",
-                  "name": "the lock file, from a clean tree",
-                  "state": "done",
-                  "finished": "2026-12-20T03:17:26Z"
-                },
-                {
-                  "id": "config",
-                  "name": "tsconfig.json, the typecheck script, the gating test of tsconfig.json and the manifest's case on the typecheck script",
-                  "state": "done",
-                  "finished": "2026-12-20T03:17:39Z"
-                },
-                {
-                  "id": "lock-case",
-                  "name": "the gating cases for exact pins and the lock file, the lock file's in a test file of its own",
-                  "state": "done",
-                  "finished": "2026-12-20T03:17:39Z"
-                }
-              ],
-              "ref": "plan.md#s3--the-type-check",
-              "started": "2026-12-20T03:17:14Z",
-              "finished": "2026-12-20T03:17:46Z",
-              "report": "The type check is in place: TypeScript 7.1.2 and the Node 22 type definitions 22.20.8, each pinned exactly, with a lock file written from a tree with no node_modules that lists all 21 compiler packages with their system and processor. TypeScript 7.1.2 accepted every option and library name of the configuration, and npm run typecheck passes with the gating test as its one input. The gating test gained two cases, exact pins and a complete lock file: eight tests pass."
-            },
-            {
-              "id": "S4",
-              "name": "Continuous integration",
-              "state": "done",
-              "rows": [
-                "ci-job"
-              ],
-              "brief": "One job in two runs, on Linux and on Windows at the Node floor, named as the two checks the ruleset on main requires",
-              "kind": "work",
-              "steps": [
-                {
-                  "id": "workflow",
-                  "name": "the workflow and its two runs",
-                  "state": "done",
-                  "finished": "2026-12-20T03:17:59Z"
-                },
-                {
-                  "id": "pins",
-                  "name": "the actions pinned to release commits",
-                  "state": "done",
-                  "finished": "2026-12-20T03:17:59Z"
-                }
-              ],
-              "ref": "plan.md#s4--continuous-integration",
-              "started": "2026-12-20T03:17:46Z",
-              "finished": "2026-12-20T03:17:59Z",
-              "report": "The workflow .github/workflows/ci.yml runs one job, dashboards-js, in two runs, Linux and Windows, at Node 22.12.0: every test set with nothing installed, then on Windows the install from the lock file and the type check. Both actions are pinned to their release commits, and both tags (actions/checkout v7.0.1, actions/setup-node v7.2.0) still name the commits the plan read. The workflow has not run: it first runs when the change is pushed."
-            },
-            {
-              "id": "S5",
-              "name": "The documents",
-              "state": "done",
-              "rows": [
-                "readme",
-                "changelog",
-                "contributing",
-                "contract-docs-folders",
-                "repository-settings"
-              ],
-              "brief": "The README, the CHANGELOG, the contributing guide with the version lines and settings, and the two folder READMEs",
-              "kind": "work",
-              "steps": [
-                {
-                  "id": "readme",
-                  "name": "README.md",
-                  "state": "done",
-                  "finished": "2026-12-20T03:18:24Z"
-                },
-                {
-                  "id": "changelog",
-                  "name": "CHANGELOG.md",
-                  "state": "done",
-                  "finished": "2026-12-20T03:18:24Z"
-                },
-                {
-                  "id": "contributing",
-                  "name": "CONTRIBUTING.md, with the settings to apply",
-                  "state": "done",
-                  "finished": "2026-12-20T03:18:51Z"
-                },
-                {
-                  "id": "folders",
-                  "name": "contract/README.md and docs/README.md",
-                  "state": "done",
-                  "finished": "2026-12-20T03:19:00Z"
-                }
-              ],
-              "ref": "plan.md#s5--the-documents",
-              "started": "2026-12-20T03:17:59Z",
-              "finished": "2026-12-20T03:19:00Z",
-              "report": "The five documents are written: the README as the first account of the project (the four modules as planned, only dashboards-js existing, and its commands), the CHANGELOG in the Keep a Changelog layout with this unit's entry under Unreleased, the contributing guide (layout, coding rules, commands, the lock file, continuous integration, commit scopes, the four version lines and the repository settings in place, to apply and later), and the READMEs of contract/ and docs/."
-            },
-            {
-              "id": "S6",
-              "name": "The checks",
-              "state": "done",
-              "rows": [],
-              "brief": "The test sets pass from a clean copy with Node alone, the type check passes and fails on a planted error, and the scan and the links are clean",
-              "kind": "check",
-              "steps": [
-                {
-                  "id": "clean-clone",
-                  "name": "the test sets from a clean copy of the tree, with Node alone",
-                  "state": "done",
-                  "finished": "2026-12-20T03:19:09Z"
-                },
-                {
-                  "id": "install",
-                  "name": "npm ci from the lock file",
-                  "state": "done",
-                  "finished": "2026-12-20T03:19:10Z"
-                },
-                {
-                  "id": "typecheck",
-                  "name": "the type check passes, and fails on a planted error",
-                  "state": "done",
-                  "finished": "2026-12-20T03:19:11Z"
-                },
-                {
-                  "id": "scan",
-                  "name": "the commit scan and the word search",
-                  "state": "done",
-                  "finished": "2026-12-20T03:19:40Z"
-                },
-                {
-                  "id": "links",
-                  "name": "every link resolves",
-                  "state": "done",
-                  "finished": "2026-12-20T03:20:27Z"
-                }
-              ],
-              "ref": "plan.md#s6--the-checks",
-              "started": "2026-12-20T03:19:00Z",
-              "finished": "2026-12-20T03:20:34Z",
-              "report": "The checks pass as far as they could run here. From a clean copy of the tree, on Linux with Node 22.24.0 and nothing installed, npm test and each of the six set scripts pass (eight gating tests, none in the other five sets). npm ci installs from the lock file with exactly one compiler package, the type check passes, and a planted type error fails it with TS2322. Each of the eight gating cases was seen failing once on a changed copy, with its own message. The commit scan with every list finds nothing in the files written, the word search for the names the design has yet to add to the vocabulary finds none, and every relative link and anchor resolves. Not confirmed here: nothing ran on Node 22.12.0 or on Windows, the workflow has not run, and of the eleven outside links only the three to this repository answered; the seven to the organization's other repositories were checked against local checkouts, and the link to Keep a Changelog was not checked.",
-              "result": "passed"
-            }
-          ],
-          "remediation": {
-            "pass": 3,
-            "route": "re-plan-then-remediation",
-            "steps": [
-              {
-                "name": "Revise the plan for the test finding",
-                "state": "done",
-                "started": "2026-12-20T12:37:46Z",
-                "finished": "2026-12-20T12:59:09Z",
-                "report": "The plan now has the test of the type check settings refuse a settings file that names its options block more than once, however the name is written, since the compiler would read both blocks."
-              },
-              {
-                "name": "Build the test fix",
-                "state": "done",
-                "started": "2026-12-20T12:59:09Z",
-                "finished": "2026-12-20T13:01:00Z",
-                "report": "The gating case \"holds every setting itself\" of tsconfig.test.js now also fails a tsconfig.json that names the key compilerOptions more than once, at any depth and however the name is spelt, since the compiler merges two such objects and the test reads only the last; CONTRIBUTING.md states the rule, and the deviation record was rewritten to the tree as it stands. Still fifteen gating cases in three files. On Linux with Node 22.24.0, from a clean copy: with nothing installed npm test passed 15 of 15 and each set script passed; after npm ci the type check exited 0 and a planted type error failed it with TS2322. A second compilerOptions object above the first, the same with its key spelt with an escape, and an extends field each failed that case alone; a second object below the first failed all five cases of the file; every change removed, all fifteen passed again. The naming scan found nothing in the three changed files, and the fourteen relative links of the built documents resolve. Nothing ran on Windows or on Node 22.12.0."
-              }
-            ]
-          },
-          "document": {
-            "tasks": [
-              {
-                "id": "documentation-review",
-                "name": "Documentation review",
-                "state": "done",
-                "started": "2026-12-20T13:02:44Z",
-                "finished": "2026-12-20T13:13:24Z",
-                "report": "The documentation check found ten places where a comment in the workflow, the editor settings or a gating test gives no reason or an inexact one. They are being corrected; no behaviour changes."
-              },
-              {
-                "id": "reconcile-documentation",
-                "name": "Reconcile the documentation",
-                "state": "done",
-                "started": "2026-12-20T13:13:24Z",
-                "finished": "2026-12-20T13:27:07Z",
-                "report": "The comments of the workflow, the root files and the gating tests now give each setting its reason, exactly; no behaviour changed, and the fifteen gating tests and the type check still pass. The plan is reconciled with the build next."
-              },
-              {
-                "id": "reconcile-plan",
-                "name": "Reconcile the plan and its consequences",
-                "state": "done",
-                "started": "2026-12-20T13:27:07Z",
-                "finished": "2026-12-20T13:49:38Z",
-                "report": "The record of the build and the consequences are reconciled with the tree: seven of the eight acceptance items are met, and the eighth, the two runs on Linux and Windows, is settled by the pull request. Each assumption has its outcome or the follow-up that confirms it, and no point is left open."
-              },
-              {
-                "id": "readme-changelog",
-                "name": "README and CHANGELOG",
-                "state": "done",
-                "started": "2026-12-20T13:49:38Z",
-                "finished": "2026-12-20T13:51:48Z",
-                "report": "The README and the CHANGELOG entry hold against the tree as built and needed no change; two sentences of CONTRIBUTING were made exact, on the ruleset and on one compiler check."
-              },
-              {
-                "id": "state-boards",
-                "name": "State boards",
-                "state": "done",
-                "started": "2026-12-20T13:51:50Z",
-                "finished": "2026-12-20T14:04:42Z"
-              },
-              {
-                "id": "document-landing",
-                "name": "Document commit",
-                "state": "done",
-                "started": "2026-12-20T14:04:42Z",
-                "finished": "2026-12-20T14:04:46Z"
-              }
-            ]
-          },
-          "history": {
-            "sizing": [
-              {
-                "since": null,
-                "ended": "2026-12-20T01:34:57Z",
-                "endedBy": "sized",
-                "to": "interview"
-              }
-            ],
-            "interview": [
-              {
-                "since": "2026-12-20T01:34:57Z",
-                "ended": "2026-12-20T02:11:12Z",
-                "endedBy": "research-planning",
-                "to": "research",
-                "event": {
-                  "name": "sized",
-                  "at": "2026-12-20T01:34:57Z"
-                },
-                "detail": "Sized; the interview starts."
-              }
-            ],
-            "research": [
-              {
-                "since": "2026-12-20T02:11:12Z",
-                "ended": "2026-12-20T02:34:50Z",
-                "endedBy": "researched",
-                "to": "plan",
-                "event": {
-                  "name": "verification-started",
-                  "at": "2026-12-20T02:22:56Z"
-                },
-                "detail": "Research: verifying 1 finding.",
-                "research": {
-                  "phase": "complete",
-                  "drafted": 1,
-                  "since": {
-                    "planning": "2026-12-20T02:11:12Z",
-                    "research": "2026-12-20T02:11:20Z",
-                    "verification": "2026-12-20T02:22:56Z",
-                    "complete": "2026-12-20T02:34:50Z"
-                  }
-                },
-                "questions": [
-                  {
-                    "question": "jsdoc-type-check",
-                    "rows": [
-                      "type-check"
-                    ],
-                    "findings": "research/jsdoc-type-check.md",
-                    "state": "complete",
-                    "started": "2026-12-20T02:11:20Z",
-                    "returned": "2026-12-20T02:22:53Z"
-                  }
-                ]
-              }
-            ],
-            "plan": [
-              {
-                "since": "2026-12-20T02:34:50Z",
-                "ended": "2026-12-20T03:14:57Z",
-                "endedBy": "plan-accepted",
-                "to": "branch",
-                "event": {
-                  "name": "plan-stage",
-                  "at": "2026-12-20T03:14:09Z"
-                },
-                "detail": "The consequences record no published artifact, a change made only of new files but the rewritten README, what each later unit takes from this one, the two issues it unblocks, and five follow-ups, among them the repository settings to apply by hand.",
-                "plan": {
-                  "state": "re-pass",
-                  "from": "parent",
-                  "since": "2026-12-20T02:34:50Z",
-                  "stages": [
-                    {
-                      "id": "re-pass",
-                      "state": "done",
-                      "started": "2026-12-20T02:34:50Z",
-                      "finished": "2026-12-20T02:45:35Z",
-                      "report": "The unit holds against the repository as it stands, with no change to its scope, and the research settles the type check on the current TypeScript line, pinned exactly."
-                    },
-                    {
-                      "id": "write",
-                      "state": "done",
-                      "started": "2026-12-20T02:45:35Z",
-                      "finished": "2026-12-20T02:55:25Z",
-                      "report": "The draft builds the repository in six stages: the root files, an empty private dashboards-js package with six test sets and one gating test of its manifest and lock file, a type check pinned to TypeScript 7.1.2, one continuous-integration job run on Linux and on Windows at Node 22, the documents, and a final check."
-                    },
-                    {
-                      "id": "check",
-                      "state": "done",
-                      "started": "2026-12-20T02:55:25Z",
-                      "finished": "2026-12-20T03:07:47Z",
-                      "report": "The plan matches the design and the seams of the later units; the check added a gating case for exact pins, made the clean-tree check run before any commit, stated what later units' tests may rely on and fixed wording in the contributing guide, and accepted the plan.",
-                      "result": "accepted"
-                    },
-                    {
-                      "id": "consequences",
-                      "state": "done",
-                      "started": "2026-12-20T03:07:47Z",
-                      "finished": "2026-12-20T03:14:09Z",
-                      "report": "The consequences record no published artifact, a change made only of new files but the rewritten README, what each later unit takes from this one, the two issues it unblocks, and five follow-ups, among them the repository settings to apply by hand."
-                    },
-                    {
-                      "id": "report",
-                      "state": "done",
-                      "started": "2026-12-20T03:14:09Z",
-                      "finished": "2026-12-20T03:14:57Z",
-                      "report": "The plan is accepted with no call left open: six stages, from the root files to a final check, and what the change leaves behind is recorded."
-                    }
-                  ]
-                }
-              }
-            ],
-            "branch": [
-              {
-                "since": "2026-12-20T03:14:57Z",
-                "ended": "2026-12-20T03:15:00Z",
-                "endedBy": "branch-cut",
-                "to": "implementation",
-                "event": {
-                  "name": "plan-accepted",
-                  "at": "2026-12-20T03:14:57Z"
-                },
-                "detail": "The plan is accepted with no call left open: six stages, from the root files to a final check, and what the change leaves behind is recorded.",
-                "branch": "feat/issue-4-repository-foundation"
-              }
-            ],
-            "implementation": [
-              {
-                "since": "2026-12-20T03:15:00Z",
-                "ended": "2026-12-20T03:22:33Z",
-                "endedBy": "qa-pass",
-                "to": "qa",
-                "event": {
-                  "name": "implementation-stage",
-                  "at": "2026-12-20T03:20:34Z",
-                  "note": "S6 reported done; Quality Review next"
-                },
-                "detail": "The checks pass as far as they could run here. From a clean copy of the tree, on Linux with Node 22.24.0 and nothing installed, npm test and each of the six set scripts pass (eight gating tests, none in the other five sets). npm ci installs from the lock file with exactly one compiler package, the type check passes, and a planted type error fails it with TS2322. Each of the eight gating cases was seen failing once on a changed copy, with its own message. The commit scan with every list finds nothing in the files written, the word search for the names the design has yet to add to the vocabulary finds none, and every relative link and anchor resolves. Not confirmed here: nothing ran on Node 22.12.0 or on Windows, the workflow has not run, and of the eleven outside links only the three to this repository answered; the seven to the organization's other repositories were checked against local checkouts, and the link to Keep a Changelog was not checked.",
-                "stages": [
-                  {
-                    "id": "S1",
-                    "name": "The root files",
-                    "state": "done",
-                    "rows": [
-                      "root-files"
-                    ],
-                    "brief": "Line endings, ignored files and editor settings that every later file follows",
-                    "kind": "work",
-                    "steps": [
-                      {
-                        "id": "gitattributes",
-                        "name": ".gitattributes",
-                        "state": "done",
-                        "finished": "2026-12-20T03:16:36Z"
-                      },
-                      {
-                        "id": "gitignore",
-                        "name": ".gitignore",
-                        "state": "done",
-                        "finished": "2026-12-20T03:16:36Z"
-                      },
-                      {
-                        "id": "editorconfig",
-                        "name": ".editorconfig",
-                        "state": "done",
-                        "finished": "2026-12-20T03:16:36Z"
-                      }
-                    ],
-                    "ref": "plan.md#s1--the-root-files",
-                    "started": "2026-12-20T03:15:00Z",
-                    "finished": "2026-12-20T03:16:36Z",
-                    "report": "The three root files are in place: .gitattributes gives every text file LF endings on every system, .gitignore keeps node_modules and editor files out and leaves bin/ as source, and .editorconfig sets two spaces, four for Kotlin, and 120 columns."
-                  },
-                  {
-                    "id": "S2",
-                    "name": "The package and its test sets",
-                    "state": "done",
-                    "rows": [
-                      "js-package",
-                      "test-sets"
-                    ],
-                    "brief": "An empty, private package whose six test sets run with Node alone, its manifest held to module 1's design",
-                    "kind": "work",
-                    "steps": [
-                      {
-                        "id": "manifest",
-                        "name": "the package's manifest",
-                        "state": "done",
-                        "finished": "2026-12-20T03:17:00Z"
-                      },
-                      {
-                        "id": "sets",
-                        "name": "the six set folders",
-                        "state": "done",
-                        "finished": "2026-12-20T03:17:00Z"
-                      },
-                      {
-                        "id": "gating",
-                        "name": "the gating test's manifest cases",
-                        "state": "done",
-                        "finished": "2026-12-20T03:17:00Z"
-                      },
-                      {
-                        "id": "scripts",
-                        "name": "the test scripts",
-                        "state": "done",
-                        "finished": "2026-12-20T03:17:14Z"
-                      }
-                    ],
-                    "ref": "plan.md#s2--the-package-and-its-test-sets",
-                    "started": "2026-12-20T03:16:36Z",
-                    "finished": "2026-12-20T03:17:14Z",
-                    "report": "dashboards-js is an empty, private package at 0.1.0-SNAPSHOT with a folder for each of the six test sets. The gating test holds its manifest to six points of the design (name, ES modules, private, the Node floor, no dependency at run time, the version form). npm test and each of the six set scripts pass with nothing installed on Node 22.24.0: six tests in the gating set, none in the other five."
-                  },
-                  {
-                    "id": "S3",
-                    "name": "The type check",
-                    "state": "done",
-                    "rows": [
-                      "type-check",
-                      "js-package",
-                      "test-sets"
-                    ],
-                    "brief": "A pinned compiler that checks the package's JSDoc, from a lock file that installs it on every system",
-                    "kind": "work",
-                    "steps": [
-                      {
-                        "id": "pins",
-                        "name": "the checker and the Node type definitions, pinned exactly",
-                        "state": "done",
-                        "finished": "2026-12-20T03:17:21Z"
-                      },
-                      {
-                        "id": "lock",
-                        "name": "the lock file, from a clean tree",
-                        "state": "done",
-                        "finished": "2026-12-20T03:17:26Z"
-                      },
-                      {
-                        "id": "config",
-                        "name": "tsconfig.json and the typecheck script",
-                        "state": "done",
-                        "finished": "2026-12-20T03:17:39Z"
-                      },
-                      {
-                        "id": "lock-case",
-                        "name": "the gating test's cases for exact pins and the lock file",
-                        "state": "done",
-                        "finished": "2026-12-20T03:17:39Z"
-                      }
-                    ],
-                    "ref": "plan.md#s3--the-type-check",
-                    "started": "2026-12-20T03:17:14Z",
-                    "finished": "2026-12-20T03:17:46Z",
-                    "report": "The type check is in place: TypeScript 7.1.2 and the Node 22 type definitions 22.20.8, each pinned exactly, with a lock file written from a tree with no node_modules that lists all 21 compiler packages with their system and processor. TypeScript 7.1.2 accepted every option and library name of the configuration, and npm run typecheck passes with the gating test as its one input. The gating test gained two cases, exact pins and a complete lock file: eight tests pass."
-                  },
-                  {
-                    "id": "S4",
-                    "name": "Continuous integration",
-                    "state": "done",
-                    "rows": [
-                      "ci-job"
-                    ],
-                    "brief": "One job in two runs, on Linux and on Windows at the Node floor, named as the two checks the ruleset on main requires",
-                    "kind": "work",
-                    "steps": [
-                      {
-                        "id": "workflow",
-                        "name": "the workflow and its two runs",
-                        "state": "done",
-                        "finished": "2026-12-20T03:17:59Z"
-                      },
-                      {
-                        "id": "pins",
-                        "name": "the actions pinned to release commits",
-                        "state": "done",
-                        "finished": "2026-12-20T03:17:59Z"
-                      }
-                    ],
-                    "ref": "plan.md#s4--continuous-integration",
-                    "started": "2026-12-20T03:17:46Z",
-                    "finished": "2026-12-20T03:17:59Z",
-                    "report": "The workflow .github/workflows/ci.yml runs one job, dashboards-js, in two runs, Linux and Windows, at Node 22.12.0: every test set with nothing installed, then on Windows the install from the lock file and the type check. Both actions are pinned to their release commits, and both tags (actions/checkout v7.0.1, actions/setup-node v7.2.0) still name the commits the plan read. The workflow has not run: it first runs when the change is pushed."
-                  },
-                  {
-                    "id": "S5",
-                    "name": "The documents",
-                    "state": "done",
-                    "rows": [
-                      "readme",
-                      "changelog",
-                      "contributing",
-                      "contract-docs-folders",
-                      "repository-settings"
-                    ],
-                    "brief": "The README, the CHANGELOG, the contributing guide with the version lines and settings, and the two folder READMEs",
-                    "kind": "work",
-                    "steps": [
-                      {
-                        "id": "readme",
-                        "name": "README.md",
-                        "state": "done",
-                        "finished": "2026-12-20T03:18:24Z"
-                      },
-                      {
-                        "id": "changelog",
-                        "name": "CHANGELOG.md",
-                        "state": "done",
-                        "finished": "2026-12-20T03:18:24Z"
-                      },
-                      {
-                        "id": "contributing",
-                        "name": "CONTRIBUTING.md, with the settings to apply",
-                        "state": "done",
-                        "finished": "2026-12-20T03:18:51Z"
-                      },
-                      {
-                        "id": "folders",
-                        "name": "contract/README.md and docs/README.md",
-                        "state": "done",
-                        "finished": "2026-12-20T03:19:00Z"
-                      }
-                    ],
-                    "ref": "plan.md#s5--the-documents",
-                    "started": "2026-12-20T03:17:59Z",
-                    "finished": "2026-12-20T03:19:00Z",
-                    "report": "The five documents are written: the README as the first account of the project (the four modules as planned, only dashboards-js existing, and its commands), the CHANGELOG in the Keep a Changelog layout with this unit's entry under Unreleased, the contributing guide (layout, coding rules, commands, the lock file, continuous integration, commit scopes, the four version lines and the repository settings in place, to apply and later), and the READMEs of contract/ and docs/."
-                  },
-                  {
-                    "id": "S6",
-                    "name": "The checks",
-                    "state": "done",
-                    "rows": [],
-                    "brief": "The test sets pass from a clean copy with Node alone, the type check passes and fails on a planted error, and the scan and the links are clean",
-                    "kind": "check",
-                    "steps": [
-                      {
-                        "id": "clean-clone",
-                        "name": "the test sets from a clean copy of the tree, with Node alone",
-                        "state": "done",
-                        "finished": "2026-12-20T03:19:09Z"
-                      },
-                      {
-                        "id": "install",
-                        "name": "npm ci from the lock file",
-                        "state": "done",
-                        "finished": "2026-12-20T03:19:10Z"
-                      },
-                      {
-                        "id": "typecheck",
-                        "name": "the type check passes, and fails on a planted error",
-                        "state": "done",
-                        "finished": "2026-12-20T03:19:11Z"
-                      },
-                      {
-                        "id": "scan",
-                        "name": "the commit scan and the word search",
-                        "state": "done",
-                        "finished": "2026-12-20T03:19:40Z"
-                      },
-                      {
-                        "id": "links",
-                        "name": "every link resolves",
-                        "state": "done",
-                        "finished": "2026-12-20T03:20:27Z"
-                      }
-                    ],
-                    "ref": "plan.md#s6--the-checks",
-                    "started": "2026-12-20T03:19:00Z",
-                    "finished": "2026-12-20T03:20:34Z",
-                    "report": "The checks pass as far as they could run here. From a clean copy of the tree, on Linux with Node 22.24.0 and nothing installed, npm test and each of the six set scripts pass (eight gating tests, none in the other five sets). npm ci installs from the lock file with exactly one compiler package, the type check passes, and a planted type error fails it with TS2322. Each of the eight gating cases was seen failing once on a changed copy, with its own message. The commit scan with every list finds nothing in the files written, the word search for the names the design has yet to add to the vocabulary finds none, and every relative link and anchor resolves. Not confirmed here: nothing ran on Node 22.12.0 or on Windows, the workflow has not run, and of the eleven outside links only the three to this repository answered; the seven to the organization's other repositories were checked against local checkouts, and the link to Keep a Changelog was not checked.",
-                    "result": "passed"
-                  }
-                ]
-              }
-            ],
-            "qa": [
-              {
-                "since": "2026-12-20T03:22:33Z",
-                "ended": "2026-12-20T03:35:03Z",
-                "endedBy": "qa-pass",
-                "to": "remediation",
-                "event": {
-                  "name": "qa-pass",
-                  "at": "2026-12-20T03:22:33Z",
-                  "note": "Quality Review 1: running"
-                },
-                "detail": "Quality Review 1 running.",
-                "qa": [
-                  {
-                    "pass": 1,
-                    "verdict": "changes-requested",
-                    "date": "2026-12-20",
-                    "at": "2026-12-20T03:35:03Z",
-                    "findings": {
-                      "documentation": 0,
-                      "test": 5,
-                      "code": 0
-                    },
-                    "severity": {
-                      "minor": 1,
-                      "other": 4
-                    },
-                    "route": "re-plan-then-remediation",
-                    "note": "Five test findings and none in the code: no test of the workflow or of `.gitignore` and `.gitattributes`, no case on the set scripts, nothing holding the type check's settings, and two suites in one file. The plan was revised to keep module 1's tests to the package's own files, recording the first two as known gaps, and the fixes added the binding case and two gating test files."
-                  }
-                ]
-              },
-              {
-                "since": "2026-12-20T03:58:27Z",
-                "ended": "2026-12-20T04:11:08Z",
-                "endedBy": "qa-pass",
-                "to": "remediation",
-                "event": {
-                  "name": "qa-pass",
-                  "at": "2026-12-20T03:58:27Z",
-                  "note": "Quality Review 2: running"
-                },
-                "detail": "Quality Review 2 running.",
-                "qa": [
-                  {
-                    "pass": 2,
-                    "verdict": "changes-requested",
-                    "date": "2026-12-20",
-                    "at": "2026-12-20T04:11:08Z",
-                    "findings": {
-                      "documentation": 0,
-                      "test": 1,
-                      "code": 0
-                    },
-                    "severity": {
-                      "minor": 0,
-                      "other": 1
-                    },
-                    "route": "re-plan-then-remediation",
-                    "note": "One test finding and none in the code: the gating test of `tsconfig.json` let a configuration that checks less pass, with `noCheck`, an `extends` field or a check removed. The plan was revised to hold those settings by name and the `typecheck` script to `tsc -p .`, the rest recorded as a known gap."
-                  }
-                ]
-              },
-              {
-                "since": "2026-12-20T04:41:25Z",
-                "ended": "2026-12-20T05:00:22Z",
-                "endedBy": "qa-pass",
-                "to": "remediation",
-                "event": {
-                  "name": "qa-pass",
-                  "at": "2026-12-20T04:41:25Z",
-                  "note": "Quality Review 3: running"
-                },
-                "detail": "Quality Review 3 running.",
-                "qa": [
-                  {
-                    "pass": 3,
-                    "verdict": "changes-requested",
-                    "date": "2026-12-20",
-                    "at": "2026-12-20T05:00:22Z",
-                    "findings": {
-                      "documentation": 0,
-                      "test": 1,
-                      "code": 0
-                    },
-                    "severity": {
-                      "minor": 0,
-                      "other": 1
-                    },
-                    "note": "One test finding and none in the code: a `tsconfig.json` naming `compilerOptions` twice could switch the check off while every case passed. It was held in the test: the case now fails the key named more than once, however it is spelt, and fifteen cases still pass."
-                  }
-                ]
-              }
-            ],
-            "remediation": [
-              {
-                "since": "2026-12-20T03:35:03Z",
-                "ended": "2026-12-20T03:58:27Z",
-                "endedBy": "qa-pass",
-                "to": "qa",
-                "event": {
-                  "name": "implementation-stage",
-                  "at": "2026-12-20T03:58:25Z",
-                  "note": "2 of 2 stages done"
-                },
-                "detail": "The gating tests now run thirteen cases in three files: the manifest with its test scripts, the lock file, and the type check settings. All pass from a clean copy, and each new case was seen to fail on a wrong input.",
-                "remediation": {
-                  "pass": 1,
-                  "route": "re-plan-then-remediation",
-                  "steps": [
-                    {
-                      "name": "Revise the plan for the test findings",
-                      "state": "done",
-                      "finished": "2026-12-20T03:56:05Z",
-                      "report": "The plan now takes three of the five test findings: a case that ties each test folder to its script, a test of the type check settings, and the lock-file suite in a file of its own. The package tests still read none of the repository root files, which is recorded as a known gap."
-                    },
-                    {
-                      "name": "Build the test fixes",
-                      "state": "done",
-                      "started": "2026-12-20T03:56:05Z",
-                      "finished": "2026-12-20T03:58:25Z",
-                      "report": "The gating tests now run thirteen cases in three files: the manifest with its test scripts, the lock file, and the type check settings. All pass from a clean copy, and each new case was seen to fail on a wrong input."
-                    }
-                  ]
-                },
-                "qa": [
-                  {
-                    "pass": 1,
-                    "verdict": "changes-requested",
-                    "date": "2026-12-20",
-                    "at": "2026-12-20T03:35:03Z",
-                    "findings": {
-                      "documentation": 0,
-                      "test": 5,
-                      "code": 0
-                    },
-                    "severity": {
-                      "minor": 1,
-                      "other": 4
-                    },
-                    "route": "re-plan-then-remediation",
-                    "note": "Five test findings and none in the code: no test of the workflow or of `.gitignore` and `.gitattributes`, no case on the set scripts, nothing holding the type check's settings, and two suites in one file. The plan was revised to keep module 1's tests to the package's own files, recording the first two as known gaps, and the fixes added the binding case and two gating test files."
-                  }
-                ]
-              },
-              {
-                "since": "2026-12-20T04:11:08Z",
-                "ended": "2026-12-20T04:41:25Z",
-                "endedBy": "qa-pass",
-                "to": "qa",
-                "event": {
-                  "name": "implementation-stage",
-                  "at": "2026-12-20T04:40:57Z",
-                  "note": "2 of 2 stages done"
-                },
-                "detail": "The gating test of tsconfig.json now holds, by name, the settings that keep the type check whole: no extends field, strict and the seven checks set beside it true, none of the checks on by default set to false, and noCheck not true. The manifest's gating test gained a case that holds the typecheck script to tsc -p . exactly. CONTRIBUTING.md names each setting held, and the workflow's opening comment states the rule on the step that runs the test sets. From a clean copy on Linux with Node 22.24.0 and nothing installed, npm test ran 15 cases in three files (9, 1 and 5), all passing, and the five other sets ran none. After npm ci, which installed four packages, the type check exited 0, and exited 2 with TS2322 on a planted error. Each case was seen failing alone under its own change and passing again once the change was removed; skipLibCheck set to false passed every case. The naming scan found nothing in the five changed files, and the 19 relative links resolve. Nothing ran on Windows or on Node 22.12.0.",
-                "remediation": {
-                  "pass": 2,
-                  "route": "re-plan-then-remediation",
-                  "steps": [
-                    {
-                      "name": "Revise the plan for the test finding",
-                      "state": "done",
-                      "started": "2026-12-20T04:13:18Z",
-                      "finished": "2026-12-20T04:38:28Z",
-                      "report": "The plan now says exactly what the gating tests hold of the type check: no inherited settings, each of its checks on by name, checking never switched off in the file or in the script. What they do not hold is recorded as a known gap."
-                    },
-                    {
-                      "name": "Build the test fix",
-                      "state": "done",
-                      "started": "2026-12-20T04:38:28Z",
-                      "finished": "2026-12-20T04:40:57Z",
-                      "report": "The gating test of tsconfig.json now holds, by name, the settings that keep the type check whole: no extends field, strict and the seven checks set beside it true, none of the checks on by default set to false, and noCheck not true. The manifest's gating test gained a case that holds the typecheck script to tsc -p . exactly. CONTRIBUTING.md names each setting held, and the workflow's opening comment states the rule on the step that runs the test sets. From a clean copy on Linux with Node 22.24.0 and nothing installed, npm test ran 15 cases in three files (9, 1 and 5), all passing, and the five other sets ran none. After npm ci, which installed four packages, the type check exited 0, and exited 2 with TS2322 on a planted error. Each case was seen failing alone under its own change and passing again once the change was removed; skipLibCheck set to false passed every case. The naming scan found nothing in the five changed files, and the 19 relative links resolve. Nothing ran on Windows or on Node 22.12.0."
-                    }
-                  ]
-                },
-                "qa": [
-                  {
-                    "pass": 2,
-                    "verdict": "changes-requested",
-                    "date": "2026-12-20",
-                    "at": "2026-12-20T04:11:08Z",
-                    "findings": {
-                      "documentation": 0,
-                      "test": 1,
-                      "code": 0
-                    },
-                    "severity": {
-                      "minor": 0,
-                      "other": 1
-                    },
-                    "route": "re-plan-then-remediation",
-                    "note": "One test finding and none in the code: the gating test of `tsconfig.json` let a configuration that checks less pass, with `noCheck`, an `extends` field or a check removed. The plan was revised to hold those settings by name and the `typecheck` script to `tsc -p .`, the rest recorded as a known gap."
-                  }
-                ]
-              },
-              {
-                "since": "2026-12-20T05:00:22Z",
-                "ended": "2026-12-20T05:00:36Z",
-                "endedBy": "halted",
-                "to": "remediation",
-                "event": {
-                  "name": "qa-pass",
-                  "at": "2026-12-20T05:00:22Z",
-                  "note": "Quality Review 3: changes-requested"
-                },
-                "detail": "The code review approves the change; one test finding is left: a settings file that names its options block twice passes the test of the type check settings while the compiler reads both blocks. This was the last review, so the next step is the owner's.",
-                "remediation": {
-                  "pass": 3
-                },
-                "qa": [
-                  {
-                    "pass": 3,
-                    "verdict": "changes-requested",
-                    "date": "2026-12-20",
-                    "at": "2026-12-20T05:00:22Z",
-                    "findings": {
-                      "documentation": 0,
-                      "test": 1,
-                      "code": 0
-                    },
-                    "severity": {
-                      "minor": 0,
-                      "other": 1
-                    },
-                    "note": "One test finding and none in the code: a `tsconfig.json` naming `compilerOptions` twice could switch the check off while every case passed. It was held in the test: the case now fails the key named more than once, however it is spelt, and fifteen cases still pass."
-                  }
-                ],
-                "held": true,
-                "asked": [
-                  {
-                    "text": "How should the last test finding be cleared: a settings file that names its options block twice passes the test of the type check settings?",
-                    "options": [
-                      "Hold it in the test: the settings file names its options block once",
-                      "Record it as a known gap in the documents",
-                      "Leave the change as it stands"
-                    ],
-                    "answer": null,
-                    "asked": "2026-12-20T05:00:36Z",
-                    "answered": "2026-12-20T12:37:44Z"
-                  }
-                ]
-              },
-              {
-                "since": "2026-12-20T12:37:44Z",
-                "ended": "2026-12-20T13:02:44Z",
-                "endedBy": "document",
-                "to": "document",
-                "event": {
-                  "name": "implementation-stage",
-                  "at": "2026-12-20T13:01:00Z",
-                  "note": "2 of 2 stages done"
-                },
-                "detail": "The gating case \"holds every setting itself\" of tsconfig.test.js now also fails a tsconfig.json that names the key compilerOptions more than once, at any depth and however the name is spelt, since the compiler merges two such objects and the test reads only the last; CONTRIBUTING.md states the rule, and the deviation record was rewritten to the tree as it stands. Still fifteen gating cases in three files. On Linux with Node 22.24.0, from a clean copy: with nothing installed npm test passed 15 of 15 and each set script passed; after npm ci the type check exited 0 and a planted type error failed it with TS2322. A second compilerOptions object above the first, the same with its key spelt with an escape, and an extends field each failed that case alone; a second object below the first failed all five cases of the file; every change removed, all fifteen passed again. The naming scan found nothing in the three changed files, and the fourteen relative links of the built documents resolve. Nothing ran on Windows or on Node 22.12.0.",
-                "remediation": {
-                  "pass": 3,
-                  "route": "re-plan-then-remediation",
-                  "steps": [
-                    {
-                      "name": "Revise the plan for the test finding",
-                      "state": "done",
-                      "started": "2026-12-20T12:37:46Z",
-                      "finished": "2026-12-20T12:59:09Z",
-                      "report": "The plan now has the test of the type check settings refuse a settings file that names its options block more than once, however the name is written, since the compiler would read both blocks."
-                    },
-                    {
-                      "name": "Build the test fix",
-                      "state": "done",
-                      "started": "2026-12-20T12:59:09Z",
-                      "finished": "2026-12-20T13:01:00Z",
-                      "report": "The gating case \"holds every setting itself\" of tsconfig.test.js now also fails a tsconfig.json that names the key compilerOptions more than once, at any depth and however the name is spelt, since the compiler merges two such objects and the test reads only the last; CONTRIBUTING.md states the rule, and the deviation record was rewritten to the tree as it stands. Still fifteen gating cases in three files. On Linux with Node 22.24.0, from a clean copy: with nothing installed npm test passed 15 of 15 and each set script passed; after npm ci the type check exited 0 and a planted type error failed it with TS2322. A second compilerOptions object above the first, the same with its key spelt with an escape, and an extends field each failed that case alone; a second object below the first failed all five cases of the file; every change removed, all fifteen passed again. The naming scan found nothing in the three changed files, and the fourteen relative links of the built documents resolve. Nothing ran on Windows or on Node 22.12.0."
-                    }
-                  ]
-                },
-                "qa": [
-                  {
-                    "pass": 3,
-                    "verdict": "changes-requested",
-                    "date": "2026-12-20",
-                    "at": "2026-12-20T05:00:22Z",
-                    "findings": {
-                      "documentation": 0,
-                      "test": 1,
-                      "code": 0
-                    },
-                    "severity": {
-                      "minor": 0,
-                      "other": 1
-                    },
-                    "route": "re-plan-then-remediation",
-                    "note": "One test finding and none in the code: a `tsconfig.json` naming `compilerOptions` twice could switch the check off while every case passed. It was held in the test: the case now fails the key named more than once, however it is spelt, and fifteen cases still pass."
-                  }
-                ]
-              }
-            ]
-          },
-          "rowNames": {
-            "readme": "The README",
-            "changelog": "The CHANGELOG",
-            "contributing": "CONTRIBUTING and the four version lines",
-            "root-files": "The repository's root files",
-            "js-package": "The `dashboards-js` package",
-            "test-sets": "The named test sets",
-            "type-check": "The type check",
-            "ci-job": "The package's job in continuous integration",
-            "contract-docs-folders": "`contract/` and `docs/`, with their READMEs",
-            "repository-settings": "The repository settings to apply"
-          }
-        },
         "tests": {
           "updated": "2026-12-20T13:01:00Z",
           "added": [
@@ -1423,9 +339,36 @@
               "from": "2026-12-20T12:37:44Z",
               "to": "2026-12-20T13:02:44Z",
               "ms": 1500000
+            },
+            {
+              "step": "document",
+              "label": "Document",
+              "family": "landing",
+              "shade": 0,
+              "from": "2026-12-20T13:02:44Z",
+              "to": "2026-12-20T14:05:49Z",
+              "ms": 3785000
+            },
+            {
+              "step": "landing",
+              "label": "Landing",
+              "family": "landing",
+              "shade": 50,
+              "from": "2026-12-20T14:05:49Z",
+              "to": "2026-12-20T14:06:01Z",
+              "ms": 12000
+            },
+            {
+              "step": "merge",
+              "label": "Merge",
+              "family": "landing",
+              "shade": 100,
+              "from": "2026-12-20T14:06:01Z",
+              "to": "2026-12-20T14:07:29Z",
+              "ms": 88000
             }
           ],
-          "activeMs": 13839000,
+          "activeMs": 17724000,
           "untimed": 1,
           "rows": 10,
           "asBuilt": {
@@ -1469,7 +412,36 @@
             }
           ],
           "sized": "2026-12-20T01:34:57Z",
-          "merged": null
+          "merged": "2026-12-20T14:07:29Z"
+        },
+        "dump": {
+          "merge": "0b137e8",
+          "dumps": 0,
+          "changed": false,
+          "lines": [
+            0,
+            0
+          ],
+          "classes": [
+            0,
+            0
+          ],
+          "members": [
+            0,
+            0
+          ],
+          "added": {
+            "classes": 0,
+            "members": 0
+          },
+          "removed": {
+            "classes": 0,
+            "members": 0
+          }
+        },
+        "landing": {
+          "pr": 37,
+          "merge": "0b137e82b51ca0d702c95865bc3556a45ab3e7c7"
         }
       },
       "gap": {
@@ -1567,8 +539,8 @@
         ]
       },
       "asBuilt": {
-        "state": "pending",
-        "summary": "#4's run has started; it is not merged yet."
+        "state": "landed",
+        "summary": "#4 landed through PR #37 as 0b137e8: the root files, `dashboards-js` as an empty private package at `0.1.0-SNAPSHOT` with its six test sets, its type check and its two runs of continuous integration, which passed on Linux and on Windows, and `contract/` and `docs/` with their READMEs. Nothing is published and no version moves."
       }
     },
     {
@@ -1585,11 +557,133 @@
           4
         ],
         "branch": null,
-        "folder": null,
-        "board": null,
+        "folder": "5-contract/",
+        "board": "5-contract/dashboard.html",
         "dates": {
           "created": "2026-12-20",
           "landed": null
+        },
+        "live": {
+          "step": "halted",
+          "since": "2026-12-20T14:39:01Z",
+          "updated": "2026-12-20T14:39:01Z",
+          "detail": "The design was checked again against the repository and holds. Two choices of intent are open before the plan is written.",
+          "steps": [
+            "sizing",
+            "interview",
+            "research",
+            "plan",
+            "branch",
+            "implementation",
+            "qa",
+            "remediation",
+            "document",
+            "landing",
+            "merge",
+            "landed"
+          ],
+          "waitingOn": "Two choices on how the contract is built: how its schemas and fixtures are checked, and how its documents name what the vocabulary file does not hold yet.",
+          "resume": "interview",
+          "qa": [],
+          "qaMax": 3,
+          "status": "planned",
+          "branch": null,
+          "event": {
+            "name": "halted",
+            "at": "2026-12-20T14:39:01Z"
+          },
+          "interview": [
+            {
+              "text": "How should the tests check the schemas and the fixtures, given that the tests run today with nothing installed?",
+              "options": [
+                "A widely used validator installed and run inside the test sets",
+                "A widely used validator as a check of its own after the install",
+                "A validator of the schemas own keywords, written in the repository"
+              ],
+              "answer": null,
+              "asked": "2026-12-20T14:39:01Z"
+            },
+            {
+              "text": "May the committed text of this work use the names the vocabulary file does not hold yet?",
+              "options": [
+                "Word around them, as the repository foundation did",
+                "Use them now, with a dated note in the design",
+                "Wait until the vocabulary file holds them",
+                "Build with them now and land once the vocabulary file holds them"
+              ],
+              "answer": null,
+              "asked": "2026-12-20T14:39:01Z"
+            }
+          ],
+          "history": {
+            "sizing": [
+              {
+                "since": null,
+                "ended": "2026-12-20T14:12:14Z",
+                "endedBy": "sized",
+                "to": "interview"
+              }
+            ],
+            "interview": [
+              {
+                "since": "2026-12-20T14:12:14Z",
+                "ended": "2026-12-20T14:39:01Z",
+                "endedBy": "halted",
+                "to": "interview",
+                "event": {
+                  "name": "sized",
+                  "at": "2026-12-20T14:12:14Z"
+                },
+                "detail": "Sized; the interview starts.",
+                "interview": [
+                  {
+                    "text": "How should the tests check the schemas and the fixtures, given that the tests run today with nothing installed?",
+                    "options": [
+                      "A widely used validator installed and run inside the test sets",
+                      "A widely used validator as a check of its own after the install",
+                      "A validator of the schemas own keywords, written in the repository"
+                    ],
+                    "answer": null,
+                    "asked": "2026-12-20T14:39:01Z"
+                  },
+                  {
+                    "text": "May the committed text of this work use the names the vocabulary file does not hold yet?",
+                    "options": [
+                      "Word around them, as the repository foundation did",
+                      "Use them now, with a dated note in the design",
+                      "Wait until the vocabulary file holds them",
+                      "Build with them now and land once the vocabulary file holds them"
+                    ],
+                    "answer": null,
+                    "asked": "2026-12-20T14:39:01Z"
+                  }
+                ],
+                "held": true
+              }
+            ]
+          }
+        },
+        "run": {
+          "visits": [
+            {
+              "step": "interview",
+              "label": "Interview",
+              "family": "planning",
+              "shade": 100,
+              "from": "2026-12-20T14:12:14Z",
+              "to": "2026-12-20T14:39:01Z",
+              "ms": 1607000
+            }
+          ],
+          "activeMs": 1607000,
+          "untimed": 1,
+          "rows": 8,
+          "asBuilt": {
+            "pending": 8
+          },
+          "qa": [],
+          "sized": "2026-12-20T14:12:14Z",
+          "merged": null
         }
       },
       "gap": {
@@ -1695,7 +789,7 @@
       },
       "asBuilt": {
         "state": "pending",
-        "summary": "Filed as #5; its run has not started."
+        "summary": "#5's run has started; it is not merged yet."
       }
     },
     {
@@ -2429,14 +1523,37 @@
     "units": [
       {
         "unit": "repository-foundation",
-        "basis": "plan",
-        "summary": "The repository's foundation: root files, an empty private `dashboards-js` package with its test sets, type check and two-system continuous integration, and the contract's and the documentation's folders. Nothing is published and no version moves.",
+        "basis": "as-built",
+        "summary": "The repository's foundation as built: the root files, an empty private `dashboards-js` package at `0.1.0-SNAPSHOT` with its six test sets, its type check and two-system continuous integration, and the contract's and the documentation's folders with their READMEs. Nothing is published and no version moves. No test reads the workflow, `.gitignore` or `.gitattributes`, and the gating test of `tsconfig.json` holds only the settings it names.",
         "release": {
           "bump": "none",
           "nothingPublished": true
         },
         "source": "4-repository-foundation/consequences.md",
-        "link": "4-repository-foundation/consequences.md#1-published-artifacts"
+        "link": "4-repository-foundation/consequences.md#1-published-artifacts",
+        "changes": [
+          {
+            "what": "Known gaps recorded: no test reads the workflow, `.gitignore` or `.gitattributes`, and the gating test of `tsconfig.json` holds only the settings it names.",
+            "why": "The reviews asked for tests of the repository's own files; module 1's tests hold only the package's files, and holding every setting would take the file's whole text.",
+            "when": "Resolutions of Quality Reviews 1 and 2",
+            "ref": "4-repository-foundation/consequences.md#7-known-gaps"
+          },
+          {
+            "what": "A follow-up added and met: the workflow's first two runs, on the change's pull request, both passed, on Linux and on Windows, before the merge.",
+            "why": "The workflow had not run on GitHub when the plan and its consequences were reconciled, so what only continuous integration runs was still to be confirmed.",
+            "when": "Document step; met at #4 landing",
+            "ref": "4-repository-foundation/consequences.md#6-follow-ups-this-unit-leaves"
+          }
+        ]
+      }
+    ],
+    "changes": [
+      {
+        "unit": "repository-foundation",
+        "when": "#4 landing",
+        "none": true,
+        "why": "#4 publishes nothing and moves no version, and the initiative's own consequences are not recorded yet; what it leaves for the later units is in its entry under Units.",
+        "ref": "4-repository-foundation/consequences.md#4-sibling-units"
       }
     ]
   },

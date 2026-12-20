@@ -1,11 +1,11 @@
 {
   "schema": "work-board/1",
   "repo": "SpartanLaboratories/.dashboards",
-  "generated": "2026-12-20T14:02:25Z",
+  "generated": "2026-12-20T14:18:47Z",
   "asOf": "2026-12-20",
   "tree": {
-    "ref": "feat/issue-4-repository-foundation",
-    "sha": "d1d9303"
+    "ref": "feat/issue-5-contract",
+    "sha": "0b137e8"
   },
   "links": {
     "repoBoard": "../dashboards/index.html"
@@ -58,23 +58,23 @@
       "branch": null,
       "system": null,
       "step": "implementation",
-      "detail": "0 of 10 units landed; #4 in progress; #5 up next.",
+      "detail": "1 of 10 units landed; #5 in progress; #6 up next.",
       "since": "2026-12-20T01:34:57Z",
-      "updated": "2026-12-20T01:34:57Z",
+      "updated": "2026-12-20T14:12:14Z",
       "qa": [],
       "qaMax": 3,
       "status": "building",
       "fixOf": null,
       "landed": null,
       "reconciliation": {
-        "state": "planned",
-        "landed": 0,
+        "state": "partial",
+        "landed": 1,
         "total": 10
       },
       "active": false,
       "chain": {
         "total": 10,
-        "landed": 0,
+        "landed": 1,
         "dropped": 0,
         "deferred": 0,
         "left": 0,
@@ -82,17 +82,17 @@
         "done": false,
         "current": [
           {
-            "issue": 4,
-            "slug": "repository-foundation",
-            "step": "document"
+            "issue": 5,
+            "slug": "contract",
+            "step": "interview"
           }
         ],
         "next": {
-          "issue": 5,
-          "slug": "contract",
+          "issue": 6,
+          "slug": "js-elements",
           "blockedBy": [
             {
-              "issue": 4
+              "issue": 5
             }
           ]
         },
@@ -101,13 +101,13 @@
             "n": 1,
             "issue": 4,
             "name": "The repository and the JavaScript package",
-            "state": "current"
+            "state": "done"
           },
           {
             "n": 2,
             "issue": 5,
             "name": "The contract",
-            "state": "todo"
+            "state": "current"
           },
           {
             "n": 3,
@@ -167,24 +167,24 @@
     {
       "issue": 4,
       "title": "The repository and the JavaScript package",
-      "state": "OPEN",
+      "state": "CLOSED",
       "created": null,
       "parent": 1,
       "waitsOn": [],
       "blocks": [
         {
           "issue": 5,
-          "hold": "blocks"
+          "hold": "enables"
         }
       ],
       "board": "1-contract-and-dashboards-js/4-repository-foundation/dashboard.html",
       "folder": "1-contract-and-dashboards-js/4-repository-foundation/",
-      "branch": "feat/issue-4-repository-foundation",
+      "branch": null,
       "system": "dashboards",
-      "step": "document",
-      "detail": "The state boards are being built at the commit the change was completed in.",
-      "since": "2026-12-20T13:02:44Z",
-      "updated": "2026-12-20T13:51:50Z",
+      "step": "landed",
+      "detail": "The change is merged to main by pull request 37; its two checks passed on Linux and Windows.",
+      "since": "2026-12-20T14:08:54Z",
+      "updated": "2026-12-20T14:08:54Z",
       "qa": [
         {
           "pass": 1,
@@ -239,15 +239,20 @@
         }
       ],
       "qaMax": 3,
-      "status": "building",
+      "status": "landed",
       "fixOf": null,
-      "landed": null,
+      "landed": {
+        "pr": 37,
+        "merge": "0b137e82b51ca0d702c95865bc3556a45ab3e7c7",
+        "version": null,
+        "date": "2026-12-20"
+      },
       "reconciliation": {
         "state": "as-built",
         "landed": null,
         "total": null
       },
-      "active": true,
+      "active": false,
       "systemName": ".dashboards",
       "run": {
         "visits": [
@@ -358,9 +363,36 @@
             "from": "2026-12-20T12:37:44Z",
             "to": "2026-12-20T13:02:44Z",
             "ms": 1500000
+          },
+          {
+            "step": "document",
+            "label": "Document",
+            "family": "landing",
+            "shade": 0,
+            "from": "2026-12-20T13:02:44Z",
+            "to": "2026-12-20T14:05:49Z",
+            "ms": 3785000
+          },
+          {
+            "step": "landing",
+            "label": "Landing",
+            "family": "landing",
+            "shade": 50,
+            "from": "2026-12-20T14:05:49Z",
+            "to": "2026-12-20T14:06:01Z",
+            "ms": 12000
+          },
+          {
+            "step": "merge",
+            "label": "Merge",
+            "family": "landing",
+            "shade": 100,
+            "from": "2026-12-20T14:06:01Z",
+            "to": "2026-12-20T14:07:29Z",
+            "ms": 88000
           }
         ],
-        "activeMs": 13839000,
+        "activeMs": 17724000,
         "untimed": 1,
         "rows": 10,
         "asBuilt": {
@@ -404,7 +436,7 @@
           }
         ],
         "sized": "2026-12-20T01:34:57Z",
-        "merged": null
+        "merged": "2026-12-20T14:07:29Z"
       },
       "group": "1",
       "order": 1
@@ -418,7 +450,7 @@
       "waitsOn": [
         {
           "issue": 4,
-          "build": "blocking",
+          "build": "clear",
           "locality": "local-repository"
         }
       ],
@@ -428,26 +460,34 @@
           "hold": "blocks"
         }
       ],
-      "board": null,
-      "folder": null,
+      "board": "1-contract-and-dashboards-js/5-contract/dashboard.html",
+      "folder": "1-contract-and-dashboards-js/5-contract/",
       "branch": null,
       "system": "contract",
-      "step": null,
-      "detail": "Filed as #5; its run has not started.",
+      "step": "interview",
+      "detail": "Sized; the interview starts.",
+      "since": "2026-12-20T14:12:14Z",
+      "updated": "2026-12-20T14:12:14Z",
       "qa": [],
-      "qaMax": null,
-      "status": "next",
+      "qaMax": 3,
+      "status": "planning",
+      "fixOf": null,
       "landed": null,
       "reconciliation": null,
-      "active": false,
-      "next": true,
-      "blockedBy": [
-        {
-          "issue": 4
-        }
-      ],
+      "active": true,
       "systemName": "the contract",
-      "run": null,
+      "run": {
+        "visits": [],
+        "activeMs": null,
+        "untimed": 1,
+        "rows": 8,
+        "asBuilt": {
+          "pending": 8
+        },
+        "qa": [],
+        "sized": "2026-12-20T14:12:14Z",
+        "merged": null
+      },
       "group": "1",
       "order": 2
     },
@@ -486,10 +526,16 @@
       "detail": "Filed as #6; its run has not started.",
       "qa": [],
       "qaMax": null,
-      "status": "not-started",
+      "status": "next",
       "landed": null,
       "reconciliation": null,
       "active": false,
+      "next": true,
+      "blockedBy": [
+        {
+          "issue": 5
+        }
+      ],
       "systemName": "dashboards-js",
       "run": null,
       "group": "1",
@@ -802,7 +848,7 @@
         },
         {
           "issue": 5,
-          "title": null
+          "title": "The contract"
         },
         {
           "issue": 6,
