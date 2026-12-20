@@ -808,7 +808,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
        label (<span class="ck">) then its value, which a wide screen shows in the right half beside the intro (GUIDANCE.md §6, "The header") -->
   <div class="crumbs">.dashboards</div>
   <h1>.dashboards</h1>
-  <p class="function">One repository for dashboards, apart from any one way of drawing them. Built: the repository's foundation and dashboards-js, an empty private package with six test sets, a type check over its JSDoc and a job in continuous integration on Linux and Windows. Planned: the contract, which states the form of the documents the modules exchange, and the code of dashboards-js.</p>
+  <p class="function">One repository for dashboards, apart from any one way of drawing them. Built: the repository's foundation; dashboards-js, a private package with no source file yet, its six test sets, a type check over its JSDoc and a job in continuous integration on Linux and Windows that installs before the tests; and the contract, the form of the documents the modules exchange, as data held by the package's tests. Planned: the code of dashboards-js.</p>
   <div class="chips">
     <span class="chip"><span class="ck">systems</span> <b id="sys-count">…</b></span>
     <!-- fill: the as-is stamp, the last amendment and the "written at" mark are drawn from state.json (the state block below;
@@ -873,18 +873,18 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
     <p class="lede">One column per system that starts a thread or a child process. Click one for details. <!-- fill: one .tside per system that starts anything; one .thread per thread or process, data-t a key of MODEL.threads and data-sys the owning system's slug. A thread is drawn planned from the data: while its system (MODEL.threads sys) is planned in the registry, or the DSL element its part names is Planned; never a hand-written class. A system that starts nothing gets no column; say so in a note when it matters (e.g. "runs on the caller's threads"). --></p>
     <div class="threads">
       <div class="tside"><h3><span class="sw" data-sys="dashboards-js"></span>dashboards-js <small>built</small></h3>
-        <div class="thread" data-sys="dashboards-js" data-t="test-files" tabindex="0" role="button"><span class="n">test files <span class="k">process</span></span><span class="r">one per test file a test script matches: node --test runs each file in a process of its own</span></div>
-        <div class="thread" data-sys="dashboards-js" data-t="ci-runs" tabindex="0" role="button"><span class="n">two runs <span class="k">process</span></span><span class="r">the job dashboards-js on a fresh Linux and a fresh Windows runner, for every push and pull request to main; it has not run on GitHub yet</span></div>
+        <div class="thread" data-sys="dashboards-js" data-t="test-files" tabindex="0" role="button"><span class="n">test files <span class="k">process</span></span><span class="r">one per test file a test script matches: node --test runs each file in a process of its own, after npm ci</span></div>
+        <div class="thread" data-sys="dashboards-js" data-t="ci-runs" tabindex="0" role="button"><span class="n">two runs <span class="k">process</span></span><span class="r">the job dashboards-js on a fresh Linux and a fresh Windows runner, for every push and pull request to main: the install, then the test sets</span></div>
       </div>
-      <p class="note">No module code runs yet: dashboards-js has no source file, and the contract, planned, is data only and starts nothing.</p>
+      <p class="note">No module code runs yet: dashboards-js has no source file, and the contract is data only and starts nothing; its files are read by the package's tests.</p>
     </div>
     <!-- generated: the systems with a column, then the pill encodings, process and planned -->
     <div class="legend" id="threads-key"></div>
   </section>
 
   <section class="view" role="tabpanel" id="p-datagrams" aria-labelledby="t-datagrams" hidden>
-    <h2>What does each run of continuous integration check?</h2>
-    <p class="lede">Pick what the consumer needs; the path lights up and ends at the system to depend on. <!-- fill: a decision that crosses systems — which module a consumer picks, which system routes a request, which one owns a failure. Name the view after it. MODEL.flows takes the system board's shape; an end with sys:"slug" takes that system's colour, any other the status colour of its status, else of its lvl. --></p>
+    <h2>Which checks run, and where are the kinds held to the vocabulary?</h2>
+    <p class="lede">Pick a variant, then a check or a set; the path lights up and ends at what runs. <!-- fill: a decision that crosses systems — which module a consumer picks, which system routes a request, which one owns a failure. Name the view after it. MODEL.flows takes the system board's shape; an end with sys:"slug" takes that system's colour, any other the status colour of its status, else of its lvl. --></p>
     <div class="ctl" id="flow-ctl"></div>
     <p class="outcome" id="outcome"></p>
     <svg id="svg-flow" viewBox="0 0 980 300" role="img" aria-label="Cross-system decision path"></svg>
@@ -910,13 +910,13 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
     <h2>Lifecycles across systems</h2>
     <p class="lede">Lifecycles that span systems, from source to a release, and each system's version line. <!-- fill: cards are examples of shape; keep what the repository has. Phase classes ph1 / ph2 / ph3 are first / middle / last phase; name them in the legend. A row about one system starts with its swatch (<span class="sw" data-sys="slug">). --></p>
     <div class="lgrid">
-      <div class="card"><h3>Source to a checked change <small>the path a change of dashboards-js takes</small></h3>
-        <ol class="steps"><li class="ph1">source</li><li class="ph2">npm test, nothing installed</li><li class="ph2">npm ci</li><li class="ph2">npm run typecheck</li><li class="ph3">Linux run</li><li class="ph3">Windows run</li></ol>
-        <div class="callout ph3"><b>Nothing is released yet</b> — the package is private, and no workflow publishes or tags anything; continuous integration only checks a push or a pull request to main (<code>.github/workflows/ci.yml</code>).</div></div>
+      <div class="card"><h3>Source to a checked change <small>the path a change of dashboards-js or the contract takes</small></h3>
+        <ol class="steps"><li class="ph1">source</li><li class="ph2">npm ci</li><li class="ph2">npm test</li><li class="ph2">npm run typecheck</li><li class="ph3">Linux run</li><li class="ph3">Windows run</li></ol>
+        <div class="callout ph3"><b>Nothing is released yet</b> — the package is private, and no workflow publishes or tags anything; continuous integration only checks a push or a pull request to main (<code>.github/workflows/ci.yml</code>). The contract's first content is released with module 1's first release.</div></div>
       <div class="card ph3"><h3>Version lines <small>one per system</small></h3>
         <table class="tbl"><thead><tr><th>System</th><th>Version</th><th>Moves by</th></tr></thead><tbody>
           <tr><td><span class="sw" data-sys="dashboards-js"></span>dashboards-js</td><td><code>0.1.0-SNAPSHOT</code></td><td>at its first release to <code>0.1.0</code>, tagged <code>dashboards-js-&lt;version&gt;</code>; a fix moves the minor number, never a trailing letter (<code>CONTRIBUTING.md</code>)</td></tr>
-          <tr data-part="sys:contract"><td><span class="sw" data-sys="contract"></span>the contract</td><td>none</td><td>no version line: a schema's major is its version (its README)</td></tr>
+          <tr data-part="sys:contract"><td><span class="sw" data-sys="contract"></span>the contract</td><td>none</td><td>no version line: a schema's major is its version, each major in a file of its own, <code>&lt;name&gt;/1.schema.json</code>; while the contract is Experimental an incompatible change is made under the same major (<code>contract/README.md</code>)</td></tr>
         </tbody></table></div>
     </div>
     <div class="legend"><span><i class="ph1"></i>source</span><span><i class="ph2"></i>checked on the machine</span><span><i class="ph3"></i>continuous integration</span><span><i class="pln"></i>planned, not built</span></div>
@@ -939,38 +939,38 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
   <div class="guarantee-cards">
     <div class="guarantee-card"><h3>Failure model</h3>
       <table class="gtbl"><tbody>
-        <tr><th><span class="sw" data-sys="dashboards-js"></span>dashboards-js</th><td>nothing to fail yet: no source file; the gating tests fail with a message that names the rule broken</td></tr>
-        <tr data-part="sys:contract"><th><span class="sw" data-sys="contract"></span>the contract</th><td>planned — nothing built yet</td></tr>
+        <tr><th><span class="sw" data-sys="dashboards-js"></span>dashboards-js</th><td>nothing to fail at run time yet: no source file; each gating test fails with a message that names the rule, the document or the place broken</td></tr>
+        <tr data-part="sys:contract"><th><span class="sw" data-sys="contract"></span>the contract</th><td>a reader accepts its major and refuses a document of another schema or major whole, and one that breaks a requirement of the schema or one of its rules beyond it; within its major it ignores what it does not know (<code>contract/README.md</code>); no reader of the documents exists yet</td></tr>
       </tbody></table></div>
     <div class="guarantee-card"><h3>Extension points</h3>
       <table class="gtbl"><tbody>
         <tr><th><span class="sw" data-sys="dashboards-js"></span>dashboards-js</th><td>none: no source file, and the package exports nothing</td></tr>
-        <tr data-part="sys:contract"><th><span class="sw" data-sys="contract"></span>the contract</th><td>planned — nothing built yet</td></tr>
+        <tr data-part="sys:contract"><th><span class="sw" data-sys="contract"></span>the contract</th><td>growth within a major is additive; a kind waits for its term in SpartanUI's vocabulary; an incompatible change is a new major in a new file beside the first, or, while the contract is Experimental, one change under the same major with both languages' types and the documents</td></tr>
       </tbody></table></div>
-    <div class="guarantee-card"><h3>Test sets <small>3 test files</small></h3>
+    <div class="guarantee-card"><h3>Test sets <small>8 test files · 59 cases</small></h3>
       <div class="scroll"><table class="gtbl"><thead><tr><th>System</th><th class="n">gating</th><th class="n">component</th><th class="n">integration</th><th class="n">deterministic</th><th class="n">e2e</th><th class="n">nonfunctional</th><th class="n">uat</th></tr></thead><tbody>
-        <tr><th><span class="sw" data-sys="dashboards-js"></span>dashboards-js</th><td class="n">3</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">—</td></tr>
-        <tr data-part="sys:contract"><th><span class="sw" data-sys="contract"></span>the contract</th><td colspan="7">planned — no tests yet</td></tr>
+        <tr><th><span class="sw" data-sys="dashboards-js"></span>dashboards-js</th><td class="n">7</td><td class="n">0</td><td class="n">1</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">—</td></tr>
+        <tr data-part="sys:contract"><th><span class="sw" data-sys="contract"></span>the contract</th><td colspan="7">held by dashboards-js's sets: four gating test files, 43 cases, and one integration test file, one case, skipped with its reason where no SpartanUI checkout stands</td></tr>
       </tbody></table></div></div>
     <div class="guarantee-card"><h3>Compatibility &amp; versioning</h3>
       <table class="gtbl"><tbody>
         <tr><th><span class="sw" data-sys="dashboards-js"></span>dashboards-js</th><td><code>0.1.0-SNAPSHOT</code> · private, nothing published · Node 22.12.0 or later · the gating set holds the version's form and the exact pins</td></tr>
-        <tr data-part="sys:contract"><th><span class="sw" data-sys="contract"></span>the contract</th><td>planned — no version line: a schema's major is its version</td></tr>
+        <tr data-part="sys:contract"><th><span class="sw" data-sys="contract"></span>the contract</th><td>Experimental · no version line: a schema's major is its version, named in each document as <code>"schema": "&lt;name&gt;/&lt;major&gt;"</code> · nothing released: its first content is released with module 1's</td></tr>
       </tbody></table></div>
     <div class="guarantee-card"><h3>Thread safety</h3>
       <table class="gtbl"><tbody>
         <tr><th><span class="sw" data-sys="dashboards-js"></span>dashboards-js</th><td>nothing runs yet: no source file</td></tr>
-        <tr data-part="sys:contract"><th><span class="sw" data-sys="contract"></span>the contract</th><td>planned — data only</td></tr>
+        <tr data-part="sys:contract"><th><span class="sw" data-sys="contract"></span>the contract</th><td>data only: nothing runs</td></tr>
       </tbody></table></div>
     <div class="guarantee-card"><h3>Resources to close</h3>
       <table class="gtbl"><tbody>
         <tr><th><span class="sw" data-sys="dashboards-js"></span>dashboards-js</th><td>nothing to close</td></tr>
-        <tr data-part="sys:contract"><th><span class="sw" data-sys="contract"></span>the contract</th><td>planned — data only</td></tr>
+        <tr data-part="sys:contract"><th><span class="sw" data-sys="contract"></span>the contract</th><td>nothing to close: data only</td></tr>
       </tbody></table></div>
     <div class="guarantee-card"><h3>On your classpath</h3>
       <table class="gtbl"><tbody>
-        <tr><th><span class="sw" data-sys="dashboards-js"></span>dashboards-js</th><td>nothing: private, not published; no dependency at run time, two development dependencies pinned exactly, <code>typescript</code> 7.1.2 and <code>@types/node</code> 22.20.8</td></tr>
-        <tr data-part="sys:contract"><th><span class="sw" data-sys="contract"></span>the contract</th><td>planned — read as files, never a dependency</td></tr>
+        <tr><th><span class="sw" data-sys="dashboards-js"></span>dashboards-js</th><td>nothing: private, not published; no dependency at run time; three development dependencies pinned exactly, <code>typescript</code> 7.1.2, <code>@types/node</code> 22.20.8 and <code>ajv</code> 8.20.0</td></tr>
+        <tr data-part="sys:contract"><th><span class="sw" data-sys="contract"></span>the contract</th><td>nothing: read as files, never a dependency</td></tr>
       </tbody></table></div>
   </div>
 </section>
@@ -980,10 +980,10 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
   <div class="cards">
     <div class="card"><h3>Roadmap <small>3 items · 32 issues · 2026-12-20</small></h3>
       <ol class="roadmap">
-        <li><div class="ri"><a href="https://github.com/SpartanLaboratories/.dashboards/issues/1" target="_blank" rel="noopener">#1</a><span><a data-board="1">The contract and dashboards-js: the repository, the contract and module 1 up to its first release</a> <small>tracking issue · 10 units, #4 to #13</small> <span class="chainprog" data-landed="0" data-total="10"><span data-unit="current">The repository and the JavaScript package</span><span data-unit="todo">The contract</span><span data-unit="todo">Elements and the board-kind registry, in JavaScript</span><span data-unit="todo">The plain HTML preview</span><span data-unit="todo">The repository work board's JavaScript definition</span><span data-unit="todo">The org work board's JavaScript definition</span><span data-unit="todo">The issue and tracking boards in JavaScript: the board itself</span><span data-unit="todo">The issue and tracking boards in JavaScript: the remaining Tabs</span><span data-unit="todo">The tooling and the built file</span><span data-unit="todo">Module 1's first release</span></span></span><span class="tags"><span class="badge">open</span></span></div>
+        <li><div class="ri"><a href="https://github.com/SpartanLaboratories/.dashboards/issues/1" target="_blank" rel="noopener">#1</a><span><a data-board="1">The contract and dashboards-js: the repository, the contract and module 1 up to its first release</a> <small>tracking issue · 10 units, #4 to #13 · 1 landed</small> <span class="chainprog" data-landed="1" data-total="10"><span data-unit="landed">The repository and the JavaScript package</span><span data-unit="current">The contract</span><span data-unit="todo">Elements and the board-kind registry, in JavaScript</span><span data-unit="todo">The plain HTML preview</span><span data-unit="todo">The repository work board's JavaScript definition</span><span data-unit="todo">The org work board's JavaScript definition</span><span data-unit="todo">The issue and tracking boards in JavaScript: the board itself</span><span data-unit="todo">The issue and tracking boards in JavaScript: the remaining Tabs</span><span data-unit="todo">The tooling and the built file</span><span data-unit="todo">Module 1's first release</span></span></span><span class="tags"><span class="badge">open</span></span></div>
           <ul class="issues">
-            <li><a href="https://github.com/SpartanLaboratories/.dashboards/issues/4" target="_blank" rel="noopener">#4</a><span><a data-board="4">The repository and the JavaScript package</a></span><span class="tags"><span class="badge" data-sys="dashboards-js">dashboards-js</span><span class="badge" data-sys="contract">the contract</span><span class="badge">open</span></span></li>
-            <li><a href="https://github.com/SpartanLaboratories/.dashboards/issues/5" target="_blank" rel="noopener">#5</a><span><a data-board="5">The contract</a></span><span class="tags"><span class="badge" data-sys="contract">the contract</span><span class="badge">open</span></span></li>
+            <li><a href="https://github.com/SpartanLaboratories/.dashboards/issues/4" target="_blank" rel="noopener">#4</a><span><a data-board="4">The repository and the JavaScript package</a></span><span class="tags"><span class="badge" data-sys="dashboards-js">dashboards-js</span><span class="badge" data-sys="contract">the contract</span><span class="badge">closed</span></span></li>
+            <li><a href="https://github.com/SpartanLaboratories/.dashboards/issues/5" target="_blank" rel="noopener">#5</a><span><a data-board="5">The contract</a></span><span class="tags"><span class="badge" data-sys="contract">the contract</span><span class="badge" data-sys="dashboards-js">dashboards-js</span><span class="badge">open</span></span></li>
             <li><a href="https://github.com/SpartanLaboratories/.dashboards/issues/6" target="_blank" rel="noopener">#6</a><span><a data-board="6">Elements and the board-kind registry, in JavaScript</a></span><span class="tags"><span class="badge" data-sys="dashboards-js">dashboards-js</span><span class="badge">open</span></span></li>
             <li><a href="https://github.com/SpartanLaboratories/.dashboards/issues/7" target="_blank" rel="noopener">#7</a><span><a data-board="7">The plain HTML preview</a></span><span class="tags"><span class="badge" data-sys="dashboards-js">dashboards-js</span><span class="badge">open</span></span></li>
             <li><a href="https://github.com/SpartanLaboratories/.dashboards/issues/8" target="_blank" rel="noopener">#8</a><span><a data-board="8">The repository work board's JavaScript definition</a></span><span class="tags"><span class="badge" data-sys="dashboards-js">dashboards-js</span><span class="badge">open</span></span></li>
@@ -1025,7 +1025,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
     <div class="card"><h3>Unscheduled issues <small>0 open · 2026-12-20</small></h3>
       <p class="note">None: every open issue belongs to one of the three tracking issues.</p></div>
     <div class="card"><h3>Plans and documents</h3>
-      <ul class="docs"><li><a href="https://github.com/SpartanLaboratories/.dashboards/blob/main/README.md" target="_blank" rel="noopener">README</a></li><li><code>systems.json</code> — the registry this board is built from</li><li>Plans: <a data-issue="1">#1</a> — <a href="../plans/1-contract-and-dashboards-js/architecture.md">its systems design</a>, which plans every system on this board</li><li><a href="https://github.com/SpartanLaboratories/.dashboards/issues/4" target="_blank" rel="noopener">#4</a> <a data-board="4">The repository and the JavaScript package</a> — the issue board that built the repository's foundation and dashboards-js as an empty package; <a href="../plans/1-contract-and-dashboards-js/4-repository-foundation/final-implementation.md">as built</a>, <a href="../plans/1-contract-and-dashboards-js/4-repository-foundation/consequences.md">its consequences and known gaps</a></li><li><a data-workboard>Repository work board</a> — every planning and development run in the repository</li></ul></div>
+      <ul class="docs"><li><a href="https://github.com/SpartanLaboratories/.dashboards/blob/main/README.md" target="_blank" rel="noopener">README</a></li><li><code>systems.json</code> — the registry this board is built from</li><li>Plans: <a data-issue="1">#1</a> — <a href="../plans/1-contract-and-dashboards-js/architecture.md">its systems design</a>, which plans every system on this board</li><li><a href="https://github.com/SpartanLaboratories/.dashboards/issues/4" target="_blank" rel="noopener">#4</a> <a data-board="4">The repository and the JavaScript package</a> — the issue board that built the repository's foundation and dashboards-js as a package with no source file; <a href="../plans/1-contract-and-dashboards-js/4-repository-foundation/final-implementation.md">as built</a>, <a href="../plans/1-contract-and-dashboards-js/4-repository-foundation/consequences.md">its consequences and known gaps</a></li><li><a href="https://github.com/SpartanLaboratories/.dashboards/issues/5" target="_blank" rel="noopener">#5</a> <a data-board="5">The contract</a> — the issue board that built the contract and its tests in dashboards-js; <a href="../plans/1-contract-and-dashboards-js/5-contract/final-implementation.md">as built</a>, <a href="../plans/1-contract-and-dashboards-js/5-contract/consequences.md">its consequences and known gaps</a>; <a href="../../contract/README.md">the contract's README</a></li><li><a data-workboard>Repository work board</a> — every planning and development run in the repository</li></ul></div>
   </div>
 </section>
 
@@ -1044,25 +1044,45 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
       "kind": "repo",
       "parent": null,
       "status": "built",
-      "function": "One repository for dashboards, apart from any one way of drawing them: the repository's foundation and the empty dashboards-js package with its test sets, type check and continuous integration are built; the contract and every module's code are planned.",
+      "function": "One repository for dashboards, apart from any one way of drawing them: the repository's foundation, the dashboards-js package with no source file yet but its test sets, type check and continuous integration, and the contract as data are built; every module's code is planned.",
       "paths": [
         "."
       ],
       "version": null,
-      "asIs": {"ref": "feat/issue-4-repository-foundation", "sha": "d1d9303", "date": "2026-12-20T13:02:26Z"},
-      "lastAmended": {"issue": 4, "sha": "d1d9303"},
+      "asIs": {"ref": "feat/issue-5-contract", "sha": "a39f82f", "date": "2026-12-20T21:22:33Z"},
+      "lastAmended": {"issue": 5, "sha": "a39f82f"},
       "board": "index.html",
       "dsl": "workspace.dsl",
       "partPaths": {
-        "repo.js.manifest": ["dashboards-js/package.json", "dashboards-js/package-lock.json"],
-        "repo.js.sets": ["dashboards-js/test/"],
-        "repo.js.typecheck": ["dashboards-js/tsconfig.json"],
-        "repo.js.ci": [".github/workflows/ci.yml"],
-        "repo.js.elements": ["dashboards-js/src/elements/"],
-        "repo.js.kinds": ["dashboards-js/src/kinds/"],
-        "repo.js.boards": ["dashboards-js/src/boards/"],
-        "repo.js.preview": ["dashboards-js/src/preview/"],
-        "repo.js.tooling": ["dashboards-js/src/cli/", "dashboards-js/bin/"]
+        "repo.js.manifest": [
+          "dashboards-js/package.json",
+          "dashboards-js/package-lock.json"
+        ],
+        "repo.js.sets": [
+          "dashboards-js/test/"
+        ],
+        "repo.js.typecheck": [
+          "dashboards-js/tsconfig.json"
+        ],
+        "repo.js.ci": [
+          ".github/workflows/ci.yml"
+        ],
+        "repo.js.elements": [
+          "dashboards-js/src/elements/"
+        ],
+        "repo.js.kinds": [
+          "dashboards-js/src/kinds/"
+        ],
+        "repo.js.boards": [
+          "dashboards-js/src/boards/"
+        ],
+        "repo.js.preview": [
+          "dashboards-js/src/preview/"
+        ],
+        "repo.js.tooling": [
+          "dashboards-js/src/cli/",
+          "dashboards-js/bin/"
+        ]
       }
     },
     {
@@ -1071,7 +1091,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
       "kind": "system",
       "parent": null,
       "status": "built",
-      "function": "Module 1: the abstractions of dashboards in JavaScript; built so far as a private package with no source file yet, its six test sets, its type check over JSDoc and its job in continuous integration.",
+      "function": "Module 1: the abstractions of dashboards in JavaScript; built so far as a private package with no source file yet, its six test sets, which hold the contract too, its type check over JSDoc and its job in continuous integration.",
       "paths": [
         "dashboards-js/"
       ],
@@ -1083,20 +1103,21 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
       "c4": {
         "workspace.dsl": "repo.js"
       },
-      "asIs": {"ref": "feat/issue-4-repository-foundation", "sha": "d1d9303", "date": "2026-12-20T13:02:26Z"},
-      "lastAmended": {"issue": 4, "sha": "d1d9303"}
+      "asIs": {"ref": "feat/issue-5-contract", "sha": "a39f82f", "date": "2026-12-20T21:22:33Z"},
+      "lastAmended": {"issue": 5, "sha": "a39f82f"}
     },
     {
       "slug": "contract",
       "name": "the contract",
       "kind": "system",
       "parent": null,
-      "status": "planned",
-      "function": "The form of the documents the modules exchange or are held to, as data: the schemas, the token sets and the palette, and the fixtures; its folder holds only its README so far.",
+      "status": "built",
+      "function": "The form of the documents the modules exchange or are held to, as data: the JSON Schemas board-elements/1, board-index/1 and board-tokens/1, the token document, the documents to test against with their records, and a pinned copy of SpartanUI's vocabulary.",
       "paths": [
         "contract/schema/",
         "contract/tokens/",
-        "contract/fixtures/"
+        "contract/fixtures/",
+        "contract/vocabulary/"
       ],
       "version": null,
       "plannedBy": {
@@ -1105,7 +1126,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
       },
       "c4": {
         "workspace.dsl": "repo.contract"
-      }
+      }, "asIs": {"ref": "feat/issue-5-contract", "sha": "a39f82f", "date": "2026-12-20T21:22:33Z"}, "lastAmended": {"issue": 5, "sha": "a39f82f"}
     }
   ]
 }
@@ -1117,48 +1138,53 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
 {
   "slug": "dashboards",
   "version": null,
-  "asIs": {"ref": "feat/issue-4-repository-foundation", "sha": "d1d9303", "date": "2026-12-20T13:02:26Z"},
-  "lastAmended": {"issue": 4, "title": "The repository and the JavaScript package", "sha": "d1d9303"},
-  "written": {"sha": "d1d930329d34774b43ffa7f2b5d68529a7b8bc86"},
-  "consumers": {"computed": {"sha": "d1d9303", "from": "git and the sibling checkouts"}, "checkedAt": "2026-12-20T13:58:59Z", "scanned": {"read": 5, "noCheckout": 7, "noCheckoutPublic": ["KotlinBottools", "GeneralTools", "MagicBot", "MyGameTools", "MyGameServer", "MyGameClient", "RivenFell"]}, "systems": []}
+  "asIs": {"ref": "feat/issue-5-contract", "sha": "a39f82f", "date": "2026-12-20T21:22:33Z"},
+  "lastAmended": {"issue": 5, "title": "The contract", "sha": "a39f82f"},
+  "written": {"sha": "a39f82f1e19563e0b9319c33004c7be03352c155"},
+  "consumers": {"computed": {"sha": "a39f82f", "from": "git and the sibling checkouts"}, "checkedAt": "2026-12-20T22:52:50Z", "scanned": {"read": 5, "noCheckout": 7, "noCheckoutPublic": ["KotlinBottools", "GeneralTools", "MagicBot", "MyGameTools", "MyGameServer", "MyGameClient", "RivenFell"]}, "systems": []}
 }
 </script>
 
 <!-- A verbatim copy of workspace.dsl (scripts/embed.js … dsl). -->
 <script type="text/plain" id="dsl">
 // .dashboards — C4 model as code (Structurizr DSL): the systems and how they interact. Source of truth for the board beside it.
-// As-is at .dashboards feat/issue-4-repository-foundation d1d9303 (2026-12-20). dashboards-js is built as an empty package with its test sets, its type check and its job in continuous integration; its code and the contract are planned. Code is authoritative on any conflict.
-workspace ".dashboards" "One repository for dashboards, apart from any one way of drawing them: the foundation and an empty JavaScript package are built, the contract and the modules' code planned." {
+// As-is at .dashboards feat/issue-5-contract a39f82f (2026-12-20). dashboards-js is built as a package with no source file yet, with its test sets, its type check and its job in continuous integration; the contract is built as data; the code of dashboards-js is planned. Code is authoritative on any conflict.
+workspace ".dashboards" "One repository for dashboards, apart from any one way of drawing them: the foundation, a JavaScript package with no source file yet and the contract are built, the modules' code planned." {
 
     !identifiers hierarchical
 
     model {
         dev = person "Contributor" "Changes the repository through a push or a pull request to main."
         gha = softwareSystem "GitHub Actions" "Runs the repository's workflow on a fresh Linux runner and a fresh Windows runner." "External"
+        spartanui = softwareSystem "SpartanUI" "The organization's repository whose docs/nomenclature/ui.md names the elements of the boards." "External"
         repo = softwareSystem ".dashboards" "One repository for dashboards, apart from any one way of drawing them." {
             js = container "dashboards-js" "Module 1: the abstractions of dashboards in JavaScript. Built so far: a private package with no source file, six test sets, a type check over JSDoc and a job in continuous integration." "JavaScript (ES modules) · Node 22.12.0 or later · 0.1.0-SNAPSHOT" {
-                manifest = component "Package manifest" "package.json and its lock file: the package @spartanlaboratories/dashboards, private, ES modules, no dependency at run time, the test scripts and the typecheck script, TypeScript 7.1.2 and @types/node 22.20.8 pinned exactly." "npm package · lockfileVersion 3" "Internal"
-                sets = component "Test sets" "Six folders under test/, each run by its own script and all six by npm test, with Node alone: gating holds three test files, fifteen cases on the package's own files; component, integration, deterministic, e2e and nonfunctional hold none yet." "node --test" "Internal"
+                manifest = component "Package manifest" "package.json and its lock file: the package @spartanlaboratories/dashboards, private, ES modules, no dependency at run time, the test scripts and the typecheck script; three development dependencies pinned exactly, TypeScript 7.1.2, @types/node 22.20.8 and Ajv 8.20.0, nine packages in all once installed." "npm package · lockfileVersion 3" "Internal"
+                sets = component "Test sets" "Six folders under test/, each run by its own script and all six by npm test, after npm ci: gating holds seven test files, the foundation's three and the contract's four with their helper, 58 cases; integration holds one case, which reads a SpartanUI checkout where one stands; component, deterministic, e2e and nonfunctional hold none yet." "node --test · Ajv 8.20.0" "Internal"
                 typecheck = component "Type check" "tsconfig.json: TypeScript checks the JSDoc of src/, bin/ and test/ strictly and emits nothing; run by npm run typecheck after npm ci." "TypeScript 7.1.2 · tsc -p ." "Internal"
-                ci = component "Continuous integration job" ".github/workflows/ci.yml: the job dashboards-js in two runs, Linux and Windows, at Node 22.12.0, on every push and pull request to main; the test sets in both, the install and the type check on Windows." "GitHub Actions workflow" "Internal"
-                elements = component "Elements" "Builds a board's element tree and checks a tree against the contract." "JavaScript" "Planned"
+                ci = component "Continuous integration job" ".github/workflows/ci.yml: the job dashboards-js in two runs, Linux and Windows, at Node 22.12.0, on every push and pull request to main; the install and the test sets in both, the type check on Windows once the install has passed." "GitHub Actions workflow" "Internal"
+                elements = component "Elements" "Builds a board's elements and checks them against the contract." "JavaScript" "Planned"
                 kinds = component "Board kinds" "Names each kind of board and the data documents it is made from." "JavaScript" "Planned"
-                boards = component "Board definitions" "Each turns one kind of board's data into its element tree." "JavaScript" "Planned"
-                preview = component "Preview" "Draws any element tree as one plain, self-contained HTML file." "JavaScript" "Planned"
+                boards = component "Boards" "Each turns one kind of board's data into its elements." "JavaScript" "Planned"
+                preview = component "Preview" "Draws any board's elements as one plain, self-contained HTML file." "JavaScript" "Planned"
                 tooling = component "Tooling" "Runs the module's systems from the command line, and the one built file that carries all of module 1." "JavaScript · command line" "Planned"
             }
-            contract = container "The contract" "The form of the documents the modules exchange or are held to, as data: the schemas, the token sets and the palette, and the fixtures. Its folder holds only its README." "JSON Schema · data only" "Planned"
+            contract = container "The contract" "The form of the documents the modules exchange or are held to, as data: the JSON Schemas board-elements/1, board-index/1 and board-tokens/1, the token document, the documents to test against with their records, and a pinned copy of SpartanUI's vocabulary. No code and no version line: a schema's major is its version." "JSON Schema 2020-12 · data only"
         }
         dev -> repo.js "Pushes changes to, and opens pull requests on"
         gha -> repo.js.ci "Runs, for every push and pull request to main"
-        repo.js.ci -> repo.js.sets "Runs npm test in both runs"
-        repo.js.ci -> repo.js.typecheck "Runs npm ci, then npm run typecheck, on Windows"
-        repo.js.sets -> repo.js.manifest "Gating tests read the manifest, the lock file and tsconfig.json"
-        repo.js.typecheck -> repo.js.manifest "Installs the pinned compiler from the lock file"
-        repo.js.elements -> repo.contract "Checks a tree against the schemas (planned)"
-        repo.js.boards -> repo.js.elements "Builds trees with (planned)"
+        repo.js.ci -> repo.js.manifest "Runs npm ci in both runs"
+        repo.js.ci -> repo.js.sets "Runs npm test in both runs, after the install"
+        repo.js.ci -> repo.js.typecheck "Runs npm run typecheck on Windows, once the install has passed"
+        repo.js.sets -> repo.js.manifest "Gating tests read the manifest, the lock file and tsconfig.json; the contract's tests import Ajv"
+        repo.js.sets -> repo.contract "Read the schemas, the token document, the documents to test against and the pinned copy, as files"
+        repo.js.sets -> spartanui "The integration case reads docs/nomenclature/ui.md of a checkout beside this one, where one stands"
+        repo.contract -> spartanui "Holds a copy of its docs/nomenclature/ui.md, pinned by commit and SHA-256"
+        repo.js.typecheck -> repo.js.manifest "Takes the pinned compiler from the install"
+        repo.js.elements -> repo.contract "Checks a board's elements against the schemas (planned)"
+        repo.js.boards -> repo.js.elements "Builds elements with (planned)"
         repo.js.boards -> repo.js.kinds "Registers with (planned)"
-        repo.js.preview -> repo.js.elements "Draws the trees of (planned)"
+        repo.js.preview -> repo.js.elements "Draws the elements of (planned)"
         repo.js.tooling -> repo.js.boards "Runs (planned)"
         repo.js.tooling -> repo.js.preview "Runs (planned)"
     }
@@ -1168,7 +1194,7 @@ workspace ".dashboards" "One repository for dashboards, apart from any one way o
             include *
             autoLayout lr
         }
-        container repo "Containers" "The systems in the repository: dashboards-js built as an empty package, the contract planned." {
+        container repo "Containers" "The systems in the repository: dashboards-js built as a package with no source file yet, and the contract built as data." {
             include *
             autoLayout lr
         }
@@ -1178,8 +1204,10 @@ workspace ".dashboards" "One repository for dashboards, apart from any one way o
         }
         dynamic repo.js "CiRun" "A run of continuous integration on a push or pull request to main, as built." {
             gha -> repo.js.ci "Starts the Linux and the Windows run"
-            repo.js.ci -> repo.js.sets "npm test, nothing installed"
-            repo.js.ci -> repo.js.typecheck "npm ci, then npm run typecheck (Windows)"
+            repo.js.ci -> repo.js.manifest "npm ci, in both runs"
+            repo.js.ci -> repo.js.sets "npm test, in both runs"
+            repo.js.sets -> repo.contract "The contract's tests read its files"
+            repo.js.ci -> repo.js.typecheck "npm run typecheck (Windows)"
             autoLayout lr
         }
         styles {
@@ -1227,7 +1255,7 @@ const REPO="https://github.com/"+REG.repo;
    and the title opens the board, written <a data-board="N">title</a> by hand, plain text while the issue has none. A lone #n opens
    the board when one exists and the GitHub issue otherwise: ilink(n), or <a data-issue="N">#N</a> by hand. linkIssues() resolves
    the hand-written ones at load. */
-const BOARDS={"1":"../plans/1-contract-and-dashboards-js/dashboard.html","4":"../plans/1-contract-and-dashboards-js/4-repository-foundation/dashboard.html"}; // fill: issue number → its issue board relative to this board, on this one line, e.g. {"38":"../../plans/38-slug/dashboard.html"}
+const BOARDS={"1":"../plans/1-contract-and-dashboards-js/dashboard.html","4":"../plans/1-contract-and-dashboards-js/4-repository-foundation/dashboard.html","5":"../plans/1-contract-and-dashboards-js/5-contract/dashboard.html"}; // fill: issue number → its issue board relative to this board, on this one line, e.g. {"38":"../../plans/38-slug/dashboard.html"}
 /* the newest board of each issue on this machine (plan/RULES.md §1, "The newest board on this machine"): docs/plans/.live/boards.js, beside the
    live marker, which board.js --live writes in every checkout; opened from disk, an issue's link opens it (a run in flight in a worktree,
    a landed issue's live view copy) before BOARDS, the boards as committed; a published copy has no marker */
@@ -1469,44 +1497,57 @@ const MODEL = {
   c4:{js:"repo.js",contract:"repo.contract"},
   structure:{
     height:250,
-    lanes:[["BUILT",40,30,"start"],["PLANNED",600,30,"start"]],
-    notes:[{x:40,y:200,lines:["dashboards-js is built as an empty package: its manifest, test sets, type check and job in continuous integration.","The arrow is the dependency the systems design plans: each module reads the contract as files."]}],
+    lanes:[["BUILT",40,30,"start"]],
+    notes:[{x:40,y:200,lines:["Both systems are built: dashboards-js as a package with no source file yet, the contract as data with no code of its own.","The arrow is built: the package's tests read the contract's files; its code, planned, will read them too."]}],
     nodes:[
-      {id:"js",sys:"dashboards-js",x:40,y:60,w:300,h:60,t:"dashboards-js",s:"built · empty package · 0.1.0-SNAPSHOT",d:{role:"Module 1, the abstractions of dashboards in JavaScript. Built: a private package with no source file, six test sets (fifteen gating tests in three files), a type check of its JSDoc with TypeScript 7.1.2 and a job in continuous integration on Linux and Windows at Node 22.12.0. Its five code systems, Elements, Board kinds, Board definitions, Preview and Tooling, are planned."}},
-      {id:"contract",sys:"contract",x:600,y:60,w:300,h:60,t:"the contract",s:"planned · data only · README only",d:{role:"The form of the documents the modules exchange or are held to: the schemas, the token sets and the palette, and the fixtures. Its folder holds only its README; the systems design plans its content."}}
+      {id:"js",sys:"dashboards-js",x:40,y:60,w:300,h:60,t:"dashboards-js",s:"built · no source file yet · 0.1.0-SNAPSHOT",d:{role:"Module 1, the abstractions of dashboards in JavaScript. Built: a private package with no source file, six test sets (58 gating cases in seven test files and one integration case), a type check of its JSDoc with TypeScript 7.1.2, Ajv 8.20.0 pinned for the tests, and a job in continuous integration on Linux and Windows at Node 22.12.0. Its five code systems, Elements, Board kinds, Boards, Preview and Tooling, are planned."}},
+      {id:"contract",sys:"contract",x:600,y:60,w:300,h:60,t:"the contract",s:"built · data only · no version line",d:{role:"The form of the documents the modules exchange or are held to, as data: the JSON Schemas board-elements/1, board-index/1 and board-tokens/1; the token document; 97 documents to test against, with their records, and the fixture boards' index; and a pinned copy of SpartanUI's vocabulary. It has no code and no version line: a schema's major is its version."}}
     ],
-    deps:[["js","contract","reads as files"]]
+    deps:[["js","contract","its tests read as files"]]
   },
   // Threads and processes, keyed by name: sys (owning system's slug), kind ("thread" | "process"), created, runs, note, issues.
   threads:{
-    "test-files":{sys:"dashboards-js",kind:"process",created:"by node --test, once per test file a test script matches: npm test for all six sets, npm run test:<set> for one",runs:"one test file's cases, with Node's own modules alone; the gating set's three files hold fifteen cases, the other five sets none yet.",note:"Each set's glob is quoted, so Node expands it itself, on Linux and on Windows alike."},
-    "ci-runs":{sys:"dashboards-js",kind:"process",created:"by GitHub Actions for every push and pull request to main, and by hand; a newer push to a pull request cancels the run before it",runs:"the job dashboards-js on a fresh ubuntu-latest and a fresh windows-latest runner at Node 22.12.0: the test sets in both runs, then on Windows the install from the lock file and the type check. Both runs always finish, and the job stops after 15 minutes.",note:"The workflow has not run on GitHub yet."}
+    "test-files":{sys:"dashboards-js",kind:"process",created:"by node --test, once per test file a test script matches: npm test for all six sets, npm run test:<set> for one, after npm ci",runs:"one test file's cases, with Node's own modules, the package's own files and, in the contract's tests, Ajv 8.20.0: the gating set's seven files hold 58 cases, the integration set's one file one case, the other four sets none.",note:"The contract's tests share a helper module, test/gating/contract/support.js, which no set runs as a test. The integration case reads a SpartanUI checkout where one stands beside this one, or where SPARTAN_CHECKOUT_SPARTANUI names one, and is skipped with its reason otherwise."},
+    "ci-runs":{sys:"dashboards-js",kind:"process",created:"by GitHub Actions for every push and pull request to main, and by hand; a newer push to a pull request cancels the run before it",runs:"the job dashboards-js on a fresh ubuntu-latest and a fresh windows-latest runner at Node 22.12.0: in both runs the install from the lock file, then the test sets; on Windows the type check once the install has passed. Both runs always finish, and the job stops after 15 minutes.",note:"The workflow ran twice before this change, on pull request 37 and on main after its merge, both passing; its install in both runs has not run on GitHub yet."}
   },
   // Decision paths: the system board's shape (controls, a node grid, edges, rules(state) → {path, outcome, irrelevant}).
   flows:[
     {id:"ci",label:"what each run checks",kicker:"DECISION PATH",runsOn:"GitHub Actions",foot:"the workflow's own matrix, at every push and pull request to main",
      controls:[{key:"check",label:"Check",def:"tests",options:[["tests","the test sets"],["types","the type check"]]},{key:"run",label:"Run",def:"windows",options:[["linux","Linux"],["windows","Windows"]]}],
      names:{tests:"the test sets",types:"the type check"},
-     nodes:{IN:{c:0,r:0,k:"p",t:["a push or pull","request to main"]},Q:{c:1,r:0,k:"d",t:["which","check?"]},T:{c:2,r:0,k:"t",sys:"dashboards-js",t:["npm test,","in both runs"]},
-            R:{c:2,r:1,k:"d",t:["which","run?"]},TC:{c:3,r:1,k:"t",sys:"dashboards-js",t:["npm ci, then","npm run typecheck"]},NONE:{c:3,r:2,k:"t",lvl:"NONE",t:["no type check","on Linux"]}},
-     edges:[["IN","Q"],["Q","T","test sets"],["Q","R","type check"],["R","TC","Windows"],["R","NONE","Linux"]],
+     nodes:{IN:{c:0,r:0,k:"p",t:["a push or pull","request to main"]},I:{c:1,r:0,k:"t",sys:"dashboards-js",t:["npm ci,","in both runs"]},Q:{c:2,r:0,k:"d",t:["which","check?"]},T:{c:3,r:0,k:"t",sys:"dashboards-js",t:["npm test,","in both runs"]},
+            R:{c:3,r:1,k:"d",t:["which","run?"]},TC:{c:4,r:1,k:"t",sys:"dashboards-js",t:["npm run","typecheck"]},NONE:{c:4,r:2,k:"t",lvl:"NONE",t:["no type check","on Linux"]}},
+     edges:[["IN","I"],["I","Q"],["Q","T","test sets"],["Q","R","type check"],["R","TC","Windows"],["R","NONE","Linux"]],
+     rules(s){ const p=["IN","I","Q"], R=(outcome,irrelevant)=>({path:p,outcome,irrelevant:irrelevant||[]});
+       if(s.check==="tests"){ p.push("T"); return R("Both runs, Linux and Windows, install from the lock file with npm ci, then run npm test: the six test sets, 58 gating cases and the integration case, which is skipped there with its reason, since no SpartanUI checkout stands beside the repository.",["run"]); }
+       p.push("R"); if(s.run==="windows"){ p.push("TC"); return R("The Windows run runs npm run typecheck once the install has passed, whatever the tests' outcome: TypeScript 7.1.2 over the package's JSDoc, the contract's tests among its inputs."); }
+       p.push("NONE"); return R("The Linux run runs no type check: it installs and runs the test sets alone."); }},
+    {id:"vocab",label:"where the kinds are held to the vocabulary",kicker:"DECISION PATH",runsOn:"node --test",foot:"the gating and integration tests of contract/vocabulary/, at every npm test",
+     controls:[{key:"set",label:"Set",def:"gating",options:[["gating","the gating set"],["integration","the integration set"]]},{key:"where",label:"SpartanUI checkout",def:"none",options:[["beside","one beside this one"],["named","named by the variable"],["empty","the variable names a folder with no ui.md"],["none","none, and no variable"]]}],
+     names:{gating:"the gating set",integration:"the integration set"},
+     nodes:{IN:{c:0,r:0,k:"p",t:["npm test"]},Q:{c:1,r:0,k:"d",t:["which","set?"]},PIN:{c:2,r:0,k:"t",sys:"contract",t:["the pinned copy,","contract/vocabulary/ui.md"]},
+            W:{c:2,r:1,k:"d",t:["a checkout","to read?"]},CO:{c:3,r:1,k:"t",sys:"dashboards-js",t:["the checkout's","ui.md"]},FAIL:{c:3,r:2,k:"t",status:"critical",lvl:"FAIL",t:["the case","fails"]},SKIP:{c:3,r:3,k:"t",lvl:"SKIPPED",t:["skipped,","with its reason"]}},
+     edges:[["IN","Q"],["Q","PIN","gating"],["Q","W","integration"],["W","CO","found"],["W","FAIL","named, no file"],["W","SKIP","none"]],
      rules(s){ const p=["IN","Q"], R=(outcome,irrelevant)=>({path:p,outcome,irrelevant:irrelevant||[]});
-       if(s.check==="tests"){ p.push("T"); return R("Both runs, Linux and Windows, run npm test with nothing installed: the six test sets, fifteen gating tests so far.",["run"]); }
-       p.push("R"); if(s.run==="windows"){ p.push("TC"); return R("The Windows run installs from the lock file with npm ci, then runs npm run typecheck: TypeScript 7.1.2 over the package's JSDoc. Both run whatever the tests' outcome."); }
-       p.push("NONE"); return R("The Linux run installs nothing and runs no type check: the tests import only Node's own modules."); }}
+       if(s.set==="gating"){ p.push("PIN"); return R("On every machine the gating set holds the copy to its recorded SHA-256, every kind of the contract to a term of the copy and every term to a kind; it reads nothing outside the repository.",["where"]); }
+       p.push("W");
+       if(s.where==="beside"||s.where==="named"){ p.push("CO"); return R("The integration case holds every kind of the contract to a term of that checkout's docs/nomenclature/ui.md."); }
+       if(s.where==="empty"){ p.push("FAIL"); return R("The case fails, naming the folder the variable names and the address of the file it looked for."); }
+       p.push("SKIP"); return R("The case is skipped, its reason naming the address it looked at, as in continuous integration."); }}
   ],
   // The sequence: lifelines {n, sys} (a system's colour) or {n, side} (a key of MODEL.sides), phases, steps — as on a system board.
   sequence:{
     kicker:"SEQUENCE",
     lifelines:[{n:"push or pull request",side:"consumer"},{n:"GitHub Actions",side:"external"},{n:"dashboards-js",sys:"dashboards-js"},{n:"the contract",sys:"contract"}],
-    phases:[["START",0,1],["CHECK",2,4],["CONTRACT",5,5]],
+    phases:[["START",0,1],["CHECK",2,5],["REPORT",6,6]],
     steps:[
       {f:0,t:1,l:"push or pull request to main",n:"Every push and pull request to main starts the workflow; it can also be started by hand. A newer push to the same pull request cancels the run before it."},
       {f:1,t:2,l:"two runs, Linux and Windows",n:"The job dashboards-js runs on a fresh Linux and a fresh Windows runner, each at Node 22.12.0, with a read-only token and every action pinned to its release's commit; the checkout keeps no token in the clone's git configuration."},
-      {f:2,t:2,self:true,l:"npm test",n:"Both runs run the six test sets with nothing installed; the gating set's fifteen cases read the manifest, the lock file and tsconfig.json."},
-      {f:2,t:2,self:true,l:"npm ci · npm run typecheck",n:"On Windows alone, whatever the tests' outcome: the install from the lock file, then TypeScript 7.1.2 over the JSDoc of src/, bin/ and test/."},
-      {f:2,t:1,l:"two checks",ret:true,n:"Each run reports its own check, dashboards-js (Linux) and dashboards-js (Windows); the workflow has not run on GitHub yet."},
-      {f:2,t:3,l:"reads the schemas and fixtures",part:"repo.contract",n:"Planned: dashboards-js checks a tree against the contract's schemas and is tested against its fixtures, read as files."}
+      {f:2,t:2,self:true,l:"npm ci",n:"Both runs install the nine packages of the lock file: TypeScript 7.1.2 with its compiler for the runner's system, the Node type definitions and Ajv 8.20.0 with its four packages."},
+      {f:2,t:2,self:true,l:"npm test",n:"Both runs run the six test sets: the foundation's fifteen gating cases and the contract's 43, and the integration case, skipped with its reason."},
+      {f:2,t:3,l:"reads the schemas, tokens, documents and copy",n:"The contract's gating tests read its three schemas, the token document, the 106 files of its three folders of documents with their SHA-256 and the pinned copy of SpartanUI's vocabulary, as files."},
+      {f:2,t:2,self:true,l:"npm run typecheck",n:"On Windows alone, once the install has passed and whatever the tests' outcome: TypeScript 7.1.2 over the JSDoc of src/, bin/ and test/."},
+      {f:2,t:1,l:"two checks",ret:true,n:"Each run reports its own check, dashboards-js (Linux) and dashboards-js (Windows); both passed on the workflow's two runs before this change."}
     ]
   }
 };
