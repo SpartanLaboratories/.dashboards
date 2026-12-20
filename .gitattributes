@@ -1,0 +1,18 @@
+# Every text file has LF endings in the repository and in every checkout, on Windows too.
+* text=auto eol=lf
+# Windows command scripts keep CRLF; the Gradle wrapper's shell script keeps LF.
+*.bat text eol=crlf
+*.cmd text eol=crlf
+gradlew text eol=lf
+# Never converted: jars, images and fonts.
+*.jar binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.webp binary
+*.ttf binary
+*.otf binary
+*.woff binary
+*.woff2 binary
