@@ -73,9 +73,9 @@
     },
     "stamp": {
       "title": "A time",
-      "description": "A whole-second UTC stamp, written YYYY-MM-DDTHH:MM:SSZ, such as 2026-12-20T14:07:00Z: a capital T and a capital Z, with no fraction of a second and no offset.",
+      "description": "A whole-second UTC stamp, written YYYY-MM-DDTHH:MM:SSZ, such as 2026-12-20T14:07:00Z: a capital T and a capital Z, with no fraction of a second and no offset. It names an instant: the year is 0000 to 9999, the month 01 to 12, the day one its month has (29 February only in a leap year: a year divisible by 4, a century only if divisible by 400, so 0000 and 2000 are leap years and 1900 and 2100 are not), the hour 00 to 23 and the minute and the second 00 to 59, so neither 24:00:00 nor a leap second 23:59:60 is a stamp.",
       "type": "string",
-      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+      "pattern": "^(?:[0-9]{4}-(?:(?:0[1-9]|1[0-2])-(?:0[1-9]|1[0-9]|2[0-8])|(?:0[13-9]|1[0-2])-(?:29|30)|(?:0[13578]|1[02])-31)|(?:[0-9]{2}(?:0[48]|[2468][048]|[13579][26])|(?:[02468][048]|[13579][26])00)-02-29)T(?:[01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]Z$"
     },
     "tone": {
       "title": "A tone",

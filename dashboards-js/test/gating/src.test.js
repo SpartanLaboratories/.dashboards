@@ -1,0 +1,234 @@
+// Guards the folders of src/ that are pure: each JavaScript file in them imports only files of src/, statically or
+// dynamically, by a relative specifier that ends in .js, and names nothing that reaches outside the package's own code:
+// no Node module, no package, no file, no clock, no randomness, no network and no timer. The words are searched in the
+// code with its comments taken out, as whole words, so that a name such as validate or update is no find.
+import assert from "node:assert/strict";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
+import { describe, it } from "node:test";
+import { fileURLToPath } from "node:url";
+
+// The folders of src/ whose code is pure.
+const PURE_FOLDERS = ["elements", "kinds"];
+const SRC = new URL("../../src/", import.meta.url);
+
+// What pure code never names, each as a whole word or a call.
+const FORBIDDEN = [
+  /\bimport\.meta\b/u,
+  /\brequire\s*\(/u,
+  /\bprocess\b/u,
+  /\breadFile\w*/u,
+  /\breaddir\w*/u,
+  /\bDate\b/u,
+  /\bperformance\b/u,
+  /\bMath\.random\b/u,
+  /\bfetch\b/u,
+  /\bsetTimeout\b/u,
+  /\bsetInterval\b/u,
+];
+
+/**
+ * The JavaScript files of a folder of src/, and of the folders below it, as addresses.
+ * @param {URL} folder
+ * @returns {readonly URL[]}
+ */
+function filesIn(folder) {
+  return readdirSync(folder, { withFileTypes: true }).flatMap((entry) => {
+    if (entry.isDirectory()) {
+      return filesIn(new URL(`${entry.name}/`, folder));
+    }
+    return entry.name.endsWith(".js") ? [new URL(entry.name, folder)] : [];
+  });
+}
+
+/**
+ * A file's code with its comments taken out: what stands in a string, a template or a regular expression is kept as
+ * it is, and each comment becomes a space.
+ * @param {string} text
+ * @returns {string}
+ */
+function withoutComments(text) {
+  let out = "";
+  let index = 0;
+  // For each template whose ${ } the scan is in, the count of braces open in the ${ }.
+  /** @type {number[]} */
+  const templates = [];
+  // Whether a '/' here begins a regular expression: after an operator, an opening bracket or a keyword, not a value.
+  let regexAllowed = true;
+  /**
+   * Keeps a string, a regular expression or a part of a template, from its first character, the one at index, to its
+   * end, or to the ${ in a template.
+   * @param {string} close  the character that ends it
+   */
+  const keepLiteral = (close) => {
+    let end = index + 1;
+    let inClass = false;
+    while (end < text.length) {
+      const at = text[end];
+      if (at === "\\") {
+        end += 2;
+        continue;
+      }
+      if (close === "/" && at === "[") {
+        inClass = true;
+      } else if (close === "/" && at === "]") {
+        inClass = false;
+      } else if (at === close && !inClass) {
+        break;
+      } else if (close === "`" && at === "$" && text[end + 1] === "{") {
+        templates.push(0);
+        end += 1;
+        break;
+      }
+      end += 1;
+    }
+    out += text.slice(index, end + 1);
+    regexAllowed = text[end] === "{";
+    index = end + 1;
+  };
+  while (index < text.length) {
+    const char = /** @type {string} */ (text[index]);
+    const next = text[index + 1];
+    if (char === "/" && next === "/") {
+      const end = text.indexOf("\n", index);
+      index = end === -1 ? text.length : end;
+      out += " ";
+    } else if (char === "/" && next === "*") {
+      const end = text.indexOf("*/", index + 2);
+      index = end === -1 ? text.length : end + 2;
+      out += " ";
+    } else if (char === '"' || char === "'" || char === "`" || (char === "/" && regexAllowed)) {
+      keepLiteral(char);
+    } else if (char === "}" && templates.at(-1) === 0) {
+      // The end of a ${ }: the template goes on from here.
+      templates.pop();
+      keepLiteral("`");
+    } else {
+      if (templates.length > 0 && (char === "{" || char === "}")) {
+        templates[templates.length - 1] = /** @type {number} */ (templates.at(-1)) + (char === "{" ? 1 : -1);
+      }
+      if (!/\s/u.test(char)) {
+        regexAllowed = /[(,=:[!&|?{};+\-*%<>~^]/u.test(char) || /\b(?:return|typeof|case|of|in)$/u.test(out + char);
+      }
+      out += char;
+      index += 1;
+    }
+  }
+  return out;
+}
+
+/**
+ * The specifiers a module's code imports or re-exports from, statically and dynamically.
+ * @param {string} code  the code, with its comments taken out
+ * @returns {{ readonly fixed: readonly string[]; readonly dynamic: readonly string[] }}  the static specifiers, and
+ *   the text of each dynamic import's argument
+ */
+function specifiersOf(code) {
+  const fixed = [
+    ...code.matchAll(/\b(?:import|export)\b[^;"'`]*?\bfrom\s*(["'])([^"']*)\1/gu),
+    ...code.matchAll(/\bimport\s*(["'])([^"']*)\1/gu),
+  ].map((match) => /** @type {string} */ (match[2]));
+  const dynamic = [...code.matchAll(/\bimport\s*\(\s*([^)]*)\)/gu)].map((match) => /** @type {string} */ (match[1]));
+  return { fixed, dynamic };
+}
+
+/**
+ * The faults of a module's imports: each specifier, static or dynamic, that is no relative specifier, does not end in
+ * .js, or names no file of src/.
+ * @param {URL} file  the module's address
+ * @param {string} code  its code, with its comments taken out
+ * @returns {readonly string[]}
+ */
+function importFaults(file, code) {
+  const name = fileURLToPath(file);
+  /** @type {string[]} */
+  const faults = [];
+  const { fixed, dynamic } = specifiersOf(code);
+  /**
+   * @param {string} specifier
+   * @param {string} how  how the module imports it: "" or " dynamically"
+   */
+  const check = (specifier, how) => {
+    const target = new URL(specifier, file);
+    if (!specifier.startsWith("./") && !specifier.startsWith("../")) {
+      faults.push(`${name} imports ${specifier}${how}, which is no relative specifier`);
+    } else if (!specifier.endsWith(".js")) {
+      faults.push(`${name} imports ${specifier}${how}, which does not end in .js`);
+    } else if (!target.href.startsWith(SRC.href) || !existsSync(target)) {
+      faults.push(`${name} imports ${specifier}${how}, which is no file of src/`);
+    }
+  };
+  for (const specifier of fixed) {
+    check(specifier, "");
+  }
+  // A dynamic import's argument is held as a static specifier where it is a string written whole, a template with no
+  // ${ } among them; any other argument names no fixed file.
+  for (const argument of dynamic) {
+    const literal = /^\s*(["'`])([^"'`$\\]*)\1\s*$/u.exec(argument);
+    if (literal === null) {
+      faults.push(`${name} imports ${argument} dynamically, which is no fixed specifier`);
+    } else {
+      check(/** @type {string} */ (literal[2]), " dynamically");
+    }
+  }
+  return faults;
+}
+
+describe("src/", () => {
+  const files = PURE_FOLDERS.flatMap((folder) => filesIn(new URL(`${folder}/`, SRC)));
+
+  it("holds files in each pure folder", () => {
+    for (const folder of PURE_FOLDERS) {
+      assert.ok(
+        files.some((file) => file.href.startsWith(new URL(`${folder}/`, SRC).href)),
+        `src/${folder}/ holds JavaScript files`,
+      );
+    }
+  });
+
+  it("imports only files of src/, each by a relative specifier that ends in .js", () => {
+    const faults = files.flatMap((file) => importFaults(file, withoutComments(readFileSync(file, "utf8"))));
+    assert.deepEqual(faults, [], "pure code imports only files of src/");
+  });
+
+  it("holds a dynamic import to a file of src/ as a static one, and refuses one of no fixed specifier", () => {
+    const file = new URL("elements/module.js", SRC);
+    assert.deepEqual(importFaults(file, 'const a = import("./build.js"); const b = import(`../kinds/ids.js`);'), []);
+    const refused = [
+      'import("../../../contract/schema/board-elements/1.schema.json")',
+      'import("../../../contract/scripts/check.js")',
+      'import("./missing.js")',
+      'import("./build")',
+      "import(`./${name}.js`)",
+      "import(name)",
+    ];
+    for (const code of refused) {
+      assert.equal(importFaults(file, code).length, 1, code);
+    }
+  });
+
+  it("names nothing that reaches outside the package's own code", () => {
+    /** @type {string[]} */
+    const faults = [];
+    for (const file of files) {
+      const code = withoutComments(readFileSync(file, "utf8"));
+      for (const word of FORBIDDEN) {
+        const found = word.exec(code);
+        if (found !== null) {
+          faults.push(`${fileURLToPath(file)} names ${found[0]}`);
+        }
+      }
+    }
+    assert.deepEqual(faults, [], "pure code reads no file, clock, randomness, network or timer");
+  });
+
+  it("takes out comments and keeps strings, templates and regular expressions", () => {
+    const code = [
+      'const a = "// kept"; // gone Date',
+      "/* gone process */ const b = `x ${a + `y ${1}`} // kept`;",
+      "const c = /\\/\\/[/]x/u.test(b) ? 1 / 2 : 3; /** gone fetch */",
+    ].join("\n");
+    const stripped = withoutComments(code);
+    assert.ok(stripped.includes('"// kept"') && stripped.includes("// kept`") && stripped.includes("/\\/\\/[/]x/u"));
+    assert.ok(!/Date|process|fetch|gone/u.test(stripped), stripped);
+  });
+});

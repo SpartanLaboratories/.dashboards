@@ -10,7 +10,7 @@ window.dashboardLive&&window.dashboardLive("plan",
   "title": "The contract",
   "issueTitle": "The contract",
   "function": "The contract states the form of the documents the modules exchange or are held to, and nothing about any one board. This unit writes `board-elements/1` and `board-index/1` as JSON Schema, the store layout, the token sets and the palette, hand-written valid and invalid fixtures with every element kind in at least one valid tree, and the rule for versions, and adds a check that fails an element kind that is not a term of the vocabulary. It is unit 2 of #1 and lands after #4.",
-  "status": "building",
+  "status": "built",
   "sized": "2026-12-20T14:12:14Z",
   "parent": {
     "issue": 1,
@@ -23,7 +23,870 @@ window.dashboardLive&&window.dashboardLive("plan",
     "sha": "0b137e82b51ca0d702c95865bc3556a45ab3e7c7",
     "date": "2026-12-20"
   },
-  "asBuilt": null,
+  "asBuilt": {
+    "sha": "405e6ac7a551a2d695305948a09c62cb4cbef61b",
+    "merge": "405e6ac7a551a2d695305948a09c62cb4cbef61b",
+    "pr": 38,
+    "date": "2026-12-20",
+    "at": "2026-12-20T23:02:03Z",
+    "commits": [
+      {
+        "sha": "7d2e12a",
+        "at": "2026-12-20T14:56:20Z",
+        "step": "research"
+      },
+      {
+        "sha": "2414b0a",
+        "at": "2026-12-20T15:08:35Z",
+        "step": "research"
+      },
+      {
+        "sha": "daeb73e",
+        "at": "2026-12-20T15:08:37Z",
+        "step": "research"
+      },
+      {
+        "sha": "d651c35",
+        "at": "2026-12-20T15:08:38Z",
+        "step": "research"
+      },
+      {
+        "sha": "4f52a78",
+        "at": "2026-12-20T15:45:15Z",
+        "step": "research"
+      }
+    ],
+    "footprint": {
+      "computed": {
+        "base": "0b137e8",
+        "merge": "405e6ac",
+        "from": "git diff --numstat --no-renames"
+      },
+      "totals": {
+        "files": 153,
+        "add": 50576,
+        "del": 5017,
+        "byKind": {
+          "code": {
+            "files": 119,
+            "add": 11654,
+            "del": 0
+          },
+          "build": {
+            "files": 3,
+            "add": 72,
+            "del": 11
+          },
+          "documents": {
+            "files": 15,
+            "add": 9660,
+            "del": 30
+          },
+          "boards": {
+            "files": 16,
+            "add": 29190,
+            "del": 4976
+          }
+        }
+      },
+      "tree": [
+        {
+          "path": "docs/",
+          "files": 26,
+          "add": 38277,
+          "del": 4977,
+          "kinds": {
+            "documents": 9088,
+            "boards": 34166
+          },
+          "system": null,
+          "children": [
+            {
+              "path": "docs/plans/",
+              "files": 22,
+              "add": 38080,
+              "del": 4849,
+              "kinds": {
+                "documents": 9088,
+                "boards": 33841
+              },
+              "system": null,
+              "children": [
+                {
+                  "path": "docs/plans/1-contract-and-dashboards-js/",
+                  "files": 19,
+                  "add": 37225,
+                  "del": 4711,
+                  "kinds": {
+                    "documents": 9088,
+                    "boards": 32848
+                  },
+                  "system": null,
+                  "children": [
+                    {
+                      "path": "docs/plans/1-contract-and-dashboards-js/5-contract/",
+                      "files": 12,
+                      "add": 28828,
+                      "del": 0,
+                      "kinds": {
+                        "documents": 9075,
+                        "boards": 19753
+                      },
+                      "system": null
+                    },
+                    {
+                      "path": "docs/plans/1-contract-and-dashboards-js/4-repository-foundation/",
+                      "files": 4,
+                      "add": 4680,
+                      "del": 2584,
+                      "kinds": {
+                        "documents": 13,
+                        "boards": 7251
+                      },
+                      "system": null
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "path": "docs/dashboards/",
+              "files": 4,
+              "add": 197,
+              "del": 128,
+              "kinds": {
+                "boards": 325
+              },
+              "system": null
+            }
+          ]
+        },
+        {
+          "path": "contract/",
+          "files": 114,
+          "add": 8847,
+          "del": 11,
+          "kinds": {
+            "code": 8313,
+            "documents": 545
+          },
+          "system": null,
+          "systems": 1,
+          "children": [
+            {
+              "path": "contract/fixtures/",
+              "files": 107,
+              "add": 6001,
+              "del": 0,
+              "kinds": {
+                "code": 6001
+              },
+              "system": "contract",
+              "children": [
+                {
+                  "path": "contract/fixtures/board-tokens/",
+                  "files": 12,
+                  "add": 2795,
+                  "del": 0,
+                  "kinds": {
+                    "code": 2795
+                  },
+                  "system": "contract",
+                  "children": [
+                    {
+                      "path": "contract/fixtures/board-tokens/invalid/",
+                      "files": 6,
+                      "add": 1819,
+                      "del": 0,
+                      "kinds": {
+                        "code": 1819
+                      },
+                      "system": "contract"
+                    },
+                    {
+                      "path": "contract/fixtures/board-tokens/newer/",
+                      "files": 2,
+                      "add": 613,
+                      "del": 0,
+                      "kinds": {
+                        "code": 613
+                      },
+                      "system": "contract"
+                    },
+                    {
+                      "path": "contract/fixtures/board-tokens/valid/",
+                      "files": 1,
+                      "add": 303,
+                      "del": 0,
+                      "kinds": {
+                        "code": 303
+                      },
+                      "system": "contract"
+                    }
+                  ]
+                },
+                {
+                  "path": "contract/fixtures/board-elements/",
+                  "files": 74,
+                  "add": 2642,
+                  "del": 0,
+                  "kinds": {
+                    "code": 2642
+                  },
+                  "system": "contract",
+                  "children": [
+                    {
+                      "path": "contract/fixtures/board-elements/invalid/",
+                      "files": 55,
+                      "add": 1143,
+                      "del": 0,
+                      "kinds": {
+                        "code": 1143
+                      },
+                      "system": "contract"
+                    },
+                    {
+                      "path": "contract/fixtures/board-elements/valid/",
+                      "files": 5,
+                      "add": 842,
+                      "del": 0,
+                      "kinds": {
+                        "code": 842
+                      },
+                      "system": "contract"
+                    },
+                    {
+                      "path": "contract/fixtures/board-elements/newer/",
+                      "files": 11,
+                      "add": 206,
+                      "del": 0,
+                      "kinds": {
+                        "code": 206
+                      },
+                      "system": "contract"
+                    }
+                  ]
+                },
+                {
+                  "path": "contract/fixtures/board-index/",
+                  "files": 20,
+                  "add": 560,
+                  "del": 0,
+                  "kinds": {
+                    "code": 560
+                  },
+                  "system": "contract",
+                  "children": [
+                    {
+                      "path": "contract/fixtures/board-index/invalid/",
+                      "files": 12,
+                      "add": 299,
+                      "del": 0,
+                      "kinds": {
+                        "code": 299
+                      },
+                      "system": "contract"
+                    },
+                    {
+                      "path": "contract/fixtures/board-index/valid/",
+                      "files": 3,
+                      "add": 110,
+                      "del": 0,
+                      "kinds": {
+                        "code": 110
+                      },
+                      "system": "contract"
+                    },
+                    {
+                      "path": "contract/fixtures/board-index/newer/",
+                      "files": 2,
+                      "add": 47,
+                      "del": 0,
+                      "kinds": {
+                        "code": 47
+                      },
+                      "system": "contract"
+                    }
+                  ]
+                },
+                {
+                  "path": "contract/fixtures/boards/",
+                  "files": 1,
+                  "add": 4,
+                  "del": 0,
+                  "kinds": {
+                    "code": 4
+                  },
+                  "system": "contract"
+                }
+              ]
+            },
+            {
+              "path": "contract/schema/",
+              "files": 3,
+              "add": 2003,
+              "del": 0,
+              "kinds": {
+                "code": 2003
+              },
+              "system": "contract",
+              "children": [
+                {
+                  "path": "contract/schema/board-elements/",
+                  "files": 1,
+                  "add": 1672,
+                  "del": 0,
+                  "kinds": {
+                    "code": 1672
+                  },
+                  "system": "contract"
+                },
+                {
+                  "path": "contract/schema/board-tokens/",
+                  "files": 1,
+                  "add": 182,
+                  "del": 0,
+                  "kinds": {
+                    "code": 182
+                  },
+                  "system": "contract"
+                },
+                {
+                  "path": "contract/schema/board-index/",
+                  "files": 1,
+                  "add": 149,
+                  "del": 0,
+                  "kinds": {
+                    "code": 149
+                  },
+                  "system": "contract"
+                }
+              ]
+            },
+            {
+              "path": "contract/tokens/",
+              "files": 1,
+              "add": 303,
+              "del": 0,
+              "kinds": {
+                "code": 303
+              },
+              "system": "contract"
+            },
+            {
+              "path": "contract/vocabulary/",
+              "files": 2,
+              "add": 178,
+              "del": 0,
+              "kinds": {
+                "code": 6,
+                "documents": 172
+              },
+              "system": "contract"
+            }
+          ]
+        },
+        {
+          "path": "dashboards-js/",
+          "files": 9,
+          "add": 3401,
+          "del": 0,
+          "kinds": {
+            "code": 3341,
+            "build": 60
+          },
+          "system": "dashboards-js",
+          "children": [
+            {
+              "path": "dashboards-js/test/",
+              "files": 7,
+              "add": 3341,
+              "del": 0,
+              "kinds": {
+                "code": 3341
+              },
+              "system": "dashboards-js",
+              "children": [
+                {
+                  "path": "dashboards-js/test/gating/",
+                  "files": 5,
+                  "add": 3310,
+                  "del": 0,
+                  "kinds": {
+                    "code": 3310
+                  },
+                  "system": "dashboards-js",
+                  "children": [
+                    {
+                      "path": "dashboards-js/test/gating/contract/",
+                      "files": 5,
+                      "add": 3310,
+                      "del": 0,
+                      "kinds": {
+                        "code": 3310
+                      },
+                      "system": "dashboards-js"
+                    }
+                  ]
+                },
+                {
+                  "path": "dashboards-js/test/integration/",
+                  "files": 2,
+                  "add": 31,
+                  "del": 0,
+                  "kinds": {
+                    "code": 31
+                  },
+                  "system": "dashboards-js",
+                  "children": [
+                    {
+                      "path": "dashboards-js/test/integration/contract/",
+                      "files": 1,
+                      "add": 31,
+                      "del": 0,
+                      "kinds": {
+                        "code": 31
+                      },
+                      "system": "dashboards-js"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "path": ".github/",
+          "files": 1,
+          "add": 12,
+          "del": 11,
+          "kinds": {
+            "build": 23
+          },
+          "system": null,
+          "children": [
+            {
+              "path": ".github/workflows/",
+              "files": 1,
+              "add": 12,
+              "del": 11,
+              "kinds": {
+                "build": 23
+              },
+              "system": null
+            }
+          ]
+        }
+      ],
+      "largest": [
+        {
+          "path": "docs/plans/1-contract-and-dashboards-js/5-contract/dashboard.html",
+          "add": 10336,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-contract-and-dashboards-js/5-contract/plan.js",
+          "add": 4710,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-contract-and-dashboards-js/5-contract/plan.json",
+          "add": 4707,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-contract-and-dashboards-js/5-contract/plan.md",
+          "add": 2512,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-contract-and-dashboards-js/4-repository-foundation/dashboard.html",
+          "add": 1556,
+          "del": 861,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-contract-and-dashboards-js/4-repository-foundation/plan.js",
+          "add": 1556,
+          "del": 861,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-contract-and-dashboards-js/4-repository-foundation/plan.json",
+          "add": 1556,
+          "del": 861,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-contract-and-dashboards-js/5-contract/superseded/plan-2026-12-20-2.md",
+          "add": 2275,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-contract-and-dashboards-js/5-contract/superseded/plan-2026-12-20.md",
+          "add": 1955,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-contract-and-dashboards-js/dashboard.html",
+          "add": 1239,
+          "del": 709,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-contract-and-dashboards-js/plan.js",
+          "add": 1239,
+          "del": 709,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-contract-and-dashboards-js/plan.json",
+          "add": 1239,
+          "del": 709,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "contract/schema/board-elements/1.schema.json",
+          "add": 1672,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "contract"
+        },
+        {
+          "path": "dashboards-js/test/gating/contract/support.js",
+          "add": 1017,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "dashboards-js"
+        },
+        {
+          "path": "dashboards-js/test/gating/contract/schema.test.js",
+          "add": 953,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "dashboards-js"
+        },
+        {
+          "path": "dashboards-js/test/gating/contract/fixtures.test.js",
+          "add": 929,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "dashboards-js"
+        },
+        {
+          "path": "docs/plans/1-contract-and-dashboards-js/5-contract/research/README.md",
+          "add": 481,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-contract-and-dashboards-js/5-contract/research/element-json-form.md",
+          "add": 478,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-contract-and-dashboards-js/5-contract/research/schema-dialect-and-validation.md",
+          "add": 428,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-contract-and-dashboards-js/5-contract/research/index-name-and-keys.md",
+          "add": 380,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "contract/README.md",
+          "add": 362,
+          "del": 11,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "contract/fixtures/board-elements/invalid.json",
+          "add": 350,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "contract"
+        },
+        {
+          "path": "docs/plans/board.js",
+          "add": 285,
+          "del": 46,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/board.json",
+          "add": 285,
+          "del": 46,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/index.html",
+          "add": 285,
+          "del": 46,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "dashboards-js/test/gating/contract/tokens.test.js",
+          "add": 313,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "dashboards-js"
+        },
+        {
+          "path": "contract/fixtures/board-elements/valid/bars-and-marks.json",
+          "add": 312,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "contract"
+        },
+        {
+          "path": "contract/fixtures/board-tokens/invalid/name-twice.json",
+          "add": 309,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "contract"
+        },
+        {
+          "path": "contract/fixtures/board-tokens/newer/unknown-tone.json",
+          "add": 309,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "contract"
+        },
+        {
+          "path": "contract/fixtures/board-tokens/newer/unknown-field.json",
+          "add": 304,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "contract"
+        },
+        {
+          "path": "contract/fixtures/board-tokens/invalid/title-not-string.json",
+          "add": 303,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "contract"
+        },
+        {
+          "path": "contract/fixtures/board-tokens/invalid/upper-case-colour.json",
+          "add": 303,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "contract"
+        },
+        {
+          "path": "contract/fixtures/board-tokens/invalid/wrong-schema.json",
+          "add": 303,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "contract"
+        },
+        {
+          "path": "contract/fixtures/board-tokens/valid/other-values.json",
+          "add": 303,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "contract"
+        },
+        {
+          "path": "contract/tokens/tokens.json",
+          "add": 303,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "contract"
+        },
+        {
+          "path": "contract/fixtures/board-tokens/invalid/no-dark.json",
+          "add": 302,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "contract"
+        },
+        {
+          "path": "contract/fixtures/board-tokens/invalid/name-missing.json",
+          "add": 299,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "contract"
+        },
+        {
+          "path": "docs/plans/1-contract-and-dashboards-js/5-contract/final-implementation.md",
+          "add": 296,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-contract-and-dashboards-js/5-contract/consequences.md",
+          "add": 270,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/index.html",
+          "add": 127,
+          "del": 86,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "contract/fixtures/board-elements/valid/containers.json",
+          "add": 204,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "contract"
+        },
+        {
+          "path": "contract/fixtures/board-elements/valid/actions-and-selection.json",
+          "add": 188,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "contract"
+        },
+        {
+          "path": "contract/schema/board-tokens/1.schema.json",
+          "add": 182,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "contract"
+        },
+        {
+          "path": "contract/vocabulary/ui.md",
+          "add": 172,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": "contract"
+        },
+        {
+          "path": "contract/schema/board-index/1.schema.json",
+          "add": 149,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "contract"
+        },
+        {
+          "path": "contract/fixtures/board-elements/valid/labels-and-controls.json",
+          "add": 133,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "contract"
+        },
+        {
+          "path": "dashboards-js/test/gating/contract/vocabulary.test.js",
+          "add": 98,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "dashboards-js"
+        },
+        {
+          "path": "contract/fixtures/board-elements/newer.json",
+          "add": 79,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "contract"
+        },
+        {
+          "path": "contract/fixtures/board-index/invalid.json",
+          "add": 74,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "contract"
+        },
+        {
+          "path": "contract/fixtures/board-index/valid/every-board-kind.json",
+          "add": 65,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "contract"
+        }
+      ],
+      "rest": {
+        "files": 103,
+        "add": 2091,
+        "del": 72
+      }
+    }
+  },
   "systems": [
     {
       "slug": "contract",
@@ -51,10 +914,10 @@ window.dashboardLive&&window.dashboardLive("plan",
     }
   ],
   "wip": {
-    "step": "document",
-    "since": "2026-12-20T21:22:48Z",
-    "updated": "2026-12-20T22:58:17Z",
-    "detail": "Document: 6 of 6 stages done; every stage done.",
+    "step": "landed",
+    "since": "2026-12-20T23:02:41Z",
+    "updated": "2026-12-20T23:02:41Z",
+    "detail": "The change is merged to main by pull request 38; its two checks passed on Linux and Windows, with the install before the test sets in both.",
     "steps": [
       "sizing",
       "interview",
@@ -69,9 +932,7 @@ window.dashboardLive&&window.dashboardLive("plan",
       "merge",
       "landed"
     ],
-    "current": [
-      "built"
-    ],
+    "current": [],
     "questions": [],
     "research": null,
     "interview": [
@@ -395,9 +1256,8 @@ window.dashboardLive&&window.dashboardLive("plan",
     },
     "open": [],
     "event": {
-      "name": "document",
-      "at": "2026-12-20T22:58:17Z",
-      "note": "6 of 6 stages done"
+      "name": "landed",
+      "at": "2026-12-20T23:02:41Z"
     },
     "history": {
       "sizing": [
@@ -1108,6 +1968,70 @@ window.dashboardLive&&window.dashboardLive("plan",
             }
           ]
         }
+      ],
+      "document": [
+        {
+          "since": "2026-12-20T21:22:48Z",
+          "ended": "2026-12-20T23:02:41Z",
+          "endedBy": "landed",
+          "to": "landed",
+          "event": {
+            "name": "document",
+            "at": "2026-12-20T22:58:17Z",
+            "note": "6 of 6 stages done"
+          },
+          "detail": "Document: 6 of 6 stages done; every stage done.",
+          "document": {
+            "tasks": [
+              {
+                "id": "documentation-review",
+                "name": "Documentation review",
+                "state": "done",
+                "started": "2026-12-20T21:22:48Z",
+                "finished": "2026-12-20T21:35:59Z",
+                "report": "The documentation check found fourteen places where a comment of the tests' helper, a schema's description or a record's line leaves something out or says it inexactly. They are being corrected; no behaviour changes."
+              },
+              {
+                "id": "reconcile-documentation",
+                "name": "Reconcile the documentation",
+                "state": "done",
+                "started": "2026-12-20T21:35:59Z",
+                "finished": "2026-12-20T22:01:43Z",
+                "report": "The comments of the tests' helper and of the test files, and the descriptions in the three schemas, now say exactly what each function, list and field does; two looks found fourteen places each. No behaviour changed: the tests and the type check still pass, and the schemas differ only in their descriptions. The plan is reconciled with the build next."
+              },
+              {
+                "id": "reconcile-plan",
+                "name": "Reconcile the plan and its consequences",
+                "state": "done",
+                "started": "2026-12-20T22:01:43Z",
+                "finished": "2026-12-20T22:43:20Z",
+                "report": "The record of the build and the consequences are reconciled with the tree: eight of the nine acceptance items are met, and the ninth, the two runs on Linux and Windows, is settled by the pull request. Seven departures from the plan's wording are recorded, each with its reason, and every point the reviews left open is settled as a follow-up or a known gap. The README and the CHANGELOG are checked next."
+              },
+              {
+                "id": "readme-changelog",
+                "name": "README and CHANGELOG",
+                "state": "done",
+                "started": "2026-12-20T22:43:20Z",
+                "finished": "2026-12-20T22:45:34Z",
+                "report": "The README, CONTRIBUTING and the CHANGELOG entry hold against the tree as built and needed no change. The region markers in the three long test files now take the form the organization's rule gives."
+              },
+              {
+                "id": "state-boards",
+                "name": "State boards",
+                "state": "done",
+                "started": "2026-12-20T22:45:36Z",
+                "finished": "2026-12-20T22:58:10Z"
+              },
+              {
+                "id": "document-landing",
+                "name": "Document commit",
+                "state": "done",
+                "started": "2026-12-20T22:58:10Z",
+                "finished": "2026-12-20T22:58:17Z"
+              }
+            ]
+          }
+        }
       ]
     },
     "next": null,
@@ -1259,6 +2183,13 @@ window.dashboardLive&&window.dashboardLive("plan",
       "date": "2026-12-20",
       "ref": "research/README.md#summary",
       "note": "the alternatives the plan and its research weighed: the dialect, the element's form, the layout's names, the neutrals and the validator"
+    },
+    {
+      "column": "built",
+      "label": "Merged",
+      "date": "2026-12-20",
+      "ref": "PR #38",
+      "note": "merged as 405e6ac"
     }
   ],
   "trail": [
@@ -1486,6 +2417,12 @@ window.dashboardLive&&window.dashboardLive("plan",
       "date": "2026-12-20",
       "column": "built",
       "label": "Document: every stage done"
+    },
+    {
+      "date": "2026-12-20",
+      "column": "built",
+      "label": "Landed in PR #38, merge 405e6ac",
+      "ref": "PR #38"
     }
   ],
   "rows": [
@@ -1607,6 +2544,212 @@ window.dashboardLive&&window.dashboardLive("plan",
           "wins": "If a key on every element proves too costly for a large board (P5); a later major may shorten keys."
         }
       ],
+      "verdict": {
+        "kind": "build",
+        "statements": [
+          {
+            "text": "`board-elements/1` is written in JSON Schema 2020-12, at `contract/schema/board-elements/1.schema.json`.",
+            "ref": "plan.md#the-board-elements1-schema",
+            "excerpt": {
+              "ref": "plan.md#the-board-elements1-schema",
+              "heading": "The `board-elements/1` schema",
+              "paragraph": "A `board-elements/1` document is one board as elements of the vocabulary, with no look (§6.1). The form below is the research's (findings, recommendation); the field names are this plan's.",
+              "hash": "e3f7ec5f0da9"
+            }
+          },
+          {
+            "text": "It uses the core of 2020-12 alone, with Ajv's `discriminator`, and no `format`, `$dynamicRef`, condition or `unevaluatedItems`.",
+            "ref": "plan.md#the-board-elements1-schema",
+            "excerpt": {
+              "ref": "plan.md#the-board-elements1-schema",
+              "heading": "The `board-elements/1` schema",
+              "paragraph": "A `board-elements/1` document is one board as elements of the vocabulary, with no look (§6.1). The form below is the research's (findings, recommendation); the field names are this plan's.",
+              "hash": "e3f7ec5f0da9"
+            }
+          },
+          {
+            "text": "Every element, mark, action and placement names its kind in a `kind` property, written first.",
+            "ref": "plan.md#the-board-elements1-schema",
+            "excerpt": {
+              "ref": "plan.md#the-board-elements1-schema",
+              "heading": "The `board-elements/1` schema",
+              "paragraph": "A `board-elements/1` document is one board as elements of the vocabulary, with no look (§6.1). The form below is the research's (findings, recommendation); the field names are this plan's.",
+              "hash": "e3f7ec5f0da9"
+            }
+          },
+          {
+            "text": "Every element carries a key, used once in its document and kept while the element is the same.",
+            "ref": "plan.md#the-board-elements1-schema",
+            "excerpt": {
+              "ref": "plan.md#the-board-elements1-schema",
+              "heading": "The `board-elements/1` schema",
+              "paragraph": "A `board-elements/1` document is one board as elements of the vocabulary, with no look (§6.1). The form below is the research's (findings, recommendation); the field names are this plan's.",
+              "hash": "e3f7ec5f0da9"
+            }
+          },
+          {
+            "text": "An element holds only the fields that differ from their defaults, and never `null`.",
+            "ref": "plan.md#the-board-elements1-schema",
+            "excerpt": {
+              "ref": "plan.md#the-board-elements1-schema",
+              "heading": "The `board-elements/1` schema",
+              "paragraph": "A `board-elements/1` document is one board as elements of the vocabulary, with no look (§6.1). The form below is the research's (findings, recommendation); the field names are this plan's.",
+              "hash": "e3f7ec5f0da9"
+            }
+          },
+          {
+            "text": "A default that is one value stands in the schema as its field's `default`.",
+            "ref": "plan.md#the-board-elements1-schema",
+            "excerpt": {
+              "ref": "plan.md#the-board-elements1-schema",
+              "heading": "The `board-elements/1` schema",
+              "paragraph": "A `board-elements/1` document is one board as elements of the vocabulary, with no look (§6.1). The form below is the research's (findings, recommendation); the field names are this plan's.",
+              "hash": "e3f7ec5f0da9"
+            }
+          },
+          {
+            "text": "The 31 kinds of element are terms of SpartanUI's vocabulary, one definition each.",
+            "ref": "plan.md#the-board-elements1-schema",
+            "excerpt": {
+              "ref": "plan.md#the-board-elements1-schema",
+              "heading": "The `board-elements/1` schema",
+              "paragraph": "A `board-elements/1` document is one board as elements of the vocabulary, with no look (§6.1). The form below is the research's (findings, recommendation); the field names are this plan's.",
+              "hash": "e3f7ec5f0da9"
+            }
+          },
+          {
+            "text": "Each kind is closed in its own definition, never in the union beside `discriminator`.",
+            "ref": "plan.md#the-board-elements1-schema",
+            "excerpt": {
+              "ref": "plan.md#the-board-elements1-schema",
+              "heading": "The `board-elements/1` schema",
+              "paragraph": "A `board-elements/1` document is one board as elements of the vocabulary, with no look (§6.1). The form below is the research's (findings, recommendation); the field names are this plan's.",
+              "hash": "e3f7ec5f0da9"
+            }
+          },
+          {
+            "text": "The 7 marks are entries of an element's `marks`, never its children.",
+            "ref": "plan.md#the-board-elements1-schema",
+            "excerpt": {
+              "ref": "plan.md#the-board-elements1-schema",
+              "heading": "The `board-elements/1` schema",
+              "paragraph": "A `board-elements/1` document is one board as elements of the vocabulary, with no look (§6.1). The form below is the research's (findings, recommendation); the field names are this plan's.",
+              "hash": "e3f7ec5f0da9"
+            }
+          },
+          {
+            "text": "An element takes at most one action, of seven: `select`, `showTab`, `toggle`, `setSwitch`, `openBoard`, `openLink` and `openFile`.",
+            "ref": "plan.md#the-board-elements1-schema",
+            "excerpt": {
+              "ref": "plan.md#the-board-elements1-schema",
+              "heading": "The `board-elements/1` schema",
+              "paragraph": "A `board-elements/1` document is one board as elements of the vocabulary, with no look (§6.1). The form below is the research's (findings, recommendation); the field names are this plan's.",
+              "hash": "e3f7ec5f0da9"
+            }
+          },
+          {
+            "text": "A Group places its children in a column by default, or in a wrapping line, a grid or a canvas.",
+            "ref": "plan.md#the-board-elements1-schema",
+            "excerpt": {
+              "ref": "plan.md#the-board-elements1-schema",
+              "heading": "The `board-elements/1` schema",
+              "paragraph": "A `board-elements/1` document is one board as elements of the vocabulary, with no look (§6.1). The form below is the research's (findings, recommendation); the field names are this plan's.",
+              "hash": "e3f7ec5f0da9"
+            }
+          },
+          {
+            "text": "What a Tab, a Disclosure and a Switch show is in the document.",
+            "ref": "plan.md#the-board-elements1-schema",
+            "excerpt": {
+              "ref": "plan.md#the-board-elements1-schema",
+              "heading": "The `board-elements/1` schema",
+              "paragraph": "A `board-elements/1` document is one board as elements of the vocabulary, with no look (§6.1). The form below is the research's (findings, recommendation); the field names are this plan's.",
+              "hash": "e3f7ec5f0da9"
+            }
+          },
+          {
+            "text": "An element carries a tone of the token sets, never a colour.",
+            "ref": "plan.md#the-board-elements1-schema",
+            "excerpt": {
+              "ref": "plan.md#the-board-elements1-schema",
+              "heading": "The `board-elements/1` schema",
+              "paragraph": "A `board-elements/1` document is one board as elements of the vocabulary, with no look (§6.1). The form below is the research's (findings, recommendation); the field names are this plan's.",
+              "hash": "e3f7ec5f0da9"
+            }
+          },
+          {
+            "text": "Every number is a whole number.",
+            "ref": "plan.md#the-board-elements1-schema",
+            "excerpt": {
+              "ref": "plan.md#the-board-elements1-schema",
+              "heading": "The `board-elements/1` schema",
+              "paragraph": "A `board-elements/1` document is one board as elements of the vocabulary, with no look (§6.1). The form below is the research's (findings, recommendation); the field names are this plan's.",
+              "hash": "e3f7ec5f0da9"
+            }
+          },
+          {
+            "text": "Every time is a whole-second UTC stamp.",
+            "ref": "plan.md#the-board-elements1-schema",
+            "excerpt": {
+              "ref": "plan.md#the-board-elements1-schema",
+              "heading": "The `board-elements/1` schema",
+              "paragraph": "A `board-elements/1` document is one board as elements of the vocabulary, with no look (§6.1). The form below is the research's (findings, recommendation); the field names are this plan's.",
+              "hash": "e3f7ec5f0da9"
+            }
+          },
+          {
+            "text": "Eight rules the schema cannot state are named in `contract/README.md`, each broken by an invalid document.",
+            "ref": "plan.md#the-board-elements1-schema",
+            "excerpt": {
+              "ref": "plan.md#the-board-elements1-schema",
+              "heading": "The `board-elements/1` schema",
+              "paragraph": "A `board-elements/1` document is one board as elements of the vocabulary, with no look (§6.1). The form below is the research's (findings, recommendation); the field names are this plan's.",
+              "hash": "e3f7ec5f0da9"
+            }
+          }
+        ],
+        "defense": "One system, the contract, as data: one schema file in the core of JSON Schema 2020-12, which compiles under the validator's strict mode and gives one error at an invalid element. It states what a writer of the major writes; the reader's wider rule is stated in words beside it, and eight rules the schema cannot state are checked by the tests' helper and broken by invalid documents.",
+        "steps": [
+          {
+            "id": "S2.elements",
+            "what": "Write `board-elements/1`: the top level, the 31 kinds under `discriminator` on `kind`, the shared fields in `common`, the marks, actions and placements as closed unions, each default as its field's `default`.",
+            "files": [
+              "contract/schema/board-elements/1.schema.json"
+            ],
+            "check": "`schema.test.js` cases 1 to 4 and 7 pass; S7: the case is seen failing once on its planted change, and passing again once it is undone",
+            "link": "plan.md#contractschemaboard-elements1schemajson"
+          },
+          {
+            "id": "S2.support",
+            "what": "Write the tests' helper: reading the contract's files, the one way to build the validator, the checks of the eight rules beyond the schema, the defaults it states and the check of a writer's form.",
+            "files": [
+              "dashboards-js/test/gating/contract/support.js"
+            ],
+            "check": "the type check passes over it",
+            "link": "plan.md#the-tests-helper-module"
+          },
+          {
+            "id": "S2.schema-test",
+            "what": "Write the schemas' test.",
+            "files": [
+              "dashboards-js/test/gating/contract/schema.test.js"
+            ],
+            "check": "`npm test` passes after `npm ci`; S7: the case is seen failing once on its planted change, and passing again once it is undone",
+            "link": "plan.md#schematestjs"
+          }
+        ],
+        "tests": [
+          "gating — `test/gating/contract/schema.test.js`: valid 2020-12 that compiles strictly, names itself, keeps to the core and refers to nothing outside itself, its unions open beside the discriminator with each kind closed, and each stated default accepted by its field",
+          "gating — `test/gating/contract/fixtures.test.js`: the `board-elements/1` documents, valid, invalid as recorded and newer as recorded, every term and shared field covered, every refusal keyword and rule refused once, the writer's form"
+        ],
+        "risks": [
+          "The form is shaped before any renderer: the preview and the Compose renderer may each ask for a field. An optional field is additive; anything else is an incompatible change, made under the same major while the contract is Experimental.",
+          "The Kotlin reader's reading of the form (P2) rests on kotlinx.serialization's source and tests, with nothing compiled; the Kotlin element model's conformance over the documents proves it.",
+          "What a key on every element costs a large board's document was not measured (P5)."
+        ],
+        "source": "plan.md, The `board-elements/1` schema and S2",
+        "link": "plan.md#the-board-elements1-schema"
+      },
       "asBuilt": {
         "state": "amended",
         "summary": null,
@@ -1845,212 +2988,6 @@ window.dashboardLive&&window.dashboardLive("plan",
         "commits": [
           "c6ac0f7"
         ]
-      },
-      "verdict": {
-        "kind": "build",
-        "statements": [
-          {
-            "text": "`board-elements/1` is written in JSON Schema 2020-12, at `contract/schema/board-elements/1.schema.json`.",
-            "ref": "plan.md#the-board-elements1-schema",
-            "excerpt": {
-              "ref": "plan.md#the-board-elements1-schema",
-              "heading": "The `board-elements/1` schema",
-              "paragraph": "A `board-elements/1` document is one board as elements of the vocabulary, with no look (§6.1). The form below is the research's (findings, recommendation); the field names are this plan's.",
-              "hash": "e3f7ec5f0da9"
-            }
-          },
-          {
-            "text": "It uses the core of 2020-12 alone, with Ajv's `discriminator`, and no `format`, `$dynamicRef`, condition or `unevaluatedItems`.",
-            "ref": "plan.md#the-board-elements1-schema",
-            "excerpt": {
-              "ref": "plan.md#the-board-elements1-schema",
-              "heading": "The `board-elements/1` schema",
-              "paragraph": "A `board-elements/1` document is one board as elements of the vocabulary, with no look (§6.1). The form below is the research's (findings, recommendation); the field names are this plan's.",
-              "hash": "e3f7ec5f0da9"
-            }
-          },
-          {
-            "text": "Every element, mark, action and placement names its kind in a `kind` property, written first.",
-            "ref": "plan.md#the-board-elements1-schema",
-            "excerpt": {
-              "ref": "plan.md#the-board-elements1-schema",
-              "heading": "The `board-elements/1` schema",
-              "paragraph": "A `board-elements/1` document is one board as elements of the vocabulary, with no look (§6.1). The form below is the research's (findings, recommendation); the field names are this plan's.",
-              "hash": "e3f7ec5f0da9"
-            }
-          },
-          {
-            "text": "Every element carries a key, used once in its document and kept while the element is the same.",
-            "ref": "plan.md#the-board-elements1-schema",
-            "excerpt": {
-              "ref": "plan.md#the-board-elements1-schema",
-              "heading": "The `board-elements/1` schema",
-              "paragraph": "A `board-elements/1` document is one board as elements of the vocabulary, with no look (§6.1). The form below is the research's (findings, recommendation); the field names are this plan's.",
-              "hash": "e3f7ec5f0da9"
-            }
-          },
-          {
-            "text": "An element holds only the fields that differ from their defaults, and never `null`.",
-            "ref": "plan.md#the-board-elements1-schema",
-            "excerpt": {
-              "ref": "plan.md#the-board-elements1-schema",
-              "heading": "The `board-elements/1` schema",
-              "paragraph": "A `board-elements/1` document is one board as elements of the vocabulary, with no look (§6.1). The form below is the research's (findings, recommendation); the field names are this plan's.",
-              "hash": "e3f7ec5f0da9"
-            }
-          },
-          {
-            "text": "A default that is one value stands in the schema as its field's `default`.",
-            "ref": "plan.md#the-board-elements1-schema",
-            "excerpt": {
-              "ref": "plan.md#the-board-elements1-schema",
-              "heading": "The `board-elements/1` schema",
-              "paragraph": "A `board-elements/1` document is one board as elements of the vocabulary, with no look (§6.1). The form below is the research's (findings, recommendation); the field names are this plan's.",
-              "hash": "e3f7ec5f0da9"
-            }
-          },
-          {
-            "text": "The 31 kinds of element are terms of SpartanUI's vocabulary, one definition each.",
-            "ref": "plan.md#the-board-elements1-schema",
-            "excerpt": {
-              "ref": "plan.md#the-board-elements1-schema",
-              "heading": "The `board-elements/1` schema",
-              "paragraph": "A `board-elements/1` document is one board as elements of the vocabulary, with no look (§6.1). The form below is the research's (findings, recommendation); the field names are this plan's.",
-              "hash": "e3f7ec5f0da9"
-            }
-          },
-          {
-            "text": "Each kind is closed in its own definition, never in the union beside `discriminator`.",
-            "ref": "plan.md#the-board-elements1-schema",
-            "excerpt": {
-              "ref": "plan.md#the-board-elements1-schema",
-              "heading": "The `board-elements/1` schema",
-              "paragraph": "A `board-elements/1` document is one board as elements of the vocabulary, with no look (§6.1). The form below is the research's (findings, recommendation); the field names are this plan's.",
-              "hash": "e3f7ec5f0da9"
-            }
-          },
-          {
-            "text": "The 7 marks are entries of an element's `marks`, never its children.",
-            "ref": "plan.md#the-board-elements1-schema",
-            "excerpt": {
-              "ref": "plan.md#the-board-elements1-schema",
-              "heading": "The `board-elements/1` schema",
-              "paragraph": "A `board-elements/1` document is one board as elements of the vocabulary, with no look (§6.1). The form below is the research's (findings, recommendation); the field names are this plan's.",
-              "hash": "e3f7ec5f0da9"
-            }
-          },
-          {
-            "text": "An element takes at most one action, of seven: `select`, `showTab`, `toggle`, `setSwitch`, `openBoard`, `openLink` and `openFile`.",
-            "ref": "plan.md#the-board-elements1-schema",
-            "excerpt": {
-              "ref": "plan.md#the-board-elements1-schema",
-              "heading": "The `board-elements/1` schema",
-              "paragraph": "A `board-elements/1` document is one board as elements of the vocabulary, with no look (§6.1). The form below is the research's (findings, recommendation); the field names are this plan's.",
-              "hash": "e3f7ec5f0da9"
-            }
-          },
-          {
-            "text": "A Group places its children in a column by default, or in a wrapping line, a grid or a canvas.",
-            "ref": "plan.md#the-board-elements1-schema",
-            "excerpt": {
-              "ref": "plan.md#the-board-elements1-schema",
-              "heading": "The `board-elements/1` schema",
-              "paragraph": "A `board-elements/1` document is one board as elements of the vocabulary, with no look (§6.1). The form below is the research's (findings, recommendation); the field names are this plan's.",
-              "hash": "e3f7ec5f0da9"
-            }
-          },
-          {
-            "text": "What a Tab, a Disclosure and a Switch show is in the document.",
-            "ref": "plan.md#the-board-elements1-schema",
-            "excerpt": {
-              "ref": "plan.md#the-board-elements1-schema",
-              "heading": "The `board-elements/1` schema",
-              "paragraph": "A `board-elements/1` document is one board as elements of the vocabulary, with no look (§6.1). The form below is the research's (findings, recommendation); the field names are this plan's.",
-              "hash": "e3f7ec5f0da9"
-            }
-          },
-          {
-            "text": "An element carries a tone of the token sets, never a colour.",
-            "ref": "plan.md#the-board-elements1-schema",
-            "excerpt": {
-              "ref": "plan.md#the-board-elements1-schema",
-              "heading": "The `board-elements/1` schema",
-              "paragraph": "A `board-elements/1` document is one board as elements of the vocabulary, with no look (§6.1). The form below is the research's (findings, recommendation); the field names are this plan's.",
-              "hash": "e3f7ec5f0da9"
-            }
-          },
-          {
-            "text": "Every number is a whole number.",
-            "ref": "plan.md#the-board-elements1-schema",
-            "excerpt": {
-              "ref": "plan.md#the-board-elements1-schema",
-              "heading": "The `board-elements/1` schema",
-              "paragraph": "A `board-elements/1` document is one board as elements of the vocabulary, with no look (§6.1). The form below is the research's (findings, recommendation); the field names are this plan's.",
-              "hash": "e3f7ec5f0da9"
-            }
-          },
-          {
-            "text": "Every time is a whole-second UTC stamp.",
-            "ref": "plan.md#the-board-elements1-schema",
-            "excerpt": {
-              "ref": "plan.md#the-board-elements1-schema",
-              "heading": "The `board-elements/1` schema",
-              "paragraph": "A `board-elements/1` document is one board as elements of the vocabulary, with no look (§6.1). The form below is the research's (findings, recommendation); the field names are this plan's.",
-              "hash": "e3f7ec5f0da9"
-            }
-          },
-          {
-            "text": "Eight rules the schema cannot state are named in `contract/README.md`, each broken by an invalid document.",
-            "ref": "plan.md#the-board-elements1-schema",
-            "excerpt": {
-              "ref": "plan.md#the-board-elements1-schema",
-              "heading": "The `board-elements/1` schema",
-              "paragraph": "A `board-elements/1` document is one board as elements of the vocabulary, with no look (§6.1). The form below is the research's (findings, recommendation); the field names are this plan's.",
-              "hash": "e3f7ec5f0da9"
-            }
-          }
-        ],
-        "defense": "One system, the contract, as data: one schema file in the core of JSON Schema 2020-12, which compiles under the validator's strict mode and gives one error at an invalid element. It states what a writer of the major writes; the reader's wider rule is stated in words beside it, and eight rules the schema cannot state are checked by the tests' helper and broken by invalid documents.",
-        "steps": [
-          {
-            "id": "S2.elements",
-            "what": "Write `board-elements/1`: the top level, the 31 kinds under `discriminator` on `kind`, the shared fields in `common`, the marks, actions and placements as closed unions, each default as its field's `default`.",
-            "files": [
-              "contract/schema/board-elements/1.schema.json"
-            ],
-            "check": "`schema.test.js` cases 1 to 4 and 7 pass; S7: the case is seen failing once on its planted change, and passing again once it is undone",
-            "link": "plan.md#contractschemaboard-elements1schemajson"
-          },
-          {
-            "id": "S2.support",
-            "what": "Write the tests' helper: reading the contract's files, the one way to build the validator, the checks of the eight rules beyond the schema, the defaults it states and the check of a writer's form.",
-            "files": [
-              "dashboards-js/test/gating/contract/support.js"
-            ],
-            "check": "the type check passes over it",
-            "link": "plan.md#the-tests-helper-module"
-          },
-          {
-            "id": "S2.schema-test",
-            "what": "Write the schemas' test.",
-            "files": [
-              "dashboards-js/test/gating/contract/schema.test.js"
-            ],
-            "check": "`npm test` passes after `npm ci`; S7: the case is seen failing once on its planted change, and passing again once it is undone",
-            "link": "plan.md#schematestjs"
-          }
-        ],
-        "tests": [
-          "gating — `test/gating/contract/schema.test.js`: valid 2020-12 that compiles strictly, names itself, keeps to the core and refers to nothing outside itself, its unions open beside the discriminator with each kind closed, and each stated default accepted by its field",
-          "gating — `test/gating/contract/fixtures.test.js`: the `board-elements/1` documents, valid, invalid as recorded and newer as recorded, every term and shared field covered, every refusal keyword and rule refused once, the writer's form"
-        ],
-        "risks": [
-          "The form is shaped before any renderer: the preview and the Compose renderer may each ask for a field. An optional field is additive; anything else is an incompatible change, made under the same major while the contract is Experimental.",
-          "The Kotlin reader's reading of the form (P2) rests on kotlinx.serialization's source and tests, with nothing compiled; the Kotlin element model's conformance over the documents proves it.",
-          "What a key on every element costs a large board's document was not measured (P5)."
-        ],
-        "source": "plan.md, The `board-elements/1` schema and S2",
-        "link": "plan.md#the-board-elements1-schema"
       }
     },
     {
@@ -2088,126 +3025,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "wins": "If a second or two mattered (A16)."
         }
       ],
-      "asBuilt": {
-        "state": "amended",
-        "summary": null,
-        "statements": [
-          {
-            "text": "`contract/schema/board-index/1.schema.json` was written in JSON Schema 2020-12; it is valid 2020-12 and compiles strictly.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#acceptance",
-            "excerpt": {
-              "ref": "final-implementation.md#acceptance",
-              "heading": "Acceptance",
-              "paragraph": "The nine items of Requirements, \"Acceptance\":",
-              "hash": "970c83cb7d04"
-            }
-          },
-          {
-            "text": "Its form is closed at every level.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#what-was-built",
-            "excerpt": {
-              "ref": "final-implementation.md#what-was-built",
-              "heading": "What was built",
-              "paragraph": "Every file of File-by-file changes, with the fields, values, documents, cases, messages and texts the plan gives, save what Deviations names. `.gitattributes`, `.editorconfig`, `.gitignore`, `tsconfig.json`, the foundation's three gating tests and the design are unchanged.",
-              "hash": "b06c322e934d"
-            }
-          },
-          {
-            "text": "The index lists repositories, each by its owner and name as GitHub has them, with its boards.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#what-was-built",
-            "excerpt": {
-              "ref": "final-implementation.md#what-was-built",
-              "heading": "What was built",
-              "paragraph": "Every file of File-by-file changes, with the fields, values, documents, cases, messages and texts the plan gives, save what Deviations names. `.gitattributes`, `.editorconfig`, `.gitignore`, `tsconfig.json`, the foundation's three gating tests and the design are unchanged.",
-              "hash": "b06c322e934d"
-            }
-          },
-          {
-            "text": "A board names its kind, its title, its HTML board as a `file:` URL, and its data documents, the first the one that names it.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#what-was-built",
-            "excerpt": {
-              "ref": "final-implementation.md#what-was-built",
-              "heading": "What was built",
-              "paragraph": "Every file of File-by-file changes, with the fields, values, documents, cases, messages and texts the plan gives, save what Deviations names. `.gitattributes`, `.editorconfig`, `.gitignore`, `tsconfig.json`, the foundation's three gating tests and the design are unchanged.",
-              "hash": "b06c322e934d"
-            }
-          },
-          {
-            "text": "A board may say that it follows a live run, `false` by default.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#what-was-built",
-            "excerpt": {
-              "ref": "final-implementation.md#what-was-built",
-              "heading": "What was built",
-              "paragraph": "Every file of File-by-file changes, with the fields, values, documents, cases, messages and texts the plan gives, save what Deviations names. `.gitattributes`, `.editorconfig`, `.gitignore`, `tsconfig.json`, the foundation's three gating tests and the design are unchanged.",
-              "hash": "b06c322e934d"
-            }
-          },
-          {
-            "text": "A data document carries its key, its revision and its place on the machine as a `file:` URL.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#what-was-built",
-            "excerpt": {
-              "ref": "final-implementation.md#what-was-built",
-              "heading": "What was built",
-              "paragraph": "Every file of File-by-file changes, with the fields, values, documents, cases, messages and texts the plan gives, save what Deviations names. `.gitattributes`, `.editorconfig`, `.gitignore`, `tsconfig.json`, the foundation's three gating tests and the design are unchanged.",
-              "hash": "b06c322e934d"
-            }
-          },
-          {
-            "text": "A revision is the lowercase hexadecimal SHA-256 of the document's bytes, held by a pattern.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#what-was-built",
-            "excerpt": {
-              "ref": "final-implementation.md#what-was-built",
-              "heading": "What was built",
-              "paragraph": "Every file of File-by-file changes, with the fields, values, documents, cases, messages and texts the plan gives, save what Deviations names. `.gitattributes`, `.editorconfig`, `.gitignore`, `tsconfig.json`, the foundation's three gating tests and the design are unchanged.",
-              "hash": "b06c322e934d"
-            }
-          },
-          {
-            "text": "Two rules beyond the schema refuse a data document's key named twice in the index, in one repository or in two, and a repository named twice, its owner and name compared whatever their case.",
-            "state": "amended",
-            "ref": "final-implementation.md#what-was-built",
-            "excerpt": {
-              "ref": "final-implementation.md#what-was-built",
-              "heading": "What was built",
-              "paragraph": "Every file of File-by-file changes, with the fields, values, documents, cases, messages and texts the plan gives, save what Deviations names. `.gitattributes`, `.editorconfig`, `.gitignore`, `tsconfig.json`, the foundation's three gating tests and the design are unchanged.",
-              "hash": "b06c322e934d"
-            }
-          },
-          {
-            "text": "A reader hands off a board of a kind it does not know; a newer document shows one.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#what-was-built",
-            "excerpt": {
-              "ref": "final-implementation.md#what-was-built",
-              "heading": "What was built",
-              "paragraph": "Every file of File-by-file changes, with the fields, values, documents, cases, messages and texts the plan gives, save what Deviations names. `.gitattributes`, `.editorconfig`, `.gitignore`, `tsconfig.json`, the foundation's three gating tests and the design are unchanged.",
-              "hash": "b06c322e934d"
-            }
-          }
-        ],
-        "changes": [
-          {
-            "what": "The Verdict's statement \"Two rules beyond the schema refuse a data document's key, or a repository, named twice.\" now reads: \"Two rules beyond the schema refuse a data document's key named twice in the index, in one repository or in two, and a repository named twice, its owner and its name compared together whatever their case.\"",
-            "why": "The second review asked for each branch of each rule to be stated and broken by its own document.",
-            "when": "Resolution of Quality Review 2",
-            "ref": "c6ac0f7"
-          }
-        ],
-        "files": [
-          "contract/schema/board-index/1.schema.json"
-        ],
-        "tests": "gating: `schema.test.js`, its cases for each schema and the key of a data document; `fixtures.test.js` over the 17 documents of `board-index/1`.",
-        "commits": [
-          "c6ac0f7"
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -2333,6 +3150,126 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md, The `board-index/1` schema and S2",
         "link": "plan.md#the-board-index1-schema"
+      },
+      "asBuilt": {
+        "state": "amended",
+        "summary": null,
+        "statements": [
+          {
+            "text": "`contract/schema/board-index/1.schema.json` was written in JSON Schema 2020-12; it is valid 2020-12 and compiles strictly.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#acceptance",
+            "excerpt": {
+              "ref": "final-implementation.md#acceptance",
+              "heading": "Acceptance",
+              "paragraph": "The nine items of Requirements, \"Acceptance\":",
+              "hash": "970c83cb7d04"
+            }
+          },
+          {
+            "text": "Its form is closed at every level.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#what-was-built",
+            "excerpt": {
+              "ref": "final-implementation.md#what-was-built",
+              "heading": "What was built",
+              "paragraph": "Every file of File-by-file changes, with the fields, values, documents, cases, messages and texts the plan gives, save what Deviations names. `.gitattributes`, `.editorconfig`, `.gitignore`, `tsconfig.json`, the foundation's three gating tests and the design are unchanged.",
+              "hash": "b06c322e934d"
+            }
+          },
+          {
+            "text": "The index lists repositories, each by its owner and name as GitHub has them, with its boards.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#what-was-built",
+            "excerpt": {
+              "ref": "final-implementation.md#what-was-built",
+              "heading": "What was built",
+              "paragraph": "Every file of File-by-file changes, with the fields, values, documents, cases, messages and texts the plan gives, save what Deviations names. `.gitattributes`, `.editorconfig`, `.gitignore`, `tsconfig.json`, the foundation's three gating tests and the design are unchanged.",
+              "hash": "b06c322e934d"
+            }
+          },
+          {
+            "text": "A board names its kind, its title, its HTML board as a `file:` URL, and its data documents, the first the one that names it.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#what-was-built",
+            "excerpt": {
+              "ref": "final-implementation.md#what-was-built",
+              "heading": "What was built",
+              "paragraph": "Every file of File-by-file changes, with the fields, values, documents, cases, messages and texts the plan gives, save what Deviations names. `.gitattributes`, `.editorconfig`, `.gitignore`, `tsconfig.json`, the foundation's three gating tests and the design are unchanged.",
+              "hash": "b06c322e934d"
+            }
+          },
+          {
+            "text": "A board may say that it follows a live run, `false` by default.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#what-was-built",
+            "excerpt": {
+              "ref": "final-implementation.md#what-was-built",
+              "heading": "What was built",
+              "paragraph": "Every file of File-by-file changes, with the fields, values, documents, cases, messages and texts the plan gives, save what Deviations names. `.gitattributes`, `.editorconfig`, `.gitignore`, `tsconfig.json`, the foundation's three gating tests and the design are unchanged.",
+              "hash": "b06c322e934d"
+            }
+          },
+          {
+            "text": "A data document carries its key, its revision and its place on the machine as a `file:` URL.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#what-was-built",
+            "excerpt": {
+              "ref": "final-implementation.md#what-was-built",
+              "heading": "What was built",
+              "paragraph": "Every file of File-by-file changes, with the fields, values, documents, cases, messages and texts the plan gives, save what Deviations names. `.gitattributes`, `.editorconfig`, `.gitignore`, `tsconfig.json`, the foundation's three gating tests and the design are unchanged.",
+              "hash": "b06c322e934d"
+            }
+          },
+          {
+            "text": "A revision is the lowercase hexadecimal SHA-256 of the document's bytes, held by a pattern.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#what-was-built",
+            "excerpt": {
+              "ref": "final-implementation.md#what-was-built",
+              "heading": "What was built",
+              "paragraph": "Every file of File-by-file changes, with the fields, values, documents, cases, messages and texts the plan gives, save what Deviations names. `.gitattributes`, `.editorconfig`, `.gitignore`, `tsconfig.json`, the foundation's three gating tests and the design are unchanged.",
+              "hash": "b06c322e934d"
+            }
+          },
+          {
+            "text": "Two rules beyond the schema refuse a data document's key named twice in the index, in one repository or in two, and a repository named twice, its owner and name compared whatever their case.",
+            "state": "amended",
+            "ref": "final-implementation.md#what-was-built",
+            "excerpt": {
+              "ref": "final-implementation.md#what-was-built",
+              "heading": "What was built",
+              "paragraph": "Every file of File-by-file changes, with the fields, values, documents, cases, messages and texts the plan gives, save what Deviations names. `.gitattributes`, `.editorconfig`, `.gitignore`, `tsconfig.json`, the foundation's three gating tests and the design are unchanged.",
+              "hash": "b06c322e934d"
+            }
+          },
+          {
+            "text": "A reader hands off a board of a kind it does not know; a newer document shows one.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#what-was-built",
+            "excerpt": {
+              "ref": "final-implementation.md#what-was-built",
+              "heading": "What was built",
+              "paragraph": "Every file of File-by-file changes, with the fields, values, documents, cases, messages and texts the plan gives, save what Deviations names. `.gitattributes`, `.editorconfig`, `.gitignore`, `tsconfig.json`, the foundation's three gating tests and the design are unchanged.",
+              "hash": "b06c322e934d"
+            }
+          }
+        ],
+        "changes": [
+          {
+            "what": "The Verdict's statement \"Two rules beyond the schema refuse a data document's key, or a repository, named twice.\" now reads: \"Two rules beyond the schema refuse a data document's key named twice in the index, in one repository or in two, and a repository named twice, its owner and its name compared together whatever their case.\"",
+            "why": "The second review asked for each branch of each rule to be stated and broken by its own document.",
+            "when": "Resolution of Quality Review 2",
+            "ref": "c6ac0f7"
+          }
+        ],
+        "files": [
+          "contract/schema/board-index/1.schema.json"
+        ],
+        "tests": "gating: `schema.test.js`, its cases for each schema and the key of a data document; `fixtures.test.js` over the 17 documents of `board-index/1`.",
+        "commits": [
+          "c6ac0f7"
+        ]
       }
     },
     {
@@ -2419,121 +3356,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "research/README.md#3-the-index-and-the-documents-under-one-address-1"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "summary": null,
-        "statements": [
-          {
-            "text": "The index is `index.json` at the root of an address that always ends in `/`; `contract/fixtures/boards/index.json` is the fixture boards' index.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#what-was-built",
-            "excerpt": {
-              "ref": "final-implementation.md#what-was-built",
-              "heading": "What was built",
-              "paragraph": "Every file of File-by-file changes, with the fields, values, documents, cases, messages and texts the plan gives, save what Deviations names. `.gitattributes`, `.editorconfig`, `.gitignore`, `tsconfig.json`, the foundation's three gating tests and the design are unchanged.",
-              "hash": "b06c322e934d"
-            }
-          },
-          {
-            "text": "Each data document stands under its key, relative to the address, and is read whole.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#what-was-built",
-            "excerpt": {
-              "ref": "final-implementation.md#what-was-built",
-              "heading": "What was built",
-              "paragraph": "Every file of File-by-file changes, with the fields, values, documents, cases, messages and texts the plan gives, save what Deviations names. `.gitattributes`, `.editorconfig`, `.gitignore`, `tsconfig.json`, the foundation's three gating tests and the design are unchanged.",
-              "hash": "b06c322e934d"
-            }
-          },
-          {
-            "text": "Nothing a reader needs is found by listing a folder.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#what-was-built",
-            "excerpt": {
-              "ref": "final-implementation.md#what-was-built",
-              "heading": "What was built",
-              "paragraph": "Every file of File-by-file changes, with the fields, values, documents, cases, messages and texts the plan gives, save what Deviations names. `.gitattributes`, `.editorconfig`, `.gitignore`, `tsconfig.json`, the foundation's three gating tests and the design are unchanged.",
-              "hash": "b06c322e934d"
-            }
-          },
-          {
-            "text": "A key is the owner's login and the repository's name in lower case, then the data file's path in its repository.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#what-was-built",
-            "excerpt": {
-              "ref": "final-implementation.md#what-was-built",
-              "heading": "What was built",
-              "paragraph": "Every file of File-by-file changes, with the fields, values, documents, cases, messages and texts the plan gives, save what Deviations names. `.gitattributes`, `.editorconfig`, `.gitignore`, `tsconfig.json`, the foundation's three gating tests and the design are unchanged.",
-              "hash": "b06c322e934d"
-            }
-          },
-          {
-            "text": "A `!` stands before a repository's name that begins with a dot, an underscore or a hyphen, or whose first part is a name Windows reserves.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#what-was-built",
-            "excerpt": {
-              "ref": "final-implementation.md#what-was-built",
-              "heading": "What was built",
-              "paragraph": "Every file of File-by-file changes, with the fields, values, documents, cases, messages and texts the plan gives, save what Deviations names. `.gitattributes`, `.editorconfig`, `.gitignore`, `tsconfig.json`, the foundation's three gating tests and the design are unchanged.",
-              "hash": "b06c322e934d"
-            }
-          },
-          {
-            "text": "A key is at most 160 characters long.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#what-was-built",
-            "excerpt": {
-              "ref": "final-implementation.md#what-was-built",
-              "heading": "What was built",
-              "paragraph": "Every file of File-by-file changes, with the fields, values, documents, cases, messages and texts the plan gives, save what Deviations names. `.gitattributes`, `.editorconfig`, `.gitignore`, `tsconfig.json`, the foundation's three gating tests and the design are unchanged.",
-              "hash": "b06c322e934d"
-            }
-          },
-          {
-            "text": "`board-index/1` and `board-elements/1` hold a key to the same pattern, which a gating case holds equal.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#acceptance",
-            "excerpt": {
-              "ref": "final-implementation.md#acceptance",
-              "heading": "Acceptance",
-              "paragraph": "The nine items of Requirements, \"Acceptance\":",
-              "hash": "970c83cb7d04"
-            }
-          },
-          {
-            "text": "Readers never make or parse a key: they resolve it against the index's address, as `contract/README.md` says.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#what-was-built",
-            "excerpt": {
-              "ref": "final-implementation.md#what-was-built",
-              "heading": "What was built",
-              "paragraph": "Every file of File-by-file changes, with the fields, values, documents, cases, messages and texts the plan gives, save what Deviations names. `.gitattributes`, `.editorconfig`, `.gitignore`, `tsconfig.json`, the foundation's three gating tests and the design are unchanged.",
-              "hash": "b06c322e934d"
-            }
-          },
-          {
-            "text": "The documents are UTF-8 with no byte order mark, LF endings and a final newline, each written as two-space JSON.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#measurements",
-            "excerpt": {
-              "ref": "final-implementation.md#measurements",
-              "heading": "Measurements",
-              "paragraph": "",
-              "hash": "fab143e7166f"
-            }
-          }
-        ],
-        "changes": [],
-        "files": [
-          "contract/fixtures/boards/index.json",
-          "contract/README.md"
-        ],
-        "tests": "gating: `schema.test.js`, the key's lists of accepted and refused values; `fixtures.test.js`, the fixture boards' index.",
-        "commits": [
-          "c6ac0f7",
-          "43afbed"
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -2662,6 +3484,121 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md, The layout under one address, S2 and S4",
         "link": "plan.md#the-layout-under-one-address"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "summary": null,
+        "statements": [
+          {
+            "text": "The index is `index.json` at the root of an address that always ends in `/`; `contract/fixtures/boards/index.json` is the fixture boards' index.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#what-was-built",
+            "excerpt": {
+              "ref": "final-implementation.md#what-was-built",
+              "heading": "What was built",
+              "paragraph": "Every file of File-by-file changes, with the fields, values, documents, cases, messages and texts the plan gives, save what Deviations names. `.gitattributes`, `.editorconfig`, `.gitignore`, `tsconfig.json`, the foundation's three gating tests and the design are unchanged.",
+              "hash": "b06c322e934d"
+            }
+          },
+          {
+            "text": "Each data document stands under its key, relative to the address, and is read whole.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#what-was-built",
+            "excerpt": {
+              "ref": "final-implementation.md#what-was-built",
+              "heading": "What was built",
+              "paragraph": "Every file of File-by-file changes, with the fields, values, documents, cases, messages and texts the plan gives, save what Deviations names. `.gitattributes`, `.editorconfig`, `.gitignore`, `tsconfig.json`, the foundation's three gating tests and the design are unchanged.",
+              "hash": "b06c322e934d"
+            }
+          },
+          {
+            "text": "Nothing a reader needs is found by listing a folder.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#what-was-built",
+            "excerpt": {
+              "ref": "final-implementation.md#what-was-built",
+              "heading": "What was built",
+              "paragraph": "Every file of File-by-file changes, with the fields, values, documents, cases, messages and texts the plan gives, save what Deviations names. `.gitattributes`, `.editorconfig`, `.gitignore`, `tsconfig.json`, the foundation's three gating tests and the design are unchanged.",
+              "hash": "b06c322e934d"
+            }
+          },
+          {
+            "text": "A key is the owner's login and the repository's name in lower case, then the data file's path in its repository.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#what-was-built",
+            "excerpt": {
+              "ref": "final-implementation.md#what-was-built",
+              "heading": "What was built",
+              "paragraph": "Every file of File-by-file changes, with the fields, values, documents, cases, messages and texts the plan gives, save what Deviations names. `.gitattributes`, `.editorconfig`, `.gitignore`, `tsconfig.json`, the foundation's three gating tests and the design are unchanged.",
+              "hash": "b06c322e934d"
+            }
+          },
+          {
+            "text": "A `!` stands before a repository's name that begins with a dot, an underscore or a hyphen, or whose first part is a name Windows reserves.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#what-was-built",
+            "excerpt": {
+              "ref": "final-implementation.md#what-was-built",
+              "heading": "What was built",
+              "paragraph": "Every file of File-by-file changes, with the fields, values, documents, cases, messages and texts the plan gives, save what Deviations names. `.gitattributes`, `.editorconfig`, `.gitignore`, `tsconfig.json`, the foundation's three gating tests and the design are unchanged.",
+              "hash": "b06c322e934d"
+            }
+          },
+          {
+            "text": "A key is at most 160 characters long.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#what-was-built",
+            "excerpt": {
+              "ref": "final-implementation.md#what-was-built",
+              "heading": "What was built",
+              "paragraph": "Every file of File-by-file changes, with the fields, values, documents, cases, messages and texts the plan gives, save what Deviations names. `.gitattributes`, `.editorconfig`, `.gitignore`, `tsconfig.json`, the foundation's three gating tests and the design are unchanged.",
+              "hash": "b06c322e934d"
+            }
+          },
+          {
+            "text": "`board-index/1` and `board-elements/1` hold a key to the same pattern, which a gating case holds equal.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#acceptance",
+            "excerpt": {
+              "ref": "final-implementation.md#acceptance",
+              "heading": "Acceptance",
+              "paragraph": "The nine items of Requirements, \"Acceptance\":",
+              "hash": "970c83cb7d04"
+            }
+          },
+          {
+            "text": "Readers never make or parse a key: they resolve it against the index's address, as `contract/README.md` says.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#what-was-built",
+            "excerpt": {
+              "ref": "final-implementation.md#what-was-built",
+              "heading": "What was built",
+              "paragraph": "Every file of File-by-file changes, with the fields, values, documents, cases, messages and texts the plan gives, save what Deviations names. `.gitattributes`, `.editorconfig`, `.gitignore`, `tsconfig.json`, the foundation's three gating tests and the design are unchanged.",
+              "hash": "b06c322e934d"
+            }
+          },
+          {
+            "text": "The documents are UTF-8 with no byte order mark, LF endings and a final newline, each written as two-space JSON.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#measurements",
+            "excerpt": {
+              "ref": "final-implementation.md#measurements",
+              "heading": "Measurements",
+              "paragraph": "",
+              "hash": "fab143e7166f"
+            }
+          }
+        ],
+        "changes": [],
+        "files": [
+          "contract/fixtures/boards/index.json",
+          "contract/README.md"
+        ],
+        "tests": "gating: `schema.test.js`, the key's lists of accepted and refused values; `fixtures.test.js`, the fixture boards' index.",
+        "commits": [
+          "c6ac0f7",
+          "43afbed"
+        ]
       }
     },
     {
@@ -2708,133 +3645,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "plan.md#the-token-sets-and-the-palette"
         }
       ],
-      "asBuilt": {
-        "state": "amended",
-        "summary": null,
-        "statements": [
-          {
-            "text": "`contract/tokens/tokens.json` was written to `board-tokens/1` and holds the tones, the text roles and the states; the schema's description says that a reader refuses any other major, in words the plan put otherwise.",
-            "state": "amended",
-            "ref": "final-implementation.md#d3-the-words-of-two-schemas-that-the-plan-gives",
-            "excerpt": {
-              "ref": "final-implementation.md#d3-the-words-of-two-schemas-that-the-plan-gives",
-              "heading": "D3. The words of two schemas that the plan gives",
-              "paragraph": "Departs from: · `contract/schema/board-elements/1.schema.json`: the root's `properties`, whose `kind` and `title` carry no `description`; · `contract/schema/board-tokens/1.schema.json`: its `description`, which ends \"A reader accepts this major, ignores a name or a field it does not know, and refuses a document that lacks a name of this major or holds one twice.\" · As built: · the top level's `kind` has the `description` \"The kind of board. The top level is no element, mark, action or placement, so its kind names the board's.\", and its `title` has \"The board's title.\"; · `board-tokens/1`'s …",
-              "hash": "ebbb45eccb57"
-            }
-          },
-          {
-            "text": "It holds the 43 tones of the plan's table, each with its light and its dark value.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#measurements",
-            "excerpt": {
-              "ref": "final-implementation.md#measurements",
-              "heading": "Measurements",
-              "paragraph": "",
-              "hash": "fab143e7166f"
-            }
-          },
-          {
-            "text": "The twelve system slots hold the values of `GUIDANCE.md`'s table, light and dark, held at 3:1 against `surface` alone, the lowest at 3.030:1 light and 3.172:1 dark.",
-            "state": "amended",
-            "ref": "final-implementation.md#d2-what-an-actions-values-are-and-which-surface-the-slots-were-checked-against",
-            "excerpt": {
-              "ref": "final-implementation.md#d2-what-an-actions-values-are-and-which-surface-the-slots-were-checked-against",
-              "heading": "D2. What an action's values are, and which surface the slots were checked against",
-              "paragraph": "Departs from: The `board-elements/1` schema: \"An action is one object, at most one per element. Each value is a key or an address in the document, so an action never needs the board's data.\" Also The token sets and the palette, its list of the tones: \"the two surfaces the slots were checked against, `background` and `surface`\". · As built: `contract/README.md`: \"Each value an action carries is written in the document (a key, an address, a file's path or, for `setSwitch`, a position), so an action never needs the board's data.\" The `description` of `board-elements/1`'s `$defs/action` says the …",
-              "hash": "07e5f488fcb2"
-            }
-          },
-          {
-            "text": "One set of neutrals, the cool set of the repository and org work boards, serves every board.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#what-was-built",
-            "excerpt": {
-              "ref": "final-implementation.md#what-was-built",
-              "heading": "What was built",
-              "paragraph": "Every file of File-by-file changes, with the fields, values, documents, cases, messages and texts the plan gives, save what Deviations names. `.gitattributes`, `.editorconfig`, `.gitignore`, `tsconfig.json`, the foundation's three gating tests and the design are unchanged.",
-              "hash": "b06c322e934d"
-            }
-          },
-          {
-            "text": "Each ramp step is held as the colour its share of the ink mixed into the surface makes in each theme.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#acceptance",
-            "excerpt": {
-              "ref": "final-implementation.md#acceptance",
-              "heading": "Acceptance",
-              "paragraph": "The nine items of Requirements, \"Acceptance\":",
-              "hash": "970c83cb7d04"
-            }
-          },
-          {
-            "text": "The seven text roles are `title`, `heading`, `body`, `label`, `caption`, `figure` and `code`.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#measurements",
-            "excerpt": {
-              "ref": "final-implementation.md#measurements",
-              "heading": "Measurements",
-              "paragraph": "",
-              "hash": "fab143e7166f"
-            }
-          },
-          {
-            "text": "The two states are `planned` and `live`.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#measurements",
-            "excerpt": {
-              "ref": "final-implementation.md#measurements",
-              "heading": "Measurements",
-              "paragraph": "",
-              "hash": "fab143e7166f"
-            }
-          },
-          {
-            "text": "The names are promised by the major; the values follow the boards' colour coding, and a valid document with other values shows it.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#what-was-built",
-            "excerpt": {
-              "ref": "final-implementation.md#what-was-built",
-              "heading": "What was built",
-              "paragraph": "Every file of File-by-file changes, with the fields, values, documents, cases, messages and texts the plan gives, save what Deviations names. `.gitattributes`, `.editorconfig`, `.gitignore`, `tsconfig.json`, the foundation's three gating tests and the design are unchanged.",
-              "hash": "b06c322e934d"
-            }
-          },
-          {
-            "text": "The state boards' colours wait for the design's follow-up F1.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#what-was-built",
-            "excerpt": {
-              "ref": "final-implementation.md#what-was-built",
-              "heading": "What was built",
-              "paragraph": "Every file of File-by-file changes, with the fields, values, documents, cases, messages and texts the plan gives, save what Deviations names. `.gitattributes`, `.editorconfig`, `.gitignore`, `tsconfig.json`, the foundation's three gating tests and the design are unchanged.",
-              "hash": "b06c322e934d"
-            }
-          }
-        ],
-        "changes": [
-          {
-            "what": "`contract/README.md` names the two surfaces and says the system slots were checked against `surface`, where the plan named both as the surfaces they were checked against.",
-            "why": "The slots are held at 3:1 against `surface` alone; against the light `background` the lowest reaches 2.845:1.",
-            "when": "Document step: reconciling the documentation",
-            "link": "final-implementation.md#d2-what-an-actions-values-are-and-which-surface-the-slots-were-checked-against"
-          },
-          {
-            "what": "`board-tokens/1`'s description says a reader accepts its major and refuses any other.",
-            "why": "A reader refuses another major of each schema, as the other two descriptions say.",
-            "when": "Document step: reconciling the documentation",
-            "link": "final-implementation.md#d3-the-words-of-two-schemas-that-the-plan-gives"
-          }
-        ],
-        "files": [
-          "contract/tokens/tokens.json",
-          "contract/schema/board-tokens/1.schema.json"
-        ],
-        "tests": "gating: `tokens.test.js`, six cases; `schema.test.js` and `fixtures.test.js` over the 9 documents of `board-tokens/1`.",
-        "commits": [
-          "c6ac0f7"
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -2977,6 +3787,133 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md, The token sets and the palette, S2 and S3",
         "link": "plan.md#the-token-sets-and-the-palette"
+      },
+      "asBuilt": {
+        "state": "amended",
+        "summary": null,
+        "statements": [
+          {
+            "text": "`contract/tokens/tokens.json` was written to `board-tokens/1` and holds the tones, the text roles and the states; the schema's description says that a reader refuses any other major, in words the plan put otherwise.",
+            "state": "amended",
+            "ref": "final-implementation.md#d3-the-words-of-two-schemas-that-the-plan-gives",
+            "excerpt": {
+              "ref": "final-implementation.md#d3-the-words-of-two-schemas-that-the-plan-gives",
+              "heading": "D3. The words of two schemas that the plan gives",
+              "paragraph": "Departs from: · `contract/schema/board-elements/1.schema.json`: the root's `properties`, whose `kind` and `title` carry no `description`; · `contract/schema/board-tokens/1.schema.json`: its `description`, which ends \"A reader accepts this major, ignores a name or a field it does not know, and refuses a document that lacks a name of this major or holds one twice.\" · As built: · the top level's `kind` has the `description` \"The kind of board. The top level is no element, mark, action or placement, so its kind names the board's.\", and its `title` has \"The board's title.\"; · `board-tokens/1`'s …",
+              "hash": "ebbb45eccb57"
+            }
+          },
+          {
+            "text": "It holds the 43 tones of the plan's table, each with its light and its dark value.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#measurements",
+            "excerpt": {
+              "ref": "final-implementation.md#measurements",
+              "heading": "Measurements",
+              "paragraph": "",
+              "hash": "fab143e7166f"
+            }
+          },
+          {
+            "text": "The twelve system slots hold the values of `GUIDANCE.md`'s table, light and dark, held at 3:1 against `surface` alone, the lowest at 3.030:1 light and 3.172:1 dark.",
+            "state": "amended",
+            "ref": "final-implementation.md#d2-what-an-actions-values-are-and-which-surface-the-slots-were-checked-against",
+            "excerpt": {
+              "ref": "final-implementation.md#d2-what-an-actions-values-are-and-which-surface-the-slots-were-checked-against",
+              "heading": "D2. What an action's values are, and which surface the slots were checked against",
+              "paragraph": "Departs from: The `board-elements/1` schema: \"An action is one object, at most one per element. Each value is a key or an address in the document, so an action never needs the board's data.\" Also The token sets and the palette, its list of the tones: \"the two surfaces the slots were checked against, `background` and `surface`\". · As built: `contract/README.md`: \"Each value an action carries is written in the document (a key, an address, a file's path or, for `setSwitch`, a position), so an action never needs the board's data.\" The `description` of `board-elements/1`'s `$defs/action` says the …",
+              "hash": "07e5f488fcb2"
+            }
+          },
+          {
+            "text": "One set of neutrals, the cool set of the repository and org work boards, serves every board.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#what-was-built",
+            "excerpt": {
+              "ref": "final-implementation.md#what-was-built",
+              "heading": "What was built",
+              "paragraph": "Every file of File-by-file changes, with the fields, values, documents, cases, messages and texts the plan gives, save what Deviations names. `.gitattributes`, `.editorconfig`, `.gitignore`, `tsconfig.json`, the foundation's three gating tests and the design are unchanged.",
+              "hash": "b06c322e934d"
+            }
+          },
+          {
+            "text": "Each ramp step is held as the colour its share of the ink mixed into the surface makes in each theme.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#acceptance",
+            "excerpt": {
+              "ref": "final-implementation.md#acceptance",
+              "heading": "Acceptance",
+              "paragraph": "The nine items of Requirements, \"Acceptance\":",
+              "hash": "970c83cb7d04"
+            }
+          },
+          {
+            "text": "The seven text roles are `title`, `heading`, `body`, `label`, `caption`, `figure` and `code`.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#measurements",
+            "excerpt": {
+              "ref": "final-implementation.md#measurements",
+              "heading": "Measurements",
+              "paragraph": "",
+              "hash": "fab143e7166f"
+            }
+          },
+          {
+            "text": "The two states are `planned` and `live`.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#measurements",
+            "excerpt": {
+              "ref": "final-implementation.md#measurements",
+              "heading": "Measurements",
+              "paragraph": "",
+              "hash": "fab143e7166f"
+            }
+          },
+          {
+            "text": "The names are promised by the major; the values follow the boards' colour coding, and a valid document with other values shows it.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#what-was-built",
+            "excerpt": {
+              "ref": "final-implementation.md#what-was-built",
+              "heading": "What was built",
+              "paragraph": "Every file of File-by-file changes, with the fields, values, documents, cases, messages and texts the plan gives, save what Deviations names. `.gitattributes`, `.editorconfig`, `.gitignore`, `tsconfig.json`, the foundation's three gating tests and the design are unchanged.",
+              "hash": "b06c322e934d"
+            }
+          },
+          {
+            "text": "The state boards' colours wait for the design's follow-up F1.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#what-was-built",
+            "excerpt": {
+              "ref": "final-implementation.md#what-was-built",
+              "heading": "What was built",
+              "paragraph": "Every file of File-by-file changes, with the fields, values, documents, cases, messages and texts the plan gives, save what Deviations names. `.gitattributes`, `.editorconfig`, `.gitignore`, `tsconfig.json`, the foundation's three gating tests and the design are unchanged.",
+              "hash": "b06c322e934d"
+            }
+          }
+        ],
+        "changes": [
+          {
+            "what": "`contract/README.md` names the two surfaces and says the system slots were checked against `surface`, where the plan named both as the surfaces they were checked against.",
+            "why": "The slots are held at 3:1 against `surface` alone; against the light `background` the lowest reaches 2.845:1.",
+            "when": "Document step: reconciling the documentation",
+            "link": "final-implementation.md#d2-what-an-actions-values-are-and-which-surface-the-slots-were-checked-against"
+          },
+          {
+            "what": "`board-tokens/1`'s description says a reader accepts its major and refuses any other.",
+            "why": "A reader refuses another major of each schema, as the other two descriptions say.",
+            "when": "Document step: reconciling the documentation",
+            "link": "final-implementation.md#d3-the-words-of-two-schemas-that-the-plan-gives"
+          }
+        ],
+        "files": [
+          "contract/tokens/tokens.json",
+          "contract/schema/board-tokens/1.schema.json"
+        ],
+        "tests": "gating: `tokens.test.js`, six cases; `schema.test.js` and `fixtures.test.js` over the 9 documents of `board-tokens/1`.",
+        "commits": [
+          "c6ac0f7"
+        ]
       }
     },
     {
@@ -3037,6 +3974,161 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "plan.md#the-validator-and-continuous-integration"
         }
       ],
+      "verdict": {
+        "kind": "build",
+        "statements": [
+          {
+            "text": "Each schema has valid, invalid and newer documents under `contract/fixtures/<schema name>/`, each folder with its record.",
+            "ref": "plan.md#the-documents-to-test-against",
+            "excerpt": {
+              "ref": "plan.md#the-documents-to-test-against",
+              "heading": "The documents to test against",
+              "paragraph": "Layout. `contract/fixtures/<schema name>/valid/`, `…/invalid/` and `…/newer/`, for each of the three schemas, and beside each folder its record, `contract/fixtures/<schema name>/valid.json`, `invalid.json` and `newer.json`: a JSON array with one entry per document of the folder. `contract/fixtures/boards/` holds the fixture boards under one address: its `index.json`, a valid `board-index/1` document that lists no board yet, and later each fixture board's data documents under their keys. `contract/fixtures/expected/` is the place for each fixture board's expected `board-elements/1` document, …",
+              "hash": "51d00fbaf085"
+            }
+          },
+          {
+            "text": "An invalid document's record names the schema keyword or the rule it breaks, and the place as a JSON Pointer.",
+            "ref": "plan.md#the-documents-to-test-against",
+            "excerpt": {
+              "ref": "plan.md#the-documents-to-test-against",
+              "heading": "The documents to test against",
+              "paragraph": "Layout. `contract/fixtures/<schema name>/valid/`, `…/invalid/` and `…/newer/`, for each of the three schemas, and beside each folder its record, `contract/fixtures/<schema name>/valid.json`, `invalid.json` and `newer.json`: a JSON array with one entry per document of the folder. `contract/fixtures/boards/` holds the fixture boards under one address: its `index.json`, a valid `board-index/1` document that lists no board yet, and later each fixture board's data documents under their keys. `contract/fixtures/expected/` is the place for each fixture board's expected `board-elements/1` document, …",
+              "hash": "51d00fbaf085"
+            }
+          },
+          {
+            "text": "A newer document is one a later writer of the same major may write, which the schema refuses and every reader accepts.",
+            "ref": "plan.md#the-documents-to-test-against",
+            "excerpt": {
+              "ref": "plan.md#the-documents-to-test-against",
+              "heading": "The documents to test against",
+              "paragraph": "Layout. `contract/fixtures/<schema name>/valid/`, `…/invalid/` and `…/newer/`, for each of the three schemas, and beside each folder its record, `contract/fixtures/<schema name>/valid.json`, `invalid.json` and `newer.json`: a JSON array with one entry per document of the folder. `contract/fixtures/boards/` holds the fixture boards under one address: its `index.json`, a valid `board-index/1` document that lists no board yet, and later each fixture board's data documents under their keys. `contract/fixtures/expected/` is the place for each fixture board's expected `board-elements/1` document, …",
+              "hash": "51d00fbaf085"
+            }
+          },
+          {
+            "text": "Every term of the vocabulary, shared field, placement, action and board kind stands in a valid document.",
+            "ref": "plan.md#the-documents-to-test-against",
+            "excerpt": {
+              "ref": "plan.md#the-documents-to-test-against",
+              "heading": "The documents to test against",
+              "paragraph": "Layout. `contract/fixtures/<schema name>/valid/`, `…/invalid/` and `…/newer/`, for each of the three schemas, and beside each folder its record, `contract/fixtures/<schema name>/valid.json`, `invalid.json` and `newer.json`: a JSON array with one entry per document of the folder. `contract/fixtures/boards/` holds the fixture boards under one address: its `index.json`, a valid `board-index/1` document that lists no board yet, and later each fixture board's data documents under their keys. `contract/fixtures/expected/` is the place for each fixture board's expected `board-elements/1` document, …",
+              "hash": "51d00fbaf085"
+            }
+          },
+          {
+            "text": "Every valid document is written as a writer writes it, `kind` first and no field at its default.",
+            "ref": "plan.md#the-documents-to-test-against",
+            "excerpt": {
+              "ref": "plan.md#the-documents-to-test-against",
+              "heading": "The documents to test against",
+              "paragraph": "Layout. `contract/fixtures/<schema name>/valid/`, `…/invalid/` and `…/newer/`, for each of the three schemas, and beside each folder its record, `contract/fixtures/<schema name>/valid.json`, `invalid.json` and `newer.json`: a JSON array with one entry per document of the folder. `contract/fixtures/boards/` holds the fixture boards under one address: its `index.json`, a valid `board-index/1` document that lists no board yet, and later each fixture board's data documents under their keys. `contract/fixtures/expected/` is the place for each fixture board's expected `board-elements/1` document, …",
+              "hash": "51d00fbaf085"
+            }
+          },
+          {
+            "text": "The fixture boards' index, `contract/fixtures/boards/index.json`, lists no board until the first fixture board arrives.",
+            "ref": "plan.md#the-documents-to-test-against",
+            "excerpt": {
+              "ref": "plan.md#the-documents-to-test-against",
+              "heading": "The documents to test against",
+              "paragraph": "Layout. `contract/fixtures/<schema name>/valid/`, `…/invalid/` and `…/newer/`, for each of the three schemas, and beside each folder its record, `contract/fixtures/<schema name>/valid.json`, `invalid.json` and `newer.json`: a JSON array with one entry per document of the folder. `contract/fixtures/boards/` holds the fixture boards under one address: its `index.json`, a valid `board-index/1` document that lists no board yet, and later each fixture board's data documents under their keys. `contract/fixtures/expected/` is the place for each fixture board's expected `board-elements/1` document, …",
+              "hash": "51d00fbaf085"
+            }
+          },
+          {
+            "text": "The documents are checked with Ajv 8.20.0, pinned exactly as a development dependency and run inside the gating tests.",
+            "ref": "plan.md#the-validator-and-continuous-integration",
+            "excerpt": {
+              "ref": "plan.md#the-validator-and-continuous-integration",
+              "heading": "The validator and continuous integration",
+              "paragraph": "The validator. Ajv 8.20.0, pinned exactly as a development dependency of `dashboards-js`, is the one package a test imports. It is the one JavaScript validator of 2020-12 that refuses a misspelt keyword and reports each error's keyword and place, synchronously and on a stable API (F6). It is installed from the committed lock file with the checker and the Node type definitions, and imported by tests alone, as `import { Ajv2020 } from \"ajv/dist/2020.js\";`: `ajv` is a CommonJS package with no `exports` map, and under `nodenext` only that form type-checks (F4). One instance is built as `new …",
+              "hash": "ad7a1d2c0ad7"
+            }
+          },
+          {
+            "text": "Continuous integration installs from the lock file before the test sets in both runs, under the same two check names.",
+            "ref": "plan.md#the-validator-and-continuous-integration",
+            "excerpt": {
+              "ref": "plan.md#the-validator-and-continuous-integration",
+              "heading": "The validator and continuous integration",
+              "paragraph": "The validator. Ajv 8.20.0, pinned exactly as a development dependency of `dashboards-js`, is the one package a test imports. It is the one JavaScript validator of 2020-12 that refuses a misspelt keyword and reports each error's keyword and place, synchronously and on a stable API (F6). It is installed from the committed lock file with the checker and the Node type definitions, and imported by tests alone, as `import { Ajv2020 } from \"ajv/dist/2020.js\";`: `ajv` is a CommonJS package with no `exports` map, and under `nodenext` only that form type-checks (F4). One instance is built as `new …",
+              "hash": "ad7a1d2c0ad7"
+            }
+          },
+          {
+            "text": "Each case of the tests is seen failing once, by one planted change.",
+            "ref": "plan.md#each-case-seen-failing-once",
+            "excerpt": {
+              "ref": "plan.md#each-case-seen-failing-once",
+              "heading": "Each case seen failing once",
+              "paragraph": "Each change is made by hand in a working copy, seen to fail its case with that case's message, and undone; with every change undone, every case passes. The last column names every other case the same change fails: a change that breaks a schema's compilation fails each case that compiles that schema, by design, the cases of `fixtures.test.js` among them through its `before` hook, and a change to a colour fails each case that reads it. A change to the helper's code is made and undone the same way; it shows that a document of the tree depends on the check it weakens. A change to a file under …",
+              "hash": "72792b608248"
+            }
+          }
+        ],
+        "defense": "One system, the contract, held by tests in another: hand-written documents in four groups, each held to its record by the gating tests of `dashboards-js`, which now need one widely used validator installed before them. The install moves before the test sets in both runs, under the same two check names, and the rules that said the tests run with nothing installed are revised in the same change.",
+        "steps": [
+          {
+            "id": "S1.pin",
+            "what": "Pin Ajv 8.20.0 exactly as a development dependency, installed from a tree with no `node_modules`, the manifest and the lock file together.",
+            "files": [
+              "dashboards-js/package.json",
+              "dashboards-js/package-lock.json"
+            ],
+            "check": "the manifest's case on exact pins passes",
+            "link": "plan.md#the-packages-manifest-and-lock-file"
+          },
+          {
+            "id": "S1.ci",
+            "what": "Move the install before the test sets in both runs, keeping the two check names and the Windows run's type check, and reword the workflow's comments.",
+            "files": [
+              ".github/workflows/ci.yml"
+            ],
+            "check": "both runs on the change's pull request install nine packages and pass",
+            "link": "plan.md#the-workflow"
+          },
+          {
+            "id": "S4.elements-docs",
+            "what": "Write the `board-elements/1` documents, valid, invalid and newer, with their records.",
+            "files": [
+              "contract/fixtures/board-elements/"
+            ],
+            "link": "plan.md#contractfixturesboard-elements"
+          },
+          {
+            "id": "S4.fixtures-test",
+            "what": "Write the documents' test.",
+            "files": [
+              "dashboards-js/test/gating/contract/fixtures.test.js"
+            ],
+            "check": "its nine cases pass; S7: the case is seen failing once on its planted change, and passing again once it is undone",
+            "link": "plan.md#fixturestestjs"
+          },
+          {
+            "id": "S7.clean-copy",
+            "what": "From a clean copy of the tree, install, run every test set and the type check.",
+            "files": [
+              "dashboards-js/"
+            ],
+            "check": "`npm ci`, `npm test`, each `npm run test:<set>` and `npm run typecheck` pass",
+            "link": "plan.md#s7--the-checks"
+          }
+        ],
+        "tests": [
+          "gating — `test/gating/contract/fixtures.test.js`: the records, valid documents, invalid and newer documents as recorded, coverage of the form and of the refusals, the fixture boards' index, the names under `contract/fixtures/`, the writer's form",
+          "gating — the foundation's `package.test.js` and `package-lock.test.js`: the new pin held to one release, the lock file still holding the compiler of every system"
+        ],
+        "risks": [
+          "The install now reaches the npm registry in both runs: an outage fails both at the install, before the tests, and the run says so.",
+          "A security release of Ajv or of one of its four moves the pin in a change of its own; releases before 8.18.0 carry CVE-2025-69873.",
+          "Ajv's named import was run on Node 22.24.0, not yet on the floor (P1): both runs on the change's pull request show it at 22.12.0.",
+          "`JSON.parse` reads `12.0` as `12`, so no test here sees a number written with a fraction (P4)."
+        ],
+        "source": "plan.md, The documents to test against, The validator and continuous integration, S1, S4 and S7",
+        "link": "plan.md#the-documents-to-test-against"
+      },
       "asBuilt": {
         "state": "amended",
         "summary": null,
@@ -3218,161 +4310,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "fdd748c",
           "c6ac0f7"
         ]
-      },
-      "verdict": {
-        "kind": "build",
-        "statements": [
-          {
-            "text": "Each schema has valid, invalid and newer documents under `contract/fixtures/<schema name>/`, each folder with its record.",
-            "ref": "plan.md#the-documents-to-test-against",
-            "excerpt": {
-              "ref": "plan.md#the-documents-to-test-against",
-              "heading": "The documents to test against",
-              "paragraph": "Layout. `contract/fixtures/<schema name>/valid/`, `…/invalid/` and `…/newer/`, for each of the three schemas, and beside each folder its record, `contract/fixtures/<schema name>/valid.json`, `invalid.json` and `newer.json`: a JSON array with one entry per document of the folder. `contract/fixtures/boards/` holds the fixture boards under one address: its `index.json`, a valid `board-index/1` document that lists no board yet, and later each fixture board's data documents under their keys. `contract/fixtures/expected/` is the place for each fixture board's expected `board-elements/1` document, …",
-              "hash": "51d00fbaf085"
-            }
-          },
-          {
-            "text": "An invalid document's record names the schema keyword or the rule it breaks, and the place as a JSON Pointer.",
-            "ref": "plan.md#the-documents-to-test-against",
-            "excerpt": {
-              "ref": "plan.md#the-documents-to-test-against",
-              "heading": "The documents to test against",
-              "paragraph": "Layout. `contract/fixtures/<schema name>/valid/`, `…/invalid/` and `…/newer/`, for each of the three schemas, and beside each folder its record, `contract/fixtures/<schema name>/valid.json`, `invalid.json` and `newer.json`: a JSON array with one entry per document of the folder. `contract/fixtures/boards/` holds the fixture boards under one address: its `index.json`, a valid `board-index/1` document that lists no board yet, and later each fixture board's data documents under their keys. `contract/fixtures/expected/` is the place for each fixture board's expected `board-elements/1` document, …",
-              "hash": "51d00fbaf085"
-            }
-          },
-          {
-            "text": "A newer document is one a later writer of the same major may write, which the schema refuses and every reader accepts.",
-            "ref": "plan.md#the-documents-to-test-against",
-            "excerpt": {
-              "ref": "plan.md#the-documents-to-test-against",
-              "heading": "The documents to test against",
-              "paragraph": "Layout. `contract/fixtures/<schema name>/valid/`, `…/invalid/` and `…/newer/`, for each of the three schemas, and beside each folder its record, `contract/fixtures/<schema name>/valid.json`, `invalid.json` and `newer.json`: a JSON array with one entry per document of the folder. `contract/fixtures/boards/` holds the fixture boards under one address: its `index.json`, a valid `board-index/1` document that lists no board yet, and later each fixture board's data documents under their keys. `contract/fixtures/expected/` is the place for each fixture board's expected `board-elements/1` document, …",
-              "hash": "51d00fbaf085"
-            }
-          },
-          {
-            "text": "Every term of the vocabulary, shared field, placement, action and board kind stands in a valid document.",
-            "ref": "plan.md#the-documents-to-test-against",
-            "excerpt": {
-              "ref": "plan.md#the-documents-to-test-against",
-              "heading": "The documents to test against",
-              "paragraph": "Layout. `contract/fixtures/<schema name>/valid/`, `…/invalid/` and `…/newer/`, for each of the three schemas, and beside each folder its record, `contract/fixtures/<schema name>/valid.json`, `invalid.json` and `newer.json`: a JSON array with one entry per document of the folder. `contract/fixtures/boards/` holds the fixture boards under one address: its `index.json`, a valid `board-index/1` document that lists no board yet, and later each fixture board's data documents under their keys. `contract/fixtures/expected/` is the place for each fixture board's expected `board-elements/1` document, …",
-              "hash": "51d00fbaf085"
-            }
-          },
-          {
-            "text": "Every valid document is written as a writer writes it, `kind` first and no field at its default.",
-            "ref": "plan.md#the-documents-to-test-against",
-            "excerpt": {
-              "ref": "plan.md#the-documents-to-test-against",
-              "heading": "The documents to test against",
-              "paragraph": "Layout. `contract/fixtures/<schema name>/valid/`, `…/invalid/` and `…/newer/`, for each of the three schemas, and beside each folder its record, `contract/fixtures/<schema name>/valid.json`, `invalid.json` and `newer.json`: a JSON array with one entry per document of the folder. `contract/fixtures/boards/` holds the fixture boards under one address: its `index.json`, a valid `board-index/1` document that lists no board yet, and later each fixture board's data documents under their keys. `contract/fixtures/expected/` is the place for each fixture board's expected `board-elements/1` document, …",
-              "hash": "51d00fbaf085"
-            }
-          },
-          {
-            "text": "The fixture boards' index, `contract/fixtures/boards/index.json`, lists no board until the first fixture board arrives.",
-            "ref": "plan.md#the-documents-to-test-against",
-            "excerpt": {
-              "ref": "plan.md#the-documents-to-test-against",
-              "heading": "The documents to test against",
-              "paragraph": "Layout. `contract/fixtures/<schema name>/valid/`, `…/invalid/` and `…/newer/`, for each of the three schemas, and beside each folder its record, `contract/fixtures/<schema name>/valid.json`, `invalid.json` and `newer.json`: a JSON array with one entry per document of the folder. `contract/fixtures/boards/` holds the fixture boards under one address: its `index.json`, a valid `board-index/1` document that lists no board yet, and later each fixture board's data documents under their keys. `contract/fixtures/expected/` is the place for each fixture board's expected `board-elements/1` document, …",
-              "hash": "51d00fbaf085"
-            }
-          },
-          {
-            "text": "The documents are checked with Ajv 8.20.0, pinned exactly as a development dependency and run inside the gating tests.",
-            "ref": "plan.md#the-validator-and-continuous-integration",
-            "excerpt": {
-              "ref": "plan.md#the-validator-and-continuous-integration",
-              "heading": "The validator and continuous integration",
-              "paragraph": "The validator. Ajv 8.20.0, pinned exactly as a development dependency of `dashboards-js`, is the one package a test imports. It is the one JavaScript validator of 2020-12 that refuses a misspelt keyword and reports each error's keyword and place, synchronously and on a stable API (F6). It is installed from the committed lock file with the checker and the Node type definitions, and imported by tests alone, as `import { Ajv2020 } from \"ajv/dist/2020.js\";`: `ajv` is a CommonJS package with no `exports` map, and under `nodenext` only that form type-checks (F4). One instance is built as `new …",
-              "hash": "ad7a1d2c0ad7"
-            }
-          },
-          {
-            "text": "Continuous integration installs from the lock file before the test sets in both runs, under the same two check names.",
-            "ref": "plan.md#the-validator-and-continuous-integration",
-            "excerpt": {
-              "ref": "plan.md#the-validator-and-continuous-integration",
-              "heading": "The validator and continuous integration",
-              "paragraph": "The validator. Ajv 8.20.0, pinned exactly as a development dependency of `dashboards-js`, is the one package a test imports. It is the one JavaScript validator of 2020-12 that refuses a misspelt keyword and reports each error's keyword and place, synchronously and on a stable API (F6). It is installed from the committed lock file with the checker and the Node type definitions, and imported by tests alone, as `import { Ajv2020 } from \"ajv/dist/2020.js\";`: `ajv` is a CommonJS package with no `exports` map, and under `nodenext` only that form type-checks (F4). One instance is built as `new …",
-              "hash": "ad7a1d2c0ad7"
-            }
-          },
-          {
-            "text": "Each case of the tests is seen failing once, by one planted change.",
-            "ref": "plan.md#each-case-seen-failing-once",
-            "excerpt": {
-              "ref": "plan.md#each-case-seen-failing-once",
-              "heading": "Each case seen failing once",
-              "paragraph": "Each change is made by hand in a working copy, seen to fail its case with that case's message, and undone; with every change undone, every case passes. The last column names every other case the same change fails: a change that breaks a schema's compilation fails each case that compiles that schema, by design, the cases of `fixtures.test.js` among them through its `before` hook, and a change to a colour fails each case that reads it. A change to the helper's code is made and undone the same way; it shows that a document of the tree depends on the check it weakens. A change to a file under …",
-              "hash": "72792b608248"
-            }
-          }
-        ],
-        "defense": "One system, the contract, held by tests in another: hand-written documents in four groups, each held to its record by the gating tests of `dashboards-js`, which now need one widely used validator installed before them. The install moves before the test sets in both runs, under the same two check names, and the rules that said the tests run with nothing installed are revised in the same change.",
-        "steps": [
-          {
-            "id": "S1.pin",
-            "what": "Pin Ajv 8.20.0 exactly as a development dependency, installed from a tree with no `node_modules`, the manifest and the lock file together.",
-            "files": [
-              "dashboards-js/package.json",
-              "dashboards-js/package-lock.json"
-            ],
-            "check": "the manifest's case on exact pins passes",
-            "link": "plan.md#the-packages-manifest-and-lock-file"
-          },
-          {
-            "id": "S1.ci",
-            "what": "Move the install before the test sets in both runs, keeping the two check names and the Windows run's type check, and reword the workflow's comments.",
-            "files": [
-              ".github/workflows/ci.yml"
-            ],
-            "check": "both runs on the change's pull request install nine packages and pass",
-            "link": "plan.md#the-workflow"
-          },
-          {
-            "id": "S4.elements-docs",
-            "what": "Write the `board-elements/1` documents, valid, invalid and newer, with their records.",
-            "files": [
-              "contract/fixtures/board-elements/"
-            ],
-            "link": "plan.md#contractfixturesboard-elements"
-          },
-          {
-            "id": "S4.fixtures-test",
-            "what": "Write the documents' test.",
-            "files": [
-              "dashboards-js/test/gating/contract/fixtures.test.js"
-            ],
-            "check": "its nine cases pass; S7: the case is seen failing once on its planted change, and passing again once it is undone",
-            "link": "plan.md#fixturestestjs"
-          },
-          {
-            "id": "S7.clean-copy",
-            "what": "From a clean copy of the tree, install, run every test set and the type check.",
-            "files": [
-              "dashboards-js/"
-            ],
-            "check": "`npm ci`, `npm test`, each `npm run test:<set>` and `npm run typecheck` pass",
-            "link": "plan.md#s7--the-checks"
-          }
-        ],
-        "tests": [
-          "gating — `test/gating/contract/fixtures.test.js`: the records, valid documents, invalid and newer documents as recorded, coverage of the form and of the refusals, the fixture boards' index, the names under `contract/fixtures/`, the writer's form",
-          "gating — the foundation's `package.test.js` and `package-lock.test.js`: the new pin held to one release, the lock file still holding the compiler of every system"
-        ],
-        "risks": [
-          "The install now reaches the npm registry in both runs: an outage fails both at the install, before the tests, and the run says so.",
-          "A security release of Ajv or of one of its four moves the pin in a change of its own; releases before 8.18.0 carry CVE-2025-69873.",
-          "Ajv's named import was run on Node 22.24.0, not yet on the floor (P1): both runs on the change's pull request show it at 22.12.0.",
-          "`JSON.parse` reads `12.0` as `12`, so no test here sees a number written with a fraction (P4)."
-        ],
-        "source": "plan.md, The documents to test against, The validator and continuous integration, S1, S4 and S7",
-        "link": "plan.md#the-documents-to-test-against"
       }
     },
     {
@@ -3409,6 +4346,165 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "research/README.md#2-the-json-form-of-an-element-1"
         }
       ],
+      "verdict": {
+        "kind": "build",
+        "statements": [
+          {
+            "text": "A document names its schema and its major, as `\"schema\": \"<name>/<major>\"`.",
+            "ref": "plan.md#the-rule-for-versions",
+            "excerpt": {
+              "ref": "plan.md#the-rule-for-versions",
+              "heading": "The rule for versions",
+              "paragraph": "A document names its schema, `\"schema\": \"<name>/<major>\"`. The contract has no version line: a schema's major is its version, and each module's release says which majors it reads and writes (§6.1). · A writer writes only what its major's schema states, `kind` first in every element, mark, action and placement, and leaves out every field at its default. · A reader accepts its major and refuses a document of another schema or another major whole. Within its major it ignores a field, a mark, an action or a placement it does not know; takes the default for a tone, a text role, a state, or another …",
+              "hash": "bb9fe1ac9ebb"
+            }
+          },
+          {
+            "text": "A schema's major is its version.",
+            "ref": "plan.md#the-rule-for-versions",
+            "excerpt": {
+              "ref": "plan.md#the-rule-for-versions",
+              "heading": "The rule for versions",
+              "paragraph": "A document names its schema, `\"schema\": \"<name>/<major>\"`. The contract has no version line: a schema's major is its version, and each module's release says which majors it reads and writes (§6.1). · A writer writes only what its major's schema states, `kind` first in every element, mark, action and placement, and leaves out every field at its default. · A reader accepts its major and refuses a document of another schema or another major whole. Within its major it ignores a field, a mark, an action or a placement it does not know; takes the default for a tone, a text role, a state, or another …",
+              "hash": "bb9fe1ac9ebb"
+            }
+          },
+          {
+            "text": "A writer writes only what its major's schema states, `kind` first and every default left out.",
+            "ref": "plan.md#the-rule-for-versions",
+            "excerpt": {
+              "ref": "plan.md#the-rule-for-versions",
+              "heading": "The rule for versions",
+              "paragraph": "A document names its schema, `\"schema\": \"<name>/<major>\"`. The contract has no version line: a schema's major is its version, and each module's release says which majors it reads and writes (§6.1). · A writer writes only what its major's schema states, `kind` first in every element, mark, action and placement, and leaves out every field at its default. · A reader accepts its major and refuses a document of another schema or another major whole. Within its major it ignores a field, a mark, an action or a placement it does not know; takes the default for a tone, a text role, a state, or another …",
+              "hash": "bb9fe1ac9ebb"
+            }
+          },
+          {
+            "text": "A reader accepts its major and refuses a document of another schema or another major whole.",
+            "ref": "plan.md#the-rule-for-versions",
+            "excerpt": {
+              "ref": "plan.md#the-rule-for-versions",
+              "heading": "The rule for versions",
+              "paragraph": "A document names its schema, `\"schema\": \"<name>/<major>\"`. The contract has no version line: a schema's major is its version, and each module's release says which majors it reads and writes (§6.1). · A writer writes only what its major's schema states, `kind` first in every element, mark, action and placement, and leaves out every field at its default. · A reader accepts its major and refuses a document of another schema or another major whole. Within its major it ignores a field, a mark, an action or a placement it does not know; takes the default for a tone, a text role, a state, or another …",
+              "hash": "bb9fe1ac9ebb"
+            }
+          },
+          {
+            "text": "Within its major, a reader ignores a field, a mark, an action or a placement it does not know.",
+            "ref": "plan.md#the-rule-for-versions",
+            "excerpt": {
+              "ref": "plan.md#the-rule-for-versions",
+              "heading": "The rule for versions",
+              "paragraph": "A document names its schema, `\"schema\": \"<name>/<major>\"`. The contract has no version line: a schema's major is its version, and each module's release says which majors it reads and writes (§6.1). · A writer writes only what its major's schema states, `kind` first in every element, mark, action and placement, and leaves out every field at its default. · A reader accepts its major and refuses a document of another schema or another major whole. Within its major it ignores a field, a mark, an action or a placement it does not know; takes the default for a tone, a text role, a state, or another …",
+              "hash": "bb9fe1ac9ebb"
+            }
+          },
+          {
+            "text": "A reader takes the default for a tone, a text role, a state or another named value it does not know.",
+            "ref": "plan.md#the-rule-for-versions",
+            "excerpt": {
+              "ref": "plan.md#the-rule-for-versions",
+              "heading": "The rule for versions",
+              "paragraph": "A document names its schema, `\"schema\": \"<name>/<major>\"`. The contract has no version line: a schema's major is its version, and each module's release says which majors it reads and writes (§6.1). · A writer writes only what its major's schema states, `kind` first in every element, mark, action and placement, and leaves out every field at its default. · A reader accepts its major and refuses a document of another schema or another major whole. Within its major it ignores a field, a mark, an action or a placement it does not know; takes the default for a tone, a text role, a state, or another …",
+              "hash": "bb9fe1ac9ebb"
+            }
+          },
+          {
+            "text": "A reader draws an element of a kind it does not know as the boards' one-line fallback, keeping the rest of the document.",
+            "ref": "plan.md#the-rule-for-versions",
+            "excerpt": {
+              "ref": "plan.md#the-rule-for-versions",
+              "heading": "The rule for versions",
+              "paragraph": "A document names its schema, `\"schema\": \"<name>/<major>\"`. The contract has no version line: a schema's major is its version, and each module's release says which majors it reads and writes (§6.1). · A writer writes only what its major's schema states, `kind` first in every element, mark, action and placement, and leaves out every field at its default. · A reader accepts its major and refuses a document of another schema or another major whole. Within its major it ignores a field, a mark, an action or a placement it does not know; takes the default for a tone, a text role, a state, or another …",
+              "hash": "bb9fe1ac9ebb"
+            }
+          },
+          {
+            "text": "A reader refuses a document that breaks a rule beyond the schema.",
+            "ref": "plan.md#the-rule-for-versions",
+            "excerpt": {
+              "ref": "plan.md#the-rule-for-versions",
+              "heading": "The rule for versions",
+              "paragraph": "A document names its schema, `\"schema\": \"<name>/<major>\"`. The contract has no version line: a schema's major is its version, and each module's release says which majors it reads and writes (§6.1). · A writer writes only what its major's schema states, `kind` first in every element, mark, action and placement, and leaves out every field at its default. · A reader accepts its major and refuses a document of another schema or another major whole. Within its major it ignores a field, a mark, an action or a placement it does not know; takes the default for a tone, a text role, a state, or another …",
+              "hash": "bb9fe1ac9ebb"
+            }
+          },
+          {
+            "text": "Growth within a major is additive.",
+            "ref": "plan.md#the-rule-for-versions",
+            "excerpt": {
+              "ref": "plan.md#the-rule-for-versions",
+              "heading": "The rule for versions",
+              "paragraph": "A document names its schema, `\"schema\": \"<name>/<major>\"`. The contract has no version line: a schema's major is its version, and each module's release says which majors it reads and writes (§6.1). · A writer writes only what its major's schema states, `kind` first in every element, mark, action and placement, and leaves out every field at its default. · A reader accepts its major and refuses a document of another schema or another major whole. Within its major it ignores a field, a mark, an action or a placement it does not know; takes the default for a tone, a text role, a state, or another …",
+              "hash": "bb9fe1ac9ebb"
+            }
+          },
+          {
+            "text": "An incompatible change is a new major, in a new file beside the first.",
+            "ref": "plan.md#the-rule-for-versions",
+            "excerpt": {
+              "ref": "plan.md#the-rule-for-versions",
+              "heading": "The rule for versions",
+              "paragraph": "A document names its schema, `\"schema\": \"<name>/<major>\"`. The contract has no version line: a schema's major is its version, and each module's release says which majors it reads and writes (§6.1). · A writer writes only what its major's schema states, `kind` first in every element, mark, action and placement, and leaves out every field at its default. · A reader accepts its major and refuses a document of another schema or another major whole. Within its major it ignores a field, a mark, an action or a placement it does not know; takes the default for a tone, a text role, a state, or another …",
+              "hash": "bb9fe1ac9ebb"
+            }
+          },
+          {
+            "text": "While the contract is Experimental, an incompatible change is made under the same major, in one commit with both languages' types and the documents.",
+            "ref": "plan.md#the-rule-for-versions",
+            "excerpt": {
+              "ref": "plan.md#the-rule-for-versions",
+              "heading": "The rule for versions",
+              "paragraph": "A document names its schema, `\"schema\": \"<name>/<major>\"`. The contract has no version line: a schema's major is its version, and each module's release says which majors it reads and writes (§6.1). · A writer writes only what its major's schema states, `kind` first in every element, mark, action and placement, and leaves out every field at its default. · A reader accepts its major and refuses a document of another schema or another major whole. Within its major it ignores a field, a mark, an action or a placement it does not know; takes the default for a tone, a text role, a state, or another …",
+              "hash": "bb9fe1ac9ebb"
+            }
+          }
+        ],
+        "defense": "One system, the contract, as a rule in words: the schemas state what a writer writes, and the reader's wider rule, stated in each schema's `description` and in full in `contract/README.md`, is held by the newer and invalid documents that the readers of later units are tested on.",
+        "steps": [
+          {
+            "id": "S2.elements",
+            "what": "State in each schema's `schema` `const` its name and major, and in its `description` the reader's rule in one paragraph.",
+            "files": [
+              "contract/schema/board-elements/1.schema.json",
+              "contract/schema/board-index/1.schema.json",
+              "contract/schema/board-tokens/1.schema.json"
+            ],
+            "check": "`schema.test.js` case 2 passes",
+            "link": "plan.md#the-rule-for-versions"
+          },
+          {
+            "id": "S4.newer-docs",
+            "what": "Write each schema's newer documents, as a later writer of the same major may write them, with the places of what is newer in their record.",
+            "files": [
+              "contract/fixtures/board-elements/",
+              "contract/fixtures/board-index/",
+              "contract/fixtures/board-tokens/"
+            ],
+            "check": "`fixtures.test.js` case 4 passes",
+            "link": "plan.md#the-documents-to-test-against"
+          },
+          {
+            "id": "S6.contract-readme",
+            "what": "State the rule for versions in full in the contract's README.",
+            "files": [
+              "contract/README.md"
+            ],
+            "check": "S7: the commit scan and the word search find nothing, and every link resolves",
+            "link": "plan.md#contractreadmemd"
+          }
+        ],
+        "tests": [
+          "gating — `test/gating/contract/fixtures.test.js`: every newer document refused only where its record says it is newer, and every valid one in the writer's form",
+          "gating — `test/gating/contract/schema.test.js`: each schema names itself"
+        ],
+        "risks": [
+          "While the contract is Experimental an incompatible change is made under `/1`: once the readers of #6 and #15 land, such a commit touches every reader at once, which the newer and invalid groups then hold alike.",
+          "What a reader does with a newer or invalid document is held by no test here: the readers' own tests over these documents hold it."
+        ],
+        "source": "plan.md, The rule for versions, S2, S4 and S6",
+        "link": "plan.md#the-rule-for-versions"
+      },
       "asBuilt": {
         "state": "amended",
         "summary": null,
@@ -3570,165 +4666,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "c6ac0f7",
           "43afbed"
         ]
-      },
-      "verdict": {
-        "kind": "build",
-        "statements": [
-          {
-            "text": "A document names its schema and its major, as `\"schema\": \"<name>/<major>\"`.",
-            "ref": "plan.md#the-rule-for-versions",
-            "excerpt": {
-              "ref": "plan.md#the-rule-for-versions",
-              "heading": "The rule for versions",
-              "paragraph": "A document names its schema, `\"schema\": \"<name>/<major>\"`. The contract has no version line: a schema's major is its version, and each module's release says which majors it reads and writes (§6.1). · A writer writes only what its major's schema states, `kind` first in every element, mark, action and placement, and leaves out every field at its default. · A reader accepts its major and refuses a document of another schema or another major whole. Within its major it ignores a field, a mark, an action or a placement it does not know; takes the default for a tone, a text role, a state, or another …",
-              "hash": "bb9fe1ac9ebb"
-            }
-          },
-          {
-            "text": "A schema's major is its version.",
-            "ref": "plan.md#the-rule-for-versions",
-            "excerpt": {
-              "ref": "plan.md#the-rule-for-versions",
-              "heading": "The rule for versions",
-              "paragraph": "A document names its schema, `\"schema\": \"<name>/<major>\"`. The contract has no version line: a schema's major is its version, and each module's release says which majors it reads and writes (§6.1). · A writer writes only what its major's schema states, `kind` first in every element, mark, action and placement, and leaves out every field at its default. · A reader accepts its major and refuses a document of another schema or another major whole. Within its major it ignores a field, a mark, an action or a placement it does not know; takes the default for a tone, a text role, a state, or another …",
-              "hash": "bb9fe1ac9ebb"
-            }
-          },
-          {
-            "text": "A writer writes only what its major's schema states, `kind` first and every default left out.",
-            "ref": "plan.md#the-rule-for-versions",
-            "excerpt": {
-              "ref": "plan.md#the-rule-for-versions",
-              "heading": "The rule for versions",
-              "paragraph": "A document names its schema, `\"schema\": \"<name>/<major>\"`. The contract has no version line: a schema's major is its version, and each module's release says which majors it reads and writes (§6.1). · A writer writes only what its major's schema states, `kind` first in every element, mark, action and placement, and leaves out every field at its default. · A reader accepts its major and refuses a document of another schema or another major whole. Within its major it ignores a field, a mark, an action or a placement it does not know; takes the default for a tone, a text role, a state, or another …",
-              "hash": "bb9fe1ac9ebb"
-            }
-          },
-          {
-            "text": "A reader accepts its major and refuses a document of another schema or another major whole.",
-            "ref": "plan.md#the-rule-for-versions",
-            "excerpt": {
-              "ref": "plan.md#the-rule-for-versions",
-              "heading": "The rule for versions",
-              "paragraph": "A document names its schema, `\"schema\": \"<name>/<major>\"`. The contract has no version line: a schema's major is its version, and each module's release says which majors it reads and writes (§6.1). · A writer writes only what its major's schema states, `kind` first in every element, mark, action and placement, and leaves out every field at its default. · A reader accepts its major and refuses a document of another schema or another major whole. Within its major it ignores a field, a mark, an action or a placement it does not know; takes the default for a tone, a text role, a state, or another …",
-              "hash": "bb9fe1ac9ebb"
-            }
-          },
-          {
-            "text": "Within its major, a reader ignores a field, a mark, an action or a placement it does not know.",
-            "ref": "plan.md#the-rule-for-versions",
-            "excerpt": {
-              "ref": "plan.md#the-rule-for-versions",
-              "heading": "The rule for versions",
-              "paragraph": "A document names its schema, `\"schema\": \"<name>/<major>\"`. The contract has no version line: a schema's major is its version, and each module's release says which majors it reads and writes (§6.1). · A writer writes only what its major's schema states, `kind` first in every element, mark, action and placement, and leaves out every field at its default. · A reader accepts its major and refuses a document of another schema or another major whole. Within its major it ignores a field, a mark, an action or a placement it does not know; takes the default for a tone, a text role, a state, or another …",
-              "hash": "bb9fe1ac9ebb"
-            }
-          },
-          {
-            "text": "A reader takes the default for a tone, a text role, a state or another named value it does not know.",
-            "ref": "plan.md#the-rule-for-versions",
-            "excerpt": {
-              "ref": "plan.md#the-rule-for-versions",
-              "heading": "The rule for versions",
-              "paragraph": "A document names its schema, `\"schema\": \"<name>/<major>\"`. The contract has no version line: a schema's major is its version, and each module's release says which majors it reads and writes (§6.1). · A writer writes only what its major's schema states, `kind` first in every element, mark, action and placement, and leaves out every field at its default. · A reader accepts its major and refuses a document of another schema or another major whole. Within its major it ignores a field, a mark, an action or a placement it does not know; takes the default for a tone, a text role, a state, or another …",
-              "hash": "bb9fe1ac9ebb"
-            }
-          },
-          {
-            "text": "A reader draws an element of a kind it does not know as the boards' one-line fallback, keeping the rest of the document.",
-            "ref": "plan.md#the-rule-for-versions",
-            "excerpt": {
-              "ref": "plan.md#the-rule-for-versions",
-              "heading": "The rule for versions",
-              "paragraph": "A document names its schema, `\"schema\": \"<name>/<major>\"`. The contract has no version line: a schema's major is its version, and each module's release says which majors it reads and writes (§6.1). · A writer writes only what its major's schema states, `kind` first in every element, mark, action and placement, and leaves out every field at its default. · A reader accepts its major and refuses a document of another schema or another major whole. Within its major it ignores a field, a mark, an action or a placement it does not know; takes the default for a tone, a text role, a state, or another …",
-              "hash": "bb9fe1ac9ebb"
-            }
-          },
-          {
-            "text": "A reader refuses a document that breaks a rule beyond the schema.",
-            "ref": "plan.md#the-rule-for-versions",
-            "excerpt": {
-              "ref": "plan.md#the-rule-for-versions",
-              "heading": "The rule for versions",
-              "paragraph": "A document names its schema, `\"schema\": \"<name>/<major>\"`. The contract has no version line: a schema's major is its version, and each module's release says which majors it reads and writes (§6.1). · A writer writes only what its major's schema states, `kind` first in every element, mark, action and placement, and leaves out every field at its default. · A reader accepts its major and refuses a document of another schema or another major whole. Within its major it ignores a field, a mark, an action or a placement it does not know; takes the default for a tone, a text role, a state, or another …",
-              "hash": "bb9fe1ac9ebb"
-            }
-          },
-          {
-            "text": "Growth within a major is additive.",
-            "ref": "plan.md#the-rule-for-versions",
-            "excerpt": {
-              "ref": "plan.md#the-rule-for-versions",
-              "heading": "The rule for versions",
-              "paragraph": "A document names its schema, `\"schema\": \"<name>/<major>\"`. The contract has no version line: a schema's major is its version, and each module's release says which majors it reads and writes (§6.1). · A writer writes only what its major's schema states, `kind` first in every element, mark, action and placement, and leaves out every field at its default. · A reader accepts its major and refuses a document of another schema or another major whole. Within its major it ignores a field, a mark, an action or a placement it does not know; takes the default for a tone, a text role, a state, or another …",
-              "hash": "bb9fe1ac9ebb"
-            }
-          },
-          {
-            "text": "An incompatible change is a new major, in a new file beside the first.",
-            "ref": "plan.md#the-rule-for-versions",
-            "excerpt": {
-              "ref": "plan.md#the-rule-for-versions",
-              "heading": "The rule for versions",
-              "paragraph": "A document names its schema, `\"schema\": \"<name>/<major>\"`. The contract has no version line: a schema's major is its version, and each module's release says which majors it reads and writes (§6.1). · A writer writes only what its major's schema states, `kind` first in every element, mark, action and placement, and leaves out every field at its default. · A reader accepts its major and refuses a document of another schema or another major whole. Within its major it ignores a field, a mark, an action or a placement it does not know; takes the default for a tone, a text role, a state, or another …",
-              "hash": "bb9fe1ac9ebb"
-            }
-          },
-          {
-            "text": "While the contract is Experimental, an incompatible change is made under the same major, in one commit with both languages' types and the documents.",
-            "ref": "plan.md#the-rule-for-versions",
-            "excerpt": {
-              "ref": "plan.md#the-rule-for-versions",
-              "heading": "The rule for versions",
-              "paragraph": "A document names its schema, `\"schema\": \"<name>/<major>\"`. The contract has no version line: a schema's major is its version, and each module's release says which majors it reads and writes (§6.1). · A writer writes only what its major's schema states, `kind` first in every element, mark, action and placement, and leaves out every field at its default. · A reader accepts its major and refuses a document of another schema or another major whole. Within its major it ignores a field, a mark, an action or a placement it does not know; takes the default for a tone, a text role, a state, or another …",
-              "hash": "bb9fe1ac9ebb"
-            }
-          }
-        ],
-        "defense": "One system, the contract, as a rule in words: the schemas state what a writer writes, and the reader's wider rule, stated in each schema's `description` and in full in `contract/README.md`, is held by the newer and invalid documents that the readers of later units are tested on.",
-        "steps": [
-          {
-            "id": "S2.elements",
-            "what": "State in each schema's `schema` `const` its name and major, and in its `description` the reader's rule in one paragraph.",
-            "files": [
-              "contract/schema/board-elements/1.schema.json",
-              "contract/schema/board-index/1.schema.json",
-              "contract/schema/board-tokens/1.schema.json"
-            ],
-            "check": "`schema.test.js` case 2 passes",
-            "link": "plan.md#the-rule-for-versions"
-          },
-          {
-            "id": "S4.newer-docs",
-            "what": "Write each schema's newer documents, as a later writer of the same major may write them, with the places of what is newer in their record.",
-            "files": [
-              "contract/fixtures/board-elements/",
-              "contract/fixtures/board-index/",
-              "contract/fixtures/board-tokens/"
-            ],
-            "check": "`fixtures.test.js` case 4 passes",
-            "link": "plan.md#the-documents-to-test-against"
-          },
-          {
-            "id": "S6.contract-readme",
-            "what": "State the rule for versions in full in the contract's README.",
-            "files": [
-              "contract/README.md"
-            ],
-            "check": "S7: the commit scan and the word search find nothing, and every link resolves",
-            "link": "plan.md#contractreadmemd"
-          }
-        ],
-        "tests": [
-          "gating — `test/gating/contract/fixtures.test.js`: every newer document refused only where its record says it is newer, and every valid one in the writer's form",
-          "gating — `test/gating/contract/schema.test.js`: each schema names itself"
-        ],
-        "risks": [
-          "While the contract is Experimental an incompatible change is made under `/1`: once the readers of #6 and #15 land, such a commit touches every reader at once, which the newer and invalid groups then hold alike.",
-          "What a reader does with a newer or invalid document is held by no test here: the readers' own tests over these documents hold it."
-        ],
-        "source": "plan.md, The rule for versions, S2, S4 and S6",
-        "link": "plan.md#the-rule-for-versions"
       }
     },
     {
@@ -3757,6 +4694,92 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "../architecture.md#82-the-vocabularies-spartanuidocsnomenclatureuimd-githubpolicynomenclatureboardsmd"
         }
       ],
+      "verdict": {
+        "kind": "build",
+        "statements": [
+          {
+            "text": "Every kind of the contract is a term of SpartanUI's `ui.md`.",
+            "ref": "plan.md#the-kinds-held-to-the-vocabulary",
+            "excerpt": {
+              "ref": "plan.md#the-kinds-held-to-the-vocabulary",
+              "heading": "The kinds held to the vocabulary",
+              "paragraph": "(§8.2)",
+              "hash": "5290f5579698"
+            }
+          },
+          {
+            "text": "Every term of the pinned copy of `ui.md` is a kind of the contract.",
+            "ref": "plan.md#the-kinds-held-to-the-vocabulary",
+            "excerpt": {
+              "ref": "plan.md#the-kinds-held-to-the-vocabulary",
+              "heading": "The kinds held to the vocabulary",
+              "paragraph": "(§8.2)",
+              "hash": "5290f5579698"
+            }
+          },
+          {
+            "text": "The check reads `ui.md` from a SpartanUI checkout beside this one when there is one, and from the pinned copy otherwise.",
+            "ref": "plan.md#the-kinds-held-to-the-vocabulary",
+            "excerpt": {
+              "ref": "plan.md#the-kinds-held-to-the-vocabulary",
+              "heading": "The kinds held to the vocabulary",
+              "paragraph": "(§8.2)",
+              "hash": "5290f5579698"
+            }
+          },
+          {
+            "text": "The pinned copy is `contract/vocabulary/ui.md`, verbatim at a recorded commit, held to its recorded SHA-256.",
+            "ref": "plan.md#the-kinds-held-to-the-vocabulary",
+            "excerpt": {
+              "ref": "plan.md#the-kinds-held-to-the-vocabulary",
+              "heading": "The kinds held to the vocabulary",
+              "paragraph": "(§8.2)",
+              "hash": "5290f5579698"
+            }
+          },
+          {
+            "text": "A kind is added only after its term is in `ui.md`, with the copy refreshed in the same change.",
+            "ref": "plan.md#the-kinds-held-to-the-vocabulary",
+            "excerpt": {
+              "ref": "plan.md#the-kinds-held-to-the-vocabulary",
+              "heading": "The kinds held to the vocabulary",
+              "paragraph": "(§8.2)",
+              "hash": "5290f5579698"
+            }
+          }
+        ],
+        "defense": "One system, the contract, held to a vocabulary in another repository: a gating test reads `ui.md` from a SpartanUI checkout beside this one, else from a verbatim copy pinned by commit and SHA-256, so continuous integration needs no second checkout.",
+        "steps": [
+          {
+            "id": "S5.copy",
+            "what": "Copy SpartanUI's `docs/nomenclature/ui.md` byte for byte at its recorded commit, with a record of where it was copied from and its SHA-256.",
+            "files": [
+              "contract/vocabulary/ui.md",
+              "contract/vocabulary/source.json"
+            ],
+            "check": "the copy's SHA-256 is computed and compared with the recorded one before it is written",
+            "link": "plan.md#contractvocabulary"
+          },
+          {
+            "id": "S5.vocabulary-test",
+            "what": "Write the vocabulary's test.",
+            "files": [
+              "dashboards-js/test/gating/contract/vocabulary.test.js"
+            ],
+            "check": "its three cases pass; S7: the case is seen failing once on its planted change, and passing again once it is undone",
+            "link": "plan.md#vocabularytestjs"
+          }
+        ],
+        "tests": [
+          "gating — `test/gating/contract/vocabulary.test.js`: the pinned copy verbatim, every kind a term of the vocabulary it reads, every term of the copy a kind"
+        ],
+        "risks": [
+          "On a machine with a SpartanUI checkout beside this one, a term removed there fails the check locally while continuous integration, reading the copy, passes; the message names the file read.",
+          "The copy is held to its recorded SHA-256, not to SpartanUI's `ui.md` as it moves; it is refreshed by hand with the change that takes a new term."
+        ],
+        "source": "plan.md, The kinds held to the vocabulary and S5",
+        "link": "plan.md#the-kinds-held-to-the-vocabulary"
+      },
       "asBuilt": {
         "state": "deviated",
         "summary": null,
@@ -3847,92 +4870,6 @@ window.dashboardLive&&window.dashboardLive("plan",
         "commits": [
           "c6ac0f7"
         ]
-      },
-      "verdict": {
-        "kind": "build",
-        "statements": [
-          {
-            "text": "Every kind of the contract is a term of SpartanUI's `ui.md`.",
-            "ref": "plan.md#the-kinds-held-to-the-vocabulary",
-            "excerpt": {
-              "ref": "plan.md#the-kinds-held-to-the-vocabulary",
-              "heading": "The kinds held to the vocabulary",
-              "paragraph": "(§8.2)",
-              "hash": "5290f5579698"
-            }
-          },
-          {
-            "text": "Every term of the pinned copy of `ui.md` is a kind of the contract.",
-            "ref": "plan.md#the-kinds-held-to-the-vocabulary",
-            "excerpt": {
-              "ref": "plan.md#the-kinds-held-to-the-vocabulary",
-              "heading": "The kinds held to the vocabulary",
-              "paragraph": "(§8.2)",
-              "hash": "5290f5579698"
-            }
-          },
-          {
-            "text": "The check reads `ui.md` from a SpartanUI checkout beside this one when there is one, and from the pinned copy otherwise.",
-            "ref": "plan.md#the-kinds-held-to-the-vocabulary",
-            "excerpt": {
-              "ref": "plan.md#the-kinds-held-to-the-vocabulary",
-              "heading": "The kinds held to the vocabulary",
-              "paragraph": "(§8.2)",
-              "hash": "5290f5579698"
-            }
-          },
-          {
-            "text": "The pinned copy is `contract/vocabulary/ui.md`, verbatim at a recorded commit, held to its recorded SHA-256.",
-            "ref": "plan.md#the-kinds-held-to-the-vocabulary",
-            "excerpt": {
-              "ref": "plan.md#the-kinds-held-to-the-vocabulary",
-              "heading": "The kinds held to the vocabulary",
-              "paragraph": "(§8.2)",
-              "hash": "5290f5579698"
-            }
-          },
-          {
-            "text": "A kind is added only after its term is in `ui.md`, with the copy refreshed in the same change.",
-            "ref": "plan.md#the-kinds-held-to-the-vocabulary",
-            "excerpt": {
-              "ref": "plan.md#the-kinds-held-to-the-vocabulary",
-              "heading": "The kinds held to the vocabulary",
-              "paragraph": "(§8.2)",
-              "hash": "5290f5579698"
-            }
-          }
-        ],
-        "defense": "One system, the contract, held to a vocabulary in another repository: a gating test reads `ui.md` from a SpartanUI checkout beside this one, else from a verbatim copy pinned by commit and SHA-256, so continuous integration needs no second checkout.",
-        "steps": [
-          {
-            "id": "S5.copy",
-            "what": "Copy SpartanUI's `docs/nomenclature/ui.md` byte for byte at its recorded commit, with a record of where it was copied from and its SHA-256.",
-            "files": [
-              "contract/vocabulary/ui.md",
-              "contract/vocabulary/source.json"
-            ],
-            "check": "the copy's SHA-256 is computed and compared with the recorded one before it is written",
-            "link": "plan.md#contractvocabulary"
-          },
-          {
-            "id": "S5.vocabulary-test",
-            "what": "Write the vocabulary's test.",
-            "files": [
-              "dashboards-js/test/gating/contract/vocabulary.test.js"
-            ],
-            "check": "its three cases pass; S7: the case is seen failing once on its planted change, and passing again once it is undone",
-            "link": "plan.md#vocabularytestjs"
-          }
-        ],
-        "tests": [
-          "gating — `test/gating/contract/vocabulary.test.js`: the pinned copy verbatim, every kind a term of the vocabulary it reads, every term of the copy a kind"
-        ],
-        "risks": [
-          "On a machine with a SpartanUI checkout beside this one, a term removed there fails the check locally while continuous integration, reading the copy, passes; the message names the file read.",
-          "The copy is held to its recorded SHA-256, not to SpartanUI's `ui.md` as it moves; it is refreshed by hand with the change that takes a new term."
-        ],
-        "source": "plan.md, The kinds held to the vocabulary and S5",
-        "link": "plan.md#the-kinds-held-to-the-vocabulary"
       }
     },
     {
@@ -3961,117 +4898,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "../architecture.md#11-decomposition"
         }
       ],
-      "asBuilt": {
-        "state": "amended",
-        "summary": null,
-        "statements": [
-          {
-            "text": "`contract/README.md` was rewritten for what lands, with its ten sections and the rule for versions in full; two of its sentences say more exactly than the plan what an action carries and which surface the slots were checked against.",
-            "state": "amended",
-            "ref": "final-implementation.md#d2-what-an-actions-values-are-and-which-surface-the-slots-were-checked-against",
-            "excerpt": {
-              "ref": "final-implementation.md#d2-what-an-actions-values-are-and-which-surface-the-slots-were-checked-against",
-              "heading": "D2. What an action's values are, and which surface the slots were checked against",
-              "paragraph": "Departs from: The `board-elements/1` schema: \"An action is one object, at most one per element. Each value is a key or an address in the document, so an action never needs the board's data.\" Also The token sets and the palette, its list of the tones: \"the two surfaces the slots were checked against, `background` and `surface`\". · As built: `contract/README.md`: \"Each value an action carries is written in the document (a key, an address, a file's path or, for `setSwitch`, a position), so an action never needs the board's data.\" The `description` of `board-elements/1`'s `$defs/action` says the …",
-              "hash": "07e5f488fcb2"
-            }
-          },
-          {
-            "text": "The README's status, commands, continuous integration and line on `contract/` describe what lands, in the plan's words.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#acceptance",
-            "excerpt": {
-              "ref": "final-implementation.md#acceptance",
-              "heading": "Acceptance",
-              "paragraph": "The nine items of Requirements, \"Acceptance\":",
-              "hash": "970c83cb7d04"
-            }
-          },
-          {
-            "text": "`CONTRIBUTING.md`'s coding rule lets a test import, of what `npm ci` installs, Ajv alone, by its named import.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#what-was-built",
-            "excerpt": {
-              "ref": "final-implementation.md#what-was-built",
-              "heading": "What was built",
-              "paragraph": "Every file of File-by-file changes, with the fields, values, documents, cases, messages and texts the plan gives, save what Deviations names. `.gitattributes`, `.editorconfig`, `.gitignore`, `tsconfig.json`, the foundation's three gating tests and the design are unchanged.",
-              "hash": "b06c322e934d"
-            }
-          },
-          {
-            "text": "A test of the contract's files sits in `test/<set>/contract/`, at the path of the folder it tests, and shares the helper beside the gating tests.",
-            "state": "amended",
-            "ref": "final-implementation.md#what-was-built",
-            "excerpt": {
-              "ref": "final-implementation.md#what-was-built",
-              "heading": "What was built",
-              "paragraph": "Every file of File-by-file changes, with the fields, values, documents, cases, messages and texts the plan gives, save what Deviations names. `.gitattributes`, `.editorconfig`, `.gitignore`, `tsconfig.json`, the foundation's three gating tests and the design are unchanged.",
-              "hash": "b06c322e934d"
-            }
-          },
-          {
-            "text": "The CHANGELOG gained the unit's entry, the second bullet under `## [Unreleased]` and `### Added`.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#acceptance",
-            "excerpt": {
-              "ref": "final-implementation.md#acceptance",
-              "heading": "Acceptance",
-              "paragraph": "The nine items of Requirements, \"Acceptance\":",
-              "hash": "970c83cb7d04"
-            }
-          },
-          {
-            "text": "The repository foundation's `consequences.md` took a closed mark, a dated note that its first two runs passed and the link to pull request 37, and no other edit.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#what-was-built",
-            "excerpt": {
-              "ref": "final-implementation.md#what-was-built",
-              "heading": "What was built",
-              "paragraph": "Every file of File-by-file changes, with the fields, values, documents, cases, messages and texts the plan gives, save what Deviations names. `.gitattributes`, `.editorconfig`, `.gitignore`, `tsconfig.json`, the foundation's three gating tests and the design are unchanged.",
-              "hash": "b06c322e934d"
-            }
-          },
-          {
-            "text": "Every committed file words around the names the design's section 6 introduces: the commit scan and the word search found none.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#measurements",
-            "excerpt": {
-              "ref": "final-implementation.md#measurements",
-              "heading": "Measurements",
-              "paragraph": "",
-              "hash": "fab143e7166f"
-            }
-          }
-        ],
-        "changes": [
-          {
-            "what": "The Verdict's statement \"A test of the contract's files sits in `test/<set>/contract/`, at the path of the folder it tests.\" now reads: \"A test of the contract's files sits in `test/<set>/contract/`, at the path of the folder it tests, and shares the helper beside the gating tests.\"",
-            "why": "The integration set's case, added after the first review, imports the gating tests' helper.",
-            "when": "Resolution of Quality Review 1",
-            "ref": "e27fcdb"
-          },
-          {
-            "what": "Two sentences of `contract/README.md`: an action's values are a key, an address, a file's path or a position, and the system slots were checked against `surface`.",
-            "why": "The plan's own table of actions holds a path and a boolean, and the slots are held at 3:1 against `surface` alone.",
-            "when": "Document step: reconciling the documentation",
-            "link": "final-implementation.md#d2-what-an-actions-values-are-and-which-surface-the-slots-were-checked-against"
-          }
-        ],
-        "files": [
-          "contract/README.md",
-          "README.md",
-          "CONTRIBUTING.md",
-          "CHANGELOG.md",
-          "docs/plans/1-contract-and-dashboards-js/4-repository-foundation/consequences.md"
-        ],
-        "tests": "No test reads them; the commit scan, the word search and the link check found nothing.",
-        "commits": [
-          "d773a73",
-          "43afbed",
-          "e27fcdb",
-          "a39f82f"
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -4210,6 +5036,117 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md, The README, `contract/README.md` and the CHANGELOG, S1 and S6",
         "link": "plan.md#the-readme-contractreadmemd-and-the-changelog"
+      },
+      "asBuilt": {
+        "state": "amended",
+        "summary": null,
+        "statements": [
+          {
+            "text": "`contract/README.md` was rewritten for what lands, with its ten sections and the rule for versions in full; two of its sentences say more exactly than the plan what an action carries and which surface the slots were checked against.",
+            "state": "amended",
+            "ref": "final-implementation.md#d2-what-an-actions-values-are-and-which-surface-the-slots-were-checked-against",
+            "excerpt": {
+              "ref": "final-implementation.md#d2-what-an-actions-values-are-and-which-surface-the-slots-were-checked-against",
+              "heading": "D2. What an action's values are, and which surface the slots were checked against",
+              "paragraph": "Departs from: The `board-elements/1` schema: \"An action is one object, at most one per element. Each value is a key or an address in the document, so an action never needs the board's data.\" Also The token sets and the palette, its list of the tones: \"the two surfaces the slots were checked against, `background` and `surface`\". · As built: `contract/README.md`: \"Each value an action carries is written in the document (a key, an address, a file's path or, for `setSwitch`, a position), so an action never needs the board's data.\" The `description` of `board-elements/1`'s `$defs/action` says the …",
+              "hash": "07e5f488fcb2"
+            }
+          },
+          {
+            "text": "The README's status, commands, continuous integration and line on `contract/` describe what lands, in the plan's words.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#acceptance",
+            "excerpt": {
+              "ref": "final-implementation.md#acceptance",
+              "heading": "Acceptance",
+              "paragraph": "The nine items of Requirements, \"Acceptance\":",
+              "hash": "970c83cb7d04"
+            }
+          },
+          {
+            "text": "`CONTRIBUTING.md`'s coding rule lets a test import, of what `npm ci` installs, Ajv alone, by its named import.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#what-was-built",
+            "excerpt": {
+              "ref": "final-implementation.md#what-was-built",
+              "heading": "What was built",
+              "paragraph": "Every file of File-by-file changes, with the fields, values, documents, cases, messages and texts the plan gives, save what Deviations names. `.gitattributes`, `.editorconfig`, `.gitignore`, `tsconfig.json`, the foundation's three gating tests and the design are unchanged.",
+              "hash": "b06c322e934d"
+            }
+          },
+          {
+            "text": "A test of the contract's files sits in `test/<set>/contract/`, at the path of the folder it tests, and shares the helper beside the gating tests.",
+            "state": "amended",
+            "ref": "final-implementation.md#what-was-built",
+            "excerpt": {
+              "ref": "final-implementation.md#what-was-built",
+              "heading": "What was built",
+              "paragraph": "Every file of File-by-file changes, with the fields, values, documents, cases, messages and texts the plan gives, save what Deviations names. `.gitattributes`, `.editorconfig`, `.gitignore`, `tsconfig.json`, the foundation's three gating tests and the design are unchanged.",
+              "hash": "b06c322e934d"
+            }
+          },
+          {
+            "text": "The CHANGELOG gained the unit's entry, the second bullet under `## [Unreleased]` and `### Added`.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#acceptance",
+            "excerpt": {
+              "ref": "final-implementation.md#acceptance",
+              "heading": "Acceptance",
+              "paragraph": "The nine items of Requirements, \"Acceptance\":",
+              "hash": "970c83cb7d04"
+            }
+          },
+          {
+            "text": "The repository foundation's `consequences.md` took a closed mark, a dated note that its first two runs passed and the link to pull request 37, and no other edit.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#what-was-built",
+            "excerpt": {
+              "ref": "final-implementation.md#what-was-built",
+              "heading": "What was built",
+              "paragraph": "Every file of File-by-file changes, with the fields, values, documents, cases, messages and texts the plan gives, save what Deviations names. `.gitattributes`, `.editorconfig`, `.gitignore`, `tsconfig.json`, the foundation's three gating tests and the design are unchanged.",
+              "hash": "b06c322e934d"
+            }
+          },
+          {
+            "text": "Every committed file words around the names the design's section 6 introduces: the commit scan and the word search found none.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#measurements",
+            "excerpt": {
+              "ref": "final-implementation.md#measurements",
+              "heading": "Measurements",
+              "paragraph": "",
+              "hash": "fab143e7166f"
+            }
+          }
+        ],
+        "changes": [
+          {
+            "what": "The Verdict's statement \"A test of the contract's files sits in `test/<set>/contract/`, at the path of the folder it tests.\" now reads: \"A test of the contract's files sits in `test/<set>/contract/`, at the path of the folder it tests, and shares the helper beside the gating tests.\"",
+            "why": "The integration set's case, added after the first review, imports the gating tests' helper.",
+            "when": "Resolution of Quality Review 1",
+            "ref": "e27fcdb"
+          },
+          {
+            "what": "Two sentences of `contract/README.md`: an action's values are a key, an address, a file's path or a position, and the system slots were checked against `surface`.",
+            "why": "The plan's own table of actions holds a path and a boolean, and the slots are held at 3:1 against `surface` alone.",
+            "when": "Document step: reconciling the documentation",
+            "link": "final-implementation.md#d2-what-an-actions-values-are-and-which-surface-the-slots-were-checked-against"
+          }
+        ],
+        "files": [
+          "contract/README.md",
+          "README.md",
+          "CONTRIBUTING.md",
+          "CHANGELOG.md",
+          "docs/plans/1-contract-and-dashboards-js/4-repository-foundation/consequences.md"
+        ],
+        "tests": "No test reads them; the commit scan, the word search and the link check found nothing.",
+        "commits": [
+          "d773a73",
+          "43afbed",
+          "e27fcdb",
+          "a39f82f"
+        ]
       }
     }
   ],
@@ -4350,7 +5287,15 @@ window.dashboardLive&&window.dashboardLive("plan",
         "why": "Both were open when the build was reconciled and are settled by later work.",
         "when": "Document step: reconciling the documentation"
       }
-    ]
+    ],
+    "dump": {
+      "computed": {
+        "base": "0b137e8",
+        "merge": "405e6ac",
+        "from": "git"
+      },
+      "dumps": []
+    }
   },
   "tests": {
     "updated": "2026-12-20T21:20:11Z",
@@ -4697,7 +5642,8 @@ window.dashboardLive&&window.dashboardLive("plan",
     "columns": "The Gap and Considered columns come from the systems design of #1, written at the start of this unit's run; the Verdict column and the options the plan adds come from this unit's plan as accepted, and the As built column from its record of the build, `final-implementation.md`, where each change since the plan's acceptance is recorded."
   },
   "issueBoards": {
-    "4": "../4-repository-foundation/dashboard.html"
+    "4": "../4-repository-foundation/dashboard.html",
+    "6": "../6-js-elements/dashboard.html"
   },
   "links": {
     "workBoard": "../../index.html",

@@ -1,0 +1,12 @@
+{
+  "schema": "board-elements/1",
+  "kind": "work-board",
+  "title": "A time in a month that does not exist",
+  "footer": [
+    {
+      "kind": "Text",
+      "key": "updated-at",
+      "time": "2026-13-10T00:00:00Z"
+    }
+  ]
+}

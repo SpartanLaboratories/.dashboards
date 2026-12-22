@@ -30,6 +30,24 @@
     "about": "A header element has no kind."
   },
   {
+    "file": "unknown-kind-no-key.json",
+    "keyword": "discriminator",
+    "at": "/header/0",
+    "about": "A header element of the kind Gauge, which this major does not hold, has no key; a reader reads of an element of a kind it does not know its kind and its key alone, and refuses one whose key is missing."
+  },
+  {
+    "file": "unknown-kind-key-not-string.json",
+    "keyword": "discriminator",
+    "at": "/header/0",
+    "about": "A header element of the kind Gauge, which this major does not hold, has the key 7, a number; a reader reads of an element of a kind it does not know its kind and its key alone, and refuses one whose key is no string."
+  },
+  {
+    "file": "unknown-kind-key-with-space.json",
+    "keyword": "discriminator",
+    "at": "/header/0",
+    "about": "A header element of the kind Gauge, which this major does not hold, has the key header gauge, which holds a space; a reader reads of an element of a kind it does not know its kind and its key alone, and refuses one whose key holds white space."
+  },
+  {
     "file": "card-without-title.json",
     "keyword": "required",
     "at": "/tabs/0/children/0",
@@ -40,6 +58,42 @@
     "keyword": "pattern",
     "at": "/footer/0/time",
     "about": "A Text's time carries milliseconds: 2026-12-20T14:07:00.000Z."
+  },
+  {
+    "file": "stamp-month-13.json",
+    "keyword": "pattern",
+    "at": "/footer/0/time",
+    "about": "A Text's time, 2026-13-10T00:00:00Z, falls in a thirteenth month, which does not exist, so the stamp names no instant and is refused."
+  },
+  {
+    "file": "stamp-day-not-in-month.json",
+    "keyword": "pattern",
+    "at": "/footer/0/time",
+    "about": "A Text's time, 2026-02-30T14:07:00Z, falls on 30 February, a day February does not have, so the stamp names no instant and is refused."
+  },
+  {
+    "file": "stamp-leap-day-of-a-century.json",
+    "keyword": "pattern",
+    "at": "/footer/0/time",
+    "about": "A Text's time, 1900-02-29T00:00:00Z, falls on 29 February of 1900, a century not divisible by 400 and so no leap year, so the stamp names no instant and is refused."
+  },
+  {
+    "file": "stamp-hour-24.json",
+    "keyword": "pattern",
+    "at": "/footer/0/time",
+    "about": "A Text's time, 2026-12-20T24:00:00Z, is at the hour 24, past the last hour of a day, 23, and the stamp does not take it."
+  },
+  {
+    "file": "stamp-minute-60.json",
+    "keyword": "pattern",
+    "at": "/footer/0/time",
+    "about": "A Text's time, 2026-12-20T23:60:00Z, is at the minute 60, past the last minute of an hour, 59, and the stamp does not take it."
+  },
+  {
+    "file": "stamp-second-60.json",
+    "keyword": "pattern",
+    "at": "/footer/0/time",
+    "about": "A Text's time, 2026-12-31T23:59:60Z, is at the second 60, a leap second, which the stamp does not take."
   },
   {
     "file": "negative-value.json",
@@ -90,6 +144,12 @@
     "about": "A StatBar's value is 2.5, a number that is not whole."
   },
   {
+    "file": "tone-not-a-string.json",
+    "keyword": "enum",
+    "at": "/header/0/tone",
+    "about": "A Box's tone is the number 5; a reader takes the default for a tone it does not know, and refuses one that is no string, which is no name."
+  },
+  {
     "file": "tabs-hold-a-card.json",
     "keyword": "const",
     "at": "/tabs/0/kind",
@@ -100,6 +160,18 @@
     "keyword": "const",
     "at": "/legends/0/kind",
     "about": "The board's Legends hold a Card."
+  },
+  {
+    "file": "tabs-hold-an-unknown-kind.json",
+    "keyword": "const",
+    "at": "/tabs/0/kind",
+    "about": "The board's Tabs hold an element of the kind Gauge, which this major does not hold; a list of Tabs that holds another kind is refused."
+  },
+  {
+    "file": "legends-hold-an-unknown-kind.json",
+    "keyword": "const",
+    "at": "/legends/0/kind",
+    "about": "The board's Legends hold an element of the kind Gauge, which this major does not hold; a list of Legends that holds another kind is refused."
   },
   {
     "file": "path-climbs.json",

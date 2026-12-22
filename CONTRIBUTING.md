@@ -41,6 +41,10 @@ their first unit on. Neither starts the other.
   what `npm ci` installs, only the JSON Schema validator, as `import { Ajv2020 } from "ajv/dist/2020.js";` (the default
   import and the path without `.js` fail the type check). So the test sets run after `npm ci`. Code under `src/` and
   `bin/` imports no package.
+- Code under `src/elements/` and `src/kinds/`, and the kinds' code that follows them, is pure: it imports no package and
+  no Node module, only files of `src/`, reads no file and no clock, and reaches nothing under `contract/`;
+  `test/gating/src.test.js` holds it. What the package needs from the contract it holds as its own copies, which gating
+  tests hold to the schema. `package.json`'s `exports` names `./src/index.js` alone.
 - A test file is named `*.test.js` and sits in `test/<set>/`, at the path of the module it tests below `src/`, with one
   test file per module under test. A test of the package's own files sits at the path of the file below the package
   root.

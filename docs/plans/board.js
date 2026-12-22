@@ -3,11 +3,11 @@ window.dashboardLive&&window.dashboardLive("board",
 {
   "schema": "work-board/1",
   "repo": "SpartanLaboratories/.dashboards",
-  "generated": "2026-12-20T22:56:02Z",
-  "asOf": "2026-12-20",
+  "generated": "2026-12-22T19:11:25Z",
+  "asOf": "2026-12-22",
   "tree": {
-    "ref": "feat/issue-5-contract",
-    "sha": "a39f82f"
+    "ref": "feat/issue-6-js-elements",
+    "sha": "0752932"
   },
   "links": {
     "repoBoard": "../dashboards/index.html"
@@ -51,7 +51,7 @@ window.dashboardLive&&window.dashboardLive("board",
       "issue": 1,
       "title": "The contract and dashboards-js: the repository, the contract and module 1 up to its first release",
       "state": "OPEN",
-      "created": null,
+      "created": "2026-12-20",
       "parent": null,
       "waitsOn": [],
       "blocks": [],
@@ -60,9 +60,9 @@ window.dashboardLive&&window.dashboardLive("board",
       "branch": null,
       "system": null,
       "step": "implementation",
-      "detail": "1 of 10 units landed; #5 in progress; #6 up next.",
+      "detail": "2 of 10 units landed; #6 in progress; #7 up next.",
       "since": "2026-12-20T01:34:57Z",
-      "updated": "2026-12-20T14:12:14Z",
+      "updated": "2026-12-20T23:06:42Z",
       "qa": [],
       "qaMax": 3,
       "status": "building",
@@ -70,13 +70,13 @@ window.dashboardLive&&window.dashboardLive("board",
       "landed": null,
       "reconciliation": {
         "state": "partial",
-        "landed": 1,
+        "landed": 2,
         "total": 10
       },
       "active": false,
       "chain": {
         "total": 10,
-        "landed": 1,
+        "landed": 2,
         "dropped": 0,
         "deferred": 0,
         "left": 0,
@@ -84,17 +84,17 @@ window.dashboardLive&&window.dashboardLive("board",
         "done": false,
         "current": [
           {
-            "issue": 5,
-            "slug": "contract",
+            "issue": 6,
+            "slug": "js-elements",
             "step": "document"
           }
         ],
         "next": {
-          "issue": 6,
-          "slug": "js-elements",
+          "issue": 7,
+          "slug": "js-preview",
           "blockedBy": [
             {
-              "issue": 5
+              "issue": 6
             }
           ]
         },
@@ -109,13 +109,13 @@ window.dashboardLive&&window.dashboardLive("board",
             "n": 2,
             "issue": 5,
             "name": "The contract",
-            "state": "current"
+            "state": "done"
           },
           {
             "n": 3,
             "issue": 6,
             "name": "Elements and the board-kind registry, in JavaScript",
-            "state": "todo"
+            "state": "current"
           },
           {
             "n": 4,
@@ -170,12 +170,21 @@ window.dashboardLive&&window.dashboardLive("board",
       "issue": 4,
       "title": "The repository and the JavaScript package",
       "state": "CLOSED",
-      "created": null,
+      "stateReason": "COMPLETED",
+      "created": "2026-12-20",
       "parent": 1,
       "waitsOn": [],
       "blocks": [
         {
+          "issue": 14,
+          "state": "OPEN",
+          "hold": "enables"
+        },
+        {
           "issue": 5,
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-20T23:02:08Z",
           "hold": "enables"
         }
       ],
@@ -446,30 +455,40 @@ window.dashboardLive&&window.dashboardLive("board",
     {
       "issue": 5,
       "title": "The contract",
-      "state": "OPEN",
-      "created": null,
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
+      "created": "2026-12-20",
       "parent": 1,
       "waitsOn": [
         {
           "issue": 4,
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-20T14:07:30Z",
           "build": "clear",
           "locality": "local-repository"
         }
       ],
       "blocks": [
         {
+          "issue": 15,
+          "state": "OPEN",
+          "hold": "enables"
+        },
+        {
           "issue": 6,
-          "hold": "blocks"
+          "state": "OPEN",
+          "hold": "enables"
         }
       ],
       "board": "1-contract-and-dashboards-js/5-contract/dashboard.html",
       "folder": "1-contract-and-dashboards-js/5-contract/",
-      "branch": "feat/issue-5-contract",
+      "branch": null,
       "system": "contract",
-      "step": "document",
-      "detail": "The state boards are being brought up to date at the commit the change was completed in.",
-      "since": "2026-12-20T21:22:48Z",
-      "updated": "2026-12-20T22:45:36Z",
+      "step": "landed",
+      "detail": "The change is merged to main by pull request 38; its two checks passed on Linux and Windows, with the install before the test sets in both.",
+      "since": "2026-12-20T23:02:41Z",
+      "updated": "2026-12-20T23:02:41Z",
       "qa": [
         {
           "pass": 1,
@@ -525,15 +544,20 @@ window.dashboardLive&&window.dashboardLive("board",
         }
       ],
       "qaMax": 3,
-      "status": "building",
+      "status": "landed",
       "fixOf": null,
-      "landed": null,
+      "landed": {
+        "pr": 38,
+        "merge": "405e6ac7a551a2d695305948a09c62cb4cbef61b",
+        "version": null,
+        "date": "2026-12-20"
+      },
       "reconciliation": {
         "state": "as-built",
         "landed": null,
         "total": null
       },
-      "active": true,
+      "active": false,
       "systemName": "the contract",
       "run": {
         "visits": [
@@ -635,10 +659,19 @@ window.dashboardLive&&window.dashboardLive("board",
             "from": "2026-12-20T21:20:11Z",
             "to": "2026-12-20T21:22:48Z",
             "ms": 157000
+          },
+          {
+            "step": "document",
+            "label": "Document",
+            "family": "landing",
+            "shade": 0,
+            "from": "2026-12-20T21:22:48Z",
+            "to": "2026-12-20T23:02:41Z",
+            "ms": 5993000
           }
         ],
-        "activeMs": 24803000,
-        "untimed": 1,
+        "activeMs": 30796000,
+        "untimed": 2,
         "rows": 8,
         "asBuilt": {
           "amended": 6,
@@ -681,7 +714,7 @@ window.dashboardLive&&window.dashboardLive("board",
           }
         ],
         "sized": "2026-12-20T14:12:14Z",
-        "merged": null
+        "merged": "2026-12-20T23:02:03Z"
       },
       "group": "1",
       "order": 2
@@ -690,49 +723,266 @@ window.dashboardLive&&window.dashboardLive("board",
       "issue": 6,
       "title": "Elements and the board-kind registry, in JavaScript",
       "state": "OPEN",
-      "created": null,
+      "created": "2026-12-20",
       "parent": 1,
       "waitsOn": [
         {
           "issue": 5,
-          "build": "blocking",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-20T23:02:08Z",
+          "build": "clear",
           "locality": "local-repository"
         }
       ],
       "blocks": [
         {
-          "issue": 7,
+          "issue": 13,
+          "state": "OPEN",
           "hold": "blocks"
         },
         {
           "issue": 8,
+          "state": "OPEN",
           "hold": "blocks"
         },
         {
-          "issue": 13,
+          "issue": 7,
+          "state": "OPEN",
           "hold": "blocks"
         }
       ],
-      "board": null,
-      "folder": null,
-      "branch": null,
+      "board": "1-contract-and-dashboards-js/6-js-elements/dashboard.html",
+      "folder": "1-contract-and-dashboards-js/6-js-elements/",
+      "branch": "feat/issue-6-js-elements",
       "system": "dashboards-js",
-      "step": null,
-      "detail": "Filed as #6; its run has not started.",
-      "qa": [],
-      "qaMax": null,
-      "status": "next",
-      "landed": null,
-      "reconciliation": null,
-      "active": false,
-      "next": true,
-      "blockedBy": [
+      "step": "document",
+      "detail": "Document: 4 of 6 stages done; State boards current.",
+      "since": "2026-12-22T17:41:52Z",
+      "updated": "2026-12-22T19:00:57Z",
+      "qa": [
         {
-          "issue": 5
+          "pass": 1,
+          "verdict": "changes-requested",
+          "date": "2026-12-22",
+          "at": "2026-12-22T16:55:36Z",
+          "findings": {
+            "test": 10,
+            "code": 4
+          },
+          "severity": {
+            "minor": 8,
+            "other": 6
+          },
+          "route": "remediation",
+          "report": "build/reports/tests/index.html",
+          "reportCopy": "1-contract-and-dashboards-js/6-js-elements/ca070e8d/tests/index.html",
+          "note": "183 tests pass and none fail. Changes requested: the validation can throw while wording a problem and overflows on very wide documents, the constructors and the registry accept sparse lists, and finding problems' places slows quadratically on deep documents; ten test gaps go with them."
+        },
+        {
+          "pass": 2,
+          "verdict": "changes-requested",
+          "date": "2026-12-22",
+          "at": "2026-12-22T17:16:15Z",
+          "findings": {
+            "test": 13,
+            "code": 1
+          },
+          "severity": {
+            "minor": 0,
+            "other": 14
+          },
+          "route": "remediation",
+          "report": "build/reports/tests/index.html",
+          "reportCopy": "1-contract-and-dashboards-js/6-js-elements/949b5d33/tests/index.html",
+          "note": "205 tests pass and none fail, and the four code defects of Quality Review 1 are fixed. Changes requested: a pattern test can still throw on a value of several million characters, and thirteen gaps remain in the tests of refusals and guards."
+        },
+        {
+          "pass": 3,
+          "verdict": "changes-requested",
+          "date": "2026-12-22",
+          "at": "2026-12-22T17:26:29Z",
+          "findings": {
+            "test": 9,
+            "code": 2
+          },
+          "severity": {
+            "minor": 8,
+            "other": 3
+          },
+          "note": "222 tests pass and none fail. Changes requested: a very long string can end the process while its length is counted, and a very long schema name throws the wrong error, both only on inputs of millions of characters or more; nine gaps remain in the tests.",
+          "report": "build/reports/tests/index.html",
+          "reportCopy": "1-contract-and-dashboards-js/6-js-elements/dda89436/tests/index.html"
         }
       ],
+      "qaMax": 3,
+      "status": "building",
+      "fixOf": null,
+      "landed": null,
+      "reconciliation": {
+        "state": "partial",
+        "landed": null,
+        "total": null
+      },
+      "active": true,
       "systemName": "dashboards-js",
-      "run": null,
+      "run": {
+        "visits": [
+          {
+            "step": "interview",
+            "label": "Interview · visit 1",
+            "family": "planning",
+            "shade": 33,
+            "from": "2026-12-20T23:06:42Z",
+            "to": "2026-12-22T04:16:32Z",
+            "ms": 104990000
+          },
+          {
+            "step": "interview",
+            "label": "Interview · visit 2",
+            "family": "planning",
+            "shade": 33,
+            "from": "2026-12-22T14:35:56Z",
+            "to": "2026-12-22T14:38:35Z",
+            "ms": 159000
+          },
+          {
+            "step": "research",
+            "label": "Research",
+            "family": "planning",
+            "shade": 67,
+            "from": "2026-12-22T14:38:35Z",
+            "to": "2026-12-22T15:09:25Z",
+            "ms": 1850000
+          },
+          {
+            "step": "plan",
+            "label": "Plan",
+            "family": "planning",
+            "shade": 100,
+            "from": "2026-12-22T15:09:25Z",
+            "to": "2026-12-22T16:01:07Z",
+            "ms": 3102000
+          },
+          {
+            "step": "branch",
+            "label": "Branch",
+            "family": "build",
+            "shade": 0,
+            "from": "2026-12-22T16:01:07Z",
+            "to": "2026-12-22T16:01:07Z",
+            "ms": 0
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-12-22T16:01:07Z",
+            "to": "2026-12-22T16:45:05Z",
+            "ms": 2638000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 1",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-22T16:45:05Z",
+            "to": "2026-12-22T16:55:36Z",
+            "ms": 631000
+          },
+          {
+            "step": "remediation",
+            "label": "Correction",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-22T16:55:36Z",
+            "to": "2026-12-22T17:06:30Z",
+            "ms": 654000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 2",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-22T17:06:30Z",
+            "to": "2026-12-22T17:16:15Z",
+            "ms": 585000
+          },
+          {
+            "step": "remediation",
+            "label": "Correction of Quality Review 2",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-22T17:16:15Z",
+            "to": "2026-12-22T17:20:39Z",
+            "ms": 264000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 3",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-22T17:20:39Z",
+            "to": "2026-12-22T17:26:29Z",
+            "ms": 350000
+          },
+          {
+            "step": "remediation",
+            "label": "Correction of Quality Review 3",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-22T17:37:10Z",
+            "to": "2026-12-22T17:41:52Z",
+            "ms": 282000
+          }
+        ],
+        "activeMs": 115505000,
+        "untimed": 1,
+        "rows": 13,
+        "asBuilt": {
+          "amended": 3,
+          "as-planned": 6,
+          "deviated": 1,
+          "partially-built": 1,
+          "in-progress": 1,
+          "pending": 1
+        },
+        "qa": [
+          {
+            "pass": 1,
+            "verdict": "changes-requested",
+            "at": "2026-12-22T16:55:36Z",
+            "findings": {
+              "test": 10,
+              "code": 4
+            },
+            "route": "remediation"
+          },
+          {
+            "pass": 2,
+            "verdict": "changes-requested",
+            "at": "2026-12-22T17:16:15Z",
+            "findings": {
+              "test": 13,
+              "code": 1
+            },
+            "route": "remediation"
+          },
+          {
+            "pass": 3,
+            "verdict": "changes-requested",
+            "at": "2026-12-22T17:26:29Z",
+            "findings": {
+              "test": 9,
+              "code": 2
+            },
+            "route": null
+          }
+        ],
+        "sized": "2026-12-20T23:06:42Z",
+        "merged": null
+      },
       "group": "1",
       "order": 3
     },
@@ -740,11 +990,12 @@ window.dashboardLive&&window.dashboardLive("board",
       "issue": 7,
       "title": "The plain HTML preview",
       "state": "OPEN",
-      "created": null,
+      "created": "2026-12-20",
       "parent": 1,
       "waitsOn": [
         {
           "issue": 6,
+          "state": "OPEN",
           "build": "blocking",
           "locality": "local-repository"
         }
@@ -752,6 +1003,7 @@ window.dashboardLive&&window.dashboardLive("board",
       "blocks": [
         {
           "issue": 13,
+          "state": "OPEN",
           "hold": "blocks"
         }
       ],
@@ -763,10 +1015,16 @@ window.dashboardLive&&window.dashboardLive("board",
       "detail": "Filed as #7; its run has not started.",
       "qa": [],
       "qaMax": null,
-      "status": "not-started",
+      "status": "next",
       "landed": null,
       "reconciliation": null,
       "active": false,
+      "next": true,
+      "blockedBy": [
+        {
+          "issue": 6
+        }
+      ],
       "systemName": "dashboards-js",
       "run": null,
       "group": "1",
@@ -776,30 +1034,40 @@ window.dashboardLive&&window.dashboardLive("board",
       "issue": 8,
       "title": "The repository work board's JavaScript definition",
       "state": "OPEN",
-      "created": null,
+      "created": "2026-12-20",
       "parent": 1,
       "waitsOn": [
         {
           "issue": 6,
+          "state": "OPEN",
           "build": "blocking",
           "locality": "local-repository"
         }
       ],
       "blocks": [
         {
-          "issue": 9,
-          "hold": "blocks"
-        },
-        {
-          "issue": 10,
-          "hold": "blocks"
-        },
-        {
-          "issue": 12,
+          "issue": 18,
+          "state": "OPEN",
           "hold": "blocks"
         },
         {
           "issue": 13,
+          "state": "OPEN",
+          "hold": "blocks"
+        },
+        {
+          "issue": 12,
+          "state": "OPEN",
+          "hold": "blocks"
+        },
+        {
+          "issue": 10,
+          "state": "OPEN",
+          "hold": "blocks"
+        },
+        {
+          "issue": 9,
+          "state": "OPEN",
           "hold": "blocks"
         }
       ],
@@ -824,18 +1092,25 @@ window.dashboardLive&&window.dashboardLive("board",
       "issue": 9,
       "title": "The org work board's JavaScript definition",
       "state": "OPEN",
-      "created": null,
+      "created": "2026-12-20",
       "parent": 1,
       "waitsOn": [
         {
           "issue": 8,
+          "state": "OPEN",
           "build": "blocking",
           "locality": "local-repository"
         }
       ],
       "blocks": [
         {
+          "issue": 19,
+          "state": "OPEN",
+          "hold": "blocks"
+        },
+        {
           "issue": 13,
+          "state": "OPEN",
           "hold": "blocks"
         }
       ],
@@ -860,22 +1135,30 @@ window.dashboardLive&&window.dashboardLive("board",
       "issue": 10,
       "title": "The issue and tracking boards in JavaScript: the board itself",
       "state": "OPEN",
-      "created": null,
+      "created": "2026-12-20",
       "parent": 1,
       "waitsOn": [
         {
           "issue": 8,
+          "state": "OPEN",
           "build": "blocking",
           "locality": "local-repository"
         }
       ],
       "blocks": [
         {
-          "issue": 11,
+          "issue": 20,
+          "state": "OPEN",
           "hold": "blocks"
         },
         {
           "issue": 13,
+          "state": "OPEN",
+          "hold": "blocks"
+        },
+        {
+          "issue": 11,
+          "state": "OPEN",
           "hold": "blocks"
         }
       ],
@@ -900,18 +1183,25 @@ window.dashboardLive&&window.dashboardLive("board",
       "issue": 11,
       "title": "The issue and tracking boards in JavaScript: the remaining Tabs",
       "state": "OPEN",
-      "created": null,
+      "created": "2026-12-20",
       "parent": 1,
       "waitsOn": [
         {
           "issue": 10,
+          "state": "OPEN",
           "build": "blocking",
           "locality": "local-repository"
         }
       ],
       "blocks": [
         {
+          "issue": 21,
+          "state": "OPEN",
+          "hold": "blocks"
+        },
+        {
           "issue": 13,
+          "state": "OPEN",
           "hold": "blocks"
         }
       ],
@@ -936,11 +1226,12 @@ window.dashboardLive&&window.dashboardLive("board",
       "issue": 12,
       "title": "The tooling and the built file",
       "state": "OPEN",
-      "created": null,
+      "created": "2026-12-20",
       "parent": 1,
       "waitsOn": [
         {
           "issue": 8,
+          "state": "OPEN",
           "build": "blocking",
           "locality": "local-repository"
         }
@@ -948,6 +1239,7 @@ window.dashboardLive&&window.dashboardLive("board",
       "blocks": [
         {
           "issue": 13,
+          "state": "OPEN",
           "hold": "blocks"
         }
       ],
@@ -972,41 +1264,48 @@ window.dashboardLive&&window.dashboardLive("board",
       "issue": 13,
       "title": "Module 1's first release",
       "state": "OPEN",
-      "created": null,
+      "created": "2026-12-20",
       "parent": 1,
       "waitsOn": [
         {
-          "issue": 6,
-          "build": "blocking",
-          "locality": "local-repository"
-        },
-        {
-          "issue": 7,
-          "build": "blocking",
-          "locality": "local-repository"
-        },
-        {
-          "issue": 8,
-          "build": "blocking",
-          "locality": "local-repository"
-        },
-        {
-          "issue": 9,
-          "build": "blocking",
-          "locality": "local-repository"
-        },
-        {
-          "issue": 10,
+          "issue": 12,
+          "state": "OPEN",
           "build": "blocking",
           "locality": "local-repository"
         },
         {
           "issue": 11,
+          "state": "OPEN",
           "build": "blocking",
           "locality": "local-repository"
         },
         {
-          "issue": 12,
+          "issue": 10,
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-repository"
+        },
+        {
+          "issue": 9,
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-repository"
+        },
+        {
+          "issue": 8,
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-repository"
+        },
+        {
+          "issue": 7,
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-repository"
+        },
+        {
+          "issue": 6,
+          "state": "OPEN",
           "build": "blocking",
           "locality": "local-repository"
         }
@@ -1039,43 +1338,181 @@ window.dashboardLive&&window.dashboardLive("board",
       "items": [
         {
           "issue": 4,
-          "title": "The repository and the JavaScript package"
+          "title": "The repository and the JavaScript package",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED"
         },
         {
           "issue": 5,
-          "title": "The contract"
+          "title": "The contract",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED"
         },
         {
           "issue": 6,
-          "title": null
+          "title": "Elements and the board-kind registry, in JavaScript",
+          "state": "OPEN"
         },
         {
           "issue": 7,
-          "title": null
+          "title": "The plain HTML preview",
+          "state": "OPEN"
         },
         {
           "issue": 8,
-          "title": null
+          "title": "The repository work board's JavaScript definition",
+          "state": "OPEN"
         },
         {
           "issue": 9,
-          "title": null
+          "title": "The org work board's JavaScript definition",
+          "state": "OPEN"
         },
         {
           "issue": 10,
-          "title": null
+          "title": "The issue and tracking boards in JavaScript: the board itself",
+          "state": "OPEN"
         },
         {
           "issue": 11,
-          "title": null
+          "title": "The issue and tracking boards in JavaScript: the remaining Tabs",
+          "state": "OPEN"
         },
         {
           "issue": 12,
-          "title": null
+          "title": "The tooling and the built file",
+          "state": "OPEN"
         },
         {
           "issue": 13,
-          "title": null
+          "title": "Module 1's first release",
+          "state": "OPEN"
+        }
+      ]
+    },
+    {
+      "issue": 2,
+      "title": "The Kotlin library and the Compose applications: modules 2 and 3 up to their first releases",
+      "state": "OPEN",
+      "board": null,
+      "items": [
+        {
+          "issue": 14,
+          "title": "The Gradle build",
+          "state": "OPEN"
+        },
+        {
+          "issue": 15,
+          "title": "The Kotlin element model and palette",
+          "state": "OPEN"
+        },
+        {
+          "issue": 16,
+          "title": "View state and browsing",
+          "state": "OPEN"
+        },
+        {
+          "issue": 17,
+          "title": "Board kinds, the board source and the workspace source",
+          "state": "OPEN"
+        },
+        {
+          "issue": 18,
+          "title": "The repository work board's Kotlin definition",
+          "state": "OPEN"
+        },
+        {
+          "issue": 19,
+          "title": "The org work board's Kotlin definition",
+          "state": "OPEN"
+        },
+        {
+          "issue": 20,
+          "title": "The issue and tracking boards in Kotlin: the board itself",
+          "state": "OPEN"
+        },
+        {
+          "issue": 21,
+          "title": "The issue and tracking boards in Kotlin: the remaining Tabs",
+          "state": "OPEN"
+        },
+        {
+          "issue": 22,
+          "title": "The desktop's boards",
+          "state": "OPEN"
+        },
+        {
+          "issue": 23,
+          "title": "The project site",
+          "state": "OPEN"
+        },
+        {
+          "issue": 24,
+          "title": "The Compose modules and the Theme",
+          "state": "OPEN"
+        },
+        {
+          "issue": 25,
+          "title": "The Board renderer: containers, labels and controls",
+          "state": "OPEN"
+        },
+        {
+          "issue": 26,
+          "title": "The Board renderer: bars and marks",
+          "state": "OPEN"
+        },
+        {
+          "issue": 27,
+          "title": "The Workspace view",
+          "state": "OPEN"
+        },
+        {
+          "issue": 28,
+          "title": "The Compose desktop application",
+          "state": "OPEN"
+        },
+        {
+          "issue": 29,
+          "title": "The Compose web application",
+          "state": "OPEN"
+        },
+        {
+          "issue": 30,
+          "title": "The local server",
+          "state": "OPEN"
+        },
+        {
+          "issue": 31,
+          "title": "Module 2's first release",
+          "state": "OPEN"
+        },
+        {
+          "issue": 32,
+          "title": "Module 3's first release",
+          "state": "OPEN"
+        }
+      ]
+    },
+    {
+      "issue": 3,
+      "title": "The SpartanUI application: module 4 up to its first release",
+      "state": "OPEN",
+      "board": null,
+      "items": [
+        {
+          "issue": 33,
+          "title": "The SpartanUI application: Layout",
+          "state": "OPEN"
+        },
+        {
+          "issue": 34,
+          "title": "The SpartanUI application: the window",
+          "state": "OPEN"
+        },
+        {
+          "issue": 35,
+          "title": "Module 4's first release",
+          "state": "OPEN"
         }
       ]
     }

@@ -1,8 +1,8 @@
 {
   "slug": "dashboards",
   "version": null,
-  "asIs": {"ref": "feat/issue-5-contract", "sha": "a39f82f", "date": "2026-12-20T21:22:33Z"},
-  "lastAmended": {"issue": 5, "title": "The contract", "sha": "a39f82f"},
-  "written": {"sha": "a39f82f1e19563e0b9319c33004c7be03352c155"},
-  "consumers": {"computed": {"sha": "a39f82f", "from": "git and the sibling checkouts"}, "checkedAt": "2026-12-20T22:52:50Z", "scanned": {"read": 5, "noCheckout": 7, "noCheckoutPublic": ["KotlinBottools", "GeneralTools", "MagicBot", "MyGameTools", "MyGameServer", "MyGameClient", "RivenFell"]}, "systems": []}
+  "asIs": {"ref": "feat/issue-6-js-elements", "sha": "0752932", "date": "2026-12-22T17:43:25Z"},
+  "lastAmended": {"issue": 6, "title": "Elements and the board-kind registry, in JavaScript", "sha": "0752932"},
+  "written": {"sha": "0752932b82f226a7b20583d904545e728c59abbd"},
+  "consumers": {"computed": {"sha": "0752932", "from": "git and the sibling checkouts"}, "checkedAt": "2026-12-22T19:10:36Z", "scanned": {"read": 9, "noCheckout": 4, "noCheckoutPublic": ["MagicBot", ".scripts", "MyGameClient", "RivenFell"]}, "systems": []}
 }

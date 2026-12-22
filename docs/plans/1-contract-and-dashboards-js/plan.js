@@ -39,13 +39,29 @@ window.dashboardLive&&window.dashboardLive("plan",
       "status": "built",
       "page": null,
       "board": null
+    },
+    {
+      "slug": "dashboards-js-elements",
+      "name": "Elements",
+      "slot": 1,
+      "top": "dashboards-js",
+      "status": "built",
+      "board": "docs/dashboards/dashboards-js-elements/index.html"
+    },
+    {
+      "slug": "dashboards-js-board-kinds",
+      "name": "Board kinds",
+      "slot": 1,
+      "top": "dashboards-js",
+      "status": "built",
+      "board": "docs/dashboards/dashboards-js-board-kinds/index.html"
     }
   ],
   "wip": {
     "step": "implementation",
     "since": "2026-12-20T01:34:57Z",
-    "updated": "2026-12-20T14:12:14Z",
-    "detail": "1 of 10 units landed; #5 in progress; #6 up next.",
+    "updated": "2026-12-20T23:06:42Z",
+    "detail": "2 of 10 units landed; #6 in progress; #7 up next.",
     "steps": [
       "sizing",
       "interview",
@@ -59,7 +75,7 @@ window.dashboardLive&&window.dashboardLive("plan",
       "landed"
     ],
     "current": [
-      "contract.built"
+      "js-elements.built"
     ],
     "questions": [],
     "research": null,
@@ -70,7 +86,7 @@ window.dashboardLive&&window.dashboardLive("plan",
     "open": [],
     "event": null,
     "history": {},
-    "next": "js-elements",
+    "next": "js-preview",
     "qa": [],
     "qaMax": 3,
     "waitingOn": null,
@@ -136,6 +152,16 @@ window.dashboardLive&&window.dashboardLive("plan",
       "date": "2026-12-20",
       "column": "built",
       "label": "#5 started"
+    },
+    {
+      "date": "2026-12-20",
+      "column": "built",
+      "label": "#5 landed"
+    },
+    {
+      "date": "2026-12-20",
+      "column": "built",
+      "label": "#6 started"
     }
   ],
   "rows": [
@@ -563,1180 +589,7 @@ window.dashboardLive&&window.dashboardLive("plan",
         "board": "5-contract/dashboard.html",
         "dates": {
           "created": "2026-12-20",
-          "landed": null
-        },
-        "live": {
-          "step": "document",
-          "since": "2026-12-20T21:22:48Z",
-          "updated": "2026-12-20T22:58:17Z",
-          "detail": "Document: 6 of 6 stages done; every stage done.",
-          "steps": [
-            "sizing",
-            "interview",
-            "research",
-            "plan",
-            "branch",
-            "implementation",
-            "qa",
-            "remediation",
-            "document",
-            "landing",
-            "merge",
-            "landed"
-          ],
-          "waitingOn": null,
-          "resume": null,
-          "qa": [
-            {
-              "pass": 1,
-              "verdict": "changes-requested",
-              "date": "2026-12-20",
-              "at": "2026-12-20T17:34:39Z",
-              "findings": {
-                "documentation": 0,
-                "test": 6,
-                "code": 1
-              },
-              "severity": {
-                "minor": 0,
-                "other": 7
-              },
-              "route": "re-plan-then-remediation",
-              "note": "Six test findings and one in the code: most single requirements of the three schemas, the patterns and half the branches of the rules beyond them could change with no case failing; the core was held as a short list of banned keywords; with a SpartanUI checkout beside the repository the kinds were never held to the pinned copy; two fields stood in no valid document; and the contract did not say which key a refusal of a key used twice names. The plan was revised first, and the fixes added the requirement lists, a closed list of keywords, an invalid document for each branch, the integration case for the checkout and the order of keys."
-            },
-            {
-              "pass": 2,
-              "verdict": "changes-requested",
-              "date": "2026-12-20",
-              "at": "2026-12-20T19:16:07Z",
-              "findings": {
-                "documentation": 0,
-                "test": 3,
-                "code": 3
-              },
-              "severity": {
-                "minor": 2,
-                "other": 4
-              },
-              "route": "re-plan-then-remediation",
-              "note": "Three test findings and three in the code: the form each field refers to, each default's value and which documents the folders must hold were held by no case; the contract did not say whether the rules reach what an element of a later kind holds; one invalid document's title named the opposite case; and the README's list of what two schemas agree on lacked the board kinds. The plan was revised first, and the fixes added those holds, the list of every folder's files with their SHA-256, the rule for a later kind's element, the title and the README's sentence."
-            },
-            {
-              "pass": 3,
-              "verdict": "changes-requested",
-              "date": "2026-12-20",
-              "at": "2026-12-20T21:20:11Z",
-              "findings": {
-                "documentation": 0,
-                "test": 0,
-                "code": 1
-              },
-              "severity": {
-                "minor": 1,
-                "other": 0
-              },
-              "route": "on-the-spot",
-              "note": "No test finding and one in the code: three rows of the plan's table of invalid documents named a Chip where the documents hold a Button. It was corrected on the spot in the plan; nothing under the contract or the package changed, and 58 cases pass with one skipped by design."
-            }
-          ],
-          "qaMax": 3,
-          "status": "building",
-          "branch": "feat/issue-5-contract",
-          "event": {
-            "name": "document",
-            "at": "2026-12-20T22:58:17Z",
-            "note": "6 of 6 stages done"
-          },
-          "interview": [
-            {
-              "text": "How should the tests check the schemas and the fixtures, given that the tests run today with nothing installed?",
-              "options": [
-                "A widely used validator installed and run inside the test sets",
-                "A widely used validator as a check of its own after the install",
-                "A validator of the schemas own keywords, written in the repository"
-              ],
-              "answer": null,
-              "asked": "2026-12-20T14:39:01Z",
-              "answered": "2026-12-20T14:56:12Z"
-            },
-            {
-              "text": "May the committed text of this work use the names the vocabulary file does not hold yet?",
-              "options": [
-                "Word around them, as the repository foundation did",
-                "Use them now, with a dated note in the design",
-                "Wait until the vocabulary file holds them",
-                "Build with them now and land once the vocabulary file holds them"
-              ],
-              "answer": null,
-              "asked": "2026-12-20T14:39:01Z",
-              "answered": "2026-12-20T14:56:12Z"
-            }
-          ],
-          "plan": {
-            "state": "re-pass",
-            "from": "qa",
-            "pass": 2,
-            "since": "2026-12-20T19:16:07Z"
-          },
-          "stages": [
-            {
-              "id": "S1",
-              "name": "The validator",
-              "state": "done",
-              "rows": [
-                "fixtures",
-                "documents"
-              ],
-              "brief": "Ajv pinned for the tests, installed before the test sets in both runs, and the rules on installs revised",
-              "kind": "work",
-              "steps": [
-                {
-                  "id": "pin",
-                  "name": "Ajv 8.20.0, the manifest and the lock file together",
-                  "state": "done",
-                  "finished": "2026-12-20T16:50:41Z"
-                },
-                {
-                  "id": "ci",
-                  "name": "the install before the test sets in both runs, and the workflow's comments",
-                  "state": "done",
-                  "finished": "2026-12-20T16:50:45Z"
-                },
-                {
-                  "id": "rules",
-                  "name": "the coding rule on tests, the commands and the lines on installs",
-                  "state": "done",
-                  "finished": "2026-12-20T16:50:45Z"
-                }
-              ],
-              "ref": "plan.md#s1--the-validator",
-              "started": "2026-12-20T16:49:04Z",
-              "finished": "2026-12-20T16:50:57Z",
-              "report": "Ajv 8.20.0 is pinned exactly as a development dependency of dashboards-js, with its four packages in the lock file at the versions planned (fast-deep-equal 3.1.3, fast-uri 3.1.9, json-schema-traverse 1.0.0, require-from-string 2.0.2), installed from a tree with no node_modules: nine packages in all. The workflow installs before the test sets in both runs, with no condition on the install or on the test sets, and the type check keeps its condition. CONTRIBUTING.md and the README now say that npm ci comes first. After npm ci, npm test passes on Node 22.24.0 with the fifteen gating cases the tree already had."
-            },
-            {
-              "id": "S2",
-              "name": "The schemas",
-              "state": "done",
-              "rows": [
-                "element-schema",
-                "index-schema",
-                "store-layout",
-                "versions"
-              ],
-              "brief": "The three schemas of the contract, valid 2020-12 that compiles strictly, with the layout's key rule and each field's default",
-              "kind": "work",
-              "steps": [
-                {
-                  "id": "elements",
-                  "name": "board-elements/1",
-                  "state": "done",
-                  "finished": "2026-12-20T16:55:17Z"
-                },
-                {
-                  "id": "index",
-                  "name": "board-index/1 and the key rule",
-                  "state": "done",
-                  "finished": "2026-12-20T16:55:17Z"
-                },
-                {
-                  "id": "tokens-schema",
-                  "name": "board-tokens/1",
-                  "state": "done",
-                  "finished": "2026-12-20T16:55:17Z"
-                },
-                {
-                  "id": "support",
-                  "name": "the tests' helper module",
-                  "state": "done",
-                  "finished": "2026-12-20T16:55:31Z"
-                },
-                {
-                  "id": "schema-test",
-                  "name": "the schemas' test",
-                  "state": "done",
-                  "finished": "2026-12-20T16:56:42Z"
-                }
-              ],
-              "ref": "plan.md#s2--the-schemas",
-              "started": "2026-12-20T16:50:57Z",
-              "finished": "2026-12-20T16:56:42Z",
-              "report": "The three schemas are in contract/schema/: board-elements/1 (31 kinds of element, 7 marks, 7 actions and 4 placements, each union told apart by its kind), board-index/1 with the rule for a data document's key, and board-tokens/1. Each is valid JSON Schema 2020-12 and compiles under Ajv's strict mode; board-elements/1 states its twelve defaults and board-index/1 its one. The tests' helper module and the schemas' test are in dashboards-js/test/gating/contract/: 14 cases pass on Node 22.24.0, the key's rule accepting its 15 keys and refusing its 31, and the type check passes over both files. Three small departures from the plan's letter in the helper module are recorded."
-            },
-            {
-              "id": "S3",
-              "name": "The token sets and the palette",
-              "state": "done",
-              "rows": [
-                "tokens"
-              ],
-              "brief": "The boards' tones, text roles and states as one document, held to the colour coding",
-              "kind": "work",
-              "steps": [
-                {
-                  "id": "tokens",
-                  "name": "contract/tokens/tokens.json",
-                  "state": "done",
-                  "finished": "2026-12-20T16:56:49Z"
-                },
-                {
-                  "id": "tokens-test",
-                  "name": "the tokens' test",
-                  "state": "done",
-                  "finished": "2026-12-20T16:57:45Z"
-                }
-              ],
-              "ref": "plan.md#s3--the-token-sets-and-the-palette",
-              "started": "2026-12-20T16:56:42Z",
-              "finished": "2026-12-20T16:57:45Z",
-              "report": "contract/tokens/tokens.json holds the 43 tones, each with its light and its dark value, the seven text roles and the two states, at the values planned. Its test passes its six cases on Node 22.24.0: the document is valid and holds each name once, the twelve system slots stand at the colour coding's values, none is in a status spectrum, each is at least 3:1 against its theme's surface, the names equal those of board-elements/1 in the same order, and each ramp tone is its share of the plain ink mixed into the surface, a half rounded up."
-            },
-            {
-              "id": "S4",
-              "name": "The documents to test against",
-              "state": "done",
-              "rows": [
-                "fixtures",
-                "versions",
-                "store-layout"
-              ],
-              "brief": "Valid, invalid and newer documents for each schema, and the fixture boards' empty index, each held to its record",
-              "kind": "work",
-              "steps": [
-                {
-                  "id": "elements-docs",
-                  "name": "the board-elements/1 documents and records",
-                  "state": "done",
-                  "finished": "2026-12-20T17:02:02Z"
-                },
-                {
-                  "id": "index-docs",
-                  "name": "the board-index/1 documents and records",
-                  "state": "done",
-                  "finished": "2026-12-20T17:02:02Z"
-                },
-                {
-                  "id": "tokens-docs",
-                  "name": "the board-tokens/1 documents and records",
-                  "state": "done",
-                  "finished": "2026-12-20T17:02:02Z"
-                },
-                {
-                  "id": "boards",
-                  "name": "the fixture boards' index",
-                  "state": "done",
-                  "finished": "2026-12-20T17:02:02Z"
-                },
-                {
-                  "id": "fixtures-test",
-                  "name": "the documents' test",
-                  "state": "done",
-                  "finished": "2026-12-20T17:02:02Z"
-                }
-              ],
-              "ref": "plan.md#s4--the-documents-to-test-against",
-              "started": "2026-12-20T16:57:45Z",
-              "finished": "2026-12-20T17:02:02Z",
-              "report": "contract/fixtures/ holds the documents every module is tested against: for board-elements/1, 5 valid, 19 invalid and 11 newer documents; for board-index/1, 2, 11 and 2; for board-tokens/1, 1, 6 and 2; each folder with its record beside it, and the fixture boards' index, which lists no board yet. Every one of the 38 terms, every shared field, placement, action and board kind stands in a valid document. Each invalid document gives one error of its record's keyword at its record's place, or breaks its one rule beyond the schema; each newer document is refused only where its record says it is newer. The documents' test passes its nine cases on Node 22.24.0, and the type check passes."
-            },
-            {
-              "id": "S5",
-              "name": "The vocabulary check",
-              "state": "done",
-              "rows": [
-                "vocabulary-check"
-              ],
-              "brief": "Every kind of the contract a term of SpartanUI's vocabulary, and every term a kind",
-              "kind": "work",
-              "steps": [
-                {
-                  "id": "copy",
-                  "name": "the pinned copy of ui.md and its record",
-                  "state": "done",
-                  "finished": "2026-12-20T17:02:02Z"
-                },
-                {
-                  "id": "vocabulary-test",
-                  "name": "the vocabulary's tests, in the gating set and the integration set",
-                  "state": "done",
-                  "finished": "2026-12-20T17:02:36Z"
-                }
-              ],
-              "ref": "plan.md#s5--the-vocabulary-check",
-              "started": "2026-12-20T17:02:02Z",
-              "finished": "2026-12-20T17:02:36Z",
-              "report": "contract/vocabulary/ holds a byte-for-byte copy of SpartanUI's docs/nomenclature/ui.md at commit 721762d, with the record of where it was copied from and its SHA-256, which was computed and found equal to the planned one before the copy was written. The vocabulary's test passes its three cases on Node 22.24.0: the copy is verbatim, each of the contract's 38 kinds is a term of the vocabulary, and each of the copy's 38 terms is a kind of the contract. It was run reading the pinned copy and, with SPARTAN_CHECKOUT_SPARTANUI set, reading a SpartanUI checkout. The package's whole run is now 47 cases, all passing."
-            },
-            {
-              "id": "S6",
-              "name": "The documents",
-              "state": "done",
-              "rows": [
-                "documents",
-                "versions"
-              ],
-              "brief": "The contract's README, the README, the contributing guide's path rule, the CHANGELOG and the foundation's first runs recorded",
-              "kind": "work",
-              "steps": [
-                {
-                  "id": "contract-readme",
-                  "name": "contract/README.md",
-                  "state": "done",
-                  "finished": "2026-12-20T17:05:10Z"
-                },
-                {
-                  "id": "readme",
-                  "name": "README.md",
-                  "state": "done",
-                  "finished": "2026-12-20T17:05:10Z"
-                },
-                {
-                  "id": "contributing",
-                  "name": "the path rule in CONTRIBUTING.md",
-                  "state": "done",
-                  "finished": "2026-12-20T17:05:10Z"
-                },
-                {
-                  "id": "changelog",
-                  "name": "CHANGELOG.md",
-                  "state": "done",
-                  "finished": "2026-12-20T17:05:10Z"
-                },
-                {
-                  "id": "foundation",
-                  "name": "the foundation's consequences.md",
-                  "state": "done",
-                  "finished": "2026-12-20T17:05:10Z"
-                }
-              ],
-              "ref": "plan.md#s6--the-documents",
-              "started": "2026-12-20T17:02:36Z",
-              "finished": "2026-12-20T17:05:21Z",
-              "report": "contract/README.md is rewritten for what landed: the folders, the schemas, the rule for versions in full, the form of a board-elements/1 document, the rules beyond the schemas by their ids, the documents under one address with the rule for a key, the token sets, the documents to test against and the vocabulary check with how the copy is refreshed. The README's status and its line on contract/ describe what exists, CONTRIBUTING.md gains the path rule for the contract's tests, and the CHANGELOG has the unit's entry under Unreleased. The repository foundation's record takes its three additions: the closed mark on the follow-up its first runs close, the dated note that its assumptions P2, P4, P5 and P6 held, and the link to pull request 37; no other line of it changed."
-            },
-            {
-              "id": "S7",
-              "name": "The checks",
-              "state": "done",
-              "rows": [],
-              "brief": "From a clean copy the install, the test sets and the type check pass, each case is seen failing once, and the scans and links are clean",
-              "kind": "check",
-              "steps": [
-                {
-                  "id": "clean-copy",
-                  "name": "npm ci, npm test and npm run typecheck from a clean copy",
-                  "state": "done",
-                  "finished": "2026-12-20T17:06:42Z"
-                },
-                {
-                  "id": "failing",
-                  "name": "each case seen failing once",
-                  "state": "done",
-                  "finished": "2026-12-20T17:07:03Z"
-                },
-                {
-                  "id": "scan",
-                  "name": "the commit scan and the word search",
-                  "state": "done",
-                  "finished": "2026-12-20T17:07:38Z"
-                },
-                {
-                  "id": "links",
-                  "name": "every relative and outside link checked",
-                  "state": "done",
-                  "finished": "2026-12-20T17:08:09Z"
-                }
-              ],
-              "ref": "plan.md#s7--the-checks",
-              "started": "2026-12-20T17:05:21Z",
-              "finished": "2026-12-20T17:08:36Z",
-              "report": "From a clean copy of the tree (133 files, no node_modules), on Linux with Node 22.24.0: npm ci installed nine packages from the lock file; npm test passed its 47 cases, the foundation's 15 and the contract's 32; each of the six set scripts passed; the type check exited 0 and lists the five files of test/gating/contract/ among its inputs. Each of the 28 planted changes failed its case, and the other cases the plan names, and every case passed again once it was undone. The commit scan with its four lists found nothing in the unit's files, and the word search found none of the barred names save the one identifier the plan excepts, in the plan alone. Every relative link resolves; the outside links on this repository's pages answered, and those to other hosts could not be requested from the build's machine. Nothing was run on Windows or on Node 22.12.0: those are continuous integration's two runs on the pull request.",
-              "result": "passed"
-            }
-          ],
-          "remediation": {
-            "pass": 3,
-            "route": "on-the-spot",
-            "steps": [
-              {
-                "name": "Correct three rows of the plan's table",
-                "state": "done",
-                "finished": "2026-12-20T21:20:14Z",
-                "report": "The three rows of the plan's table of invalid documents now name a Button, as the documents hold. Nothing else changed. The tests were run again: 59 cases, 58 pass and one is skipped by design, and the type check passes."
-              }
-            ]
-          },
-          "document": {
-            "tasks": [
-              {
-                "id": "documentation-review",
-                "name": "Documentation review",
-                "state": "done",
-                "started": "2026-12-20T21:22:48Z",
-                "finished": "2026-12-20T21:35:59Z",
-                "report": "The documentation check found fourteen places where a comment of the tests' helper, a schema's description or a record's line leaves something out or says it inexactly. They are being corrected; no behaviour changes."
-              },
-              {
-                "id": "reconcile-documentation",
-                "name": "Reconcile the documentation",
-                "state": "done",
-                "started": "2026-12-20T21:35:59Z",
-                "finished": "2026-12-20T22:01:43Z",
-                "report": "The comments of the tests' helper and of the test files, and the descriptions in the three schemas, now say exactly what each function, list and field does; two looks found fourteen places each. No behaviour changed: the tests and the type check still pass, and the schemas differ only in their descriptions. The plan is reconciled with the build next."
-              },
-              {
-                "id": "reconcile-plan",
-                "name": "Reconcile the plan and its consequences",
-                "state": "done",
-                "started": "2026-12-20T22:01:43Z",
-                "finished": "2026-12-20T22:43:20Z",
-                "report": "The record of the build and the consequences are reconciled with the tree: eight of the nine acceptance items are met, and the ninth, the two runs on Linux and Windows, is settled by the pull request. Seven departures from the plan's wording are recorded, each with its reason, and every point the reviews left open is settled as a follow-up or a known gap. The README and the CHANGELOG are checked next."
-              },
-              {
-                "id": "readme-changelog",
-                "name": "README and CHANGELOG",
-                "state": "done",
-                "started": "2026-12-20T22:43:20Z",
-                "finished": "2026-12-20T22:45:34Z",
-                "report": "The README, CONTRIBUTING and the CHANGELOG entry hold against the tree as built and needed no change. The region markers in the three long test files now take the form the organization's rule gives."
-              },
-              {
-                "id": "state-boards",
-                "name": "State boards",
-                "state": "done",
-                "started": "2026-12-20T22:45:36Z",
-                "finished": "2026-12-20T22:58:10Z"
-              },
-              {
-                "id": "document-landing",
-                "name": "Document commit",
-                "state": "done",
-                "started": "2026-12-20T22:58:10Z",
-                "finished": "2026-12-20T22:58:17Z"
-              }
-            ]
-          },
-          "history": {
-            "sizing": [
-              {
-                "since": null,
-                "ended": "2026-12-20T14:12:14Z",
-                "endedBy": "sized",
-                "to": "interview"
-              }
-            ],
-            "interview": [
-              {
-                "since": "2026-12-20T14:12:14Z",
-                "ended": "2026-12-20T14:39:01Z",
-                "endedBy": "halted",
-                "to": "interview",
-                "event": {
-                  "name": "sized",
-                  "at": "2026-12-20T14:12:14Z"
-                },
-                "detail": "Sized; the interview starts.",
-                "interview": [
-                  {
-                    "text": "How should the tests check the schemas and the fixtures, given that the tests run today with nothing installed?",
-                    "options": [
-                      "A widely used validator installed and run inside the test sets",
-                      "A widely used validator as a check of its own after the install",
-                      "A validator of the schemas own keywords, written in the repository"
-                    ],
-                    "answer": null,
-                    "asked": "2026-12-20T14:39:01Z",
-                    "answered": "2026-12-20T14:56:12Z"
-                  },
-                  {
-                    "text": "May the committed text of this work use the names the vocabulary file does not hold yet?",
-                    "options": [
-                      "Word around them, as the repository foundation did",
-                      "Use them now, with a dated note in the design",
-                      "Wait until the vocabulary file holds them",
-                      "Build with them now and land once the vocabulary file holds them"
-                    ],
-                    "answer": null,
-                    "asked": "2026-12-20T14:39:01Z",
-                    "answered": "2026-12-20T14:56:12Z"
-                  }
-                ],
-                "held": true
-              }
-            ],
-            "research": [
-              {
-                "since": "2026-12-20T14:56:12Z",
-                "ended": "2026-12-20T15:36:45Z",
-                "endedBy": "researched",
-                "to": "plan",
-                "event": {
-                  "name": "verification-started",
-                  "at": "2026-12-20T15:08:42Z"
-                },
-                "detail": "Research: verifying 3 findings.",
-                "research": {
-                  "phase": "complete",
-                  "drafted": 3,
-                  "since": {
-                    "planning": "2026-12-20T14:56:14Z",
-                    "research": "2026-12-20T14:56:30Z",
-                    "verification": "2026-12-20T15:08:42Z",
-                    "complete": "2026-12-20T15:36:45Z"
-                  }
-                },
-                "questions": [
-                  {
-                    "question": "schema-dialect-and-validation",
-                    "rows": [
-                      "element-schema",
-                      "index-schema",
-                      "fixtures",
-                      "versions"
-                    ],
-                    "findings": "research/schema-dialect-and-validation.md",
-                    "state": "complete",
-                    "started": "2026-12-20T14:56:30Z",
-                    "returned": "2026-12-20T15:08:35Z"
-                  },
-                  {
-                    "question": "element-json-form",
-                    "rows": [
-                      "element-schema",
-                      "versions"
-                    ],
-                    "findings": "research/element-json-form.md",
-                    "state": "complete",
-                    "started": "2026-12-20T14:56:30Z",
-                    "returned": "2026-12-20T15:08:37Z"
-                  },
-                  {
-                    "question": "index-name-and-keys",
-                    "rows": [
-                      "store-layout",
-                      "index-schema"
-                    ],
-                    "findings": "research/index-name-and-keys.md",
-                    "state": "complete",
-                    "started": "2026-12-20T14:56:30Z",
-                    "returned": "2026-12-20T15:08:38Z"
-                  }
-                ]
-              }
-            ],
-            "plan": [
-              {
-                "since": "2026-12-20T15:36:45Z",
-                "ended": "2026-12-20T16:48:36Z",
-                "endedBy": "plan-accepted",
-                "to": "branch",
-                "event": {
-                  "name": "plan-stage",
-                  "at": "2026-12-20T16:47:50Z"
-                },
-                "detail": "The plan is accepted in seven stages, each field's default stated in the schemas and held by the tests, and the consequences record the seams the contract fixes for the JavaScript and Kotlin units, the follow-ups and the known gaps.",
-                "plan": {
-                  "state": "re-pass",
-                  "from": "parent",
-                  "since": "2026-12-20T15:36:45Z",
-                  "stages": [
-                    {
-                      "id": "re-pass",
-                      "state": "done",
-                      "started": "2026-12-20T15:36:45Z",
-                      "finished": "2026-12-20T15:42:42Z",
-                      "report": "The slice holds against main as the repository foundation was built, and its open points are settled: the schemas in JSON Schema 2020-12 checked by Ajv 8.20.0 in the package's tests, the form of an element, and the index's name and keys."
-                    },
-                    {
-                      "id": "write",
-                      "state": "done",
-                      "started": "2026-12-20T15:42:42Z",
-                      "finished": "2026-12-20T16:07:52Z",
-                      "report": "The draft makes the contract in seven stages: Ajv 8.20.0 pinned and installed before the test sets in both runs of continuous integration, the three schemas, the token document, the documents to test against, the check of the kinds against SpartanUI's vocabulary, the documents with the repository foundation's record of its first runs, and a final check."
-                    },
-                    {
-                      "id": "check",
-                      "state": "done",
-                      "started": "2026-12-20T16:07:52Z",
-                      "finished": "2026-12-20T16:40:04Z",
-                      "report": "The plan is accepted: the contract publishes nothing yet, pins the form of its three schemas, the rules beyond them, the documents to test against and the token document for the JavaScript and Kotlin units that read them, and records what its tests do not hold.",
-                      "result": "accepted"
-                    },
-                    {
-                      "id": "consequences",
-                      "state": "done",
-                      "started": "2026-12-20T16:40:04Z",
-                      "finished": "2026-12-20T16:47:50Z",
-                      "report": "The plan is accepted in seven stages, each field's default stated in the schemas and held by the tests, and the consequences record the seams the contract fixes for the JavaScript and Kotlin units, the follow-ups and the known gaps."
-                    },
-                    {
-                      "id": "report",
-                      "state": "done",
-                      "started": "2026-12-20T16:47:50Z",
-                      "finished": "2026-12-20T16:48:36Z",
-                      "report": "The plan is accepted with no call left open: seven stages, from the validator and continuous integration through the three schemas, the token sets, the documents the tests run against and the vocabulary check, to a final check; what the change leaves behind is recorded."
-                    }
-                  ]
-                }
-              }
-            ],
-            "branch": [
-              {
-                "since": "2026-12-20T16:48:36Z",
-                "ended": "2026-12-20T16:49:04Z",
-                "endedBy": "branch-cut",
-                "to": "implementation",
-                "event": {
-                  "name": "plan-accepted",
-                  "at": "2026-12-20T16:48:36Z"
-                },
-                "detail": "The plan is accepted with no call left open: seven stages, from the validator and continuous integration through the three schemas, the token sets, the documents the tests run against and the vocabulary check, to a final check; what the change leaves behind is recorded.",
-                "branch": "feat/issue-5-contract"
-              }
-            ],
-            "implementation": [
-              {
-                "since": "2026-12-20T16:49:04Z",
-                "ended": "2026-12-20T17:10:44Z",
-                "endedBy": "qa-pass",
-                "to": "qa",
-                "event": {
-                  "name": "implementation-stage",
-                  "at": "2026-12-20T17:08:36Z",
-                  "note": "S7 reported done; Quality Review next"
-                },
-                "detail": "From a clean copy of the tree (133 files, no node_modules), on Linux with Node 22.24.0: npm ci installed nine packages from the lock file; npm test passed its 47 cases, the foundation's 15 and the contract's 32; each of the six set scripts passed; the type check exited 0 and lists the five files of test/gating/contract/ among its inputs. Each of the 28 planted changes failed its case, and the other cases the plan names, and every case passed again once it was undone. The commit scan with its four lists found nothing in the unit's files, and the word search found none of the barred names save the one identifier the plan excepts, in the plan alone. Every relative link resolves; the outside links on this repository's pages answered, and those to other hosts could not be requested from the build's machine. Nothing was run on Windows or on Node 22.12.0: those are continuous integration's two runs on the pull request.",
-                "stages": [
-                  {
-                    "id": "S1",
-                    "name": "The validator",
-                    "state": "done",
-                    "rows": [
-                      "fixtures",
-                      "documents"
-                    ],
-                    "brief": "Ajv pinned for the tests, installed before the test sets in both runs, and the rules on installs revised",
-                    "kind": "work",
-                    "steps": [
-                      {
-                        "id": "pin",
-                        "name": "Ajv 8.20.0, the manifest and the lock file together",
-                        "state": "done",
-                        "finished": "2026-12-20T16:50:41Z"
-                      },
-                      {
-                        "id": "ci",
-                        "name": "the install before the test sets in both runs, and the workflow's comments",
-                        "state": "done",
-                        "finished": "2026-12-20T16:50:45Z"
-                      },
-                      {
-                        "id": "rules",
-                        "name": "the coding rule on tests, the commands and the lines on installs",
-                        "state": "done",
-                        "finished": "2026-12-20T16:50:45Z"
-                      }
-                    ],
-                    "ref": "plan.md#s1--the-validator",
-                    "started": "2026-12-20T16:49:04Z",
-                    "finished": "2026-12-20T16:50:57Z",
-                    "report": "Ajv 8.20.0 is pinned exactly as a development dependency of dashboards-js, with its four packages in the lock file at the versions planned (fast-deep-equal 3.1.3, fast-uri 3.1.9, json-schema-traverse 1.0.0, require-from-string 2.0.2), installed from a tree with no node_modules: nine packages in all. The workflow installs before the test sets in both runs, with no condition on the install or on the test sets, and the type check keeps its condition. CONTRIBUTING.md and the README now say that npm ci comes first. After npm ci, npm test passes on Node 22.24.0 with the fifteen gating cases the tree already had."
-                  },
-                  {
-                    "id": "S2",
-                    "name": "The schemas",
-                    "state": "done",
-                    "rows": [
-                      "element-schema",
-                      "index-schema",
-                      "store-layout",
-                      "versions"
-                    ],
-                    "brief": "The three schemas of the contract, valid 2020-12 that compiles strictly, with the layout's key rule and each field's default",
-                    "kind": "work",
-                    "steps": [
-                      {
-                        "id": "elements",
-                        "name": "board-elements/1",
-                        "state": "done",
-                        "finished": "2026-12-20T16:55:17Z"
-                      },
-                      {
-                        "id": "index",
-                        "name": "board-index/1 and the key rule",
-                        "state": "done",
-                        "finished": "2026-12-20T16:55:17Z"
-                      },
-                      {
-                        "id": "tokens-schema",
-                        "name": "board-tokens/1",
-                        "state": "done",
-                        "finished": "2026-12-20T16:55:17Z"
-                      },
-                      {
-                        "id": "support",
-                        "name": "the tests' helper module",
-                        "state": "done",
-                        "finished": "2026-12-20T16:55:31Z"
-                      },
-                      {
-                        "id": "schema-test",
-                        "name": "the schemas' test",
-                        "state": "done",
-                        "finished": "2026-12-20T16:56:42Z"
-                      }
-                    ],
-                    "ref": "plan.md#s2--the-schemas",
-                    "started": "2026-12-20T16:50:57Z",
-                    "finished": "2026-12-20T16:56:42Z",
-                    "report": "The three schemas are in contract/schema/: board-elements/1 (31 kinds of element, 7 marks, 7 actions and 4 placements, each union told apart by its kind), board-index/1 with the rule for a data document's key, and board-tokens/1. Each is valid JSON Schema 2020-12 and compiles under Ajv's strict mode; board-elements/1 states its twelve defaults and board-index/1 its one. The tests' helper module and the schemas' test are in dashboards-js/test/gating/contract/: 14 cases pass on Node 22.24.0, the key's rule accepting its 15 keys and refusing its 31, and the type check passes over both files. Three small departures from the plan's letter in the helper module are recorded."
-                  },
-                  {
-                    "id": "S3",
-                    "name": "The token sets and the palette",
-                    "state": "done",
-                    "rows": [
-                      "tokens"
-                    ],
-                    "brief": "The boards' tones, text roles and states as one document, held to the colour coding",
-                    "kind": "work",
-                    "steps": [
-                      {
-                        "id": "tokens",
-                        "name": "contract/tokens/tokens.json",
-                        "state": "done",
-                        "finished": "2026-12-20T16:56:49Z"
-                      },
-                      {
-                        "id": "tokens-test",
-                        "name": "the tokens' test",
-                        "state": "done",
-                        "finished": "2026-12-20T16:57:45Z"
-                      }
-                    ],
-                    "ref": "plan.md#s3--the-token-sets-and-the-palette",
-                    "started": "2026-12-20T16:56:42Z",
-                    "finished": "2026-12-20T16:57:45Z",
-                    "report": "contract/tokens/tokens.json holds the 43 tones, each with its light and its dark value, the seven text roles and the two states, at the values planned. Its test passes its six cases on Node 22.24.0: the document is valid and holds each name once, the twelve system slots stand at the colour coding's values, none is in a status spectrum, each is at least 3:1 against its theme's surface, the names equal those of board-elements/1 in the same order, and each ramp tone is its share of the plain ink mixed into the surface, a half rounded up."
-                  },
-                  {
-                    "id": "S4",
-                    "name": "The documents to test against",
-                    "state": "done",
-                    "rows": [
-                      "fixtures",
-                      "versions",
-                      "store-layout"
-                    ],
-                    "brief": "Valid, invalid and newer documents for each schema, and the fixture boards' empty index, each held to its record",
-                    "kind": "work",
-                    "steps": [
-                      {
-                        "id": "elements-docs",
-                        "name": "the board-elements/1 documents and records",
-                        "state": "done",
-                        "finished": "2026-12-20T17:02:02Z"
-                      },
-                      {
-                        "id": "index-docs",
-                        "name": "the board-index/1 documents and records",
-                        "state": "done",
-                        "finished": "2026-12-20T17:02:02Z"
-                      },
-                      {
-                        "id": "tokens-docs",
-                        "name": "the board-tokens/1 documents and records",
-                        "state": "done",
-                        "finished": "2026-12-20T17:02:02Z"
-                      },
-                      {
-                        "id": "boards",
-                        "name": "the fixture boards' index",
-                        "state": "done",
-                        "finished": "2026-12-20T17:02:02Z"
-                      },
-                      {
-                        "id": "fixtures-test",
-                        "name": "the documents' test",
-                        "state": "done",
-                        "finished": "2026-12-20T17:02:02Z"
-                      }
-                    ],
-                    "ref": "plan.md#s4--the-documents-to-test-against",
-                    "started": "2026-12-20T16:57:45Z",
-                    "finished": "2026-12-20T17:02:02Z",
-                    "report": "contract/fixtures/ holds the documents every module is tested against: for board-elements/1, 5 valid, 19 invalid and 11 newer documents; for board-index/1, 2, 11 and 2; for board-tokens/1, 1, 6 and 2; each folder with its record beside it, and the fixture boards' index, which lists no board yet. Every one of the 38 terms, every shared field, placement, action and board kind stands in a valid document. Each invalid document gives one error of its record's keyword at its record's place, or breaks its one rule beyond the schema; each newer document is refused only where its record says it is newer. The documents' test passes its nine cases on Node 22.24.0, and the type check passes."
-                  },
-                  {
-                    "id": "S5",
-                    "name": "The vocabulary check",
-                    "state": "done",
-                    "rows": [
-                      "vocabulary-check"
-                    ],
-                    "brief": "Every kind of the contract a term of SpartanUI's vocabulary, and every term a kind",
-                    "kind": "work",
-                    "steps": [
-                      {
-                        "id": "copy",
-                        "name": "the pinned copy of ui.md and its record",
-                        "state": "done",
-                        "finished": "2026-12-20T17:02:02Z"
-                      },
-                      {
-                        "id": "vocabulary-test",
-                        "name": "the vocabulary's test",
-                        "state": "done",
-                        "finished": "2026-12-20T17:02:36Z"
-                      }
-                    ],
-                    "ref": "plan.md#s5--the-vocabulary-check",
-                    "started": "2026-12-20T17:02:02Z",
-                    "finished": "2026-12-20T17:02:36Z",
-                    "report": "contract/vocabulary/ holds a byte-for-byte copy of SpartanUI's docs/nomenclature/ui.md at commit 721762d, with the record of where it was copied from and its SHA-256, which was computed and found equal to the planned one before the copy was written. The vocabulary's test passes its three cases on Node 22.24.0: the copy is verbatim, each of the contract's 38 kinds is a term of the vocabulary, and each of the copy's 38 terms is a kind of the contract. It was run reading the pinned copy and, with SPARTAN_CHECKOUT_SPARTANUI set, reading a SpartanUI checkout. The package's whole run is now 47 cases, all passing."
-                  },
-                  {
-                    "id": "S6",
-                    "name": "The documents",
-                    "state": "done",
-                    "rows": [
-                      "documents",
-                      "versions"
-                    ],
-                    "brief": "The contract's README, the README, the contributing guide's path rule, the CHANGELOG and the foundation's first runs recorded",
-                    "kind": "work",
-                    "steps": [
-                      {
-                        "id": "contract-readme",
-                        "name": "contract/README.md",
-                        "state": "done",
-                        "finished": "2026-12-20T17:05:10Z"
-                      },
-                      {
-                        "id": "readme",
-                        "name": "README.md",
-                        "state": "done",
-                        "finished": "2026-12-20T17:05:10Z"
-                      },
-                      {
-                        "id": "contributing",
-                        "name": "the path rule in CONTRIBUTING.md",
-                        "state": "done",
-                        "finished": "2026-12-20T17:05:10Z"
-                      },
-                      {
-                        "id": "changelog",
-                        "name": "CHANGELOG.md",
-                        "state": "done",
-                        "finished": "2026-12-20T17:05:10Z"
-                      },
-                      {
-                        "id": "foundation",
-                        "name": "the foundation's consequences.md",
-                        "state": "done",
-                        "finished": "2026-12-20T17:05:10Z"
-                      }
-                    ],
-                    "ref": "plan.md#s6--the-documents",
-                    "started": "2026-12-20T17:02:36Z",
-                    "finished": "2026-12-20T17:05:21Z",
-                    "report": "contract/README.md is rewritten for what landed: the folders, the schemas, the rule for versions in full, the form of a board-elements/1 document, the rules beyond the schemas by their ids, the documents under one address with the rule for a key, the token sets, the documents to test against and the vocabulary check with how the copy is refreshed. The README's status and its line on contract/ describe what exists, CONTRIBUTING.md gains the path rule for the contract's tests, and the CHANGELOG has the unit's entry under Unreleased. The repository foundation's record takes its three additions: the closed mark on the follow-up its first runs close, the dated note that its assumptions P2, P4, P5 and P6 held, and the link to pull request 37; no other line of it changed."
-                  },
-                  {
-                    "id": "S7",
-                    "name": "The checks",
-                    "state": "done",
-                    "rows": [],
-                    "brief": "From a clean copy the install, the test sets and the type check pass, each case is seen failing once, and the scans and links are clean",
-                    "kind": "check",
-                    "steps": [
-                      {
-                        "id": "clean-copy",
-                        "name": "npm ci, npm test and npm run typecheck from a clean copy",
-                        "state": "done",
-                        "finished": "2026-12-20T17:06:42Z"
-                      },
-                      {
-                        "id": "failing",
-                        "name": "each case seen failing once",
-                        "state": "done",
-                        "finished": "2026-12-20T17:07:03Z"
-                      },
-                      {
-                        "id": "scan",
-                        "name": "the commit scan and the word search",
-                        "state": "done",
-                        "finished": "2026-12-20T17:07:38Z"
-                      },
-                      {
-                        "id": "links",
-                        "name": "every link resolves",
-                        "state": "done",
-                        "finished": "2026-12-20T17:08:09Z"
-                      }
-                    ],
-                    "ref": "plan.md#s7--the-checks",
-                    "started": "2026-12-20T17:05:21Z",
-                    "finished": "2026-12-20T17:08:36Z",
-                    "report": "From a clean copy of the tree (133 files, no node_modules), on Linux with Node 22.24.0: npm ci installed nine packages from the lock file; npm test passed its 47 cases, the foundation's 15 and the contract's 32; each of the six set scripts passed; the type check exited 0 and lists the five files of test/gating/contract/ among its inputs. Each of the 28 planted changes failed its case, and the other cases the plan names, and every case passed again once it was undone. The commit scan with its four lists found nothing in the unit's files, and the word search found none of the barred names save the one identifier the plan excepts, in the plan alone. Every relative link resolves; the outside links on this repository's pages answered, and those to other hosts could not be requested from the build's machine. Nothing was run on Windows or on Node 22.12.0: those are continuous integration's two runs on the pull request.",
-                    "result": "passed"
-                  }
-                ]
-              }
-            ],
-            "qa": [
-              {
-                "since": "2026-12-20T17:10:44Z",
-                "ended": "2026-12-20T17:34:39Z",
-                "endedBy": "qa-pass",
-                "to": "remediation",
-                "event": {
-                  "name": "qa-pass",
-                  "at": "2026-12-20T17:10:44Z",
-                  "note": "Quality Review 1: running"
-                },
-                "detail": "Quality Review 1 running.",
-                "qa": [
-                  {
-                    "pass": 1,
-                    "verdict": "changes-requested",
-                    "date": "2026-12-20",
-                    "at": "2026-12-20T17:34:39Z",
-                    "findings": {
-                      "documentation": 0,
-                      "test": 6,
-                      "code": 1
-                    },
-                    "severity": {
-                      "minor": 0,
-                      "other": 7
-                    },
-                    "route": "re-plan-then-remediation",
-                    "note": "Six test findings and one in the code: most single requirements of the three schemas, the patterns and half the branches of the rules beyond them could change with no case failing; the core was held as a short list of banned keywords; with a SpartanUI checkout beside the repository the kinds were never held to the pinned copy; two fields stood in no valid document; and the contract did not say which key a refusal of a key used twice names. The plan was revised first, and the fixes added the requirement lists, a closed list of keywords, an invalid document for each branch, the integration case for the checkout and the order of keys."
-                  }
-                ]
-              },
-              {
-                "since": "2026-12-20T18:48:28Z",
-                "ended": "2026-12-20T19:16:07Z",
-                "endedBy": "qa-pass",
-                "to": "remediation",
-                "event": {
-                  "name": "qa-pass",
-                  "at": "2026-12-20T18:48:28Z",
-                  "note": "Quality Review 2: running"
-                },
-                "detail": "Quality Review 2 running.",
-                "qa": [
-                  {
-                    "pass": 2,
-                    "verdict": "changes-requested",
-                    "date": "2026-12-20",
-                    "at": "2026-12-20T19:16:07Z",
-                    "findings": {
-                      "documentation": 0,
-                      "test": 3,
-                      "code": 3
-                    },
-                    "severity": {
-                      "minor": 2,
-                      "other": 4
-                    },
-                    "route": "re-plan-then-remediation",
-                    "note": "Three test findings and three in the code: the form each field refers to, each default's value and which documents the folders must hold were held by no case; the contract did not say whether the rules reach what an element of a later kind holds; one invalid document's title named the opposite case; and the README's list of what two schemas agree on lacked the board kinds. The plan was revised first, and the fixes added those holds, the list of every folder's files with their SHA-256, the rule for a later kind's element, the title and the README's sentence."
-                  }
-                ]
-              },
-              {
-                "since": "2026-12-20T20:38:43Z",
-                "ended": "2026-12-20T21:20:11Z",
-                "endedBy": "qa-pass",
-                "to": "remediation",
-                "event": {
-                  "name": "qa-pass",
-                  "at": "2026-12-20T20:38:43Z",
-                  "note": "Quality Review 3: running"
-                },
-                "detail": "Quality Review 3 running.",
-                "qa": [
-                  {
-                    "pass": 3,
-                    "verdict": "changes-requested",
-                    "date": "2026-12-20",
-                    "at": "2026-12-20T21:20:11Z",
-                    "findings": {
-                      "documentation": 0,
-                      "test": 0,
-                      "code": 1
-                    },
-                    "severity": {
-                      "minor": 1,
-                      "other": 0
-                    },
-                    "route": "on-the-spot",
-                    "note": "No test finding and one in the code: three rows of the plan's table of invalid documents named a Chip where the documents hold a Button. It was corrected on the spot in the plan; nothing under the contract or the package changed, and 58 cases pass with one skipped by design."
-                  }
-                ]
-              }
-            ],
-            "remediation": [
-              {
-                "since": "2026-12-20T17:34:39Z",
-                "ended": "2026-12-20T18:48:28Z",
-                "endedBy": "qa-pass",
-                "to": "qa",
-                "event": {
-                  "name": "implementation-stage",
-                  "at": "2026-12-20T18:48:25Z",
-                  "note": "2 of 2 stages done"
-                },
-                "detail": "The twelve fixes are built. The tests now run 57 cases: 56 pass and one, the check against a sibling vocabulary checkout, is skipped where none stands and passes where one does. The type check passes, and each of the 45 planted changes failed the cases the plan names.",
-                "remediation": {
-                  "pass": 1,
-                  "route": "re-plan-then-remediation",
-                  "steps": [
-                    {
-                      "name": "Revise the plan for the review's findings",
-                      "state": "done",
-                      "started": "2026-12-20T17:35:11Z",
-                      "finished": "2026-12-20T18:33:27Z",
-                      "report": "The plan now takes all seven findings of the first review: each schema's requirements and patterns are held place by place, every branch of each rule has an invalid document, the schemas keep to a closed list of keywords, the kinds are always checked against the pinned vocabulary copy, and the contract states the order in which keys are counted."
-                    },
-                    {
-                      "name": "Build the fixes",
-                      "state": "done",
-                      "started": "2026-12-20T18:33:27Z",
-                      "finished": "2026-12-20T18:48:25Z",
-                      "report": "The twelve fixes are built. The tests now run 57 cases: 56 pass and one, the check against a sibling vocabulary checkout, is skipped where none stands and passes where one does. The type check passes, and each of the 45 planted changes failed the cases the plan names."
-                    }
-                  ]
-                },
-                "qa": [
-                  {
-                    "pass": 1,
-                    "verdict": "changes-requested",
-                    "date": "2026-12-20",
-                    "at": "2026-12-20T17:34:39Z",
-                    "findings": {
-                      "documentation": 0,
-                      "test": 6,
-                      "code": 1
-                    },
-                    "severity": {
-                      "minor": 0,
-                      "other": 7
-                    },
-                    "route": "re-plan-then-remediation",
-                    "note": "Six test findings and one in the code: most single requirements of the three schemas, the patterns and half the branches of the rules beyond them could change with no case failing; the core was held as a short list of banned keywords; with a SpartanUI checkout beside the repository the kinds were never held to the pinned copy; two fields stood in no valid document; and the contract did not say which key a refusal of a key used twice names. The plan was revised first, and the fixes added the requirement lists, a closed list of keywords, an invalid document for each branch, the integration case for the checkout and the order of keys."
-                  }
-                ]
-              },
-              {
-                "since": "2026-12-20T19:16:07Z",
-                "ended": "2026-12-20T20:38:43Z",
-                "endedBy": "qa-pass",
-                "to": "qa",
-                "event": {
-                  "name": "implementation-stage",
-                  "at": "2026-12-20T20:38:41Z",
-                  "note": "2 of 2 stages done"
-                },
-                "detail": "The ten fixes are built. The tests now run 59 cases: 58 pass and one, the check against a sibling vocabulary checkout, is skipped where none stands and passes where one does. The type check passes, in the tree and in a clean copy installed from the lock file. Each of the 73 planted changes failed the cases the plan names, and the build no longer departs from the plan.",
-                "remediation": {
-                  "pass": 2,
-                  "route": "re-plan-then-remediation",
-                  "steps": [
-                    {
-                      "name": "Revise the plan for the second review's findings",
-                      "state": "done",
-                      "started": "2026-12-20T19:16:10Z",
-                      "finished": "2026-12-20T20:29:17Z",
-                      "report": "The plan now takes the second review's six findings: the tests hold each field's form and each default's value by its place, a list holds every recorded document, and the contract states that a reader reads an element of a kind it does not know for its kind and key alone. Every sentence that says a test holds something was checked by a planted change or narrowed."
-                    },
-                    {
-                      "name": "Build the fixes",
-                      "state": "done",
-                      "started": "2026-12-20T20:29:17Z",
-                      "finished": "2026-12-20T20:38:41Z",
-                      "report": "The ten fixes are built. The tests now run 59 cases: 58 pass and one, the check against a sibling vocabulary checkout, is skipped where none stands and passes where one does. The type check passes, in the tree and in a clean copy installed from the lock file. Each of the 73 planted changes failed the cases the plan names, and the build no longer departs from the plan."
-                    }
-                  ]
-                },
-                "qa": [
-                  {
-                    "pass": 2,
-                    "verdict": "changes-requested",
-                    "date": "2026-12-20",
-                    "at": "2026-12-20T19:16:07Z",
-                    "findings": {
-                      "documentation": 0,
-                      "test": 3,
-                      "code": 3
-                    },
-                    "severity": {
-                      "minor": 2,
-                      "other": 4
-                    },
-                    "route": "re-plan-then-remediation",
-                    "note": "Three test findings and three in the code: the form each field refers to, each default's value and which documents the folders must hold were held by no case; the contract did not say whether the rules reach what an element of a later kind holds; one invalid document's title named the opposite case; and the README's list of what two schemas agree on lacked the board kinds. The plan was revised first, and the fixes added those holds, the list of every folder's files with their SHA-256, the rule for a later kind's element, the title and the README's sentence."
-                  }
-                ]
-              },
-              {
-                "since": "2026-12-20T21:20:11Z",
-                "ended": "2026-12-20T21:22:48Z",
-                "endedBy": "document",
-                "to": "document",
-                "event": {
-                  "name": "implementation-stage",
-                  "at": "2026-12-20T21:20:14Z",
-                  "note": "1 of 1 stage done"
-                },
-                "detail": "The three rows of the plan's table of invalid documents now name a Button, as the documents hold. Nothing else changed. The tests were run again: 59 cases, 58 pass and one is skipped by design, and the type check passes.",
-                "remediation": {
-                  "pass": 3,
-                  "route": "on-the-spot",
-                  "steps": [
-                    {
-                      "name": "Correct three rows of the plan's table",
-                      "state": "done",
-                      "finished": "2026-12-20T21:20:14Z",
-                      "report": "The three rows of the plan's table of invalid documents now name a Button, as the documents hold. Nothing else changed. The tests were run again: 59 cases, 58 pass and one is skipped by design, and the type check passes."
-                    }
-                  ]
-                },
-                "qa": [
-                  {
-                    "pass": 3,
-                    "verdict": "changes-requested",
-                    "date": "2026-12-20",
-                    "at": "2026-12-20T21:20:11Z",
-                    "findings": {
-                      "documentation": 0,
-                      "test": 0,
-                      "code": 1
-                    },
-                    "severity": {
-                      "minor": 1,
-                      "other": 0
-                    },
-                    "route": "on-the-spot",
-                    "note": "No test finding and one in the code: three rows of the plan's table of invalid documents named a Chip where the documents hold a Button. It was corrected on the spot in the plan; nothing under the contract or the package changed, and 58 cases pass with one skipped by design."
-                  }
-                ]
-              }
-            ]
-          },
-          "rowNames": {
-            "element-schema": "The `board-elements/1` schema",
-            "index-schema": "The `board-index/1` schema",
-            "store-layout": "The store layout",
-            "tokens": "The token sets and the palette",
-            "fixtures": "The valid and invalid fixtures",
-            "versions": "The rule for versions",
-            "vocabulary-check": "The element kinds held to the vocabulary",
-            "documents": "The README, `contract/README.md` and the CHANGELOG"
-          }
+          "landed": "2026-12-20"
         },
         "tests": {
           "updated": "2026-12-20T21:20:11Z",
@@ -2041,10 +894,19 @@ window.dashboardLive&&window.dashboardLive("plan",
               "from": "2026-12-20T21:20:11Z",
               "to": "2026-12-20T21:22:48Z",
               "ms": 157000
+            },
+            {
+              "step": "document",
+              "label": "Document",
+              "family": "landing",
+              "shade": 0,
+              "from": "2026-12-20T21:22:48Z",
+              "to": "2026-12-20T23:02:41Z",
+              "ms": 5993000
             }
           ],
-          "activeMs": 24803000,
-          "untimed": 1,
+          "activeMs": 30796000,
+          "untimed": 2,
           "rows": 8,
           "asBuilt": {
             "amended": 6,
@@ -2087,7 +949,36 @@ window.dashboardLive&&window.dashboardLive("plan",
             }
           ],
           "sized": "2026-12-20T14:12:14Z",
-          "merged": null
+          "merged": "2026-12-20T23:02:03Z"
+        },
+        "dump": {
+          "merge": "405e6ac",
+          "dumps": 0,
+          "changed": false,
+          "lines": [
+            0,
+            0
+          ],
+          "classes": [
+            0,
+            0
+          ],
+          "members": [
+            0,
+            0
+          ],
+          "added": {
+            "classes": 0,
+            "members": 0
+          },
+          "removed": {
+            "classes": 0,
+            "members": 0
+          }
+        },
+        "landing": {
+          "pr": 38,
+          "merge": "405e6ac7a551a2d695305948a09c62cb4cbef61b"
         }
       },
       "gap": {
@@ -2192,8 +1083,8 @@ window.dashboardLive&&window.dashboardLive("plan",
         ]
       },
       "asBuilt": {
-        "state": "pending",
-        "summary": "#5's run has started; it is not merged yet."
+        "state": "landed",
+        "summary": "#5 landed through PR #38 as 405e6ac."
       }
     },
     {
@@ -2210,11 +1101,2613 @@ window.dashboardLive&&window.dashboardLive("plan",
           5
         ],
         "branch": null,
-        "folder": null,
-        "board": null,
+        "folder": "6-js-elements/",
+        "board": "6-js-elements/dashboard.html",
         "dates": {
           "created": "2026-12-20",
           "landed": null
+        },
+        "live": {
+          "step": "document",
+          "since": "2026-12-22T17:41:52Z",
+          "updated": "2026-12-22T19:13:43Z",
+          "detail": "Document: 6 of 6 stages done; every stage done.",
+          "steps": [
+            "sizing",
+            "interview",
+            "research",
+            "plan",
+            "branch",
+            "implementation",
+            "qa",
+            "remediation",
+            "document",
+            "landing",
+            "merge",
+            "landed"
+          ],
+          "waitingOn": null,
+          "resume": null,
+          "qa": [
+            {
+              "pass": 1,
+              "verdict": "changes-requested",
+              "date": "2026-12-22",
+              "at": "2026-12-22T16:55:36Z",
+              "findings": {
+                "test": 10,
+                "code": 4
+              },
+              "severity": {
+                "minor": 8,
+                "other": 6
+              },
+              "route": "remediation",
+              "report": "build/reports/tests/index.html",
+              "reportCopy": "1-contract-and-dashboards-js/6-js-elements/ca070e8d/tests/index.html",
+              "note": "183 tests pass and none fail. Changes requested: the validation can throw while wording a problem and overflows on very wide documents, the constructors and the registry accept sparse lists, and finding problems' places slows quadratically on deep documents; ten test gaps go with them."
+            },
+            {
+              "pass": 2,
+              "verdict": "changes-requested",
+              "date": "2026-12-22",
+              "at": "2026-12-22T17:16:15Z",
+              "findings": {
+                "test": 13,
+                "code": 1
+              },
+              "severity": {
+                "minor": 0,
+                "other": 14
+              },
+              "route": "remediation",
+              "report": "build/reports/tests/index.html",
+              "reportCopy": "1-contract-and-dashboards-js/6-js-elements/949b5d33/tests/index.html",
+              "note": "205 tests pass and none fail, and the four code defects of Quality Review 1 are fixed. Changes requested: a pattern test can still throw on a value of several million characters, and thirteen gaps remain in the tests of refusals and guards."
+            },
+            {
+              "pass": 3,
+              "verdict": "changes-requested",
+              "date": "2026-12-22",
+              "at": "2026-12-22T17:26:29Z",
+              "findings": {
+                "test": 9,
+                "code": 2
+              },
+              "severity": {
+                "minor": 8,
+                "other": 3
+              },
+              "note": "222 tests pass and none fail. Changes requested: a very long string can end the process while its length is counted, and a very long schema name throws the wrong error, both only on inputs of millions of characters or more; nine gaps remain in the tests.",
+              "report": "build/reports/tests/index.html",
+              "reportCopy": "1-contract-and-dashboards-js/6-js-elements/dda89436/tests/index.html"
+            }
+          ],
+          "qaMax": 3,
+          "status": "building",
+          "branch": "feat/issue-6-js-elements",
+          "event": {
+            "name": "document",
+            "at": "2026-12-22T19:13:43Z",
+            "note": "6 of 6 stages done"
+          },
+          "interview": [
+            {
+              "text": "What does a constructor do with an argument that breaks its kind's form?",
+              "options": [
+                "No check at run time; validate is the only gate",
+                "Throw a TypeError naming the field",
+                "Return a value-or-problem object"
+              ],
+              "answer": "Throw a TypeError naming the field.",
+              "asked": "2026-12-22T04:16:32Z",
+              "answered": "2026-12-22T14:35:56Z"
+            },
+            {
+              "text": "How is a stamp read that meets the pattern but names no instant?",
+              "options": [
+                "Tighten the stamp pattern to calendar-valid values",
+                "A ninth rule beyond the schema",
+                "Accept it as written"
+              ],
+              "answer": "Tighten the stamp pattern to calendar-valid values.",
+              "asked": "2026-12-22T04:16:32Z",
+              "answered": "2026-12-22T14:35:56Z"
+            },
+            {
+              "text": "What does the package let a consumer import?",
+              "options": [
+                "One entry that re-exports everything",
+                "One subpath per system",
+                "Both"
+              ],
+              "answer": "One entry that re-exports everything.",
+              "asked": "2026-12-22T04:16:32Z",
+              "answered": "2026-12-22T14:35:56Z"
+            }
+          ],
+          "asked": [
+            {
+              "step": "remediation",
+              "text": "The third review still asks for changes: two small defects on inputs of millions of characters and nine test gaps. What should happen?",
+              "options": [
+                "Fix all of them and land once the tests pass",
+                "Fix all of them and review once more",
+                "Land as it stands and record the findings"
+              ],
+              "answer": "Fix all of them and land once the tests pass, with no further review.",
+              "asked": "2026-12-22T17:26:29Z",
+              "answered": "2026-12-22T17:37:10Z"
+            }
+          ],
+          "stages": [
+            {
+              "id": "S1",
+              "name": "The contract's stamp and its documents",
+              "state": "done",
+              "rows": [
+                "stamps",
+                "reading-newer",
+                "unkeyed-unknown-kind",
+                "reserved-names"
+              ],
+              "brief": "The contract's stamp refuses a time that names no instant, and twelve more invalid documents are held to their records",
+              "kind": "work",
+              "steps": [
+                {
+                  "id": "stamp",
+                  "name": "the stamp's pattern and words",
+                  "state": "done",
+                  "finished": "2026-12-22T16:02:46Z"
+                },
+                {
+                  "id": "stamp-docs",
+                  "name": "the six invalid documents of a time that names no instant",
+                  "state": "done",
+                  "finished": "2026-12-22T16:03:45Z"
+                },
+                {
+                  "id": "named-doc",
+                  "name": "the invalid document of a named value that is no string",
+                  "state": "done",
+                  "finished": "2026-12-22T16:03:45Z"
+                },
+                {
+                  "id": "unknown-docs",
+                  "name": "the five invalid documents of an unknown kind with no usable key",
+                  "state": "done",
+                  "finished": "2026-12-22T16:03:45Z"
+                },
+                {
+                  "id": "helper",
+                  "name": "one reading of an entry with a kind and no key",
+                  "state": "done",
+                  "finished": "2026-12-22T16:04:16Z"
+                },
+                {
+                  "id": "contract-readme",
+                  "name": "the contract's README for the three",
+                  "state": "done",
+                  "finished": "2026-12-22T16:04:45Z"
+                }
+              ],
+              "ref": "plan.md#s1--the-contracts-stamp-and-its-documents",
+              "started": "2026-12-22T16:01:07Z",
+              "finished": "2026-12-22T16:04:56Z",
+              "report": "The stamp of board-elements/1 now refuses a time that names no instant, with its words in the schema and in contract/README.md. Twelve invalid documents were added with their records: six stamps, a tone that is a number, and five elements of an unknown kind with no usable key; Ajv refuses each at its record's place. The tests' helper now reads an entry whose kind is a string as an element, its key only when it is a string. The contract's tests pass."
+            },
+            {
+              "id": "S2",
+              "name": "The forms the package holds",
+              "state": "done",
+              "rows": [
+                "writer-form",
+                "validation"
+              ],
+              "brief": "The package holds its own copies of the contract's names, patterns and forms, with the problem and its words, each held to the schema",
+              "kind": "work",
+              "steps": [
+                {
+                  "id": "names",
+                  "name": "the lists of names",
+                  "state": "done",
+                  "finished": "2026-12-22T16:13:20Z"
+                },
+                {
+                  "id": "patterns",
+                  "name": "the patterns",
+                  "state": "done",
+                  "finished": "2026-12-22T16:13:20Z"
+                },
+                {
+                  "id": "forms",
+                  "name": "the forms table",
+                  "state": "done",
+                  "finished": "2026-12-22T16:13:20Z"
+                },
+                {
+                  "id": "problem",
+                  "name": "the problem and its builders",
+                  "state": "done",
+                  "finished": "2026-12-22T16:13:20Z"
+                },
+                {
+                  "id": "refusal",
+                  "name": "the words of a refusal",
+                  "state": "done",
+                  "finished": "2026-12-22T16:13:20Z"
+                },
+                {
+                  "id": "types",
+                  "name": "the typedefs",
+                  "state": "done",
+                  "finished": "2026-12-22T16:13:20Z"
+                },
+                {
+                  "id": "copies-test",
+                  "name": "the tests that hold the copies",
+                  "state": "done",
+                  "finished": "2026-12-22T16:13:20Z"
+                }
+              ],
+              "ref": "plan.md#s2--the-forms-the-package-holds",
+              "started": "2026-12-22T16:04:56Z",
+              "finished": "2026-12-22T16:13:20Z",
+              "report": "The package now holds its own copies of the contract's names, patterns and forms under src/elements/, with the form of a problem, the words of a refusal and the types of a tree. Gating tests hold each copy equal to the schema, and component tests hold the problem builders, the refusal words and the patterns' accepted and refused values. The tests and the type check pass."
+            },
+            {
+              "id": "S3",
+              "name": "The constructors",
+              "state": "done",
+              "rows": [
+                "constructors",
+                "writer-form"
+              ],
+              "brief": "Each of the 50 constructors returns a frozen plain value in the writer's form and refuses what breaks its form",
+              "kind": "work",
+              "steps": [
+                {
+                  "id": "build",
+                  "name": "the builder and its copying",
+                  "state": "done",
+                  "finished": "2026-12-22T16:18:12Z"
+                },
+                {
+                  "id": "one-element",
+                  "name": "the rules within one element",
+                  "state": "done",
+                  "finished": "2026-12-22T16:18:12Z"
+                },
+                {
+                  "id": "elements",
+                  "name": "the 31 elements",
+                  "state": "done",
+                  "finished": "2026-12-22T16:18:12Z"
+                },
+                {
+                  "id": "marks",
+                  "name": "the 7 marks",
+                  "state": "done",
+                  "finished": "2026-12-22T16:18:12Z"
+                },
+                {
+                  "id": "actions",
+                  "name": "the 7 actions",
+                  "state": "done",
+                  "finished": "2026-12-22T16:18:12Z"
+                },
+                {
+                  "id": "placements",
+                  "name": "the 4 placements",
+                  "state": "done",
+                  "finished": "2026-12-22T16:18:12Z"
+                },
+                {
+                  "id": "board",
+                  "name": "the top level's constructor",
+                  "state": "done",
+                  "finished": "2026-12-22T16:18:12Z"
+                },
+                {
+                  "id": "ctor-tests",
+                  "name": "the constructors' tests",
+                  "state": "done",
+                  "finished": "2026-12-22T16:18:12Z"
+                }
+              ],
+              "ref": "plan.md#s3--the-constructors",
+              "started": "2026-12-22T16:13:20Z",
+              "finished": "2026-12-22T16:18:12Z",
+              "report": "The 50 constructors are in place: 31 elements, 7 marks, 7 actions, 4 placements and boardElements, each a one-line wrapper of one builder that returns a frozen plain value in the writer's form, kind first with every default left out. Each refuses what breaks its form with a TypeError naming the constructor and the field, in the words of the plan's table, and refuses a break of text-or-time and bar-bounds. The component and deterministic tests and the type check pass."
+            },
+            {
+              "id": "S4",
+              "name": "The validation",
+              "state": "done",
+              "rows": [
+                "validation",
+                "reading-newer",
+                "stamps",
+                "unkeyed-unknown-kind",
+                "tests"
+              ],
+              "brief": "validate reads a document as a reader of the major reads it and returns every problem in document order",
+              "kind": "work",
+              "steps": [
+                {
+                  "id": "reading",
+                  "name": "the schema's refusals a reader keeps",
+                  "state": "done",
+                  "finished": "2026-12-22T16:27:28Z"
+                },
+                {
+                  "id": "rules",
+                  "name": "the eight rules",
+                  "state": "done",
+                  "finished": "2026-12-22T16:27:28Z"
+                },
+                {
+                  "id": "order",
+                  "name": "the order of problems",
+                  "state": "done",
+                  "finished": "2026-12-22T16:27:28Z"
+                },
+                {
+                  "id": "validate",
+                  "name": "the function",
+                  "state": "done",
+                  "finished": "2026-12-22T16:27:28Z"
+                },
+                {
+                  "id": "validate-tests",
+                  "name": "the validation's tests",
+                  "state": "done",
+                  "finished": "2026-12-22T16:27:28Z"
+                }
+              ],
+              "ref": "plan.md#s4--the-validation",
+              "started": "2026-12-22T16:18:12Z",
+              "finished": "2026-12-22T16:27:28Z",
+              "report": "validate(document) reads a board-elements/1 document as a reader of the major reads it, in one iterative walk: what the schema refuses that a reader refuses, by the schema's keyword at the schema's place, and the eight rules beyond the schema, ordered by place. Every valid and newer document of the contract gives no problem, every invalid one its record, the rules' problems equal the test helper's for every document, and each one-place change of a valid document gives the keyword and place Ajv gives. A header of 100,000 Chips and a chain of 100,000 Groups are read without throwing."
+            },
+            {
+              "id": "S5",
+              "name": "The registry of board kinds",
+              "state": "done",
+              "rows": [
+                "kind-registry",
+                "document-kind"
+              ],
+              "brief": "An immutable registry that a kind is added to, shipped empty, which finds a data document's kind by the schema it names",
+              "kind": "work",
+              "steps": [
+                {
+                  "id": "ids",
+                  "name": "the board kind ids",
+                  "state": "done",
+                  "finished": "2026-12-22T16:29:35Z"
+                },
+                {
+                  "id": "outcome",
+                  "name": "the outcome and its builders",
+                  "state": "done",
+                  "finished": "2026-12-22T16:29:35Z"
+                },
+                {
+                  "id": "registry",
+                  "name": "the registry and its operations",
+                  "state": "done",
+                  "finished": "2026-12-22T16:29:35Z"
+                },
+                {
+                  "id": "shipped",
+                  "name": "the shipped registry",
+                  "state": "done",
+                  "finished": "2026-12-22T16:29:35Z"
+                },
+                {
+                  "id": "kinds-tests",
+                  "name": "the registry's tests",
+                  "state": "done",
+                  "finished": "2026-12-22T16:29:35Z"
+                }
+              ],
+              "ref": "plan.md#s5--the-registry-of-board-kinds",
+              "started": "2026-12-22T16:27:28Z",
+              "finished": "2026-12-22T16:29:35Z",
+              "report": "The registry of board kinds is a frozen plain value with no class: addBoardKind returns a new registry and leaves the first as it was, refusing with a TypeError that names the field a kind outside the three ids, a repeated id, a malformed or repeated schema name and a makeTree that is no function; boardKindById and boardKindOfDocument find a kind or answer undefined. success and failure build the two frozen outcomes, and the type check holds that the union narrows on success. The shipped registry holds no kind."
+            },
+            {
+              "id": "S6",
+              "name": "The entry point",
+              "state": "done",
+              "rows": [
+                "constructors",
+                "tests"
+              ],
+              "brief": "The package's one entry point re-exports the constructors, the validation and the registry, and a test holds `src/` to its own files",
+              "kind": "work",
+              "steps": [
+                {
+                  "id": "index",
+                  "name": "src/index.js",
+                  "state": "done",
+                  "finished": "2026-12-22T16:32:10Z"
+                },
+                {
+                  "id": "exports",
+                  "name": "the manifest's exports",
+                  "state": "done",
+                  "finished": "2026-12-22T16:32:10Z"
+                },
+                {
+                  "id": "guard",
+                  "name": "the guard on src",
+                  "state": "done",
+                  "finished": "2026-12-22T16:32:10Z"
+                },
+                {
+                  "id": "surface-test",
+                  "name": "the entry point's surface and the rebuild of the valid documents",
+                  "state": "done",
+                  "finished": "2026-12-22T16:32:10Z"
+                }
+              ],
+              "ref": "plan.md#s6--the-entry-point",
+              "started": "2026-12-22T16:29:35Z",
+              "finished": "2026-12-22T16:32:10Z",
+              "report": "src/index.js is the package's one entry point and the manifest's exports names it alone: it re-exports the 50 constructors, validate, the registry's five, success, failure and ruleProblem, with the public types; a deep path is refused with ERR_PACKAGE_PATH_NOT_EXPORTED. A guard test holds src/elements/ and src/kinds/ to imports of src/ alone and to no file, clock, randomness, network or timer. Every valid document of the contract, rebuilt through the entry point's constructors, equals the document, frozen and kind first, and passes validate."
+            },
+            {
+              "id": "S7",
+              "name": "The documents",
+              "state": "done",
+              "rows": [
+                "documents",
+                "contract-ci",
+                "reserved-names"
+              ],
+              "brief": "The README, the CHANGELOG, the contributing guide and the contract's landed record state what the unit built",
+              "kind": "work",
+              "steps": [
+                {
+                  "id": "readme",
+                  "name": "README.md",
+                  "state": "done",
+                  "finished": "2026-12-22T16:33:29Z"
+                },
+                {
+                  "id": "changelog",
+                  "name": "CHANGELOG.md",
+                  "state": "done",
+                  "finished": "2026-12-22T16:33:29Z"
+                },
+                {
+                  "id": "contributing",
+                  "name": "CONTRIBUTING.md",
+                  "state": "done",
+                  "finished": "2026-12-22T16:33:29Z"
+                },
+                {
+                  "id": "landed",
+                  "name": "#5's consequences.md"
+                }
+              ],
+              "ref": "plan.md#s7--the-documents",
+              "started": "2026-12-22T16:32:10Z",
+              "finished": "2026-12-22T17:41:52Z",
+              "report": "Every finding of the third review is fixed, with no further review. 238 tests pass and the type check is clean."
+            },
+            {
+              "id": "S8",
+              "name": "The checks",
+              "state": "current",
+              "rows": [],
+              "brief": "From a clean copy the install, the tests that exercise the change and the type check pass, each case is seen failing once, and the scans and links are clean",
+              "kind": "check",
+              "steps": [
+                {
+                  "id": "clean-copy",
+                  "name": "the install, the tests and the type check from a clean copy",
+                  "state": "done",
+                  "finished": "2026-12-22T16:44:21Z"
+                },
+                {
+                  "id": "failing",
+                  "name": "each case seen failing once",
+                  "state": "done",
+                  "finished": "2026-12-22T16:44:21Z"
+                },
+                {
+                  "id": "scan",
+                  "name": "the commit scan and the word search",
+                  "state": "done",
+                  "finished": "2026-12-22T16:44:21Z"
+                },
+                {
+                  "id": "links",
+                  "name": "every link checked",
+                  "state": "done",
+                  "finished": "2026-12-22T16:44:21Z"
+                },
+                {
+                  "id": "ci",
+                  "name": "both runs on the pull request"
+                }
+              ],
+              "ref": "plan.md#s8--the-checks",
+              "started": "2026-12-22T17:41:52Z"
+            }
+          ],
+          "remediation": {
+            "pass": 3
+          },
+          "document": {
+            "tasks": [
+              {
+                "id": "documentation-review",
+                "name": "Documentation review",
+                "state": "done",
+                "started": "2026-12-22T17:41:52Z",
+                "finished": "2026-12-22T17:53:28Z"
+              },
+              {
+                "id": "reconcile-documentation",
+                "name": "Reconcile documentation",
+                "state": "done",
+                "started": "2026-12-22T17:53:28Z",
+                "finished": "2026-12-22T18:12:21Z"
+              },
+              {
+                "id": "reconcile-plan",
+                "name": "Reconcile plan",
+                "state": "done",
+                "started": "2026-12-22T18:12:21Z",
+                "finished": "2026-12-22T18:58:55Z"
+              },
+              {
+                "id": "readme-changelog",
+                "name": "README and CHANGELOG",
+                "state": "done",
+                "started": "2026-12-22T18:58:55Z",
+                "finished": "2026-12-22T19:00:09Z"
+              },
+              {
+                "id": "state-boards",
+                "name": "State boards",
+                "state": "done",
+                "started": "2026-12-22T19:00:09Z",
+                "finished": "2026-12-22T19:11:26Z"
+              },
+              {
+                "id": "document-landing",
+                "name": "Document commit",
+                "state": "done",
+                "started": "2026-12-22T19:11:26Z",
+                "finished": "2026-12-22T19:13:43Z"
+              }
+            ]
+          },
+          "history": {
+            "sizing": [
+              {
+                "since": null,
+                "ended": "2026-12-20T23:06:42Z",
+                "endedBy": "sized",
+                "to": "interview"
+              }
+            ],
+            "interview": [
+              {
+                "since": "2026-12-20T23:06:42Z",
+                "ended": "2026-12-22T04:16:32Z",
+                "endedBy": "halted",
+                "to": "interview",
+                "event": {
+                  "name": "sized",
+                  "at": "2026-12-22T03:48:26Z"
+                },
+                "detail": "Taken up; the interview runs, with two follow-ups of the landed contract added to the scope.",
+                "interview": [
+                  {
+                    "text": "What does a constructor do with an argument that breaks its kind's form?",
+                    "options": [
+                      "No check at run time; validate is the only gate",
+                      "Throw a TypeError naming the field",
+                      "Return a value-or-problem object"
+                    ],
+                    "answer": "Throw a TypeError naming the field.",
+                    "asked": "2026-12-22T04:16:32Z",
+                    "answered": "2026-12-22T14:35:56Z"
+                  },
+                  {
+                    "text": "How is a stamp read that meets the pattern but names no instant?",
+                    "options": [
+                      "Tighten the stamp pattern to calendar-valid values",
+                      "A ninth rule beyond the schema",
+                      "Accept it as written"
+                    ],
+                    "answer": "Tighten the stamp pattern to calendar-valid values.",
+                    "asked": "2026-12-22T04:16:32Z",
+                    "answered": "2026-12-22T14:35:56Z"
+                  },
+                  {
+                    "text": "What does the package let a consumer import?",
+                    "options": [
+                      "One entry that re-exports everything",
+                      "One subpath per system",
+                      "Both"
+                    ],
+                    "answer": "One entry that re-exports everything.",
+                    "asked": "2026-12-22T04:16:32Z",
+                    "answered": "2026-12-22T14:35:56Z"
+                  }
+                ],
+                "held": true
+              },
+              {
+                "since": "2026-12-22T14:35:56Z",
+                "ended": "2026-12-22T14:38:35Z",
+                "endedBy": "research-planning",
+                "to": "research",
+                "event": {
+                  "name": "resumed",
+                  "at": "2026-12-22T14:35:56Z"
+                },
+                "detail": "A constructor throws a TypeError naming the field on an argument that breaks its form; the stamp pattern is tightened to calendar-valid values; the package has one entry that re-exports everything.",
+                "interview": [
+                  {
+                    "text": "What does a constructor do with an argument that breaks its kind's form?",
+                    "options": [
+                      "No check at run time; validate is the only gate",
+                      "Throw a TypeError naming the field",
+                      "Return a value-or-problem object"
+                    ],
+                    "answer": "Throw a TypeError naming the field.",
+                    "asked": "2026-12-22T04:16:32Z",
+                    "answered": "2026-12-22T14:35:56Z"
+                  },
+                  {
+                    "text": "How is a stamp read that meets the pattern but names no instant?",
+                    "options": [
+                      "Tighten the stamp pattern to calendar-valid values",
+                      "A ninth rule beyond the schema",
+                      "Accept it as written"
+                    ],
+                    "answer": "Tighten the stamp pattern to calendar-valid values.",
+                    "asked": "2026-12-22T04:16:32Z",
+                    "answered": "2026-12-22T14:35:56Z"
+                  },
+                  {
+                    "text": "What does the package let a consumer import?",
+                    "options": [
+                      "One entry that re-exports everything",
+                      "One subpath per system",
+                      "Both"
+                    ],
+                    "answer": "One entry that re-exports everything.",
+                    "asked": "2026-12-22T04:16:32Z",
+                    "answered": "2026-12-22T14:35:56Z"
+                  }
+                ]
+              }
+            ],
+            "research": [
+              {
+                "since": "2026-12-22T14:38:35Z",
+                "ended": "2026-12-22T15:09:25Z",
+                "endedBy": "researched",
+                "to": "plan",
+                "event": {
+                  "name": "verification-started",
+                  "at": "2026-12-22T15:00:27Z"
+                },
+                "detail": "Research: verifying 3 findings.",
+                "research": {
+                  "phase": "complete",
+                  "drafted": 0,
+                  "since": {
+                    "planning": "2026-12-22T14:38:35Z",
+                    "research": "2026-12-22T14:40:23Z",
+                    "verification": "2026-12-22T15:00:27Z",
+                    "complete": "2026-12-22T15:09:25Z"
+                  }
+                },
+                "questions": [
+                  {
+                    "question": "windows-reserved-names",
+                    "rows": [
+                      "validation"
+                    ],
+                    "findings": "research/windows-reserved-names.md",
+                    "state": "complete",
+                    "started": "2026-12-22T14:40:23Z",
+                    "returned": "2026-12-22T14:58:09Z"
+                  },
+                  {
+                    "question": "calendar-stamp-pattern",
+                    "rows": [
+                      "stamps"
+                    ],
+                    "findings": "research/calendar-stamp-pattern.md",
+                    "state": "complete",
+                    "started": "2026-12-22T14:40:23Z",
+                    "returned": "2026-12-22T14:58:09Z"
+                  },
+                  {
+                    "question": "value-or-problems",
+                    "rows": [
+                      "validation",
+                      "kind-registry"
+                    ],
+                    "findings": "research/value-or-problems.md",
+                    "state": "complete",
+                    "started": "2026-12-22T14:40:23Z",
+                    "returned": "2026-12-22T14:58:09Z"
+                  }
+                ]
+              }
+            ],
+            "plan": [
+              {
+                "since": "2026-12-22T15:09:25Z",
+                "ended": "2026-12-22T16:01:07Z",
+                "endedBy": "plan-accepted",
+                "to": "branch",
+                "event": {
+                  "name": "plan-stage",
+                  "at": "2026-12-22T15:59:27Z"
+                },
+                "detail": "The consequences record the package's first source and tests, the stricter stamp and twelve new invalid documents, what binds each later unit, nine follow-ups and four known gaps, among them a key segment lpt0 that Git for Windows refuses to check out.",
+                "plan": {
+                  "state": "re-pass",
+                  "from": "parent",
+                  "since": "2026-12-22T15:09:25Z",
+                  "stages": [
+                    {
+                      "id": "re-pass",
+                      "state": "done",
+                      "started": "2026-12-22T15:09:25Z",
+                      "finished": "2026-12-22T15:13:54Z",
+                      "report": "The unit's slice holds against the contract and the package as they landed, so the design stands unchanged; Microsoft's list keeps the key rule as it is, and the stamp's pattern will state the calendar."
+                    },
+                    {
+                      "id": "write",
+                      "state": "done",
+                      "started": "2026-12-22T15:13:54Z",
+                      "finished": "2026-12-22T15:35:40Z",
+                      "report": "The plan builds the constructors, the validation and an empty registry in eight stages, with the contract's stamp and nine new invalid documents in its first."
+                    },
+                    {
+                      "id": "check",
+                      "state": "done",
+                      "started": "2026-12-22T15:35:40Z",
+                      "finished": "2026-12-22T15:52:07Z",
+                      "report": "Three more invalid documents complete the refusal of a stamp's month and minute and of a tone that is no string, the test of src/ takes its own path, and every planted failure is one a list catches, so the plan is accepted.",
+                      "result": "accepted"
+                    },
+                    {
+                      "id": "consequences",
+                      "state": "done",
+                      "started": "2026-12-22T15:52:07Z",
+                      "finished": "2026-12-22T15:59:27Z",
+                      "report": "The consequences record the package's first source and tests, the stricter stamp and twelve new invalid documents, what binds each later unit, nine follow-ups and four known gaps, among them a key segment lpt0 that Git for Windows refuses to check out."
+                    },
+                    {
+                      "id": "report",
+                      "state": "done",
+                      "started": "2026-12-22T15:59:27Z",
+                      "finished": "2026-12-22T16:01:07Z",
+                      "report": "The plan is accepted: constructors, validation and an empty board-kind registry behind one entry point, and a stamp pattern that refuses times that name no instant."
+                    }
+                  ]
+                }
+              }
+            ],
+            "branch": [
+              {
+                "since": "2026-12-22T16:01:07Z",
+                "ended": "2026-12-22T16:01:07Z",
+                "endedBy": "branch-cut",
+                "to": "implementation",
+                "event": {
+                  "name": "plan-accepted",
+                  "at": "2026-12-22T16:01:07Z"
+                },
+                "detail": "The plan is accepted: constructors, validation and an empty board-kind registry behind one entry point, and a stamp pattern that refuses times that name no instant.",
+                "branch": "feat/issue-6-js-elements"
+              }
+            ],
+            "implementation": [
+              {
+                "since": "2026-12-22T16:01:07Z",
+                "ended": "2026-12-22T16:45:05Z",
+                "endedBy": "qa-pass",
+                "to": "qa",
+                "event": {
+                  "name": "step-complete",
+                  "at": "2026-12-22T16:44:21Z"
+                },
+                "detail": "src/index.js is the package's one entry point and the manifest's exports names it alone: it re-exports the 50 constructors, validate, the registry's five, success, failure and ruleProblem, with the public types; a deep path is refused with ERR_PACKAGE_PATH_NOT_EXPORTED. A guard test holds src/elements/ and src/kinds/ to imports of src/ alone and to no file, clock, randomness, network or timer. Every valid document of the contract, rebuilt through the entry point's constructors, equals the document, frozen and kind first, and passes validate.",
+                "stages": [
+                  {
+                    "id": "S1",
+                    "name": "The contract's stamp and its documents",
+                    "state": "done",
+                    "rows": [
+                      "stamps",
+                      "reading-newer",
+                      "unkeyed-unknown-kind",
+                      "reserved-names"
+                    ],
+                    "brief": "The contract's stamp refuses a time that names no instant, and twelve more invalid documents are held to their records",
+                    "kind": "work",
+                    "steps": [
+                      {
+                        "id": "stamp",
+                        "name": "the stamp's pattern and words",
+                        "state": "done",
+                        "finished": "2026-12-22T16:02:46Z"
+                      },
+                      {
+                        "id": "stamp-docs",
+                        "name": "the six invalid documents of a time that names no instant",
+                        "state": "done",
+                        "finished": "2026-12-22T16:03:45Z"
+                      },
+                      {
+                        "id": "named-doc",
+                        "name": "the invalid document of a named value that is no string",
+                        "state": "done",
+                        "finished": "2026-12-22T16:03:45Z"
+                      },
+                      {
+                        "id": "unknown-docs",
+                        "name": "the five invalid documents of an unknown kind with no usable key",
+                        "state": "done",
+                        "finished": "2026-12-22T16:03:45Z"
+                      },
+                      {
+                        "id": "helper",
+                        "name": "one reading of an entry with a kind and no key",
+                        "state": "done",
+                        "finished": "2026-12-22T16:04:16Z"
+                      },
+                      {
+                        "id": "contract-readme",
+                        "name": "the contract's README for the three",
+                        "state": "done",
+                        "finished": "2026-12-22T16:04:45Z"
+                      }
+                    ],
+                    "ref": "plan.md#s1--the-contracts-stamp-and-its-documents",
+                    "started": "2026-12-22T16:01:07Z",
+                    "finished": "2026-12-22T16:04:56Z",
+                    "report": "The stamp of board-elements/1 now refuses a time that names no instant, with its words in the schema and in contract/README.md. Twelve invalid documents were added with their records: six stamps, a tone that is a number, and five elements of an unknown kind with no usable key; Ajv refuses each at its record's place. The tests' helper now reads an entry whose kind is a string as an element, its key only when it is a string. The contract's tests pass."
+                  },
+                  {
+                    "id": "S2",
+                    "name": "The forms the package holds",
+                    "state": "done",
+                    "rows": [
+                      "writer-form",
+                      "validation"
+                    ],
+                    "brief": "The package holds its own copies of the contract's names, patterns and forms, with the problem and its words, each held to the schema",
+                    "kind": "work",
+                    "steps": [
+                      {
+                        "id": "names",
+                        "name": "the lists of names",
+                        "state": "done",
+                        "finished": "2026-12-22T16:13:20Z"
+                      },
+                      {
+                        "id": "patterns",
+                        "name": "the patterns",
+                        "state": "done",
+                        "finished": "2026-12-22T16:13:20Z"
+                      },
+                      {
+                        "id": "forms",
+                        "name": "the forms table",
+                        "state": "done",
+                        "finished": "2026-12-22T16:13:20Z"
+                      },
+                      {
+                        "id": "problem",
+                        "name": "the problem and its builders",
+                        "state": "done",
+                        "finished": "2026-12-22T16:13:20Z"
+                      },
+                      {
+                        "id": "refusal",
+                        "name": "the words of a refusal",
+                        "state": "done",
+                        "finished": "2026-12-22T16:13:20Z"
+                      },
+                      {
+                        "id": "types",
+                        "name": "the typedefs",
+                        "state": "done",
+                        "finished": "2026-12-22T16:13:20Z"
+                      },
+                      {
+                        "id": "copies-test",
+                        "name": "the tests that hold the copies",
+                        "state": "done",
+                        "finished": "2026-12-22T16:13:20Z"
+                      }
+                    ],
+                    "ref": "plan.md#s2--the-forms-the-package-holds",
+                    "started": "2026-12-22T16:04:56Z",
+                    "finished": "2026-12-22T16:13:20Z",
+                    "report": "The package now holds its own copies of the contract's names, patterns and forms under src/elements/, with the form of a problem, the words of a refusal and the types of a tree. Gating tests hold each copy equal to the schema, and component tests hold the problem builders, the refusal words and the patterns' accepted and refused values. The tests and the type check pass."
+                  },
+                  {
+                    "id": "S3",
+                    "name": "The constructors",
+                    "state": "done",
+                    "rows": [
+                      "constructors",
+                      "writer-form"
+                    ],
+                    "brief": "Each of the 50 constructors returns a frozen plain value in the writer's form and refuses what breaks its form",
+                    "kind": "work",
+                    "steps": [
+                      {
+                        "id": "build",
+                        "name": "the builder and its copying",
+                        "state": "done",
+                        "finished": "2026-12-22T16:18:12Z"
+                      },
+                      {
+                        "id": "one-element",
+                        "name": "the rules within one element",
+                        "state": "done",
+                        "finished": "2026-12-22T16:18:12Z"
+                      },
+                      {
+                        "id": "elements",
+                        "name": "the 31 elements",
+                        "state": "done",
+                        "finished": "2026-12-22T16:18:12Z"
+                      },
+                      {
+                        "id": "marks",
+                        "name": "the 7 marks",
+                        "state": "done",
+                        "finished": "2026-12-22T16:18:12Z"
+                      },
+                      {
+                        "id": "actions",
+                        "name": "the 7 actions",
+                        "state": "done",
+                        "finished": "2026-12-22T16:18:12Z"
+                      },
+                      {
+                        "id": "placements",
+                        "name": "the 4 placements",
+                        "state": "done",
+                        "finished": "2026-12-22T16:18:12Z"
+                      },
+                      {
+                        "id": "board",
+                        "name": "the top level's constructor",
+                        "state": "done",
+                        "finished": "2026-12-22T16:18:12Z"
+                      },
+                      {
+                        "id": "ctor-tests",
+                        "name": "the constructors' tests",
+                        "state": "done",
+                        "finished": "2026-12-22T16:18:12Z"
+                      }
+                    ],
+                    "ref": "plan.md#s3--the-constructors",
+                    "started": "2026-12-22T16:13:20Z",
+                    "finished": "2026-12-22T16:18:12Z",
+                    "report": "The 50 constructors are in place: 31 elements, 7 marks, 7 actions, 4 placements and boardElements, each a one-line wrapper of one builder that returns a frozen plain value in the writer's form, kind first with every default left out. Each refuses what breaks its form with a TypeError naming the constructor and the field, in the words of the plan's table, and refuses a break of text-or-time and bar-bounds. The component and deterministic tests and the type check pass."
+                  },
+                  {
+                    "id": "S4",
+                    "name": "The validation",
+                    "state": "done",
+                    "rows": [
+                      "validation",
+                      "reading-newer",
+                      "stamps",
+                      "unkeyed-unknown-kind",
+                      "tests"
+                    ],
+                    "brief": "validate reads a document as a reader of the major reads it and returns every problem in document order",
+                    "kind": "work",
+                    "steps": [
+                      {
+                        "id": "reading",
+                        "name": "the schema's refusals a reader keeps",
+                        "state": "done",
+                        "finished": "2026-12-22T16:27:28Z"
+                      },
+                      {
+                        "id": "rules",
+                        "name": "the eight rules",
+                        "state": "done",
+                        "finished": "2026-12-22T16:27:28Z"
+                      },
+                      {
+                        "id": "order",
+                        "name": "the order of problems",
+                        "state": "done",
+                        "finished": "2026-12-22T16:27:28Z"
+                      },
+                      {
+                        "id": "validate",
+                        "name": "the function",
+                        "state": "done",
+                        "finished": "2026-12-22T16:27:28Z"
+                      },
+                      {
+                        "id": "validate-tests",
+                        "name": "the validation's tests",
+                        "state": "done",
+                        "finished": "2026-12-22T16:27:28Z"
+                      }
+                    ],
+                    "ref": "plan.md#s4--the-validation",
+                    "started": "2026-12-22T16:18:12Z",
+                    "finished": "2026-12-22T16:27:28Z",
+                    "report": "validate(document) reads a board-elements/1 document as a reader of the major reads it, in one iterative walk: what the schema refuses that a reader refuses, by the schema's keyword at the schema's place, and the eight rules beyond the schema, ordered by place. Every valid and newer document of the contract gives no problem, every invalid one its record, the rules' problems equal the test helper's for every document, and each one-place change of a valid document gives the keyword and place Ajv gives. A header of 100,000 Chips and a chain of 100,000 Groups are read without throwing."
+                  },
+                  {
+                    "id": "S5",
+                    "name": "The registry of board kinds",
+                    "state": "done",
+                    "rows": [
+                      "kind-registry",
+                      "document-kind"
+                    ],
+                    "brief": "An immutable registry that a kind is added to, shipped empty, which finds a data document's kind by the schema it names",
+                    "kind": "work",
+                    "steps": [
+                      {
+                        "id": "ids",
+                        "name": "the board kind ids",
+                        "state": "done",
+                        "finished": "2026-12-22T16:29:35Z"
+                      },
+                      {
+                        "id": "outcome",
+                        "name": "the outcome and its builders",
+                        "state": "done",
+                        "finished": "2026-12-22T16:29:35Z"
+                      },
+                      {
+                        "id": "registry",
+                        "name": "the registry and its operations",
+                        "state": "done",
+                        "finished": "2026-12-22T16:29:35Z"
+                      },
+                      {
+                        "id": "shipped",
+                        "name": "the shipped registry",
+                        "state": "done",
+                        "finished": "2026-12-22T16:29:35Z"
+                      },
+                      {
+                        "id": "kinds-tests",
+                        "name": "the registry's tests",
+                        "state": "done",
+                        "finished": "2026-12-22T16:29:35Z"
+                      }
+                    ],
+                    "ref": "plan.md#s5--the-registry-of-board-kinds",
+                    "started": "2026-12-22T16:27:28Z",
+                    "finished": "2026-12-22T16:29:35Z",
+                    "report": "The registry of board kinds is a frozen plain value with no class: addBoardKind returns a new registry and leaves the first as it was, refusing with a TypeError that names the field a kind outside the three ids, a repeated id, a malformed or repeated schema name and a makeTree that is no function; boardKindById and boardKindOfDocument find a kind or answer undefined. success and failure build the two frozen outcomes, and the type check holds that the union narrows on success. The shipped registry holds no kind."
+                  },
+                  {
+                    "id": "S6",
+                    "name": "The entry point",
+                    "state": "done",
+                    "rows": [
+                      "constructors",
+                      "tests"
+                    ],
+                    "brief": "The package's one entry point re-exports the constructors, the validation and the registry, and a test holds `src/` to its own files",
+                    "kind": "work",
+                    "steps": [
+                      {
+                        "id": "index",
+                        "name": "src/index.js",
+                        "state": "done",
+                        "finished": "2026-12-22T16:32:10Z"
+                      },
+                      {
+                        "id": "exports",
+                        "name": "the manifest's exports",
+                        "state": "done",
+                        "finished": "2026-12-22T16:32:10Z"
+                      },
+                      {
+                        "id": "guard",
+                        "name": "the guard on src",
+                        "state": "done",
+                        "finished": "2026-12-22T16:32:10Z"
+                      },
+                      {
+                        "id": "surface-test",
+                        "name": "the entry point's surface and the rebuild of the valid documents",
+                        "state": "done",
+                        "finished": "2026-12-22T16:32:10Z"
+                      }
+                    ],
+                    "ref": "plan.md#s6--the-entry-point",
+                    "started": "2026-12-22T16:29:35Z",
+                    "finished": "2026-12-22T16:32:10Z",
+                    "report": "src/index.js is the package's one entry point and the manifest's exports names it alone: it re-exports the 50 constructors, validate, the registry's five, success, failure and ruleProblem, with the public types; a deep path is refused with ERR_PACKAGE_PATH_NOT_EXPORTED. A guard test holds src/elements/ and src/kinds/ to imports of src/ alone and to no file, clock, randomness, network or timer. Every valid document of the contract, rebuilt through the entry point's constructors, equals the document, frozen and kind first, and passes validate."
+                  },
+                  {
+                    "id": "S7",
+                    "name": "The documents",
+                    "state": "current",
+                    "rows": [
+                      "documents",
+                      "contract-ci",
+                      "reserved-names"
+                    ],
+                    "brief": "The README, the CHANGELOG, the contributing guide and the contract's landed record state what the unit built",
+                    "kind": "work",
+                    "steps": [
+                      {
+                        "id": "readme",
+                        "name": "README.md",
+                        "state": "done",
+                        "finished": "2026-12-22T16:33:29Z"
+                      },
+                      {
+                        "id": "changelog",
+                        "name": "CHANGELOG.md",
+                        "state": "done",
+                        "finished": "2026-12-22T16:33:29Z"
+                      },
+                      {
+                        "id": "contributing",
+                        "name": "CONTRIBUTING.md",
+                        "state": "done",
+                        "finished": "2026-12-22T16:33:29Z"
+                      },
+                      {
+                        "id": "landed",
+                        "name": "#5's consequences.md"
+                      }
+                    ],
+                    "ref": "plan.md#s7--the-documents",
+                    "started": "2026-12-22T16:32:10Z"
+                  },
+                  {
+                    "id": "S8",
+                    "name": "The checks",
+                    "state": "todo",
+                    "rows": [],
+                    "brief": "From a clean copy the install, the tests that exercise the change and the type check pass, each case is seen failing once, and the scans and links are clean",
+                    "kind": "check",
+                    "steps": [
+                      {
+                        "id": "clean-copy",
+                        "name": "the install, the tests and the type check from a clean copy",
+                        "state": "done",
+                        "finished": "2026-12-22T16:44:21Z"
+                      },
+                      {
+                        "id": "failing",
+                        "name": "each case seen failing once",
+                        "state": "done",
+                        "finished": "2026-12-22T16:44:21Z"
+                      },
+                      {
+                        "id": "scan",
+                        "name": "the commit scan and the word search",
+                        "state": "done",
+                        "finished": "2026-12-22T16:44:21Z"
+                      },
+                      {
+                        "id": "links",
+                        "name": "every link checked",
+                        "state": "done",
+                        "finished": "2026-12-22T16:44:21Z"
+                      },
+                      {
+                        "id": "ci",
+                        "name": "both runs on the pull request"
+                      }
+                    ],
+                    "ref": "plan.md#s8--the-checks"
+                  }
+                ]
+              }
+            ],
+            "qa": [
+              {
+                "since": "2026-12-22T16:45:05Z",
+                "ended": "2026-12-22T16:55:36Z",
+                "endedBy": "qa-pass",
+                "to": "remediation",
+                "event": {
+                  "name": "qa-pass",
+                  "at": "2026-12-22T16:45:05Z",
+                  "note": "Quality Review 1: running"
+                },
+                "detail": "Quality Review 1 running.",
+                "qa": [
+                  {
+                    "pass": 1,
+                    "verdict": "changes-requested",
+                    "date": "2026-12-22",
+                    "at": "2026-12-22T16:55:36Z",
+                    "findings": {
+                      "test": 10,
+                      "code": 4
+                    },
+                    "severity": {
+                      "minor": 8,
+                      "other": 6
+                    },
+                    "route": "remediation",
+                    "report": "build/reports/tests/index.html",
+                    "reportCopy": "1-contract-and-dashboards-js/6-js-elements/ca070e8d/tests/index.html",
+                    "note": "183 tests pass and none fail. Changes requested: the validation can throw while wording a problem and overflows on very wide documents, the constructors and the registry accept sparse lists, and finding problems' places slows quadratically on deep documents; ten test gaps go with them."
+                  }
+                ]
+              },
+              {
+                "since": "2026-12-22T17:06:30Z",
+                "ended": "2026-12-22T17:16:15Z",
+                "endedBy": "qa-pass",
+                "to": "remediation",
+                "event": {
+                  "name": "qa-pass",
+                  "at": "2026-12-22T17:06:30Z",
+                  "note": "Quality Review 2: running"
+                },
+                "detail": "Quality Review 2 running.",
+                "qa": [
+                  {
+                    "pass": 2,
+                    "verdict": "changes-requested",
+                    "date": "2026-12-22",
+                    "at": "2026-12-22T17:16:15Z",
+                    "findings": {
+                      "test": 13,
+                      "code": 1
+                    },
+                    "severity": {
+                      "minor": 0,
+                      "other": 14
+                    },
+                    "route": "remediation",
+                    "report": "build/reports/tests/index.html",
+                    "reportCopy": "1-contract-and-dashboards-js/6-js-elements/949b5d33/tests/index.html",
+                    "note": "205 tests pass and none fail, and the four code defects of Quality Review 1 are fixed. Changes requested: a pattern test can still throw on a value of several million characters, and thirteen gaps remain in the tests of refusals and guards."
+                  }
+                ]
+              },
+              {
+                "since": "2026-12-22T17:20:39Z",
+                "ended": "2026-12-22T17:26:29Z",
+                "endedBy": "qa-pass",
+                "to": "remediation",
+                "event": {
+                  "name": "qa-pass",
+                  "at": "2026-12-22T17:20:39Z",
+                  "note": "Quality Review 3: running"
+                },
+                "detail": "Quality Review 3 running.",
+                "qa": [
+                  {
+                    "pass": 3,
+                    "verdict": "changes-requested",
+                    "date": "2026-12-22",
+                    "at": "2026-12-22T17:26:29Z",
+                    "findings": {
+                      "test": 9,
+                      "code": 2
+                    },
+                    "severity": {
+                      "minor": 8,
+                      "other": 3
+                    },
+                    "note": "222 tests pass and none fail. Changes requested: a very long string can end the process while its length is counted, and a very long schema name throws the wrong error, both only on inputs of millions of characters or more; nine gaps remain in the tests.",
+                    "report": "build/reports/tests/index.html",
+                    "reportCopy": "1-contract-and-dashboards-js/6-js-elements/dda89436/tests/index.html"
+                  }
+                ]
+              }
+            ],
+            "remediation": [
+              {
+                "since": "2026-12-22T16:55:36Z",
+                "ended": "2026-12-22T17:06:30Z",
+                "endedBy": "qa-pass",
+                "to": "qa",
+                "event": {
+                  "name": "implementation-stage",
+                  "at": "2026-12-22T17:06:30Z",
+                  "note": "1 of 2 stages done; the next current"
+                },
+                "detail": "All four code findings and ten test gaps are fixed: the validation throws for no JSON value and takes 200,000 elements, lists with holes are refused, deep documents are ordered without building every place, and the entry point names every type a consumer uses. 205 tests pass and the type check is clean.",
+                "remediation": {
+                  "pass": 1,
+                  "route": "remediation",
+                  "steps": [
+                    {
+                      "id": "fixes",
+                      "name": "Fix the review's findings",
+                      "state": "done",
+                      "started": "2026-12-22T16:55:36Z",
+                      "finished": "2026-12-22T17:06:30Z",
+                      "report": "All four code findings and ten test gaps are fixed: the validation throws for no JSON value and takes 200,000 elements, lists with holes are refused, deep documents are ordered without building every place, and the entry point names every type a consumer uses. 205 tests pass and the type check is clean."
+                    },
+                    {
+                      "id": "review",
+                      "name": "Review again",
+                      "state": "current",
+                      "started": "2026-12-22T17:06:30Z"
+                    }
+                  ]
+                },
+                "qa": [
+                  {
+                    "pass": 1,
+                    "verdict": "changes-requested",
+                    "date": "2026-12-22",
+                    "at": "2026-12-22T16:55:36Z",
+                    "findings": {
+                      "test": 10,
+                      "code": 4
+                    },
+                    "severity": {
+                      "minor": 8,
+                      "other": 6
+                    },
+                    "route": "remediation",
+                    "report": "build/reports/tests/index.html",
+                    "reportCopy": "1-contract-and-dashboards-js/6-js-elements/ca070e8d/tests/index.html",
+                    "note": "183 tests pass and none fail. Changes requested: the validation can throw while wording a problem and overflows on very wide documents, the constructors and the registry accept sparse lists, and finding problems' places slows quadratically on deep documents; ten test gaps go with them."
+                  }
+                ]
+              },
+              {
+                "since": "2026-12-22T17:16:15Z",
+                "ended": "2026-12-22T17:20:39Z",
+                "endedBy": "qa-pass",
+                "to": "qa",
+                "event": {
+                  "name": "implementation-stage",
+                  "at": "2026-12-22T17:20:39Z",
+                  "note": "1 of 2 stages done; the next current"
+                },
+                "detail": "A value too long for the pattern engine is now refused as failing its pattern instead of throwing, and the test gaps are closed. 222 tests pass and the type check is clean.",
+                "remediation": {
+                  "pass": 2,
+                  "route": "remediation",
+                  "steps": [
+                    {
+                      "id": "fixes",
+                      "name": "Fix the second review's findings",
+                      "state": "done",
+                      "started": "2026-12-22T17:16:15Z",
+                      "finished": "2026-12-22T17:20:39Z",
+                      "report": "A value too long for the pattern engine is now refused as failing its pattern instead of throwing, and the test gaps are closed. 222 tests pass and the type check is clean."
+                    },
+                    {
+                      "id": "review",
+                      "name": "Review a third time",
+                      "state": "current",
+                      "started": "2026-12-22T17:20:39Z"
+                    }
+                  ]
+                },
+                "qa": [
+                  {
+                    "pass": 2,
+                    "verdict": "changes-requested",
+                    "date": "2026-12-22",
+                    "at": "2026-12-22T17:16:15Z",
+                    "findings": {
+                      "test": 13,
+                      "code": 1
+                    },
+                    "severity": {
+                      "minor": 0,
+                      "other": 14
+                    },
+                    "route": "remediation",
+                    "report": "build/reports/tests/index.html",
+                    "reportCopy": "1-contract-and-dashboards-js/6-js-elements/949b5d33/tests/index.html",
+                    "note": "205 tests pass and none fail, and the four code defects of Quality Review 1 are fixed. Changes requested: a pattern test can still throw on a value of several million characters, and thirteen gaps remain in the tests of refusals and guards."
+                  }
+                ]
+              },
+              {
+                "since": "2026-12-22T17:37:10Z",
+                "ended": "2026-12-22T17:41:52Z",
+                "endedBy": "document",
+                "to": "document",
+                "event": {
+                  "name": "implementation-stage",
+                  "at": "2026-12-22T17:41:52Z",
+                  "note": "Correction of Quality Review 3"
+                },
+                "detail": "Every finding of the third review is fixed, with no further review. 238 tests pass and the type check is clean.",
+                "remediation": {
+                  "pass": 3
+                },
+                "qa": [
+                  {
+                    "pass": 3,
+                    "verdict": "changes-requested",
+                    "date": "2026-12-22",
+                    "at": "2026-12-22T17:26:29Z",
+                    "findings": {
+                      "test": 9,
+                      "code": 2
+                    },
+                    "severity": {
+                      "minor": 8,
+                      "other": 3
+                    },
+                    "note": "222 tests pass and none fail. Changes requested: a very long string can end the process while its length is counted, and a very long schema name throws the wrong error, both only on inputs of millions of characters or more; nine gaps remain in the tests.",
+                    "report": "build/reports/tests/index.html",
+                    "reportCopy": "1-contract-and-dashboards-js/6-js-elements/dda89436/tests/index.html"
+                  }
+                ]
+              }
+            ]
+          },
+          "rowNames": {
+            "constructors": "One constructor per element kind",
+            "writer-form": "What a tree is written as",
+            "validation": "The check of a tree against the contract",
+            "reading-newer": "The rule for versions, as a reader",
+            "stamps": "A stamp that names no instant",
+            "kind-registry": "The registry of board kinds",
+            "document-kind": "A data document's kind",
+            "unkeyed-unknown-kind": "Documents for an unknown kind with no usable key",
+            "reserved-names": "The names Windows reserves, read again",
+            "tests": "The tests on the contract's documents",
+            "documents": "The README and the CHANGELOG",
+            "contract-ci": "The contract's runs of continuous integration, recorded"
+          }
+        },
+        "tests": {
+          "updated": "2026-12-22T17:41:52Z",
+          "added": [
+            {
+              "class": "names.test.js",
+              "module": "dashboards-js",
+              "testSet": "gating",
+              "path": "dashboards-js/test/gating/elements/names.test.js",
+              "tests": 4,
+              "rows": [
+                "writer-form"
+              ],
+              "stage": "S2",
+              "result": {
+                "state": "passed",
+                "passed": 4,
+                "failed": 0,
+                "skipped": 0,
+                "pass": null,
+                "at": "2026-12-22T17:41:52Z"
+              }
+            },
+            {
+              "class": "patterns.test.js",
+              "module": "dashboards-js",
+              "testSet": "component",
+              "path": "dashboards-js/test/component/elements/patterns.test.js",
+              "tests": 7,
+              "rows": [
+                "stamps",
+                "writer-form",
+                "reserved-names"
+              ],
+              "stage": "S2",
+              "result": {
+                "state": "passed",
+                "passed": 7,
+                "failed": 0,
+                "skipped": 0,
+                "pass": null,
+                "at": "2026-12-22T17:41:52Z"
+              }
+            },
+            {
+              "class": "forms.test.js",
+              "module": "dashboards-js",
+              "testSet": "gating",
+              "path": "dashboards-js/test/gating/elements/forms.test.js",
+              "tests": 6,
+              "rows": [
+                "writer-form"
+              ],
+              "stage": "S2",
+              "result": {
+                "state": "passed",
+                "passed": 6,
+                "failed": 0,
+                "skipped": 0,
+                "pass": null,
+                "at": "2026-12-22T17:41:52Z"
+              }
+            },
+            {
+              "class": "problem.test.js",
+              "module": "dashboards-js",
+              "testSet": "component",
+              "path": "dashboards-js/test/component/elements/problem.test.js",
+              "tests": 3,
+              "rows": [
+                "validation"
+              ],
+              "stage": "S2",
+              "result": {
+                "state": "passed",
+                "passed": 3,
+                "failed": 0,
+                "skipped": 0,
+                "pass": null,
+                "at": "2026-12-22T17:41:52Z"
+              }
+            },
+            {
+              "class": "refusal.test.js",
+              "module": "dashboards-js",
+              "testSet": "component",
+              "path": "dashboards-js/test/component/elements/refusal.test.js",
+              "tests": 2,
+              "rows": [
+                "constructors"
+              ],
+              "stage": "S2",
+              "result": {
+                "state": "passed",
+                "passed": 2,
+                "failed": 0,
+                "skipped": 0,
+                "pass": null,
+                "at": "2026-12-22T17:41:52Z"
+              }
+            },
+            {
+              "class": "build.test.js",
+              "module": "dashboards-js",
+              "testSet": "deterministic",
+              "path": "dashboards-js/test/deterministic/elements/build.test.js",
+              "tests": 3,
+              "rows": [
+                "writer-form",
+                "constructors"
+              ],
+              "stage": "S3",
+              "result": {
+                "state": "passed",
+                "passed": 3,
+                "failed": 0,
+                "skipped": 0,
+                "pass": null,
+                "at": "2026-12-22T17:41:52Z"
+              }
+            },
+            {
+              "class": "elements.test.js",
+              "module": "dashboards-js",
+              "testSet": "component",
+              "path": "dashboards-js/test/component/elements/elements.test.js",
+              "tests": 11,
+              "rows": [
+                "constructors"
+              ],
+              "stage": "S3",
+              "result": {
+                "state": "passed",
+                "passed": 11,
+                "failed": 0,
+                "skipped": 0,
+                "pass": null,
+                "at": "2026-12-22T17:41:52Z"
+              }
+            },
+            {
+              "class": "marks.test.js",
+              "module": "dashboards-js",
+              "testSet": "component",
+              "path": "dashboards-js/test/component/elements/marks.test.js",
+              "tests": 3,
+              "rows": [
+                "constructors"
+              ],
+              "stage": "S3",
+              "result": {
+                "state": "passed",
+                "passed": 3,
+                "failed": 0,
+                "skipped": 0,
+                "pass": null,
+                "at": "2026-12-22T17:41:52Z"
+              }
+            },
+            {
+              "class": "actions.test.js",
+              "module": "dashboards-js",
+              "testSet": "component",
+              "path": "dashboards-js/test/component/elements/actions.test.js",
+              "tests": 5,
+              "rows": [
+                "constructors"
+              ],
+              "stage": "S3",
+              "result": {
+                "state": "passed",
+                "passed": 5,
+                "failed": 0,
+                "skipped": 0,
+                "pass": null,
+                "at": "2026-12-22T17:41:52Z"
+              }
+            },
+            {
+              "class": "placements.test.js",
+              "module": "dashboards-js",
+              "testSet": "component",
+              "path": "dashboards-js/test/component/elements/placements.test.js",
+              "tests": 3,
+              "rows": [
+                "constructors"
+              ],
+              "stage": "S3",
+              "result": {
+                "state": "passed",
+                "passed": 3,
+                "failed": 0,
+                "skipped": 0,
+                "pass": null,
+                "at": "2026-12-22T17:41:52Z"
+              }
+            },
+            {
+              "class": "board.test.js",
+              "module": "dashboards-js",
+              "testSet": "component",
+              "path": "dashboards-js/test/component/elements/board.test.js",
+              "tests": 3,
+              "rows": [
+                "constructors"
+              ],
+              "stage": "S3",
+              "result": {
+                "state": "passed",
+                "passed": 3,
+                "failed": 0,
+                "skipped": 0,
+                "pass": null,
+                "at": "2026-12-22T17:41:52Z"
+              }
+            },
+            {
+              "class": "validate.test.js",
+              "module": "dashboards-js",
+              "testSet": "nonfunctional",
+              "path": "dashboards-js/test/nonfunctional/elements/validate.test.js",
+              "tests": 6,
+              "rows": [
+                "validation",
+                "reading-newer",
+                "stamps",
+                "unkeyed-unknown-kind",
+                "tests"
+              ],
+              "stage": "S4",
+              "result": {
+                "state": "passed",
+                "passed": 6,
+                "failed": 0,
+                "skipped": 0,
+                "pass": null,
+                "at": "2026-12-22T17:41:52Z"
+              }
+            },
+            {
+              "class": "reading.test.js",
+              "module": "dashboards-js",
+              "testSet": "component",
+              "path": "dashboards-js/test/component/elements/reading.test.js",
+              "tests": 16,
+              "rows": [
+                "reading-newer",
+                "stamps",
+                "unkeyed-unknown-kind"
+              ],
+              "stage": "S4",
+              "result": {
+                "state": "passed",
+                "passed": 16,
+                "failed": 0,
+                "skipped": 0,
+                "pass": null,
+                "at": "2026-12-22T17:41:52Z"
+              }
+            },
+            {
+              "class": "rules.test.js",
+              "module": "dashboards-js",
+              "testSet": "component",
+              "path": "dashboards-js/test/component/elements/rules.test.js",
+              "tests": 8,
+              "rows": [
+                "validation"
+              ],
+              "stage": "S4",
+              "result": {
+                "state": "passed",
+                "passed": 8,
+                "failed": 0,
+                "skipped": 0,
+                "pass": null,
+                "at": "2026-12-22T17:41:52Z"
+              }
+            },
+            {
+              "class": "order.test.js",
+              "module": "dashboards-js",
+              "testSet": "component",
+              "path": "dashboards-js/test/component/elements/order.test.js",
+              "tests": 4,
+              "rows": [
+                "validation"
+              ],
+              "stage": "S4",
+              "result": {
+                "state": "passed",
+                "passed": 4,
+                "failed": 0,
+                "skipped": 0,
+                "pass": null,
+                "at": "2026-12-22T17:41:52Z"
+              }
+            },
+            {
+              "class": "ids.test.js",
+              "module": "dashboards-js",
+              "testSet": "gating",
+              "path": "dashboards-js/test/gating/kinds/ids.test.js",
+              "tests": 2,
+              "rows": [
+                "kind-registry"
+              ],
+              "stage": "S5",
+              "result": {
+                "state": "passed",
+                "passed": 2,
+                "failed": 0,
+                "skipped": 0,
+                "pass": null,
+                "at": "2026-12-22T17:41:52Z"
+              }
+            },
+            {
+              "class": "outcome.test.js",
+              "module": "dashboards-js",
+              "testSet": "component",
+              "path": "dashboards-js/test/component/kinds/outcome.test.js",
+              "tests": 5,
+              "rows": [
+                "kind-registry"
+              ],
+              "stage": "S5",
+              "result": {
+                "state": "passed",
+                "passed": 5,
+                "failed": 0,
+                "skipped": 0,
+                "pass": null,
+                "at": "2026-12-22T17:41:52Z"
+              }
+            },
+            {
+              "class": "registry.test.js",
+              "module": "dashboards-js",
+              "testSet": "component",
+              "path": "dashboards-js/test/component/kinds/registry.test.js",
+              "tests": 8,
+              "rows": [
+                "kind-registry",
+                "document-kind"
+              ],
+              "stage": "S5",
+              "result": {
+                "state": "passed",
+                "passed": 8,
+                "failed": 0,
+                "skipped": 0,
+                "pass": null,
+                "at": "2026-12-22T17:41:52Z"
+              }
+            },
+            {
+              "class": "shipped.test.js",
+              "module": "dashboards-js",
+              "testSet": "component",
+              "path": "dashboards-js/test/component/kinds/shipped.test.js",
+              "tests": 1,
+              "rows": [
+                "kind-registry"
+              ],
+              "stage": "S5",
+              "result": {
+                "state": "passed",
+                "passed": 1,
+                "failed": 0,
+                "skipped": 0,
+                "pass": null,
+                "at": "2026-12-22T17:41:52Z"
+              }
+            },
+            {
+              "class": "index.test.js",
+              "module": "dashboards-js",
+              "testSet": "gating",
+              "path": "dashboards-js/test/gating/index.test.js",
+              "tests": 3,
+              "rows": [
+                "constructors",
+                "tests"
+              ],
+              "stage": "S6",
+              "result": {
+                "state": "passed",
+                "passed": 3,
+                "failed": 0,
+                "skipped": 0,
+                "pass": null,
+                "at": "2026-12-22T17:41:52Z"
+              }
+            },
+            {
+              "class": "src.test.js",
+              "module": "dashboards-js",
+              "testSet": "gating",
+              "path": "dashboards-js/test/gating/src.test.js",
+              "tests": 5,
+              "rows": [
+                "tests"
+              ],
+              "stage": "S6",
+              "result": {
+                "state": "passed",
+                "passed": 5,
+                "failed": 0,
+                "skipped": 0,
+                "pass": null,
+                "at": "2026-12-22T17:41:52Z"
+              }
+            },
+            {
+              "class": "component/elements/build.test.js",
+              "module": "dashboards-js",
+              "testSet": "component",
+              "path": "dashboards-js/test/component/elements/build.test.js",
+              "tests": 17,
+              "rows": [
+                "constructors",
+                "writer-form"
+              ],
+              "stage": "S3",
+              "result": {
+                "state": "passed",
+                "passed": 17,
+                "failed": 0,
+                "skipped": 0,
+                "pass": null,
+                "at": "2026-12-22T17:41:52Z"
+              }
+            },
+            {
+              "class": "gating/elements/patterns.test.js",
+              "module": "dashboards-js",
+              "testSet": "gating",
+              "path": "dashboards-js/test/gating/elements/patterns.test.js",
+              "tests": 4,
+              "rows": [
+                "writer-form",
+                "stamps"
+              ],
+              "stage": "S2",
+              "result": {
+                "state": "passed",
+                "passed": 4,
+                "failed": 0,
+                "skipped": 0,
+                "pass": null,
+                "at": "2026-12-22T17:41:52Z"
+              }
+            },
+            {
+              "class": "gating/elements/validate.test.js",
+              "module": "dashboards-js",
+              "testSet": "gating",
+              "path": "dashboards-js/test/gating/elements/validate.test.js",
+              "tests": 6,
+              "rows": [
+                "validation",
+                "reading-newer",
+                "stamps",
+                "unkeyed-unknown-kind",
+                "tests"
+              ],
+              "stage": "S4",
+              "result": {
+                "state": "passed",
+                "passed": 6,
+                "failed": 0,
+                "skipped": 0,
+                "pass": null,
+                "at": "2026-12-22T17:41:52Z"
+              }
+            },
+            {
+              "class": "component/elements/validate.test.js",
+              "module": "dashboards-js",
+              "testSet": "component",
+              "path": "dashboards-js/test/component/elements/validate.test.js",
+              "tests": 7,
+              "rows": [
+                "validation"
+              ],
+              "stage": "S4",
+              "result": {
+                "state": "passed",
+                "passed": 7,
+                "failed": 0,
+                "skipped": 0,
+                "pass": null,
+                "at": "2026-12-22T17:41:52Z"
+              }
+            },
+            {
+              "class": "deterministic/elements/validate.test.js",
+              "module": "dashboards-js",
+              "testSet": "deterministic",
+              "path": "dashboards-js/test/deterministic/elements/validate.test.js",
+              "tests": 2,
+              "rows": [
+                "validation"
+              ],
+              "stage": "S4",
+              "result": {
+                "state": "passed",
+                "passed": 2,
+                "failed": 0,
+                "skipped": 0,
+                "pass": null,
+                "at": "2026-12-22T17:41:52Z"
+              }
+            },
+            {
+              "class": "deterministic/elements/order.test.js",
+              "module": "dashboards-js",
+              "testSet": "deterministic",
+              "path": "dashboards-js/test/deterministic/elements/order.test.js",
+              "tests": 2,
+              "rows": [
+                "validation"
+              ],
+              "stage": "Quality Review 1 fixes",
+              "result": {
+                "state": "passed",
+                "passed": 2,
+                "failed": 0,
+                "skipped": 0,
+                "pass": null,
+                "at": "2026-12-22T17:41:52Z"
+              }
+            },
+            {
+              "class": "deterministic/elements/problem.test.js",
+              "module": "dashboards-js",
+              "testSet": "deterministic",
+              "path": "dashboards-js/test/deterministic/elements/problem.test.js",
+              "tests": 2,
+              "rows": [
+                "validation"
+              ],
+              "stage": "Quality Review 1 fixes",
+              "result": {
+                "state": "passed",
+                "passed": 2,
+                "failed": 0,
+                "skipped": 0,
+                "pass": null,
+                "at": "2026-12-22T17:41:52Z"
+              }
+            },
+            {
+              "class": "deterministic/kinds/outcome.test.js",
+              "module": "dashboards-js",
+              "testSet": "deterministic",
+              "path": "dashboards-js/test/deterministic/kinds/outcome.test.js",
+              "tests": 2,
+              "rows": [
+                "kind-registry"
+              ],
+              "stage": "Quality Review 1 fixes",
+              "result": {
+                "state": "passed",
+                "passed": 2,
+                "failed": 0,
+                "skipped": 0,
+                "pass": null,
+                "at": "2026-12-22T17:41:52Z"
+              }
+            },
+            {
+              "class": "deterministic/kinds/registry.test.js",
+              "module": "dashboards-js",
+              "testSet": "deterministic",
+              "path": "dashboards-js/test/deterministic/kinds/registry.test.js",
+              "tests": 3,
+              "rows": [
+                "kind-registry",
+                "document-kind"
+              ],
+              "stage": "Quality Review 1 fixes",
+              "result": {
+                "state": "passed",
+                "passed": 3,
+                "failed": 0,
+                "skipped": 0,
+                "pass": null,
+                "at": "2026-12-22T17:41:52Z"
+              }
+            },
+            {
+              "class": "gating/elements/build.test.js",
+              "module": "dashboards-js",
+              "testSet": "gating",
+              "path": "dashboards-js/test/gating/elements/build.test.js",
+              "tests": 4,
+              "rows": [
+                "constructors"
+              ],
+              "stage": "Quality Review 1 fixes",
+              "result": {
+                "state": "passed",
+                "passed": 4,
+                "failed": 0,
+                "skipped": 0,
+                "pass": null,
+                "at": "2026-12-22T17:41:52Z"
+              }
+            },
+            {
+              "class": "gating/kinds/outcome.test.js",
+              "module": "dashboards-js",
+              "testSet": "gating",
+              "path": "dashboards-js/test/gating/kinds/outcome.test.js",
+              "tests": 3,
+              "rows": [
+                "kind-registry",
+                "validation"
+              ],
+              "stage": "Quality Review 1 fixes",
+              "result": {
+                "state": "passed",
+                "passed": 3,
+                "failed": 0,
+                "skipped": 0,
+                "pass": null,
+                "at": "2026-12-22T17:41:52Z"
+              }
+            },
+            {
+              "class": "gating/kinds/registry.test.js",
+              "module": "dashboards-js",
+              "testSet": "gating",
+              "path": "dashboards-js/test/gating/kinds/registry.test.js",
+              "tests": 3,
+              "rows": [
+                "kind-registry",
+                "document-kind"
+              ],
+              "stage": "Quality Review 1 fixes",
+              "result": {
+                "state": "passed",
+                "passed": 3,
+                "failed": 0,
+                "skipped": 0,
+                "pass": null,
+                "at": "2026-12-22T17:41:52Z"
+              }
+            },
+            {
+              "class": "deterministic/elements/refusal.test.js",
+              "module": "dashboards-js",
+              "testSet": "deterministic",
+              "path": "dashboards-js/test/deterministic/elements/refusal.test.js",
+              "tests": 2,
+              "rows": [
+                "constructors"
+              ],
+              "stage": "Quality Review 2 fixes",
+              "result": {
+                "state": "passed",
+                "passed": 2,
+                "failed": 0,
+                "skipped": 0,
+                "pass": null,
+                "at": "2026-12-22T17:41:52Z"
+              }
+            },
+            {
+              "class": "gating/elements/problem.test.js",
+              "module": "dashboards-js",
+              "testSet": "gating",
+              "path": "dashboards-js/test/gating/elements/problem.test.js",
+              "tests": 2,
+              "rows": [
+                "validation"
+              ],
+              "stage": "Quality Review 2 fixes",
+              "result": {
+                "state": "passed",
+                "passed": 2,
+                "failed": 0,
+                "skipped": 0,
+                "pass": null,
+                "at": "2026-12-22T17:41:52Z"
+              }
+            },
+            {
+              "class": "gating/kinds/shipped.test.js",
+              "module": "dashboards-js",
+              "testSet": "gating",
+              "path": "dashboards-js/test/gating/kinds/shipped.test.js",
+              "tests": 1,
+              "rows": [
+                "kind-registry"
+              ],
+              "stage": "Quality Review 2 fixes",
+              "result": {
+                "state": "passed",
+                "passed": 1,
+                "failed": 0,
+                "skipped": 0,
+                "pass": null,
+                "at": "2026-12-22T17:41:52Z"
+              }
+            },
+            {
+              "class": "nonfunctional/elements/build.test.js",
+              "module": "dashboards-js",
+              "testSet": "nonfunctional",
+              "path": "dashboards-js/test/nonfunctional/elements/build.test.js",
+              "tests": 3,
+              "rows": [
+                "constructors",
+                "tests"
+              ],
+              "stage": "Quality Review 2 fixes",
+              "result": {
+                "state": "passed",
+                "passed": 3,
+                "failed": 0,
+                "skipped": 0,
+                "pass": null,
+                "at": "2026-12-22T17:41:52Z"
+              }
+            },
+            {
+              "class": "deterministic/elements/patterns.test.js",
+              "module": "dashboards-js",
+              "testSet": "deterministic",
+              "path": "dashboards-js/test/deterministic/elements/patterns.test.js",
+              "tests": 1,
+              "rows": [
+                "constructors",
+                "validation"
+              ],
+              "stage": "Quality Review 3 fixes",
+              "result": {
+                "state": "passed",
+                "passed": 1,
+                "failed": 0,
+                "skipped": 0,
+                "at": "2026-12-22T17:41:52Z"
+              }
+            },
+            {
+              "class": "deterministic/elements/reading.test.js",
+              "module": "dashboards-js",
+              "testSet": "deterministic",
+              "path": "dashboards-js/test/deterministic/elements/reading.test.js",
+              "tests": 1,
+              "rows": [
+                "reading-newer",
+                "validation"
+              ],
+              "stage": "Quality Review 3 fixes",
+              "result": {
+                "state": "passed",
+                "passed": 1,
+                "failed": 0,
+                "skipped": 0,
+                "at": "2026-12-22T17:41:52Z"
+              }
+            },
+            {
+              "class": "deterministic/elements/rules.test.js",
+              "module": "dashboards-js",
+              "testSet": "deterministic",
+              "path": "dashboards-js/test/deterministic/elements/rules.test.js",
+              "tests": 2,
+              "rows": [
+                "validation"
+              ],
+              "stage": "Quality Review 3 fixes",
+              "result": {
+                "state": "passed",
+                "passed": 2,
+                "failed": 0,
+                "skipped": 0,
+                "at": "2026-12-22T17:41:52Z"
+              }
+            },
+            {
+              "class": "gating/elements/placements.test.js",
+              "module": "dashboards-js",
+              "testSet": "gating",
+              "path": "dashboards-js/test/gating/elements/placements.test.js",
+              "tests": 1,
+              "rows": [
+                "constructors"
+              ],
+              "stage": "Quality Review 3 fixes",
+              "result": {
+                "state": "passed",
+                "passed": 1,
+                "failed": 0,
+                "skipped": 0,
+                "at": "2026-12-22T17:41:52Z"
+              }
+            },
+            {
+              "class": "gating/elements/refusal.test.js",
+              "module": "dashboards-js",
+              "testSet": "gating",
+              "path": "dashboards-js/test/gating/elements/refusal.test.js",
+              "tests": 1,
+              "rows": [
+                "constructors"
+              ],
+              "stage": "Quality Review 3 fixes",
+              "result": {
+                "state": "passed",
+                "passed": 1,
+                "failed": 0,
+                "skipped": 0,
+                "at": "2026-12-22T17:41:52Z"
+              }
+            }
+          ],
+          "amended": [
+            {
+              "class": "schema.test.js",
+              "module": "dashboards-js",
+              "testSet": "gating",
+              "path": "dashboards-js/test/gating/contract/schema.test.js",
+              "rows": [
+                "stamps"
+              ],
+              "stage": "S1",
+              "tests": 24,
+              "result": {
+                "state": "passed",
+                "passed": 24,
+                "failed": 0,
+                "skipped": 0,
+                "pass": null,
+                "at": "2026-12-22T17:41:52Z"
+              }
+            },
+            {
+              "class": "fixtures.test.js",
+              "module": "dashboards-js",
+              "testSet": "gating",
+              "path": "dashboards-js/test/gating/contract/fixtures.test.js",
+              "rows": [
+                "stamps",
+                "reading-newer",
+                "unkeyed-unknown-kind"
+              ],
+              "stage": "S1",
+              "tests": 11,
+              "result": {
+                "state": "passed",
+                "passed": 11,
+                "failed": 0,
+                "skipped": 0,
+                "pass": null,
+                "at": "2026-12-22T17:41:52Z"
+              }
+            },
+            {
+              "class": "package.test.js",
+              "module": "dashboards-js",
+              "testSet": "gating",
+              "path": "dashboards-js/test/gating/package.test.js",
+              "tests": 10,
+              "rows": [
+                "constructors"
+              ],
+              "stage": "S6",
+              "result": {
+                "state": "passed",
+                "passed": 10,
+                "failed": 0,
+                "skipped": 0,
+                "pass": null,
+                "at": "2026-12-22T17:41:52Z"
+              }
+            }
+          ],
+          "relevant": [
+            {
+              "class": "vocabulary.test.js",
+              "module": "dashboards-js",
+              "testSet": "gating",
+              "path": "dashboards-js/test/gating/contract/vocabulary.test.js",
+              "tests": 3,
+              "result": {
+                "state": "passed",
+                "passed": 3,
+                "failed": 0,
+                "skipped": 0,
+                "pass": null,
+                "at": "2026-12-22T17:41:52Z"
+              }
+            },
+            {
+              "class": "tokens.test.js",
+              "module": "dashboards-js",
+              "testSet": "gating",
+              "path": "dashboards-js/test/gating/contract/tokens.test.js",
+              "tests": 6,
+              "result": {
+                "state": "passed",
+                "passed": 6,
+                "failed": 0,
+                "skipped": 0,
+                "pass": null,
+                "at": "2026-12-22T17:41:52Z"
+              }
+            },
+            {
+              "class": "package-lock.test.js",
+              "module": "dashboards-js",
+              "testSet": "gating",
+              "path": "dashboards-js/test/gating/package-lock.test.js",
+              "tests": 1,
+              "result": {
+                "state": "passed",
+                "passed": 1,
+                "failed": 0,
+                "skipped": 0,
+                "pass": null,
+                "at": "2026-12-22T17:41:52Z"
+              }
+            },
+            {
+              "class": "tsconfig.test.js",
+              "module": "dashboards-js",
+              "testSet": "gating",
+              "path": "dashboards-js/test/gating/tsconfig.test.js",
+              "tests": 5,
+              "result": {
+                "state": "passed",
+                "passed": 5,
+                "failed": 0,
+                "skipped": 0,
+                "pass": null,
+                "at": "2026-12-22T17:41:52Z"
+              }
+            },
+            {
+              "class": "integration/contract/vocabulary.test.js",
+              "module": "dashboards-js",
+              "testSet": "integration",
+              "path": "dashboards-js/test/integration/contract/vocabulary.test.js",
+              "tests": 1,
+              "result": {
+                "state": "passed",
+                "passed": 1,
+                "failed": 0,
+                "skipped": 0,
+                "pass": null,
+                "at": "2026-12-22T17:41:52Z"
+              }
+            }
+          ],
+          "base": "main",
+          "rowNames": {
+            "constructors": "One constructor per element kind",
+            "writer-form": "What a tree is written as",
+            "validation": "The check of a tree against the contract",
+            "reading-newer": "The rule for versions, as a reader",
+            "stamps": "A stamp that names no instant",
+            "kind-registry": "The registry of board kinds",
+            "document-kind": "A data document's kind",
+            "unkeyed-unknown-kind": "Documents for an unknown kind with no usable key",
+            "reserved-names": "The names Windows reserves, read again",
+            "tests": "The tests on the contract's documents"
+          }
+        },
+        "run": {
+          "visits": [
+            {
+              "step": "interview",
+              "label": "Interview · visit 1",
+              "family": "planning",
+              "shade": 33,
+              "from": "2026-12-20T23:06:42Z",
+              "to": "2026-12-22T04:16:32Z",
+              "ms": 104990000
+            },
+            {
+              "step": "interview",
+              "label": "Interview · visit 2",
+              "family": "planning",
+              "shade": 33,
+              "from": "2026-12-22T14:35:56Z",
+              "to": "2026-12-22T14:38:35Z",
+              "ms": 159000
+            },
+            {
+              "step": "research",
+              "label": "Research",
+              "family": "planning",
+              "shade": 67,
+              "from": "2026-12-22T14:38:35Z",
+              "to": "2026-12-22T15:09:25Z",
+              "ms": 1850000
+            },
+            {
+              "step": "plan",
+              "label": "Plan",
+              "family": "planning",
+              "shade": 100,
+              "from": "2026-12-22T15:09:25Z",
+              "to": "2026-12-22T16:01:07Z",
+              "ms": 3102000
+            },
+            {
+              "step": "branch",
+              "label": "Branch",
+              "family": "build",
+              "shade": 0,
+              "from": "2026-12-22T16:01:07Z",
+              "to": "2026-12-22T16:01:07Z",
+              "ms": 0
+            },
+            {
+              "step": "implementation",
+              "label": "Implementation",
+              "family": "build",
+              "shade": 100,
+              "from": "2026-12-22T16:01:07Z",
+              "to": "2026-12-22T16:45:05Z",
+              "ms": 2638000
+            },
+            {
+              "step": "qa",
+              "label": "Quality Review 1",
+              "family": "checking",
+              "shade": 0,
+              "from": "2026-12-22T16:45:05Z",
+              "to": "2026-12-22T16:55:36Z",
+              "ms": 631000
+            },
+            {
+              "step": "remediation",
+              "label": "Correction",
+              "family": "checking",
+              "shade": 100,
+              "from": "2026-12-22T16:55:36Z",
+              "to": "2026-12-22T17:06:30Z",
+              "ms": 654000
+            },
+            {
+              "step": "qa",
+              "label": "Quality Review 2",
+              "family": "checking",
+              "shade": 0,
+              "from": "2026-12-22T17:06:30Z",
+              "to": "2026-12-22T17:16:15Z",
+              "ms": 585000
+            },
+            {
+              "step": "remediation",
+              "label": "Correction of Quality Review 2",
+              "family": "checking",
+              "shade": 100,
+              "from": "2026-12-22T17:16:15Z",
+              "to": "2026-12-22T17:20:39Z",
+              "ms": 264000
+            },
+            {
+              "step": "qa",
+              "label": "Quality Review 3",
+              "family": "checking",
+              "shade": 0,
+              "from": "2026-12-22T17:20:39Z",
+              "to": "2026-12-22T17:26:29Z",
+              "ms": 350000
+            },
+            {
+              "step": "remediation",
+              "label": "Correction of Quality Review 3",
+              "family": "checking",
+              "shade": 100,
+              "from": "2026-12-22T17:37:10Z",
+              "to": "2026-12-22T17:41:52Z",
+              "ms": 282000
+            }
+          ],
+          "activeMs": 115505000,
+          "untimed": 1,
+          "rows": 13,
+          "asBuilt": {
+            "amended": 3,
+            "as-planned": 6,
+            "deviated": 1,
+            "partially-built": 1,
+            "in-progress": 1,
+            "pending": 1
+          },
+          "qa": [
+            {
+              "pass": 1,
+              "verdict": "changes-requested",
+              "at": "2026-12-22T16:55:36Z",
+              "findings": {
+                "test": 10,
+                "code": 4
+              },
+              "route": "remediation"
+            },
+            {
+              "pass": 2,
+              "verdict": "changes-requested",
+              "at": "2026-12-22T17:16:15Z",
+              "findings": {
+                "test": 13,
+                "code": 1
+              },
+              "route": "remediation"
+            },
+            {
+              "pass": 3,
+              "verdict": "changes-requested",
+              "at": "2026-12-22T17:26:29Z",
+              "findings": {
+                "test": 9,
+                "code": 2
+              },
+              "route": null
+            }
+          ],
+          "sized": "2026-12-20T23:06:42Z",
+          "merged": null
         }
       },
       "gap": {
@@ -2283,7 +3776,7 @@ window.dashboardLive&&window.dashboardLive("plan",
       },
       "asBuilt": {
         "state": "pending",
-        "summary": "Filed as #6; its run has not started."
+        "summary": "#6's run has started; it is not merged yet."
       }
     },
     {
@@ -3009,7 +4502,11 @@ window.dashboardLive&&window.dashboardLive("plan",
   },
   "links": {
     "workBoard": "../index.html",
-    "repoBoard": "../../dashboards/index.html"
+    "repoBoard": "../../dashboards/index.html",
+    "boards": {
+      "dashboards-js-elements": "../../dashboards/dashboards-js-elements/index.html",
+      "dashboards-js-board-kinds": "../../dashboards/dashboards-js-board-kinds/index.html"
+    }
   }
 }
 );

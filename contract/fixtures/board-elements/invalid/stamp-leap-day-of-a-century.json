@@ -1,0 +1,12 @@
+{
+  "schema": "board-elements/1",
+  "kind": "work-board",
+  "title": "A time on 29 February of a century that is no leap year",
+  "footer": [
+    {
+      "kind": "Text",
+      "key": "updated-at",
+      "time": "1900-02-29T00:00:00Z"
+    }
+  ]
+}

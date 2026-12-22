@@ -480,8 +480,9 @@ export function majorOf(schema) {
  * lists header, tabs, the inspector's entries' children, legends and footer, in that order; each list from its first
  * entry; each element before what it holds, which is the elements of the lists its kind takes, its children, or its
  * offChildren and then its onChildren. A field that an element's kind does not take is not read. An element of a kind
- * the major does not hold is given, for its kind and its key, and nothing it holds is read. An entry that is no object
- * with a kind and a key is skipped.
+ * the major does not hold is given, for its kind and its key, and nothing it holds is read. An entry whose kind is a
+ * string is an element of that kind, whether or not it carries a key, and its key is read only where it is a string;
+ * an entry that is no object with a string kind is skipped.
  * @param {Json} document
  * @param {Major} major  what a reader of the major reads, as majorOf gives it
  * @returns {readonly Placed[]}
@@ -499,7 +500,7 @@ export function elementsOf(document, major) {
    */
   const walk = (list, at, parent) => {
     listOf(list).forEach((entry, index) => {
-      if (!isObject(entry) || typeof entry.kind !== "string" || typeof entry.key !== "string") {
+      if (!isObject(entry) || typeof entry.kind !== "string") {
         return;
       }
       const place = `${at}/${index}`;
