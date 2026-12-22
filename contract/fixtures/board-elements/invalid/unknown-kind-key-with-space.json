@@ -1,0 +1,11 @@
+{
+  "schema": "board-elements/1",
+  "kind": "work-board",
+  "title": "An element of an unknown kind whose key holds a space",
+  "header": [
+    {
+      "kind": "Gauge",
+      "key": "header gauge"
+    }
+  ]
+}

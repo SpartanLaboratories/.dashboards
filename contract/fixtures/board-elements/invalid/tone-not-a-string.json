@@ -1,0 +1,12 @@
+{
+  "schema": "board-elements/1",
+  "kind": "work-board",
+  "title": "A tone that is a number",
+  "header": [
+    {
+      "kind": "Box",
+      "key": "swatch",
+      "tone": 5
+    }
+  ]
+}

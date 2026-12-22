@@ -1,0 +1,12 @@
+{
+  "schema": "board-elements/1",
+  "kind": "work-board",
+  "title": "A time at the minute 60",
+  "footer": [
+    {
+      "kind": "Text",
+      "key": "updated-at",
+      "time": "2026-12-20T23:60:00Z"
+    }
+  ]
+}

@@ -24,3 +24,15 @@ organization's [versioning rule](https://github.com/SpartanLaboratories/.github/
   and, against a SpartanUI checkout beside this repository's, in the integration set. `dashboards-js` gains Ajv
   8.20.0, pinned exactly, as the development dependency its tests import, and continuous integration installs from
   the lock file before the test sets in both runs.
+- Elements and Board kinds in `dashboards-js`: one constructor for each of the 31 kinds of element, the 7 marks, the 7
+  actions and the 4 placements and one for the top level, each returning a frozen plain value in the writer's form;
+  `validate`, which reads a `board-elements/1` document as a reader of the contract reads it and returns every problem,
+  each by its keyword or rule and its place; the registry of board kinds, an immutable value shipped with none, which
+  finds a data document's kind by the schema it names; the package's one entry point; and tests of them on the
+  contract's documents. The contract gains twelve invalid documents: six for a time that names no instant, one for a
+  tone that is no string, and five for an element of a kind a reader does not know with no usable key.
+
+### Changed
+
+- The contract's stamp now refuses a time that names no instant: a month or a day that does not exist, 29 February of
+  a year that is not a leap year, an hour of 24, and a minute or a second of 60.

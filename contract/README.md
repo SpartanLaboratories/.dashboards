@@ -57,16 +57,19 @@ graduates, an incompatible change may be made under the same major ([The rule fo
   - ignores a field, a mark, an action or a placement it does not know;
   - ignores `at` and `size` on a child of a Group whose placement it does not know, placing the children in a column;
   - takes the default for a tone, a text role or a state it does not know, and for another value it does not know of
-    a field that takes one of a set of names (a Box's `corners`, a Line's `heads`, a step's `status`);
+    a field that takes one of a set of names (a Box's `corners`, a Line's `heads`, a step's `status`); a value of such
+    a field that is no string is no name, and is refused as a field of the wrong type;
   - hands off a board of a kind it does not know in the index, and draws a `board-elements/1` document of a board
     kind it does not know as it draws any other;
   - draws an element of a kind it does not know as one line, "This part could not be drawn from the board's data;
     the rest of the board is unaffected.", and keeps the rest of the document; of such an element it reads its kind
     and its key alone, and of every element only the fields its kind takes, as
-    [the rules beyond the schemas](#the-rules-beyond-the-schemas) say;
+    [the rules beyond the schemas](#the-rules-beyond-the-schemas) say; it refuses one whose key is missing, is no
+    string or holds white space, at the element, as it refuses an element of a kind it knows with such a key;
   - refuses a document that breaks a [rule beyond the schemas](#the-rules-beyond-the-schemas), or a requirement the
     schema states of what the reader knows: a missing key, a field of the wrong type, a number that is not whole, a
-    time or an address of the wrong form, a list of Tabs or of Legends that holds another kind.
+    time or an address of the wrong form, the top level's `tabs` or `legends` holding an entry of another kind than
+    Tab or Legend, refused at the entry's `kind`.
 - **A schema states what a writer of its major writes**, so it refuses what a later writer of the same major may add.
   The [newer documents](#the-documents-to-test-against) are those a reader accepts and the schema refuses; the
   invalid documents are those every reader refuses.
@@ -182,7 +185,10 @@ character other than white space, so that a board may add a form of key without 
 
 **Numbers and times.** Every number is a whole number: a fraction prints differently in JavaScript, on the JVM and on
 Wasm, so a document read and written again would change. A time is a whole-second UTC stamp, such as
-`2026-12-20T14:07:00Z`; a writer cuts the milliseconds, and each renderer shows a time in its reader's zone.
+`2026-12-20T14:07:00Z`, that names an instant, a day of the Gregorian calendar (29 February only in a leap year, 0000
+among them), an hour from 00 to 23 and a minute and a second from 00 to 59: `2026-02-30T14:07:00Z`,
+`2026-12-20T24:00:00Z` and `2026-12-31T23:59:60Z` are refused. A writer cuts the milliseconds, and each renderer shows a
+time in its reader's zone.
 
 ## The rules beyond the schemas
 
@@ -215,10 +221,13 @@ document and the same document with its fields in another order are refused alik
 alone. Its key is counted by `key-once`, at its place in the order of keys, and found by `key-target`, so an action, an
 Arrow or a Tracer may name it; it is no Tab, no Disclosure and no Switch, so `tabs-together` and `target-kind` read it
 as an element of another kind. Nothing else of it is read: not its other fields, its marks or its action, and nothing
-it holds, so no key inside it is counted or found and no rule is checked inside it. **A field the reader does not
-know** is read the same way: a reader reads of an element the fields its kind takes and no other, so a list of
-elements or of parts in a field its kind does not take is not read, and no key in it is counted or found. A later
-writer of the major that adds a kind or a field therefore names a key that stands only inside it from inside it
+it holds, so no key inside it is counted or found and no rule is checked inside it. Such an element whose key is
+missing, is no string or holds white space is refused at the element, as an element of a kind the reader knows with
+such a key is; and one that stands in the top level's `tabs` or `legends` is refused at its `kind`, at
+`/tabs/<n>/kind` or `/legends/<n>/kind`, as an entry of any other kind than Tab or Legend there is. **A field the
+reader does not know** is read the same way: a reader reads of an element the fields its kind takes and no other, so a
+list of elements or of parts in a field its kind does not take is not read, and no key in it is counted or found. A
+later writer of the major that adds a kind or a field therefore names a key that stands only inside it from inside it
 alone.
 
 For `board-index/1`:
@@ -322,9 +331,10 @@ entry per document of the folder.
   schema refuses a document by is refused by an invalid or a newer document, and each branch of each rule beyond a
   schema is broken by an invalid one. The invalid documents also show each kind of requirement a reader refuses: a
   missing key, a field of the wrong type, a number that is not whole, a time or an address of the wrong form, a list of
-  Tabs or of Legends that holds another kind, and a key that holds white space outside ASCII. What they do not show one
-  by one, the tests of the schemas hold against their lists: each form closed, each type one type, and each reference,
-  requirement, bound, named value, pattern and default.
+  Tabs or of Legends that holds another kind, and a key that holds white space outside ASCII; and a time that names no
+  instant, a named value that is no string, and an element of a kind the reader does not know with no usable key. What
+  they do not show one by one, the tests of the schemas hold against their lists: each form closed, each type one type,
+  and each reference, requirement, bound, named value, pattern and default.
 - [`fixtures.test.js`](../dashboards-js/test/gating/contract/fixtures.test.js) lists every file of each schema's
   folder, documents and records alike, with the SHA-256 of its bytes. A document or a record added, changed or taken
   out changes its line there in the same change; the test names a file the list lacks, a file that is missing, and the

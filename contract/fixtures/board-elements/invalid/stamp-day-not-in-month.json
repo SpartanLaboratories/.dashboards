@@ -1,0 +1,12 @@
+{
+  "schema": "board-elements/1",
+  "kind": "work-board",
+  "title": "A time on a day its month does not have",
+  "footer": [
+    {
+      "kind": "Text",
+      "key": "updated-at",
+      "time": "2026-02-30T14:07:00Z"
+    }
+  ]
+}

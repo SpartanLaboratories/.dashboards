@@ -1,0 +1,12 @@
+{
+  "schema": "board-elements/1",
+  "kind": "work-board",
+  "title": "An element of an unknown kind among the board's Tabs",
+  "tabs": [
+    {
+      "kind": "Gauge",
+      "key": "tab-gauge",
+      "text": "Gauge"
+    }
+  ]
+}

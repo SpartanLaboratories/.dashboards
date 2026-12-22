@@ -326,6 +326,7 @@ const MANIFEST = new Map([
       ["invalid/key-with-byte-order-mark.json", "f7dfd2ce910f39148609732f9a5938436d4b08f17268b43992dcfdd9ff8cd0dc"],
       ["invalid/key-with-no-break-space.json", "3b4a271bcd4f35f69500ede9e89779d7bbe49576d6b976ae3c4af85dde8a1cbe"],
       ["invalid/legends-hold-a-card.json", "63ffbfc2c04e994c567d95e07b0788a67920d5cf5be8792166402ffb74001390"],
+      ["invalid/legends-hold-an-unknown-kind.json", "143279e1dc7f9d21818030c5adef50d3057ff06c727b2b0df7a7b5322eb73a03"],
       ["invalid/link-not-http.json", "5d102dff92ae4607224cb9a3a9096b8256eae588db332cd13456c6ab1a12e609"],
       ["invalid/negative-value.json", "2aaf370a2f16b75cb8114b2208f61d32465a9c248db55bffd58cde954753e02d"],
       ["invalid/no-key.json", "173c2b81f3bc98d9bfa4a22c3d5466d7f207db0ccfc02049c272684a300087d5"],
@@ -336,11 +337,18 @@ const MANIFEST = new Map([
       ["invalid/set-switch-wrong-kind.json", "bc953ea96c64e468d6f174af686ca577c05c06b3f5691e04d7a2b0b096cc6f03"],
       ["invalid/size-off-canvas.json", "c5ba37ecb051858d96196e266fec64c486e210f570d268f28989ba79171323fc"],
       ["invalid/slots-over-max.json", "9c030c5059d7b93af46d1b16d24d3bca4713d783ed06e9f4d77ef6526b92b2a2"],
+      ["invalid/stamp-day-not-in-month.json", "29b33f396bdd5d4abba9dbadf2d110110f2855a0bdd9e42065ff478b108d2596"],
+      ["invalid/stamp-hour-24.json", "b6b5ea6becc36dc0e48a4136cc182fd4c74af92195d2bc1b660ef697bf92ba23"],
+      ["invalid/stamp-leap-day-of-a-century.json", "6bef17601bdae1c9faa82a391ad06419540bed8d6b8e81180767f478d7e5747b"],
+      ["invalid/stamp-minute-60.json", "2862509cfaa72fa07dbb40aa9bb940f02600bc031ac7dc7e4f97bbd8e0cb4a4d"],
+      ["invalid/stamp-month-13.json", "8bff884ed066c02956307288bbc50956f89e9a3af3d270c4276135d92f5e5fba"],
+      ["invalid/stamp-second-60.json", "87269ac3c61370ab99db91f0b51cbdd90757866736c87895fa022b0306297e8b"],
       ["invalid/stamp-with-milliseconds.json", "2d5504b193499d5b5ef72cc47690563fa906c455f0c2a27c3bd709ae32bcfafb"],
       ["invalid/stat-over-total.json", "f6f76c7dd1e32e43a71966ed21ae53b479444028ffd784cd02205261bd4f0ab5"],
       ["invalid/subject-twice.json", "1db3ddb89fab1fb9ecb0164500ba9c42dec756bc35173595af6fa61174d69914"],
       ["invalid/tab-among-others.json", "5f0f5e504af0d9832cc40a100570b245e48f2f3e63bebd112a1184e8a5e1a9aa"],
       ["invalid/tabs-hold-a-card.json", "8ad53c76e5cfd1ce5a23f34e7ee3ba6700aba1259b8fdf29bd48b9975d4fd7a5"],
+      ["invalid/tabs-hold-an-unknown-kind.json", "70525719ae1b5acb0ba62435380974b70abbdacdbefadbadc08d8cbbacc9db12"],
       ["invalid/tabs-together-footer.json", "3d0ab47217cf3998d8a5d6b221f6b0769c1790f6b9feb633484bd8de48d5c0af"],
       ["invalid/tabs-together-header.json", "f690c1f52d54850258b91de02a5e63c5b0ee66ef99f8df62537feed1eecbf97e"],
       ["invalid/tabs-together-inspector.json", "c80e0919e1d686be5e95271de4e99c29d9697911f3872a6e58ac1e05125e54fd"],
@@ -355,11 +363,15 @@ const MANIFEST = new Map([
       ["invalid/text-without-text-or-time.json", "9f4f7faebdb1594a9fdb62c0db4d22fc23187dcfef5bec0758401c6096078b9e"],
       ["invalid/toggle-unknown-kind.json", "26484f2b739314d862d416895e94e6b2d7cc735eedf737e7797daf4b54cb3e7a"],
       ["invalid/toggle-wrong-kind.json", "6cbe59818e2c031494dc53a197d3b68cffcd651a735602a8ac5d1b32f805cd3b"],
+      ["invalid/tone-not-a-string.json", "e286e5f5efd118df66ed4b0ea499bea54d5305aa0068f27aed09c6a54d2823b9"],
       ["invalid/tracer-to-nothing.json", "1463b546f46818255e8f73a088b8883da57da6eff1fe23329ac9ac99df08e61e"],
       ["invalid/tracer-to-unknown-field.json", "4d90d90352f842548a841b134abe19a1eb4bc172c6457d8283bedda1ba97a222"],
+      ["invalid/unknown-kind-key-not-string.json", "7a0e9c1abfc1d5972a3a27999632118a5e020d92e32ac3e0104fffe1392df0e1"],
+      ["invalid/unknown-kind-key-with-space.json", "89ac019c303f7546b03ea5033a3c017e1910d305693113cce8b28fc219470956"],
+      ["invalid/unknown-kind-no-key.json", "bf67cd6ac7e83f8e800eb31b2294589fe4423e54305f4bc79f7758d214232b91"],
       ["invalid/value-not-whole.json", "678845c4dd4e93c81cc3a3730900e8ec8eb60e2497b5edeb019de6b46b40a4d1"],
       ["invalid/wrong-schema.json", "045991a077969b6eda421e04c86b9c63fe1b01ce93267f52936c14ffe7fd3ced"],
-      ["invalid.json", "a56eb0317670eea2db2f2bd3281b114af124dec8a82a67985564fa3fd0df272d"],
+      ["invalid.json", "58a0b5d39d386be3e26491f5d233ef52a10f75e40f413e0278b1bfa73d3ea0f2"],
       ["newer/unknown-action.json", "001438089d4f649b5414a57aceb96cd1a0e1f5bc0a2150002dba30474b4ce815"],
       ["newer/unknown-board-kind.json", "bcd09cdbe46ccd1225575879fd1ff9666fdf2665387c31c1c8d1e6ca34eec222"],
       ["newer/unknown-element-field.json", "686de1412cb8b71763fcb184362385b54a6a7b96f887fe6e1b162d780e840826"],
@@ -923,6 +935,59 @@ describe("contract/fixtures/", () => {
       [],
       "each folder of documents under contract/fixtures/ holds the files the list gives, each with the SHA-256 the " +
         `list gives, and no other, and the tree has: ${faults.join("; ")}`,
+    );
+  });
+
+  it("the helper reads an entry whose kind is a string as an element, and its key only when it is a string", () => {
+    /**
+     * A board-elements/1 document of a work board whose header holds the elements given.
+     * @param {readonly Json[]} header
+     * @returns {Json}
+     */
+    const boardOf = (header) => ({ schema: "board-elements/1", kind: "work-board", title: "A board", header });
+
+    // An element with a kind and no key is an element of its kind, read for what its kind holds.
+    const unkeyed = boardOf([
+      {
+        kind: "Group",
+        children: [
+          { kind: "Chip", key: "fact", text: "One" },
+          { kind: "Chip", key: "fact", text: "Two" },
+        ],
+      },
+    ]);
+    assert.deepEqual(
+      elementsOf(unkeyed, major).map((placed) => placed.at),
+      ["/header/0", "/header/0/children/0", "/header/0/children/1"],
+      "a Group with no key is among the elements the helper reads, before the elements it holds",
+    );
+    assert.deepEqual(
+      elementProblems(unkeyed, major).map((problem) => [problem.rule, problem.at]),
+      [["key-once", "/header/0/children/1/key"]],
+      "a key that stands twice inside an element with no key is found by key-once",
+    );
+
+    // A key that is no string is no key: it is not counted.
+    const numbered = boardOf([
+      { kind: "Chip", key: 7, text: "One" },
+      { kind: "Chip", key: 7, text: "Two" },
+    ]);
+    assert.equal(elementsOf(numbered, major).length, 2, "an element whose key is a number is an element");
+    assert.deepEqual(
+      elementProblems(numbered, major),
+      [],
+      "a key that is a number is no key in the count of key-once",
+    );
+
+    // An element of a kind the major does not hold, with no key, is no Tab.
+    const gauged = boardOf([
+      { kind: "Tab", key: "tab-one", text: "One" },
+      { kind: "Gauge" },
+    ]);
+    assert.deepEqual(
+      elementProblems(gauged, major).map((problem) => [problem.rule, problem.at]),
+      [["tabs-together", "/header/1"]],
+      "a Gauge with no key in a list that holds a Tab is the first element that is not a Tab",
     );
   });
 });

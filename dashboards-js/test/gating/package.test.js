@@ -1,6 +1,6 @@
-// Guards the package's manifest against what the design states for module 1, the layout of test/ (the six sets'
-// folders, no other folder, and no test file directly in test/), each set's script, the script that runs all six,
-// and the type check's script. It reads the files as they are in the tree, so it runs with nothing installed.
+// Guards the package's manifest against what the design states for module 1, its one entry point, the layout of test/
+// (the six sets' folders, no other folder, and no test file directly in test/), each set's script, the script that runs
+// all six, and the type check's script. It reads the files as they are in the tree, so it runs with nothing installed.
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
 import { describe, it } from "node:test";
@@ -11,6 +11,7 @@ import { describe, it } from "node:test";
  * @property {string} [name]
  * @property {string} [version]
  * @property {string} [type]
+ * @property {unknown} [exports]
  * @property {boolean} [private]
  * @property {Readonly<Record<string, string>>} [engines]
  * @property {Readonly<Record<string, string>>} [scripts]
@@ -35,6 +36,15 @@ describe("package.json", () => {
 
   it("is private", () => {
     assert.equal(manifest.private, true, 'nothing of module 1 goes to npm: "private" is true');
+  });
+
+  it("exports the entry point and no deep path", () => {
+    assert.deepEqual(
+      manifest.exports,
+      { ".": "./src/index.js" },
+      'the package\'s one entry point is src/index.js, and no other file is reachable: exports is { ".": ' +
+        `"./src/index.js" }, and package.json has: ${JSON.stringify(manifest.exports)}`,
+    );
   });
 
   it("has the Node floor", () => {
