@@ -1,6 +1,6 @@
 {
   "repo": "SpartanLaboratories/.dashboards",
-  "updated": "2026-12-20",
+  "updated": "2026-12-22",
   "systems": [
     {
       "slug": "dashboards",
@@ -8,13 +8,13 @@
       "kind": "repo",
       "parent": null,
       "status": "built",
-      "function": "One repository for dashboards, apart from any one way of drawing them: the repository's foundation, the dashboards-js package with no source file yet but its test sets, type check and continuous integration, and the contract as data are built; every module's code is planned.",
+      "function": "One repository for dashboards, apart from any one way of drawing them: the contract as data and the first two code systems of dashboards-js, Elements and Board kinds, are built; the rest of the modules' code is planned.",
       "paths": [
         "."
       ],
       "version": null,
-      "asIs": {"ref": "feat/issue-5-contract", "sha": "a39f82f", "date": "2026-12-20T21:22:33Z"},
-      "lastAmended": {"issue": 5, "sha": "a39f82f"},
+      "asIs": {"ref": "feat/issue-6-js-elements", "sha": "0752932", "date": "2026-12-22T17:43:25Z"},
+      "lastAmended": {"issue": 6, "sha": "0752932"},
       "board": "index.html",
       "dsl": "workspace.dsl",
       "partPaths": {
@@ -55,7 +55,7 @@
       "kind": "system",
       "parent": null,
       "status": "built",
-      "function": "Module 1: the abstractions of dashboards in JavaScript; built so far as a private package with no source file yet, its six test sets, which hold the contract too, its type check over JSDoc and its job in continuous integration.",
+      "function": "Module 1: the abstractions of dashboards in JavaScript; built so far are Elements and Board kinds behind one entry point, in a private package whose six test sets hold the contract too.",
       "paths": [
         "dashboards-js/"
       ],
@@ -67,8 +67,8 @@
       "c4": {
         "workspace.dsl": "repo.js"
       },
-      "asIs": {"ref": "feat/issue-5-contract", "sha": "a39f82f", "date": "2026-12-20T21:22:33Z"},
-      "lastAmended": {"issue": 5, "sha": "a39f82f"}
+      "asIs": {"ref": "feat/issue-6-js-elements", "sha": "0752932", "date": "2026-12-22T17:43:25Z"},
+      "lastAmended": {"issue": 6, "sha": "0752932"}
     },
     {
       "slug": "contract",
@@ -90,7 +90,55 @@
       },
       "c4": {
         "workspace.dsl": "repo.contract"
-      }, "asIs": {"ref": "feat/issue-5-contract", "sha": "a39f82f", "date": "2026-12-20T21:22:33Z"}, "lastAmended": {"issue": 5, "sha": "a39f82f"}
+      }, "asIs": {"ref": "feat/issue-6-js-elements", "sha": "0752932", "date": "2026-12-22T17:43:25Z"}, "lastAmended": {"issue": 6, "sha": "0752932"}
+    },
+    {
+      "slug": "dashboards-js-elements",
+      "name": "Elements",
+      "kind": "system",
+      "parent": "dashboards-js",
+      "status": "built",
+      "function": "Builds a board's elements as frozen plain values and checks a parsed document of them against the contract: 50 constructors, validate and ruleProblem.",
+      "paths": [
+        "dashboards-js/src/elements/"
+      ],
+      "version": "0.1.0-SNAPSHOT",
+      "plannedBy": {
+        "issue": 1,
+        "architecture": "docs/plans/1-contract-and-dashboards-js/architecture.md"
+      },
+      "board": "dashboards-js-elements/index.html",
+      "dsl": "dashboards-js-elements/workspace.dsl",
+      "c4": {
+        "dashboards-js-elements/workspace.dsl": "repo.elements",
+        "workspace.dsl": "repo.js.elements"
+      },
+      "asIs": {"ref": "feat/issue-6-js-elements", "sha": "0752932", "date": "2026-12-22T17:43:25Z"},
+      "lastAmended": {"issue": 6, "sha": "0752932"}
+    },
+    {
+      "slug": "dashboards-js-board-kinds",
+      "name": "Board kinds",
+      "kind": "system",
+      "parent": "dashboards-js",
+      "status": "built",
+      "function": "The registry a kind of board is added to, the lookups that find the kind that reads a data document, and the outcome a kind's code returns; it ships no kind yet.",
+      "paths": [
+        "dashboards-js/src/kinds/"
+      ],
+      "version": "0.1.0-SNAPSHOT",
+      "plannedBy": {
+        "issue": 1,
+        "architecture": "docs/plans/1-contract-and-dashboards-js/architecture.md"
+      },
+      "board": "dashboards-js-board-kinds/index.html",
+      "dsl": "dashboards-js-board-kinds/workspace.dsl",
+      "c4": {
+        "dashboards-js-board-kinds/workspace.dsl": "repo.kinds",
+        "workspace.dsl": "repo.js.kinds"
+      },
+      "asIs": {"ref": "feat/issue-6-js-elements", "sha": "0752932", "date": "2026-12-22T17:43:25Z"},
+      "lastAmended": {"issue": 6, "sha": "0752932"}
     }
   ]
 }

@@ -808,7 +808,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
        label (<span class="ck">) then its value, which a wide screen shows in the right half beside the intro (GUIDANCE.md §6, "The header") -->
   <div class="crumbs">.dashboards</div>
   <h1>.dashboards</h1>
-  <p class="function">One repository for dashboards, apart from any one way of drawing them. Built: the repository's foundation; dashboards-js, a private package with no source file yet, its six test sets, a type check over its JSDoc and a job in continuous integration on Linux and Windows that installs before the tests; and the contract, the form of the documents the modules exchange, as data held by the package's tests. Planned: the code of dashboards-js.</p>
+  <p class="function">One repository for dashboards, apart from any one way of drawing them. Built: the contract, the form of the documents the modules exchange, as data; and the first two code systems of the private package dashboards-js, Elements, which builds a board's elements and checks a document of them, and Board kinds, the registry a kind of board is added to. Six test sets and a type check hold them, on Linux and Windows. Planned: the code of each kind of board, the preview and the tooling.</p>
   <div class="chips">
     <span class="chip"><span class="ck">systems</span> <b id="sys-count">…</b></span>
     <!-- fill: the as-is stamp, the last amendment and the "written at" mark are drawn from state.json (the state block below;
@@ -876,7 +876,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
         <div class="thread" data-sys="dashboards-js" data-t="test-files" tabindex="0" role="button"><span class="n">test files <span class="k">process</span></span><span class="r">one per test file a test script matches: node --test runs each file in a process of its own, after npm ci</span></div>
         <div class="thread" data-sys="dashboards-js" data-t="ci-runs" tabindex="0" role="button"><span class="n">two runs <span class="k">process</span></span><span class="r">the job dashboards-js on a fresh Linux and a fresh Windows runner, for every push and pull request to main: the install, then the test sets</span></div>
       </div>
-      <p class="note">No module code runs yet: dashboards-js has no source file, and the contract is data only and starts nothing; its files are read by the package's tests.</p>
+      <p class="note">Elements and Board kinds start no thread and no process: every call runs on its caller's thread, without I/O. The contract is data only and starts nothing; its files are read by the package's tests.</p>
     </div>
     <!-- generated: the systems with a column, then the pill encodings, process and planned -->
     <div class="legend" id="threads-key"></div>
@@ -915,7 +915,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
         <div class="callout ph3"><b>Nothing is released yet</b> — the package is private, and no workflow publishes or tags anything; continuous integration only checks a push or a pull request to main (<code>.github/workflows/ci.yml</code>). The contract's first content is released with module 1's first release.</div></div>
       <div class="card ph3"><h3>Version lines <small>one per system</small></h3>
         <table class="tbl"><thead><tr><th>System</th><th>Version</th><th>Moves by</th></tr></thead><tbody>
-          <tr><td><span class="sw" data-sys="dashboards-js"></span>dashboards-js</td><td><code>0.1.0-SNAPSHOT</code></td><td>at its first release to <code>0.1.0</code>, tagged <code>dashboards-js-&lt;version&gt;</code>; a fix moves the minor number, never a trailing letter (<code>CONTRIBUTING.md</code>)</td></tr>
+          <tr><td><span class="sw" data-sys="dashboards-js"></span>dashboards-js</td><td><code>0.1.0-SNAPSHOT</code></td><td>at its first release to <code>0.1.0</code>, tagged <code>dashboards-js-&lt;version&gt;</code>; a fix moves the minor number, never a trailing letter (<code>CONTRIBUTING.md</code>); Elements and Board kinds carry the package's version</td></tr>
           <tr data-part="sys:contract"><td><span class="sw" data-sys="contract"></span>the contract</td><td>none</td><td>no version line: a schema's major is its version, each major in a file of its own, <code>&lt;name&gt;/1.schema.json</code>; while the contract is Experimental an incompatible change is made under the same major (<code>contract/README.md</code>)</td></tr>
         </tbody></table></div>
     </div>
@@ -939,37 +939,51 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
   <div class="guarantee-cards">
     <div class="guarantee-card"><h3>Failure model</h3>
       <table class="gtbl"><tbody>
-        <tr><th><span class="sw" data-sys="dashboards-js"></span>dashboards-js</th><td>nothing to fail at run time yet: no source file; each gating test fails with a message that names the rule, the document or the place broken</td></tr>
-        <tr data-part="sys:contract"><th><span class="sw" data-sys="contract"></span>the contract</th><td>a reader accepts its major and refuses a document of another schema or major whole, and one that breaks a requirement of the schema or one of its rules beyond it; within its major it ignores what it does not know (<code>contract/README.md</code>); no reader of the documents exists yet</td></tr>
+        <tr><th><span class="sw" data-sys="dashboards-js"></span>dashboards-js</th><td>a wrong argument is thrown, a <code>TypeError</code> that names the field; wrong data is returned, as problems with their places</td></tr>
+        <tr><th><span class="sw" data-sys="dashboards-js-elements"></span>dashboards-js-elements</th><td>a constructor throws at the first break; <code>validate</code> returns every problem of a document and never throws for a JSON value</td></tr>
+        <tr><th><span class="sw" data-sys="dashboards-js-board-kinds"></span>dashboards-js-board-kinds</th><td><code>addBoardKind</code> and <code>failure</code> throw for a wrong argument; a lookup that finds no kind returns <code>undefined</code></td></tr>
+        <tr data-part="sys:contract"><th><span class="sw" data-sys="contract"></span>the contract</th><td>a reader accepts its major and refuses a document of another schema or major whole, and one that breaks a requirement of the schema or one of its rules beyond it; within its major it ignores what it does not know (<code>contract/README.md</code>); Elements' <code>validate</code> is its first reader, for <code>board-elements/1</code></td></tr>
       </tbody></table></div>
     <div class="guarantee-card"><h3>Extension points</h3>
       <table class="gtbl"><tbody>
-        <tr><th><span class="sw" data-sys="dashboards-js"></span>dashboards-js</th><td>none: no source file, and the package exports nothing</td></tr>
+        <tr><th><span class="sw" data-sys="dashboards-js"></span>dashboards-js</th><td>one, in Board kinds; the entry point exports 59 values and 74 types, all Experimental until its first release</td></tr>
+        <tr><th><span class="sw" data-sys="dashboards-js-elements"></span>dashboards-js-elements</th><td>none: closed, plain functions and frozen values</td></tr>
+        <tr><th><span class="sw" data-sys="dashboards-js-board-kinds"></span>dashboards-js-board-kinds</th><td>open: a kind of board, written outside the package or in it, is added with <code>addBoardKind</code></td></tr>
         <tr data-part="sys:contract"><th><span class="sw" data-sys="contract"></span>the contract</th><td>growth within a major is additive; a kind waits for its term in SpartanUI's vocabulary; an incompatible change is a new major in a new file beside the first, or, while the contract is Experimental, one change under the same major with both languages' types and the documents</td></tr>
       </tbody></table></div>
-    <div class="guarantee-card"><h3>Test sets <small>8 test files · 59 cases</small></h3>
+    <div class="guarantee-card"><h3>Test sets <small>50 test files · 238 cases</small></h3>
       <div class="scroll"><table class="gtbl"><thead><tr><th>System</th><th class="n">gating</th><th class="n">component</th><th class="n">integration</th><th class="n">deterministic</th><th class="n">e2e</th><th class="n">nonfunctional</th><th class="n">uat</th></tr></thead><tbody>
-        <tr><th><span class="sw" data-sys="dashboards-js"></span>dashboards-js</th><td class="n">7</td><td class="n">0</td><td class="n">1</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">—</td></tr>
-        <tr data-part="sys:contract"><th><span class="sw" data-sys="contract"></span>the contract</th><td colspan="7">held by dashboards-js's sets: four gating test files, 43 cases, and one integration test file, one case, skipped with its reason where no SpartanUI checkout stands</td></tr>
+        <tr><th><span class="sw" data-sys="dashboards-js"></span>dashboards-js</th><td class="n">21</td><td class="n">16</td><td class="n">1</td><td class="n">10</td><td class="n">0</td><td class="n">2</td><td class="n">—</td></tr>
+        <tr><th><span class="sw" data-sys="dashboards-js-elements"></span>dashboards-js-elements</th><td class="n">8</td><td class="n">13</td><td class="n">0</td><td class="n">8</td><td class="n">0</td><td class="n">2</td><td class="n">—</td></tr>
+        <tr><th><span class="sw" data-sys="dashboards-js-board-kinds"></span>dashboards-js-board-kinds</th><td class="n">4</td><td class="n">3</td><td class="n">0</td><td class="n">2</td><td class="n">0</td><td class="n">0</td><td class="n">—</td></tr>
+        <tr data-part="sys:contract"><th><span class="sw" data-sys="contract"></span>the contract</th><td colspan="7">held by dashboards-js's sets: four gating test files, 44 cases, and one integration test file, one case, skipped with its reason where no SpartanUI checkout stands</td></tr>
       </tbody></table></div></div>
     <div class="guarantee-card"><h3>Compatibility &amp; versioning</h3>
       <table class="gtbl"><tbody>
-        <tr><th><span class="sw" data-sys="dashboards-js"></span>dashboards-js</th><td><code>0.1.0-SNAPSHOT</code> · private, nothing published · Node 22.12.0 or later · the gating set holds the version's form and the exact pins</td></tr>
+        <tr><th><span class="sw" data-sys="dashboards-js"></span>dashboards-js</th><td><code>0.1.0-SNAPSHOT</code> · private, nothing published · Node 22.12.0 or later · the gating set holds the version's form, the exact pins and the entry point's list of names</td></tr>
+        <tr><th><span class="sw" data-sys="dashboards-js-elements"></span>dashboards-js-elements</th><td>the package's version · writes and reads <code>board-elements/1</code>; gating tests hold its copy equal to the schema and <code>validate</code> to every document the contract is tested with</td></tr>
+        <tr><th><span class="sw" data-sys="dashboards-js-board-kinds"></span>dashboards-js-board-kinds</th><td>the package's version · a kind reads exactly the schema names it lists, each with its major</td></tr>
         <tr data-part="sys:contract"><th><span class="sw" data-sys="contract"></span>the contract</th><td>Experimental · no version line: a schema's major is its version, named in each document as <code>"schema": "&lt;name&gt;/&lt;major&gt;"</code> · nothing released: its first content is released with module 1's</td></tr>
       </tbody></table></div>
     <div class="guarantee-card"><h3>Thread safety</h3>
       <table class="gtbl"><tbody>
-        <tr><th><span class="sw" data-sys="dashboards-js"></span>dashboards-js</th><td>nothing runs yet: no source file</td></tr>
+        <tr><th><span class="sw" data-sys="dashboards-js"></span>dashboards-js</th><td>no state is kept between calls, and every value it returns is frozen</td></tr>
+        <tr><th><span class="sw" data-sys="dashboards-js-elements"></span>dashboards-js-elements</th><td>pure: it never calls the caller's code</td></tr>
+        <tr><th><span class="sw" data-sys="dashboards-js-board-kinds"></span>dashboards-js-board-kinds</th><td>no registry changes in place; it never calls a kind's code, and a success holds its value as given</td></tr>
         <tr data-part="sys:contract"><th><span class="sw" data-sys="contract"></span>the contract</th><td>data only: nothing runs</td></tr>
       </tbody></table></div>
     <div class="guarantee-card"><h3>Resources to close</h3>
       <table class="gtbl"><tbody>
         <tr><th><span class="sw" data-sys="dashboards-js"></span>dashboards-js</th><td>nothing to close</td></tr>
+        <tr><th><span class="sw" data-sys="dashboards-js-elements"></span>dashboards-js-elements</th><td>nothing to close: no file, socket or timer</td></tr>
+        <tr><th><span class="sw" data-sys="dashboards-js-board-kinds"></span>dashboards-js-board-kinds</th><td>nothing to close: no file, socket or timer</td></tr>
         <tr data-part="sys:contract"><th><span class="sw" data-sys="contract"></span>the contract</th><td>nothing to close: data only</td></tr>
       </tbody></table></div>
     <div class="guarantee-card"><h3>On your classpath</h3>
       <table class="gtbl"><tbody>
         <tr><th><span class="sw" data-sys="dashboards-js"></span>dashboards-js</th><td>nothing: private, not published; no dependency at run time; three development dependencies pinned exactly, <code>typescript</code> 7.1.2, <code>@types/node</code> 22.20.8 and <code>ajv</code> 8.20.0</td></tr>
+        <tr><th><span class="sw" data-sys="dashboards-js-elements"></span>dashboards-js-elements</th><td>nothing: it imports no package and no Node module</td></tr>
+        <tr><th><span class="sw" data-sys="dashboards-js-board-kinds"></span>dashboards-js-board-kinds</th><td>nothing: it imports no package and no Node module</td></tr>
         <tr data-part="sys:contract"><th><span class="sw" data-sys="contract"></span>the contract</th><td>nothing: read as files, never a dependency</td></tr>
       </tbody></table></div>
   </div>
@@ -978,13 +992,13 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
 <section class="context">
   <h2>Context</h2>
   <div class="cards">
-    <div class="card"><h3>Roadmap <small>3 items · 32 issues · 2026-12-20</small></h3>
+    <div class="card"><h3>Roadmap <small>3 items · 32 issues · 2026-12-22</small></h3>
       <ol class="roadmap">
-        <li><div class="ri"><a href="https://github.com/SpartanLaboratories/.dashboards/issues/1" target="_blank" rel="noopener">#1</a><span><a data-board="1">The contract and dashboards-js: the repository, the contract and module 1 up to its first release</a> <small>tracking issue · 10 units, #4 to #13 · 1 landed</small> <span class="chainprog" data-landed="1" data-total="10"><span data-unit="landed">The repository and the JavaScript package</span><span data-unit="current">The contract</span><span data-unit="todo">Elements and the board-kind registry, in JavaScript</span><span data-unit="todo">The plain HTML preview</span><span data-unit="todo">The repository work board's JavaScript definition</span><span data-unit="todo">The org work board's JavaScript definition</span><span data-unit="todo">The issue and tracking boards in JavaScript: the board itself</span><span data-unit="todo">The issue and tracking boards in JavaScript: the remaining Tabs</span><span data-unit="todo">The tooling and the built file</span><span data-unit="todo">Module 1's first release</span></span></span><span class="tags"><span class="badge">open</span></span></div>
+        <li><div class="ri"><a href="https://github.com/SpartanLaboratories/.dashboards/issues/1" target="_blank" rel="noopener">#1</a><span><a data-board="1">The contract and dashboards-js: the repository, the contract and module 1 up to its first release</a> <small>tracking issue · 10 units, #4 to #13 · 2 landed</small> <span class="chainprog" data-landed="2" data-total="10"><span data-unit="done">The repository and the JavaScript package</span><span data-unit="done">The contract</span><span data-unit="current">Elements and the board-kind registry, in JavaScript</span><span data-unit="todo">The plain HTML preview</span><span data-unit="todo">The repository work board's JavaScript definition</span><span data-unit="todo">The org work board's JavaScript definition</span><span data-unit="todo">The issue and tracking boards in JavaScript: the board itself</span><span data-unit="todo">The issue and tracking boards in JavaScript: the remaining Tabs</span><span data-unit="todo">The tooling and the built file</span><span data-unit="todo">Module 1's first release</span></span></span><span class="tags"><span class="badge">open</span></span></div>
           <ul class="issues">
             <li><a href="https://github.com/SpartanLaboratories/.dashboards/issues/4" target="_blank" rel="noopener">#4</a><span><a data-board="4">The repository and the JavaScript package</a></span><span class="tags"><span class="badge" data-sys="dashboards-js">dashboards-js</span><span class="badge" data-sys="contract">the contract</span><span class="badge">closed</span></span></li>
-            <li><a href="https://github.com/SpartanLaboratories/.dashboards/issues/5" target="_blank" rel="noopener">#5</a><span><a data-board="5">The contract</a></span><span class="tags"><span class="badge" data-sys="contract">the contract</span><span class="badge" data-sys="dashboards-js">dashboards-js</span><span class="badge">open</span></span></li>
-            <li><a href="https://github.com/SpartanLaboratories/.dashboards/issues/6" target="_blank" rel="noopener">#6</a><span><a data-board="6">Elements and the board-kind registry, in JavaScript</a></span><span class="tags"><span class="badge" data-sys="dashboards-js">dashboards-js</span><span class="badge">open</span></span></li>
+            <li><a href="https://github.com/SpartanLaboratories/.dashboards/issues/5" target="_blank" rel="noopener">#5</a><span><a data-board="5">The contract</a></span><span class="tags"><span class="badge" data-sys="contract">the contract</span><span class="badge" data-sys="dashboards-js">dashboards-js</span><span class="badge">closed</span></span></li>
+            <li><a href="https://github.com/SpartanLaboratories/.dashboards/issues/6" target="_blank" rel="noopener">#6</a><span><a data-board="6">Elements and the board-kind registry, in JavaScript</a></span><span class="tags"><span class="badge" data-sys="dashboards-js">dashboards-js</span><span class="badge" data-sys="contract">the contract</span><span class="badge">open</span></span></li>
             <li><a href="https://github.com/SpartanLaboratories/.dashboards/issues/7" target="_blank" rel="noopener">#7</a><span><a data-board="7">The plain HTML preview</a></span><span class="tags"><span class="badge" data-sys="dashboards-js">dashboards-js</span><span class="badge">open</span></span></li>
             <li><a href="https://github.com/SpartanLaboratories/.dashboards/issues/8" target="_blank" rel="noopener">#8</a><span><a data-board="8">The repository work board's JavaScript definition</a></span><span class="tags"><span class="badge" data-sys="dashboards-js">dashboards-js</span><span class="badge">open</span></span></li>
             <li><a href="https://github.com/SpartanLaboratories/.dashboards/issues/9" target="_blank" rel="noopener">#9</a><span><a data-board="9">The org work board's JavaScript definition</a></span><span class="tags"><span class="badge" data-sys="dashboards-js">dashboards-js</span><span class="badge">open</span></span></li>
@@ -1022,10 +1036,10 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             <li><a href="https://github.com/SpartanLaboratories/.dashboards/issues/35" target="_blank" rel="noopener">#35</a><span><a data-board="35">Module 4's first release</a></span><span class="tags"><span class="badge">open</span></span></li>
           </ul></li>
       </ol></div>
-    <div class="card"><h3>Unscheduled issues <small>0 open · 2026-12-20</small></h3>
+    <div class="card"><h3>Unscheduled issues <small>0 open · 2026-12-22</small></h3>
       <p class="note">None: every open issue belongs to one of the three tracking issues.</p></div>
     <div class="card"><h3>Plans and documents</h3>
-      <ul class="docs"><li><a href="https://github.com/SpartanLaboratories/.dashboards/blob/main/README.md" target="_blank" rel="noopener">README</a></li><li><code>systems.json</code> — the registry this board is built from</li><li>Plans: <a data-issue="1">#1</a> — <a href="../plans/1-contract-and-dashboards-js/architecture.md">its systems design</a>, which plans every system on this board</li><li><a href="https://github.com/SpartanLaboratories/.dashboards/issues/4" target="_blank" rel="noopener">#4</a> <a data-board="4">The repository and the JavaScript package</a> — the issue board that built the repository's foundation and dashboards-js as a package with no source file; <a href="../plans/1-contract-and-dashboards-js/4-repository-foundation/final-implementation.md">as built</a>, <a href="../plans/1-contract-and-dashboards-js/4-repository-foundation/consequences.md">its consequences and known gaps</a></li><li><a href="https://github.com/SpartanLaboratories/.dashboards/issues/5" target="_blank" rel="noopener">#5</a> <a data-board="5">The contract</a> — the issue board that built the contract and its tests in dashboards-js; <a href="../plans/1-contract-and-dashboards-js/5-contract/final-implementation.md">as built</a>, <a href="../plans/1-contract-and-dashboards-js/5-contract/consequences.md">its consequences and known gaps</a>; <a href="../../contract/README.md">the contract's README</a></li><li><a data-workboard>Repository work board</a> — every planning and development run in the repository</li></ul></div>
+      <ul class="docs"><li><a href="https://github.com/SpartanLaboratories/.dashboards/blob/main/README.md" target="_blank" rel="noopener">README</a></li><li><code>systems.json</code> — the registry this board is built from</li><li>Plans: <a data-issue="1">#1</a> — <a href="../plans/1-contract-and-dashboards-js/architecture.md">its systems design</a>, which plans every system on this board</li><li><a href="https://github.com/SpartanLaboratories/.dashboards/issues/4" target="_blank" rel="noopener">#4</a> <a data-board="4">The repository and the JavaScript package</a> — the issue board that built the repository's foundation and dashboards-js as a package with no source file; <a href="../plans/1-contract-and-dashboards-js/4-repository-foundation/final-implementation.md">as built</a>, <a href="../plans/1-contract-and-dashboards-js/4-repository-foundation/consequences.md">its consequences and known gaps</a></li><li><a href="https://github.com/SpartanLaboratories/.dashboards/issues/5" target="_blank" rel="noopener">#5</a> <a data-board="5">The contract</a> — the issue board that built the contract and its tests in dashboards-js; <a href="../plans/1-contract-and-dashboards-js/5-contract/final-implementation.md">as built</a>, <a href="../plans/1-contract-and-dashboards-js/5-contract/consequences.md">its consequences and known gaps</a>; <a href="../../contract/README.md">the contract's README</a></li><li><a href="https://github.com/SpartanLaboratories/.dashboards/issues/6" target="_blank" rel="noopener">#6</a> <a data-board="6">Elements and the board-kind registry, in JavaScript</a> — the issue board that built Elements and Board kinds and tightened the contract's form of a time; <a href="../plans/1-contract-and-dashboards-js/6-js-elements/final-implementation.md">as built</a>, <a href="../plans/1-contract-and-dashboards-js/6-js-elements/consequences.md">its consequences and known gaps</a></li><li>System boards: <a href="dashboards-js-elements/index.html">dashboards-js-elements</a>, <a href="dashboards-js-board-kinds/index.html">dashboards-js-board-kinds</a></li><li><a data-workboard>Repository work board</a> — every planning and development run in the repository</li></ul></div>
   </div>
 </section>
 
@@ -1036,7 +1050,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
 <script type="application/json" id="systems">
 {
   "repo": "SpartanLaboratories/.dashboards",
-  "updated": "2026-12-20",
+  "updated": "2026-12-22",
   "systems": [
     {
       "slug": "dashboards",
@@ -1044,13 +1058,13 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
       "kind": "repo",
       "parent": null,
       "status": "built",
-      "function": "One repository for dashboards, apart from any one way of drawing them: the repository's foundation, the dashboards-js package with no source file yet but its test sets, type check and continuous integration, and the contract as data are built; every module's code is planned.",
+      "function": "One repository for dashboards, apart from any one way of drawing them: the contract as data and the first two code systems of dashboards-js, Elements and Board kinds, are built; the rest of the modules' code is planned.",
       "paths": [
         "."
       ],
       "version": null,
-      "asIs": {"ref": "feat/issue-5-contract", "sha": "a39f82f", "date": "2026-12-20T21:22:33Z"},
-      "lastAmended": {"issue": 5, "sha": "a39f82f"},
+      "asIs": {"ref": "feat/issue-6-js-elements", "sha": "0752932", "date": "2026-12-22T17:43:25Z"},
+      "lastAmended": {"issue": 6, "sha": "0752932"},
       "board": "index.html",
       "dsl": "workspace.dsl",
       "partPaths": {
@@ -1091,7 +1105,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
       "kind": "system",
       "parent": null,
       "status": "built",
-      "function": "Module 1: the abstractions of dashboards in JavaScript; built so far as a private package with no source file yet, its six test sets, which hold the contract too, its type check over JSDoc and its job in continuous integration.",
+      "function": "Module 1: the abstractions of dashboards in JavaScript; built so far are Elements and Board kinds behind one entry point, in a private package whose six test sets hold the contract too.",
       "paths": [
         "dashboards-js/"
       ],
@@ -1103,8 +1117,8 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
       "c4": {
         "workspace.dsl": "repo.js"
       },
-      "asIs": {"ref": "feat/issue-5-contract", "sha": "a39f82f", "date": "2026-12-20T21:22:33Z"},
-      "lastAmended": {"issue": 5, "sha": "a39f82f"}
+      "asIs": {"ref": "feat/issue-6-js-elements", "sha": "0752932", "date": "2026-12-22T17:43:25Z"},
+      "lastAmended": {"issue": 6, "sha": "0752932"}
     },
     {
       "slug": "contract",
@@ -1126,7 +1140,55 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
       },
       "c4": {
         "workspace.dsl": "repo.contract"
-      }, "asIs": {"ref": "feat/issue-5-contract", "sha": "a39f82f", "date": "2026-12-20T21:22:33Z"}, "lastAmended": {"issue": 5, "sha": "a39f82f"}
+      }, "asIs": {"ref": "feat/issue-6-js-elements", "sha": "0752932", "date": "2026-12-22T17:43:25Z"}, "lastAmended": {"issue": 6, "sha": "0752932"}
+    },
+    {
+      "slug": "dashboards-js-elements",
+      "name": "Elements",
+      "kind": "system",
+      "parent": "dashboards-js",
+      "status": "built",
+      "function": "Builds a board's elements as frozen plain values and checks a parsed document of them against the contract: 50 constructors, validate and ruleProblem.",
+      "paths": [
+        "dashboards-js/src/elements/"
+      ],
+      "version": "0.1.0-SNAPSHOT",
+      "plannedBy": {
+        "issue": 1,
+        "architecture": "docs/plans/1-contract-and-dashboards-js/architecture.md"
+      },
+      "board": "dashboards-js-elements/index.html",
+      "dsl": "dashboards-js-elements/workspace.dsl",
+      "c4": {
+        "dashboards-js-elements/workspace.dsl": "repo.elements",
+        "workspace.dsl": "repo.js.elements"
+      },
+      "asIs": {"ref": "feat/issue-6-js-elements", "sha": "0752932", "date": "2026-12-22T17:43:25Z"},
+      "lastAmended": {"issue": 6, "sha": "0752932"}
+    },
+    {
+      "slug": "dashboards-js-board-kinds",
+      "name": "Board kinds",
+      "kind": "system",
+      "parent": "dashboards-js",
+      "status": "built",
+      "function": "The registry a kind of board is added to, the lookups that find the kind that reads a data document, and the outcome a kind's code returns; it ships no kind yet.",
+      "paths": [
+        "dashboards-js/src/kinds/"
+      ],
+      "version": "0.1.0-SNAPSHOT",
+      "plannedBy": {
+        "issue": 1,
+        "architecture": "docs/plans/1-contract-and-dashboards-js/architecture.md"
+      },
+      "board": "dashboards-js-board-kinds/index.html",
+      "dsl": "dashboards-js-board-kinds/workspace.dsl",
+      "c4": {
+        "dashboards-js-board-kinds/workspace.dsl": "repo.kinds",
+        "workspace.dsl": "repo.js.kinds"
+      },
+      "asIs": {"ref": "feat/issue-6-js-elements", "sha": "0752932", "date": "2026-12-22T17:43:25Z"},
+      "lastAmended": {"issue": 6, "sha": "0752932"}
     }
   ]
 }
@@ -1138,34 +1200,35 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
 {
   "slug": "dashboards",
   "version": null,
-  "asIs": {"ref": "feat/issue-5-contract", "sha": "a39f82f", "date": "2026-12-20T21:22:33Z"},
-  "lastAmended": {"issue": 5, "title": "The contract", "sha": "a39f82f"},
-  "written": {"sha": "a39f82f1e19563e0b9319c33004c7be03352c155"},
-  "consumers": {"computed": {"sha": "a39f82f", "from": "git and the sibling checkouts"}, "checkedAt": "2026-12-20T22:52:50Z", "scanned": {"read": 5, "noCheckout": 7, "noCheckoutPublic": ["KotlinBottools", "GeneralTools", "MagicBot", "MyGameTools", "MyGameServer", "MyGameClient", "RivenFell"]}, "systems": []}
+  "asIs": {"ref": "feat/issue-6-js-elements", "sha": "0752932", "date": "2026-12-22T17:43:25Z"},
+  "lastAmended": {"issue": 6, "title": "Elements and the board-kind registry, in JavaScript", "sha": "0752932"},
+  "written": {"sha": "0752932b82f226a7b20583d904545e728c59abbd"},
+  "consumers": {"computed": {"sha": "0752932", "from": "git and the sibling checkouts"}, "checkedAt": "2026-12-22T19:10:36Z", "scanned": {"read": 9, "noCheckout": 4, "noCheckoutPublic": ["MagicBot", ".scripts", "MyGameClient", "RivenFell"]}, "systems": []}
 }
 </script>
 
 <!-- A verbatim copy of workspace.dsl (scripts/embed.js … dsl). -->
 <script type="text/plain" id="dsl">
 // .dashboards — C4 model as code (Structurizr DSL): the systems and how they interact. Source of truth for the board beside it.
-// As-is at .dashboards feat/issue-5-contract a39f82f (2026-12-20). dashboards-js is built as a package with no source file yet, with its test sets, its type check and its job in continuous integration; the contract is built as data; the code of dashboards-js is planned. Code is authoritative on any conflict.
-workspace ".dashboards" "One repository for dashboards, apart from any one way of drawing them: the foundation, a JavaScript package with no source file yet and the contract are built, the modules' code planned." {
+// As-is at .dashboards feat/issue-6-js-elements 0752932 (2026-12-22). dashboards-js is built as a package with its first two code systems, Elements and Board kinds, its test sets, its type check and its job in continuous integration; the contract is built as data; the rest of the code of dashboards-js is planned. Code is authoritative on any conflict.
+workspace ".dashboards" "One repository for dashboards, apart from any one way of drawing them: the contract and the first two code systems of the JavaScript package are built, the rest of the modules' code planned." {
 
     !identifiers hierarchical
 
     model {
         dev = person "Contributor" "Changes the repository through a push or a pull request to main."
+        caller = person "JavaScript caller" "Code that builds a board's elements, checks a document of them or adds a kind of board, through the package's one entry point."
         gha = softwareSystem "GitHub Actions" "Runs the repository's workflow on a fresh Linux runner and a fresh Windows runner." "External"
         spartanui = softwareSystem "SpartanUI" "The organization's repository whose docs/nomenclature/ui.md names the elements of the boards." "External"
         repo = softwareSystem ".dashboards" "One repository for dashboards, apart from any one way of drawing them." {
-            js = container "dashboards-js" "Module 1: the abstractions of dashboards in JavaScript. Built so far: a private package with no source file, six test sets, a type check over JSDoc and a job in continuous integration." "JavaScript (ES modules) · Node 22.12.0 or later · 0.1.0-SNAPSHOT" {
-                manifest = component "Package manifest" "package.json and its lock file: the package @spartanlaboratories/dashboards, private, ES modules, no dependency at run time, the test scripts and the typecheck script; three development dependencies pinned exactly, TypeScript 7.1.2, @types/node 22.20.8 and Ajv 8.20.0, nine packages in all once installed." "npm package · lockfileVersion 3" "Internal"
-                sets = component "Test sets" "Six folders under test/, each run by its own script and all six by npm test, after npm ci: gating holds seven test files, the foundation's three and the contract's four with their helper, 58 cases; integration holds one case, which reads a SpartanUI checkout where one stands; component, deterministic, e2e and nonfunctional hold none yet." "node --test · Ajv 8.20.0" "Internal"
+            js = container "dashboards-js" "Module 1: the abstractions of dashboards in JavaScript. Built so far: Elements and Board kinds behind one entry point, in a private package with six test sets, a type check over JSDoc and a job in continuous integration." "JavaScript (ES modules) · Node 22.12.0 or later · 0.1.0-SNAPSHOT" {
+                manifest = component "Package manifest" "package.json and its lock file: the package @spartanlaboratories/dashboards, private, ES modules, one export path, src/index.js, no dependency at run time, the test scripts and the typecheck script; three development dependencies pinned exactly, TypeScript 7.1.2, @types/node 22.20.8 and Ajv 8.20.0, nine packages in all once installed." "npm package · lockfileVersion 3" "Internal"
+                sets = component "Test sets" "Six folders under test/, each run by its own script and all six by npm test, after npm ci: 50 test files, 238 cases. gating holds 21 files, component 16, integration one, which reads a SpartanUI checkout where one stands, deterministic 10 and nonfunctional two; e2e holds none yet." "node --test · Ajv 8.20.0" "Internal"
                 typecheck = component "Type check" "tsconfig.json: TypeScript checks the JSDoc of src/, bin/ and test/ strictly and emits nothing; run by npm run typecheck after npm ci." "TypeScript 7.1.2 · tsc -p ." "Internal"
                 ci = component "Continuous integration job" ".github/workflows/ci.yml: the job dashboards-js in two runs, Linux and Windows, at Node 22.12.0, on every push and pull request to main; the install and the test sets in both, the type check on Windows once the install has passed." "GitHub Actions workflow" "Internal"
-                elements = component "Elements" "Builds a board's elements and checks them against the contract." "JavaScript" "Planned"
-                kinds = component "Board kinds" "Names each kind of board and the data documents it is made from." "JavaScript" "Planned"
-                boards = component "Boards" "Each turns one kind of board's data into its elements." "JavaScript" "Planned"
+                elements = component "Elements" "Builds a board's elements as frozen plain values and checks a parsed document of them against the contract. The constructors, validate and ruleProblem are public; the forms and the builder are not." "src/elements/ · 16 files" "Public"
+                kinds = component "Board kinds" "The registry a kind of board is added to, with the documents each reads, and the outcome a kind's code returns. It ships no kind yet." "src/kinds/ · 5 files" "Public"
+                boards = component "Board definitions" "Each turns one kind of board's data into its elements." "JavaScript" "Planned"
                 preview = component "Preview" "Draws any board's elements as one plain, self-contained HTML file." "JavaScript" "Planned"
                 tooling = component "Tooling" "Runs the module's systems from the command line, and the one built file that carries all of module 1." "JavaScript · command line" "Planned"
             }
@@ -1181,7 +1244,16 @@ workspace ".dashboards" "One repository for dashboards, apart from any one way o
         repo.js.sets -> spartanui "The integration case reads docs/nomenclature/ui.md of a checkout beside this one, where one stands"
         repo.contract -> spartanui "Holds a copy of its docs/nomenclature/ui.md, pinned by commit and SHA-256"
         repo.js.typecheck -> repo.js.manifest "Takes the pinned compiler from the install"
-        repo.js.elements -> repo.contract "Checks a board's elements against the schemas (planned)"
+        caller -> repo.js.elements "Builds elements and checks documents with"
+        caller -> repo.js.kinds "Adds and finds kinds of board with"
+        repo.js.elements -> repo.contract "Holds a copy of board-elements/1's names, patterns and forms, which gating tests hold equal; reads no file of it"
+        repo.js.kinds -> repo.contract "Holds a copy of its three board kind ids, which a gating test holds equal"
+        repo.js.elements -> repo.js.kinds "Takes the board kind ids from"
+        repo.js.kinds -> repo.js.elements "Takes the check of a problem's place, the refusals' words and the types from"
+        repo.js.sets -> repo.js.elements "Tests, 141 cases"
+        repo.js.sets -> repo.js.kinds "Tests, 28 cases"
+        repo.js.typecheck -> repo.js.elements "Checks the JSDoc of"
+        repo.js.typecheck -> repo.js.kinds "Checks the JSDoc of"
         repo.js.boards -> repo.js.elements "Builds elements with (planned)"
         repo.js.boards -> repo.js.kinds "Registers with (planned)"
         repo.js.preview -> repo.js.elements "Draws the elements of (planned)"
@@ -1194,11 +1266,11 @@ workspace ".dashboards" "One repository for dashboards, apart from any one way o
             include *
             autoLayout lr
         }
-        container repo "Containers" "The systems in the repository: dashboards-js built as a package with no source file yet, and the contract built as data." {
+        container repo "Containers" "The systems in the repository: dashboards-js, built with its first two code systems, and the contract, built as data." {
             include *
             autoLayout lr
         }
-        component repo.js "Module1" "dashboards-js: its manifest, test sets, type check and job in continuous integration built, its five code systems planned." {
+        component repo.js "Module1" "dashboards-js: Elements and Board kinds, the manifest, the test sets, the type check and the job in continuous integration built, three code systems planned." {
             include *
             autoLayout lr
         }
@@ -1255,7 +1327,7 @@ const REPO="https://github.com/"+REG.repo;
    and the title opens the board, written <a data-board="N">title</a> by hand, plain text while the issue has none. A lone #n opens
    the board when one exists and the GitHub issue otherwise: ilink(n), or <a data-issue="N">#N</a> by hand. linkIssues() resolves
    the hand-written ones at load. */
-const BOARDS={"1":"../plans/1-contract-and-dashboards-js/dashboard.html","4":"../plans/1-contract-and-dashboards-js/4-repository-foundation/dashboard.html","5":"../plans/1-contract-and-dashboards-js/5-contract/dashboard.html"}; // fill: issue number → its issue board relative to this board, on this one line, e.g. {"38":"../../plans/38-slug/dashboard.html"}
+const BOARDS={"1":"../plans/1-contract-and-dashboards-js/dashboard.html","4":"../plans/1-contract-and-dashboards-js/4-repository-foundation/dashboard.html","5":"../plans/1-contract-and-dashboards-js/5-contract/dashboard.html","6":"../plans/1-contract-and-dashboards-js/6-js-elements/dashboard.html"}; // fill: issue number → its issue board relative to this board, on this one line, e.g. {"38":"../../plans/38-slug/dashboard.html"}
 /* the newest board of each issue on this machine (plan/RULES.md §1, "The newest board on this machine"): docs/plans/.live/boards.js, beside the
    live marker, which board.js --live writes in every checkout; opened from disk, an issue's link opens it (a run in flight in a worktree,
    a landed issue's live view copy) before BOARDS, the boards as committed; a published copy has no marker */
@@ -1266,7 +1338,7 @@ const boardOf=n=>(LIVE_BOARDS&&LIVE_BOARDS.get(String(n)))||(Object.prototype.ha
    marker, docs/plans/.live/index.js, which board.js --live writes in each checkout. A link to the repository work board opens the live view when
    its marker loads (the board on this machine), else the committed one, else stays plain text: the hand-written
    <a data-workboard>repository work board</a>, and the Plans card's line the renderer adds when the board has none. */
-const WORK_BOARD={"committed":null,"live":"../plans/.live/index.js"}; // fill: the repository work board relative to this board, on this one line: {"committed": "../plans/index.html" or null, "live": "../plans/.live/index.js"}
+const WORK_BOARD={"committed":"../plans/index.html","live":"../plans/.live/index.js"}; // fill: the repository work board relative to this board, on this one line: {"committed": "../plans/index.html" or null, "live": "../plans/.live/index.js"}
 /* A live marker (plan/RULES.md §5): a script in the git-ignored docs/plans/.live/ that sets one key of window.DASHBOARDS_LIVE; cb gets
    its value, or null when the marker is not there (a published copy, another clone, no live view on this machine). */
 function liveMark(src,key,cb){ if(!src){ cb(null); return; } const sc=document.createElement("script"); sc.src=src+(src.includes("?")?"&":"?")+"t="+Date.now();
@@ -1342,9 +1414,10 @@ function sysKey(slugs,cls){ const hs=[...new Set(slugs.map(sysTop).filter(Boolea
    holds them equal); the terms are R-151 (Systems — the system types and the adoption state). A system's type is one node of the tree, drawn
    as its path from the top. A system of a Traditional type has an adoption state, each drawn with its glyph in the neutral ramp, delinquent
    alone in the warning colour. Delinquent is never recorded: the board works it out, an intended record whose standard system's latest
-   stable release (the latest GitHub release, no draft and no pre-release, whose tag names the record's artifact), as the stamp read it into
-   state.json (standardReleases), is at 1.0 or above with no pre-release suffix; with no reading, a failed one or a tag that names no version,
-   it draws intended with a gap, never delinquent; the card says when the stamp read it. A type's property sheet names each property by its term (ST_PROPERTIES), never by its registry key. An
+   stable release (the latest GitHub release, no draft and no pre-release, whose tagged commit's build files move the record's artifact's
+   version; its tag's wording decides nothing), at the version those build files give it, as the stamp read it into state.json
+   (standardReleases), is at 1.0 or above with no pre-release suffix; with no reading or a failed one, it draws intended with a gap, never
+   delinquent; the card says when the stamp read it. A type's property sheet names each property by its term (ST_PROPERTIES), never by its registry key. An
    addition's augmentation class is a neutral Badge, a planned one dashed; its ref links where the standard records it. */
 const ST_TYPES=[{id:"traditional",name:"Traditional",parent:null},{id:"novel",name:"Novel",parent:null},{id:"meta",name:"Meta",parent:"traditional"},{id:"build",name:"Build",parent:"meta"},{id:"failure",name:"Failure",parent:"meta"},{id:"logging",name:"Logging",parent:"meta"},{id:"testing",name:"Testing",parent:"meta"},{id:"primitive",name:"Primitive",parent:"traditional"},{id:"common",name:"Common",parent:"traditional"},{id:"networking",name:"Networking",parent:"common"}];
 const ST_CARDS={networking:["dataFormat","apiStyle","protocol"]};
@@ -1357,25 +1430,23 @@ const stPathText=id=>stPath(id).map(t=>t.name).join(" › ");
 const stTraditional=id=>stPath(id).some(t=>t.id==="traditional");
 const stEsc=s=>String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
 const stStable=v=>{ const m=/^(\d+)\.(\d+)(?:\.(\d+))?([a-z])?([-+].*)?$/.exec(String(v==null?"":v).trim()); return !!m&&Number(m[1])>=1&&!(m[5]&&m[5].startsWith("-")); };
-/* the version a release's tag names, after any module prefix and a leading v (webtools-udp-2.0.1a: 2.0.1a); null for a tag that names none */
-const stReleaseVersion=tag=>{ const m=/^(?:.*?[-_/@])?[vV]?(\d+\.\d+(?:\.\d+)?[a-z]?(?:[-+][0-9A-Za-z.+-]*)?)$/.exec(String(tag==null?"":tag).trim()); return m?m[1]:null; };
-/* the standard system's latest stable release as the board's stamp read it (state.json standardReleases, by repo, then by artifact): {tag}
-   (null: none published), {error}, or null */
+/* the standard system's latest stable release as the board's stamp read it (state.json standardReleases, by repo, then by artifact): {tag,
+   version} (the version its build files give the system), {tag:null} (none published), {error}, or null */
 const stReleaseOf=a=>{ const B=typeof STATE==="object"&&STATE&&STATE.standardReleases, rs=B&&typeof B==="object"&&B.repos&&typeof B.repos==="object"?B.repos:null, sd=a&&a.standard&&typeof a.standard==="object"?a.standard:null, sys=rs&&sd?rs[sd.repo]:null;
   const r=sys&&typeof sys==="object"&&!Array.isArray(sys)&&typeof sd.artifact==="string"&&Object.prototype.hasOwnProperty.call(sys,sd.artifact)?sys[sd.artifact]:null; return r&&typeof r==="object"&&!Array.isArray(r)?r:null; };
-/* stable (at 1.0 or above), below (below 1.0, a pre-release, or none published) or unread (no reading, a failed one, a tag naming no version) */
-const stStanding=r=>{ if(!r||typeof r.error==="string"||!Object.prototype.hasOwnProperty.call(r,"tag")) return "unread"; if(r.tag===null) return "below"; const v=stReleaseVersion(r.tag); return v==null?"unread":stStable(v)?"stable":"below"; };
+/* stable (at 1.0 or above), below (below 1.0, a pre-release, or none published) or unread (no reading, a failed one, no version) */
+const stStanding=r=>{ if(!r||typeof r.error==="string"||!Object.prototype.hasOwnProperty.call(r,"tag")) return "unread"; if(r.tag===null) return "below"; return typeof r.version!=="string"||!r.version.trim()?"unread":stStable(r.version)?"stable":"below"; };
 /* the state the board shows: the recorded one, but intended toward a standard system whose latest stable release is at 1.0 or above is delinquent */
 const stShown=a=>{ if(!a||typeof a!=="object"||!ST_STATES.some(S=>S.k===a.state&&!S.derived)) return null; return a.state==="intended"&&a.standard&&stStanding(stReleaseOf(a))==="stable"?"delinquent":a.state; };
 /* what an intended or delinquent record was worked out from: the standard system's latest stable release, or a gap where the stamp did not read it */
-const stReleaseNote=a=>{ const r=stReleaseOf(a), st=stStanding(r), v=r&&typeof r.tag==="string"?stReleaseVersion(r.tag):null;
+const stReleaseNote=a=>{ const r=stReleaseOf(a), st=stStanding(r), v=r&&typeof r.version==="string"?r.version:null;
   if(st==="stable") return ` <small>recorded intended; the standard's latest stable release, ${stEsc(v)}, is at 1.0 or above</small>`;
   if(st==="below") return r.tag===null?` <small>the standard has published no stable release</small>`:` <small>the standard's latest stable release: ${stEsc(v)}</small>`;
-  return r&&typeof r.tag==="string"?` <span class="gap">the standard's latest stable release, ${stEsc(r.tag)}, names no version</span>`:` <span class="gap">the standard's latest stable release not read at the stamp</span>`; };
+  return ` <span class="gap">the standard's latest stable release not read at the stamp</span>`; };
 /* when the stamp read the latest stable releases of the standard systems a card's intended records name (state.json standardReleases
    checkedAt), said as the consumers reading says its own; "" where none of them was read */
 const stReleaseRead=recs=>{ const B=typeof STATE==="object"&&STATE&&STATE.standardReleases, t=B&&typeof B==="object"&&typeof B.checkedAt==="string"&&!isNaN(Date.parse(B.checkedAt))?B.checkedAt:null; if(!t) return "";
-  const n=new Set((recs||[]).filter(a=>{ if(!a||typeof a!=="object"||a.state!=="intended"||!a.standard) return false; const r=stReleaseOf(a); return !!r&&Object.prototype.hasOwnProperty.call(r,"tag"); }).map(a=>`${a.standard.repo} ${a.standard.artifact}`)).size; if(!n) return "";
+  const n=new Set((recs||[]).filter(a=>{ if(!a||typeof a!=="object"||a.state!=="intended"||!a.standard) return false; return stStanding(stReleaseOf(a))!=="unread"; }).map(a=>`${a.standard.repo} ${a.standard.artifact}`)).size; if(!n) return "";
   return `<p class="st-read"><small>${n===1?"the standard's latest stable release":"the standards' latest stable releases"} read ${typeof when==="function"?when(t):stEsc(t)}</small></p>`; };
 const stStateHtml=k=>{ const S=ST_STATES.find(x=>x.k===k); return S?`<span class="st-state${S.warn?" warn":""}"><i aria-hidden="true">${S.g}</i> ${S.k}</span>`:""; };
 /* the standard system as a record names it: its artifact (the repository's name where none is recorded), then its version where one is */
@@ -1494,21 +1565,23 @@ const MODEL = {
   // Names for lifeline owners that are not systems; a lifeline with sys:"slug" takes that system's colour instead.
   sides:{consumer:"a contributor's push or pull request",external:"GitHub Actions, outside the repository"},
   // Structure box id → DSL element id.
-  c4:{js:"repo.js",contract:"repo.contract"},
+  c4:{js:"repo.js",contract:"repo.contract",elements:"repo.js.elements",kinds:"repo.js.kinds"},
   structure:{
-    height:250,
+    height:330,
     lanes:[["BUILT",40,30,"start"]],
-    notes:[{x:40,y:200,lines:["Both systems are built: dashboards-js as a package with no source file yet, the contract as data with no code of its own.","The arrow is built: the package's tests read the contract's files; its code, planned, will read them too."]}],
+    notes:[{x:40,y:284,lines:["Elements takes the ids of the board kinds from Board kinds, which takes the words of its refusals and the check of a problem's place from Elements.","The code of both holds copies of what it needs of the contract, which the gating tests hold equal to it; only the tests read the contract's files."]}],
     nodes:[
-      {id:"js",sys:"dashboards-js",x:40,y:60,w:300,h:60,t:"dashboards-js",s:"built · no source file yet · 0.1.0-SNAPSHOT",d:{role:"Module 1, the abstractions of dashboards in JavaScript. Built: a private package with no source file, six test sets (58 gating cases in seven test files and one integration case), a type check of its JSDoc with TypeScript 7.1.2, Ajv 8.20.0 pinned for the tests, and a job in continuous integration on Linux and Windows at Node 22.12.0. Its five code systems, Elements, Board kinds, Boards, Preview and Tooling, are planned."}},
-      {id:"contract",sys:"contract",x:600,y:60,w:300,h:60,t:"the contract",s:"built · data only · no version line",d:{role:"The form of the documents the modules exchange or are held to, as data: the JSON Schemas board-elements/1, board-index/1 and board-tokens/1; the token document; 97 documents to test against, with their records, and the fixture boards' index; and a pinned copy of SpartanUI's vocabulary. It has no code and no version line: a schema's major is its version."}}
+      {id:"js",sys:"dashboards-js",x:40,y:50,w:400,h:206,container:true,t:"dashboards-js",s:"built · 22 source files · 0.1.0-SNAPSHOT",d:{role:"Module 1, the abstractions of dashboards in JavaScript. Built: a private package with one entry point, src/index.js, that exports 59 values and 74 types; Elements and Board kinds behind it; 238 test cases in 50 test files; a type check of its JSDoc with TypeScript 7.1.2; and a job in continuous integration on Linux and Windows at Node 22.12.0. Its three other code systems, Board definitions, Preview and Tooling, are planned."}},
+      {id:"elements",sys:"dashboards-js-elements",x:80,y:108,w:320,h:46,t:"Elements",s:"built · 50 constructors · validate · ruleProblem",d:{role:"Builds a board's elements as frozen plain values, and checks a parsed document of them against board-elements/1 and its eight rules beyond the schema. A constructor throws a TypeError that names the field; validate returns the problems of a document. It takes the three board kind ids from Board kinds."}},
+      {id:"kinds",sys:"dashboards-js-board-kinds",x:80,y:198,w:320,h:46,t:"Board kinds",s:"built · the registry of board kinds · no kind shipped yet",d:{role:"The registry a kind of board is added to: its id, the schema names of the data it reads and its code. Adding a kind gives a new frozen registry; two lookups find a kind by id or by a document's schema. It takes the check of a problem's place and the words of its refusals from Elements."}},
+      {id:"contract",sys:"contract",x:640,y:123,w:300,h:60,t:"the contract",s:"built · data only · no version line",d:{role:"The form of the documents the modules exchange or are held to, as data: the JSON Schemas board-elements/1, board-index/1 and board-tokens/1; the token document; 109 documents to test against, with their records, and the fixture boards' index; and a pinned copy of SpartanUI's vocabulary. It has no code and no version line: a schema's major is its version."}}
     ],
-    deps:[["js","contract","its tests read as files"]]
+    deps:[["js","contract","its tests read as files"],["elements","kinds","each imports from the other"],["kinds","elements",""]]
   },
   // Threads and processes, keyed by name: sys (owning system's slug), kind ("thread" | "process"), created, runs, note, issues.
   threads:{
-    "test-files":{sys:"dashboards-js",kind:"process",created:"by node --test, once per test file a test script matches: npm test for all six sets, npm run test:<set> for one, after npm ci",runs:"one test file's cases, with Node's own modules, the package's own files and, in the contract's tests, Ajv 8.20.0: the gating set's seven files hold 58 cases, the integration set's one file one case, the other four sets none.",note:"The contract's tests share a helper module, test/gating/contract/support.js, which no set runs as a test. The integration case reads a SpartanUI checkout where one stands beside this one, or where SPARTAN_CHECKOUT_SPARTANUI names one, and is skipped with its reason otherwise."},
-    "ci-runs":{sys:"dashboards-js",kind:"process",created:"by GitHub Actions for every push and pull request to main, and by hand; a newer push to a pull request cancels the run before it",runs:"the job dashboards-js on a fresh ubuntu-latest and a fresh windows-latest runner at Node 22.12.0: in both runs the install from the lock file, then the test sets; on Windows the type check once the install has passed. Both runs always finish, and the job stops after 15 minutes.",note:"The workflow ran twice before this change, on pull request 37 and on main after its merge, both passing; its install in both runs has not run on GitHub yet."}
+    "test-files":{sys:"dashboards-js",kind:"process",created:"by node --test, once per test file a test script matches: npm test for all six sets, npm run test:<set> for one, after npm ci",runs:"one test file's cases, with Node's own modules, the package's own files and, in the contract's tests, Ajv 8.20.0: the gating set's 21 files hold 105 cases, the component set's 16 hold 103, the integration set's one file one, the deterministic set's 10 hold 20 and the nonfunctional set's two hold nine; the e2e set has none.",note:"The contract's tests share a helper module, test/gating/contract/support.js, which no set runs as a test. The integration case reads a SpartanUI checkout where one stands beside this one, or where SPARTAN_CHECKOUT_SPARTANUI names one, and is skipped with its reason otherwise."},
+    "ci-runs":{sys:"dashboards-js",kind:"process",created:"by GitHub Actions for every push and pull request to main, and by hand; a newer push to a pull request cancels the run before it",runs:"the job dashboards-js on a fresh ubuntu-latest and a fresh windows-latest runner at Node 22.12.0: in both runs the install from the lock file, then the test sets; on Windows the type check once the install has passed. Both runs always finish, and the job stops after 15 minutes.",note:"The workflow has run four times, on two pull requests and on main after each merge, all passing; it has not run on the code of Elements and Board kinds yet."}
   },
   // Decision paths: the system board's shape (controls, a node grid, edges, rules(state) → {path, outcome, irrelevant}).
   flows:[
@@ -1519,8 +1592,8 @@ const MODEL = {
             R:{c:3,r:1,k:"d",t:["which","run?"]},TC:{c:4,r:1,k:"t",sys:"dashboards-js",t:["npm run","typecheck"]},NONE:{c:4,r:2,k:"t",lvl:"NONE",t:["no type check","on Linux"]}},
      edges:[["IN","I"],["I","Q"],["Q","T","test sets"],["Q","R","type check"],["R","TC","Windows"],["R","NONE","Linux"]],
      rules(s){ const p=["IN","I","Q"], R=(outcome,irrelevant)=>({path:p,outcome,irrelevant:irrelevant||[]});
-       if(s.check==="tests"){ p.push("T"); return R("Both runs, Linux and Windows, install from the lock file with npm ci, then run npm test: the six test sets, 58 gating cases and the integration case, which is skipped there with its reason, since no SpartanUI checkout stands beside the repository.",["run"]); }
-       p.push("R"); if(s.run==="windows"){ p.push("TC"); return R("The Windows run runs npm run typecheck once the install has passed, whatever the tests' outcome: TypeScript 7.1.2 over the package's JSDoc, the contract's tests among its inputs."); }
+       if(s.check==="tests"){ p.push("T"); return R("Both runs, Linux and Windows, install from the lock file with npm ci, then run npm test: the six test sets, 238 cases, the integration case among them, which is skipped there with its reason, since no SpartanUI checkout stands beside the repository.",["run"]); }
+       p.push("R"); if(s.run==="windows"){ p.push("TC"); return R("The Windows run runs npm run typecheck once the install has passed, whatever the tests' outcome: TypeScript 7.1.2 over the package's JSDoc, 22 files of source and 51 of tests."); }
        p.push("NONE"); return R("The Linux run runs no type check: it installs and runs the test sets alone."); }},
     {id:"vocab",label:"where the kinds are held to the vocabulary",kicker:"DECISION PATH",runsOn:"node --test",foot:"the gating and integration tests of contract/vocabulary/, at every npm test",
      controls:[{key:"set",label:"Set",def:"gating",options:[["gating","the gating set"],["integration","the integration set"]]},{key:"where",label:"SpartanUI checkout",def:"none",options:[["beside","one beside this one"],["named","named by the variable"],["empty","the variable names a folder with no ui.md"],["none","none, and no variable"]]}],
@@ -1544,10 +1617,10 @@ const MODEL = {
       {f:0,t:1,l:"push or pull request to main",n:"Every push and pull request to main starts the workflow; it can also be started by hand. A newer push to the same pull request cancels the run before it."},
       {f:1,t:2,l:"two runs, Linux and Windows",n:"The job dashboards-js runs on a fresh Linux and a fresh Windows runner, each at Node 22.12.0, with a read-only token and every action pinned to its release's commit; the checkout keeps no token in the clone's git configuration."},
       {f:2,t:2,self:true,l:"npm ci",n:"Both runs install the nine packages of the lock file: TypeScript 7.1.2 with its compiler for the runner's system, the Node type definitions and Ajv 8.20.0 with its four packages."},
-      {f:2,t:2,self:true,l:"npm test",n:"Both runs run the six test sets: the foundation's fifteen gating cases and the contract's 43, and the integration case, skipped with its reason."},
-      {f:2,t:3,l:"reads the schemas, tokens, documents and copy",n:"The contract's gating tests read its three schemas, the token document, the 106 files of its three folders of documents with their SHA-256 and the pinned copy of SpartanUI's vocabulary, as files."},
+      {f:2,t:2,self:true,l:"npm test",n:"Both runs run the six test sets: 141 cases of Elements, 28 of Board kinds, 44 of the contract, 24 of the package and its entry point, and the integration case, skipped with its reason."},
+      {f:2,t:3,l:"reads the schemas, tokens, documents and copy",n:"The contract's gating tests read its three schemas, the token document, the 118 files of its three folders of documents with their SHA-256 and the pinned copy of SpartanUI's vocabulary, as files."},
       {f:2,t:2,self:true,l:"npm run typecheck",n:"On Windows alone, once the install has passed and whatever the tests' outcome: TypeScript 7.1.2 over the JSDoc of src/, bin/ and test/."},
-      {f:2,t:1,l:"two checks",ret:true,n:"Each run reports its own check, dashboards-js (Linux) and dashboards-js (Windows); both passed on the workflow's two runs before this change."}
+      {f:2,t:1,l:"two checks",ret:true,n:"Each run reports its own check, dashboards-js (Linux) and dashboards-js (Windows); both passed on each of the workflow's four runs so far, none of them on the code of Elements and Board kinds."}
     ]
   }
 };
