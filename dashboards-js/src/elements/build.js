@@ -117,15 +117,17 @@ function fieldPath(path, name) {
 
 /**
  * A deep copy of plain JSON, frozen at every depth. A field whose value is undefined is left out; a field named
- * __proto__ stays an own field of the copy.
+ * __proto__ stays an own field of the copy. Pure: it changes nothing of the value it copies.
  * @param {unknown} value
  * @param {string} path  the value's place, as a JavaScript path, for the refusal
  * @param {string} name  the constructor that copies it, for the refusal
  * @returns {Json}
- * @throws {TypeError} naming the path, for a function, a symbol, a bigint, a NaN or an infinity, an instance of a
- *   class other than Object and Array, an entry of a list that is undefined, or a value that holds itself.
+ * @throws {TypeError} naming the path, for undefined as the value itself, a function, a symbol, a bigint, a NaN or an
+ *   infinity, an instance of a class other than Object and Array, an entry of a list that is undefined, or a value that
+ *   holds itself.
  */
 export function copyFrozen(value, path, name) {
+  // The objects on the path from the value down to the one being copied: one met again holds itself.
   /** @type {Set<object>} */
   const holding = new Set();
   /**
@@ -172,6 +174,7 @@ export function copyFrozen(value, path, name) {
           entries.push([member, copy(entry, fieldPath(at, member))]);
         }
       }
+      // Object.fromEntries defines each field, so a field named __proto__ stays an own field and sets no prototype.
       copied = Object.freeze(Object.fromEntries(entries));
     }
     holding.delete(current);
@@ -259,6 +262,7 @@ function valueOf(name, type, value, path, holderTone) {
       if (!isPlainObject(value)) {
         throw typeRefusal(name, path, "object", value);
       }
+      // Object.fromEntries defines each field, so a field named __proto__ stays an own field and sets no prototype.
       return Object.freeze(Object.fromEntries(fieldsOf(name, formOf(type.form), value, path, holderTone)));
     case "union": {
       if (!isPlainObject(value)) {
@@ -271,6 +275,8 @@ function valueOf(name, type, value, path, holderTone) {
         throw valueRefusal(name, path, `be ${requirement}`, value);
       }
       const copied = /** @type {{ readonly [key: string]: Json }} */ (copyFrozen(value, path, name));
+      // A mark's tone equal to its holder's is its default, so it is left out; Object.fromEntries keeps a field named
+      // __proto__ an own field.
       if (type.of === "mark" && holderTone !== undefined && copied["tone"] === holderTone) {
         return Object.freeze(Object.fromEntries(Object.entries(copied).filter(([member]) => member !== "tone")));
       }
@@ -348,7 +354,8 @@ function fieldsOf(name, form, value, path, holderTone) {
 //endregion
 
 /**
- * The value a constructor writes: the form name's value in the writer's form, frozen at every depth.
+ * The value a constructor writes: the form name's value in the writer's form, frozen at every depth. Pure: it changes
+ * nothing of its argument, and the value it returns shares nothing with it.
  * @param {string} name  the form's name: a kind, or "boardElements" for the top level
  * @param {unknown} fields  the argument, as the document writes the form's fields, its kind (or schema) aside; a form
  *   with no required field takes undefined as no field
@@ -361,11 +368,13 @@ function fieldsOf(name, form, value, path, holderTone) {
  */
 export function build(name, fields) {
   const form = formOf(name);
+  // A form with no required field, such as a column or a Ring, reads an undefined argument as one with no field.
   const argument = fields === undefined && form.fields.every((field) => field.required !== true) ? {} : fields;
   if (!isPlainObject(argument)) {
     throw argumentRefusal(name, argument);
   }
   const first = form.group === "document" ? { schema: "board-elements/1" } : { kind: name };
+  // Object.fromEntries defines each field, so a field named __proto__ stays an own field and sets no prototype.
   const value = Object.fromEntries([...Object.entries(first), ...fieldsOf(name, form, argument, "", undefined)]);
   if (form.group === "element") {
     const broken = inOneElement(name, value)[0];

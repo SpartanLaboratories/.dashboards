@@ -3,10 +3,12 @@
 // object literal in the caller's own code, in the frame of Node's own refusals of an argument. Each builder returns the
 // error and throws nothing, so that the caller throws it at its first refusal. Every function here is pure.
 
+// The most characters of a rendering a refusal keeps: a longer one is cut to them and ends in "...". The bound is the
+// package's own, not Node's.
 const MOST = 128;
 
 /**
- * Cuts a rendering at 128 characters, as Node cuts what it received.
+ * Cuts a rendering at 128 characters.
  * @param {string} text
  * @returns {string}
  */
@@ -33,6 +35,7 @@ export function describeReceived(value) {
     case "string":
       return cut(`type string (${JSON.stringify(value)})`);
     case "number":
+      // String(-0) is "0"; -0 is named as it is.
       return cut(`type number (${Object.is(value, -0) ? "-0" : String(value)})`);
     case "bigint":
       return cut(`type bigint (${String(value)}n)`);
@@ -62,6 +65,7 @@ function describeValue(value) {
     return cut(JSON.stringify(value));
   }
   if (typeof value === "number" || typeof value === "boolean") {
+    // String(-0) is "0"; -0 is named as it is.
     return cut(Object.is(value, -0) ? "-0" : String(value));
   }
   return describeReceived(value);

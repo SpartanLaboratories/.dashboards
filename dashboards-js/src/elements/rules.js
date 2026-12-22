@@ -25,6 +25,7 @@ const READ = new Map(
         lists: form.fields
           .filter((field) => field.type === "list" && field.of.type === "union" && field.of.of === "element")
           .map((field) => field.name),
+        // A list of points is left out: a point carries no key.
         keyed: form.fields
           .filter((field) => field.type === "list" && field.of.type === "object" && field.of.form !== "point")
           .map((field) => field.name),
@@ -84,6 +85,7 @@ function fieldOf(object, name) {
  * The breaks of the rules that stand within one element: a Text that holds both text and time, or neither
  * (text-or-time, at the element); a StatBar whose value is above its total (bar-bounds, at its value); a SlotBar that
  * holds more slots than its max (bar-bounds, at its slots). A value of another form than the rule reads gives no break.
+ * It is pure and never throws for any JSON object as the fields.
  * @param {string} kind  the element's kind
  * @param {Readonly<Record<string, unknown>>} fields  the element's fields
  * @returns {readonly OneElementBreak[]}  frozen, in the order above; empty for an element that breaks none
@@ -91,6 +93,7 @@ function fieldOf(object, name) {
 export function inOneElement(kind, fields) {
   /** @type {OneElementBreak[]} */
   const breaks = [];
+  // True when text and time are both missing or both present, the two breaks of text-or-time.
   if (kind === "Text" && (fields["text"] === undefined) === (fields["time"] === undefined)) {
     breaks.push(
       Object.freeze({
@@ -155,8 +158,9 @@ function tabProblems(list, at) {
  * key-once, key-target, target-kind, tabs-together, canvas-place and subject-once; inOneElement gives the two others.
  * Keys are counted in the order of the elements read, each element's own key before the keys of the parts, slots or
  * steps its kind takes; a key is read only where it is a string. An element of a kind the major does not hold is read
- * for its kind and its key alone: its key is counted and found, it is no Tab, Disclosure or Switch, and nothing else
- * of it is read. A child of a Group whose placement the major does not hold may carry at and size.
+ * for its kind and its key alone: its key is counted and found, it is no Tab, Disclosure or Switch, and nothing else of
+ * it is read. A child of a Group whose placement the major does not hold may carry at and size. It is pure, reads only
+ * own properties, and never throws for any JSON value as the document with the elements readDocument read of it.
  * @param {unknown} document  the document the elements were read from
  * @param {readonly Placed[]} placed  the elements a reader reads, as readDocument gives them
  * @returns {readonly RuleProblem[]}  frozen, in the order they were found; empty for a document that is no object
@@ -189,6 +193,7 @@ export function acrossElements(document, placed) {
   for (const { element, at } of placed) {
     const key = fieldOf(element, "key");
     count(key, `${at}/key`);
+    // The first element with a key is the one a target or an Arrow names; a later one breaks key-once.
     if (typeof key === "string" && !elementByKey.has(key)) {
       elementByKey.set(key, element);
     }

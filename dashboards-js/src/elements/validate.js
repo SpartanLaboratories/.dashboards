@@ -17,10 +17,13 @@ const NO_PROBLEMS = Object.freeze([]);
  * the rule, one of key-once, key-target, target-kind, tabs-together, canvas-place, text-or-time, bar-bounds and
  * subject-once. What a newer document of the major holds that a reader of this one ignores or reads as a default
  * gives no problem. A document that names another schema or another major gives one problem, const at /schema, and no
- * other.
+ * other; a document that is no JSON object, such as null, an array or a number, gives one problem, type at "". The
+ * schema is board-elements/1, and the rules and the rule for versions are those of contract/README.md. It is pure,
+ * keeps no state between calls, and never throws for any JSON value.
  * @param {unknown} document  any JSON value, such as JSON.parse gives
- * @returns {readonly Problem[]}  frozen, each problem frozen, in the order their places stand in the document's text,
- *   the schema's before the rules' at one place; empty for a valid document
+ * @returns {readonly Problem[]}  frozen, each problem frozen, in the order their places stand in the document's text
+ *   (of an object, the fields named as an array index first, in ascending order), the schema's before the rules' at
+ *   one place; empty for a valid document
  */
 export function validate(document) {
   const { problems, placed } = readDocument(document);

@@ -23,6 +23,7 @@ function isProblem(value) {
   const fields = /** @type {Readonly<Record<string, unknown>>} */ (value);
   const names = Object.keys(fields).toSorted();
   const id = names.includes("keyword") ? "keyword" : "rule";
+  // Exactly three fields, so that a problem with both a keyword and a rule, or with a field more, is refused.
   return (
     names.length === 3 &&
     names.join() === ["at", id, "message"].toSorted().join() &&
@@ -34,7 +35,7 @@ function isProblem(value) {
 }
 
 /**
- * The outcome of a kind's code that made its value.
+ * The outcome of a kind's code that made its value. It is pure: the value is neither copied nor frozen.
  * @template T
  * @param {T} value  the value made, a tree for a kind's code
  * @returns {Outcome<T>}  { success: true, value }, frozen; the value is the one given, as it is
@@ -44,12 +45,13 @@ export function success(value) {
 }
 
 /**
- * The outcome of a kind's code that could not make its value, for the problems that kept it from one.
+ * The outcome of a kind's code that could not make its value, for the problems that kept it from one. It is pure: it
+ * changes neither the list nor its problems.
  * @param {readonly Problem[]} problems  one problem or more, each a schema problem or a rule problem, as
  *   schemaProblem and ruleProblem build them
  * @returns {Outcome<never>}  { success: false, problems }, frozen, with a frozen copy of the list
- * @throws {TypeError} for a problems that is no array, is empty, or holds an entry that is no problem: a defect of the
- *   caller.
+ * @throws {TypeError} for a problems argument that is no array, is empty, or holds an entry that is no problem: a
+ *   defect of the caller.
  */
 export function failure(problems) {
   if (!Array.isArray(problems)) {

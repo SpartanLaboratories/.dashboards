@@ -55,7 +55,9 @@ function treeOf(problems) {
 
 /**
  * The places below a value that the tree holds and the value has, each with the value there, in the order the value
- * holds them: an object's fields in the order its text writes them, a list's entries from the first.
+ * holds them: of an object, the fields named as an array index (0, or a whole number below 4294967295 with no leading
+ * 0) first, in ascending order, as Object.keys gives them, then the others in the order its text writes them; a list's
+ * entries from the first.
  * @param {unknown} value
  * @param {Branch} branch  the value's place in the tree
  * @returns {readonly (readonly [unknown, Branch])[]}
@@ -87,9 +89,11 @@ function belowOf(value, branch) {
 }
 
 /**
- * The problems in the order their places stand in the document's text: a value's before those of what it holds, an
- * object's fields in the order its text writes them, a list's entries from the first. Problems at one place keep the
- * order they were given in; a problem whose place the document lacks stands after every other, in the order given.
+ * The problems in the order their places stand in the document's text: a value's before those of what it holds; of an
+ * object, the fields named as an array index (0, or a whole number below 4294967295 with no leading 0) first, in
+ * ascending order, as Object.keys gives them, then the others in the order its text writes them; a list's entries from
+ * the first. Problems at one place keep the order they were given in; a problem whose place the document lacks stands
+ * after every other, in the order given.
  * @param {unknown} document  the document the problems were found in
  * @param {readonly Problem[]} problems
  * @returns {readonly Problem[]}  a new list, frozen
@@ -108,6 +112,7 @@ export function inDocumentOrder(document, problems) {
       placed[index] = true;
     }
     const below = belowOf(value, branch);
+    // Pushed last to first, so that the work list pops the places below in the order the value holds them.
     for (let index = below.length - 1; index >= 0; index -= 1) {
       work.push(/** @type {readonly [unknown, Branch]} */ (below[index]));
     }

@@ -135,7 +135,7 @@ export const STATES = Object.freeze(["planned", "live"]);
 export const CORNERS = Object.freeze(["square", "rounded", "round"]);
 
 /**
- * The ends of a Line that may carry a head.
+ * Which ends of a Line carry a head: none, the start, the end or both.
  * @type {readonly string[]}
  */
 export const HEADS = Object.freeze(["none", "start", "end", "both"]);

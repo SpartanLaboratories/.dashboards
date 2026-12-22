@@ -7,9 +7,9 @@ import { build } from "./build.js";
 /** @import * as Types from "./types.js" */
 
 /**
- * A Ring: a ring around the element it stands on.
+ * A Ring: a ring around the element it stands on. The constructor is pure.
  * @param {Omit<Types.RingMark, "kind">} [fields]  its tone, if it has one of its own
- * @returns {Types.RingMark}  a frozen plain value in the writer's form
+ * @returns {Types.RingMark}  a frozen plain object in the contract's JSON shape, as a writer writes it
  * @throws {TypeError} for an argument that breaks the form of a Ring, naming the field.
  */
 export function Ring(fields) {
@@ -17,9 +17,9 @@ export function Ring(fields) {
 }
 
 /**
- * A Pulse: a pulse on the element it stands on.
+ * A Pulse: a pulse on the element it stands on. The constructor is pure.
  * @param {Omit<Types.PulseMark, "kind">} [fields]  its tone, if it has one of its own
- * @returns {Types.PulseMark}  a frozen plain value in the writer's form
+ * @returns {Types.PulseMark}  a frozen plain object in the contract's JSON shape, as a writer writes it
  * @throws {TypeError} for an argument that breaks the form of a Pulse, naming the field.
  */
 export function Pulse(fields) {
@@ -27,9 +27,9 @@ export function Pulse(fields) {
 }
 
 /**
- * A RingPulse: a Pulse drawn as a ring around the element it stands on.
+ * A RingPulse: a Pulse drawn as a ring around the element it stands on. The constructor is pure.
  * @param {Omit<Types.RingPulseMark, "kind">} [fields]  its tone, if it has one of its own
- * @returns {Types.RingPulseMark}  a frozen plain value in the writer's form
+ * @returns {Types.RingPulseMark}  a frozen plain object in the contract's JSON shape, as a writer writes it
  * @throws {TypeError} for an argument that breaks the form of a RingPulse, naming the field.
  */
 export function RingPulse(fields) {
@@ -37,9 +37,9 @@ export function RingPulse(fields) {
 }
 
 /**
- * A FillPulse: a Pulse drawn as the fill of the element it stands on.
+ * A FillPulse: a Pulse drawn as the fill of the element it stands on. The constructor is pure.
  * @param {Omit<Types.FillPulseMark, "kind">} [fields]  its tone, if it has one of its own
- * @returns {Types.FillPulseMark}  a frozen plain value in the writer's form
+ * @returns {Types.FillPulseMark}  a frozen plain object in the contract's JSON shape, as a writer writes it
  * @throws {TypeError} for an argument that breaks the form of a FillPulse, naming the field.
  */
 export function FillPulse(fields) {
@@ -47,9 +47,9 @@ export function FillPulse(fields) {
 }
 
 /**
- * A FullPulse: a Pulse drawn as both the ring and the fill of the element it stands on.
+ * A FullPulse: a Pulse drawn as both the ring and the fill of the element it stands on. The constructor is pure.
  * @param {Omit<Types.FullPulseMark, "kind">} [fields]  its tone, if it has one of its own
- * @returns {Types.FullPulseMark}  a frozen plain value in the writer's form
+ * @returns {Types.FullPulseMark}  a frozen plain object in the contract's JSON shape, as a writer writes it
  * @throws {TypeError} for an argument that breaks the form of a FullPulse, naming the field.
  */
 export function FullPulse(fields) {
@@ -58,9 +58,9 @@ export function FullPulse(fields) {
 
 /**
  * An Arrow: an arrow from the element it stands on to the element whose key is to (rule key-target, which the
- * validation checks).
+ * validation checks). The constructor is pure.
  * @param {Omit<Types.ArrowMark, "kind">} fields  its to and, if it has one of its own, its tone
- * @returns {Types.ArrowMark}  a frozen plain value in the writer's form
+ * @returns {Types.ArrowMark}  a frozen plain object in the contract's JSON shape, as a writer writes it
  * @throws {TypeError} for an argument that breaks the form of an Arrow, naming the field.
  */
 export function Arrow(fields) {
@@ -69,9 +69,9 @@ export function Arrow(fields) {
 
 /**
  * A Tracer: a line from a summary figure, the element it stands on, to the element, part, slot or step whose key is to
- * (rule key-target, which the validation checks), carrying the value text.
+ * (rule key-target, which the validation checks), carrying the value text. The constructor is pure.
  * @param {Omit<Types.TracerMark, "kind">} fields  its to, its text and, if it has one of its own, its tone
- * @returns {Types.TracerMark}  a frozen plain value in the writer's form
+ * @returns {Types.TracerMark}  a frozen plain object in the contract's JSON shape, as a writer writes it
  * @throws {TypeError} for an argument that breaks the form of a Tracer, naming the field.
  */
 export function Tracer(fields) {

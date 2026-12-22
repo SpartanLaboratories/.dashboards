@@ -7,9 +7,9 @@ import { build } from "./build.js";
 /** @import * as Types from "./types.js" */
 
 /**
- * A column: one child under another, a Group's default.
+ * A column: one child under another, a Group's default. The constructor is pure.
  * @param {Omit<Types.ColumnPlacement, "kind">} [fields]  none: an argument, if given, is an empty object
- * @returns {Types.ColumnPlacement}  a frozen plain value, { kind: "column" }
+ * @returns {Types.ColumnPlacement}  a frozen plain object in the contract's JSON shape, { kind: "column" }
  * @throws {TypeError} for an argument that is no object or that holds a field.
  */
 export function column(fields) {
@@ -17,9 +17,9 @@ export function column(fields) {
 }
 
 /**
- * A wrap: a wrapping line.
+ * A wrap: a wrapping line. The constructor is pure.
  * @param {Omit<Types.WrapPlacement, "kind">} [fields]  none: an argument, if given, is an empty object
- * @returns {Types.WrapPlacement}  a frozen plain value, { kind: "wrap" }
+ * @returns {Types.WrapPlacement}  a frozen plain object in the contract's JSON shape, { kind: "wrap" }
  * @throws {TypeError} for an argument that is no object or that holds a field.
  */
 export function wrap(fields) {
@@ -27,9 +27,9 @@ export function wrap(fields) {
 }
 
 /**
- * A grid of columns.
+ * A grid of columns. The constructor is pure.
  * @param {Omit<Types.GridPlacement, "kind">} fields  columns, a whole number of 1 or more
- * @returns {Types.GridPlacement}  a frozen plain value in the writer's form
+ * @returns {Types.GridPlacement}  a frozen plain object in the contract's JSON shape, as a writer writes it
  * @throws {TypeError} for an argument that breaks the form of a grid, naming the field.
  */
 export function grid(fields) {
@@ -38,9 +38,9 @@ export function grid(fields) {
 
 /**
  * A canvas of a set size: each child of the Group carries at, and may carry size (rule canvas-place, which the
- * validation checks).
+ * validation checks). The constructor is pure.
  * @param {Omit<Types.CanvasPlacement, "kind">} fields  width and height, whole numbers of 1 or more
- * @returns {Types.CanvasPlacement}  a frozen plain value in the writer's form
+ * @returns {Types.CanvasPlacement}  a frozen plain object in the contract's JSON shape, as a writer writes it
  * @throws {TypeError} for an argument that breaks the form of a canvas, naming the field.
  */
 export function canvas(fields) {

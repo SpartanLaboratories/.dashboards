@@ -17,6 +17,7 @@ import { schemaProblem } from "./problem.js";
 /** @typedef {import("./forms.js").FieldType} FieldType */
 /** @typedef {{ readonly [key: string]: unknown }} Fields */
 
+//region Types
 /**
  * An element a reader of the major reads: the document's own object, its place, and the element whose children,
  * offChildren or onChildren hold it; undefined for an element of the top level's header, tabs, legends or footer, or of
@@ -38,7 +39,9 @@ import { schemaProblem } from "./problem.js";
  *   readonly only: string | undefined;
  * }} Waiting
  */
+//endregion
 
+//region Values
 const SCHEMA = "board-elements/1";
 const NONE = new Set();
 const AT_AND_SIZE = new Set(["at", "size"]);
@@ -82,11 +85,17 @@ function schemaType(type) {
       return "object";
   }
 }
+//endregion
 
 /**
  * What a reader of board-elements/1 reads of a document: the requirements of the schema it breaks that a reader
  * refuses, and the elements a reader reads. A document that names another schema or another major is refused whole, at
- * /schema, and nothing below it is read.
+ * /schema, and nothing below it is read. It follows the rule for versions of contract/README.md. What a newer document
+ * of the major may hold gives no problem: a field, a mark, an action or a placement the reader does not know is
+ * ignored; a named value that is a string outside its set is accepted, as a reader takes its default for it; and of an
+ * element of a kind the reader does not know, only the kind and the key are read, the key refused where it is missing,
+ * is no string or holds white space. A child of a Group whose placement the reader does not know is placed in a column,
+ * so its at and size are not read. It is pure, reads only own properties, and never throws for any JSON value.
  * @param {unknown} document  any JSON value
  * @returns {{ readonly problems: readonly SchemaProblem[]; readonly placed: readonly Placed[] }}  both frozen; the
  *   problems in the order they were found, the elements in the order the rules count keys in: the header, the tabs,
@@ -293,6 +302,7 @@ export function readDocument(document) {
   /** @type {Waiting[]} */
   const top = [];
   readFields(document, formOf("boardElements"), "", NONE, undefined, top);
+  // Pushed last to first, so that the work list pops them in the order of keys.
   for (let index = top.length - 1; index >= 0; index -= 1) {
     work.push(/** @type {Waiting} */ (top[index]));
   }
@@ -300,6 +310,7 @@ export function readDocument(document) {
     /** @type {Waiting[]} */
     const found = [];
     readElement(next, found);
+    // Pushed last to first, so that what an element holds is read next, in the order of keys, before its siblings.
     for (let index = found.length - 1; index >= 0; index -= 1) {
       work.push(/** @type {Waiting} */ (found[index]));
     }

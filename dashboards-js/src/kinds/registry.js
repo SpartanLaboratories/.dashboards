@@ -19,7 +19,7 @@ const SCHEMA_NAME = /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*\/[1-9][0-9]*$/u;
  * runs out of stack and throws a RangeError, is read as none, so that addBoardKind refuses it as any other.
  * @param {string} name
  * @returns {boolean}
- * @throws whatever the engine throws other than a RangeError.
+ * @throws {Error} rethrows any error the engine throws other than a RangeError.
  */
 function isSchemaName(name) {
   try {
@@ -46,13 +46,14 @@ function isPlainObject(value) {
 }
 
 /**
- * The registry with no kind.
+ * The registry with no kind: frozen, its kinds a frozen empty list. Adding a kind to it returns a new registry and
+ * leaves this one as it was.
  * @type {BoardKinds}
  */
 export const emptyBoardKinds = Object.freeze({ kinds: Object.freeze([]) });
 
 /**
- * A registry that holds the kinds of a registry and one kind more, after them.
+ * A registry that holds the kinds of a registry and one kind more, after them. It is pure: it changes neither argument.
  * @param {BoardKinds} registry  the registry the kind is added to, which is left as it was
  * @param {BoardKind} kind  the kind: its id, one of the board kind ids; its schemas, one schema name or more, each
  *   <name>/<major> and each once; and its makeTree function
@@ -120,7 +121,7 @@ export function addBoardKind(registry, kind) {
 }
 
 /**
- * The kind of a registry with an id.
+ * The kind of a registry with an id. It is pure.
  * @param {BoardKinds} registry
  * @param {string} id  a board kind id
  * @returns {BoardKind | undefined}  the kind, or undefined where the registry holds none with the id
@@ -131,7 +132,7 @@ export function boardKindById(registry, id) {
 
 /**
  * The kind of a registry that reads a data document: the one whose schemas hold the schema the document names at
- * its top level.
+ * its top level. It is pure.
  * @param {BoardKinds} registry
  * @param {unknown} document  a data document, parsed, or any value
  * @returns {BoardKind | undefined}  the kind, or undefined for a document that is no object, names no schema or one

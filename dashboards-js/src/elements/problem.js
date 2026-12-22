@@ -7,8 +7,7 @@ import { describeReceived } from "./refusal.js";
 /** @typedef {import("./types.js").RuleProblem} RuleProblem */
 
 /**
- * Whether a text is a JSON Pointer: "", or segments that each begin with '/' and write '~' only as ~0 or ~1. It reads
- * the text once, with no regular expression, so that the place of an element nested very deep costs no stack.
+ * Whether a text is a JSON Pointer: "", or segments that each begin with '/' and write '~' only as ~0 or ~1.
  * @param {unknown} text
  * @returns {boolean}
  */
@@ -19,6 +18,8 @@ export function isPointer(text) {
   if (text !== "" && !text.startsWith("/")) {
     return false;
   }
+  // One pass over the text, with no regular expression, so that the place of an element nested very deep costs no
+  // stack.
   for (let tilde = text.indexOf("~"); tilde !== -1; tilde = text.indexOf("~", tilde + 1)) {
     const next = text[tilde + 1];
     if (next !== "0" && next !== "1") {
@@ -70,7 +71,7 @@ function checkArguments(builder, idName, id, at, message) {
 }
 
 /**
- * A requirement of the schema that a document breaks.
+ * A requirement of the schema that a document breaks. It is pure.
  * @param {string} keyword  the schema keyword that refuses the value
  * @param {string} at  the place of the value, a JSON Pointer
  * @param {string} message  what was found there, for a person
@@ -85,7 +86,8 @@ export function schemaProblem(keyword, at, message) {
 
 /**
  * A break of a rule beyond the schema: one of the contract's rules, or one of a kind's code, with an id of its
- * choosing, lower case with hyphens.
+ * choosing, lower case with hyphens. That form is the caller's convention: the id is checked only to be a string that
+ * is not empty. It is pure.
  * @param {string} rule  the rule's id
  * @param {string} at  the place of the break, a JSON Pointer
  * @param {string} message  what was found there, for a person
