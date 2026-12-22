@@ -215,7 +215,7 @@ committed to a repository and checked out by Git for Windows would meet the wide
   `java.util.regex` and Kotlin/Wasm's engine also match `$` before a final line terminator
   ([F4](calendar-stamp-pattern.md#f4-how-regular-expressions-read-the-pattern-mixed-consensus-on-the-syntax-a-real-divergence-on-)),
   and that bears on the contract's nine other patterns anchored by `$` (`elementKey`, `documentKey`, a link's `href`,
-  a file's `path`, the board index's `owner`, `name` and `revision`, the tokens' `colour`) exactly as on the stamp's.
+  a file's `path`, `board-index/1`'s `owner`, `name` and `revision`, the tokens' `colour`) exactly as on the stamp's.
   It is met once, where a Kotlin reader applies a pattern of the contract, and not by an anchor that the stamp alone
   would carry and that leaves the other nine as they are. The stamp's refused values hold a stamp followed by a line
   feed, so a reader that matches `$` otherwise fails them.

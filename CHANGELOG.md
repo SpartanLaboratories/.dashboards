@@ -28,9 +28,11 @@ organization's [versioning rule](https://github.com/SpartanLaboratories/.github/
   actions and the 4 placements and one for the top level, each returning a frozen plain value in the writer's form;
   `validate`, which reads a `board-elements/1` document as a reader of the contract reads it and returns every problem,
   each by its keyword or rule and its place; the registry of board kinds, an immutable value shipped with none, which
-  finds a data document's kind by the schema it names; the package's one entry point; and tests of them on the
-  contract's documents. The contract gains twelve invalid documents: six for a time that names no instant, one for a
-  tone that is no string, and five for an element of a kind a reader does not know with no usable key.
+  finds a data document's kind by the schema it names; the package's one entry point, which also exports the JSDoc types
+  of a tree, of a problem and of the registry; and tests of them on the contract's documents. A string too long for the
+  JavaScript engine to test against one of the schema's patterns is refused as one the pattern does not take. The
+  contract gains twelve invalid documents: six for a time that names no instant, one for a tone that is no string, and
+  five for an element of a kind a reader does not know with no usable key.
 
 ### Changed
 

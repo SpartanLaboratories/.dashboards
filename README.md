@@ -33,13 +33,16 @@ Only `dashboards-js/` exists. The other folders are named as the design plans th
 ## What `dashboards-js` holds
 
 `dashboards-js` holds the Elements and Board kinds systems, under one entry point, `@spartanlaboratories/dashboards`
-(`src/index.js`); no other path of the package can be imported. It exports one constructor for each of the 31 kinds
-of element, the 7 marks, the 7 actions and the 4 placements, and `boardElements` for the top level of a
-`board-elements/1` document, each returning a frozen plain value in the form a writer of the contract writes;
-`validate`, which reads a `board-elements/1` document as a reader of the contract reads it; and the registry of board
-kinds, an immutable value shipped as `boardKinds` with no kind, with `addBoardKind`, `boardKindById`,
-`boardKindOfDocument` and the builders `success`, `failure` and `ruleProblem` for a kind's code. Everything it
-exports is pure. From `dashboards-js/`, this module runs as written:
+(`src/index.js`); no other path of the package can be imported. It exports one constructor for each of the 31 kinds of
+element, the 7 marks, the 7 actions and the 4 placements, and `boardElements` for the top level of a `board-elements/1`
+document, each returning a frozen plain value in the form a writer of the contract writes; `validate`, which reads a
+`board-elements/1` document as a reader of the contract reads it; and the registry of board kinds, an immutable value
+shipped as `boardKinds` with no kind, with `addBoardKind`, `boardKindById`, `boardKindOfDocument` and the builders
+`success`, `failure` and `ruleProblem` for a kind's code. It also exports, as JSDoc types, the forms a consumer names:
+`Tree`, `BoardElement` and one type for each kind of element, mark, action and placement, the named values such as
+`Tone`, the forms of a part such as `Part`, `Problem` with `SchemaProblem` and `RuleProblem`, and `BoardKindId`,
+`BoardKind`, `BoardKinds` and `Outcome`. Everything it exports is pure. From `dashboards-js/`, this module runs as
+written:
 
 ```js
 import {
@@ -81,12 +84,13 @@ const registry = addBoardKind(emptyBoardKinds, {
 console.log(registry.kinds.map((kind) => kind.id)); // [ 'work-board' ]
 ```
 
-There are three ways for these to fail. A constructor throws a `TypeError` that names the constructor and the field,
-for an argument that breaks the form of what it builds: that is a defect of the calling code. `validate` never throws
-for a JSON value: it returns the document's problems, an empty list for a valid document. `addBoardKind` throws a
-`TypeError` that names the field, for a kind that is not of a kind's form, an id the registry already holds or a
-schema name another kind already reads; `boardKindById` and `boardKindOfDocument` answer `undefined` where they find
-no kind.
+There are three ways for these to fail. A constructor throws a `TypeError` that names the constructor and the field, for
+an argument that breaks the form of what it builds: that is a defect of the calling code. `validate` never throws for a
+JSON value: it returns the document's problems, an empty list for a valid document. A string too long for the JavaScript
+engine to test against one of the schema's patterns is read as one the pattern does not take: a constructor refuses the
+field, and `validate` gives `pattern` at it. `addBoardKind` throws a `TypeError` that names the field, for a kind that
+is not of a kind's form, an id the registry already holds or a schema name another kind already reads; `boardKindById`
+and `boardKindOfDocument` answer `undefined` where they find no kind.
 
 The package is private, at `0.1.0-SNAPSHOT`, and not yet released; the contract it writes is Experimental.
 
