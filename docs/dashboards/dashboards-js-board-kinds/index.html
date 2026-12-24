@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="template" content="templates/state/system.html">
-<title>dashboards-js-board-kinds · .dashboards</title>
+<title>State board</title>
 <script>/* the theme switch's choice (GUIDANCE.md §1, Themes) and the inspector switch's (§6, "The inspector switch"), applied before the first paint; none chosen: the system setting, the inspector shown */try{var t=localStorage.getItem("dashboards-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;if(localStorage.getItem("dashboards-inspector")==="hidden")document.documentElement.dataset.inspector="hidden"}catch(e){}</script>
 <style>
 /* Layout: header band → KPI strip → tabbed stage with a sticky side inspector → guarantee cards → Context cards → provenance footer.
@@ -689,51 +689,22 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
 </head>
 <body>
 <div class="page">
-<header>
-  <div class="crumbs"><a href="../index.html">.dashboards</a> › dashboards-js › dashboards-js-board-kinds</div>
-  <h1>dashboards-js-board-kinds</h1>
-  <p class="function">The registry a kind of board is added to, so that code finds the kind that reads a data document without naming any. A registry is a frozen plain value: <code>addBoardKind</code> returns a new one that holds one kind more, and two lookups find a kind by its id or by the schema a document names. A kind's own code, <code>makeTree</code>, returns a tree or the problems that kept it from one, built with <code>success</code> and <code>failure</code>. The registry the package ships holds no kind yet. It is part of the private package dashboards-js; nothing is released yet.</p>
-  <div class="chips">
-    <span class="chip" id="chip-version" hidden></span>
-    <span class="chip"><span class="ck">platform</span> <b>JavaScript · Node 22.12.0 or later</b></span>
-    <span class="chip"><span class="ck">part of</span> <b>dashboards-js</b></span>
-    <span class="chip"><span class="ck">visibility</span> <b>? not set</b></span>
-    <span class="chip" id="chip-asis" hidden></span>
-    <span class="chip" id="chip-written" hidden></span>
-    <span class="chip model"><span class="ck">C4 model</span> <b>workspace.dsl</b> · <span id="dsl-stats">…</span></span>
-  </div>
-</header>
+<template data-content="header"></template>
+<template data-content="figures"></template>
 
-<section class="kpis" aria-label="Key figures">
-  <div class="kpi-tile"><div class="l">Source</div><div class="v">5 files</div><div class="s">275 lines · src/kinds/</div></div>
-  <div class="kpi-tile"><div class="l">Exports</div><div class="v">7 values</div><div class="s">5 functions, 2 registries · 4 types</div></div>
-  <div class="kpi-tile"><div class="l">Threads</div><div class="v">0 of its own</div><div class="s">every call runs on the caller's thread</div></div>
-  <div class="kpi-tile"><div class="l">Kinds shipped</div><div class="v">0 of 3 ids</div><div class="s">plan-board, work-board, org-work-board</div></div>
-  <div class="kpi-tile"><div class="l">Tests</div><div class="v">9 files</div><div class="s">28 cases across 3 test sets</div></div>
-  <div class="kpi-tile"><div class="l">Open issues</div><div class="v">6</div><div class="s">none a bug</div></div>
-</section>
-
-<div class="tabs" role="tablist" aria-label="Views">
-  <button class="tab" role="tab" id="t-structure" aria-controls="p-structure" aria-selected="true">Structure</button>
-  <button class="tab model" role="tab" id="t-c4" aria-controls="p-c4" aria-selected="false">C4 model</button>
-  <button class="tab" role="tab" id="t-threads" aria-controls="p-threads" aria-selected="false">Threads</button>
-  <button class="tab" role="tab" id="t-datagrams" aria-controls="p-datagrams" aria-selected="false">Decision path</button>
-  <button class="tab" role="tab" id="t-reliable" aria-controls="p-reliable" aria-selected="false">Sequence</button>
-  <button class="tab" role="tab" id="t-lifecycles" aria-controls="p-lifecycles" aria-selected="false">Lifecycles</button>
-</div>
+<div class="tabs" role="tablist" aria-label="Views"><template data-content="tabs"></template></div>
 
 <div class="stage">
 <div>
   <section class="view" role="tabpanel" id="p-structure" aria-labelledby="t-structure">
-    <h2>Component map</h2>
-    <p class="lede">Nesting is ownership. Click a box for its role, files and threads, and its place in the C4 model.</p>
-    <svg id="svg-structure" viewBox="0 0 1000 612" role="img" aria-label="Component map of dashboards-js-board-kinds"></svg>
-    <div class="legend"><span><i class="pub srv"></i>public · the registry</span><span><i class="pub cli"></i>public · a kind's outcome</span><span><i class="cli"></i>internal · a kind's outcome</span><span><i class="pub wir"></i>public · shared by both</span><span><i class="wir"></i>internal · shared by both</span></div>
+    <template data-content="structure-head"></template>
+    <template data-content="structure-map"></template>
+    <template data-content="structure-legend"></template>
   </section>
 
   <section class="view" role="tabpanel" id="p-c4" aria-labelledby="t-c4" hidden>
     <h2>C4 model <small style="font:11px var(--mono);color:var(--muted);font-weight:400">rendered from workspace.dsl at load</small></h2>
-    <p class="lede">Nothing here is drawn by hand. Step down the ladder to zoom in; hover an element to see what it touches.</p>
+    <template data-content="c4-lede"></template>
     <div class="c4wrap">
       <nav class="ladder" id="c4-ladder" aria-label="C4 levels"></nav>
       <div class="c4main">
@@ -746,78 +717,41 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
   </section>
 
   <section class="view" role="tabpanel" id="p-threads" aria-labelledby="t-threads" hidden>
-    <h2>Thread inventory</h2>
-    <p class="lede">The system starts no thread. Click the row for what runs there.</p>
-    <div class="threads">
-      <div class="tside"><h3>Where its code runs</h3>
-        <div class="thread wire" data-t="the caller's thread" tabindex="0" role="button"><span class="n">the caller's thread</span><span class="pill eager">the caller's</span><span class="r">every function here, and a kind's <code>makeTree</code> wherever its caller runs it</span></div>
-      </div>
-      <div class="tside"><h3>Threads of its own</h3>
-        <p>None: no worker, no timer, no promise.</p>
-      </div>
-    </div>
-    <div class="legend"><span><i class="bw"></i>every part of the system</span><span><span class="pill eager">the caller's</span>runs where the caller calls</span><span><i class="dot"></i>does the work (table below)</span></div>
-    <h2 style="margin-top:16px">What runs there</h2>
-    <p class="lede">Every call is synchronous and does no I/O.</p>
-    <div class="scroll"><table class="matrix">
-      <thead><tr><th>Work</th><th>The caller's thread</th></tr></thead>
-      <tbody>
-        <tr><td><code>addBoardKind</code>: the checks of the registry and the kind, the copy and the freeze</td><td><span class="dot"></span></td></tr>
-        <tr><td><code>boardKindById</code>, <code>boardKindOfDocument</code>: one pass over the kinds</td><td><span class="dot"></span></td></tr>
-        <tr><td><code>success</code>, <code>failure</code>: the checks of the problems, the copy and the freeze</td><td><span class="dot"></span></td></tr>
-      </tbody>
-    </table></div>
+    <template data-content="threads-head"></template>
+    <template data-content="threads-groups"></template>
+    <template data-content="threads-legend"></template>
+    <template data-content="threads-after"></template>
   </section>
 
   <section class="view" role="tabpanel" id="p-datagrams" aria-labelledby="t-datagrams" hidden>
-    <h2>Is the kind added, and which kind is found?</h2>
-    <p class="lede">Pick a call: <code>addBoardKind</code>, which throws for a wrong kind, or a lookup, which returns <code>undefined</code>.</p>
+    <template data-content="datagrams-head"></template>
     <div class="ctl" id="flow-ctl"></div>
     <p class="outcome" id="outcome"></p>
-    <svg id="svg-flow" viewBox="0 0 980 580" role="img" aria-label="Decision path"></svg>
+    <template data-content="datagrams-path"></template>
     <!-- generated from the flow on screen: its shapes, the status its ends take (each status colour with its glyph and its level's word), lit and faded, planned -->
     <div class="legend" id="flow-key"></div>
   </section>
 
   <section class="view" role="tabpanel" id="p-reliable" aria-labelledby="t-reliable" hidden>
-    <h2>A kind added, found and run</h2>
-    <p class="lede">As built, with a kind the caller wrote: step through it, or click any message.</p>
+    <template data-content="reliable-head"></template>
     <div class="ctl">
       <button class="btn" id="seq-prev">‹ prev</button>
       <button class="btn" id="seq-next">next ›</button>
       <button class="btn" id="seq-play" aria-pressed="false">play</button>
       <span id="seq-pos" style="font:12px var(--mono);color:var(--muted)"></span>
     </div>
-    <svg id="svg-seq" viewBox="0 0 1000 600" role="img" aria-label="Sequence diagram"></svg>
+    <template data-content="reliable-steps"></template>
     <!-- generated: the lifeline owners present (their side's hue, as on Structure and Threads), the line encodings, planned -->
     <div class="legend" id="seq-key"></div>
   </section>
 
   <section class="view" role="tabpanel" id="p-lifecycles" aria-labelledby="t-lifecycles" hidden>
-    <h2>How a registry grows, and what a kind's code returns</h2>
-    <p class="lede">Nothing here starts or stops: a registry never changes, and adding a kind makes another.</p>
-    <div class="lgrid">
-      <div class="card ph1"><h3>Adding a kind <small>addBoardKind, in order</small></h3>
-        <ol class="steps"><li>the registry is a plain object with a list of kinds</li><li>the kind is a plain object of <code>id</code>, <code>schemas</code> and <code>makeTree</code> alone</li><li>its id is one of the three, and new to the registry</li><li>its schemas are one or more, each a schema name, each once, none another kind's</li><li>its <code>makeTree</code> is a function</li><li>a new registry, frozen: the first's kinds, then a frozen copy of this one</li></ol>
-        <div class="callout"><b>The first break throws,</b> and the registry handed in stays as it was either way.</div></div>
-      <div class="card ph1"><h3>A kind of board <small>the three fields it has</small></h3>
-        <table class="tbl"><thead><tr><th>Field</th><th>What it holds</th></tr></thead><tbody>
-          <tr><td><code>id</code></td><td><code>"plan-board"</code>, <code>"work-board"</code> or <code>"org-work-board"</code></td></tr>
-          <tr><td><code>schemas</code></td><td>the exact names of the data documents it reads, each <code>&lt;name&gt;/&lt;major&gt;</code></td></tr>
-          <tr><td><code>makeTree</code></td><td>its code: the board's data documents in, in the order the index lists them; an outcome out</td></tr>
-        </tbody></table></div>
-      <div class="card ph2"><h3>An outcome <small>two forms, told apart by success alone</small></h3>
-        <table class="tbl"><thead><tr><th>Built by</th><th>Form</th></tr></thead><tbody>
-          <tr><td><code>success(value)</code></td><td><code>{ success: true, value }</code>, the value as it was given</td></tr>
-          <tr><td><code>failure(problems)</code></td><td><code>{ success: false, problems }</code>, a frozen copy of one problem or more</td></tr>
-        </tbody></table></div>
-      <div class="card ph2"><h3>Rules</h3>
-        <div class="callout"><b>A kind's code is pure and never throws</b> for any JSON values, an empty list or a list shorter than it reads among them. This is asked of a kind and not checked: the registry never calls <code>makeTree</code>.</div>
-        <div class="callout"><b>A schema name belongs to one kind,</b> and an id to one kind, so a document has one kind at most.</div>
-        <div class="callout"><b>The ids equal the contract's.</b> A gating test holds the list equal to the one in <code>board-elements/1</code> and in <code>board-index/1</code>.</div></div>
-    </div>
-    <div class="legend"><span><i class="ph1"></i>the registry</span><span><i class="ph2"></i>a kind's outcome, and the rules</span></div>
+    <template data-content="lifecycles-head"></template>
+    <template data-content="lifecycles-cards"></template>
+    <template data-content="lifecycles-legend"></template>
   </section>
+
+<template data-content="own-tabs"></template>
 </div>
 
 <aside class="inspector" id="inspector" aria-live="polite">
@@ -828,61 +762,994 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
 
 <section class="guarantees" aria-label="Guarantees">
   <h2>Guarantees</h2>
-  <div class="guarantee-cards">
-    <div class="guarantee-card"><h3>Failure model</h3>
-      <ul><li>Thrown: a <code>TypeError</code> by <code>addBoardKind</code> and <code>failure</code>, naming the field, as in <code>addBoardKind: the "id" field must be an id no kind of the registry has. Received "plan-board"</code>.</li><li>Returned: <code>undefined</code> by a lookup that finds no kind, for any document at all.</li><li>Returned: a kind's wrong data, as the problems of a failure.</li><li><span class="gap">A lookup does not check the registry it is given: one that is no registry ends in the engine's own error.</span></li></ul></div>
-    <div class="guarantee-card"><h3>Extension points</h3>
-      <ul><li><code>addBoardKind</code> — add a kind of board, written outside the package or in it <span class="tier-badge">hook · Experimental</span> <span class="tier-badge">open</span></li><li><code>success</code>, <code>failure</code>, <code>ruleProblem</code> — what a kind's code returns <span class="tier-badge">call · Experimental</span></li><li>The entry point's opening comment states the tier. No single export carries a tier of its own.</li><li><span class="gap">The ids are the contract's three, so a kind of a fourth sort needs a change to the contract first.</span></li></ul></div>
-    <div class="guarantee-card"><h3>Test sets <small>9 files · 28 cases</small></h3>
-      <div class="bars" role="table" aria-label="Test files per test set">
-        <span class="lbl">gating</span><span class="trk"><span class="fil" style="width:100%"></span></span><span class="val">4</span>
-        <span class="lbl">component</span><span class="trk"><span class="fil" style="width:75%"></span></span><span class="val">3</span>
-        <span class="lbl">deterministic</span><span class="trk"><span class="fil" style="width:50%"></span></span><span class="val">2</span>
-      </div>
-      <p>Under <code>test/&lt;set&gt;/kinds/</code>; run one set with <code>npm run test:gating</code>, <code>test:component</code>, … <span class="gap">The kinds they add are the tests' own: no shipped kind exists to test yet.</span></p></div>
-    <div class="guarantee-card"><h3>Compatibility &amp; versioning</h3>
-      <ul><li><code>0.1.0-SNAPSHOT</code>, with the package; private, nothing released.</li><li>A kind reads exactly the schema names it lists: a data document of another major finds no kind.</li><li>Checked: the gating tests hold the ids equal to both schemas' and the entry point to its list of names.</li></ul></div>
-    <div class="guarantee-card"><h3>Thread safety</h3>
-      <ul><li>No state is kept between calls, and no registry is shared but the two frozen ones the package exports.</li><li>Every registry, kind and outcome is frozen. A success holds its value as given, and freezes nothing inside it.</li><li>It never calls a kind's <code>makeTree</code>; the code that looked the kind up does.</li></ul></div>
-    <div class="guarantee-card"><h3>Resources to close</h3>
-      <ul><li>Nothing to close: it opens no file, socket or timer.</li></ul></div>
-    <div class="guarantee-card"><h3>On your classpath</h3>
-      <ul><li>Nothing: no dependency at run time, and no Node module.</li><li>One import path, <code>@spartanlaboratories/dashboards</code>; no other path of the package can be imported.</li><li><span class="gap">Who may use it is not recorded yet: the registry of systems holds no visibility for dashboards-js.</span></li></ul></div>
-  </div>
+  <div class="guarantee-cards"><template data-content="guarantees"></template></div>
 </section>
 
 <section class="context">
   <h2>Context</h2>
-  <div class="cards">
-    <div class="card"><h3>Roadmap <small>1 item · 2026-12-22</small></h3>
-      <ol class="roadmap">
-        <li><div class="ri"><a href="https://github.com/SpartanLaboratories/.dashboards/issues/1" target="_blank" rel="noopener">#1</a><span><a data-board="1">The contract and dashboards-js: the repository, the contract and module 1 up to its first release</a> <small>tracking issue · its units in landing order</small> <span class="chainprog" data-landed="2" data-total="10"><span data-unit="done">The repository and the JavaScript package</span><span data-unit="done">The contract</span><span data-unit="current">Elements and the board-kind registry, in JavaScript</span><span data-unit="todo">The plain HTML preview</span><span data-unit="todo">The repository work board's JavaScript definition</span><span data-unit="todo">The org work board's JavaScript definition</span><span data-unit="todo">The issue and tracking boards in JavaScript: the board itself</span><span data-unit="todo">The issue and tracking boards in JavaScript: the remaining Tabs</span><span data-unit="todo">The tooling and the built file</span><span data-unit="todo">Module 1's first release</span></span></span><span class="tags"><span class="badge">open</span></span></div>
-          <ul class="issues">
-            <li><a href="https://github.com/SpartanLaboratories/.dashboards/issues/6" target="_blank" rel="noopener">#6</a><span><a data-board="6">Elements and the board-kind registry, in JavaScript</a> <small>its branch is what this board shows</small></span><span class="tags"><span class="badge">open</span></span></li>
-            <li><a href="https://github.com/SpartanLaboratories/.dashboards/issues/8" target="_blank" rel="noopener">#8</a><span><a data-board="8">The repository work board's JavaScript definition</a> <small>adds the first shipped kind, work-board</small></span><span class="tags"><span class="badge">open</span></span></li>
-            <li><a href="https://github.com/SpartanLaboratories/.dashboards/issues/9" target="_blank" rel="noopener">#9</a><span><a data-board="9">The org work board's JavaScript definition</a> <small>adds org-work-board</small></span><span class="tags"><span class="badge">open</span></span></li>
-            <li><a href="https://github.com/SpartanLaboratories/.dashboards/issues/10" target="_blank" rel="noopener">#10</a><span><a data-board="10">The issue and tracking boards in JavaScript: the board itself</a> <small>adds plan-board</small></span><span class="tags"><span class="badge">open</span></span></li>
-            <li><a href="https://github.com/SpartanLaboratories/.dashboards/issues/13" target="_blank" rel="noopener">#13</a><span><a data-board="13">Module 1's first release</a> <small>releases these exports as the package's public surface</small></span><span class="tags"><span class="badge">open</span></span></li>
-          </ul>
-          <p class="more">Two of its units are landed: the package this code stands in (<a data-issue="4">#4</a>) and the contract that names the ids (<a data-issue="5">#5</a>). The remaining Tabs of a plan-board follow it (<a data-issue="11">#11</a>).</p></li>
-      </ol></div>
-    <div class="card"><h3>Unscheduled issues <small>0 open · 2026-12-22</small></h3>
-      <p class="note">None: every open issue of the repository belongs to one of its three tracking issues.</p></div>
-    <div class="card"><h3>Plans and documents</h3>
-      <ul class="docs">
-        <li><a href="../../plans/1-contract-and-dashboards-js/architecture.md">#1 design</a> — the repository's systems design: this system is in its §6.2, its extension and stability in §9</li>
-        <li><a href="../../plans/1-contract-and-dashboards-js/6-js-elements/plan.md">#6 plan</a> · <a href="../../plans/1-contract-and-dashboards-js/6-js-elements/final-implementation.md">as built</a> · <a href="../../plans/1-contract-and-dashboards-js/6-js-elements/consequences.md">consequences</a> — the change file by file, what it built and measured, the known gaps and the follow-ups</li>
-        <li><a href="../../../contract/README.md">The contract's README</a> — the ids of the kinds of board and the rule for versions</li>
-        <li><a href="../../../README.md">README</a> — an example of a kind added to a registry</li>
-        <li><code>workspace.dsl</code> — the C4 model beside this board; the C4 tab is rendered from it</li>
-        <li>Issue board that shaped the system: <a data-issue="6">#6</a></li>
-        <li><a data-workboard>Repository work board</a> — every planning and development run in the repository</li>
-      </ul></div>
-  </div>
+  <div class="cards"><template data-content="context"></template></div>
 </section>
 
-<footer>Corresponds to <code>workspace.dsl</code>. Code is authoritative on any conflict.<!-- divergences from the template: none --></footer>
+<footer><template data-content="footer"></template></footer>
 </div>
+
+<!-- The board's content: a verbatim copy of content.json beside the board (scripts/embed.js content.json index.html content), from which
+     everything the page says that its other blocks do not hold is drawn (system/RULES.md §2, "The content of a board, as data"). -->
+<script type="application/json" id="content">
+{
+  "schema": "state-board/1",
+  "kind": "system",
+  "key": "dashboards-js-board-kinds",
+  "header": {
+    "trail": "[.dashboards](at:docs/dashboards) › dashboards-js › dashboards-js-board-kinds",
+    "name": "dashboards-js-board-kinds",
+    "function": "The registry a kind of board is added to, so that code finds the kind that reads a data document without naming any. A registry is a frozen plain value: `addBoardKind` returns a new one that holds one kind more, and two lookups find a kind by its id or by the schema a document names. A kind's own code, `makeTree`, returns a tree or the problems that kept it from one, built with `success` and `failure`. The registry the package ships holds no kind yet. It is part of the private package dashboards-js; nothing is released yet.",
+    "chips": [
+      {"from": "version"},
+      {"key": "platform", "label": "platform", "value": "**JavaScript · Node 22.12.0 or later**"},
+      {"key": "part", "label": "part of", "value": "**dashboards-js**"},
+      {"key": "visibility", "label": "visibility", "value": "**? not set**"},
+      {"from": "asis"},
+      {"from": "written"},
+      {"from": "model"}
+    ]
+  },
+  "figures": [
+    {"key": "source", "label": "Source", "value": "5 files", "note": "275 lines · src/kinds/"},
+    {"key": "exports", "label": "Exports", "value": "7 values", "note": "5 functions, 2 registries · 4 types"},
+    {"key": "threads", "label": "Threads", "value": "0 of its own", "note": "every call runs on the caller's thread"},
+    {"key": "kinds-shipped", "label": "Kinds shipped", "value": "0 of 3 ids", "note": "plan-board, work-board, org-work-board"},
+    {"key": "tests", "label": "Tests", "value": "9 files", "note": "28 cases across 3 test sets"},
+    {"key": "open-issues", "label": "Open issues", "value": "6", "note": "none a bug"}
+  ],
+  "sides": {"server": "the registry", "client": "a kind's outcome", "wire": "shared by both", "consumer": "the caller's code", "external": "another system"},
+  "tabs": [
+    {
+      "key": "structure",
+      "label": "Structure",
+      "title": "Component map",
+      "lede": "Nesting is ownership. Click a box for its role, files and threads, and its place in the C4 model.",
+      "alt": "Component map of dashboards-js-board-kinds",
+      "map": {
+        "h": 430,
+        "lanes": [
+          {"key": "registry", "text": "THE REGISTRY", "at": {"x": 40, "y": 44}, "align": "start"},
+          {"key": "kind-s-outcome", "text": "A KIND'S OUTCOME", "at": {"x": 520, "y": 44}, "align": "start"},
+          {"key": "shared-by-both", "text": "SHARED BY BOTH", "at": {"x": 40, "y": 304}, "align": "start"}
+        ],
+        "notes": [
+          {
+            "key": "words-every-refusal-check-problem",
+            "at": {"x": 40, "y": 404},
+            "lines": ["The words of every refusal and the check of a problem's place come from Elements, the package's other built system."]
+          }
+        ],
+        "nodes": [
+          {
+            "id": "empty",
+            "side": "server",
+            "vis": "pub",
+            "x": 40,
+            "y": 56,
+            "w": 215,
+            "h": 62,
+            "t": "emptyBoardKinds",
+            "s": ["the registry with no kind,", "frozen"],
+            "d": {
+              "role": "The registry that holds no kind: where a caller that wants its own kinds alone starts from.",
+              "vis": "public · value",
+              "files": ["kinds/registry.js"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "shipped",
+            "side": "server",
+            "vis": "pub",
+            "x": 265,
+            "y": 56,
+            "w": 215,
+            "h": 62,
+            "t": "boardKinds",
+            "s": ["the registry the package ships;", "it holds no kind yet"],
+            "d": {
+              "role": "The registry the package ships. Each kind of board is added to it as that kind's code lands; none has, so it is the empty registry today.",
+              "vis": "public · value",
+              "files": ["kinds/shipped.js"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "add",
+            "side": "server",
+            "vis": "pub",
+            "x": 40,
+            "y": 128,
+            "w": 440,
+            "h": 74,
+            "t": "addBoardKind",
+            "s": ["a registry and a kind in · a new registry out, with one kind more", "checks the id, every schema name and makeTree"],
+            "d": {
+              "role": "Returns a new frozen registry that holds the first one's kinds and a frozen copy of the kind, and leaves the first as it was. It throws a TypeError for an id outside the three or already held, a schema name that is malformed, named twice or another kind's, and a makeTree that is no function. It never calls makeTree.",
+              "vis": "public · function",
+              "files": ["kinds/registry.js"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "byid",
+            "side": "server",
+            "vis": "pub",
+            "x": 40,
+            "y": 212,
+            "w": 215,
+            "h": 62,
+            "t": "boardKindById",
+            "s": ["the kind with an id,", "or undefined"],
+            "d": {
+              "role": "Finds the kind of a registry with a board kind id. It returns undefined where the registry holds none.",
+              "vis": "public · function",
+              "files": ["kinds/registry.js"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "bydoc",
+            "side": "server",
+            "vis": "pub",
+            "x": 265,
+            "y": 212,
+            "w": 215,
+            "h": 62,
+            "t": "boardKindOfDocument",
+            "s": ["the kind that reads a document,", "by its schema, or undefined"],
+            "d": {
+              "role": "Finds the kind whose schemas hold the name the document gives in its schema field. It returns undefined for a value that is no object, one that names no schema, and one whose schema no kind reads.",
+              "vis": "public · function",
+              "files": ["kinds/registry.js"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "ok",
+            "side": "client",
+            "vis": "pub",
+            "x": 520,
+            "y": 56,
+            "w": 215,
+            "h": 62,
+            "t": "success",
+            "s": ["the value a kind's code made,", "as it was given"],
+            "d": {
+              "role": "Builds the outcome of code that made its value: { success: true, value }, frozen. The value inside is the caller's own.",
+              "vis": "public · function",
+              "files": ["kinds/outcome.js"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "fail",
+            "side": "client",
+            "vis": "pub",
+            "x": 745,
+            "y": 56,
+            "w": 215,
+            "h": 62,
+            "t": "failure",
+            "s": ["the problems that kept it", "from one, one or more"],
+            "d": {
+              "role": "Builds the outcome of code that could not make its value: { success: false, problems }, frozen, with a frozen copy of the list. It throws a TypeError for an empty list and for an entry that is no problem.",
+              "vis": "public · function",
+              "files": ["kinds/outcome.js"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "check",
+            "side": "client",
+            "vis": "int",
+            "x": 520,
+            "y": 128,
+            "w": 440,
+            "h": 74,
+            "t": "isProblem",
+            "s": ["a plain object of a keyword or a rule, a place and a message,", "and nothing else"],
+            "d": {
+              "role": "What failure holds each entry to: an object of exactly a keyword or a rule that is not empty, an at that is a JSON Pointer, and a message.",
+              "vis": "internal · function",
+              "files": ["kinds/outcome.js"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "ids",
+            "side": "wire",
+            "vis": "int",
+            "x": 40,
+            "y": 316,
+            "w": 440,
+            "h": 62,
+            "t": "BOARD_KIND_IDS",
+            "s": ["plan-board, work-board, org-work-board", "read by Elements too, for a document's kind"],
+            "d": {
+              "role": "The package's own copy of the board kinds the contract names, in the contract's order. A gating test holds it equal to board-elements/1 and to board-index/1.",
+              "vis": "internal · list",
+              "files": ["kinds/ids.js"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "types",
+            "side": "wire",
+            "vis": "pub",
+            "x": 520,
+            "y": 316,
+            "w": 440,
+            "h": 62,
+            "t": "4 types",
+            "s": ["BoardKindId, BoardKind, BoardKinds, Outcome", "JSDoc, checked by TypeScript"],
+            "d": {
+              "role": "The types a consumer names when it writes a kind of its own. The module exports no value.",
+              "vis": "public · types alone",
+              "files": ["kinds/types.js"],
+              "threads": ["the caller's thread"]
+            }
+          }
+        ]
+      },
+      "legend": [
+        {"key": "public-registry", "mark": {"side": "server", "visibility": "public"}, "text": "public · the registry"},
+        {"key": "public-kind-s-outcome", "mark": {"side": "client", "visibility": "public"}, "text": "public · a kind's outcome"},
+        {"key": "internal-kind-s-outcome", "mark": {"side": "client", "visibility": "internal"}, "text": "internal · a kind's outcome"},
+        {"key": "public-shared-by-both", "mark": {"side": "wire", "visibility": "public"}, "text": "public · shared by both"},
+        {"key": "internal-shared-by-both", "mark": {"side": "wire", "visibility": "internal"}, "text": "internal · shared by both"}
+      ]
+    },
+    {
+      "key": "c4",
+      "label": "C4 model",
+      "lede": "Nothing here is drawn by hand. Step down the ladder to zoom in; hover an element to see what it touches.",
+      "elements": {
+        "empty": "repo.kinds.registry",
+        "add": "repo.kinds.registry",
+        "shipped": "repo.kinds.shipped",
+        "byid": "repo.kinds.lookups",
+        "bydoc": "repo.kinds.lookups",
+        "ok": "repo.kinds.outcome",
+        "fail": "repo.kinds.outcome",
+        "check": "repo.kinds.outcome",
+        "ids": "repo.kinds.ids",
+        "types": "repo.kinds.types"
+      }
+    },
+    {
+      "key": "threads",
+      "label": "Threads",
+      "title": "Thread inventory",
+      "lede": "The system starts no thread. Click the row for what runs there.",
+      "groups": [
+        {"key": "where-its-code-runs", "title": "Where its code runs", "threads": ["the caller's thread"]},
+        {
+          "key": "threads-its-own",
+          "title": "Threads of its own",
+          "body": [{"key": "none-no-worker-no-timer", "kind": "text", "text": "None: no worker, no timer, no promise."}]
+        }
+      ],
+      "threads": [
+        {
+          "name": "the caller's thread",
+          "side": "wire",
+          "kind": "the caller's",
+          "daemon": false,
+          "created": "never by the system: every call runs where the caller makes it",
+          "runs": "the checks, copies and lookups. Every call is synchronous and does no I/O.",
+          "sends": [],
+          "note": "A kind's makeTree runs where the code that looked it up calls it, never from here.",
+          "start": {"kind": "eager", "word": "the caller's"},
+          "short": "every function here, and a kind's `makeTree` wherever its caller runs it"
+        }
+      ],
+      "after": [
+        {
+          "key": "what-runs-there",
+          "title": "What runs there",
+          "lede": "Every call is synchronous and does no I/O.",
+          "body": [
+            {
+              "key": "table",
+              "kind": "table",
+              "use": "matrix",
+              "wide": true,
+              "columns": [{"key": "work", "text": "Work"}, {"key": "caller-s-thread", "text": "The caller's thread"}],
+              "rows": [
+                {
+                  "key": "addboardkind-checks-registry-kind-copy",
+                  "cells": ["`addBoardKind`: the checks of the registry and the kind, the copy and the freeze", "{dot}"]
+                },
+                {
+                  "key": "boardkindbyid-boardkindofdocument-one-pass-over",
+                  "cells": ["`boardKindById`, `boardKindOfDocument`: one pass over the kinds", "{dot}"]
+                },
+                {"key": "success-failure-checks-problems-copy", "cells": ["`success`, `failure`: the checks of the problems, the copy and the freeze", "{dot}"]}
+              ]
+            }
+          ]
+        }
+      ],
+      "legend": [
+        {"key": "every-part-system", "mark": {"thread": "wire"}, "text": "every part of the system"},
+        {"key": "runs-where-caller-calls", "mark": {"start": "eager", "word": "the caller's"}, "text": "runs where the caller calls"},
+        {"key": "does-work-table-below", "mark": {"shape": "dot"}, "text": "does the work (table below)"}
+      ]
+    },
+    {
+      "key": "datagrams",
+      "label": "Decision path",
+      "title": "Is the kind added, and which kind is found?",
+      "lede": "Pick a call: `addBoardKind`, which throws for a wrong kind, or a lookup, which returns `undefined`.",
+      "alt": "Decision path",
+      "flows": [
+        {
+          "key": "add",
+          "label": "addBoardKind",
+          "kicker": "A KIND TO ADD",
+          "runsOn": "the caller's thread",
+          "foot": "addBoardKind, in the order it asks · runs on the caller's thread",
+          "controls": [
+            {
+              "key": "kind",
+              "label": "Kind",
+              "def": "ok",
+              "options": [
+                ["ok", "a well-formed one"],
+                ["reg", "no registry given"],
+                ["extra", "a field it does not take"],
+                ["id", "an id outside the three"],
+                ["held", "an id already held"],
+                ["name", "a malformed schema name"],
+                ["taken", "another kind's schema"],
+                ["make", "makeTree no function"]
+              ]
+            }
+          ],
+          "names": {
+            "ok": "a well-formed kind",
+            "reg": "no registry",
+            "extra": "a field a kind does not have",
+            "id": "an id outside the three",
+            "held": "an id the registry holds",
+            "name": "a malformed schema name",
+            "taken": "a schema another kind reads",
+            "make": "a makeTree that is no function"
+          },
+          "nodes": {
+            "IN": {"c": 0, "r": 0, "k": "p", "t": ["a registry", "and a kind"]},
+            "REG": {"c": 1, "r": 0, "k": "d", "t": ["a registry?"]},
+            "KIND": {"c": 2, "r": 0, "k": "d", "t": ["its three", "fields alone?"]},
+            "ID": {"c": 3, "r": 0, "k": "d", "t": ["one of the ids,", "and new?"]},
+            "SCH": {"c": 4, "r": 0, "k": "d", "t": ["each schema", "well formed, new?"]},
+            "MAKE": {"c": 5, "r": 0, "k": "d", "t": ["makeTree", "a function?"]},
+            "NEW": {"c": 6, "r": 0, "k": "t", "lvl": "ADDED", "status": "good", "t": ["a new registry,", "frozen"]},
+            "THROW": {"c": 3, "r": 2, "k": "t", "lvl": "THROWN", "status": "critical", "t": ["a TypeError that", "names the field"]}
+          },
+          "edges": [
+            ["IN", "REG"],
+            ["REG", "KIND", "yes"],
+            ["KIND", "ID", "yes"],
+            ["ID", "SCH", "yes"],
+            ["SCH", "MAKE", "yes"],
+            ["MAKE", "NEW", "yes"],
+            ["REG", "THROW", "no"],
+            ["KIND", "THROW", "no"],
+            ["ID", "THROW", "no"],
+            ["SCH", "THROW", "no"],
+            ["MAKE", "THROW", "no"]
+          ],
+          "paths": [
+            {
+              "key": "ok",
+              "when": {"kind": "ok"},
+              "path": ["IN", "REG", "KIND", "ID", "SCH", "MAKE", "NEW"],
+              "outcome": "A new registry holds the kind after the others; the registry handed in is as it was.",
+              "irrelevant": []
+            },
+            {
+              "key": "reg",
+              "when": {"kind": "reg"},
+              "path": ["IN", "REG", "THROW"],
+              "outcome": "Thrown, a defect of the wiring: the \"registry.kinds\" field must be of type array. Received null.",
+              "irrelevant": []
+            },
+            {
+              "key": "extra",
+              "when": {"kind": "extra"},
+              "path": ["IN", "REG", "KIND", "THROW"],
+              "outcome": "Thrown, a defect of the wiring: the \"name\" field is not a field of a board kind.",
+              "irrelevant": []
+            },
+            {
+              "key": "id",
+              "when": {"kind": "id"},
+              "path": ["IN", "REG", "KIND", "ID", "THROW"],
+              "outcome": "Thrown, a defect of the wiring: the \"id\" field must be one of \"plan-board\", \"work-board\" or \"org-work-board\". Received \"zed\".",
+              "irrelevant": []
+            },
+            {
+              "key": "held",
+              "when": {"kind": "held"},
+              "path": ["IN", "REG", "KIND", "ID", "THROW"],
+              "outcome": "Thrown, a defect of the wiring: the \"id\" field must be an id no kind of the registry has. Received \"plan-board\".",
+              "irrelevant": []
+            },
+            {
+              "key": "name",
+              "when": {"kind": "name"},
+              "path": ["IN", "REG", "KIND", "ID", "SCH", "THROW"],
+              "outcome": "Thrown, a defect of the wiring: the \"schemas[0]\" field must be a schema name, <name>/<major>. Received \"Plan\".",
+              "irrelevant": []
+            },
+            {
+              "key": "taken",
+              "when": {"kind": "taken"},
+              "path": ["IN", "REG", "KIND", "ID", "SCH", "THROW"],
+              "outcome": "Thrown, a defect of the wiring: the \"schemas[0]\" field must be a schema name no other kind of the registry names. Received \"plan/1\".",
+              "irrelevant": []
+            },
+            {
+              "key": "make",
+              "when": {"kind": "make"},
+              "path": ["IN", "REG", "KIND", "ID", "SCH", "MAKE", "THROW"],
+              "outcome": "Thrown, a defect of the wiring: the \"makeTree\" field must be of type function. Received type number (1).",
+              "irrelevant": []
+            }
+          ]
+        },
+        {
+          "key": "find",
+          "label": "boardKindOfDocument",
+          "kicker": "A DATA DOCUMENT",
+          "runsOn": "the caller's thread",
+          "foot": "boardKindOfDocument, for any value · runs on the caller's thread",
+          "controls": [
+            {
+              "key": "doc",
+              "label": "Document",
+              "def": "ok",
+              "options": [["ok", "a schema a kind reads"], ["major", "another major of it"], ["none", "no schema"], ["list", "a list"]]
+            },
+            {"key": "reg", "label": "Registry", "def": "own", "options": [["own", "one with the kind added"], ["ship", "the shipped one"]]}
+          ],
+          "names": {
+            "ok": "a document of a schema a kind reads",
+            "major": "a document of another major",
+            "none": "a document that names no schema",
+            "list": "a list, no object",
+            "own": "a registry with the kind added",
+            "ship": "the shipped registry, with no kind"
+          },
+          "nodes": {
+            "IN": {"c": 0, "r": 0, "k": "p", "t": ["a parsed", "document"]},
+            "OBJ": {"c": 1, "r": 0, "k": "d", "t": ["an object?"]},
+            "SCH": {"c": 2, "r": 0, "k": "d", "t": ["names a schema,", "a string?"]},
+            "HAS": {"c": 3, "r": 0, "k": "d", "t": ["does a kind list", "that very name?"]},
+            "KIND": {"c": 4, "r": 0, "k": "t", "lvl": "FOUND", "status": "good", "t": ["the kind"]},
+            "NONE": {"c": 2, "r": 2, "k": "t", "lvl": "NO KIND", "t": ["undefined"]}
+          },
+          "edges": [
+            ["IN", "OBJ"],
+            ["OBJ", "SCH", "yes"],
+            ["SCH", "HAS", "yes"],
+            ["HAS", "KIND", "yes"],
+            ["OBJ", "NONE", "no"],
+            ["SCH", "NONE", "no"],
+            ["HAS", "NONE", "no"]
+          ],
+          "paths": [
+            {
+              "key": "ok-own",
+              "when": {"doc": "ok", "reg": "own"},
+              "path": ["IN", "OBJ", "SCH", "HAS", "KIND"],
+              "outcome": "The kind whose schemas list the name; no other kind of the registry can list it too.",
+              "irrelevant": []
+            },
+            {
+              "key": "ok-major-ship",
+              "when": {"doc": ["ok", "major"], "reg": "ship"},
+              "path": ["IN", "OBJ", "SCH", "HAS", "NONE"],
+              "outcome": "No kind: the shipped registry holds none yet.",
+              "irrelevant": ["doc"]
+            },
+            {
+              "key": "major-own",
+              "when": {"doc": "major", "reg": "own"},
+              "path": ["IN", "OBJ", "SCH", "HAS", "NONE"],
+              "outcome": "No kind: a name is matched whole, its major with it.",
+              "irrelevant": []
+            },
+            {
+              "key": "none",
+              "when": {"doc": "none"},
+              "path": ["IN", "OBJ", "SCH", "NONE"],
+              "outcome": "No kind: the document names no schema. Nothing is thrown.",
+              "irrelevant": ["reg"]
+            },
+            {
+              "key": "list",
+              "when": {"doc": "list"},
+              "path": ["IN", "OBJ", "NONE"],
+              "outcome": "No kind: the value is no object. Nothing is thrown.",
+              "irrelevant": ["reg"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "reliable",
+      "label": "Sequence",
+      "title": "A kind added, found and run",
+      "lede": "As built, with a kind the caller wrote: step through it, or click any message.",
+      "alt": "Sequence diagram",
+      "sequence": {
+        "kicker": "A KIND ADDED, FOUND AND RUN",
+        "lifelines": [
+          {"key": "caller", "n": "caller", "side": "consumer"},
+          {"key": "addboardkind", "n": "addBoardKind", "side": "server"},
+          {"key": "boardkindof", "n": "boardKindOf…", "side": "server"},
+          {"key": "kind-s-code", "n": "the kind's code", "side": "consumer"},
+          {"key": "success-failure", "n": "success, failure", "side": "client"}
+        ],
+        "steps": [
+          {
+            "key": "addboardkind-registry-kind",
+            "from": "caller",
+            "to": "addboardkind",
+            "label": "addBoardKind(registry, kind)",
+            "n": "The kind's id, the schema names it reads and its makeTree."
+          },
+          {
+            "key": "new-registry",
+            "from": "addboardkind",
+            "to": "caller",
+            "label": "a new registry",
+            "ret": true,
+            "n": "Frozen, with the kind last. A wrong kind throws a TypeError here, when the program is put together."
+          },
+          {
+            "key": "boardkindofdocument-registry-document",
+            "from": "caller",
+            "to": "boardkindof",
+            "label": "boardKindOfDocument(registry, document)",
+            "n": "The first data document of a board, the one that names it."
+          },
+          {
+            "key": "kind-or-undefined",
+            "from": "boardkindof",
+            "to": "caller",
+            "label": "the kind, or undefined",
+            "ret": true,
+            "n": "undefined is an answer: this registry reads no document of that schema."
+          },
+          {
+            "key": "kind-maketree-documents",
+            "from": "caller",
+            "to": "kind-s-code",
+            "label": "kind.makeTree(documents)",
+            "n": "The caller runs the kind's code; the registry never does."
+          },
+          {
+            "key": "success-tree-or-failure-problems",
+            "from": "kind-s-code",
+            "to": "success-failure",
+            "label": "success(tree) or failure(problems)",
+            "n": "The code turns the data into a tree with Elements' constructors, or gathers what is wrong with ruleProblem."
+          },
+          {"key": "outcome", "from": "success-failure", "to": "kind-s-code", "label": "an outcome", "ret": true, "n": "Frozen, in one of its two forms."},
+          {
+            "key": "outcome-2",
+            "from": "kind-s-code",
+            "to": "caller",
+            "label": "the outcome",
+            "ret": true,
+            "n": "The caller reads success, then value or problems."
+          }
+        ],
+        "phases": [
+          {"key": "add", "label": "ADD", "from": "addboardkind-registry-kind", "to": "new-registry"},
+          {"key": "find", "label": "FIND", "from": "boardkindofdocument-registry-document", "to": "kind-or-undefined"},
+          {"key": "run", "label": "RUN", "from": "kind-maketree-documents", "to": "outcome-2"}
+        ]
+      }
+    },
+    {
+      "key": "lifecycles",
+      "label": "Lifecycles",
+      "title": "How a registry grows, and what a kind's code returns",
+      "lede": "Nothing here starts or stops: a registry never changes, and adding a kind makes another.",
+      "cards": [
+        {
+          "key": "adding-kind",
+          "title": "Adding a kind",
+          "sub": "addBoardKind, in order",
+          "phase": "start",
+          "body": [
+            {
+              "key": "steps",
+              "kind": "steps",
+              "items": [
+                {"key": "registry-is-plain-object-with", "text": "the registry is a plain object with a list of kinds"},
+                {"key": "kind-is-plain-object-id", "text": "the kind is a plain object of `id`, `schemas` and `makeTree` alone"},
+                {"key": "its-id-is-one-three", "text": "its id is one of the three, and new to the registry"},
+                {"key": "its-schemas-are-one-or", "text": "its schemas are one or more, each a schema name, each once, none another kind's"},
+                {"key": "its-maketree-is-function", "text": "its `makeTree` is a function"},
+                {"key": "new-registry-frozen-first-s", "text": "a new registry, frozen: the first's kinds, then a frozen copy of this one"}
+              ]
+            },
+            {
+              "key": "first-break-throws-registry-handed",
+              "kind": "note",
+              "text": "**The first break throws,** and the registry handed in stays as it was either way."
+            }
+          ]
+        },
+        {
+          "key": "kind-board",
+          "title": "A kind of board",
+          "sub": "the three fields it has",
+          "phase": "start",
+          "body": [
+            {
+              "key": "table",
+              "kind": "table",
+              "use": "facts",
+              "columns": [{"key": "field", "text": "Field"}, {"key": "what-it-holds", "text": "What it holds"}],
+              "rows": [
+                {"key": "id", "cells": ["`id`", "`\"plan-board\"`, `\"work-board\"` or `\"org-work-board\"`"]},
+                {"key": "schemas", "cells": ["`schemas`", "the exact names of the data documents it reads, each `<name>/<major>`"]},
+                {"key": "maketree", "cells": ["`makeTree`", "its code: the board's data documents in, in the order the index lists them; an outcome out"]}
+              ]
+            }
+          ]
+        },
+        {
+          "key": "outcome",
+          "title": "An outcome",
+          "sub": "two forms, told apart by success alone",
+          "phase": "run",
+          "body": [
+            {
+              "key": "table",
+              "kind": "table",
+              "use": "facts",
+              "columns": [{"key": "built-by", "text": "Built by"}, {"key": "form", "text": "Form"}],
+              "rows": [
+                {"key": "success-value", "cells": ["`success(value)`", "`{ success: true, value }`, the value as it was given"]},
+                {"key": "failure-problems", "cells": ["`failure(problems)`", "`{ success: false, problems }`, a frozen copy of one problem or more"]}
+              ]
+            }
+          ]
+        },
+        {
+          "key": "rules",
+          "title": "Rules",
+          "phase": "run",
+          "body": [
+            {
+              "key": "kind-s-code-is-pure",
+              "kind": "note",
+              "text": "**A kind's code is pure and never throws** for any JSON values, an empty list or a list shorter than it reads among them. This is asked of a kind and not checked: the registry never calls `makeTree`."
+            },
+            {
+              "key": "schema-name-belongs-to-one",
+              "kind": "note",
+              "text": "**A schema name belongs to one kind,** and an id to one kind, so a document has one kind at most."
+            },
+            {
+              "key": "ids-equal-contract-s-gating",
+              "kind": "note",
+              "text": "**The ids equal the contract's.** A gating test holds the list equal to the one in `board-elements/1` and in `board-index/1`."
+            }
+          ]
+        }
+      ],
+      "legend": [
+        {"key": "registry", "mark": {"phase": "start"}, "text": "the registry"},
+        {"key": "kind-s-outcome-rules", "mark": {"phase": "run"}, "text": "a kind's outcome, and the rules"}
+      ]
+    }
+  ],
+  "guarantees": [
+    {
+      "key": "failure-model",
+      "title": "Failure model",
+      "body": [
+        {
+          "key": "list",
+          "kind": "list",
+          "items": [
+            {
+              "key": "thrown-typeerror-by-addboardkind-failure",
+              "text": "Thrown: a `TypeError` by `addBoardKind` and `failure`, naming the field, as in `addBoardKind: the \"id\" field must be an id no kind of the registry has. Received \"plan-board\"`."
+            },
+            {"key": "returned-undefined-by-lookup-that", "text": "Returned: `undefined` by a lookup that finds no kind, for any document at all."},
+            {"key": "returned-kind-s-wrong-data", "text": "Returned: a kind's wrong data, as the problems of a failure."},
+            {
+              "key": "lookup-does-not-check-registry",
+              "text": "{gap|A lookup does not check the registry it is given: one that is no registry ends in the engine's own error.}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "extension-points",
+      "title": "Extension points",
+      "body": [
+        {
+          "key": "list",
+          "kind": "list",
+          "items": [
+            {
+              "key": "addboardkind-add-kind-board-written",
+              "text": "`addBoardKind` — add a kind of board, written outside the package or in it {tier|hook · Experimental} {tier|open}"
+            },
+            {
+              "key": "success-failure-ruleproblem-what-kind",
+              "text": "`success`, `failure`, `ruleProblem` — what a kind's code returns {tier|call · Experimental}"
+            },
+            {"key": "entry-point-s-opening-comment", "text": "The entry point's opening comment states the tier. No single export carries a tier of its own."},
+            {
+              "key": "ids-are-contract-s-three",
+              "text": "{gap|The ids are the contract's three, so a kind of a fourth sort needs a change to the contract first.}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "test-sets",
+      "title": "Test sets",
+      "sub": "9 files · 28 cases",
+      "body": [
+        {
+          "key": "bars",
+          "kind": "bars",
+          "label": "Test files per test set",
+          "rows": [
+            {"key": "gating", "name": "gating", "count": 4, "text": "4"},
+            {"key": "component", "name": "component", "count": 3, "text": "3"},
+            {"key": "deterministic", "name": "deterministic", "count": 2, "text": "2"}
+          ]
+        },
+        {
+          "key": "under-test-set-kinds-run",
+          "kind": "text",
+          "text": "Under `test/<set>/kinds/`; run one set with `npm run test:gating`, `test:component`, … {gap|The kinds they add are the tests' own: no shipped kind exists to test yet.}"
+        }
+      ]
+    },
+    {
+      "key": "compatibility-versioning",
+      "title": "Compatibility & versioning",
+      "body": [
+        {
+          "key": "list",
+          "kind": "list",
+          "items": [
+            {"key": "0-1-0-snapshot-with", "text": "`0.1.0-SNAPSHOT`, with the package; private, nothing released."},
+            {
+              "key": "kind-reads-exactly-schema-names",
+              "text": "A kind reads exactly the schema names it lists: a data document of another major finds no kind."
+            },
+            {
+              "key": "checked-gating-tests-hold-ids",
+              "text": "Checked: the gating tests hold the ids equal to both schemas' and the entry point to its list of names."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "thread-safety",
+      "title": "Thread safety",
+      "body": [
+        {
+          "key": "list",
+          "kind": "list",
+          "items": [
+            {
+              "key": "no-state-is-kept-between",
+              "text": "No state is kept between calls, and no registry is shared but the two frozen ones the package exports."
+            },
+            {
+              "key": "every-registry-kind-outcome-is",
+              "text": "Every registry, kind and outcome is frozen. A success holds its value as given, and freezes nothing inside it."
+            },
+            {"key": "it-never-calls-kind-s", "text": "It never calls a kind's `makeTree`; the code that looked the kind up does."}
+          ]
+        }
+      ]
+    },
+    {
+      "key": "resources-to-close",
+      "title": "Resources to close",
+      "body": [{"key": "list", "kind": "list", "items": [{"key": "nothing-to-close-it-opens", "text": "Nothing to close: it opens no file, socket or timer."}]}]
+    },
+    {
+      "key": "on-your-classpath",
+      "title": "On your classpath",
+      "body": [
+        {
+          "key": "list",
+          "kind": "list",
+          "items": [
+            {"key": "nothing-no-dependency-at-run", "text": "Nothing: no dependency at run time, and no Node module."},
+            {
+              "key": "one-import-path-spartanlaboratories-dashboards",
+              "text": "One import path, `@spartanlaboratories/dashboards`; no other path of the package can be imported."
+            },
+            {"key": "who-may-use-it-is", "text": "{gap|Who may use it is not recorded yet: the registry of systems holds no visibility for dashboards-js.}"}
+          ]
+        }
+      ]
+    }
+  ],
+  "context": [
+    {
+      "key": "roadmap",
+      "title": "Roadmap",
+      "sub": "1 item · 2026-12-22",
+      "body": [
+        {
+          "key": "roadmap",
+          "kind": "roadmap",
+          "rows": [
+            {
+              "key": "dashboards-1",
+              "issue": 1,
+              "repo": "SpartanLaboratories/.dashboards",
+              "title": "[The contract and dashboards-js: the repository, the contract and module 1 up to its first release](board:1) {small|tracking issue · its units in landing order}",
+              "chain": {
+                "landed": 2,
+                "total": 10,
+                "units": [
+                  {"name": "The repository and the JavaScript package", "state": "done"},
+                  {"name": "The contract", "state": "done"},
+                  {"name": "Elements and the board-kind registry, in JavaScript", "state": "current"},
+                  {"name": "The plain HTML preview", "state": "todo"},
+                  {"name": "The repository work board's JavaScript definition", "state": "todo"},
+                  {"name": "The org work board's JavaScript definition", "state": "todo"},
+                  {"name": "The issue and tracking boards in JavaScript: the board itself", "state": "todo"},
+                  {"name": "The issue and tracking boards in JavaScript: the remaining Tabs", "state": "todo"},
+                  {"name": "The tooling and the built file", "state": "todo"},
+                  {"name": "Module 1's first release", "state": "todo"}
+                ]
+              },
+              "badges": [{"key": "open", "text": "open"}],
+              "holds": [
+                {
+                  "key": "issues",
+                  "kind": "issues",
+                  "rows": [
+                    {
+                      "key": "dashboards-6",
+                      "issue": 6,
+                      "repo": "SpartanLaboratories/.dashboards",
+                      "title": "Elements and the board-kind registry, in JavaScript",
+                      "board": true,
+                      "note": "its branch is what this board shows",
+                      "badges": [{"key": "open", "text": "open"}]
+                    },
+                    {
+                      "key": "dashboards-8",
+                      "issue": 8,
+                      "repo": "SpartanLaboratories/.dashboards",
+                      "title": "The repository work board's JavaScript definition",
+                      "board": true,
+                      "note": "adds the first shipped kind, work-board",
+                      "badges": [{"key": "open", "text": "open"}]
+                    },
+                    {
+                      "key": "dashboards-9",
+                      "issue": 9,
+                      "repo": "SpartanLaboratories/.dashboards",
+                      "title": "The org work board's JavaScript definition",
+                      "board": true,
+                      "note": "adds org-work-board",
+                      "badges": [{"key": "open", "text": "open"}]
+                    },
+                    {
+                      "key": "dashboards-10",
+                      "issue": 10,
+                      "repo": "SpartanLaboratories/.dashboards",
+                      "title": "The issue and tracking boards in JavaScript: the board itself",
+                      "board": true,
+                      "note": "adds plan-board",
+                      "badges": [{"key": "open", "text": "open"}]
+                    },
+                    {
+                      "key": "dashboards-13",
+                      "issue": 13,
+                      "repo": "SpartanLaboratories/.dashboards",
+                      "title": "Module 1's first release",
+                      "board": true,
+                      "note": "releases these exports as the package's public surface",
+                      "badges": [{"key": "open", "text": "open"}]
+                    }
+                  ]
+                },
+                {
+                  "key": "two-its-units-are-landed",
+                  "kind": "text",
+                  "text": "Two of its units are landed: the package this code stands in ([#4](issue:4)) and the contract that names the ids ([#5](issue:5)). The remaining Tabs of a plan-board follow it ([#11](issue:11)).",
+                  "role": "more"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "unscheduled-issues",
+      "title": "Unscheduled issues",
+      "sub": "0 open · 2026-12-22",
+      "body": [
+        {
+          "key": "none-every-open-issue-repository",
+          "kind": "text",
+          "text": "None: every open issue of the repository belongs to one of its three tracking issues.",
+          "role": "remark"
+        }
+      ]
+    },
+    {
+      "key": "plans-documents",
+      "title": "Plans and documents",
+      "body": [
+        {
+          "key": "documents",
+          "kind": "documents",
+          "items": [
+            {
+              "key": "1-design-repository-s-systems",
+              "text": "[#1 design](file:docs/plans/1-contract-and-dashboards-js/architecture.md) — the repository's systems design: this system is in its §6.2, its extension and stability in §9"
+            },
+            {
+              "key": "6-plan-as-built-consequences",
+              "text": "[#6 plan](file:docs/plans/1-contract-and-dashboards-js/6-js-elements/plan.md) · [as built](file:docs/plans/1-contract-and-dashboards-js/6-js-elements/final-implementation.md) · [consequences](file:docs/plans/1-contract-and-dashboards-js/6-js-elements/consequences.md) — the change file by file, what it built and measured, the known gaps and the follow-ups"
+            },
+            {
+              "key": "contract-s-readme-ids-kinds",
+              "text": "[The contract's README](file:contract/README.md) — the ids of the kinds of board and the rule for versions"
+            },
+            {"key": "readme-example-kind-added-to", "text": "[README](file:README.md) — an example of a kind added to a registry"},
+            {"key": "workspace-dsl-c4-model-beside", "text": "`workspace.dsl` — the C4 model beside this board; the C4 tab is rendered from it"},
+            {"key": "issue-board-that-shaped-system", "text": "Issue board that shaped the system: [#6](issue:6)"},
+            {
+              "key": "repository-work-board-every-planning",
+              "text": "[Repository work board](work-board:) — every planning and development run in the repository"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "footer": "Corresponds to `workspace.dsl`. Code is authoritative on any conflict.",
+  "links": {
+    "repository": "https://github.com/SpartanLaboratories/.dashboards",
+    "source": "https://github.com/SpartanLaboratories/.dashboards/blob/main/dashboards-js/src/",
+    "workBoard": "at:docs/plans",
+    "boards": {
+      "1": "at:docs/plans/1-contract-and-dashboards-js",
+      "4": "at:docs/plans/1-contract-and-dashboards-js/4-repository-foundation",
+      "5": "at:docs/plans/1-contract-and-dashboards-js/5-contract",
+      "6": "at:docs/plans/1-contract-and-dashboards-js/6-js-elements"
+    }
+  },
+  "record": ["divergences from the template: none"]
+}
+</script>
 
 <!-- The board's state. A verbatim copy of state.json beside the board (scripts/embed.js state.json index.html state): its stamp, version and
      last amendment, which apply-state.js restamps on a feature branch and at the landing (system/RULES.md §10). -->
@@ -1184,8 +2051,8 @@ const CONTENT=(()=>{ const e=document.getElementById("content"), none={slots:{},
 function localizeTimes(root){ (root||document).querySelectorAll("time[datetime]").forEach(t=>{ const u=STAMP_RE.test(t.getAttribute("datetime"))&&utcIso(t.getAttribute("datetime")); if(!u||t.dataset.local) return;
   t.dataset.local="1"; t.title=`${u} (UTC)`; t.textContent=new Date(u).toLocaleString(undefined,LOCAL_FMT); }); }
 window.addEventListener("DOMContentLoaded",()=>localizeTimes());
-const REPO="https://github.com/SpartanLaboratories/.dashboards";
-const SRC=REPO+"/blob/main/dashboards-js/src/"; // fill: every d.files entry links under here
+const REPO=CONTENT.links.repository;
+const SRC=CONTENT.links.source; // fill: every d.files entry links under here
 const NS="http://www.w3.org/2000/svg";
 const mk=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;};
 const txt=(p,x,y,lines,cls,anchor,dy)=>{const t=mk("text",{x,y,class:cls||"","text-anchor":anchor||"start"},p);(Array.isArray(lines)?lines:[lines]).forEach((l,i)=>{const s=mk("tspan",{x,dy:i?(dy||12):0},t);s.textContent=l;});return t;};
@@ -1199,7 +2066,7 @@ const flink=f=>SRC?`<a href="${SRC}${f}" target="_blank" rel="noopener">${f}</a>
    and the title opens the board, written <a data-board="N">title</a> by hand, plain text while the issue has none. A lone #n opens
    the board when one exists and the GitHub issue otherwise: ilink(n), or <a data-issue="N">#N</a> by hand. linkIssues() resolves
    the hand-written ones at load. */
-const BOARDS={"1":"../../plans/1-contract-and-dashboards-js/dashboard.html","4":"../../plans/1-contract-and-dashboards-js/4-repository-foundation/dashboard.html","5":"../../plans/1-contract-and-dashboards-js/5-contract/dashboard.html","6":"../../plans/1-contract-and-dashboards-js/6-js-elements/dashboard.html"}; // fill: issue number → its issue board relative to this board, on this one line, e.g. {"38":"../../plans/38-slug/dashboard.html"}
+const BOARDS=CONTENT.links.boards; // fill: issue number → its issue board relative to this board, on this one line, e.g. {"38":"../../plans/38-slug/dashboard.html"}
 /* the newest board of each issue on this machine (plan/RULES.md §1, "The newest board on this machine"): docs/plans/.live/boards.js, beside the
    live marker, which board.js --live writes in every checkout; opened from disk, an issue's link opens it (a run in flight in a worktree,
    a landed issue's live view copy) before BOARDS, the boards as committed; a published copy has no marker */
@@ -1210,7 +2077,7 @@ const boardOf=n=>(LIVE_BOARDS&&LIVE_BOARDS.get(String(n)))||(Object.prototype.ha
    marker, docs/plans/.live/index.js, which board.js --live writes in each checkout. A link to the repository work board opens the live view when
    its marker loads (the board on this machine), else the committed one, else stays plain text: the hand-written
    <a data-workboard>repository work board</a>, and the Plans card's line the renderer adds when the board has none. */
-const WORK_BOARD={"committed":"../../plans/index.html","live":"../../plans/.live/index.js"}; // fill: the repository work board relative to this board, on this one line: {"committed": "../../plans/index.html" or null, "live": "../../plans/.live/index.js"}
+const WORK_BOARD=CONTENT.links.workBoard; // fill: the repository work board relative to this board, on this one line: {"committed": "../../plans/index.html" or null, "live": "../../plans/.live/index.js"}
 /* A live marker (plan/RULES.md §5): a script in the git-ignored docs/plans/.live/ that sets one key of window.DASHBOARDS_LIVE; cb gets
    its value, or null when the marker is not there (a published copy, another clone, no live view on this machine). */
 function liveMark(src,key,cb){ if(!src){ cb(null); return; } const sc=document.createElement("script"); sc.src=src+(src.includes("?")?"&":"?")+"t="+Date.now();
@@ -1252,93 +2119,7 @@ function arrowDefs(svg,id,color){ const d=mk("defs",{},svg); const m=mk("marker"
    What the renderers below draw: the map, the C4 elements its boxes are, the threads, the decision paths, the sequence and the board's own
    words, taken from the content block (system/content.schema.json says what each field is). */
 const MODEL = {
-  sides:{server:"the registry",client:"a kind's outcome",wire:"shared by both",consumer:"the caller's code",external:"another system"},
-  c4:{empty:"repo.kinds.registry",add:"repo.kinds.registry",shipped:"repo.kinds.shipped",byid:"repo.kinds.lookups",bydoc:"repo.kinds.lookups",
-    ok:"repo.kinds.outcome",fail:"repo.kinds.outcome",check:"repo.kinds.outcome",ids:"repo.kinds.ids",types:"repo.kinds.types"},
-  structure: {
-    h:430,
-    lanes:[["THE REGISTRY",40,44,"start"],["A KIND'S OUTCOME",520,44,"start"],["SHARED BY BOTH",40,304,"start"]],
-    notes:[{x:40,y:404,lines:["The words of every refusal and the check of a problem's place come from Elements, the package's other built system."]}],
-    nodes:[
-      {id:"empty",side:"server",vis:"pub",x:40,y:56,w:215,h:62,t:"emptyBoardKinds",s:["the registry with no kind,","frozen"],
-        d:{role:"The registry that holds no kind: where a caller that wants its own kinds alone starts from.",vis:"public · value",files:["kinds/registry.js"],threads:["the caller's thread"]}},
-      {id:"shipped",side:"server",vis:"pub",x:265,y:56,w:215,h:62,t:"boardKinds",s:["the registry the package ships;","it holds no kind yet"],
-        d:{role:"The registry the package ships. Each kind of board is added to it as that kind's code lands; none has, so it is the empty registry today.",vis:"public · value",files:["kinds/shipped.js"],threads:["the caller's thread"]}},
-      {id:"add",side:"server",vis:"pub",x:40,y:128,w:440,h:74,t:"addBoardKind",s:["a registry and a kind in · a new registry out, with one kind more","checks the id, every schema name and makeTree"],
-        d:{role:"Returns a new frozen registry that holds the first one's kinds and a frozen copy of the kind, and leaves the first as it was. It throws a TypeError for an id outside the three or already held, a schema name that is malformed, named twice or another kind's, and a makeTree that is no function. It never calls makeTree.",vis:"public · function",files:["kinds/registry.js"],threads:["the caller's thread"]}},
-      {id:"byid",side:"server",vis:"pub",x:40,y:212,w:215,h:62,t:"boardKindById",s:["the kind with an id,","or undefined"],
-        d:{role:"Finds the kind of a registry with a board kind id. It returns undefined where the registry holds none.",vis:"public · function",files:["kinds/registry.js"],threads:["the caller's thread"]}},
-      {id:"bydoc",side:"server",vis:"pub",x:265,y:212,w:215,h:62,t:"boardKindOfDocument",s:["the kind that reads a document,","by its schema, or undefined"],
-        d:{role:"Finds the kind whose schemas hold the name the document gives in its schema field. It returns undefined for a value that is no object, one that names no schema, and one whose schema no kind reads.",vis:"public · function",files:["kinds/registry.js"],threads:["the caller's thread"]}},
-      {id:"ok",side:"client",vis:"pub",x:520,y:56,w:215,h:62,t:"success",s:["the value a kind's code made,","as it was given"],
-        d:{role:"Builds the outcome of code that made its value: { success: true, value }, frozen. The value inside is the caller's own.",vis:"public · function",files:["kinds/outcome.js"],threads:["the caller's thread"]}},
-      {id:"fail",side:"client",vis:"pub",x:745,y:56,w:215,h:62,t:"failure",s:["the problems that kept it","from one, one or more"],
-        d:{role:"Builds the outcome of code that could not make its value: { success: false, problems }, frozen, with a frozen copy of the list. It throws a TypeError for an empty list and for an entry that is no problem.",vis:"public · function",files:["kinds/outcome.js"],threads:["the caller's thread"]}},
-      {id:"check",side:"client",vis:"int",x:520,y:128,w:440,h:74,t:"isProblem",s:["a plain object of a keyword or a rule, a place and a message,","and nothing else"],
-        d:{role:"What failure holds each entry to: an object of exactly a keyword or a rule that is not empty, an at that is a JSON Pointer, and a message.",vis:"internal · function",files:["kinds/outcome.js"],threads:["the caller's thread"]}},
-      {id:"ids",side:"wire",vis:"int",x:40,y:316,w:440,h:62,t:"BOARD_KIND_IDS",s:["plan-board, work-board, org-work-board","read by Elements too, for a document's kind"],
-        d:{role:"The package's own copy of the board kinds the contract names, in the contract's order. A gating test holds it equal to board-elements/1 and to board-index/1.",vis:"internal · list",files:["kinds/ids.js"],threads:["the caller's thread"]}},
-      {id:"types",side:"wire",vis:"pub",x:520,y:316,w:440,h:62,t:"4 types",s:["BoardKindId, BoardKind, BoardKinds, Outcome","JSDoc, checked by TypeScript"],
-        d:{role:"The types a consumer names when it writes a kind of its own. The module exports no value.",vis:"public · types alone",files:["kinds/types.js"],threads:["the caller's thread"]}}
-    ]
-  },
-  threads:{
-    "the caller's thread":{side:"wire",kind:"the caller's",daemon:false,created:"never by the system: every call runs where the caller makes it",runs:"the checks, copies and lookups. Every call is synchronous and does no I/O.",sends:[],note:"A kind's makeTree runs where the code that looked it up calls it, never from here."}
-  },
-  flows:[
-    {id:"add",label:"addBoardKind",kicker:"A KIND TO ADD",runsOn:"the caller's thread",foot:"addBoardKind, in the order it asks · runs on the caller's thread",
-     controls:[{key:"kind",label:"Kind",def:"ok",options:[["ok","a well-formed one"],["reg","no registry given"],["extra","a field it does not take"],["id","an id outside the three"],["held","an id already held"],["name","a malformed schema name"],["taken","another kind's schema"],["make","makeTree no function"]]}],
-     names:{ok:"a well-formed kind",reg:"no registry",extra:"a field a kind does not have",id:"an id outside the three",held:"an id the registry holds",name:"a malformed schema name",taken:"a schema another kind reads",make:"a makeTree that is no function"},
-     nodes:{
-       IN:{c:0,r:0,k:"p",t:["a registry","and a kind"]},
-       REG:{c:1,r:0,k:"d",t:["a registry?"]},
-       KIND:{c:2,r:0,k:"d",t:["its three","fields alone?"]},
-       ID:{c:3,r:0,k:"d",t:["one of the ids,","and new?"]},
-       SCH:{c:4,r:0,k:"d",t:["each schema","well formed, new?"]},
-       MAKE:{c:5,r:0,k:"d",t:["makeTree","a function?"]},
-       NEW:{c:6,r:0,k:"t",lvl:"ADDED",status:"good",t:["a new registry,","frozen"]},
-       THROW:{c:3,r:2,k:"t",lvl:"THROWN",status:"critical",t:["a TypeError that","names the field"]}},
-     edges:[["IN","REG"],["REG","KIND","yes"],["KIND","ID","yes"],["ID","SCH","yes"],["SCH","MAKE","yes"],["MAKE","NEW","yes"],["REG","THROW","no"],["KIND","THROW","no"],["ID","THROW","no"],["SCH","THROW","no"],["MAKE","THROW","no"]],
-     rules(s){
-       const all=["REG","KIND","ID","SCH","MAKE"], at={reg:1,extra:2,id:3,held:3,name:4,taken:4,make:5}[s.kind];
-       if(!at) return {path:["IN",...all,"NEW"],outcome:"A new registry holds the kind after the others; the registry handed in is as it was.",irrelevant:[]};
-       const why={reg:'the "registry.kinds" field must be of type array. Received null',extra:'the "name" field is not a field of a board kind',id:'the "id" field must be one of "plan-board", "work-board" or "org-work-board". Received "zed"',held:'the "id" field must be an id no kind of the registry has. Received "plan-board"',name:'the "schemas[0]" field must be a schema name, <name>/<major>. Received "Plan"',taken:'the "schemas[0]" field must be a schema name no other kind of the registry names. Received "plan/1"',make:'the "makeTree" field must be of type function. Received type number (1)'}[s.kind];
-       return {path:["IN",...all.slice(0,at),"THROW"],outcome:"Thrown, a defect of the wiring: "+why+".",irrelevant:[]};
-     }},
-    {id:"find",label:"boardKindOfDocument",kicker:"A DATA DOCUMENT",runsOn:"the caller's thread",foot:"boardKindOfDocument, for any value · runs on the caller's thread",
-     controls:[{key:"doc",label:"Document",def:"ok",options:[["ok","a schema a kind reads"],["major","another major of it"],["none","no schema"],["list","a list"]]},{key:"reg",label:"Registry",def:"own",options:[["own","one with the kind added"],["ship","the shipped one"]]}],
-     names:{ok:"a document of a schema a kind reads",major:"a document of another major",none:"a document that names no schema",list:"a list, no object",own:"a registry with the kind added",ship:"the shipped registry, with no kind"},
-     nodes:{
-       IN:{c:0,r:0,k:"p",t:["a parsed","document"]},
-       OBJ:{c:1,r:0,k:"d",t:["an object?"]},
-       SCH:{c:2,r:0,k:"d",t:["names a schema,","a string?"]},
-       HAS:{c:3,r:0,k:"d",t:["does a kind list","that very name?"]},
-       KIND:{c:4,r:0,k:"t",lvl:"FOUND",status:"good",t:["the kind"]},
-       NONE:{c:2,r:2,k:"t",lvl:"NO KIND",t:["undefined"]}},
-     edges:[["IN","OBJ"],["OBJ","SCH","yes"],["SCH","HAS","yes"],["HAS","KIND","yes"],["OBJ","NONE","no"],["SCH","NONE","no"],["HAS","NONE","no"]],
-     rules(s){
-       if(s.doc==="list") return {path:["IN","OBJ","NONE"],outcome:"No kind: the value is no object. Nothing is thrown.",irrelevant:["reg"]};
-       if(s.doc==="none") return {path:["IN","OBJ","SCH","NONE"],outcome:"No kind: the document names no schema. Nothing is thrown.",irrelevant:["reg"]};
-       if(s.reg==="ship") return {path:["IN","OBJ","SCH","HAS","NONE"],outcome:"No kind: the shipped registry holds none yet.",irrelevant:["doc"]};
-       if(s.doc==="major") return {path:["IN","OBJ","SCH","HAS","NONE"],outcome:"No kind: a name is matched whole, its major with it.",irrelevant:[]};
-       return {path:["IN","OBJ","SCH","HAS","KIND"],outcome:"The kind whose schemas list the name; no other kind of the registry can list it too.",irrelevant:[]};
-     }}
-  ],
-  sequence:{
-    kicker:"A KIND ADDED, FOUND AND RUN",
-    lifelines:[{n:"caller",side:"consumer"},{n:"addBoardKind",side:"server"},{n:"boardKindOf…",side:"server"},{n:"the kind's code",side:"consumer"},{n:"success, failure",side:"client"}],
-    phases:[["ADD",0,1],["FIND",2,3],["RUN",4,7]],
-    steps:[
-      {f:0,t:1,l:"addBoardKind(registry, kind)",n:"The kind's id, the schema names it reads and its makeTree."},
-      {f:1,t:0,l:"a new registry",ret:true,n:"Frozen, with the kind last. A wrong kind throws a TypeError here, when the program is put together."},
-      {f:0,t:2,l:"boardKindOfDocument(registry, document)",n:"The first data document of a board, the one that names it."},
-      {f:2,t:0,l:"the kind, or undefined",ret:true,n:"undefined is an answer: this registry reads no document of that schema."},
-      {f:0,t:3,l:"kind.makeTree(documents)",n:"The caller runs the kind's code; the registry never does."},
-      {f:3,t:4,l:"success(tree) or failure(problems)",n:"The code turns the data into a tree with Elements' constructors, or gathers what is wrong with ruleProblem."},
-      {f:4,t:3,l:"an outcome",ret:true,n:"Frozen, in one of its two forms."},
-      {f:3,t:0,l:"the outcome",ret:true,n:"The caller reads success, then value or problems."}
-    ]
-  }
+  ...CONTENT.model
 };
 
 /* =========================================================================
@@ -2562,7 +3343,7 @@ addDisplayPlaces();
 
 /* ---------- Tabs ---------- */
 const tabs=[...document.querySelectorAll(".tab")];
-const DEFAULT_INSPECT={structure:"<p>Click a component or a tag for its role, source files, threads and its place in the C4 model.</p>",threads:"<p>Click a thread for when it is created, what runs on it and what it sends.</p>",lifecycles:"<p>The lifecycle facts are on the cards themselves, each with its source.</p>"};
+const DEFAULT_INSPECT={structure:"<p>Click a component or a tag for its role, source files, threads and its place in the C4 model.</p>",threads:"<p>Click a thread for when it is created, what runs on it and what it sends.</p>",lifecycles:"<p>The lifecycle facts are on the cards themselves, each with its source.</p>",...CONTENT.hints};
 displayIdle(DEFAULT_INSPECT);
 function show(id){
   tabs.forEach(t=>{ const on=t.id===id; t.setAttribute("aria-selected",String(on)); t.tabIndex=on?0:-1; document.getElementById(t.getAttribute("aria-controls")).hidden=!on; });
