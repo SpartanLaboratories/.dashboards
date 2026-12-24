@@ -1,33 +1,33 @@
 {
-  "schema": "state-board/1",
+  "schema": "state-board/2",
   "kind": "system",
-  "key": "dashboards-js-elements",
+  "slug": "dashboards-js-elements",
   "header": {
     "trail": "[.dashboards](at:docs/dashboards) › dashboards-js › dashboards-js-elements",
     "name": "dashboards-js-elements",
     "function": "Builds a board's elements as plain values and checks a parsed document of them against the contract. Fifty constructors, one for each kind the schema `board-elements/1` holds and one for a document's top level, each return a new frozen value or throw a `TypeError` that names the field; `validate` reads any JSON value as a reader of the contract does and returns its problems, in document order, and never throws for one. It is pure JavaScript with no dependency at run time, part of the private package dashboards-js; nothing is released yet.",
     "chips": [
       {"from": "version"},
-      {"key": "platform", "label": "platform", "value": "**JavaScript · Node 22.12.0 or later**"},
-      {"key": "part", "label": "part of", "value": "**dashboards-js**"},
-      {"key": "visibility", "label": "visibility", "value": "**? not set**"},
+      {"id": "platform", "label": "platform", "value": "**JavaScript · Node 22.12.0 or later**"},
+      {"id": "part", "label": "part of", "value": "**dashboards-js**"},
+      {"id": "visibility", "label": "visibility", "value": "**? not set**"},
       {"from": "asis"},
       {"from": "written"},
       {"from": "model"}
     ]
   },
   "figures": [
-    {"key": "source", "label": "Source", "value": "16 files", "note": "2,749 lines · src/elements/"},
-    {"key": "exports", "label": "Exports", "value": "52 functions", "note": "50 constructors, validate, ruleProblem · 70 types"},
-    {"key": "threads", "label": "Threads", "value": "0 of its own", "note": "every call runs on the caller's thread"},
-    {"key": "contracts", "label": "Contracts", "value": "1 schema", "note": "board-elements/1 · 8 rules beyond it"},
-    {"key": "tests", "label": "Tests", "value": "31 files", "note": "141 cases across 4 test sets"},
-    {"key": "open-issues", "label": "Open issues", "value": "2", "note": "none a bug"}
+    {"id": "source", "label": "Source", "value": "16 files", "note": "2,749 lines · src/elements/"},
+    {"id": "exports", "label": "Exports", "value": "52 functions", "note": "50 constructors, validate, ruleProblem · 70 types"},
+    {"id": "threads", "label": "Threads", "value": "0 of its own", "note": "every call runs on the caller's thread"},
+    {"id": "contracts", "label": "Contracts", "value": "1 schema", "note": "board-elements/1 · 8 rules beyond it"},
+    {"id": "tests", "label": "Tests", "value": "31 files", "note": "141 cases across 4 test sets"},
+    {"id": "open-issues", "label": "Open issues", "value": "2", "note": "none a bug"}
   ],
   "sides": {"server": "constructors", "client": "validation", "wire": "shared by both", "consumer": "the caller's code", "external": "another system"},
   "tabs": [
     {
-      "key": "structure",
+      "id": "structure",
       "label": "Structure",
       "title": "Component map",
       "lede": "Nesting is ownership. Click a box for its role, files and threads, and its place in the C4 model.",
@@ -35,13 +35,13 @@
       "map": {
         "h": 560,
         "lanes": [
-          {"key": "constructors", "text": "CONSTRUCTORS", "at": {"x": 40, "y": 44}, "align": "start"},
-          {"key": "validation", "text": "VALIDATION", "at": {"x": 520, "y": 44}, "align": "start"},
-          {"key": "shared-by-both", "text": "SHARED BY BOTH", "at": {"x": 40, "y": 364}, "align": "start"}
+          {"id": "constructors", "text": "CONSTRUCTORS", "at": {"x": 40, "y": 44}, "align": "start"},
+          {"id": "validation", "text": "VALIDATION", "at": {"x": 520, "y": 44}, "align": "start"},
+          {"id": "shared-by-both", "text": "SHARED BY BOTH", "at": {"x": 40, "y": 364}, "align": "start"}
         ],
         "notes": [
           {
-            "key": "caller-reaches-filled-boxes-through",
+            "id": "caller-reaches-filled-boxes-through",
             "at": {"x": 40, "y": 544},
             "lines": ["The caller reaches the filled boxes through the package's one entry point, src/index.js; no other path of the package can be imported."]
           }
@@ -340,16 +340,16 @@
         ]
       },
       "legend": [
-        {"key": "public-constructors", "mark": {"side": "server", "visibility": "public"}, "text": "public · constructors"},
-        {"key": "internal-constructors", "mark": {"side": "server", "visibility": "internal"}, "text": "internal · constructors"},
-        {"key": "public-validation", "mark": {"side": "client", "visibility": "public"}, "text": "public · validation"},
-        {"key": "internal-validation", "mark": {"side": "client", "visibility": "internal"}, "text": "internal · validation"},
-        {"key": "public-shared-by-both", "mark": {"side": "wire", "visibility": "public"}, "text": "public · shared by both"},
-        {"key": "internal-shared-by-both", "mark": {"side": "wire", "visibility": "internal"}, "text": "internal · shared by both"}
+        {"id": "public-constructors", "mark": {"side": "server", "visibility": "public"}, "text": "public · constructors"},
+        {"id": "internal-constructors", "mark": {"side": "server", "visibility": "internal"}, "text": "internal · constructors"},
+        {"id": "public-validation", "mark": {"side": "client", "visibility": "public"}, "text": "public · validation"},
+        {"id": "internal-validation", "mark": {"side": "client", "visibility": "internal"}, "text": "internal · validation"},
+        {"id": "public-shared-by-both", "mark": {"side": "wire", "visibility": "public"}, "text": "public · shared by both"},
+        {"id": "internal-shared-by-both", "mark": {"side": "wire", "visibility": "internal"}, "text": "internal · shared by both"}
       ]
     },
     {
-      "key": "c4",
+      "id": "c4",
       "label": "C4 model",
       "lede": "Nothing here is drawn by hand. Step down the ladder to zoom in; hover an element to see what it touches.",
       "elements": {
@@ -373,16 +373,16 @@
       }
     },
     {
-      "key": "threads",
+      "id": "threads",
       "label": "Threads",
       "title": "Thread inventory",
       "lede": "The system starts no thread. Click the row for what runs there.",
       "groups": [
-        {"key": "where-its-code-runs", "title": "Where its code runs", "threads": ["the caller's thread"]},
+        {"id": "where-its-code-runs", "title": "Where its code runs", "threads": ["the caller's thread"]},
         {
-          "key": "threads-its-own",
+          "id": "threads-its-own",
           "title": "Threads of its own",
-          "body": [{"key": "none-no-worker-no-timer", "kind": "text", "text": "None: no worker, no timer, no promise."}]
+          "body": [{"id": "none-no-worker-no-timer", "kind": "text", "text": "None: no worker, no timer, no promise."}]
         }
       ],
       "threads": [
@@ -401,48 +401,48 @@
       ],
       "after": [
         {
-          "key": "what-runs-there",
+          "id": "what-runs-there",
           "title": "What runs there",
           "lede": "Every call is synchronous and does no I/O.",
           "body": [
             {
-              "key": "table",
+              "id": "table",
               "kind": "table",
               "use": "matrix",
               "wide": true,
-              "columns": [{"key": "work", "text": "Work"}, {"key": "caller-s-thread", "text": "The caller's thread"}],
+              "columns": [{"id": "work", "text": "Work"}, {"id": "caller-s-thread", "text": "The caller's thread"}],
               "rows": [
-                {"key": "constructor-checks-its-argument-copy", "cells": ["A constructor: the checks of its argument, the copy and the freeze", "{dot}"]},
-                {"key": "validate-one-walk-document-then", "cells": ["`validate`: one walk of the document, then the eight rules", "{dot}"]},
-                {"key": "validate-problems-put-in-document", "cells": ["`validate`: the problems put in document order", "{dot}"]},
-                {"key": "ruleproblem-checks-its-three-arguments", "cells": ["`ruleProblem`: the checks of its three arguments", "{dot}"]}
+                {"id": "constructor-checks-its-argument-copy", "cells": ["A constructor: the checks of its argument, the copy and the freeze", "{dot}"]},
+                {"id": "validate-one-walk-document-then", "cells": ["`validate`: one walk of the document, then the eight rules", "{dot}"]},
+                {"id": "validate-problems-put-in-document", "cells": ["`validate`: the problems put in document order", "{dot}"]},
+                {"id": "ruleproblem-checks-its-three-arguments", "cells": ["`ruleProblem`: the checks of its three arguments", "{dot}"]}
               ]
             }
           ]
         }
       ],
       "legend": [
-        {"key": "every-part-system", "mark": {"thread": "wire"}, "text": "every part of the system"},
-        {"key": "runs-where-caller-calls", "mark": {"start": "eager", "word": "the caller's"}, "text": "runs where the caller calls"},
-        {"key": "does-work-table-below", "mark": {"shape": "dot"}, "text": "does the work (table below)"}
+        {"id": "every-part-system", "mark": {"thread": "wire"}, "text": "every part of the system"},
+        {"id": "runs-where-caller-calls", "mark": {"start": "eager", "word": "the caller's"}, "text": "runs where the caller calls"},
+        {"id": "does-work-table-below", "mark": {"shape": "dot"}, "text": "does the work (table below)"}
       ]
     },
     {
-      "key": "datagrams",
+      "id": "datagrams",
       "label": "Decision path",
       "title": "Does it build, and is it valid?",
       "lede": "Pick a call: a constructor, which throws, or `validate`, which returns.",
       "alt": "Decision path",
       "flows": [
         {
-          "key": "make",
+          "id": "make",
           "label": "a constructor",
           "kicker": "A CONSTRUCTOR'S ARGUMENT",
           "runsOn": "the caller's thread",
           "foot": "build, the same for all 50 constructors; the last question for an element alone · runs on the caller's thread",
           "controls": [
             {
-              "key": "arg",
+              "id": "arg",
               "label": "Argument",
               "def": "ok",
               "options": [
@@ -487,49 +487,49 @@
           ],
           "paths": [
             {
-              "key": "ok",
+              "id": "ok",
               "when": {"arg": "ok"},
               "path": ["IN", "OBJ", "KNOWN", "FIELD", "RULE", "VALUE"],
               "outcome": "The value is built: its kind first, its fields in the schema's order, a frozen copy that shares nothing with the argument.",
               "irrelevant": []
             },
             {
-              "key": "dflt",
+              "id": "dflt",
               "when": {"arg": "dflt"},
               "path": ["IN", "OBJ", "KNOWN", "FIELD", "RULE", "VALUE"],
               "outcome": "The value is built without the tone: a field at its default is left out.",
               "irrelevant": []
             },
             {
-              "key": "nul",
+              "id": "nul",
               "when": {"arg": "nul"},
               "path": ["IN", "OBJ", "THROW"],
               "outcome": "Thrown, a defect of the calling code: Card: the argument must be of type object. Received null.",
               "irrelevant": []
             },
             {
-              "key": "extra",
+              "id": "extra",
               "when": {"arg": "extra"},
               "path": ["IN", "OBJ", "KNOWN", "THROW"],
               "outcome": "Thrown, a defect of the calling code: Card: the \"tittle\" field is not a field of Card.",
               "irrelevant": []
             },
             {
-              "key": "miss",
+              "id": "miss",
               "when": {"arg": "miss"},
               "path": ["IN", "OBJ", "KNOWN", "FIELD", "THROW"],
               "outcome": "Thrown, a defect of the calling code: Card: the \"text\" field must be of type string. Received undefined.",
               "irrelevant": []
             },
             {
-              "key": "day",
+              "id": "day",
               "when": {"arg": "day"},
               "path": ["IN", "OBJ", "KNOWN", "FIELD", "THROW"],
               "outcome": "Thrown, a defect of the calling code: Text: the \"time\" field must be a whole-second UTC stamp that names an instant. Received \"2026-02-30T14:07:00Z\".",
               "irrelevant": []
             },
             {
-              "key": "both",
+              "id": "both",
               "when": {"arg": "both"},
               "path": ["IN", "OBJ", "KNOWN", "FIELD", "RULE", "THROW"],
               "outcome": "Thrown, a defect of the calling code: Text: the argument must hold exactly one of \"text\" and \"time\".",
@@ -538,14 +538,14 @@
           ]
         },
         {
-          "key": "check",
+          "id": "check",
           "label": "validate",
           "kicker": "A DOCUMENT",
           "runsOn": "the caller's thread",
           "foot": "validate, for any JSON value · runs on the caller's thread",
           "controls": [
             {
-              "key": "doc",
+              "id": "doc",
               "label": "Document",
               "def": "ok",
               "options": [
@@ -593,49 +593,49 @@
           ],
           "paths": [
             {
-              "key": "ok",
+              "id": "ok",
               "when": {"doc": "ok"},
               "path": ["IN", "OBJ", "SCHEMA", "READ", "RULES", "ANY", "NONE"],
               "outcome": "No problem: the empty list.",
               "irrelevant": []
             },
             {
-              "key": "newer",
+              "id": "newer",
               "when": {"doc": "newer"},
               "path": ["IN", "OBJ", "SCHEMA", "READ", "RULES", "ANY", "NONE"],
               "outcome": "No problem: a later writer of the major may write the tone, and a reader takes the default for it.",
               "irrelevant": []
             },
             {
-              "key": "other",
+              "id": "other",
               "when": {"doc": "other"},
               "path": ["IN", "OBJ", "SCHEMA", "CONST"],
               "outcome": "One problem, const at /schema: a document of another major is refused whole and read no further.",
               "irrelevant": []
             },
             {
-              "key": "list",
+              "id": "list",
               "when": {"doc": "list"},
               "path": ["IN", "OBJ", "TYPE"],
               "outcome": "One problem: type at the document itself. Nothing is thrown.",
               "irrelevant": []
             },
             {
-              "key": "day",
+              "id": "day",
               "when": {"doc": "day"},
               "path": ["IN", "OBJ", "SCHEMA", "READ", "RULES", "ANY", "LIST"],
               "outcome": "Returned, never thrown: pattern, at the time's place.",
               "irrelevant": []
             },
             {
-              "key": "twice",
+              "id": "twice",
               "when": {"doc": "twice"},
               "path": ["IN", "OBJ", "SCHEMA", "READ", "RULES", "ANY", "LIST"],
               "outcome": "Returned, never thrown: key-once, at each place of the key after its first.",
               "irrelevant": []
             },
             {
-              "key": "nokey",
+              "id": "nokey",
               "when": {"doc": "nokey"},
               "path": ["IN", "OBJ", "SCHEMA", "READ", "RULES", "ANY", "LIST"],
               "outcome": "Returned, never thrown: discriminator, at the element: only its kind and its key are read, and it has no usable key.",
@@ -646,7 +646,7 @@
       ]
     },
     {
-      "key": "reliable",
+      "id": "reliable",
       "label": "Sequence",
       "title": "A document checked by validate",
       "lede": "Shown for a document that breaks one rule and one requirement of the schema: step through it, or click any message.",
@@ -654,30 +654,30 @@
       "sequence": {
         "kicker": "VALIDATE SEQUENCE",
         "lifelines": [
-          {"key": "caller", "n": "caller", "side": "consumer"},
-          {"key": "validate", "n": "validate", "side": "client"},
-          {"key": "readdocument", "n": "readDocument", "side": "client"},
-          {"key": "acrosselements", "n": "acrossElements", "side": "client"},
-          {"key": "inoneelement", "n": "inOneElement", "side": "wire"},
-          {"key": "indocumentorder", "n": "inDocumentOrder", "side": "client"}
+          {"id": "caller", "n": "caller", "side": "consumer"},
+          {"id": "validate", "n": "validate", "side": "client"},
+          {"id": "readdocument", "n": "readDocument", "side": "client"},
+          {"id": "acrosselements", "n": "acrossElements", "side": "client"},
+          {"id": "inoneelement", "n": "inOneElement", "side": "wire"},
+          {"id": "indocumentorder", "n": "inDocumentOrder", "side": "client"}
         ],
         "steps": [
           {
-            "key": "validate-document",
+            "id": "validate-document",
             "from": "caller",
             "to": "validate",
             "label": "validate(document)",
             "n": "The caller hands in a parsed document, or any JSON value."
           },
           {
-            "key": "readdocument-document",
+            "id": "readdocument-document",
             "from": "validate",
             "to": "readdocument",
             "label": "readDocument(document)",
             "n": "One reading, by the forms the constructors write by."
           },
           {
-            "key": "one-walk-no-recursion",
+            "id": "one-walk-no-recursion",
             "from": "readdocument",
             "to": "readdocument",
             "label": "one walk, no recursion",
@@ -685,7 +685,7 @@
             "n": "The header, the tabs, each inspector entry's children, the legends and the footer, each element before what it holds. A time that is no instant is a pattern problem at its place."
           },
           {
-            "key": "problems-placed-elements",
+            "id": "problems-placed-elements",
             "from": "readdocument",
             "to": "validate",
             "label": "problems, placed elements",
@@ -693,14 +693,14 @@
             "n": "The schema's problems in the order found, and every element read, with its place and the element that holds it."
           },
           {
-            "key": "acrosselements-document-placed",
+            "id": "acrosselements-document-placed",
             "from": "validate",
             "to": "acrosselements",
             "label": "acrossElements(document, placed)",
             "n": "The six rules across elements. It is skipped, with the rest of the rules, for a document of another schema or major."
           },
           {
-            "key": "rule-problems",
+            "id": "rule-problems",
             "from": "acrosselements",
             "to": "validate",
             "label": "rule problems",
@@ -708,14 +708,14 @@
             "n": "A key that stands a second time is a key-once problem at its later place."
           },
           {
-            "key": "inoneelement-kind-element",
+            "id": "inoneelement-kind-element",
             "from": "validate",
             "to": "inoneelement",
             "label": "inOneElement(kind, element)",
             "n": "Once for each element read: text-or-time and bar-bounds."
           },
           {
-            "key": "its-breaks",
+            "id": "its-breaks",
             "from": "inoneelement",
             "to": "validate",
             "label": "its breaks",
@@ -723,14 +723,14 @@
             "n": "validate gives each break the element's place and makes it a problem with ruleProblem."
           },
           {
-            "key": "indocumentorder-document-all",
+            "id": "indocumentorder-document-all",
             "from": "validate",
             "to": "indocumentorder",
             "label": "inDocumentOrder(document, all)",
             "n": "Only where there is a problem: a valid document gets the one shared empty list."
           },
           {
-            "key": "ordered-list",
+            "id": "ordered-list",
             "from": "indocumentorder",
             "to": "validate",
             "label": "the ordered list",
@@ -738,7 +738,7 @@
             "n": "A new frozen list: a value's problems before those of what it holds."
           },
           {
-            "key": "readonly-problem",
+            "id": "readonly-problem",
             "from": "validate",
             "to": "caller",
             "label": "readonly Problem[]",
@@ -747,65 +747,65 @@
           }
         ],
         "phases": [
-          {"key": "read", "label": "READ", "from": "validate-document", "to": "problems-placed-elements"},
-          {"key": "rules", "label": "RULES", "from": "acrosselements-document-placed", "to": "its-breaks"},
-          {"key": "order", "label": "ORDER", "from": "indocumentorder-document-all", "to": "ordered-list"},
-          {"key": "answer", "label": "ANSWER", "from": "readonly-problem", "to": "readonly-problem"}
+          {"id": "read", "label": "READ", "from": "validate-document", "to": "problems-placed-elements"},
+          {"id": "rules", "label": "RULES", "from": "acrosselements-document-placed", "to": "its-breaks"},
+          {"id": "order", "label": "ORDER", "from": "indocumentorder-document-all", "to": "ordered-list"},
+          {"id": "answer", "label": "ANSWER", "from": "readonly-problem", "to": "readonly-problem"}
         ]
       }
     },
     {
-      "key": "lifecycles",
+      "id": "lifecycles",
       "label": "Lifecycles",
       "title": "How a value is made, how a document is read, and the rules both keep",
       "lede": "Nothing here starts or stops: a value is made once and never changes, and a check keeps no state.",
       "cards": [
         {
-          "key": "making-value",
+          "id": "making-value",
           "title": "Making a value",
           "sub": "every constructor, in order",
           "phase": "start",
           "body": [
             {
-              "key": "steps",
+              "id": "steps",
               "kind": "steps",
               "items": [
-                {"key": "argument-is-plain-object", "text": "the argument is a plain object"},
-                {"key": "every-field-is-one-kind", "text": "every field is one the kind takes"},
-                {"key": "each-field-in-schema-s", "text": "each field, in the schema's order: its type, set, pattern and bound"},
-                {"key": "field-at-its-default-is", "text": "a field at its default is left out"},
-                {"key": "rule-within-one-element-for", "text": "the rule within one element, for a Text, a StatBar and a SlotBar"},
-                {"key": "copy-is-frozen-at-every", "text": "the copy is frozen at every depth"}
+                {"id": "argument-is-plain-object", "text": "the argument is a plain object"},
+                {"id": "every-field-is-one-kind", "text": "every field is one the kind takes"},
+                {"id": "each-field-in-schema-s", "text": "each field, in the schema's order: its type, set, pattern and bound"},
+                {"id": "field-at-its-default-is", "text": "a field at its default is left out"},
+                {"id": "rule-within-one-element-for", "text": "the rule within one element, for a Text, a StatBar and a SlotBar"},
+                {"id": "copy-is-frozen-at-every", "text": "the copy is frozen at every depth"}
               ]
             },
             {
-              "key": "first-break-throws-value-shares",
+              "id": "first-break-throws-value-shares",
               "kind": "note",
               "text": "**The first break throws.** The value shares nothing with the argument, so changing the argument later changes no value made from it."
             }
           ]
         },
         {
-          "key": "what-value-leaves-out",
+          "id": "what-value-leaves-out",
           "title": "What a value leaves out",
           "sub": "the form a writer of the contract writes",
           "phase": "start",
           "body": [
             {
-              "key": "table",
+              "id": "table",
               "kind": "table",
               "use": "facts",
-              "columns": [{"key": "field", "text": "Field"}, {"key": "left-out-at", "text": "Left out at"}],
+              "columns": [{"id": "field", "text": "Field"}, {"id": "left-out-at", "text": "Left out at"}],
               "rows": [
-                {"key": "tone-state", "cells": ["`tone`, `state`", "`\"neutral\"`, `\"live\"`"]},
-                {"key": "tone-mark-part-slot-or", "cells": ["the tone of a mark, a part, a slot or a pill's side", "the tone of the element that holds it"]},
-                {"key": "place-group", "cells": ["`place` of a Group", "a column"]},
+                {"id": "tone-state", "cells": ["`tone`, `state`", "`\"neutral\"`, `\"live\"`"]},
+                {"id": "tone-mark-part-slot-or", "cells": ["the tone of a mark, a part, a slot or a pill's side", "the tone of the element that holds it"]},
+                {"id": "place-group", "cells": ["`place` of a Group", "a column"]},
                 {
-                  "key": "corners-role-heads-step-s",
+                  "id": "corners-role-heads-step-s",
                   "cells": ["`corners`, `role`, `heads`, a step's `status`", "`\"square\"`, `\"body\"`, `\"none\"`, `\"todo\"`"]
                 },
                 {
-                  "key": "curved-background-scroll-open-on",
+                  "id": "curved-background-scroll-open-on",
                   "cells": ["`curved`, `background`, `scroll`, `open`, `on`", "`false`; the `on` of a `setSwitch` is always written"]
                 }
               ]
@@ -813,69 +813,69 @@
           ]
         },
         {
-          "key": "reading-document",
+          "id": "reading-document",
           "title": "Reading a document",
           "sub": "validate, in order",
           "phase": "run",
           "body": [
             {
-              "key": "steps",
+              "id": "steps",
               "kind": "steps",
               "items": [
-                {"key": "document-another-schema-or-major", "text": "a document of another schema or major: one problem, and no more is read"},
+                {"id": "document-another-schema-or-major", "text": "a document of another schema or major: one problem, and no more is read"},
                 {
-                  "key": "one-walk-with-work-list",
+                  "id": "one-walk-with-work-list",
                   "text": "one walk, with a work list and no recursion: the schema's requirements, and each element with its place"
                 },
-                {"key": "six-rules-across-elements", "text": "the six rules across elements"},
-                {"key": "two-rules-within-one-element", "text": "the two rules within one element"},
-                {"key": "every-problem-put-in-document", "text": "every problem put in document order"}
+                {"id": "six-rules-across-elements", "text": "the six rules across elements"},
+                {"id": "two-rules-within-one-element", "text": "the two rules within one element"},
+                {"id": "every-problem-put-in-document", "text": "every problem put in document order"}
               ]
             }
           ]
         },
         {
-          "key": "what-validate-reports",
+          "id": "what-validate-reports",
           "title": "What validate reports",
           "sub": "each with its place, a JSON Pointer",
           "phase": "run",
           "body": [
             {
-              "key": "table",
+              "id": "table",
               "kind": "table",
               "use": "facts",
-              "columns": [{"key": "from", "text": "From"}, {"key": "ids", "text": "Ids"}],
+              "columns": [{"id": "from", "text": "From"}, {"id": "ids", "text": "Ids"}],
               "rows": [
                 {
-                  "key": "schema-as-keyword",
+                  "id": "schema-as-keyword",
                   "cells": ["the schema, as `keyword`", "`const` `type` `required` `pattern` `maxLength` `minimum` `minItems` `discriminator` `enum`"]
                 },
                 {
-                  "key": "contract-as-rule-across-elements",
+                  "id": "contract-as-rule-across-elements",
                   "cells": ["the contract, as `rule`, across elements", "`key-once` `key-target` `target-kind` `tabs-together` `canvas-place` `subject-once`"]
                 },
-                {"key": "contract-as-rule-within-one", "cells": ["the contract, as `rule`, within one element", "`text-or-time` `bar-bounds`"]}
+                {"id": "contract-as-rule-within-one", "cells": ["the contract, as `rule`, within one element", "`text-or-time` `bar-bounds`"]}
               ]
             }
           ]
         },
         {
-          "key": "rules",
+          "id": "rules",
           "title": "Rules",
           "phase": "run",
           "body": [
             {
-              "key": "constructor-is-writer-validate-reader",
+              "id": "constructor-is-writer-validate-reader",
               "kind": "note",
               "text": "**A constructor is a writer, validate a reader.** A constructor refuses a tone it does not know; `validate` reads one as the default, since a later writer of the same major may write it."
             },
             {
-              "key": "newer-document-gives-no-problem",
+              "id": "newer-document-gives-no-problem",
               "kind": "note",
               "text": "**A newer document gives no problem** for a field, a mark, an action or a placement it holds that this reader does not know. Of an element of a kind it does not know, only the kind and the key are read."
             },
             {
-              "key": "copies-equal-contract-s-names",
+              "id": "copies-equal-contract-s-names",
               "kind": "note",
               "text": "**The copies equal the contract's.** The names, patterns and forms are the package's own; gating tests hold each equal to the schema's. The code reads no file of the contract."
             }
@@ -883,35 +883,35 @@
         }
       ],
       "legend": [
-        {"key": "making-value", "mark": {"phase": "start"}, "text": "making a value"},
-        {"key": "reading-document-rules", "mark": {"phase": "run"}, "text": "reading a document, and the rules"}
+        {"id": "making-value", "mark": {"phase": "start"}, "text": "making a value"},
+        {"id": "reading-document-rules", "mark": {"phase": "run"}, "text": "reading a document, and the rules"}
       ]
     }
   ],
   "guarantees": [
     {
-      "key": "failure-model",
+      "id": "failure-model",
       "title": "Failure model",
       "body": [
         {
-          "key": "list",
+          "id": "list",
           "kind": "list",
           "items": [
             {
-              "key": "thrown-typeerror-by-constructor-at",
+              "id": "thrown-typeerror-by-constructor-at",
               "text": "Thrown: a `TypeError` by a constructor, at the first break, naming the constructor and the field, as in `Card: the \"text\" field must be of type string. Received undefined`."
             },
             {
-              "key": "returned-problems-document-by-validate",
+              "id": "returned-problems-document-by-validate",
               "text": "Returned: the problems of a document by `validate`, each `keyword` or `rule` with `at` and `message`; an empty list for a valid one. It never throws for a JSON value."
             },
-            {"key": "string-too-long-for-engine", "text": "A string too long for the engine to test against a pattern is read as one that does not match."},
+            {"id": "string-too-long-for-engine", "text": "A string too long for the engine to test against a pattern is read as one that does not match."},
             {
-              "key": "field-set-on-object-prototype",
+              "id": "field-set-on-object-prototype",
               "text": "{gap|A field set on `Object.prototype` is read by the two rules within one element, so a valid Text can be refused.}"
             },
             {
-              "key": "groups-nested-thousands-deep-that",
+              "id": "groups-nested-thousands-deep-that",
               "text": "{gap|Groups nested thousands deep that all share one key cost time and memory by the square of the depth: 14 s at 10,000 deep.}"
             }
           ]
@@ -919,23 +919,23 @@
       ]
     },
     {
-      "key": "extension-points",
+      "id": "extension-points",
       "title": "Extension points",
       "body": [
         {
-          "key": "list",
+          "id": "list",
           "kind": "list",
           "items": [
             {
-              "key": "no-seam-plain-functions-frozen",
+              "id": "no-seam-plain-functions-frozen",
               "text": "No seam: plain functions and frozen values, no class and no hook {tier|call · Experimental} {tier|closed}"
             },
             {
-              "key": "new-kind-element-is-change",
+              "id": "new-kind-element-is-change",
               "text": "A new kind of element is a change to the contract, and to the forms and a constructor here in the same change."
             },
             {
-              "key": "entry-point-s-opening-comment",
+              "id": "entry-point-s-opening-comment",
               "text": "The entry point's opening comment states the tier: Experimental until module 1's first release. No single export carries a tier of its own."
             }
           ]
@@ -943,87 +943,84 @@
       ]
     },
     {
-      "key": "test-sets",
+      "id": "test-sets",
       "title": "Test sets",
       "sub": "31 files · 141 cases",
       "body": [
         {
-          "key": "bars",
+          "id": "bars",
           "kind": "bars",
           "label": "Test files per test set",
           "rows": [
-            {"key": "gating", "name": "gating", "count": 8, "text": "8"},
-            {"key": "component", "name": "component", "count": 13, "text": "13"},
-            {"key": "deterministic", "name": "deterministic", "count": 8, "text": "8"},
-            {"key": "nonfunctional", "name": "nonfunctional", "count": 2, "text": "2"}
+            {"id": "gating", "name": "gating", "count": 8, "text": "8"},
+            {"id": "component", "name": "component", "count": 13, "text": "13"},
+            {"id": "deterministic", "name": "deterministic", "count": 8, "text": "8"},
+            {"id": "nonfunctional", "name": "nonfunctional", "count": 2, "text": "2"}
           ]
         },
         {
-          "key": "under-test-set-elements-one",
+          "id": "under-test-set-elements-one",
           "kind": "text",
           "text": "Under `test/<set>/elements/`, one file per module; run one set with `npm run test:gating`, `test:component`, … Two more gating files hold the entry point and that this folder's code is pure. {gap|No test holds the code in a browser.}"
         }
       ]
     },
     {
-      "key": "compatibility-versioning",
+      "id": "compatibility-versioning",
       "title": "Compatibility & versioning",
       "body": [
         {
-          "key": "list",
+          "id": "list",
           "kind": "list",
           "items": [
-            {"key": "0-1-0-snapshot-with", "text": "`0.1.0-SNAPSHOT`, with the package; private, nothing released."},
+            {"id": "0-1-0-snapshot-with", "text": "`0.1.0-SNAPSHOT`, with the package; private, nothing released."},
             {
-              "key": "writes-reads-board-elements-1",
+              "id": "writes-reads-board-elements-1",
               "text": "Writes and reads `board-elements/1`, Experimental: an incompatible change may still be made under the same major."
             },
             {
-              "key": "checked-gating-tests-hold-names",
+              "id": "checked-gating-tests-hold-names",
               "text": "Checked: the gating tests hold the names, patterns and forms equal to the schema, `validate` to every document the contract is tested with, and the entry point to its list of names."
             },
-            {"key": "stamp-must-name-instant-2026", "text": "A stamp must name an instant: `2026-02-30T14:07:00Z` is refused."}
+            {"id": "stamp-must-name-instant-2026", "text": "A stamp must name an instant: `2026-02-30T14:07:00Z` is refused."}
           ]
         }
       ]
     },
     {
-      "key": "thread-safety",
+      "id": "thread-safety",
       "title": "Thread safety",
       "body": [
         {
-          "key": "list",
+          "id": "list",
           "kind": "list",
           "items": [
-            {
-              "key": "no-state-is-kept-between",
-              "text": "No state is kept between calls: equal arguments give equal results, which the deterministic set holds."
-            },
-            {"key": "every-value-made-every-list", "text": "Every value made, and every list of problems, is frozen at every depth."},
-            {"key": "no-callback-it-never-calls", "text": "No callback: it never calls the caller's code."}
+            {"id": "no-state-is-kept-between", "text": "No state is kept between calls: equal arguments give equal results, which the deterministic set holds."},
+            {"id": "every-value-made-every-list", "text": "Every value made, and every list of problems, is frozen at every depth."},
+            {"id": "no-callback-it-never-calls", "text": "No callback: it never calls the caller's code."}
           ]
         }
       ]
     },
     {
-      "key": "resources-to-close",
+      "id": "resources-to-close",
       "title": "Resources to close",
-      "body": [{"key": "list", "kind": "list", "items": [{"key": "nothing-to-close-it-opens", "text": "Nothing to close: it opens no file, socket or timer."}]}]
+      "body": [{"id": "list", "kind": "list", "items": [{"id": "nothing-to-close-it-opens", "text": "Nothing to close: it opens no file, socket or timer."}]}]
     },
     {
-      "key": "on-your-classpath",
+      "id": "on-your-classpath",
       "title": "On your classpath",
       "body": [
         {
-          "key": "list",
+          "id": "list",
           "kind": "list",
           "items": [
-            {"key": "nothing-no-dependency-at-run", "text": "Nothing: no dependency at run time, and no Node module."},
+            {"id": "nothing-no-dependency-at-run", "text": "Nothing: no dependency at run time, and no Node module."},
             {
-              "key": "one-import-path-spartanlaboratories-dashboards",
+              "id": "one-import-path-spartanlaboratories-dashboards",
               "text": "One import path, `@spartanlaboratories/dashboards`; no other path of the package can be imported."
             },
-            {"key": "who-may-use-it-is", "text": "{gap|Who may use it is not recorded yet: the registry holds no visibility for dashboards-js.}"}
+            {"id": "who-may-use-it-is", "text": "{gap|Who may use it is not recorded yet: the registry holds no visibility for dashboards-js.}"}
           ]
         }
       ]
@@ -1031,16 +1028,16 @@
   ],
   "context": [
     {
-      "key": "roadmap",
+      "id": "roadmap",
       "title": "Roadmap",
       "sub": "1 item · 2026-12-22",
       "body": [
         {
-          "key": "roadmap",
+          "id": "roadmap",
           "kind": "roadmap",
           "rows": [
             {
-              "key": "dashboards-1",
+              "id": "dashboards-1",
               "issue": 1,
               "repo": "SpartanLaboratories/.dashboards",
               "title": "[The contract and dashboards-js: the repository, the contract and module 1 up to its first release](board:1) {small|tracking issue · its units in landing order}",
@@ -1060,34 +1057,34 @@
                   {"name": "Module 1's first release", "state": "todo"}
                 ]
               },
-              "badges": [{"key": "open", "text": "open"}],
+              "badges": [{"id": "open", "text": "open"}],
               "holds": [
                 {
-                  "key": "issues",
+                  "id": "issues",
                   "kind": "issues",
                   "rows": [
                     {
-                      "key": "dashboards-6",
+                      "id": "dashboards-6",
                       "issue": 6,
                       "repo": "SpartanLaboratories/.dashboards",
                       "title": "Elements and the board-kind registry, in JavaScript",
                       "board": true,
                       "note": "its branch is what this board shows",
-                      "badges": [{"key": "open", "text": "open"}]
+                      "badges": [{"id": "open", "text": "open"}]
                     },
                     {
-                      "key": "dashboards-13",
+                      "id": "dashboards-13",
                       "issue": 13,
                       "repo": "SpartanLaboratories/.dashboards",
                       "title": "Module 1's first release",
                       "board": true,
                       "note": "releases these exports as the package's public surface",
-                      "badges": [{"key": "open", "text": "open"}]
+                      "badges": [{"id": "open", "text": "open"}]
                     }
                   ]
                 },
                 {
-                  "key": "two-its-units-are-landed",
+                  "id": "two-its-units-are-landed",
                   "kind": "text",
                   "text": "Two of its units are landed: the package this code stands in ([#4](issue:4)) and the contract it is held to ([#5](issue:5)). The six others build on this system: the preview draws what it builds ([#7](issue:7)), the kinds of board make their elements with it ([#8](issue:8), [#9](issue:9), [#10](issue:10), [#11](issue:11)), and the tooling writes and checks its documents ([#12](issue:12)).",
                   "role": "more"
@@ -1099,12 +1096,12 @@
       ]
     },
     {
-      "key": "unscheduled-issues",
+      "id": "unscheduled-issues",
       "title": "Unscheduled issues",
       "sub": "0 open · 2026-12-22",
       "body": [
         {
-          "key": "none-every-open-issue-repository",
+          "id": "none-every-open-issue-repository",
           "kind": "text",
           "text": "None: every open issue of the repository belongs to one of its three tracking issues.",
           "role": "remark"
@@ -1112,33 +1109,30 @@
       ]
     },
     {
-      "key": "plans-documents",
+      "id": "plans-documents",
       "title": "Plans and documents",
       "body": [
         {
-          "key": "documents",
+          "id": "documents",
           "kind": "documents",
           "items": [
             {
-              "key": "1-design-repository-s-systems",
+              "id": "1-design-repository-s-systems",
               "text": "[#1 design](file:docs/plans/1-contract-and-dashboards-js/architecture.md) — the repository's systems design: this system is in its §6.2, its extension and stability in §9"
             },
             {
-              "key": "6-plan-as-built-consequences",
+              "id": "6-plan-as-built-consequences",
               "text": "[#6 plan](file:docs/plans/1-contract-and-dashboards-js/6-js-elements/plan.md) · [as built](file:docs/plans/1-contract-and-dashboards-js/6-js-elements/final-implementation.md) · [consequences](file:docs/plans/1-contract-and-dashboards-js/6-js-elements/consequences.md) — the change file by file, what it built and measured, the known gaps and the follow-ups"
             },
             {
-              "key": "contract-s-readme-form-it",
+              "id": "contract-s-readme-form-it",
               "text": "[The contract's README](file:contract/README.md) — the form it writes, the rules beyond the schema and the rule for versions"
             },
+            {"id": "readme-example-value-built-document", "text": "[README](file:README.md) — an example of a value built, a document checked and a kind added"},
+            {"id": "workspace-dsl-c4-model-beside", "text": "`workspace.dsl` — the C4 model beside this board; the C4 tab is rendered from it"},
+            {"id": "issue-board-that-shaped-system", "text": "Issue board that shaped the system: [#6](issue:6)"},
             {
-              "key": "readme-example-value-built-document",
-              "text": "[README](file:README.md) — an example of a value built, a document checked and a kind added"
-            },
-            {"key": "workspace-dsl-c4-model-beside", "text": "`workspace.dsl` — the C4 model beside this board; the C4 tab is rendered from it"},
-            {"key": "issue-board-that-shaped-system", "text": "Issue board that shaped the system: [#6](issue:6)"},
-            {
-              "key": "repository-work-board-every-planning",
+              "id": "repository-work-board-every-planning",
               "text": "[Repository work board](work-board:) — every planning and development run in the repository"
             }
           ]

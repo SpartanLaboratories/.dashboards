@@ -1,33 +1,33 @@
 {
-  "schema": "state-board/1",
+  "schema": "state-board/2",
   "kind": "system",
-  "key": "dashboards-js-board-kinds",
+  "slug": "dashboards-js-board-kinds",
   "header": {
     "trail": "[.dashboards](at:docs/dashboards) › dashboards-js › dashboards-js-board-kinds",
     "name": "dashboards-js-board-kinds",
     "function": "The registry a kind of board is added to, so that code finds the kind that reads a data document without naming any. A registry is a frozen plain value: `addBoardKind` returns a new one that holds one kind more, and two lookups find a kind by its id or by the schema a document names. A kind's own code, `makeTree`, returns a tree or the problems that kept it from one, built with `success` and `failure`. The registry the package ships holds no kind yet. It is part of the private package dashboards-js; nothing is released yet.",
     "chips": [
       {"from": "version"},
-      {"key": "platform", "label": "platform", "value": "**JavaScript · Node 22.12.0 or later**"},
-      {"key": "part", "label": "part of", "value": "**dashboards-js**"},
-      {"key": "visibility", "label": "visibility", "value": "**? not set**"},
+      {"id": "platform", "label": "platform", "value": "**JavaScript · Node 22.12.0 or later**"},
+      {"id": "part", "label": "part of", "value": "**dashboards-js**"},
+      {"id": "visibility", "label": "visibility", "value": "**? not set**"},
       {"from": "asis"},
       {"from": "written"},
       {"from": "model"}
     ]
   },
   "figures": [
-    {"key": "source", "label": "Source", "value": "5 files", "note": "275 lines · src/kinds/"},
-    {"key": "exports", "label": "Exports", "value": "7 values", "note": "5 functions, 2 registries · 4 types"},
-    {"key": "threads", "label": "Threads", "value": "0 of its own", "note": "every call runs on the caller's thread"},
-    {"key": "kinds-shipped", "label": "Kinds shipped", "value": "0 of 3 ids", "note": "plan-board, work-board, org-work-board"},
-    {"key": "tests", "label": "Tests", "value": "9 files", "note": "28 cases across 3 test sets"},
-    {"key": "open-issues", "label": "Open issues", "value": "6", "note": "none a bug"}
+    {"id": "source", "label": "Source", "value": "5 files", "note": "275 lines · src/kinds/"},
+    {"id": "exports", "label": "Exports", "value": "7 values", "note": "5 functions, 2 registries · 4 types"},
+    {"id": "threads", "label": "Threads", "value": "0 of its own", "note": "every call runs on the caller's thread"},
+    {"id": "kinds-shipped", "label": "Kinds shipped", "value": "0 of 3 ids", "note": "plan-board, work-board, org-work-board"},
+    {"id": "tests", "label": "Tests", "value": "9 files", "note": "28 cases across 3 test sets"},
+    {"id": "open-issues", "label": "Open issues", "value": "6", "note": "none a bug"}
   ],
   "sides": {"server": "the registry", "client": "a kind's outcome", "wire": "shared by both", "consumer": "the caller's code", "external": "another system"},
   "tabs": [
     {
-      "key": "structure",
+      "id": "structure",
       "label": "Structure",
       "title": "Component map",
       "lede": "Nesting is ownership. Click a box for its role, files and threads, and its place in the C4 model.",
@@ -35,13 +35,13 @@
       "map": {
         "h": 430,
         "lanes": [
-          {"key": "registry", "text": "THE REGISTRY", "at": {"x": 40, "y": 44}, "align": "start"},
-          {"key": "kind-s-outcome", "text": "A KIND'S OUTCOME", "at": {"x": 520, "y": 44}, "align": "start"},
-          {"key": "shared-by-both", "text": "SHARED BY BOTH", "at": {"x": 40, "y": 304}, "align": "start"}
+          {"id": "registry", "text": "THE REGISTRY", "at": {"x": 40, "y": 44}, "align": "start"},
+          {"id": "kind-s-outcome", "text": "A KIND'S OUTCOME", "at": {"x": 520, "y": 44}, "align": "start"},
+          {"id": "shared-by-both", "text": "SHARED BY BOTH", "at": {"x": 40, "y": 304}, "align": "start"}
         ],
         "notes": [
           {
-            "key": "words-every-refusal-check-problem",
+            "id": "words-every-refusal-check-problem",
             "at": {"x": 40, "y": 404},
             "lines": ["The words of every refusal and the check of a problem's place come from Elements, the package's other built system."]
           }
@@ -220,15 +220,15 @@
         ]
       },
       "legend": [
-        {"key": "public-registry", "mark": {"side": "server", "visibility": "public"}, "text": "public · the registry"},
-        {"key": "public-kind-s-outcome", "mark": {"side": "client", "visibility": "public"}, "text": "public · a kind's outcome"},
-        {"key": "internal-kind-s-outcome", "mark": {"side": "client", "visibility": "internal"}, "text": "internal · a kind's outcome"},
-        {"key": "public-shared-by-both", "mark": {"side": "wire", "visibility": "public"}, "text": "public · shared by both"},
-        {"key": "internal-shared-by-both", "mark": {"side": "wire", "visibility": "internal"}, "text": "internal · shared by both"}
+        {"id": "public-registry", "mark": {"side": "server", "visibility": "public"}, "text": "public · the registry"},
+        {"id": "public-kind-s-outcome", "mark": {"side": "client", "visibility": "public"}, "text": "public · a kind's outcome"},
+        {"id": "internal-kind-s-outcome", "mark": {"side": "client", "visibility": "internal"}, "text": "internal · a kind's outcome"},
+        {"id": "public-shared-by-both", "mark": {"side": "wire", "visibility": "public"}, "text": "public · shared by both"},
+        {"id": "internal-shared-by-both", "mark": {"side": "wire", "visibility": "internal"}, "text": "internal · shared by both"}
       ]
     },
     {
-      "key": "c4",
+      "id": "c4",
       "label": "C4 model",
       "lede": "Nothing here is drawn by hand. Step down the ladder to zoom in; hover an element to see what it touches.",
       "elements": {
@@ -245,16 +245,16 @@
       }
     },
     {
-      "key": "threads",
+      "id": "threads",
       "label": "Threads",
       "title": "Thread inventory",
       "lede": "The system starts no thread. Click the row for what runs there.",
       "groups": [
-        {"key": "where-its-code-runs", "title": "Where its code runs", "threads": ["the caller's thread"]},
+        {"id": "where-its-code-runs", "title": "Where its code runs", "threads": ["the caller's thread"]},
         {
-          "key": "threads-its-own",
+          "id": "threads-its-own",
           "title": "Threads of its own",
-          "body": [{"key": "none-no-worker-no-timer", "kind": "text", "text": "None: no worker, no timer, no promise."}]
+          "body": [{"id": "none-no-worker-no-timer", "kind": "text", "text": "None: no worker, no timer, no promise."}]
         }
       ],
       "threads": [
@@ -273,53 +273,50 @@
       ],
       "after": [
         {
-          "key": "what-runs-there",
+          "id": "what-runs-there",
           "title": "What runs there",
           "lede": "Every call is synchronous and does no I/O.",
           "body": [
             {
-              "key": "table",
+              "id": "table",
               "kind": "table",
               "use": "matrix",
               "wide": true,
-              "columns": [{"key": "work", "text": "Work"}, {"key": "caller-s-thread", "text": "The caller's thread"}],
+              "columns": [{"id": "work", "text": "Work"}, {"id": "caller-s-thread", "text": "The caller's thread"}],
               "rows": [
                 {
-                  "key": "addboardkind-checks-registry-kind-copy",
+                  "id": "addboardkind-checks-registry-kind-copy",
                   "cells": ["`addBoardKind`: the checks of the registry and the kind, the copy and the freeze", "{dot}"]
                 },
-                {
-                  "key": "boardkindbyid-boardkindofdocument-one-pass-over",
-                  "cells": ["`boardKindById`, `boardKindOfDocument`: one pass over the kinds", "{dot}"]
-                },
-                {"key": "success-failure-checks-problems-copy", "cells": ["`success`, `failure`: the checks of the problems, the copy and the freeze", "{dot}"]}
+                {"id": "boardkindbyid-boardkindofdocument-one-pass-over", "cells": ["`boardKindById`, `boardKindOfDocument`: one pass over the kinds", "{dot}"]},
+                {"id": "success-failure-checks-problems-copy", "cells": ["`success`, `failure`: the checks of the problems, the copy and the freeze", "{dot}"]}
               ]
             }
           ]
         }
       ],
       "legend": [
-        {"key": "every-part-system", "mark": {"thread": "wire"}, "text": "every part of the system"},
-        {"key": "runs-where-caller-calls", "mark": {"start": "eager", "word": "the caller's"}, "text": "runs where the caller calls"},
-        {"key": "does-work-table-below", "mark": {"shape": "dot"}, "text": "does the work (table below)"}
+        {"id": "every-part-system", "mark": {"thread": "wire"}, "text": "every part of the system"},
+        {"id": "runs-where-caller-calls", "mark": {"start": "eager", "word": "the caller's"}, "text": "runs where the caller calls"},
+        {"id": "does-work-table-below", "mark": {"shape": "dot"}, "text": "does the work (table below)"}
       ]
     },
     {
-      "key": "datagrams",
+      "id": "datagrams",
       "label": "Decision path",
       "title": "Is the kind added, and which kind is found?",
       "lede": "Pick a call: `addBoardKind`, which throws for a wrong kind, or a lookup, which returns `undefined`.",
       "alt": "Decision path",
       "flows": [
         {
-          "key": "add",
+          "id": "add",
           "label": "addBoardKind",
           "kicker": "A KIND TO ADD",
           "runsOn": "the caller's thread",
           "foot": "addBoardKind, in the order it asks · runs on the caller's thread",
           "controls": [
             {
-              "key": "kind",
+              "id": "kind",
               "label": "Kind",
               "def": "ok",
               "options": [
@@ -369,56 +366,56 @@
           ],
           "paths": [
             {
-              "key": "ok",
+              "id": "ok",
               "when": {"kind": "ok"},
               "path": ["IN", "REG", "KIND", "ID", "SCH", "MAKE", "NEW"],
               "outcome": "A new registry holds the kind after the others; the registry handed in is as it was.",
               "irrelevant": []
             },
             {
-              "key": "reg",
+              "id": "reg",
               "when": {"kind": "reg"},
               "path": ["IN", "REG", "THROW"],
               "outcome": "Thrown, a defect of the wiring: the \"registry.kinds\" field must be of type array. Received null.",
               "irrelevant": []
             },
             {
-              "key": "extra",
+              "id": "extra",
               "when": {"kind": "extra"},
               "path": ["IN", "REG", "KIND", "THROW"],
               "outcome": "Thrown, a defect of the wiring: the \"name\" field is not a field of a board kind.",
               "irrelevant": []
             },
             {
-              "key": "id",
+              "id": "id",
               "when": {"kind": "id"},
               "path": ["IN", "REG", "KIND", "ID", "THROW"],
               "outcome": "Thrown, a defect of the wiring: the \"id\" field must be one of \"plan-board\", \"work-board\" or \"org-work-board\". Received \"zed\".",
               "irrelevant": []
             },
             {
-              "key": "held",
+              "id": "held",
               "when": {"kind": "held"},
               "path": ["IN", "REG", "KIND", "ID", "THROW"],
               "outcome": "Thrown, a defect of the wiring: the \"id\" field must be an id no kind of the registry has. Received \"plan-board\".",
               "irrelevant": []
             },
             {
-              "key": "name",
+              "id": "name",
               "when": {"kind": "name"},
               "path": ["IN", "REG", "KIND", "ID", "SCH", "THROW"],
               "outcome": "Thrown, a defect of the wiring: the \"schemas[0]\" field must be a schema name, <name>/<major>. Received \"Plan\".",
               "irrelevant": []
             },
             {
-              "key": "taken",
+              "id": "taken",
               "when": {"kind": "taken"},
               "path": ["IN", "REG", "KIND", "ID", "SCH", "THROW"],
               "outcome": "Thrown, a defect of the wiring: the \"schemas[0]\" field must be a schema name no other kind of the registry names. Received \"plan/1\".",
               "irrelevant": []
             },
             {
-              "key": "make",
+              "id": "make",
               "when": {"kind": "make"},
               "path": ["IN", "REG", "KIND", "ID", "SCH", "MAKE", "THROW"],
               "outcome": "Thrown, a defect of the wiring: the \"makeTree\" field must be of type function. Received type number (1).",
@@ -427,19 +424,19 @@
           ]
         },
         {
-          "key": "find",
+          "id": "find",
           "label": "boardKindOfDocument",
           "kicker": "A DATA DOCUMENT",
           "runsOn": "the caller's thread",
           "foot": "boardKindOfDocument, for any value · runs on the caller's thread",
           "controls": [
             {
-              "key": "doc",
+              "id": "doc",
               "label": "Document",
               "def": "ok",
               "options": [["ok", "a schema a kind reads"], ["major", "another major of it"], ["none", "no schema"], ["list", "a list"]]
             },
-            {"key": "reg", "label": "Registry", "def": "own", "options": [["own", "one with the kind added"], ["ship", "the shipped one"]]}
+            {"id": "reg", "label": "Registry", "def": "own", "options": [["own", "one with the kind added"], ["ship", "the shipped one"]]}
           ],
           "names": {
             "ok": "a document of a schema a kind reads",
@@ -468,35 +465,35 @@
           ],
           "paths": [
             {
-              "key": "ok-own",
+              "id": "ok-own",
               "when": {"doc": "ok", "reg": "own"},
               "path": ["IN", "OBJ", "SCH", "HAS", "KIND"],
               "outcome": "The kind whose schemas list the name; no other kind of the registry can list it too.",
               "irrelevant": []
             },
             {
-              "key": "ok-major-ship",
+              "id": "ok-major-ship",
               "when": {"doc": ["ok", "major"], "reg": "ship"},
               "path": ["IN", "OBJ", "SCH", "HAS", "NONE"],
               "outcome": "No kind: the shipped registry holds none yet.",
               "irrelevant": ["doc"]
             },
             {
-              "key": "major-own",
+              "id": "major-own",
               "when": {"doc": "major", "reg": "own"},
               "path": ["IN", "OBJ", "SCH", "HAS", "NONE"],
               "outcome": "No kind: a name is matched whole, its major with it.",
               "irrelevant": []
             },
             {
-              "key": "none",
+              "id": "none",
               "when": {"doc": "none"},
               "path": ["IN", "OBJ", "SCH", "NONE"],
               "outcome": "No kind: the document names no schema. Nothing is thrown.",
               "irrelevant": ["reg"]
             },
             {
-              "key": "list",
+              "id": "list",
               "when": {"doc": "list"},
               "path": ["IN", "OBJ", "NONE"],
               "outcome": "No kind: the value is no object. Nothing is thrown.",
@@ -507,7 +504,7 @@
       ]
     },
     {
-      "key": "reliable",
+      "id": "reliable",
       "label": "Sequence",
       "title": "A kind added, found and run",
       "lede": "As built, with a kind the caller wrote: step through it, or click any message.",
@@ -515,22 +512,22 @@
       "sequence": {
         "kicker": "A KIND ADDED, FOUND AND RUN",
         "lifelines": [
-          {"key": "caller", "n": "caller", "side": "consumer"},
-          {"key": "addboardkind", "n": "addBoardKind", "side": "server"},
-          {"key": "boardkindof", "n": "boardKindOf…", "side": "server"},
-          {"key": "kind-s-code", "n": "the kind's code", "side": "consumer"},
-          {"key": "success-failure", "n": "success, failure", "side": "client"}
+          {"id": "caller", "n": "caller", "side": "consumer"},
+          {"id": "addboardkind", "n": "addBoardKind", "side": "server"},
+          {"id": "boardkindof", "n": "boardKindOf…", "side": "server"},
+          {"id": "kind-s-code", "n": "the kind's code", "side": "consumer"},
+          {"id": "success-failure", "n": "success, failure", "side": "client"}
         ],
         "steps": [
           {
-            "key": "addboardkind-registry-kind",
+            "id": "addboardkind-registry-kind",
             "from": "caller",
             "to": "addboardkind",
             "label": "addBoardKind(registry, kind)",
             "n": "The kind's id, the schema names it reads and its makeTree."
           },
           {
-            "key": "new-registry",
+            "id": "new-registry",
             "from": "addboardkind",
             "to": "caller",
             "label": "a new registry",
@@ -538,14 +535,14 @@
             "n": "Frozen, with the kind last. A wrong kind throws a TypeError here, when the program is put together."
           },
           {
-            "key": "boardkindofdocument-registry-document",
+            "id": "boardkindofdocument-registry-document",
             "from": "caller",
             "to": "boardkindof",
             "label": "boardKindOfDocument(registry, document)",
             "n": "The first data document of a board, the one that names it."
           },
           {
-            "key": "kind-or-undefined",
+            "id": "kind-or-undefined",
             "from": "boardkindof",
             "to": "caller",
             "label": "the kind, or undefined",
@@ -553,22 +550,22 @@
             "n": "undefined is an answer: this registry reads no document of that schema."
           },
           {
-            "key": "kind-maketree-documents",
+            "id": "kind-maketree-documents",
             "from": "caller",
             "to": "kind-s-code",
             "label": "kind.makeTree(documents)",
             "n": "The caller runs the kind's code; the registry never does."
           },
           {
-            "key": "success-tree-or-failure-problems",
+            "id": "success-tree-or-failure-problems",
             "from": "kind-s-code",
             "to": "success-failure",
             "label": "success(tree) or failure(problems)",
             "n": "The code turns the data into a tree with Elements' constructors, or gathers what is wrong with ruleProblem."
           },
-          {"key": "outcome", "from": "success-failure", "to": "kind-s-code", "label": "an outcome", "ret": true, "n": "Frozen, in one of its two forms."},
+          {"id": "outcome", "from": "success-failure", "to": "kind-s-code", "label": "an outcome", "ret": true, "n": "Frozen, in one of its two forms."},
           {
-            "key": "outcome-2",
+            "id": "outcome-2",
             "from": "kind-s-code",
             "to": "caller",
             "label": "the outcome",
@@ -577,97 +574,97 @@
           }
         ],
         "phases": [
-          {"key": "add", "label": "ADD", "from": "addboardkind-registry-kind", "to": "new-registry"},
-          {"key": "find", "label": "FIND", "from": "boardkindofdocument-registry-document", "to": "kind-or-undefined"},
-          {"key": "run", "label": "RUN", "from": "kind-maketree-documents", "to": "outcome-2"}
+          {"id": "add", "label": "ADD", "from": "addboardkind-registry-kind", "to": "new-registry"},
+          {"id": "find", "label": "FIND", "from": "boardkindofdocument-registry-document", "to": "kind-or-undefined"},
+          {"id": "run", "label": "RUN", "from": "kind-maketree-documents", "to": "outcome-2"}
         ]
       }
     },
     {
-      "key": "lifecycles",
+      "id": "lifecycles",
       "label": "Lifecycles",
       "title": "How a registry grows, and what a kind's code returns",
       "lede": "Nothing here starts or stops: a registry never changes, and adding a kind makes another.",
       "cards": [
         {
-          "key": "adding-kind",
+          "id": "adding-kind",
           "title": "Adding a kind",
           "sub": "addBoardKind, in order",
           "phase": "start",
           "body": [
             {
-              "key": "steps",
+              "id": "steps",
               "kind": "steps",
               "items": [
-                {"key": "registry-is-plain-object-with", "text": "the registry is a plain object with a list of kinds"},
-                {"key": "kind-is-plain-object-id", "text": "the kind is a plain object of `id`, `schemas` and `makeTree` alone"},
-                {"key": "its-id-is-one-three", "text": "its id is one of the three, and new to the registry"},
-                {"key": "its-schemas-are-one-or", "text": "its schemas are one or more, each a schema name, each once, none another kind's"},
-                {"key": "its-maketree-is-function", "text": "its `makeTree` is a function"},
-                {"key": "new-registry-frozen-first-s", "text": "a new registry, frozen: the first's kinds, then a frozen copy of this one"}
+                {"id": "registry-is-plain-object-with", "text": "the registry is a plain object with a list of kinds"},
+                {"id": "kind-is-plain-object-id", "text": "the kind is a plain object of `id`, `schemas` and `makeTree` alone"},
+                {"id": "its-id-is-one-three", "text": "its id is one of the three, and new to the registry"},
+                {"id": "its-schemas-are-one-or", "text": "its schemas are one or more, each a schema name, each once, none another kind's"},
+                {"id": "its-maketree-is-function", "text": "its `makeTree` is a function"},
+                {"id": "new-registry-frozen-first-s", "text": "a new registry, frozen: the first's kinds, then a frozen copy of this one"}
               ]
             },
             {
-              "key": "first-break-throws-registry-handed",
+              "id": "first-break-throws-registry-handed",
               "kind": "note",
               "text": "**The first break throws,** and the registry handed in stays as it was either way."
             }
           ]
         },
         {
-          "key": "kind-board",
+          "id": "kind-board",
           "title": "A kind of board",
           "sub": "the three fields it has",
           "phase": "start",
           "body": [
             {
-              "key": "table",
+              "id": "table",
               "kind": "table",
               "use": "facts",
-              "columns": [{"key": "field", "text": "Field"}, {"key": "what-it-holds", "text": "What it holds"}],
+              "columns": [{"id": "field", "text": "Field"}, {"id": "what-it-holds", "text": "What it holds"}],
               "rows": [
-                {"key": "id", "cells": ["`id`", "`\"plan-board\"`, `\"work-board\"` or `\"org-work-board\"`"]},
-                {"key": "schemas", "cells": ["`schemas`", "the exact names of the data documents it reads, each `<name>/<major>`"]},
-                {"key": "maketree", "cells": ["`makeTree`", "its code: the board's data documents in, in the order the index lists them; an outcome out"]}
+                {"id": "id", "cells": ["`id`", "`\"plan-board\"`, `\"work-board\"` or `\"org-work-board\"`"]},
+                {"id": "schemas", "cells": ["`schemas`", "the exact names of the data documents it reads, each `<name>/<major>`"]},
+                {"id": "maketree", "cells": ["`makeTree`", "its code: the board's data documents in, in the order the index lists them; an outcome out"]}
               ]
             }
           ]
         },
         {
-          "key": "outcome",
+          "id": "outcome",
           "title": "An outcome",
           "sub": "two forms, told apart by success alone",
           "phase": "run",
           "body": [
             {
-              "key": "table",
+              "id": "table",
               "kind": "table",
               "use": "facts",
-              "columns": [{"key": "built-by", "text": "Built by"}, {"key": "form", "text": "Form"}],
+              "columns": [{"id": "built-by", "text": "Built by"}, {"id": "form", "text": "Form"}],
               "rows": [
-                {"key": "success-value", "cells": ["`success(value)`", "`{ success: true, value }`, the value as it was given"]},
-                {"key": "failure-problems", "cells": ["`failure(problems)`", "`{ success: false, problems }`, a frozen copy of one problem or more"]}
+                {"id": "success-value", "cells": ["`success(value)`", "`{ success: true, value }`, the value as it was given"]},
+                {"id": "failure-problems", "cells": ["`failure(problems)`", "`{ success: false, problems }`, a frozen copy of one problem or more"]}
               ]
             }
           ]
         },
         {
-          "key": "rules",
+          "id": "rules",
           "title": "Rules",
           "phase": "run",
           "body": [
             {
-              "key": "kind-s-code-is-pure",
+              "id": "kind-s-code-is-pure",
               "kind": "note",
               "text": "**A kind's code is pure and never throws** for any JSON values, an empty list or a list shorter than it reads among them. This is asked of a kind and not checked: the registry never calls `makeTree`."
             },
             {
-              "key": "schema-name-belongs-to-one",
+              "id": "schema-name-belongs-to-one",
               "kind": "note",
               "text": "**A schema name belongs to one kind,** and an id to one kind, so a document has one kind at most."
             },
             {
-              "key": "ids-equal-contract-s-gating",
+              "id": "ids-equal-contract-s-gating",
               "kind": "note",
               "text": "**The ids equal the contract's.** A gating test holds the list equal to the one in `board-elements/1` and in `board-index/1`."
             }
@@ -675,28 +672,28 @@
         }
       ],
       "legend": [
-        {"key": "registry", "mark": {"phase": "start"}, "text": "the registry"},
-        {"key": "kind-s-outcome-rules", "mark": {"phase": "run"}, "text": "a kind's outcome, and the rules"}
+        {"id": "registry", "mark": {"phase": "start"}, "text": "the registry"},
+        {"id": "kind-s-outcome-rules", "mark": {"phase": "run"}, "text": "a kind's outcome, and the rules"}
       ]
     }
   ],
   "guarantees": [
     {
-      "key": "failure-model",
+      "id": "failure-model",
       "title": "Failure model",
       "body": [
         {
-          "key": "list",
+          "id": "list",
           "kind": "list",
           "items": [
             {
-              "key": "thrown-typeerror-by-addboardkind-failure",
+              "id": "thrown-typeerror-by-addboardkind-failure",
               "text": "Thrown: a `TypeError` by `addBoardKind` and `failure`, naming the field, as in `addBoardKind: the \"id\" field must be an id no kind of the registry has. Received \"plan-board\"`."
             },
-            {"key": "returned-undefined-by-lookup-that", "text": "Returned: `undefined` by a lookup that finds no kind, for any document at all."},
-            {"key": "returned-kind-s-wrong-data", "text": "Returned: a kind's wrong data, as the problems of a failure."},
+            {"id": "returned-undefined-by-lookup-that", "text": "Returned: `undefined` by a lookup that finds no kind, for any document at all."},
+            {"id": "returned-kind-s-wrong-data", "text": "Returned: a kind's wrong data, as the problems of a failure."},
             {
-              "key": "lookup-does-not-check-registry",
+              "id": "lookup-does-not-check-registry",
               "text": "{gap|A lookup does not check the registry it is given: one that is no registry ends in the engine's own error.}"
             }
           ]
@@ -704,24 +701,24 @@
       ]
     },
     {
-      "key": "extension-points",
+      "id": "extension-points",
       "title": "Extension points",
       "body": [
         {
-          "key": "list",
+          "id": "list",
           "kind": "list",
           "items": [
             {
-              "key": "addboardkind-add-kind-board-written",
+              "id": "addboardkind-add-kind-board-written",
               "text": "`addBoardKind` — add a kind of board, written outside the package or in it {tier|hook · Experimental} {tier|open}"
             },
             {
-              "key": "success-failure-ruleproblem-what-kind",
+              "id": "success-failure-ruleproblem-what-kind",
               "text": "`success`, `failure`, `ruleProblem` — what a kind's code returns {tier|call · Experimental}"
             },
-            {"key": "entry-point-s-opening-comment", "text": "The entry point's opening comment states the tier. No single export carries a tier of its own."},
+            {"id": "entry-point-s-opening-comment", "text": "The entry point's opening comment states the tier. No single export carries a tier of its own."},
             {
-              "key": "ids-are-contract-s-three",
+              "id": "ids-are-contract-s-three",
               "text": "{gap|The ids are the contract's three, so a kind of a fourth sort needs a change to the contract first.}"
             }
           ]
@@ -729,42 +726,39 @@
       ]
     },
     {
-      "key": "test-sets",
+      "id": "test-sets",
       "title": "Test sets",
       "sub": "9 files · 28 cases",
       "body": [
         {
-          "key": "bars",
+          "id": "bars",
           "kind": "bars",
           "label": "Test files per test set",
           "rows": [
-            {"key": "gating", "name": "gating", "count": 4, "text": "4"},
-            {"key": "component", "name": "component", "count": 3, "text": "3"},
-            {"key": "deterministic", "name": "deterministic", "count": 2, "text": "2"}
+            {"id": "gating", "name": "gating", "count": 4, "text": "4"},
+            {"id": "component", "name": "component", "count": 3, "text": "3"},
+            {"id": "deterministic", "name": "deterministic", "count": 2, "text": "2"}
           ]
         },
         {
-          "key": "under-test-set-kinds-run",
+          "id": "under-test-set-kinds-run",
           "kind": "text",
           "text": "Under `test/<set>/kinds/`; run one set with `npm run test:gating`, `test:component`, … {gap|The kinds they add are the tests' own: no shipped kind exists to test yet.}"
         }
       ]
     },
     {
-      "key": "compatibility-versioning",
+      "id": "compatibility-versioning",
       "title": "Compatibility & versioning",
       "body": [
         {
-          "key": "list",
+          "id": "list",
           "kind": "list",
           "items": [
-            {"key": "0-1-0-snapshot-with", "text": "`0.1.0-SNAPSHOT`, with the package; private, nothing released."},
+            {"id": "0-1-0-snapshot-with", "text": "`0.1.0-SNAPSHOT`, with the package; private, nothing released."},
+            {"id": "kind-reads-exactly-schema-names", "text": "A kind reads exactly the schema names it lists: a data document of another major finds no kind."},
             {
-              "key": "kind-reads-exactly-schema-names",
-              "text": "A kind reads exactly the schema names it lists: a data document of another major finds no kind."
-            },
-            {
-              "key": "checked-gating-tests-hold-ids",
+              "id": "checked-gating-tests-hold-ids",
               "text": "Checked: the gating tests hold the ids equal to both schemas' and the entry point to its list of names."
             }
           ]
@@ -772,45 +766,42 @@
       ]
     },
     {
-      "key": "thread-safety",
+      "id": "thread-safety",
       "title": "Thread safety",
       "body": [
         {
-          "key": "list",
+          "id": "list",
           "kind": "list",
           "items": [
+            {"id": "no-state-is-kept-between", "text": "No state is kept between calls, and no registry is shared but the two frozen ones the package exports."},
             {
-              "key": "no-state-is-kept-between",
-              "text": "No state is kept between calls, and no registry is shared but the two frozen ones the package exports."
-            },
-            {
-              "key": "every-registry-kind-outcome-is",
+              "id": "every-registry-kind-outcome-is",
               "text": "Every registry, kind and outcome is frozen. A success holds its value as given, and freezes nothing inside it."
             },
-            {"key": "it-never-calls-kind-s", "text": "It never calls a kind's `makeTree`; the code that looked the kind up does."}
+            {"id": "it-never-calls-kind-s", "text": "It never calls a kind's `makeTree`; the code that looked the kind up does."}
           ]
         }
       ]
     },
     {
-      "key": "resources-to-close",
+      "id": "resources-to-close",
       "title": "Resources to close",
-      "body": [{"key": "list", "kind": "list", "items": [{"key": "nothing-to-close-it-opens", "text": "Nothing to close: it opens no file, socket or timer."}]}]
+      "body": [{"id": "list", "kind": "list", "items": [{"id": "nothing-to-close-it-opens", "text": "Nothing to close: it opens no file, socket or timer."}]}]
     },
     {
-      "key": "on-your-classpath",
+      "id": "on-your-classpath",
       "title": "On your classpath",
       "body": [
         {
-          "key": "list",
+          "id": "list",
           "kind": "list",
           "items": [
-            {"key": "nothing-no-dependency-at-run", "text": "Nothing: no dependency at run time, and no Node module."},
+            {"id": "nothing-no-dependency-at-run", "text": "Nothing: no dependency at run time, and no Node module."},
             {
-              "key": "one-import-path-spartanlaboratories-dashboards",
+              "id": "one-import-path-spartanlaboratories-dashboards",
               "text": "One import path, `@spartanlaboratories/dashboards`; no other path of the package can be imported."
             },
-            {"key": "who-may-use-it-is", "text": "{gap|Who may use it is not recorded yet: the registry of systems holds no visibility for dashboards-js.}"}
+            {"id": "who-may-use-it-is", "text": "{gap|Who may use it is not recorded yet: the registry of systems holds no visibility for dashboards-js.}"}
           ]
         }
       ]
@@ -818,16 +809,16 @@
   ],
   "context": [
     {
-      "key": "roadmap",
+      "id": "roadmap",
       "title": "Roadmap",
       "sub": "1 item · 2026-12-22",
       "body": [
         {
-          "key": "roadmap",
+          "id": "roadmap",
           "kind": "roadmap",
           "rows": [
             {
-              "key": "dashboards-1",
+              "id": "dashboards-1",
               "issue": 1,
               "repo": "SpartanLaboratories/.dashboards",
               "title": "[The contract and dashboards-js: the repository, the contract and module 1 up to its first release](board:1) {small|tracking issue · its units in landing order}",
@@ -847,61 +838,61 @@
                   {"name": "Module 1's first release", "state": "todo"}
                 ]
               },
-              "badges": [{"key": "open", "text": "open"}],
+              "badges": [{"id": "open", "text": "open"}],
               "holds": [
                 {
-                  "key": "issues",
+                  "id": "issues",
                   "kind": "issues",
                   "rows": [
                     {
-                      "key": "dashboards-6",
+                      "id": "dashboards-6",
                       "issue": 6,
                       "repo": "SpartanLaboratories/.dashboards",
                       "title": "Elements and the board-kind registry, in JavaScript",
                       "board": true,
                       "note": "its branch is what this board shows",
-                      "badges": [{"key": "open", "text": "open"}]
+                      "badges": [{"id": "open", "text": "open"}]
                     },
                     {
-                      "key": "dashboards-8",
+                      "id": "dashboards-8",
                       "issue": 8,
                       "repo": "SpartanLaboratories/.dashboards",
                       "title": "The repository work board's JavaScript definition",
                       "board": true,
                       "note": "adds the first shipped kind, work-board",
-                      "badges": [{"key": "open", "text": "open"}]
+                      "badges": [{"id": "open", "text": "open"}]
                     },
                     {
-                      "key": "dashboards-9",
+                      "id": "dashboards-9",
                       "issue": 9,
                       "repo": "SpartanLaboratories/.dashboards",
                       "title": "The org work board's JavaScript definition",
                       "board": true,
                       "note": "adds org-work-board",
-                      "badges": [{"key": "open", "text": "open"}]
+                      "badges": [{"id": "open", "text": "open"}]
                     },
                     {
-                      "key": "dashboards-10",
+                      "id": "dashboards-10",
                       "issue": 10,
                       "repo": "SpartanLaboratories/.dashboards",
                       "title": "The issue and tracking boards in JavaScript: the board itself",
                       "board": true,
                       "note": "adds plan-board",
-                      "badges": [{"key": "open", "text": "open"}]
+                      "badges": [{"id": "open", "text": "open"}]
                     },
                     {
-                      "key": "dashboards-13",
+                      "id": "dashboards-13",
                       "issue": 13,
                       "repo": "SpartanLaboratories/.dashboards",
                       "title": "Module 1's first release",
                       "board": true,
                       "note": "releases these exports as the package's public surface",
-                      "badges": [{"key": "open", "text": "open"}]
+                      "badges": [{"id": "open", "text": "open"}]
                     }
                   ]
                 },
                 {
-                  "key": "two-its-units-are-landed",
+                  "id": "two-its-units-are-landed",
                   "kind": "text",
                   "text": "Two of its units are landed: the package this code stands in ([#4](issue:4)) and the contract that names the ids ([#5](issue:5)). The remaining Tabs of a plan-board follow it ([#11](issue:11)).",
                   "role": "more"
@@ -913,12 +904,12 @@
       ]
     },
     {
-      "key": "unscheduled-issues",
+      "id": "unscheduled-issues",
       "title": "Unscheduled issues",
       "sub": "0 open · 2026-12-22",
       "body": [
         {
-          "key": "none-every-open-issue-repository",
+          "id": "none-every-open-issue-repository",
           "kind": "text",
           "text": "None: every open issue of the repository belongs to one of its three tracking issues.",
           "role": "remark"
@@ -926,30 +917,30 @@
       ]
     },
     {
-      "key": "plans-documents",
+      "id": "plans-documents",
       "title": "Plans and documents",
       "body": [
         {
-          "key": "documents",
+          "id": "documents",
           "kind": "documents",
           "items": [
             {
-              "key": "1-design-repository-s-systems",
+              "id": "1-design-repository-s-systems",
               "text": "[#1 design](file:docs/plans/1-contract-and-dashboards-js/architecture.md) — the repository's systems design: this system is in its §6.2, its extension and stability in §9"
             },
             {
-              "key": "6-plan-as-built-consequences",
+              "id": "6-plan-as-built-consequences",
               "text": "[#6 plan](file:docs/plans/1-contract-and-dashboards-js/6-js-elements/plan.md) · [as built](file:docs/plans/1-contract-and-dashboards-js/6-js-elements/final-implementation.md) · [consequences](file:docs/plans/1-contract-and-dashboards-js/6-js-elements/consequences.md) — the change file by file, what it built and measured, the known gaps and the follow-ups"
             },
             {
-              "key": "contract-s-readme-ids-kinds",
+              "id": "contract-s-readme-ids-kinds",
               "text": "[The contract's README](file:contract/README.md) — the ids of the kinds of board and the rule for versions"
             },
-            {"key": "readme-example-kind-added-to", "text": "[README](file:README.md) — an example of a kind added to a registry"},
-            {"key": "workspace-dsl-c4-model-beside", "text": "`workspace.dsl` — the C4 model beside this board; the C4 tab is rendered from it"},
-            {"key": "issue-board-that-shaped-system", "text": "Issue board that shaped the system: [#6](issue:6)"},
+            {"id": "readme-example-kind-added-to", "text": "[README](file:README.md) — an example of a kind added to a registry"},
+            {"id": "workspace-dsl-c4-model-beside", "text": "`workspace.dsl` — the C4 model beside this board; the C4 tab is rendered from it"},
+            {"id": "issue-board-that-shaped-system", "text": "Issue board that shaped the system: [#6](issue:6)"},
             {
-              "key": "repository-work-board-every-planning",
+              "id": "repository-work-board-every-planning",
               "text": "[Repository work board](work-board:) — every planning and development run in the repository"
             }
           ]
