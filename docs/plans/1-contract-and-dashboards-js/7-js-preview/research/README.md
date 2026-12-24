@@ -249,7 +249,10 @@ show, bounds every number that reaches the layout, and carries a policy that let
 - **Bounds.** A canvas, a place on it, a size and a Line's point are drawn up to 100,000 px, where the engines' own
   limits begin at about 16.7 million; at most 100 columns of a grid and 100 empty slots are drawn. Past a bound the page
   says the document's number in words, and a canvas becomes a column ([sizes](page-limits.md#4-sizes)). An Orbit takes
-  the same bound for its items: a ring's radius grows with their number, so past 100 of them it stays a list.
+  the same bound for its items and for its tracks: a ring's radius grows with their number, so past 100 of either it
+  stays a list. An Orbit that stands in three others is a list too. Each circle is close to twice as wide as the widest
+  thing on it, so by the page's own arithmetic Orbits of one small item nested 8 deep are 10,000 px wide and nested 16
+  deep 800,000.
 - **Features.** `light-dark()` states each tone's two colours once; `prefers-reduced-motion`, a sibling rule on the
   checkbox and `ResizeObserver` are in every current browser ([features](page-limits.md#5-features)). In forced colours
   a shadow and a gradient vanish and an SVG keeps its own colours, so a mark is an outline or a border, a bar's part is
@@ -287,21 +290,32 @@ in a classic script at the end of the body ([recommendation](script-from-modules
 
 ### What was run in a browser
 
-A trial page, written by a throwaway script with the overlay, the pass, the curve and the rings above, was opened from
-`file:` in Edge 159 and Chrome 159 on Windows on 2026-12-23. It was drawn from the contract's valid documents and from
-one made for it: an Orbit in an item of an Orbit, a child of an Orbit that is no Group, a part with no share, an Arrow
-to its own element, an Arrow to a holder, and two ends 1,100 px apart.
+A throwaway script wrote the preview's file, with the overlay, the pass, the curve, the rings and every one of the 31
+kinds as the design draws them, and each file was opened from `file:` in Edge 159 and Chrome 159 on Windows on
+2026-12-23 and 2026-12-24. The files were drawn from the contract's five valid and eleven newer documents; from one made
+for the connectors, with an Orbit in an item of an Orbit, a child of an Orbit that is no Group, a part with no share, an
+Arrow to its own element, an Arrow to a holder, and two ends 1,100 px apart; from one of odd values, with unshown
+characters, kinds named `constructor` and `__proto__`, a canvas and a grid past every bound, and elements nested 200
+deep; and from one for each placement and for the kinds that hold others, 64 levels deep.
 
 - **Every connector met both its boxes** after the page loaded, with the facts shown and hidden, in a window 420 px wide
   and back at its width, and with the text at one and a half times its size and back. Each change took one pass that
   wrote and at most one more, which wrote nothing; the browser logged no loop error and no break of the policy, and no
   two items of an Orbit overlapped.
-- **Print, script off, reduced motion, forced colours.** On paper and with the script off the overlay was absent and the
-  Orbits were lists; a Pulse stood still at its middle strength where reduced motion was asked for. Two rules of the
-  stylesheet showed themselves needed: the one that shows the overlay belongs inside `@media screen`, and the one that
-  sets a connector's colour in forced colours has to outweigh the tone's own.
-- **Size.** A document of 100,000 elements with 5,000 Arrows opened in 3.4 s in Edge, and showed its facts, every
-  connector drawn again, in 1.6 s.
+- **Print, script off, reduced motion, forced colours, the dark theme.** On paper and with the script off the overlay
+  was absent and the Orbits were lists; a Pulse stood still at its middle strength where reduced motion was asked for.
+  Two rules of the stylesheet showed themselves needed: the one that shows the overlay belongs inside `@media screen`,
+  and the one that sets a connector's colour in forced colours has to outweigh the tone's own.
+- **Size.** A document of 10,000 elements with 1,000 Arrows is a page of 2.4 MB, written in 0.1 s and opened in 0.6 s.
+  One of 100,000 elements with 5,000 Arrows is 23 MB, written in 0.8 s and opened in 7.0 s in Edge and 6.1 s in Chrome;
+  its facts, every connector drawn again, showed in 3.0 s and 4.0 s.
+- **Depth of layout.** Sixty-three Groups in a column, by `wrap`, by a grid or as a canvas, or as many Rows, Cards,
+  Legends, Tiles, Switches or Orbits, each in the last and a Label in the innermost, opened in 0.12 s or less: no
+  placement's layout grew by a power of its depth.
+- **Long lists.** In Node, a list of 200,000 parts, points or tracks spread into one call, as in `Math.max(...values)`,
+  threw `RangeError: Maximum call stack size exceeded`. A list of the document's length is folded or walked, never
+  spread into a call; a part, a point, a slot, a step, a track, an item, a child, a mark and a selection key were then
+  each written 200,000 times over.
 - **A small element cannot hold its own words.** The link under a Box 20 px wide broke into a letter to a line. The
   words and the facts of an element that holds no others stand under its box, not in it.
 
