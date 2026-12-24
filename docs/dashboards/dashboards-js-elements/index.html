@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="template" content="templates/state/system.html">
-<title>dashboards-js-elements · .dashboards</title>
+<title>State board</title>
 <script>/* the theme switch's choice (GUIDANCE.md §1, Themes) and the inspector switch's (§6, "The inspector switch"), applied before the first paint; none chosen: the system setting, the inspector shown */try{var t=localStorage.getItem("dashboards-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;if(localStorage.getItem("dashboards-inspector")==="hidden")document.documentElement.dataset.inspector="hidden"}catch(e){}</script>
 <style>
 /* Layout: header band → KPI strip → tabbed stage with a sticky side inspector → guarantee cards → Context cards → provenance footer.
@@ -360,6 +360,32 @@ pre.dsl .c{color:var(--muted)} pre.dsl .k{color:var(--server);font-weight:600} p
 .st-rows th,.st-rows td{text-align:left;font-weight:400;padding:3px 8px 3px 0;border-top:1px solid var(--line);vertical-align:top}
 .st-rows thead th{font:11px/1.4 var(--mono);color:var(--muted);border-top:0}
 .st-typechip{font:600 11px/1 var(--mono);color:var(--ink-2)}
+
+/* A Tab of the board's own (content.json, a Tab with a body): a map's boxes in their system's colour, what is outside the repository
+   neutral, a line's weight its scope; a table row about a system ruled in its colour; how far an input is checked, a status glyph before its word */
+.body-map{min-width:640px}
+.body-map .note{font-size:10.5px;fill:var(--ink-2)}
+.dnode{cursor:pointer}
+.dnode rect{fill:color-mix(in srgb,var(--c,var(--ink-2)) 12%,var(--surface));stroke:var(--c,var(--ink-2));stroke-width:1.5}
+.dnode.lib rect{fill:var(--surface-2);stroke:var(--muted)}
+.dnode.sel rect,.dnode:focus-visible rect{stroke-width:3}
+.dnode.planned{opacity:.6}.dnode.planned rect{stroke-dasharray:6 4}
+.dnode text{fill:var(--ink);font-family:var(--sans)}
+.dnode .t{font:700 11px var(--mono)}
+.dnode .s{font-size:9.5px;fill:var(--ink-2)}
+.ddep path{stroke:var(--ink-2);stroke-width:1.8;fill:none}
+.ddep.api path{stroke-width:2.6}.ddep.impl path{stroke-width:1.2}
+.ddep.planned{opacity:.6}.ddep.planned path{stroke-dasharray:6 4}
+.ddep text{font-size:9px;fill:var(--ink-2);font-family:var(--mono)}
+.ddep .lbg{fill:var(--surface);stroke:none}
+.legend i.lnapi,.legend i.lnimpl{width:18px;height:0;border:0;border-top:2.6px solid var(--ink-2);border-radius:0;background:none}
+.legend i.lnimpl{border-top-width:1.2px}
+.view[data-body] .tbl tr[data-sys]>:first-child{border-left:4px solid var(--c)}
+.view[data-body] .tbl tr.planned{opacity:.6}.view[data-body] .tbl tr.planned>*{border-top-style:dashed}
+.chk{font:10px/1 var(--mono);padding:3px 6px;border-radius:3px;border:1px solid var(--line);white-space:nowrap;display:inline-block;margin:1px 0}
+.chk.ok{border-left:3px solid var(--good)}.chk.gapc{border-left:3px solid var(--serious)}.chk.none{border-left:3px solid var(--critical)}
+.chk.ok::before{content:"✓"}.chk.gapc::before{content:"!!"}.chk.none::before{content:"✕"}
+.chk:not(:empty)::before{margin-right:4px}
 /* guarantees — always visible under the tab stage, whatever tab is open; one compact titled guarantee card per guarantee */
 .guarantees{margin-top:20px}
 .guarantees>h2{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin:0 0 10px}
@@ -663,51 +689,22 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
 </head>
 <body>
 <div class="page">
-<header>
-  <div class="crumbs"><a href="../index.html">.dashboards</a> › dashboards-js › dashboards-js-elements</div>
-  <h1>dashboards-js-elements</h1>
-  <p class="function">Builds a board's elements as plain values and checks a parsed document of them against the contract. Fifty constructors, one for each kind the schema <code>board-elements/1</code> holds and one for a document's top level, each return a new frozen value or throw a <code>TypeError</code> that names the field; <code>validate</code> reads any JSON value as a reader of the contract does and returns its problems, in document order, and never throws for one. It is pure JavaScript with no dependency at run time, part of the private package dashboards-js; nothing is released yet.</p>
-  <div class="chips">
-    <span class="chip" id="chip-version" hidden></span>
-    <span class="chip"><span class="ck">platform</span> <b>JavaScript · Node 22.12.0 or later</b></span>
-    <span class="chip"><span class="ck">part of</span> <b>dashboards-js</b></span>
-    <span class="chip"><span class="ck">visibility</span> <b>? not set</b></span>
-    <span class="chip" id="chip-asis" hidden></span>
-    <span class="chip" id="chip-written" hidden></span>
-    <span class="chip model"><span class="ck">C4 model</span> <b>workspace.dsl</b> · <span id="dsl-stats">…</span></span>
-  </div>
-</header>
+<template data-content="header"></template>
+<template data-content="figures"></template>
 
-<section class="kpis" aria-label="Key figures">
-  <div class="kpi-tile"><div class="l">Source</div><div class="v">16 files</div><div class="s">2,749 lines · src/elements/</div></div>
-  <div class="kpi-tile"><div class="l">Exports</div><div class="v">52 functions</div><div class="s">50 constructors, validate, ruleProblem · 70 types</div></div>
-  <div class="kpi-tile"><div class="l">Threads</div><div class="v">0 of its own</div><div class="s">every call runs on the caller's thread</div></div>
-  <div class="kpi-tile"><div class="l">Contracts</div><div class="v">1 schema</div><div class="s">board-elements/1 · 8 rules beyond it</div></div>
-  <div class="kpi-tile"><div class="l">Tests</div><div class="v">31 files</div><div class="s">141 cases across 4 test sets</div></div>
-  <div class="kpi-tile"><div class="l">Open issues</div><div class="v">2</div><div class="s">none a bug</div></div>
-</section>
-
-<div class="tabs" role="tablist" aria-label="Views">
-  <button class="tab" role="tab" id="t-structure" aria-controls="p-structure" aria-selected="true">Structure</button>
-  <button class="tab model" role="tab" id="t-c4" aria-controls="p-c4" aria-selected="false">C4 model</button>
-  <button class="tab" role="tab" id="t-threads" aria-controls="p-threads" aria-selected="false">Threads</button>
-  <button class="tab" role="tab" id="t-datagrams" aria-controls="p-datagrams" aria-selected="false">Decision path</button>
-  <button class="tab" role="tab" id="t-reliable" aria-controls="p-reliable" aria-selected="false">Sequence</button>
-  <button class="tab" role="tab" id="t-lifecycles" aria-controls="p-lifecycles" aria-selected="false">Lifecycles</button>
-</div>
+<div class="tabs" role="tablist" aria-label="Views"><template data-content="tabs"></template></div>
 
 <div class="stage">
 <div>
   <section class="view" role="tabpanel" id="p-structure" aria-labelledby="t-structure">
-    <h2>Component map</h2>
-    <p class="lede">Nesting is ownership. Click a box for its role, files and threads, and its place in the C4 model.</p>
-    <svg id="svg-structure" viewBox="0 0 1000 612" role="img" aria-label="Component map of dashboards-js-elements"></svg>
-    <div class="legend"><span><i class="pub srv"></i>public · constructors</span><span><i class="srv"></i>internal · constructors</span><span><i class="pub cli"></i>public · validation</span><span><i class="cli"></i>internal · validation</span><span><i class="pub wir"></i>public · shared by both</span><span><i class="wir"></i>internal · shared by both</span></div>
+    <template data-content="structure-head"></template>
+    <template data-content="structure-map"></template>
+    <template data-content="structure-legend"></template>
   </section>
 
   <section class="view" role="tabpanel" id="p-c4" aria-labelledby="t-c4" hidden>
     <h2>C4 model <small style="font:11px var(--mono);color:var(--muted);font-weight:400">rendered from workspace.dsl at load</small></h2>
-    <p class="lede">Nothing here is drawn by hand. Step down the ladder to zoom in; hover an element to see what it touches.</p>
+    <template data-content="c4-lede"></template>
     <div class="c4wrap">
       <nav class="ladder" id="c4-ladder" aria-label="C4 levels"></nav>
       <div class="c4main">
@@ -720,84 +717,41 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
   </section>
 
   <section class="view" role="tabpanel" id="p-threads" aria-labelledby="t-threads" hidden>
-    <h2>Thread inventory</h2>
-    <p class="lede">The system starts no thread. Click the row for what runs there.</p>
-    <div class="threads">
-      <div class="tside"><h3>Where its code runs</h3>
-        <div class="thread wire" data-t="the caller's thread" tabindex="0" role="button"><span class="n">the caller's thread</span><span class="pill eager">the caller's</span><span class="r">every constructor, <code>validate</code> and <code>ruleProblem</code></span></div>
-      </div>
-      <div class="tside"><h3>Threads of its own</h3>
-        <p>None: no worker, no timer, no promise.</p>
-      </div>
-    </div>
-    <div class="legend"><span><i class="bw"></i>every part of the system</span><span><span class="pill eager">the caller's</span>runs where the caller calls</span><span><i class="dot"></i>does the work (table below)</span></div>
-    <h2 style="margin-top:16px">What runs there</h2>
-    <p class="lede">Every call is synchronous and does no I/O.</p>
-    <div class="scroll"><table class="matrix">
-      <thead><tr><th>Work</th><th>The caller's thread</th></tr></thead>
-      <tbody>
-        <tr><td>A constructor: the checks of its argument, the copy and the freeze</td><td><span class="dot"></span></td></tr>
-        <tr><td><code>validate</code>: one walk of the document, then the eight rules</td><td><span class="dot"></span></td></tr>
-        <tr><td><code>validate</code>: the problems put in document order</td><td><span class="dot"></span></td></tr>
-        <tr><td><code>ruleProblem</code>: the checks of its three arguments</td><td><span class="dot"></span></td></tr>
-      </tbody>
-    </table></div>
+    <template data-content="threads-head"></template>
+    <template data-content="threads-groups"></template>
+    <template data-content="threads-legend"></template>
+    <template data-content="threads-after"></template>
   </section>
 
   <section class="view" role="tabpanel" id="p-datagrams" aria-labelledby="t-datagrams" hidden>
-    <h2>Does it build, and is it valid?</h2>
-    <p class="lede">Pick a call: a constructor, which throws, or <code>validate</code>, which returns.</p>
+    <template data-content="datagrams-head"></template>
     <div class="ctl" id="flow-ctl"></div>
     <p class="outcome" id="outcome"></p>
-    <svg id="svg-flow" viewBox="0 0 980 580" role="img" aria-label="Decision path"></svg>
+    <template data-content="datagrams-path"></template>
     <!-- generated from the flow on screen: its shapes, the status its ends take (each status colour with its glyph and its level's word), lit and faded, planned -->
     <div class="legend" id="flow-key"></div>
   </section>
 
   <section class="view" role="tabpanel" id="p-reliable" aria-labelledby="t-reliable" hidden>
-    <h2>A document checked by validate</h2>
-    <p class="lede">Shown for a document that breaks one rule and one requirement of the schema: step through it, or click any message.</p>
+    <template data-content="reliable-head"></template>
     <div class="ctl">
       <button class="btn" id="seq-prev">‹ prev</button>
       <button class="btn" id="seq-next">next ›</button>
       <button class="btn" id="seq-play" aria-pressed="false">play</button>
       <span id="seq-pos" style="font:12px var(--mono);color:var(--muted)"></span>
     </div>
-    <svg id="svg-seq" viewBox="0 0 1000 600" role="img" aria-label="Sequence diagram"></svg>
+    <template data-content="reliable-steps"></template>
     <!-- generated: the lifeline owners present (their side's hue, as on Structure and Threads), the line encodings, planned -->
     <div class="legend" id="seq-key"></div>
   </section>
 
   <section class="view" role="tabpanel" id="p-lifecycles" aria-labelledby="t-lifecycles" hidden>
-    <h2>How a value is made, how a document is read, and the rules both keep</h2>
-    <p class="lede">Nothing here starts or stops: a value is made once and never changes, and a check keeps no state.</p>
-    <div class="lgrid">
-      <div class="card ph1"><h3>Making a value <small>every constructor, in order</small></h3>
-        <ol class="steps"><li>the argument is a plain object</li><li>every field is one the kind takes</li><li>each field, in the schema's order: its type, set, pattern and bound</li><li>a field at its default is left out</li><li>the rule within one element, for a Text, a StatBar and a SlotBar</li><li>the copy is frozen at every depth</li></ol>
-        <div class="callout"><b>The first break throws.</b> The value shares nothing with the argument, so changing the argument later changes no value made from it.</div></div>
-      <div class="card ph1"><h3>What a value leaves out <small>the form a writer of the contract writes</small></h3>
-        <table class="tbl"><thead><tr><th>Field</th><th>Left out at</th></tr></thead><tbody>
-          <tr><td><code>tone</code>, <code>state</code></td><td><code>"neutral"</code>, <code>"live"</code></td></tr>
-          <tr><td>the tone of a mark, a part, a slot or a pill's side</td><td>the tone of the element that holds it</td></tr>
-          <tr><td><code>place</code> of a Group</td><td>a column</td></tr>
-          <tr><td><code>corners</code>, <code>role</code>, <code>heads</code>, a step's <code>status</code></td><td><code>"square"</code>, <code>"body"</code>, <code>"none"</code>, <code>"todo"</code></td></tr>
-          <tr><td><code>curved</code>, <code>background</code>, <code>scroll</code>, <code>open</code>, <code>on</code></td><td><code>false</code>; the <code>on</code> of a <code>setSwitch</code> is always written</td></tr>
-        </tbody></table></div>
-      <div class="card ph2"><h3>Reading a document <small>validate, in order</small></h3>
-        <ol class="steps"><li>a document of another schema or major: one problem, and no more is read</li><li>one walk, with a work list and no recursion: the schema's requirements, and each element with its place</li><li>the six rules across elements</li><li>the two rules within one element</li><li>every problem put in document order</li></ol></div>
-      <div class="card ph2"><h3>What validate reports <small>each with its place, a JSON Pointer</small></h3>
-        <table class="tbl"><thead><tr><th>From</th><th>Ids</th></tr></thead><tbody>
-          <tr><td>the schema, as <code>keyword</code></td><td><code>const</code> <code>type</code> <code>required</code> <code>pattern</code> <code>maxLength</code> <code>minimum</code> <code>minItems</code> <code>discriminator</code> <code>enum</code></td></tr>
-          <tr><td>the contract, as <code>rule</code>, across elements</td><td><code>key-once</code> <code>key-target</code> <code>target-kind</code> <code>tabs-together</code> <code>canvas-place</code> <code>subject-once</code></td></tr>
-          <tr><td>the contract, as <code>rule</code>, within one element</td><td><code>text-or-time</code> <code>bar-bounds</code></td></tr>
-        </tbody></table></div>
-      <div class="card ph2"><h3>Rules</h3>
-        <div class="callout"><b>A constructor is a writer, validate a reader.</b> A constructor refuses a tone it does not know; <code>validate</code> reads one as the default, since a later writer of the same major may write it.</div>
-        <div class="callout"><b>A newer document gives no problem</b> for a field, a mark, an action or a placement it holds that this reader does not know. Of an element of a kind it does not know, only the kind and the key are read.</div>
-        <div class="callout"><b>The copies equal the contract's.</b> The names, patterns and forms are the package's own; gating tests hold each equal to the schema's. The code reads no file of the contract.</div></div>
-    </div>
-    <div class="legend"><span><i class="ph1"></i>making a value</span><span><i class="ph2"></i>reading a document, and the rules</span></div>
+    <template data-content="lifecycles-head"></template>
+    <template data-content="lifecycles-cards"></template>
+    <template data-content="lifecycles-legend"></template>
   </section>
+
+<template data-content="own-tabs"></template>
 </div>
 
 <aside class="inspector" id="inspector" aria-live="polite">
@@ -808,59 +762,1183 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
 
 <section class="guarantees" aria-label="Guarantees">
   <h2>Guarantees</h2>
-  <div class="guarantee-cards">
-    <div class="guarantee-card"><h3>Failure model</h3>
-      <ul><li>Thrown: a <code>TypeError</code> by a constructor, at the first break, naming the constructor and the field, as in <code>Card: the "text" field must be of type string. Received undefined</code>.</li><li>Returned: the problems of a document by <code>validate</code>, each <code>keyword</code> or <code>rule</code> with <code>at</code> and <code>message</code>; an empty list for a valid one. It never throws for a JSON value.</li><li>A string too long for the engine to test against a pattern is read as one that does not match.</li><li><span class="gap">A field set on <code>Object.prototype</code> is read by the two rules within one element, so a valid Text can be refused.</span></li><li><span class="gap">Groups nested thousands deep that all share one key cost time and memory by the square of the depth: 14 s at 10,000 deep.</span></li></ul></div>
-    <div class="guarantee-card"><h3>Extension points</h3>
-      <ul><li>No seam: plain functions and frozen values, no class and no hook <span class="tier-badge">call · Experimental</span> <span class="tier-badge">closed</span></li><li>A new kind of element is a change to the contract, and to the forms and a constructor here in the same change.</li><li>The entry point's opening comment states the tier: Experimental until module 1's first release. No single export carries a tier of its own.</li></ul></div>
-    <div class="guarantee-card"><h3>Test sets <small>31 files · 141 cases</small></h3>
-      <div class="bars" role="table" aria-label="Test files per test set">
-        <span class="lbl">gating</span><span class="trk"><span class="fil" style="width:62%"></span></span><span class="val">8</span>
-        <span class="lbl">component</span><span class="trk"><span class="fil" style="width:100%"></span></span><span class="val">13</span>
-        <span class="lbl">deterministic</span><span class="trk"><span class="fil" style="width:62%"></span></span><span class="val">8</span>
-        <span class="lbl">nonfunctional</span><span class="trk"><span class="fil" style="width:15%"></span></span><span class="val">2</span>
-      </div>
-      <p>Under <code>test/&lt;set&gt;/elements/</code>, one file per module; run one set with <code>npm run test:gating</code>, <code>test:component</code>, … Two more gating files hold the entry point and that this folder's code is pure. <span class="gap">No test holds the code in a browser.</span></p></div>
-    <div class="guarantee-card"><h3>Compatibility &amp; versioning</h3>
-      <ul><li><code>0.1.0-SNAPSHOT</code>, with the package; private, nothing released.</li><li>Writes and reads <code>board-elements/1</code>, Experimental: an incompatible change may still be made under the same major.</li><li>Checked: the gating tests hold the names, patterns and forms equal to the schema, <code>validate</code> to every document the contract is tested with, and the entry point to its list of names.</li><li>A stamp must name an instant: <code>2026-02-30T14:07:00Z</code> is refused.</li></ul></div>
-    <div class="guarantee-card"><h3>Thread safety</h3>
-      <ul><li>No state is kept between calls: equal arguments give equal results, which the deterministic set holds.</li><li>Every value made, and every list of problems, is frozen at every depth.</li><li>No callback: it never calls the caller's code.</li></ul></div>
-    <div class="guarantee-card"><h3>Resources to close</h3>
-      <ul><li>Nothing to close: it opens no file, socket or timer.</li></ul></div>
-    <div class="guarantee-card"><h3>On your classpath</h3>
-      <ul><li>Nothing: no dependency at run time, and no Node module.</li><li>One import path, <code>@spartanlaboratories/dashboards</code>; no other path of the package can be imported.</li><li><span class="gap">Who may use it is not recorded yet: the registry holds no visibility for dashboards-js.</span></li></ul></div>
-  </div>
+  <div class="guarantee-cards"><template data-content="guarantees"></template></div>
 </section>
 
 <section class="context">
   <h2>Context</h2>
-  <div class="cards">
-    <div class="card"><h3>Roadmap <small>1 item · 2026-12-22</small></h3>
-      <ol class="roadmap">
-        <li><div class="ri"><a href="https://github.com/SpartanLaboratories/.dashboards/issues/1" target="_blank" rel="noopener">#1</a><span><a data-board="1">The contract and dashboards-js: the repository, the contract and module 1 up to its first release</a> <small>tracking issue · its units in landing order</small> <span class="chainprog" data-landed="2" data-total="10"><span data-unit="done">The repository and the JavaScript package</span><span data-unit="done">The contract</span><span data-unit="current">Elements and the board-kind registry, in JavaScript</span><span data-unit="todo">The plain HTML preview</span><span data-unit="todo">The repository work board's JavaScript definition</span><span data-unit="todo">The org work board's JavaScript definition</span><span data-unit="todo">The issue and tracking boards in JavaScript: the board itself</span><span data-unit="todo">The issue and tracking boards in JavaScript: the remaining Tabs</span><span data-unit="todo">The tooling and the built file</span><span data-unit="todo">Module 1's first release</span></span></span><span class="tags"><span class="badge">open</span></span></div>
-          <ul class="issues">
-            <li><a href="https://github.com/SpartanLaboratories/.dashboards/issues/6" target="_blank" rel="noopener">#6</a><span><a data-board="6">Elements and the board-kind registry, in JavaScript</a> <small>its branch is what this board shows</small></span><span class="tags"><span class="badge">open</span></span></li>
-            <li><a href="https://github.com/SpartanLaboratories/.dashboards/issues/13" target="_blank" rel="noopener">#13</a><span><a data-board="13">Module 1's first release</a> <small>releases these exports as the package's public surface</small></span><span class="tags"><span class="badge">open</span></span></li>
-          </ul>
-          <p class="more">Two of its units are landed: the package this code stands in (<a data-issue="4">#4</a>) and the contract it is held to (<a data-issue="5">#5</a>). The six others build on this system: the preview draws what it builds (<a data-issue="7">#7</a>), the kinds of board make their elements with it (<a data-issue="8">#8</a>, <a data-issue="9">#9</a>, <a data-issue="10">#10</a>, <a data-issue="11">#11</a>), and the tooling writes and checks its documents (<a data-issue="12">#12</a>).</p></li>
-      </ol></div>
-    <div class="card"><h3>Unscheduled issues <small>0 open · 2026-12-22</small></h3>
-      <p class="note">None: every open issue of the repository belongs to one of its three tracking issues.</p></div>
-    <div class="card"><h3>Plans and documents</h3>
-      <ul class="docs">
-        <li><a href="../../plans/1-contract-and-dashboards-js/architecture.md">#1 design</a> — the repository's systems design: this system is in its §6.2, its extension and stability in §9</li>
-        <li><a href="../../plans/1-contract-and-dashboards-js/6-js-elements/plan.md">#6 plan</a> · <a href="../../plans/1-contract-and-dashboards-js/6-js-elements/final-implementation.md">as built</a> · <a href="../../plans/1-contract-and-dashboards-js/6-js-elements/consequences.md">consequences</a> — the change file by file, what it built and measured, the known gaps and the follow-ups</li>
-        <li><a href="../../../contract/README.md">The contract's README</a> — the form it writes, the rules beyond the schema and the rule for versions</li>
-        <li><a href="../../../README.md">README</a> — an example of a value built, a document checked and a kind added</li>
-        <li><code>workspace.dsl</code> — the C4 model beside this board; the C4 tab is rendered from it</li>
-        <li>Issue board that shaped the system: <a data-issue="6">#6</a></li>
-        <li><a data-workboard>Repository work board</a> — every planning and development run in the repository</li>
-      </ul></div>
-  </div>
+  <div class="cards"><template data-content="context"></template></div>
 </section>
 
-<footer>Corresponds to <code>workspace.dsl</code>. Code is authoritative on any conflict.<!-- divergences from the template: none --></footer>
+<footer><template data-content="footer"></template></footer>
 </div>
+
+<!-- The board's content: a verbatim copy of content.json beside the board (scripts/embed.js content.json index.html content), from which
+     everything the page says that its other blocks do not hold is drawn (system/RULES.md §2, "The content of a board, as data"). -->
+<script type="application/json" id="content">
+{
+  "schema": "state-board/1",
+  "kind": "system",
+  "key": "dashboards-js-elements",
+  "header": {
+    "trail": "[.dashboards](at:docs/dashboards) › dashboards-js › dashboards-js-elements",
+    "name": "dashboards-js-elements",
+    "function": "Builds a board's elements as plain values and checks a parsed document of them against the contract. Fifty constructors, one for each kind the schema `board-elements/1` holds and one for a document's top level, each return a new frozen value or throw a `TypeError` that names the field; `validate` reads any JSON value as a reader of the contract does and returns its problems, in document order, and never throws for one. It is pure JavaScript with no dependency at run time, part of the private package dashboards-js; nothing is released yet.",
+    "chips": [
+      {"from": "version"},
+      {"key": "platform", "label": "platform", "value": "**JavaScript · Node 22.12.0 or later**"},
+      {"key": "part", "label": "part of", "value": "**dashboards-js**"},
+      {"key": "visibility", "label": "visibility", "value": "**? not set**"},
+      {"from": "asis"},
+      {"from": "written"},
+      {"from": "model"}
+    ]
+  },
+  "figures": [
+    {"key": "source", "label": "Source", "value": "16 files", "note": "2,749 lines · src/elements/"},
+    {"key": "exports", "label": "Exports", "value": "52 functions", "note": "50 constructors, validate, ruleProblem · 70 types"},
+    {"key": "threads", "label": "Threads", "value": "0 of its own", "note": "every call runs on the caller's thread"},
+    {"key": "contracts", "label": "Contracts", "value": "1 schema", "note": "board-elements/1 · 8 rules beyond it"},
+    {"key": "tests", "label": "Tests", "value": "31 files", "note": "141 cases across 4 test sets"},
+    {"key": "open-issues", "label": "Open issues", "value": "2", "note": "none a bug"}
+  ],
+  "sides": {"server": "constructors", "client": "validation", "wire": "shared by both", "consumer": "the caller's code", "external": "another system"},
+  "tabs": [
+    {
+      "key": "structure",
+      "label": "Structure",
+      "title": "Component map",
+      "lede": "Nesting is ownership. Click a box for its role, files and threads, and its place in the C4 model.",
+      "alt": "Component map of dashboards-js-elements",
+      "map": {
+        "h": 560,
+        "lanes": [
+          {"key": "constructors", "text": "CONSTRUCTORS", "at": {"x": 40, "y": 44}, "align": "start"},
+          {"key": "validation", "text": "VALIDATION", "at": {"x": 520, "y": 44}, "align": "start"},
+          {"key": "shared-by-both", "text": "SHARED BY BOTH", "at": {"x": 40, "y": 364}, "align": "start"}
+        ],
+        "notes": [
+          {
+            "key": "caller-reaches-filled-boxes-through",
+            "at": {"x": 40, "y": 544},
+            "lines": ["The caller reaches the filled boxes through the package's one entry point, src/index.js; no other path of the package can be imported."]
+          }
+        ],
+        "nodes": [
+          {
+            "id": "elk",
+            "side": "server",
+            "vis": "pub",
+            "x": 40,
+            "y": 56,
+            "w": 440,
+            "h": 56,
+            "t": "31 element constructors",
+            "s": ["Box, Text, Group, Card, Row, Tab, Chip, StatBar, Legend, Switch …", "one per kind of element · one line each over build"],
+            "d": {
+              "role": "One constructor for each of the 31 kinds of element. Each takes one object, the fields the document writes with the kind aside, and returns the element as a new frozen value, its kind first. An element's children are values other constructors returned, or plain values of the same form: each is checked for its kind alone, copied and frozen.",
+              "vis": "public · 31 functions",
+              "files": ["elements/elements.js"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "marks",
+            "side": "server",
+            "vis": "pub",
+            "x": 40,
+            "y": 122,
+            "w": 140,
+            "h": 74,
+            "t": "7 marks",
+            "s": ["Ring, Pulse,", "RingPulse, FillPulse,", "FullPulse, Arrow, Tracer"],
+            "d": {
+              "role": "One constructor for each mark an element may carry. An Arrow and a Tracer name the key they end at; that the key stands in the document is validate's to check.",
+              "vis": "public · 7 functions",
+              "files": ["elements/marks.js"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "actions",
+            "side": "server",
+            "vis": "pub",
+            "x": 190,
+            "y": 122,
+            "w": 140,
+            "h": 74,
+            "t": "7 actions",
+            "s": ["select, showTab,", "toggle, setSwitch,", "openBoard, openLink …"],
+            "d": {
+              "role": "One constructor for each action an element may carry: select, showTab, toggle, setSwitch, openBoard, openLink and openFile. An openBoard takes a data document's key, an openLink an absolute http or https address, an openFile a file's path in its repository.",
+              "vis": "public · 7 functions",
+              "files": ["elements/actions.js"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "places",
+            "side": "server",
+            "vis": "pub",
+            "x": 340,
+            "y": 122,
+            "w": 140,
+            "h": 74,
+            "t": "4 placements",
+            "s": ["column, wrap,", "grid, canvas"],
+            "d": {
+              "role": "One constructor for each way a Group places its children: in a column, in a wrapping line, in a grid of so many columns, or on a canvas of a given size.",
+              "vis": "public · 4 functions",
+              "files": ["elements/placements.js"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "top",
+            "side": "server",
+            "vis": "pub",
+            "x": 40,
+            "y": 206,
+            "w": 440,
+            "h": 48,
+            "t": "boardElements",
+            "s": "the top level: schema, kind, title, header, tabs, inspector, legends, footer",
+            "d": {
+              "role": "The top level of a board-elements/1 document. It writes the schema's name itself, takes one of the three board kind ids, and takes Tabs alone in tabs and Legends alone in legends.",
+              "vis": "public · function",
+              "files": ["elements/board.js"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "build",
+            "side": "server",
+            "vis": "int",
+            "x": 40,
+            "y": 264,
+            "w": 440,
+            "h": 64,
+            "t": "build",
+            "s": ["the one builder: checks the argument against its form,", "leaves out each field at its default, copies and freezes"],
+            "d": {
+              "role": "Every constructor is one line over build. It reads the kind's form, refuses a field the form does not take, checks each field in the form's order, leaves out a field at its default, applies the rule within one element and returns the value frozen. The first break throws.",
+              "vis": "internal · build, copyFrozen",
+              "files": ["elements/build.js"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "validate",
+            "side": "client",
+            "vis": "pub",
+            "container": true,
+            "x": 520,
+            "y": 56,
+            "w": 440,
+            "h": 272,
+            "t": "validate",
+            "s": "any JSON value in · a frozen list of problems out",
+            "d": {
+              "role": "Reads a document as a reader of the contract's major reads it and returns every problem it finds, in the order their places stand in the document. A document of another schema or major gives one problem, const at /schema. It keeps no state and never throws for a JSON value.",
+              "vis": "public · function",
+              "files": ["elements/validate.js"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "read",
+            "side": "client",
+            "vis": "int",
+            "x": 536,
+            "y": 108,
+            "w": 408,
+            "h": 62,
+            "t": "readDocument",
+            "s": ["one walk with a work list: what the schema refuses that a", "reader refuses, and each element with its place"],
+            "d": {
+              "role": "Walks the document once, without recursion, so that a document's depth costs heap and not stack. It reports what the schema refuses that a reader of the major refuses, and gathers the elements with their places and the elements that hold them. What a newer document adds gives no problem.",
+              "vis": "internal · function",
+              "files": ["elements/reading.js"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "across",
+            "side": "client",
+            "vis": "int",
+            "x": 536,
+            "y": 180,
+            "w": 408,
+            "h": 62,
+            "t": "acrossElements",
+            "s": ["the six rules across elements: key-once, key-target,", "target-kind, tabs-together, canvas-place, subject-once"],
+            "d": {
+              "role": "Applies the rules of the contract that stand across elements and that no schema can state: a key stands once, a target names an element of the kind its action acts on, a list that holds a Tab holds Tabs alone, at and size belong to a canvas's children, and the inspector holds one entry for a subject.",
+              "vis": "internal · function",
+              "files": ["elements/rules.js"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "order",
+            "side": "client",
+            "vis": "int",
+            "x": 536,
+            "y": 252,
+            "w": 408,
+            "h": 62,
+            "t": "inDocumentOrder",
+            "s": ["the problems in the order their places stand in the text;", "the schema's before the rules' at one place"],
+            "d": {
+              "role": "Gathers the problems' places into a tree of their segments and walks the document along that tree alone, so the order costs what the places hold and not a place for every value.",
+              "vis": "internal · function",
+              "files": ["elements/order.js"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "forms",
+            "side": "wire",
+            "vis": "int",
+            "x": 40,
+            "y": 376,
+            "w": 220,
+            "h": 62,
+            "t": "57 forms",
+            "s": ["each kind's fields, in the schema's", "order: type, requirement, default"],
+            "d": {
+              "role": "The forms of board-elements/1 as data: 31 elements, 7 marks, 7 actions, 4 placements, the top level and the 7 parts that carry no kind. The builder writes by them and the reading reads by them; gating tests hold each equal to the schema's.",
+              "vis": "internal · FORMS, UNIONS, formOf",
+              "files": ["elements/forms.js"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "names",
+            "side": "wire",
+            "vis": "int",
+            "x": 270,
+            "y": 376,
+            "w": 220,
+            "h": 62,
+            "t": "names",
+            "s": ["the kinds, 43 tones, 7 text roles,", "2 states and the other named values"],
+            "d": {
+              "role": "The names the schema holds, as frozen lists in the schema's order: the kinds of the four unions, the tones, the text roles, the states, a Box's corners, a Line's heads and a step's statuses.",
+              "vis": "internal · 10 lists",
+              "files": ["elements/names.js"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "patterns",
+            "side": "wire",
+            "vis": "int",
+            "x": 500,
+            "y": 376,
+            "w": 220,
+            "h": 62,
+            "t": "6 patterns · matches",
+            "s": ["key, selection key, document key,", "stamp, address, path"],
+            "d": {
+              "role": "The schema's patterns, compiled as a JSON Schema validator compiles them. matches reads a string the engine cannot test, one of millions of characters, as one that does not match, so that neither a constructor nor validate throws an engine's error for it.",
+              "vis": "internal · constants and a function",
+              "files": ["elements/patterns.js"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "types",
+            "side": "wire",
+            "vis": "pub",
+            "x": 730,
+            "y": 376,
+            "w": 230,
+            "h": 62,
+            "t": "70 types",
+            "s": ["Tree, BoardElement, Problem,", "a type per kind … · JSDoc"],
+            "d": {
+              "role": "The types a consumer names, written as JSDoc and checked by TypeScript: the document, each kind of element, mark, action and placement, the named values, the parts and a problem's two forms. The entry point exports 70 of them; the module exports no value.",
+              "vis": "public · types alone",
+              "files": ["elements/types.js"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "one",
+            "side": "wire",
+            "vis": "int",
+            "x": 40,
+            "y": 450,
+            "w": 293,
+            "h": 62,
+            "t": "inOneElement",
+            "s": ["the two rules within one element:", "text-or-time, bar-bounds"],
+            "d": {
+              "role": "Finds a Text that holds both text and time, or neither, a StatBar whose value is above its total and a SlotBar with more slots than its max. The builder throws on the first break; validate reports each.",
+              "vis": "internal · function",
+              "files": ["elements/rules.js"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "problem",
+            "side": "wire",
+            "vis": "pub",
+            "x": 343,
+            "y": 450,
+            "w": 294,
+            "h": 62,
+            "t": "ruleProblem",
+            "s": ["a rule's id, a JSON Pointer and a message,", "as a frozen value"],
+            "d": {
+              "role": "Builds a break of a rule, for the rules here and for the code of a kind of board, which chooses its own ids. It throws a TypeError for a place that is no JSON Pointer. Beside it, for the package alone: schemaProblem, isPointer and pointerTo.",
+              "vis": "public · function",
+              "files": ["elements/problem.js"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "refusal",
+            "side": "wire",
+            "vis": "int",
+            "x": 647,
+            "y": 450,
+            "w": 313,
+            "h": 62,
+            "t": "refusals",
+            "s": ["the words of every TypeError: the function,", "the field as a JavaScript path, what it got"],
+            "d": {
+              "role": "Builds the errors the constructors and the registry of board kinds throw, in the frame of Node's own refusals of an argument, what was received cut at 128 characters.",
+              "vis": "internal · 7 functions",
+              "files": ["elements/refusal.js"],
+              "threads": ["the caller's thread"]
+            }
+          }
+        ]
+      },
+      "legend": [
+        {"key": "public-constructors", "mark": {"side": "server", "visibility": "public"}, "text": "public · constructors"},
+        {"key": "internal-constructors", "mark": {"side": "server", "visibility": "internal"}, "text": "internal · constructors"},
+        {"key": "public-validation", "mark": {"side": "client", "visibility": "public"}, "text": "public · validation"},
+        {"key": "internal-validation", "mark": {"side": "client", "visibility": "internal"}, "text": "internal · validation"},
+        {"key": "public-shared-by-both", "mark": {"side": "wire", "visibility": "public"}, "text": "public · shared by both"},
+        {"key": "internal-shared-by-both", "mark": {"side": "wire", "visibility": "internal"}, "text": "internal · shared by both"}
+      ]
+    },
+    {
+      "key": "c4",
+      "label": "C4 model",
+      "lede": "Nothing here is drawn by hand. Step down the ladder to zoom in; hover an element to see what it touches.",
+      "elements": {
+        "elk": "repo.elements.ctors",
+        "marks": "repo.elements.ctors",
+        "actions": "repo.elements.ctors",
+        "places": "repo.elements.ctors",
+        "top": "repo.elements.ctors",
+        "build": "repo.elements.builder",
+        "validate": "repo.elements.validation",
+        "read": "repo.elements.reading",
+        "across": "repo.elements.rules",
+        "order": "repo.elements.order",
+        "forms": "repo.elements.forms",
+        "names": "repo.elements.forms",
+        "patterns": "repo.elements.forms",
+        "types": "repo.elements.types",
+        "one": "repo.elements.rules",
+        "problem": "repo.elements.problems",
+        "refusal": "repo.elements.refusals"
+      }
+    },
+    {
+      "key": "threads",
+      "label": "Threads",
+      "title": "Thread inventory",
+      "lede": "The system starts no thread. Click the row for what runs there.",
+      "groups": [
+        {"key": "where-its-code-runs", "title": "Where its code runs", "threads": ["the caller's thread"]},
+        {
+          "key": "threads-its-own",
+          "title": "Threads of its own",
+          "body": [{"key": "none-no-worker-no-timer", "kind": "text", "text": "None: no worker, no timer, no promise."}]
+        }
+      ],
+      "threads": [
+        {
+          "name": "the caller's thread",
+          "side": "wire",
+          "kind": "the caller's",
+          "daemon": false,
+          "created": "never by the system: every call runs where the caller makes it",
+          "runs": "a constructor's checks, copy and freeze; validate's walk, rules and order. Every call is synchronous and does no I/O.",
+          "sends": [],
+          "note": "Nothing is kept between calls, and the compiled patterns carry no position from one test to the next.",
+          "start": {"kind": "eager", "word": "the caller's"},
+          "short": "every constructor, `validate` and `ruleProblem`"
+        }
+      ],
+      "after": [
+        {
+          "key": "what-runs-there",
+          "title": "What runs there",
+          "lede": "Every call is synchronous and does no I/O.",
+          "body": [
+            {
+              "key": "table",
+              "kind": "table",
+              "use": "matrix",
+              "wide": true,
+              "columns": [{"key": "work", "text": "Work"}, {"key": "caller-s-thread", "text": "The caller's thread"}],
+              "rows": [
+                {"key": "constructor-checks-its-argument-copy", "cells": ["A constructor: the checks of its argument, the copy and the freeze", "{dot}"]},
+                {"key": "validate-one-walk-document-then", "cells": ["`validate`: one walk of the document, then the eight rules", "{dot}"]},
+                {"key": "validate-problems-put-in-document", "cells": ["`validate`: the problems put in document order", "{dot}"]},
+                {"key": "ruleproblem-checks-its-three-arguments", "cells": ["`ruleProblem`: the checks of its three arguments", "{dot}"]}
+              ]
+            }
+          ]
+        }
+      ],
+      "legend": [
+        {"key": "every-part-system", "mark": {"thread": "wire"}, "text": "every part of the system"},
+        {"key": "runs-where-caller-calls", "mark": {"start": "eager", "word": "the caller's"}, "text": "runs where the caller calls"},
+        {"key": "does-work-table-below", "mark": {"shape": "dot"}, "text": "does the work (table below)"}
+      ]
+    },
+    {
+      "key": "datagrams",
+      "label": "Decision path",
+      "title": "Does it build, and is it valid?",
+      "lede": "Pick a call: a constructor, which throws, or `validate`, which returns.",
+      "alt": "Decision path",
+      "flows": [
+        {
+          "key": "make",
+          "label": "a constructor",
+          "kicker": "A CONSTRUCTOR'S ARGUMENT",
+          "runsOn": "the caller's thread",
+          "foot": "build, the same for all 50 constructors; the last question for an element alone · runs on the caller's thread",
+          "controls": [
+            {
+              "key": "arg",
+              "label": "Argument",
+              "def": "ok",
+              "options": [
+                ["ok", "every field well formed"],
+                ["dflt", "a tone at its default"],
+                ["nul", "null"],
+                ["extra", "a field it does not take"],
+                ["miss", "no text for a Card"],
+                ["day", "30 February as a time"],
+                ["both", "a Text with text and time"]
+              ]
+            }
+          ],
+          "names": {
+            "ok": "every field well formed",
+            "dflt": "a tone at its default",
+            "nul": "null",
+            "extra": "a field the kind does not take",
+            "miss": "a required field missing",
+            "day": "a time that names no instant",
+            "both": "a Text with both text and time"
+          },
+          "nodes": {
+            "IN": {"c": 0, "r": 0, "k": "p", "t": ["one argument,", "the fields"]},
+            "OBJ": {"c": 1, "r": 0, "k": "d", "t": ["a plain", "object?"]},
+            "KNOWN": {"c": 2, "r": 0, "k": "d", "t": ["every field", "one it takes?"]},
+            "FIELD": {"c": 3, "r": 0, "k": "d", "t": ["each field", "well formed?"]},
+            "RULE": {"c": 4, "r": 0, "k": "d", "t": ["the rule within", "one element?"]},
+            "VALUE": {"c": 5, "r": 0, "k": "t", "lvl": "BUILT", "status": "good", "t": ["a new value,", "frozen"]},
+            "THROW": {"c": 3, "r": 2, "k": "t", "lvl": "THROWN", "status": "critical", "t": ["a TypeError that", "names the field"]}
+          },
+          "edges": [
+            ["IN", "OBJ"],
+            ["OBJ", "KNOWN", "yes"],
+            ["KNOWN", "FIELD", "yes"],
+            ["FIELD", "RULE", "yes"],
+            ["RULE", "VALUE", "kept"],
+            ["OBJ", "THROW", "no"],
+            ["KNOWN", "THROW", "no"],
+            ["FIELD", "THROW", "no"],
+            ["RULE", "THROW", "broken"]
+          ],
+          "paths": [
+            {
+              "key": "ok",
+              "when": {"arg": "ok"},
+              "path": ["IN", "OBJ", "KNOWN", "FIELD", "RULE", "VALUE"],
+              "outcome": "The value is built: its kind first, its fields in the schema's order, a frozen copy that shares nothing with the argument.",
+              "irrelevant": []
+            },
+            {
+              "key": "dflt",
+              "when": {"arg": "dflt"},
+              "path": ["IN", "OBJ", "KNOWN", "FIELD", "RULE", "VALUE"],
+              "outcome": "The value is built without the tone: a field at its default is left out.",
+              "irrelevant": []
+            },
+            {
+              "key": "nul",
+              "when": {"arg": "nul"},
+              "path": ["IN", "OBJ", "THROW"],
+              "outcome": "Thrown, a defect of the calling code: Card: the argument must be of type object. Received null.",
+              "irrelevant": []
+            },
+            {
+              "key": "extra",
+              "when": {"arg": "extra"},
+              "path": ["IN", "OBJ", "KNOWN", "THROW"],
+              "outcome": "Thrown, a defect of the calling code: Card: the \"tittle\" field is not a field of Card.",
+              "irrelevant": []
+            },
+            {
+              "key": "miss",
+              "when": {"arg": "miss"},
+              "path": ["IN", "OBJ", "KNOWN", "FIELD", "THROW"],
+              "outcome": "Thrown, a defect of the calling code: Card: the \"text\" field must be of type string. Received undefined.",
+              "irrelevant": []
+            },
+            {
+              "key": "day",
+              "when": {"arg": "day"},
+              "path": ["IN", "OBJ", "KNOWN", "FIELD", "THROW"],
+              "outcome": "Thrown, a defect of the calling code: Text: the \"time\" field must be a whole-second UTC stamp that names an instant. Received \"2026-02-30T14:07:00Z\".",
+              "irrelevant": []
+            },
+            {
+              "key": "both",
+              "when": {"arg": "both"},
+              "path": ["IN", "OBJ", "KNOWN", "FIELD", "RULE", "THROW"],
+              "outcome": "Thrown, a defect of the calling code: Text: the argument must hold exactly one of \"text\" and \"time\".",
+              "irrelevant": []
+            }
+          ]
+        },
+        {
+          "key": "check",
+          "label": "validate",
+          "kicker": "A DOCUMENT",
+          "runsOn": "the caller's thread",
+          "foot": "validate, for any JSON value · runs on the caller's thread",
+          "controls": [
+            {
+              "key": "doc",
+              "label": "Document",
+              "def": "ok",
+              "options": [
+                ["ok", "a valid one"],
+                ["newer", "a tone it does not know"],
+                ["other", "board-elements/2"],
+                ["list", "a list"],
+                ["day", "30 February as a time"],
+                ["twice", "one key twice"],
+                ["nokey", "an unknown kind, no key"]
+              ]
+            }
+          ],
+          "names": {
+            "ok": "a valid document",
+            "newer": "a document with a tone this reader does not know",
+            "other": "a document of another major",
+            "list": "a list, no object",
+            "day": "a time that names no instant",
+            "twice": "a key that stands twice",
+            "nokey": "an element of an unknown kind with no key"
+          },
+          "nodes": {
+            "IN": {"c": 0, "r": 0, "k": "p", "t": ["any JSON value"]},
+            "OBJ": {"c": 1, "r": 0, "k": "d", "t": ["an object?"]},
+            "SCHEMA": {"c": 2, "r": 0, "k": "d", "t": ["names another", "schema or major?"]},
+            "READ": {"c": 3, "r": 0, "k": "p", "t": ["reads every", "element"]},
+            "RULES": {"c": 4, "r": 0, "k": "p", "t": ["applies the", "eight rules"]},
+            "ANY": {"c": 5, "r": 0, "k": "d", "t": ["any problem?"]},
+            "NONE": {"c": 6, "r": 0, "k": "t", "lvl": "VALID", "status": "good", "t": ["an empty list"]},
+            "TYPE": {"c": 1, "r": 1, "k": "t", "lvl": "ONE PROBLEM", "status": "warning", "t": ["type, at the", "document"]},
+            "CONST": {"c": 2, "r": 1, "k": "t", "lvl": "ONE PROBLEM", "status": "warning", "t": ["const, at", "/schema"]},
+            "LIST": {"c": 6, "r": 1, "k": "t", "lvl": "PROBLEMS", "status": "warning", "t": ["the list, in", "document order"]}
+          },
+          "edges": [
+            ["IN", "OBJ"],
+            ["OBJ", "SCHEMA", "yes"],
+            ["OBJ", "TYPE", "no"],
+            ["SCHEMA", "CONST", "yes"],
+            ["SCHEMA", "READ", "no"],
+            ["READ", "RULES"],
+            ["RULES", "ANY"],
+            ["ANY", "NONE", "no"],
+            ["ANY", "LIST", "yes"]
+          ],
+          "paths": [
+            {
+              "key": "ok",
+              "when": {"doc": "ok"},
+              "path": ["IN", "OBJ", "SCHEMA", "READ", "RULES", "ANY", "NONE"],
+              "outcome": "No problem: the empty list.",
+              "irrelevant": []
+            },
+            {
+              "key": "newer",
+              "when": {"doc": "newer"},
+              "path": ["IN", "OBJ", "SCHEMA", "READ", "RULES", "ANY", "NONE"],
+              "outcome": "No problem: a later writer of the major may write the tone, and a reader takes the default for it.",
+              "irrelevant": []
+            },
+            {
+              "key": "other",
+              "when": {"doc": "other"},
+              "path": ["IN", "OBJ", "SCHEMA", "CONST"],
+              "outcome": "One problem, const at /schema: a document of another major is refused whole and read no further.",
+              "irrelevant": []
+            },
+            {
+              "key": "list",
+              "when": {"doc": "list"},
+              "path": ["IN", "OBJ", "TYPE"],
+              "outcome": "One problem: type at the document itself. Nothing is thrown.",
+              "irrelevant": []
+            },
+            {
+              "key": "day",
+              "when": {"doc": "day"},
+              "path": ["IN", "OBJ", "SCHEMA", "READ", "RULES", "ANY", "LIST"],
+              "outcome": "Returned, never thrown: pattern, at the time's place.",
+              "irrelevant": []
+            },
+            {
+              "key": "twice",
+              "when": {"doc": "twice"},
+              "path": ["IN", "OBJ", "SCHEMA", "READ", "RULES", "ANY", "LIST"],
+              "outcome": "Returned, never thrown: key-once, at each place of the key after its first.",
+              "irrelevant": []
+            },
+            {
+              "key": "nokey",
+              "when": {"doc": "nokey"},
+              "path": ["IN", "OBJ", "SCHEMA", "READ", "RULES", "ANY", "LIST"],
+              "outcome": "Returned, never thrown: discriminator, at the element: only its kind and its key are read, and it has no usable key.",
+              "irrelevant": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "reliable",
+      "label": "Sequence",
+      "title": "A document checked by validate",
+      "lede": "Shown for a document that breaks one rule and one requirement of the schema: step through it, or click any message.",
+      "alt": "Sequence diagram",
+      "sequence": {
+        "kicker": "VALIDATE SEQUENCE",
+        "lifelines": [
+          {"key": "caller", "n": "caller", "side": "consumer"},
+          {"key": "validate", "n": "validate", "side": "client"},
+          {"key": "readdocument", "n": "readDocument", "side": "client"},
+          {"key": "acrosselements", "n": "acrossElements", "side": "client"},
+          {"key": "inoneelement", "n": "inOneElement", "side": "wire"},
+          {"key": "indocumentorder", "n": "inDocumentOrder", "side": "client"}
+        ],
+        "steps": [
+          {
+            "key": "validate-document",
+            "from": "caller",
+            "to": "validate",
+            "label": "validate(document)",
+            "n": "The caller hands in a parsed document, or any JSON value."
+          },
+          {
+            "key": "readdocument-document",
+            "from": "validate",
+            "to": "readdocument",
+            "label": "readDocument(document)",
+            "n": "One reading, by the forms the constructors write by."
+          },
+          {
+            "key": "one-walk-no-recursion",
+            "from": "readdocument",
+            "to": "readdocument",
+            "label": "one walk, no recursion",
+            "self": true,
+            "n": "The header, the tabs, each inspector entry's children, the legends and the footer, each element before what it holds. A time that is no instant is a pattern problem at its place."
+          },
+          {
+            "key": "problems-placed-elements",
+            "from": "readdocument",
+            "to": "validate",
+            "label": "problems, placed elements",
+            "ret": true,
+            "n": "The schema's problems in the order found, and every element read, with its place and the element that holds it."
+          },
+          {
+            "key": "acrosselements-document-placed",
+            "from": "validate",
+            "to": "acrosselements",
+            "label": "acrossElements(document, placed)",
+            "n": "The six rules across elements. It is skipped, with the rest of the rules, for a document of another schema or major."
+          },
+          {
+            "key": "rule-problems",
+            "from": "acrosselements",
+            "to": "validate",
+            "label": "rule problems",
+            "ret": true,
+            "n": "A key that stands a second time is a key-once problem at its later place."
+          },
+          {
+            "key": "inoneelement-kind-element",
+            "from": "validate",
+            "to": "inoneelement",
+            "label": "inOneElement(kind, element)",
+            "n": "Once for each element read: text-or-time and bar-bounds."
+          },
+          {
+            "key": "its-breaks",
+            "from": "inoneelement",
+            "to": "validate",
+            "label": "its breaks",
+            "ret": true,
+            "n": "validate gives each break the element's place and makes it a problem with ruleProblem."
+          },
+          {
+            "key": "indocumentorder-document-all",
+            "from": "validate",
+            "to": "indocumentorder",
+            "label": "inDocumentOrder(document, all)",
+            "n": "Only where there is a problem: a valid document gets the one shared empty list."
+          },
+          {
+            "key": "ordered-list",
+            "from": "indocumentorder",
+            "to": "validate",
+            "label": "the ordered list",
+            "ret": true,
+            "n": "A new frozen list: a value's problems before those of what it holds."
+          },
+          {
+            "key": "readonly-problem",
+            "from": "validate",
+            "to": "caller",
+            "label": "readonly Problem[]",
+            "ret": true,
+            "n": "A caller matches on keyword or rule and on at; the message is words for a person."
+          }
+        ],
+        "phases": [
+          {"key": "read", "label": "READ", "from": "validate-document", "to": "problems-placed-elements"},
+          {"key": "rules", "label": "RULES", "from": "acrosselements-document-placed", "to": "its-breaks"},
+          {"key": "order", "label": "ORDER", "from": "indocumentorder-document-all", "to": "ordered-list"},
+          {"key": "answer", "label": "ANSWER", "from": "readonly-problem", "to": "readonly-problem"}
+        ]
+      }
+    },
+    {
+      "key": "lifecycles",
+      "label": "Lifecycles",
+      "title": "How a value is made, how a document is read, and the rules both keep",
+      "lede": "Nothing here starts or stops: a value is made once and never changes, and a check keeps no state.",
+      "cards": [
+        {
+          "key": "making-value",
+          "title": "Making a value",
+          "sub": "every constructor, in order",
+          "phase": "start",
+          "body": [
+            {
+              "key": "steps",
+              "kind": "steps",
+              "items": [
+                {"key": "argument-is-plain-object", "text": "the argument is a plain object"},
+                {"key": "every-field-is-one-kind", "text": "every field is one the kind takes"},
+                {"key": "each-field-in-schema-s", "text": "each field, in the schema's order: its type, set, pattern and bound"},
+                {"key": "field-at-its-default-is", "text": "a field at its default is left out"},
+                {"key": "rule-within-one-element-for", "text": "the rule within one element, for a Text, a StatBar and a SlotBar"},
+                {"key": "copy-is-frozen-at-every", "text": "the copy is frozen at every depth"}
+              ]
+            },
+            {
+              "key": "first-break-throws-value-shares",
+              "kind": "note",
+              "text": "**The first break throws.** The value shares nothing with the argument, so changing the argument later changes no value made from it."
+            }
+          ]
+        },
+        {
+          "key": "what-value-leaves-out",
+          "title": "What a value leaves out",
+          "sub": "the form a writer of the contract writes",
+          "phase": "start",
+          "body": [
+            {
+              "key": "table",
+              "kind": "table",
+              "use": "facts",
+              "columns": [{"key": "field", "text": "Field"}, {"key": "left-out-at", "text": "Left out at"}],
+              "rows": [
+                {"key": "tone-state", "cells": ["`tone`, `state`", "`\"neutral\"`, `\"live\"`"]},
+                {"key": "tone-mark-part-slot-or", "cells": ["the tone of a mark, a part, a slot or a pill's side", "the tone of the element that holds it"]},
+                {"key": "place-group", "cells": ["`place` of a Group", "a column"]},
+                {
+                  "key": "corners-role-heads-step-s",
+                  "cells": ["`corners`, `role`, `heads`, a step's `status`", "`\"square\"`, `\"body\"`, `\"none\"`, `\"todo\"`"]
+                },
+                {
+                  "key": "curved-background-scroll-open-on",
+                  "cells": ["`curved`, `background`, `scroll`, `open`, `on`", "`false`; the `on` of a `setSwitch` is always written"]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "key": "reading-document",
+          "title": "Reading a document",
+          "sub": "validate, in order",
+          "phase": "run",
+          "body": [
+            {
+              "key": "steps",
+              "kind": "steps",
+              "items": [
+                {"key": "document-another-schema-or-major", "text": "a document of another schema or major: one problem, and no more is read"},
+                {
+                  "key": "one-walk-with-work-list",
+                  "text": "one walk, with a work list and no recursion: the schema's requirements, and each element with its place"
+                },
+                {"key": "six-rules-across-elements", "text": "the six rules across elements"},
+                {"key": "two-rules-within-one-element", "text": "the two rules within one element"},
+                {"key": "every-problem-put-in-document", "text": "every problem put in document order"}
+              ]
+            }
+          ]
+        },
+        {
+          "key": "what-validate-reports",
+          "title": "What validate reports",
+          "sub": "each with its place, a JSON Pointer",
+          "phase": "run",
+          "body": [
+            {
+              "key": "table",
+              "kind": "table",
+              "use": "facts",
+              "columns": [{"key": "from", "text": "From"}, {"key": "ids", "text": "Ids"}],
+              "rows": [
+                {
+                  "key": "schema-as-keyword",
+                  "cells": ["the schema, as `keyword`", "`const` `type` `required` `pattern` `maxLength` `minimum` `minItems` `discriminator` `enum`"]
+                },
+                {
+                  "key": "contract-as-rule-across-elements",
+                  "cells": ["the contract, as `rule`, across elements", "`key-once` `key-target` `target-kind` `tabs-together` `canvas-place` `subject-once`"]
+                },
+                {"key": "contract-as-rule-within-one", "cells": ["the contract, as `rule`, within one element", "`text-or-time` `bar-bounds`"]}
+              ]
+            }
+          ]
+        },
+        {
+          "key": "rules",
+          "title": "Rules",
+          "phase": "run",
+          "body": [
+            {
+              "key": "constructor-is-writer-validate-reader",
+              "kind": "note",
+              "text": "**A constructor is a writer, validate a reader.** A constructor refuses a tone it does not know; `validate` reads one as the default, since a later writer of the same major may write it."
+            },
+            {
+              "key": "newer-document-gives-no-problem",
+              "kind": "note",
+              "text": "**A newer document gives no problem** for a field, a mark, an action or a placement it holds that this reader does not know. Of an element of a kind it does not know, only the kind and the key are read."
+            },
+            {
+              "key": "copies-equal-contract-s-names",
+              "kind": "note",
+              "text": "**The copies equal the contract's.** The names, patterns and forms are the package's own; gating tests hold each equal to the schema's. The code reads no file of the contract."
+            }
+          ]
+        }
+      ],
+      "legend": [
+        {"key": "making-value", "mark": {"phase": "start"}, "text": "making a value"},
+        {"key": "reading-document-rules", "mark": {"phase": "run"}, "text": "reading a document, and the rules"}
+      ]
+    }
+  ],
+  "guarantees": [
+    {
+      "key": "failure-model",
+      "title": "Failure model",
+      "body": [
+        {
+          "key": "list",
+          "kind": "list",
+          "items": [
+            {
+              "key": "thrown-typeerror-by-constructor-at",
+              "text": "Thrown: a `TypeError` by a constructor, at the first break, naming the constructor and the field, as in `Card: the \"text\" field must be of type string. Received undefined`."
+            },
+            {
+              "key": "returned-problems-document-by-validate",
+              "text": "Returned: the problems of a document by `validate`, each `keyword` or `rule` with `at` and `message`; an empty list for a valid one. It never throws for a JSON value."
+            },
+            {"key": "string-too-long-for-engine", "text": "A string too long for the engine to test against a pattern is read as one that does not match."},
+            {
+              "key": "field-set-on-object-prototype",
+              "text": "{gap|A field set on `Object.prototype` is read by the two rules within one element, so a valid Text can be refused.}"
+            },
+            {
+              "key": "groups-nested-thousands-deep-that",
+              "text": "{gap|Groups nested thousands deep that all share one key cost time and memory by the square of the depth: 14 s at 10,000 deep.}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "extension-points",
+      "title": "Extension points",
+      "body": [
+        {
+          "key": "list",
+          "kind": "list",
+          "items": [
+            {
+              "key": "no-seam-plain-functions-frozen",
+              "text": "No seam: plain functions and frozen values, no class and no hook {tier|call · Experimental} {tier|closed}"
+            },
+            {
+              "key": "new-kind-element-is-change",
+              "text": "A new kind of element is a change to the contract, and to the forms and a constructor here in the same change."
+            },
+            {
+              "key": "entry-point-s-opening-comment",
+              "text": "The entry point's opening comment states the tier: Experimental until module 1's first release. No single export carries a tier of its own."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "test-sets",
+      "title": "Test sets",
+      "sub": "31 files · 141 cases",
+      "body": [
+        {
+          "key": "bars",
+          "kind": "bars",
+          "label": "Test files per test set",
+          "rows": [
+            {"key": "gating", "name": "gating", "count": 8, "text": "8"},
+            {"key": "component", "name": "component", "count": 13, "text": "13"},
+            {"key": "deterministic", "name": "deterministic", "count": 8, "text": "8"},
+            {"key": "nonfunctional", "name": "nonfunctional", "count": 2, "text": "2"}
+          ]
+        },
+        {
+          "key": "under-test-set-elements-one",
+          "kind": "text",
+          "text": "Under `test/<set>/elements/`, one file per module; run one set with `npm run test:gating`, `test:component`, … Two more gating files hold the entry point and that this folder's code is pure. {gap|No test holds the code in a browser.}"
+        }
+      ]
+    },
+    {
+      "key": "compatibility-versioning",
+      "title": "Compatibility & versioning",
+      "body": [
+        {
+          "key": "list",
+          "kind": "list",
+          "items": [
+            {"key": "0-1-0-snapshot-with", "text": "`0.1.0-SNAPSHOT`, with the package; private, nothing released."},
+            {
+              "key": "writes-reads-board-elements-1",
+              "text": "Writes and reads `board-elements/1`, Experimental: an incompatible change may still be made under the same major."
+            },
+            {
+              "key": "checked-gating-tests-hold-names",
+              "text": "Checked: the gating tests hold the names, patterns and forms equal to the schema, `validate` to every document the contract is tested with, and the entry point to its list of names."
+            },
+            {"key": "stamp-must-name-instant-2026", "text": "A stamp must name an instant: `2026-02-30T14:07:00Z` is refused."}
+          ]
+        }
+      ]
+    },
+    {
+      "key": "thread-safety",
+      "title": "Thread safety",
+      "body": [
+        {
+          "key": "list",
+          "kind": "list",
+          "items": [
+            {
+              "key": "no-state-is-kept-between",
+              "text": "No state is kept between calls: equal arguments give equal results, which the deterministic set holds."
+            },
+            {"key": "every-value-made-every-list", "text": "Every value made, and every list of problems, is frozen at every depth."},
+            {"key": "no-callback-it-never-calls", "text": "No callback: it never calls the caller's code."}
+          ]
+        }
+      ]
+    },
+    {
+      "key": "resources-to-close",
+      "title": "Resources to close",
+      "body": [{"key": "list", "kind": "list", "items": [{"key": "nothing-to-close-it-opens", "text": "Nothing to close: it opens no file, socket or timer."}]}]
+    },
+    {
+      "key": "on-your-classpath",
+      "title": "On your classpath",
+      "body": [
+        {
+          "key": "list",
+          "kind": "list",
+          "items": [
+            {"key": "nothing-no-dependency-at-run", "text": "Nothing: no dependency at run time, and no Node module."},
+            {
+              "key": "one-import-path-spartanlaboratories-dashboards",
+              "text": "One import path, `@spartanlaboratories/dashboards`; no other path of the package can be imported."
+            },
+            {"key": "who-may-use-it-is", "text": "{gap|Who may use it is not recorded yet: the registry holds no visibility for dashboards-js.}"}
+          ]
+        }
+      ]
+    }
+  ],
+  "context": [
+    {
+      "key": "roadmap",
+      "title": "Roadmap",
+      "sub": "1 item · 2026-12-22",
+      "body": [
+        {
+          "key": "roadmap",
+          "kind": "roadmap",
+          "rows": [
+            {
+              "key": "dashboards-1",
+              "issue": 1,
+              "repo": "SpartanLaboratories/.dashboards",
+              "title": "[The contract and dashboards-js: the repository, the contract and module 1 up to its first release](board:1) {small|tracking issue · its units in landing order}",
+              "chain": {
+                "landed": 2,
+                "total": 10,
+                "units": [
+                  {"name": "The repository and the JavaScript package", "state": "done"},
+                  {"name": "The contract", "state": "done"},
+                  {"name": "Elements and the board-kind registry, in JavaScript", "state": "current"},
+                  {"name": "The plain HTML preview", "state": "todo"},
+                  {"name": "The repository work board's JavaScript definition", "state": "todo"},
+                  {"name": "The org work board's JavaScript definition", "state": "todo"},
+                  {"name": "The issue and tracking boards in JavaScript: the board itself", "state": "todo"},
+                  {"name": "The issue and tracking boards in JavaScript: the remaining Tabs", "state": "todo"},
+                  {"name": "The tooling and the built file", "state": "todo"},
+                  {"name": "Module 1's first release", "state": "todo"}
+                ]
+              },
+              "badges": [{"key": "open", "text": "open"}],
+              "holds": [
+                {
+                  "key": "issues",
+                  "kind": "issues",
+                  "rows": [
+                    {
+                      "key": "dashboards-6",
+                      "issue": 6,
+                      "repo": "SpartanLaboratories/.dashboards",
+                      "title": "Elements and the board-kind registry, in JavaScript",
+                      "board": true,
+                      "note": "its branch is what this board shows",
+                      "badges": [{"key": "open", "text": "open"}]
+                    },
+                    {
+                      "key": "dashboards-13",
+                      "issue": 13,
+                      "repo": "SpartanLaboratories/.dashboards",
+                      "title": "Module 1's first release",
+                      "board": true,
+                      "note": "releases these exports as the package's public surface",
+                      "badges": [{"key": "open", "text": "open"}]
+                    }
+                  ]
+                },
+                {
+                  "key": "two-its-units-are-landed",
+                  "kind": "text",
+                  "text": "Two of its units are landed: the package this code stands in ([#4](issue:4)) and the contract it is held to ([#5](issue:5)). The six others build on this system: the preview draws what it builds ([#7](issue:7)), the kinds of board make their elements with it ([#8](issue:8), [#9](issue:9), [#10](issue:10), [#11](issue:11)), and the tooling writes and checks its documents ([#12](issue:12)).",
+                  "role": "more"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "unscheduled-issues",
+      "title": "Unscheduled issues",
+      "sub": "0 open · 2026-12-22",
+      "body": [
+        {
+          "key": "none-every-open-issue-repository",
+          "kind": "text",
+          "text": "None: every open issue of the repository belongs to one of its three tracking issues.",
+          "role": "remark"
+        }
+      ]
+    },
+    {
+      "key": "plans-documents",
+      "title": "Plans and documents",
+      "body": [
+        {
+          "key": "documents",
+          "kind": "documents",
+          "items": [
+            {
+              "key": "1-design-repository-s-systems",
+              "text": "[#1 design](file:docs/plans/1-contract-and-dashboards-js/architecture.md) — the repository's systems design: this system is in its §6.2, its extension and stability in §9"
+            },
+            {
+              "key": "6-plan-as-built-consequences",
+              "text": "[#6 plan](file:docs/plans/1-contract-and-dashboards-js/6-js-elements/plan.md) · [as built](file:docs/plans/1-contract-and-dashboards-js/6-js-elements/final-implementation.md) · [consequences](file:docs/plans/1-contract-and-dashboards-js/6-js-elements/consequences.md) — the change file by file, what it built and measured, the known gaps and the follow-ups"
+            },
+            {
+              "key": "contract-s-readme-form-it",
+              "text": "[The contract's README](file:contract/README.md) — the form it writes, the rules beyond the schema and the rule for versions"
+            },
+            {
+              "key": "readme-example-value-built-document",
+              "text": "[README](file:README.md) — an example of a value built, a document checked and a kind added"
+            },
+            {"key": "workspace-dsl-c4-model-beside", "text": "`workspace.dsl` — the C4 model beside this board; the C4 tab is rendered from it"},
+            {"key": "issue-board-that-shaped-system", "text": "Issue board that shaped the system: [#6](issue:6)"},
+            {
+              "key": "repository-work-board-every-planning",
+              "text": "[Repository work board](work-board:) — every planning and development run in the repository"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "footer": "Corresponds to `workspace.dsl`. Code is authoritative on any conflict.",
+  "links": {
+    "repository": "https://github.com/SpartanLaboratories/.dashboards",
+    "source": "https://github.com/SpartanLaboratories/.dashboards/blob/main/dashboards-js/src/",
+    "workBoard": "at:docs/plans",
+    "boards": {
+      "1": "at:docs/plans/1-contract-and-dashboards-js",
+      "4": "at:docs/plans/1-contract-and-dashboards-js/4-repository-foundation",
+      "5": "at:docs/plans/1-contract-and-dashboards-js/5-contract",
+      "6": "at:docs/plans/1-contract-and-dashboards-js/6-js-elements"
+    }
+  },
+  "record": ["divergences from the template: none"]
+}
+</script>
 
 <!-- The board's state. A verbatim copy of state.json beside the board (scripts/embed.js state.json index.html state): its stamp, version and
      last amendment, which apply-state.js restamps on a feature branch and at the landing (system/RULES.md §10). -->
@@ -984,25 +2062,219 @@ const utcIso=s=>{ const d=new Date(String(s).replace(" ","T")); return isNaN(d)?
 const LOCAL_FMT={day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit",timeZoneName:"short"};
 const when=v=>{ const s=String(v==null?"":v).trim(), u=STAMP_RE.test(s)&&utcIso(s); return u?`<time datetime="${u}" title="${u} (UTC)">${esc(new Date(u).toLocaleString(undefined,LOCAL_FMT))}</time>`:esc(s); };
 const day=v=>{ const s=String(v==null?"":v).trim(), u=STAMP_RE.test(s)&&utcIso(s); return u?`<time datetime="${u}" title="${u} (UTC)">${esc(new Date(u).toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"}))}</time>`:esc(s); };
+/* ---------- The content of the board, as data (system/RULES.md §2, "The content of a board, as data") ----------
+   What draws a board from its content block, a verbatim copy of content.json: parts() gives the HTML of each place the template marks
+   <template data-content="…"></template>, the MODEL the renderers below read, and the board's links. It touches no document, so
+   system/scripts/contentlib.js runs this same text to read and check a board: the marks of a text and the look-up of a decision path stand
+   here once. A board that keeps its content as HTML has no content block and none of those places, and none of this applies to it. */
+const boardContent=(()=>{
+const has=(o,k)=>Object.prototype.hasOwnProperty.call(o,k), q=v=>JSON.stringify(v), list=v=>v==null?[]:[].concat(v);
+const E=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"), A=s=>E(s).replace(/"/g,"&quot;");
+/* ----- A marked text ----- */
+/* the named marks, each with the element that draws it; `dot` stands alone, every other holds words */
+const MARK={gap:["span","gap"],badge:["span","badge"],tier:["span","tier-badge"],archived:["span","archtag"],small:["small",""],kind:["span","k"],plain:["span",""],swatch:["span","sw"],"check-ok":["span","chk ok"],"check-gap":["span","chk gapc"],"check-none":["span","chk none"],planned:["span","badge planned"],dot:["span","dot"]};
+const MARKS=Object.keys(MARK);
+/* where a link leads: { to: "outside" | "at" | "file" | "board" | "issue" | "work-board", target } */
+function linkTarget(t){
+  if(/^(https?:\/\/|mailto:)\S+$/.test(t)) return {to:"outside",target:t};
+  const m=/^(at|file|board|issue|work-board):(.*)$/.exec(t);
+  if(!m) throw new Error(`a link leads to ${q(t)}, which is no address outside and none of at:, file:, board:, issue:, work-board:`);
+  const [,to,target]=m;
+  if(to==="work-board"){ if(target) throw new Error(`work-board: takes nothing after it, not ${q(target)}`); }
+  else if(to==="board"||to==="issue"){ if(!/^[1-9]\d*$/.test(target)) throw new Error(`${to}: takes an issue's number, not ${q(target)}`); }
+  else {
+    const p=target.split("#")[0];
+    if(!p||p.startsWith("/")||/[\s\\]/.test(p)||p.split("/").includes("..")) throw new Error(`${to}: takes a path from the repository's root, not ${q(target)}`);
+    if(to==="at"?/\.html$|\/$/.test(p):/^docs\/(dashboards\/(.*\/)?index|plans\/(.*\/)?(index|dashboard))\.html$/.test(p)) throw new Error(`${q(t)}: a board is named by its folder, at:<folder>, never by its HTML file`);
+  }
+  return {to,target};
+}
+/* the runs of a text: { text } | { code } | { bold: runs } | { stress: runs } | { words: runs, to, target } | { mark, words?: runs, part?, system? } */
+function parseText(s){
+  let i=0;
+  const fail=m=>{ throw new Error(`${m} (character ${i+1})`); };
+  const go=end=>{
+    const out=[]; let t="";
+    const flush=()=>{ if(t) out.push({text:t}); t=""; };
+    for(;;){
+      if(i>=s.length){ if(end) fail(`a mark is not closed: ${q(end)} is missing`); flush(); return out; }
+      if(end&&s.startsWith(end,i)){ flush(); i+=end.length; return out; }
+      const c=s[i];
+      if(c==="\\"){ if(!/[\\`*{}[\]|]/.test(s[i+1]||"")) fail("a backslash stands before no mark"); t+=s[i+1]; i+=2; }
+      else if(c==="`"){ const j=s.indexOf("`",i+1); if(j<0) fail("code is not closed"); if(j===i+1) fail("code holds nothing"); flush(); out.push({code:s.slice(i+1,j)}); i=j+1; }
+      else if(c==="*"){ flush(); const m=s.startsWith("**",i)?"**":"*"; i+=m.length; const words=go(m); if(!words.length) fail("bold or stress holds nothing"); out.push(m==="**"?{bold:words}:{stress:words}); }
+      else if(c==="["){
+        flush(); i++; const words=go("]"); if(!words.length) fail("a link holds no words"); if(s[i]!=="(") fail("a link's words are not followed by its address");
+        let d=1, j=i+1; for(;j<s.length&&d;j++) d+=s[j]==="("?1:s[j]===")"?-1:0;
+        if(d) fail("a link's address is not closed");
+        let at; try{ at=linkTarget(s.slice(i+1,j-1)); }catch(e){ fail(e.message); }
+        out.push({words,...at}); i=j;
+      } else if(c==="{"){
+        flush(); const m=/^\{([a-z-]+)((?: (?:part|system)=[^\s|{}]+)*)([|}])/.exec(s.slice(i));
+        if(!m||!MARKS.includes(m[1])) fail("a brace opens no mark of the set");
+        if((m[1]==="dot")!==(m[3]==="}")) fail(m[1]==="dot"?"{dot} holds no words":`{${m[1]}|…} holds words`);
+        const r={mark:m[1]}; m[2].trim().split(" ").filter(Boolean).forEach(a=>{ const [k,v]=a.split("="); if(has(r,k)) fail(`a mark names its ${k} twice`); r[k]=v; }); i+=m[0].length;
+        if(m[3]==="|") r.words=go("}");
+        out.push(r);
+      } else if(/[\]}|]/.test(c)) fail(`${q(c)} closes nothing: write it with a backslash`);
+      else { t+=c; i++; }
+    }
+  };
+  return go(null);
+}
+const wordsOf=R=>R.map(r=>r.text||r.code||wordsOf(r.bold||r.stress||r.words||[])).join("");
+const plainText=s=>wordsOf(parseText(s));
+/* ----- A decision path ----- */
+/* the state every combination of a flow's controls gives, and the line of its paths a state takes: the first whose `when` matches, or null */
+const statesOf=controls=>controls.reduce((L,c)=>L.flatMap(s=>c.options.map(o=>({...s,[c.key]:o[0]}))),[{}]);
+const takes=(line,s)=>Object.entries(line.when).every(([k,v])=>list(v).includes(s[k]));
+const litPath=(flow,s)=>flow.paths.find(p=>takes(p,s))||null;
+/* ----- Links ----- */
+/* a path from the repository's root as an address from the folder `dir` in it, and a board, named by its folder, as its page's: an issue
+   board's is dashboard.html, any other's index.html */
+function relative(dir,to){ const a=dir.split("/").filter(Boolean), b=to.split("/"); let k=0; while(k<a.length&&k<b.length-1&&a[k]===b[k]) k++; return "../".repeat(a.length-k)+b.slice(k).join("/"); }
+const boardFile=(t,issue)=>{ const [p,...f]=t.split("#"); return `${p}/${issue||/^docs\/plans\/[^/]/.test(p)?"dashboard":"index"}.html${f.length?"#"+f.join("#"):""}`; };
+const folderOf=C=>C.kind==="repository"?"docs/dashboards":`docs/dashboards/${C.key}`;
+
+/* the parts of the board of content C, standing in the folder `dir` of its repository */
+function parts(C,dir){
+  dir=dir==null?folderOf(C):dir;
+  const one=C.kind==="system", tab=k=>C.tabs.find(t=>t.key===k)||{}, PH={start:"ph1",run:"ph2",stop:"ph3"}, SIDE={server:"srv",client:"cli",wire:"wir",consumer:"con",external:"ext"}, BAR={server:"bs",client:"bc",wire:"bw"};
+  const cls=(...L)=>{ const c=L.filter(Boolean).join(" "); return c?` class="${c}"`:""; }, tied=x=>(x.part?` data-part="${A(x.part)}"`:"");
+  const maps={};
+  /* a text's HTML; one whose marks do not read is shown as it is written (contentlib.js refuses it) */
+  const runs=R=>R.map(r=>{
+    if(r.text!=null) return E(r.text);
+    if(r.code!=null) return `<code>${E(r.code)}</code>`;
+    if(r.bold) return `<b>${runs(r.bold)}</b>`;
+    if(r.stress) return `<i>${runs(r.stress)}</i>`;
+    if(r.mark){ const [t,c]=MARK[r.mark]; return `<${t}${cls(c)}${tied(r)}${r.system?` data-sys="${A(r.system)}"`:""}>${runs(r.words||[])}</${t}>`; }
+    const w=runs(r.words);
+    if(r.to==="board"||r.to==="issue") return `<a data-${r.to}="${A(r.target)}">${w}</a>`;
+    if(r.to==="work-board") return `<a data-workboard>${w}</a>`;
+    if(r.to==="outside") return `<a href="${A(r.target)}"${/^https?:/.test(r.target)?' target="_blank" rel="noopener"':""}>${w}</a>`;
+    return `<a href="${A(relative(dir,r.to==="at"?boardFile(r.target):r.target))}">${w}</a>`; }).join("");
+  const rich=s=>{ let R; try{ R=parseText(s); }catch(e){ return E(s); } return runs(R); };
+  const swatch=x=>x.system?`<span class="sw" data-sys="${A(x.system)}"></span>`:"";
+  const head=(t,x)=>`<${t}>${swatch(x)}${rich(x.title)}${x.sub!=null?` <small>${rich(x.sub)}</small>`:""}</${t}>`;
+  const lede=x=>`<p class="lede">${rich(x.lede)}</p>`;
+
+  /* ----- Blocks (a Card's body, a Tab's) ----- */
+  const row=r=>`<tr${cls(PH[r.phase],r.planned&&"planned")}${tied(r)}${r.of?` data-sys="${A(r.of)}"`:""}>${r.cells.map((c,i)=>{ const x=typeof c==="string"?{text:c}:c, t=x.head?"th":"td";
+    return `<${t}${cls(x.number&&"n")}${x.span?` colspan="${x.span}"`:""}${x.rows?` rowspan="${x.rows}"`:""}${x.oneLine?' style="white-space:nowrap"':""}>${i===0?swatch(r):""}${rich(x.text)}</${t}>`; }).join("")}</tr>`;
+  const TABLE={facts:"tbl",matrix:"matrix",systems:"gtbl"};
+  const table=b=>{ const h=`<table class="${TABLE[b.use]}">${b.columns?`<thead><tr>${b.columns.map(c=>`<th${cls(c.number&&"n")}>${rich(c.text)}</th>`).join("")}</tr></thead>`:""}<tbody>${b.rows.map(row).join("")}</tbody></table>`; return b.wide?`<div class="scroll">${h}</div>`:h; };
+  const bars=b=>{ const max=Math.max(...b.rows.map(r=>r.count))||1; return `<div class="bars" role="table" aria-label="${A(b.label)}">${b.rows.map(r=>`<span class="lbl">${rich(r.name)}</span><span class="trk"><span class="fil" style="width:${Math.round(1000*r.count/max)/10}%"></span></span><span class="val">${rich(r.text)}</span>`).join("")}</div>`; };
+  const chain=c=>`<span class="chainprog" data-landed="${c.landed}" data-total="${c.total}">${c.units.map(u=>`<span data-unit="${u.state}">${E(u.name)}</span>`).join("")}</span>`;
+  const issue=r=>{
+    if(r.issue==null) return (r.lead!=null?`<small>${rich(r.lead)}</small>`:"")+`<span>${rich(r.text)}</span>`;
+    const said=[r.board?`<a data-board="${r.issue}">${rich(r.title)}</a>`:rich(r.title),r.chain?chain(r.chain):"",r.note!=null?`<small>${rich(r.note)}</small>`:""].filter(Boolean).join(" ");
+    return `<a href="https://github.com/${A(r.repo)}/issues/${r.issue}" target="_blank" rel="noopener">#${r.issue}</a><span>${said}</span>`
+      +(r.badges?`<span class="tags">${r.badges.map(b=>`<span class="badge${b.kind?" "+b.kind:""}"${b.system?` data-sys="${A(b.system)}"`:""}>${rich(b.text)}</span>`).join("")}</span>`:""); };
+  /* an arrow's head, named for the drawing that holds it: two drawings of one board never share it, since one in a hidden Tab draws nothing */
+  const arrow=id=>`<defs><marker id="${id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--ink-2)"/></marker></defs>`;
+  const label=(n,c)=>`<text${cls(c)} x="${n.at.x}" y="${n.at.y}"${n.align?` text-anchor="${n.align}"`:""}>${rich(n.text)}</text>`;
+  /* a state machine: its states, then the moves between them, then its notes */
+  const states=(b,at)=>{ const id="arrow-"+at, p=x=>x.x+","+x.y, end=`marker-end="url(#${id})"`;
+    return `<svg class="states" viewBox="0 0 ${b.size.width} ${b.size.height}" role="img" aria-label="${A(b.label)}">${arrow(id)}`
+      +b.states.map(s=>`<rect class="${PH[s.phase]}" x="${s.at.x}" y="${s.at.y}" width="${s.size.width}" height="${s.size.height}" rx="5"/><text x="${s.text.x}" y="${s.text.y}" text-anchor="middle">${rich(s.name)}</text>`).join("")
+      +b.moves.map(m=>{ const P=m.points; return (m.curve?`<path d="M${p(P[0])} C${P.slice(1).map(p).join(" ")}" ${end}/>`:m.path?`<path d="M${p(P[0])} L${p(P[1])}" ${end}/>`:`<line x1="${P[0].x}" y1="${P[0].y}" x2="${P[1].x}" y2="${P[1].y}" ${end}/>`)
+        +(m.text!=null?label({text:m.text,at:m.textAt,align:m.align},"lab"):""); }).join("")
+      +list(b.notes).map(n=>label(n,"lab")).join("")+`</svg>`; };
+  /* boxes and lines at their places: a box is a system's, in its colour, or a third party's, neutral; a line of scope api is thick, one of
+     scope implementation thin. bodyMaps(), below, gives a box its entry in the inspector */
+  const edge=(b,t)=>{ const cx=b.at.x+b.size.width/2, cy=b.at.y+b.size.height/2, dx=t.at.x+t.size.width/2-cx, dy=t.at.y+t.size.height/2-cy; if(!dx&&!dy) return [cx,cy]; const k=Math.min(Math.abs(b.size.width/2/(dx||1e-9)),Math.abs(b.size.height/2/(dy||1e-9))); return [cx+dx*k,cy+dy*k].map(v=>Math.round(v*100)/100); };
+  const map=(b,at)=>{ const id="arrow-"+at, box=k=>b.boxes.find(x=>x.key===k), far=l=>l.planned||box(l.from).planned||box(l.to).planned; maps[at]=b;
+    return `<div class="scroll"><svg class="body-map" data-map="${A(at)}" viewBox="0 0 ${b.size.width} ${b.size.height}" role="img" aria-label="${A(b.label)}">${arrow(id)}`
+      +b.lines.map(l=>{ const [ax,ay]=edge(box(l.from),box(l.to)), [bx,by]=edge(box(l.to),box(l.from)), mx=(ax+bx)/2, my=(ay+by)/2, w=l.label?l.label.length*5.4+10:0;
+        return `<g${cls("ddep",l.scope==="implementation"?"impl":l.scope,far(l)&&"planned")}><path d="M${ax},${ay} L${bx},${by}" marker-end="url(#${id})"/>${l.label?`<rect class="lbg" x="${mx-w/2}" y="${my-7}" width="${w}" height="13" rx="6"/><text x="${mx}" y="${my+3}" text-anchor="middle">${E(l.label)}</text>`:""}</g>`; }).join("")
+      +b.boxes.map(x=>`<g${cls("dnode",x.outside&&"lib",x.planned&&"planned")} tabindex="0" role="button" data-id="${A(x.key)}"${x.system?` data-sys="${A(x.system)}"`:""} aria-label="${A(x.name)}"><rect x="${x.at.x}" y="${x.at.y}" width="${x.size.width}" height="${x.size.height}" rx="6"/><text class="t" x="${x.at.x+8}" y="${x.at.y+19}">${E(x.name)}</text><text class="s" x="${x.at.x+8}" y="${x.at.y+34}">${E(x.sub)}</text></g>`).join("")
+      +list(b.notes).map(n=>label(n,"note")).join("")+`</svg></div>`; };
+  const BLOCK={
+    text:b=>`<p${cls({more:"more",remark:"note"}[b.role])}>${rich(b.text)}</p>`,
+    note:b=>`<div${cls("callout",PH[b.phase])}>${rich(b.text)}</div>`,
+    list:b=>`<ul>${b.items.map(x=>`<li${tied(x)}>${rich(x.text)}</li>`).join("")}</ul>`,
+    documents:b=>`<ul class="docs">${b.items.map(x=>`<li>${rich(x.text)}</li>`).join("")}</ul>`,
+    steps:b=>`<ol class="steps">${b.items.map(x=>`<li${cls(PH[x.phase],x.planned&&"planned")}${tied(x)}>${rich(x.text)}</li>`).join("")}</ol>`,
+    issues:b=>`<ul class="issues">${b.rows.map(r=>`<li>${issue(r)}</li>`).join("")}</ul>`,
+    roadmap:(b,at)=>`<ol class="roadmap">${b.rows.map(r=>`<li>${r.issue!=null||r.lead!=null?`<div class="ri">${issue(r)}</div>`:rich(r.text)}${blocks(r.holds,at+"-"+r.key)}</li>`).join("")}</ol>`,
+    table,bars,states,map};
+  const blocks=(L,at)=>list(L).map(b=>BLOCK[b.kind](b,at+"-"+b.key)).join("");
+  const card=(c,name,at)=>`<div${cls(name,PH[c.phase])}${tied(c)}>${head("h3",c)}${blocks(c.body,at+"-"+c.key)}</div>`;
+
+  /* ----- Legends ----- */
+  const mark=m=>m.start?`<span class="pill ${m.start}">${rich(m.word)}</span>`:`<i${cls(...(m.side?[m.visibility==="public"&&"pub",SIDE[m.side],m.state==="planned"&&"pln"]:[PH[m.phase]||BAR[m.thread]||{dot:"dot",standalone:"std"}[m.shape]||(m.state==="planned"?"pln":"")]))}></i>`;
+  const entries=t=>list(t.legend).map(l=>`<span>${mark(l.mark)}${rich(l.text)}</span>`).join("");
+  /* a Legend of the board's own entries; `more` marks one bodyKeys(), below, completes from what its Tab draws */
+  const legend=(t,more)=>t.legend||more?`<div class="legend"${more?` id="${t.key}-key" data-drawn="${more}"`:""}>${entries(t)}</div>`:"";
+
+  /* ----- The Tabs ----- */
+  const T=tab("threads"), byName=Object.fromEntries(list(T.threads).map(t=>[t.name,t]));
+  const thread=t=>`<div${cls("thread",!t.plainRow&&t.side,t.planned&&"planned")}${t.sys?` data-sys="${A(t.sys)}"`:""}${tied(t)} data-t="${A(t.name)}" tabindex="0" role="button"><span class="n">${t.shown!=null?rich(t.shown):E(t.name)}</span>${t.start?`<span class="pill ${t.start.kind}">${rich(t.start.word)}</span>`:""}<span class="r">${rich(t.short)}</span></div>`;
+  const group=g=>g.kind?blocks([g],"threads"):`<div class="tside">${head("h3",g)}${list(g.threads).map(n=>thread(byName[n])).join("")}${list(g.body).map(b=>b.kind==="thread"?thread(byName[b.thread]):blocks([b],"threads-"+g.key)).join("")}</div>`;
+  const under=s=>s.kind?blocks([s],"threads"):head("h2",s).replace("<h2>",'<h2 style="margin-top:16px">')+lede(s)+blocks(s.body,"threads-"+s.key);
+  const svg=(id,h,t)=>`<svg id="${id}" viewBox="0 0 ${h}" role="img" aria-label="${A(t.alt!=null?t.alt:plainOf(t.title||t.label||""))}"></svg>`;
+  const plainOf=s=>{ try{ return plainText(s); }catch(e){ return s; } };
+  const S=tab("structure"), M=S.map||{}, L=tab("lifecycles");
+  const CORE=["systems","structure","c4","threads","datagrams","reliable","lifecycles"], own=C.tabs.filter(t=>!CORE.includes(t.key));
+  const CHIP={version:'<span class="chip" id="chip-version" hidden></span>',asis:'<span class="chip" id="chip-asis" hidden></span>',written:'<span class="chip" id="chip-written" hidden></span>',model:'<span class="chip model"><span class="ck">C4 model</span> <b>workspace.dsl</b> · <span id="dsl-stats">…</span></span>',systems:'<span class="chip"><span class="ck">systems</span> <b id="sys-count">…</b></span>'};
+  const slots={
+    header:`<header><div class="crumbs">${rich(C.header.trail)}</div><h1>${rich(C.header.name)}</h1><p class="function">${rich(C.header.function)}</p><div class="chips">${C.header.chips.map(c=>c.from?CHIP[c.from]:`<span${cls("chip",c.wide&&"wide")}${c.status?` data-sys-status="${A(c.status)}"`:""}><span class="ck">${rich(c.label)}</span> ${rich(c.value)}</span>`).join("")}</div></header>`,
+    figures:C.figures?`<section class="kpis" aria-label="Key figures">${C.figures.map(f=>`<div class="kpi-tile"><div class="l">${rich(f.label)}</div><div class="v">${rich(f.value)}</div>${f.note!=null?`<div class="s">${rich(f.note)}</div>`:""}${f.bar?`<div class="seg-bar" aria-hidden="true">${f.bar.map(b=>`<i style="width:${b.share}%;background:var(--${b.tone})"></i>`).join("")}</div>`:""}</div>`).join("")}</section>`:"",
+    tabs:C.tabs.map((t,i)=>`<button${cls("tab",t.key==="c4"&&"model")} role="tab" id="t-${t.key}" aria-controls="p-${t.key}" aria-selected="${i===0}">${rich(t.label)}</button>`).join(""),
+    "structure-map":svg("svg-structure",one?`1000 ${M.h||612}`:`1000 ${M.height||330}`,S), "structure-legend":legend(S),
+    "c4-lede":tab("c4").lede!=null?lede(tab("c4")):"",
+    "threads-groups":`<div class="threads">${list(T.groups).map(group).join("")}</div>`, "threads-legend":legend(T), "threads-after":list(T.after).map(under).join(""),
+    "datagrams-path":svg("svg-flow",one?"980 580":"980 300",tab("datagrams")), "reliable-steps":svg("svg-seq",one?"1000 600":"1000 300",tab("reliable")),
+    "lifecycles-cards":`<div class="lgrid">${list(L.cards).map(c=>card(c,"card","lifecycles")).join("")}</div>`, "lifecycles-legend":legend({...L,key:"lifecycles"},!one&&"systems"),
+    "own-tabs":own.map(t=>`<section class="view" role="tabpanel" id="p-${t.key}" aria-labelledby="t-${t.key}" data-body hidden>${head("h2",{...t,title:t.title!=null?t.title:t.label})}${lede(t)}${blocks(t.body,t.key)}${legend(t,"all")}</section>`).join(""),
+    guarantees:C.guarantees.map(c=>card(c,"guarantee-card","guarantees")).join(""), context:C.context.map(c=>card(c,"card","context")).join(""), footer:rich(C.footer)};
+  ["systems","structure","threads","datagrams","reliable","lifecycles"].forEach(k=>{ const t=tab(k); slots[k+"-head"]=t.key?head("h2",{...t,title:t.title!=null?t.title:t.label})+lede(t):""; });
+
+  /* ----- What the renderers read: MODEL, the links, what the inspector says on a Tab ----- */
+  const lines=T.threads?Object.fromEntries(T.threads.map(({name,short,shown,start,plainRow,...x})=>[name,one&&!x.sends?{...x,sends:[]}:x])):{};
+  const Q=tab("reliable").sequence||{kicker:"",lifelines:[],steps:[],phases:[]}, at=(K,k)=>K.findIndex(x=>x.key===k);
+  const NONE=[{key:"none",label:"",kicker:"",runsOn:"",foot:"",controls:[{key:"none",label:"",def:"",options:[["",""]]}],nodes:{},edges:[],paths:[{when:{},path:[],outcome:"",irrelevant:[]}]}];
+  const model={sides:C.sides,
+    structure:{...M,lanes:list(M.lanes).map(l=>[l.text,l.at.x,l.at.y,...(l.align?[l.align]:[])]),notes:list(M.notes).map(n=>({x:n.at.x,y:n.at.y,lines:n.lines})),nodes:list(M.nodes),...(one?{}:{deps:list(M.deps)})},
+    c4:tab("c4").elements||{},threads:lines,
+    flows:(tab("datagrams").flows||NONE).map(f=>{ const {key,label,paths,...x}=f; return {id:key,label,...x,paths:paths.map(({key:k,...p})=>p),rules:s=>litPath(f,s)}; }),
+    sequence:{kicker:Q.kicker,lifelines:Q.lifelines.map(({key,...x})=>x),phases:Q.phases.map(p=>[p.label,at(Q.steps,p.from),at(Q.steps,p.to)]),steps:Q.steps.map(({key,from,to,label:l,...x})=>({f:at(Q.lifelines,from),t:at(Q.lifelines,to),l,...x}))},
+    ...(C.words?{words:C.words}:{})};
+  const K=C.links, target=(a,is)=>relative(dir,boardFile(a.replace(/^at:/,""),is));
+  /* the page's title, on the browser's tab: the board's name, and on a system board its repository's after it, which two boards of one name differ by */
+  const repoName=one&&K.repository?K.repository.split("/").pop():"";
+  return {title:plainOf(C.header.name)+(repoName?" · "+repoName:""),slots,model,maps,hints:Object.fromEntries(Object.entries(C.hints||{}).map(([k,h])=>[k,`<p>${rich(h)}</p>`])),
+    links:{repository:K.repository||"",source:K.source||"",boards:Object.fromEntries(Object.entries(K.boards||{}).map(([n,a])=>[n,target(a,true)])),workBoard:{committed:K.workBoard?relative(dir,K.workBoard.replace(/^at:/,"")+"/index.html"):null,live:relative(dir,"docs/plans/.live/index.js")}}};
+}
+return {MARKS,linkTarget,parseText,plainText,statesOf,litPath,relative,boardFile,folderOf,parts};
+})();
+/* The board drawn from its content block before anything below reads the page: the places filled, a Tab the content leaves out hidden with
+   its Panel. CONTENT is what the renderers take from it: MODEL, the links, the boxes of the maps, what the inspector says on a Tab. */
+const CONTENT=(()=>{ const e=document.getElementById("content"), none={slots:{},model:{},maps:{},hints:{},links:{repository:"",source:"",boards:{},workBoard:null}}; if(!e) return none;
+  const P=boardContent.parts(JSON.parse(e.textContent)); document.title=P.title;
+  document.querySelectorAll("template[data-content]").forEach(t=>{ t.outerHTML=P.slots[t.dataset.content]||""; });
+  document.querySelectorAll(".view[role=tabpanel]").forEach(v=>{ if(!document.getElementById(v.getAttribute("aria-labelledby"))) v.hidden=true; });
+  return P; })();
 function localizeTimes(root){ (root||document).querySelectorAll("time[datetime]").forEach(t=>{ const u=STAMP_RE.test(t.getAttribute("datetime"))&&utcIso(t.getAttribute("datetime")); if(!u||t.dataset.local) return;
   t.dataset.local="1"; t.title=`${u} (UTC)`; t.textContent=new Date(u).toLocaleString(undefined,LOCAL_FMT); }); }
 window.addEventListener("DOMContentLoaded",()=>localizeTimes());
-const REPO="https://github.com/SpartanLaboratories/.dashboards";
-const SRC=REPO+"/blob/main/dashboards-js/src/"; // fill: every d.files entry links under here
+const REPO=CONTENT.links.repository;
+const SRC=CONTENT.links.source; // fill: every d.files entry links under here
 const NS="http://www.w3.org/2000/svg";
 const mk=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;};
 const txt=(p,x,y,lines,cls,anchor,dy)=>{const t=mk("text",{x,y,class:cls||"","text-anchor":anchor||"start"},p);(Array.isArray(lines)?lines:[lines]).forEach((l,i)=>{const s=mk("tspan",{x,dy:i?(dy||12):0},t);s.textContent=l;});return t;};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
-const flink=f=>`<a href="${SRC}${f}" target="_blank" rel="noopener">${f}</a>`;
+const flink=f=>SRC?`<a href="${SRC}${f}" target="_blank" rel="noopener">${f}</a>`:`<code>${f}</code>`;
 /* Links to an issue and its board (GUIDANCE.md §5; system/RULES.md §6). BOARDS maps an issue's number to its issue board, relative
    to this board, for every issue the board names whose board is in the repository; it is filled from the folders on disk
-   when the board is written, on its one line, and check-board.js fails an entry whose file is not there. Where an issue's number and
+   when the board is written (content.json, links), and check-board.js fails an entry whose file is not there. Where an issue's number and
    its title appear together they are two links: the number opens the GitHub issue (pair(), or a plain href in hand-written HTML)
    and the title opens the board, written <a data-board="N">title</a> by hand, plain text while the issue has none. A lone #n opens
    the board when one exists and the GitHub issue otherwise: ilink(n), or <a data-issue="N">#N</a> by hand. linkIssues() resolves
    the hand-written ones at load. */
-const BOARDS={"1":"../../plans/1-contract-and-dashboards-js/dashboard.html","4":"../../plans/1-contract-and-dashboards-js/4-repository-foundation/dashboard.html","5":"../../plans/1-contract-and-dashboards-js/5-contract/dashboard.html","6":"../../plans/1-contract-and-dashboards-js/6-js-elements/dashboard.html"}; // fill: issue number → its issue board relative to this board, on this one line, e.g. {"38":"../../plans/38-slug/dashboard.html"}
+const BOARDS=CONTENT.links.boards; // fill: issue number → its issue board relative to this board, on this one line, e.g. {"38":"../../plans/38-slug/dashboard.html"}
 /* the newest board of each issue on this machine (plan/RULES.md §1, "The newest board on this machine"): docs/plans/.live/boards.js, beside the
    live marker, which board.js --live writes in every checkout; opened from disk, an issue's link opens it (a run in flight in a worktree,
    a landed issue's live view copy) before BOARDS, the boards as committed; a published copy has no marker */
@@ -1013,7 +2285,7 @@ const boardOf=n=>(LIVE_BOARDS&&LIVE_BOARDS.get(String(n)))||(Object.prototype.ha
    marker, docs/plans/.live/index.js, which board.js --live writes in each checkout. A link to the repository work board opens the live view when
    its marker loads (the board on this machine), else the committed one, else stays plain text: the hand-written
    <a data-workboard>repository work board</a>, and the Plans card's line the renderer adds when the board has none. */
-const WORK_BOARD={"committed":"../../plans/index.html","live":"../../plans/.live/index.js"}; // fill: the repository work board relative to this board, on this one line: {"committed": "../../plans/index.html" or null, "live": "../../plans/.live/index.js"}
+const WORK_BOARD=CONTENT.links.workBoard; // fill: the repository work board relative to this board, on this one line: {"committed": "../../plans/index.html" or null, "live": "../../plans/.live/index.js"}
 /* A live marker (plan/RULES.md §5): a script in the git-ignored docs/plans/.live/ that sets one key of window.DASHBOARDS_LIVE; cb gets
    its value, or null when the marker is not there (a published copy, another clone, no live view on this machine). */
 function liveMark(src,key,cb){ if(!src){ cb(null); return; } const sc=document.createElement("script"); sc.src=src+(src.includes("?")?"&":"?")+"t="+Date.now();
@@ -1051,121 +2323,11 @@ window.addEventListener("DOMContentLoaded",()=>linkIssues());
 function inspect(html){ $("#insp-body").innerHTML=html; }
 function arrowDefs(svg,id,color){ const d=mk("defs",{},svg); const m=mk("marker",{id,viewBox:"0 0 10 10",refX:"9",refY:"5",markerWidth:"7",markerHeight:"7",orient:"auto-start-reverse"},d); mk("path",{d:"M0,0 L10,5 L0,10 z",fill:color||"var(--ink-2)"},m); const mo=mk("marker",{id:id+"-open",viewBox:"0 0 10 10",refX:"9",refY:"5",markerWidth:"7",markerHeight:"7",orient:"auto-start-reverse"},d); mk("path",{d:"M0,0 L10,5 L0,10",fill:"none",stroke:color||"var(--ink-2)","stroke-width":"1.5"},mo); const mon=mk("marker",{id:id+"-on",viewBox:"0 0 10 10",refX:"9",refY:"5",markerWidth:"7",markerHeight:"7",orient:"auto-start-reverse"},d); mk("path",{d:"M0,0 L10,5 L0,10 z",fill:"var(--on)"},mon); }
 
-/* =========================================================================
-   MODEL — the as-built behaviour this board draws (threads, flows, sequence) and the
-   hand-placed component map. Structure also lives in the DSL above; `c4` maps map
-   nodes to their DSL element so the two views cross-reference.
-   ========================================================================= */
+/* ---------- MODEL ----------
+   What the renderers below draw: the map, the C4 elements its boxes are, the threads, the decision paths, the sequence and the board's own
+   words, taken from the content block (system/content.schema.json says what each field is). */
 const MODEL = {
-  sides:{server:"constructors",client:"validation",wire:"shared by both",consumer:"the caller's code",external:"another system"},
-  c4:{elk:"repo.elements.ctors",marks:"repo.elements.ctors",actions:"repo.elements.ctors",places:"repo.elements.ctors",top:"repo.elements.ctors",build:"repo.elements.builder",
-    validate:"repo.elements.validation",read:"repo.elements.reading",across:"repo.elements.rules",order:"repo.elements.order",
-    forms:"repo.elements.forms",names:"repo.elements.forms",patterns:"repo.elements.forms",types:"repo.elements.types",one:"repo.elements.rules",problem:"repo.elements.problems",refusal:"repo.elements.refusals"},
-  structure: {
-    h:560,
-    lanes:[["CONSTRUCTORS",40,44,"start"],["VALIDATION",520,44,"start"],["SHARED BY BOTH",40,364,"start"]],
-    notes:[{x:40,y:544,lines:["The caller reaches the filled boxes through the package's one entry point, src/index.js; no other path of the package can be imported."]}],
-    nodes:[
-      {id:"elk",side:"server",vis:"pub",x:40,y:56,w:440,h:56,t:"31 element constructors",s:["Box, Text, Group, Card, Row, Tab, Chip, StatBar, Legend, Switch …","one per kind of element · one line each over build"],
-        d:{role:"One constructor for each of the 31 kinds of element. Each takes one object, the fields the document writes with the kind aside, and returns the element as a new frozen value, its kind first. An element's children are values other constructors returned, or plain values of the same form: each is checked for its kind alone, copied and frozen.",vis:"public · 31 functions",files:["elements/elements.js"],threads:["the caller's thread"]}},
-      {id:"marks",side:"server",vis:"pub",x:40,y:122,w:140,h:74,t:"7 marks",s:["Ring, Pulse,","RingPulse, FillPulse,","FullPulse, Arrow, Tracer"],
-        d:{role:"One constructor for each mark an element may carry. An Arrow and a Tracer name the key they end at; that the key stands in the document is validate's to check.",vis:"public · 7 functions",files:["elements/marks.js"],threads:["the caller's thread"]}},
-      {id:"actions",side:"server",vis:"pub",x:190,y:122,w:140,h:74,t:"7 actions",s:["select, showTab,","toggle, setSwitch,","openBoard, openLink …"],
-        d:{role:"One constructor for each action an element may carry: select, showTab, toggle, setSwitch, openBoard, openLink and openFile. An openBoard takes a data document's key, an openLink an absolute http or https address, an openFile a file's path in its repository.",vis:"public · 7 functions",files:["elements/actions.js"],threads:["the caller's thread"]}},
-      {id:"places",side:"server",vis:"pub",x:340,y:122,w:140,h:74,t:"4 placements",s:["column, wrap,","grid, canvas"],
-        d:{role:"One constructor for each way a Group places its children: in a column, in a wrapping line, in a grid of so many columns, or on a canvas of a given size.",vis:"public · 4 functions",files:["elements/placements.js"],threads:["the caller's thread"]}},
-      {id:"top",side:"server",vis:"pub",x:40,y:206,w:440,h:48,t:"boardElements",s:"the top level: schema, kind, title, header, tabs, inspector, legends, footer",
-        d:{role:"The top level of a board-elements/1 document. It writes the schema's name itself, takes one of the three board kind ids, and takes Tabs alone in tabs and Legends alone in legends.",vis:"public · function",files:["elements/board.js"],threads:["the caller's thread"]}},
-      {id:"build",side:"server",vis:"int",x:40,y:264,w:440,h:64,t:"build",s:["the one builder: checks the argument against its form,","leaves out each field at its default, copies and freezes"],
-        d:{role:"Every constructor is one line over build. It reads the kind's form, refuses a field the form does not take, checks each field in the form's order, leaves out a field at its default, applies the rule within one element and returns the value frozen. The first break throws.",vis:"internal · build, copyFrozen",files:["elements/build.js"],threads:["the caller's thread"]}},
-      {id:"validate",side:"client",vis:"pub",container:true,x:520,y:56,w:440,h:272,t:"validate",s:"any JSON value in · a frozen list of problems out",
-        d:{role:"Reads a document as a reader of the contract's major reads it and returns every problem it finds, in the order their places stand in the document. A document of another schema or major gives one problem, const at /schema. It keeps no state and never throws for a JSON value.",vis:"public · function",files:["elements/validate.js"],threads:["the caller's thread"]}},
-      {id:"read",side:"client",vis:"int",x:536,y:108,w:408,h:62,t:"readDocument",s:["one walk with a work list: what the schema refuses that a","reader refuses, and each element with its place"],
-        d:{role:"Walks the document once, without recursion, so that a document's depth costs heap and not stack. It reports what the schema refuses that a reader of the major refuses, and gathers the elements with their places and the elements that hold them. What a newer document adds gives no problem.",vis:"internal · function",files:["elements/reading.js"],threads:["the caller's thread"]}},
-      {id:"across",side:"client",vis:"int",x:536,y:180,w:408,h:62,t:"acrossElements",s:["the six rules across elements: key-once, key-target,","target-kind, tabs-together, canvas-place, subject-once"],
-        d:{role:"Applies the rules of the contract that stand across elements and that no schema can state: a key stands once, a target names an element of the kind its action acts on, a list that holds a Tab holds Tabs alone, at and size belong to a canvas's children, and the inspector holds one entry for a subject.",vis:"internal · function",files:["elements/rules.js"],threads:["the caller's thread"]}},
-      {id:"order",side:"client",vis:"int",x:536,y:252,w:408,h:62,t:"inDocumentOrder",s:["the problems in the order their places stand in the text;","the schema's before the rules' at one place"],
-        d:{role:"Gathers the problems' places into a tree of their segments and walks the document along that tree alone, so the order costs what the places hold and not a place for every value.",vis:"internal · function",files:["elements/order.js"],threads:["the caller's thread"]}},
-      {id:"forms",side:"wire",vis:"int",x:40,y:376,w:220,h:62,t:"57 forms",s:["each kind's fields, in the schema's","order: type, requirement, default"],
-        d:{role:"The forms of board-elements/1 as data: 31 elements, 7 marks, 7 actions, 4 placements, the top level and the 7 parts that carry no kind. The builder writes by them and the reading reads by them; gating tests hold each equal to the schema's.",vis:"internal · FORMS, UNIONS, formOf",files:["elements/forms.js"],threads:["the caller's thread"]}},
-      {id:"names",side:"wire",vis:"int",x:270,y:376,w:220,h:62,t:"names",s:["the kinds, 43 tones, 7 text roles,","2 states and the other named values"],
-        d:{role:"The names the schema holds, as frozen lists in the schema's order: the kinds of the four unions, the tones, the text roles, the states, a Box's corners, a Line's heads and a step's statuses.",vis:"internal · 10 lists",files:["elements/names.js"],threads:["the caller's thread"]}},
-      {id:"patterns",side:"wire",vis:"int",x:500,y:376,w:220,h:62,t:"6 patterns · matches",s:["key, selection key, document key,","stamp, address, path"],
-        d:{role:"The schema's patterns, compiled as a JSON Schema validator compiles them. matches reads a string the engine cannot test, one of millions of characters, as one that does not match, so that neither a constructor nor validate throws an engine's error for it.",vis:"internal · constants and a function",files:["elements/patterns.js"],threads:["the caller's thread"]}},
-      {id:"types",side:"wire",vis:"pub",x:730,y:376,w:230,h:62,t:"70 types",s:["Tree, BoardElement, Problem,","a type per kind … · JSDoc"],
-        d:{role:"The types a consumer names, written as JSDoc and checked by TypeScript: the document, each kind of element, mark, action and placement, the named values, the parts and a problem's two forms. The entry point exports 70 of them; the module exports no value.",vis:"public · types alone",files:["elements/types.js"],threads:["the caller's thread"]}},
-      {id:"one",side:"wire",vis:"int",x:40,y:450,w:293,h:62,t:"inOneElement",s:["the two rules within one element:","text-or-time, bar-bounds"],
-        d:{role:"Finds a Text that holds both text and time, or neither, a StatBar whose value is above its total and a SlotBar with more slots than its max. The builder throws on the first break; validate reports each.",vis:"internal · function",files:["elements/rules.js"],threads:["the caller's thread"]}},
-      {id:"problem",side:"wire",vis:"pub",x:343,y:450,w:294,h:62,t:"ruleProblem",s:["a rule's id, a JSON Pointer and a message,","as a frozen value"],
-        d:{role:"Builds a break of a rule, for the rules here and for the code of a kind of board, which chooses its own ids. It throws a TypeError for a place that is no JSON Pointer. Beside it, for the package alone: schemaProblem, isPointer and pointerTo.",vis:"public · function",files:["elements/problem.js"],threads:["the caller's thread"]}},
-      {id:"refusal",side:"wire",vis:"int",x:647,y:450,w:313,h:62,t:"refusals",s:["the words of every TypeError: the function,","the field as a JavaScript path, what it got"],
-        d:{role:"Builds the errors the constructors and the registry of board kinds throw, in the frame of Node's own refusals of an argument, what was received cut at 128 characters.",vis:"internal · 7 functions",files:["elements/refusal.js"],threads:["the caller's thread"]}}
-    ]
-  },
-  threads:{
-    "the caller's thread":{side:"wire",kind:"the caller's",daemon:false,created:"never by the system: every call runs where the caller makes it",runs:"a constructor's checks, copy and freeze; validate's walk, rules and order. Every call is synchronous and does no I/O.",sends:[],note:"Nothing is kept between calls, and the compiled patterns carry no position from one test to the next."}
-  },
-  flows:[
-    {id:"make",label:"a constructor",kicker:"A CONSTRUCTOR'S ARGUMENT",runsOn:"the caller's thread",foot:"build, the same for all 50 constructors; the last question for an element alone · runs on the caller's thread",
-     controls:[{key:"arg",label:"Argument",def:"ok",options:[["ok","every field well formed"],["dflt","a tone at its default"],["nul","null"],["extra","a field it does not take"],["miss","no text for a Card"],["day","30 February as a time"],["both","a Text with text and time"]]}],
-     names:{ok:"every field well formed",dflt:"a tone at its default",nul:"null",extra:"a field the kind does not take",miss:"a required field missing",day:"a time that names no instant",both:"a Text with both text and time"},
-     nodes:{
-       IN:{c:0,r:0,k:"p",t:["one argument,","the fields"]},
-       OBJ:{c:1,r:0,k:"d",t:["a plain","object?"]},
-       KNOWN:{c:2,r:0,k:"d",t:["every field","one it takes?"]},
-       FIELD:{c:3,r:0,k:"d",t:["each field","well formed?"]},
-       RULE:{c:4,r:0,k:"d",t:["the rule within","one element?"]},
-       VALUE:{c:5,r:0,k:"t",lvl:"BUILT",status:"good",t:["a new value,","frozen"]},
-       THROW:{c:3,r:2,k:"t",lvl:"THROWN",status:"critical",t:["a TypeError that","names the field"]}},
-     edges:[["IN","OBJ"],["OBJ","KNOWN","yes"],["KNOWN","FIELD","yes"],["FIELD","RULE","yes"],["RULE","VALUE","kept"],["OBJ","THROW","no"],["KNOWN","THROW","no"],["FIELD","THROW","no"],["RULE","THROW","broken"]],
-     rules(s){
-       const stop={nul:["OBJ"],extra:["OBJ","KNOWN"],miss:["OBJ","KNOWN","FIELD"],day:["OBJ","KNOWN","FIELD"],both:["OBJ","KNOWN","FIELD","RULE"]}[s.arg];
-       if(!stop) return {path:["IN","OBJ","KNOWN","FIELD","RULE","VALUE"],outcome:s.arg==="dflt"?"The value is built without the tone: a field at its default is left out.":"The value is built: its kind first, its fields in the schema's order, a frozen copy that shares nothing with the argument.",irrelevant:[]};
-       const why={nul:'Card: the argument must be of type object. Received null',extra:'Card: the "tittle" field is not a field of Card',miss:'Card: the "text" field must be of type string. Received undefined',day:'Text: the "time" field must be a whole-second UTC stamp that names an instant. Received "2026-02-30T14:07:00Z"',both:'Text: the argument must hold exactly one of "text" and "time"'}[s.arg];
-       return {path:["IN",...stop,"THROW"],outcome:"Thrown, a defect of the calling code: "+why+".",irrelevant:[]};
-     }},
-    {id:"check",label:"validate",kicker:"A DOCUMENT",runsOn:"the caller's thread",foot:"validate, for any JSON value · runs on the caller's thread",
-     controls:[{key:"doc",label:"Document",def:"ok",options:[["ok","a valid one"],["newer","a tone it does not know"],["other","board-elements/2"],["list","a list"],["day","30 February as a time"],["twice","one key twice"],["nokey","an unknown kind, no key"]]}],
-     names:{ok:"a valid document",newer:"a document with a tone this reader does not know",other:"a document of another major",list:"a list, no object",day:"a time that names no instant",twice:"a key that stands twice",nokey:"an element of an unknown kind with no key"},
-     nodes:{
-       IN:{c:0,r:0,k:"p",t:["any JSON value"]},
-       OBJ:{c:1,r:0,k:"d",t:["an object?"]},
-       SCHEMA:{c:2,r:0,k:"d",t:["names another","schema or major?"]},
-       READ:{c:3,r:0,k:"p",t:["reads every","element"]},
-       RULES:{c:4,r:0,k:"p",t:["applies the","eight rules"]},
-       ANY:{c:5,r:0,k:"d",t:["any problem?"]},
-       NONE:{c:6,r:0,k:"t",lvl:"VALID",status:"good",t:["an empty list"]},
-       TYPE:{c:1,r:1,k:"t",lvl:"ONE PROBLEM",status:"warning",t:["type, at the","document"]},
-       CONST:{c:2,r:1,k:"t",lvl:"ONE PROBLEM",status:"warning",t:["const, at","/schema"]},
-       LIST:{c:6,r:1,k:"t",lvl:"PROBLEMS",status:"warning",t:["the list, in","document order"]}},
-     edges:[["IN","OBJ"],["OBJ","SCHEMA","yes"],["OBJ","TYPE","no"],["SCHEMA","CONST","yes"],["SCHEMA","READ","no"],["READ","RULES"],["RULES","ANY"],["ANY","NONE","no"],["ANY","LIST","yes"]],
-     rules(s){
-       if(s.doc==="list") return {path:["IN","OBJ","TYPE"],outcome:"One problem: type at the document itself. Nothing is thrown.",irrelevant:[]};
-       if(s.doc==="other") return {path:["IN","OBJ","SCHEMA","CONST"],outcome:"One problem, const at /schema: a document of another major is refused whole and read no further.",irrelevant:[]};
-       const p=["IN","OBJ","SCHEMA","READ","RULES","ANY"];
-       if(s.doc==="ok"||s.doc==="newer") return {path:[...p,"NONE"],outcome:s.doc==="ok"?"No problem: the empty list.":"No problem: a later writer of the major may write the tone, and a reader takes the default for it.",irrelevant:[]};
-       const why={day:"pattern, at the time's place.",twice:"key-once, at each place of the key after its first.",nokey:"discriminator, at the element: only its kind and its key are read, and it has no usable key."}[s.doc];
-       return {path:[...p,"LIST"],outcome:"Returned, never thrown: "+why,irrelevant:[]};
-     }}
-  ],
-  sequence:{
-    kicker:"VALIDATE SEQUENCE",
-    lifelines:[{n:"caller",side:"consumer"},{n:"validate",side:"client"},{n:"readDocument",side:"client"},{n:"acrossElements",side:"client"},{n:"inOneElement",side:"wire"},{n:"inDocumentOrder",side:"client"}],
-    phases:[["READ",0,3],["RULES",4,7],["ORDER",8,9],["ANSWER",10,10]],
-    steps:[
-      {f:0,t:1,l:"validate(document)",n:"The caller hands in a parsed document, or any JSON value."},
-      {f:1,t:2,l:"readDocument(document)",n:"One reading, by the forms the constructors write by."},
-      {f:2,t:2,l:"one walk, no recursion",self:true,n:"The header, the tabs, each inspector entry's children, the legends and the footer, each element before what it holds. A time that is no instant is a pattern problem at its place."},
-      {f:2,t:1,l:"problems, placed elements",ret:true,n:"The schema's problems in the order found, and every element read, with its place and the element that holds it."},
-      {f:1,t:3,l:"acrossElements(document, placed)",n:"The six rules across elements. It is skipped, with the rest of the rules, for a document of another schema or major."},
-      {f:3,t:1,l:"rule problems",ret:true,n:"A key that stands a second time is a key-once problem at its later place."},
-      {f:1,t:4,l:"inOneElement(kind, element)",n:"Once for each element read: text-or-time and bar-bounds."},
-      {f:4,t:1,l:"its breaks",ret:true,n:"validate gives each break the element's place and makes it a problem with ruleProblem."},
-      {f:1,t:5,l:"inDocumentOrder(document, all)",n:"Only where there is a problem: a valid document gets the one shared empty list."},
-      {f:5,t:1,l:"the ordered list",ret:true,n:"A new frozen list: a value's problems before those of what it holds."},
-      {f:1,t:0,l:"readonly Problem[]",ret:true,n:"A caller matches on keyword or rule and on at; the message is words for a person."}
-    ]
-  }
+  ...CONTENT.model
 };
 
 /* =========================================================================
@@ -1214,7 +2376,7 @@ function parseDsl(src){
 /* a count and its noun, "1 view", "2 views" */
 const plural=(n,one,many)=>`${n} ${Number(n)===1?one:(many||one+"s")}`;
 const C4=parseDsl(document.getElementById("dsl").textContent);
-$("#dsl-stats").textContent=`${plural(C4.order.length,"element")} · ${plural(C4.rels.length,"relationship")} · ${plural(C4.views.length,"view")}`;
+if($("#dsl-stats")) $("#dsl-stats").textContent=`${plural(C4.order.length,"element")} · ${plural(C4.rels.length,"relationship")} · ${plural(C4.views.length,"view")}`;
 
 const el=id=>C4.elements[id];
 /* Planned, from the data (system/RULES.md §2, "Planned parts"): a part tied to a DSL element — a structure node through MODEL.c4 or its
@@ -1719,6 +2881,23 @@ function sectionKeys(){
       return [st.has("done")?`<span><i class="sbk"></i>a tracking issue's unit, in landing order: landed</span>`:"",st.has("cur")?`<span><i class="sbk cur"></i>bold: a unit in progress</span>`:"",st.has("todo")?`<span><i class="sbk todo"></i>dashed: a unit to come</span>`:""]; })()]);
 }
 sectionKeys();
+/* ---------- What a Tab of the board's own draws (content.json, a Tab with a body) ----------
+   A map's boxes in the inspector, and the Legends completed from what their Panel draws: the systems, what a map's boxes and lines are, how
+   far an input is checked, a gap, planned. A board that keeps its content as HTML has none of these. */
+function bodyMaps(){ document.querySelectorAll("svg.body-map").forEach(svg=>{ const m=CONTENT.maps[svg.dataset.map], box=k=>m.boxes.find(x=>x.key===k), list=(L,f)=>L.map(f).join("<br>");
+  const SCOPE={api:"api: on the consumer's compile classpath",implementation:"implementation: at runtime only"}, line=(l,k,a)=>`${a} <b>${esc(box(l[k]).name)}</b>${l.scope?" — "+SCOPE[l.scope]:l.label?" — "+esc(l.label):""}`;
+  svg.querySelectorAll(".dnode").forEach(g=>{ const x=box(g.dataset.id), out=m.lines.filter(l=>l.from===x.key), inn=m.lines.filter(l=>l.to===x.key);
+    const go=()=>{ svg.querySelectorAll(".dnode").forEach(y=>y.classList.toggle("sel",y===g));
+      inspect(`<div class="kicker">${x.outside?"OUTSIDE THE REPOSITORY":"SYSTEM"}${x.planned?" · PLANNED":""}</div><div class="name">${esc(x.name)}</div><div class="vis">${esc(x.sub)}</div><p>${esc(x.detail)}</p><dl>${out.length?`<dt>Depends on</dt><dd>${list(out,l=>line(l,"to","→"))}</dd>`:""}${inn.length?`<dt>Used by</dt><dd>${list(inn,l=>line(l,"from","←"))}</dd>`:""}</dl>`); };
+    g.addEventListener("click",go); g.addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); go(); } }); }); }); }
+function bodyKeys(){ document.querySelectorAll(".legend[data-drawn]").forEach(k=>{ const v=k.closest(".view"), all=k.dataset.drawn==="all", has=q=>[...v.querySelectorAll(q)].some(e=>!k.contains(e)), at=(q,i,w)=>all&&has(q)?`<span>${i}${w}</span>`:"";
+  const slugs=[...new Set([...v.querySelectorAll("[data-sys]")].filter(e=>!k.contains(e)).map(e=>e.dataset.sys))];
+  k.insertAdjacentHTML("beforeend",(typeof sysKey==="function"&&slugs.length?sysKey(slugs,has("tr[data-sys]")?"sbar":"sys"):"")
+    +at(".dnode.lib",'<i class="ext"></i>',"outside the repository")+at(".ddep.api",'<i class="lnapi"></i>',"api: on the consumer's compile classpath")+at(".ddep.impl",'<i class="lnimpl"></i>',"implementation: at runtime only")
+    +at(".chk.ok",'<span class="chk ok"></span>',"checked")+at(".chk.gapc",'<span class="chk gapc"></span>',"checked, with a known gap")+at(".chk.none",'<span class="chk none"></span>',"not checked")
+    +at(".gap",'<i class="gapk">gap</i>',"italic, muted: not established, said as a gap")+(has(".planned")&&!k.querySelector(".pln")?'<span><i class="pln"></i>planned, not built</span>':""));
+  if(!k.childElementCount) k.remove(); }); }
+bodyMaps(); bodyKeys();
 
 /* labels:begin. The labels of the Tabs the displays bring (verify/slots.json "tabs"): each a decided name, or null while it is undecided (the
    Tab is then never added). In a working copy of the skill an undecided label holds a placeholder, "⟦T-n⟧", which cannot pass for a name: the
@@ -2372,7 +3551,7 @@ addDisplayPlaces();
 
 /* ---------- Tabs ---------- */
 const tabs=[...document.querySelectorAll(".tab")];
-const DEFAULT_INSPECT={structure:"<p>Click a component or a tag for its role, source files, threads and its place in the C4 model.</p>",threads:"<p>Click a thread for when it is created, what runs on it and what it sends.</p>",lifecycles:"<p>The lifecycle facts are on the cards themselves, each with its source.</p>"};
+const DEFAULT_INSPECT={structure:"<p>Click a component or a tag for its role, source files, threads and its place in the C4 model.</p>",threads:"<p>Click a thread for when it is created, what runs on it and what it sends.</p>",lifecycles:"<p>The lifecycle facts are on the cards themselves, each with its source.</p>",...CONTENT.hints};
 displayIdle(DEFAULT_INSPECT);
 function show(id){
   tabs.forEach(t=>{ const on=t.id===id; t.setAttribute("aria-selected",String(on)); t.tabIndex=on?0:-1; document.getElementById(t.getAttribute("aria-controls")).hidden=!on; });
@@ -2398,6 +3577,7 @@ function tabKeys(list,go){ list.forEach((t,i)=>{ t.tabIndex=t.getAttribute("aria
 tabKeys(tabs,id=>show(id));
 let start="t-structure";
 try{ const s=localStorage.getItem("dash-tab-"+location.pathname); if(s&&document.getElementById(s)) start=s; }catch(e){}
+if(tabs[0]&&!document.getElementById(start)) start=tabs[0].id;
 const hash=location.hash.replace("#",""); if(hash&&document.getElementById("t-"+hash)) start="t-"+hash;
 show(start);
 
