@@ -1,11 +1,11 @@
 {
   "schema": "work-board/1",
   "repo": "SpartanLaboratories/.dashboards",
-  "generated": "2026-12-22T19:11:25Z",
-  "asOf": "2026-12-22",
+  "generated": "2026-12-25T17:13:56Z",
+  "asOf": "2026-12-25",
   "tree": {
-    "ref": "feat/issue-6-js-elements",
-    "sha": "0752932"
+    "ref": "feat/issue-7-js-preview",
+    "sha": "7aa0eee"
   },
   "links": {
     "repoBoard": "../dashboards/index.html"
@@ -34,6 +34,14 @@
       "top": "dashboards-js",
       "status": "built",
       "board": null
+    },
+    {
+      "slug": "dashboards-js-elements",
+      "name": "Elements",
+      "slot": 1,
+      "top": "dashboards-js",
+      "status": "built",
+      "board": "docs/dashboards/dashboards-js-elements/index.html"
     }
   ],
   "groups": [
@@ -58,9 +66,9 @@
       "branch": null,
       "system": null,
       "step": "implementation",
-      "detail": "2 of 10 units landed; #6 in progress; #7 up next.",
+      "detail": "3 of 10 units landed; #7 in progress; #8 up next.",
       "since": "2026-12-20T01:34:57Z",
-      "updated": "2026-12-20T23:06:42Z",
+      "updated": "2026-12-24T00:23:11Z",
       "qa": [],
       "qaMax": 3,
       "status": "building",
@@ -68,13 +76,13 @@
       "landed": null,
       "reconciliation": {
         "state": "partial",
-        "landed": 2,
+        "landed": 3,
         "total": 10
       },
       "active": false,
       "chain": {
         "total": 10,
-        "landed": 2,
+        "landed": 3,
         "dropped": 0,
         "deferred": 0,
         "left": 0,
@@ -82,19 +90,15 @@
         "done": false,
         "current": [
           {
-            "issue": 6,
-            "slug": "js-elements",
+            "issue": 7,
+            "slug": "js-preview",
             "step": "document"
           }
         ],
         "next": {
-          "issue": 7,
-          "slug": "js-preview",
-          "blockedBy": [
-            {
-              "issue": 6
-            }
-          ]
+          "issue": 8,
+          "slug": "js-work-board",
+          "blockedBy": []
         },
         "units": [
           {
@@ -113,13 +117,13 @@
             "n": 3,
             "issue": 6,
             "name": "Elements and the board-kind registry, in JavaScript",
-            "state": "current"
+            "state": "done"
           },
           {
             "n": 4,
             "issue": 7,
             "name": "The plain HTML preview",
-            "state": "todo"
+            "state": "current"
           },
           {
             "n": 5,
@@ -159,7 +163,7 @@
           }
         ]
       },
-      "systemName": "contract, dashboards-js",
+      "systemName": "contract, dashboards-js, Preview, Tooling",
       "run": null,
       "group": "1",
       "order": 0
@@ -475,7 +479,9 @@
         },
         {
           "issue": 6,
-          "state": "OPEN",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-22T19:20:10Z",
           "hold": "enables"
         }
       ],
@@ -720,7 +726,8 @@
     {
       "issue": 6,
       "title": "Elements and the board-kind registry, in JavaScript",
-      "state": "OPEN",
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
       "created": "2026-12-20",
       "parent": 1,
       "waitsOn": [
@@ -737,27 +744,27 @@
         {
           "issue": 13,
           "state": "OPEN",
-          "hold": "blocks"
+          "hold": "enables"
         },
         {
           "issue": 8,
           "state": "OPEN",
-          "hold": "blocks"
+          "hold": "enables"
         },
         {
           "issue": 7,
           "state": "OPEN",
-          "hold": "blocks"
+          "hold": "enables"
         }
       ],
       "board": "1-contract-and-dashboards-js/6-js-elements/dashboard.html",
       "folder": "1-contract-and-dashboards-js/6-js-elements/",
-      "branch": "feat/issue-6-js-elements",
+      "branch": null,
       "system": "dashboards-js",
-      "step": "document",
-      "detail": "Document: 4 of 6 stages done; State boards current.",
-      "since": "2026-12-22T17:41:52Z",
-      "updated": "2026-12-22T19:00:57Z",
+      "step": "landed",
+      "detail": "Landed in PR #39.",
+      "since": "2026-12-22T19:24:57Z",
+      "updated": "2026-12-22T19:24:57Z",
       "qa": [
         {
           "pass": 1,
@@ -814,15 +821,20 @@
         }
       ],
       "qaMax": 3,
-      "status": "building",
+      "status": "landed",
       "fixOf": null,
-      "landed": null,
+      "landed": {
+        "pr": 39,
+        "merge": "58e74a68e06e345a8272b4b0446dcf01cae05737",
+        "version": null,
+        "date": "2026-12-22"
+      },
       "reconciliation": {
-        "state": "partial",
+        "state": "as-built",
         "landed": null,
         "total": null
       },
-      "active": true,
+      "active": false,
       "systemName": "dashboards-js",
       "run": {
         "visits": [
@@ -933,18 +945,60 @@
             "from": "2026-12-22T17:37:10Z",
             "to": "2026-12-22T17:41:52Z",
             "ms": 282000
+          },
+          {
+            "step": "document",
+            "label": "Document · visit 1",
+            "family": "landing",
+            "shade": 0,
+            "from": "2026-12-22T17:41:52Z",
+            "to": "2026-12-22T19:15:24Z",
+            "ms": 5612000
+          },
+          {
+            "step": "document",
+            "label": "Document · visit 2",
+            "family": "landing",
+            "shade": 0,
+            "from": "2026-12-22T19:16:57Z",
+            "to": "2026-12-22T19:17:14Z",
+            "ms": 17000
+          },
+          {
+            "step": "document",
+            "label": "Document · visit 3",
+            "family": "landing",
+            "shade": 0,
+            "from": "2026-12-22T19:18:33Z",
+            "to": "2026-12-22T19:21:29Z",
+            "ms": 176000
+          },
+          {
+            "step": "landing",
+            "label": "Landing",
+            "family": "landing",
+            "shade": 50,
+            "from": "2026-12-22T19:21:29Z",
+            "to": "2026-12-22T19:21:29Z",
+            "ms": 0
+          },
+          {
+            "step": "merge",
+            "label": "Merge",
+            "family": "landing",
+            "shade": 100,
+            "from": "2026-12-22T19:21:29Z",
+            "to": "2026-12-22T19:24:57Z",
+            "ms": 208000
           }
         ],
-        "activeMs": 115505000,
+        "activeMs": 121518000,
         "untimed": 1,
         "rows": 13,
         "asBuilt": {
           "amended": 3,
-          "as-planned": 6,
-          "deviated": 1,
-          "partially-built": 1,
-          "in-progress": 1,
-          "pending": 1
+          "as-planned": 9,
+          "deviated": 1
         },
         "qa": [
           {
@@ -979,7 +1033,7 @@
           }
         ],
         "sized": "2026-12-20T23:06:42Z",
-        "merged": null
+        "merged": "2026-12-22T19:20:08Z"
       },
       "group": "1",
       "order": 3
@@ -993,8 +1047,10 @@
       "waitsOn": [
         {
           "issue": 6,
-          "state": "OPEN",
-          "build": "blocking",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-22T19:20:10Z",
+          "build": "clear",
           "locality": "local-repository"
         }
       ],
@@ -1005,26 +1061,379 @@
           "hold": "blocks"
         }
       ],
-      "board": null,
-      "folder": null,
-      "branch": null,
+      "board": "1-contract-and-dashboards-js/7-js-preview/dashboard.html",
+      "folder": "1-contract-and-dashboards-js/7-js-preview/",
+      "branch": "feat/issue-7-js-preview",
       "system": "dashboards-js",
-      "step": null,
-      "detail": "Filed as #7; its run has not started.",
-      "qa": [],
-      "qaMax": null,
-      "status": "next",
-      "landed": null,
-      "reconciliation": null,
-      "active": false,
-      "next": true,
-      "blockedBy": [
+      "step": "document",
+      "detail": "Document: 5 of 6 stages done; Document commit current.",
+      "since": "2026-12-25T16:40:10Z",
+      "updated": "2026-12-25T17:13:45Z",
+      "qa": [
         {
-          "issue": 6
+          "pass": 1,
+          "verdict": "changes-requested",
+          "date": "2026-12-24",
+          "at": "2026-12-24T03:56:38Z",
+          "findings": {
+            "test": 10,
+            "code": 4
+          },
+          "severity": {
+            "minor": 0,
+            "other": 14
+          },
+          "route": "re-plan-then-remediation",
+          "note": "All 425 tests pass. Changes requested, with four findings in the code and ten in the tests: a line to an element outside a canvas is cut off at the sheet's edge, three smaller edge cases need a fix or a stated limit, and ten tests are missing or weak. The plan is amended before the fixes that rest on it, for lines that leave the sheet, small sizes, crowded ends and named streams."
+        },
+        {
+          "pass": 2,
+          "verdict": "changes-requested",
+          "date": "2026-12-24",
+          "at": "2026-12-24T05:15:49Z",
+          "findings": {
+            "test": 8,
+            "code": 1
+          },
+          "severity": {
+            "minor": 0,
+            "other": 9
+          },
+          "route": "re-plan-then-remediation",
+          "note": "All 452 tests pass, and the four fixes of the first review hold. Changes requested, with one finding in the code and eight in the tests: an Arrow between two low boxes very close together on a canvas can end just off its box, and eight tests are missing or weak. The plan is gone over again for them while the fixes are made."
+        },
+        {
+          "pass": 3,
+          "verdict": "changes-requested",
+          "date": "2026-12-24",
+          "at": "2026-12-24T06:15:07Z",
+          "findings": {
+            "test": 6,
+            "code": 3
+          },
+          "severity": {
+            "minor": 8,
+            "other": 1
+          },
+          "route": "remediation",
+          "note": "All 470 tests pass, and every finding of the first two reviews is fixed. Changes requested, with no defect in behaviour: six tests are worth adding, two texts need a correction, and an Arrow's end can stand up to 20 px off a wide oval box, which the plan does not say. That last one is either stated as a known limit or settled by lines that follow the outline."
+        },
+        {
+          "pass": 4,
+          "verdict": "changes-requested",
+          "date": "2026-12-24",
+          "at": "2026-12-24T16:08:40Z",
+          "findings": {
+            "test": 11,
+            "code": 3
+          },
+          "severity": {
+            "minor": 0,
+            "other": 14
+          },
+          "route": "re-plan-then-remediation",
+          "note": "All 508 tests pass, and lines end on every outline the plan names. Changes requested, with three findings in the code and the plan's words and eleven in the tests: an Arrow to a canvas narrower than the page ends past the canvas's drawn edge, two statements of the plan need a correction, and eleven tests are worth adding. How the work goes on waits for an answer: the fixes checked alone, a full review after them, or the limit stated."
+        },
+        {
+          "pass": 5,
+          "verdict": "changes-requested",
+          "date": "2026-12-25",
+          "at": "2026-12-25T02:45:16Z",
+          "findings": {
+            "test": 2,
+            "code": 1
+          },
+          "severity": {
+            "minor": 2,
+            "other": 1
+          },
+          "route": "on-the-spot",
+          "note": "All 516 tests pass. Every finding of the fourth review is corrected, and no defect was found in the corrections, which are all this review looked at. Changes requested, with three findings: two tests worth adding and one clause of the plan, all put right on the spot. What to do with an Arrow to a Group that draws no edge, which ends at the right side of the page with nothing there, waits for an answer: changed now, filed as an issue for later, or left as it is."
+        },
+        {
+          "pass": 6,
+          "verdict": "changes-requested",
+          "date": "2026-12-25",
+          "at": "2026-12-25T08:52:04Z",
+          "findings": {
+            "test": 3,
+            "code": 0
+          },
+          "severity": {
+            "minor": 1,
+            "other": 2
+          },
+          "route": "on-the-spot",
+          "note": "All 520 tests pass. No defect was found in the edge a Group, a Text or a Tag is now given where a line joins it, which is all this review looked at. Changes requested, with three findings, all in the tests and put right on the spot: one test is made stricter, and the browser check gains a few cases. That bars in a Group a line joins are drawn narrower is already stated in the plan's risks.",
+          "inPlace": "fixed"
         }
       ],
+      "qaMax": 3,
+      "status": "building",
+      "fixOf": null,
+      "landed": null,
+      "reconciliation": {
+        "state": "partial",
+        "landed": null,
+        "total": null
+      },
+      "active": true,
       "systemName": "dashboards-js",
-      "run": null,
+      "run": {
+        "visits": [
+          {
+            "step": "interview",
+            "label": "Interview · visit 1",
+            "family": "planning",
+            "shade": 33,
+            "from": "2026-12-24T00:23:11Z",
+            "to": "2026-12-24T00:42:31Z",
+            "ms": 1160000
+          },
+          {
+            "step": "interview",
+            "label": "Interview · visit 2",
+            "family": "planning",
+            "shade": 33,
+            "from": "2026-12-24T01:03:23Z",
+            "to": "2026-12-24T01:06:51Z",
+            "ms": 208000
+          },
+          {
+            "step": "research",
+            "label": "Research",
+            "family": "planning",
+            "shade": 67,
+            "from": "2026-12-24T01:06:51Z",
+            "to": "2026-12-24T01:53:19Z",
+            "ms": 2788000
+          },
+          {
+            "step": "plan",
+            "label": "Plan",
+            "family": "planning",
+            "shade": 100,
+            "from": "2026-12-24T01:53:19Z",
+            "to": "2026-12-24T03:19:26Z",
+            "ms": 5167000
+          },
+          {
+            "step": "branch",
+            "label": "Branch",
+            "family": "build",
+            "shade": 0,
+            "from": "2026-12-24T03:19:26Z",
+            "to": "2026-12-24T03:20:45Z",
+            "ms": 79000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-12-24T03:20:45Z",
+            "to": "2026-12-24T03:46:03Z",
+            "ms": 1518000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 1",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-24T03:46:03Z",
+            "to": "2026-12-24T03:56:38Z",
+            "ms": 635000
+          },
+          {
+            "step": "remediation",
+            "label": "Resolution",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-24T03:56:38Z",
+            "to": "2026-12-24T05:01:58Z",
+            "ms": 3920000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 2",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-24T05:01:58Z",
+            "to": "2026-12-24T05:15:49Z",
+            "ms": 831000
+          },
+          {
+            "step": "remediation",
+            "label": "Resolution of Quality Review 2",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-24T05:15:49Z",
+            "to": "2026-12-24T05:59:53Z",
+            "ms": 2644000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 3",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-24T05:59:53Z",
+            "to": "2026-12-24T06:15:07Z",
+            "ms": 914000
+          },
+          {
+            "step": "remediation",
+            "label": "Correction of Quality Review 3",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-24T14:15:00Z",
+            "to": "2026-12-24T15:39:36Z",
+            "ms": 5076000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 4",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-24T15:39:36Z",
+            "to": "2026-12-24T16:08:40Z",
+            "ms": 1744000
+          },
+          {
+            "step": "remediation",
+            "label": "Resolution of Quality Review 4",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-24T16:28:54Z",
+            "to": "2026-12-25T02:29:45Z",
+            "ms": 36051000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 5",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-25T02:29:45Z",
+            "to": "2026-12-25T02:45:16Z",
+            "ms": 931000
+          },
+          {
+            "step": "remediation",
+            "label": "Correction of Quality Review 5 · visit 1",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-25T02:49:25Z",
+            "to": "2026-12-25T03:40:58Z",
+            "ms": 3093000
+          },
+          {
+            "step": "remediation",
+            "label": "Correction of Quality Review 5 · visit 2",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-25T08:12:46Z",
+            "to": "2026-12-25T08:40:06Z",
+            "ms": 1640000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 6",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-25T08:40:06Z",
+            "to": "2026-12-25T08:52:04Z",
+            "ms": 718000
+          },
+          {
+            "step": "remediation",
+            "label": "Correction of Quality Review 6",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-25T08:52:04Z",
+            "to": "2026-12-25T09:07:50Z",
+            "ms": 946000
+          },
+          {
+            "step": "document",
+            "label": "Document · visit 1",
+            "family": "landing",
+            "shade": 50,
+            "from": "2026-12-25T09:07:50Z",
+            "to": "2026-12-25T09:27:13Z",
+            "ms": 1163000
+          }
+        ],
+        "activeMs": 71226000,
+        "untimed": 1,
+        "rows": 8,
+        "asBuilt": {
+          "amended": 5,
+          "as-planned": 3
+        },
+        "qa": [
+          {
+            "pass": 1,
+            "verdict": "changes-requested",
+            "at": "2026-12-24T03:56:38Z",
+            "findings": {
+              "test": 10,
+              "code": 4
+            },
+            "route": "re-plan-then-remediation"
+          },
+          {
+            "pass": 2,
+            "verdict": "changes-requested",
+            "at": "2026-12-24T05:15:49Z",
+            "findings": {
+              "test": 8,
+              "code": 1
+            },
+            "route": "re-plan-then-remediation"
+          },
+          {
+            "pass": 3,
+            "verdict": "changes-requested",
+            "at": "2026-12-24T06:15:07Z",
+            "findings": {
+              "test": 6,
+              "code": 3
+            },
+            "route": "remediation"
+          },
+          {
+            "pass": 4,
+            "verdict": "changes-requested",
+            "at": "2026-12-24T16:08:40Z",
+            "findings": {
+              "test": 11,
+              "code": 3
+            },
+            "route": "re-plan-then-remediation"
+          },
+          {
+            "pass": 5,
+            "verdict": "changes-requested",
+            "at": "2026-12-25T02:45:16Z",
+            "findings": {
+              "test": 2,
+              "code": 1
+            },
+            "route": "on-the-spot"
+          },
+          {
+            "pass": 6,
+            "verdict": "changes-requested",
+            "at": "2026-12-25T08:52:04Z",
+            "findings": {
+              "test": 3,
+              "code": 0
+            },
+            "route": "on-the-spot"
+          }
+        ],
+        "sized": "2026-12-24T00:23:11Z",
+        "merged": null
+      },
       "group": "1",
       "order": 4
     },
@@ -1037,8 +1446,10 @@
       "waitsOn": [
         {
           "issue": 6,
-          "state": "OPEN",
-          "build": "blocking",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-22T19:20:10Z",
+          "build": "clear",
           "locality": "local-repository"
         }
       ],
@@ -1077,10 +1488,12 @@
       "detail": "Filed as #8; its run has not started.",
       "qa": [],
       "qaMax": null,
-      "status": "not-started",
+      "status": "next",
       "landed": null,
       "reconciliation": null,
       "active": false,
+      "next": true,
+      "blockedBy": [],
       "systemName": "dashboards-js",
       "run": null,
       "group": "1",
@@ -1303,8 +1716,10 @@
         },
         {
           "issue": 6,
-          "state": "OPEN",
-          "build": "blocking",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-22T19:20:10Z",
+          "build": "clear",
           "locality": "local-repository"
         }
       ],
@@ -1349,7 +1764,8 @@
         {
           "issue": 6,
           "title": "Elements and the board-kind registry, in JavaScript",
-          "state": "OPEN"
+          "state": "CLOSED",
+          "stateReason": "COMPLETED"
         },
         {
           "issue": 7,
@@ -1515,5 +1931,34 @@
       ]
     }
   ],
-  "unscheduled": []
+  "unscheduled": [
+    {
+      "issue": 43,
+      "title": "Add to the design: repositories keep their boards' data, not the drawn boards",
+      "labels": [],
+      "created": "2026-12-23",
+      "system": "dashboards"
+    },
+    {
+      "issue": 42,
+      "title": "Validating deeply nested elements that share a key costs time and memory with the square of the depth",
+      "labels": [],
+      "created": "2026-12-22",
+      "system": "dashboards-js-elements"
+    },
+    {
+      "issue": 41,
+      "title": "The JavaScript validation reads inherited properties in its one-element rules",
+      "labels": [],
+      "created": "2026-12-22",
+      "system": "dashboards-js-elements"
+    },
+    {
+      "issue": 40,
+      "title": "An openFile path can name a Windows drive",
+      "labels": [],
+      "created": "2026-12-22",
+      "system": "contract"
+    }
+  ]
 }

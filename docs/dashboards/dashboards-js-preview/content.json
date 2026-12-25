@@ -1,0 +1,1105 @@
+{
+  "schema": "state-board/2",
+  "kind": "system",
+  "slug": "dashboards-js-preview",
+  "header": {
+    "trail": "[.dashboards](at:docs/dashboards) › dashboards-js › dashboards-js-preview",
+    "name": "dashboards-js-preview",
+    "function": "Draws any valid `board-elements/1` document as one HTML file to look at: `previewPage` takes the document and returns the page's text, everything the document holds on it at once, each element drawn by its kind alone. The page needs nothing else and fetches nothing; its one script places the lines between elements and the items of an Orbit, in the browser. It is no board, and not how the boards look. It reads no file and no clock, and is reached by the `preview` command of the Tooling alone. It is part of the private package dashboards-js; nothing is released yet.",
+    "chips": [
+      {"from": "version"},
+      {"id": "platform", "label": "platform", "value": "**JavaScript · Node 22.12.0 or later**"},
+      {"id": "part", "label": "part of", "value": "**dashboards-js**"},
+      {"id": "visibility", "label": "visibility", "value": "**? not set**"},
+      {"from": "asis"},
+      {"from": "written"},
+      {"from": "model"}
+    ]
+  },
+  "figures": [
+    {"id": "source", "label": "Source", "value": "15 files", "note": "2,286 lines · src/preview/"},
+    {"id": "kinds-drawn", "label": "Kinds drawn", "value": "31 of 31", "note": "one drawer each · one line for any other"},
+    {"id": "exports", "label": "Exports", "value": "0", "note": "none reachable by the package's name"},
+    {"id": "threads", "label": "Threads", "value": "0 of its own", "note": "the caller's, then the page's in a browser"},
+    {"id": "tests", "label": "Tests", "value": "20 files", "note": "235 cases across 4 test sets"},
+    {"id": "open-issues", "label": "Open issues", "value": "7", "note": "none a bug"}
+  ],
+  "sides": {
+    "server": "the page's text, drawn in Node",
+    "client": "the page in a browser",
+    "wire": "shared by every drawing",
+    "consumer": "the command, or the person who opens the page",
+    "external": "another system"
+  },
+  "tabs": [
+    {
+      "id": "structure",
+      "label": "Structure",
+      "title": "Component map",
+      "lede": "Nesting is ownership. Click a box for its role, files and threads, and its place in the C4 model.",
+      "alt": "Component map of dashboards-js-preview",
+      "map": {
+        "h": 490,
+        "lanes": [
+          {"id": "text", "text": "THE PAGE'S TEXT, IN NODE", "at": {"x": 40, "y": 44}, "align": "start"},
+          {"id": "browser", "text": "THE PAGE, IN A BROWSER", "at": {"x": 520, "y": 44}, "align": "start"},
+          {"id": "shared", "text": "SHARED BY EVERY DRAWING", "at": {"x": 40, "y": 356}, "align": "start"}
+        ],
+        "notes": [
+          {
+            "id": "from-elements",
+            "at": {"x": 40, "y": 456},
+            "lines": ["The elements of a document in their order, the forms of their kinds and the named values come from Elements, whose files these import directly."]
+          }
+        ],
+        "nodes": [
+          {
+            "id": "page",
+            "side": "server",
+            "vis": "int",
+            "x": 40,
+            "y": 56,
+            "w": 440,
+            "h": 62,
+            "t": "previewPage",
+            "s": ["a valid document in · the text of one HTML file out", "PAGE_START: its first five lines, the same in every page"],
+            "d": {
+              "role": "The seam of the system: one pure function from a document to a page's text, the same text for the same document, with no time of writing, no path and no version in it. The page states a policy that lets its one script run, by its hash, and nothing be fetched. PAGE_START is what the command knows a page of its own by.",
+              "vis": "internal",
+              "files": ["preview/page.js"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "body",
+            "side": "server",
+            "vis": "int",
+            "x": 40,
+            "y": 128,
+            "w": 215,
+            "h": 62,
+            "t": "drawBody",
+            "s": ["the document's five sections, then", "what stands too deep, apart"],
+            "d": {
+              "role": "Draws the Header, the Tabs, the Inspector, the Legends and the Footer, each absent where its list is. It walks with a list of work and never by recursion, so a document's depth costs heap and not stack; what stands deeper than 64 levels is drawn apart, with a link each way.",
+              "vis": "internal",
+              "files": ["preview/draw.js"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "wires",
+            "side": "server",
+            "vis": "int",
+            "x": 265,
+            "y": 128,
+            "w": 215,
+            "h": 62,
+            "t": "connectorsHtml",
+            "s": ["the overlay: one group for each", "Arrow and each Tracer"],
+            "d": {
+              "role": "Writes the overlay of the connectors: for each Arrow and Tracer its two ends, its tone, its lane and a Tracer's text. The page's script gives them their places. The overlay is hidden from a reader's software, since each connector also stands in words at its element.",
+              "vis": "internal",
+              "files": ["preview/connectors.js"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "drawers",
+            "side": "server",
+            "vis": "int",
+            "x": 40,
+            "y": 200,
+            "w": 440,
+            "h": 134,
+            "container": true,
+            "t": "DRAWERS · drawElement",
+            "s": "one drawer for each of the 31 kinds; one line for a kind it does not know",
+            "d": {
+              "role": "The table of drawers, one for each kind of element, and the choice of one by an element's kind. A kind the page does not know is one line, of which its kind and its key alone are read.",
+              "vis": "internal",
+              "files": ["preview/kinds.js"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "bars",
+            "side": "server",
+            "vis": "int",
+            "x": 56,
+            "y": 248,
+            "w": 132,
+            "h": 74,
+            "t": "bars",
+            "s": ["parts, slots, a value", "or steps: 6 kinds"],
+            "d": {
+              "role": "The drawing of a Bar, a ShareBar and a Timeline as parts at their shares, a SlotBar as slots, a StatBar as one part of its total and a StepBar as chevrons, each with its entries or its words under it.",
+              "vis": "internal",
+              "files": ["preview/bars.js"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "line",
+            "side": "server",
+            "vis": "int",
+            "x": 194,
+            "y": 248,
+            "w": 132,
+            "h": 74,
+            "t": "line",
+            "s": ["a path through its", "points, and its heads"],
+            "d": {
+              "role": "The drawing of a Line, straight or curved through its points, with its heads, as an SVG of its own. One with a point too far to draw is a short Line that says in words where its points are.",
+              "vis": "internal",
+              "files": ["preview/line.js"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "places",
+            "side": "server",
+            "vis": "int",
+            "x": 332,
+            "y": 248,
+            "w": 132,
+            "h": 74,
+            "t": "group · orbit",
+            "s": ["a Group's placements,", "an Orbit's tracks"],
+            "d": {
+              "role": "The drawing of a Group in its placement, a column, a wrap, a grid or a canvas, and of an Orbit as a list that the page's script stands round its centre.",
+              "vis": "internal",
+              "files": ["preview/places.js"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "script",
+            "side": "client",
+            "vis": "int",
+            "x": 520,
+            "y": 56,
+            "w": 215,
+            "h": 62,
+            "t": "scriptText",
+            "s": ["pageScript's own source text,", "and its policy, by SHA-256"],
+            "d": {
+              "role": "Takes the page's script from the function that is the script, its line ends line feeds, and the policy that lets a page run that text and nothing else.",
+              "vis": "internal",
+              "files": ["preview/script.js"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "style",
+            "side": "client",
+            "vis": "int",
+            "x": 745,
+            "y": 56,
+            "w": 215,
+            "h": 62,
+            "t": "STYLE",
+            "s": ["the stylesheet: each tone's colour,", "light or dark, and every rule"],
+            "d": {
+              "role": "The page's one stylesheet, a frozen string that names no address: every tone as a class whose colour the browser picks for a light or a dark theme, and the rules that draw each kind. Its 43 tones are the package's own copy of the contract's, which a gating test holds equal.",
+              "vis": "internal",
+              "files": ["preview/style.js", "preview/palette.js"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "pagescript",
+            "side": "client",
+            "vis": "int",
+            "x": 520,
+            "y": 128,
+            "w": 440,
+            "h": 206,
+            "container": true,
+            "t": "pageScript",
+            "s": "the one script of a page, held by one function; Node runs it in the tests",
+            "d": {
+              "role": "The script a page carries, written once as a function that names nothing outside itself: its geometry is pure, and draw alone reads and writes the page.",
+              "vis": "internal",
+              "files": ["preview/page-script.js"],
+              "threads": ["the page's main thread"]
+            }
+          },
+          {
+            "id": "edges",
+            "side": "client",
+            "vis": "int",
+            "x": 536,
+            "y": 180,
+            "w": 200,
+            "h": 66,
+            "t": "edges",
+            "s": ["the left and right edge of what", "is drawn in a box"],
+            "d": {
+              "role": "Finds where a connector meets what is drawn in an element's box: the box's side, an ellipse, a pill, a step's chevron or a Line's end.",
+              "vis": "internal",
+              "files": ["preview/page-script.js"],
+              "threads": ["the page's main thread"]
+            }
+          },
+          {
+            "id": "connector",
+            "side": "client",
+            "vis": "int",
+            "x": 744,
+            "y": 180,
+            "w": 200,
+            "h": 66,
+            "t": "connector",
+            "s": ["a line between two edges, in", "its lane, and an Arrow's head"],
+            "d": {
+              "role": "Places a line between two elements, side to side or as an arc, and the head of an Arrow, whose tip touches the edge.",
+              "vis": "internal",
+              "files": ["preview/page-script.js"],
+              "threads": ["the page's main thread"]
+            }
+          },
+          {
+            "id": "rings",
+            "side": "client",
+            "vis": "int",
+            "x": 536,
+            "y": 256,
+            "w": 200,
+            "h": 66,
+            "t": "rings",
+            "s": ["an Orbit's items on circles", "round its centre"],
+            "d": {
+              "role": "Finds the places of an Orbit's circles and of the items on each, from the sizes the browser gives them.",
+              "vis": "internal",
+              "files": ["preview/page-script.js"],
+              "threads": ["the page's main thread"]
+            }
+          },
+          {
+            "id": "draw",
+            "side": "client",
+            "vis": "int",
+            "x": 744,
+            "y": 256,
+            "w": 200,
+            "h": 66,
+            "t": "draw",
+            "s": ["runs with the page: a first pass,", "then one after each change"],
+            "d": {
+              "role": "Writes each time in the viewer's zone, marks what a connector joins, and places the Orbits, innermost first, then the connectors. It passes again, once a frame at most, when a size, the window or the checkbox changes, the page is shown again or printing ends.",
+              "vis": "internal",
+              "files": ["preview/page-script.js"],
+              "threads": ["the page's main thread"]
+            }
+          },
+          {
+            "id": "numbering",
+            "side": "wire",
+            "vis": "int",
+            "x": 40,
+            "y": 368,
+            "w": 221,
+            "h": 62,
+            "t": "numberDocument",
+            "s": ["an id and a name for each element,", "part, slot and step"],
+            "d": {
+              "role": "Numbers a document in its order: ids e1, e2 and so on, never a key, and the name a link to an element says.",
+              "vis": "internal",
+              "files": ["preview/numbering.js"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "text",
+            "side": "wire",
+            "vis": "int",
+            "x": 273,
+            "y": 368,
+            "w": 221,
+            "h": 62,
+            "t": "textHtml · plainText",
+            "s": ["every string made safe to write;", "what cannot be seen, as its code"],
+            "d": {
+              "role": "Makes any string safe for the page's text, for an attribute and for a line in a terminal. No string that passes through it becomes a tag, an attribute or a control character; a character that cannot be seen is written as its code point. The command line prints through plainText too.",
+              "vis": "internal",
+              "files": ["preview/text.js"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "boxes",
+            "side": "wire",
+            "vis": "int",
+            "x": 506,
+            "y": 368,
+            "w": 221,
+            "h": 62,
+            "t": "leaf · holder",
+            "s": ["an element's box, with its marks,", "its facts and its words"],
+            "d": {
+              "role": "What the drawing of every kind shares: the two shapes of a box, one that holds no other element and one that does, its rings and marks, its notes and facts, and the default for a named value it does not know, said in the facts.",
+              "vis": "internal",
+              "files": ["preview/boxes.js"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "bounds",
+            "side": "wire",
+            "vis": "int",
+            "x": 739,
+            "y": 368,
+            "w": 221,
+            "h": 62,
+            "t": "7 bounds",
+            "s": ["how deep, how far and how many", "are drawn to measure"],
+            "d": {
+              "role": "The limits that keep any valid document drawable. All are the preview's own choice, not the contract's: a document past one is still drawn, and says so in words where something is not to measure.",
+              "vis": "internal",
+              "files": ["preview/bounds.js"],
+              "threads": ["the caller's thread"]
+            }
+          }
+        ]
+      },
+      "legend": [
+        {"id": "text", "mark": {"side": "server", "visibility": "internal"}, "text": "internal · the page's text"},
+        {"id": "browser", "mark": {"side": "client", "visibility": "internal"}, "text": "internal · the page in a browser"},
+        {"id": "shared", "mark": {"side": "wire", "visibility": "internal"}, "text": "internal · shared by every drawing"}
+      ]
+    },
+    {
+      "id": "c4",
+      "label": "C4 model",
+      "lede": "Nothing here is drawn by hand. Step down the ladder to zoom in; hover an element to see what it touches.",
+      "elements": {
+        "page": "repo.preview.page",
+        "body": "repo.preview.body",
+        "wires": "repo.preview.wires",
+        "drawers": "repo.preview.drawers",
+        "bars": "repo.preview.drawers",
+        "line": "repo.preview.drawers",
+        "places": "repo.preview.drawers",
+        "script": "repo.preview.script",
+        "pagescript": "repo.preview.script",
+        "edges": "repo.preview.script",
+        "connector": "repo.preview.script",
+        "rings": "repo.preview.script",
+        "draw": "repo.preview.script",
+        "style": "repo.preview.style",
+        "numbering": "repo.preview.numbering",
+        "text": "repo.preview.text",
+        "boxes": "repo.preview.boxes",
+        "bounds": "repo.preview.boxes"
+      }
+    },
+    {
+      "id": "threads",
+      "label": "Threads",
+      "title": "Thread inventory",
+      "lede": "The system starts no thread. Click a row for what runs there.",
+      "groups": [
+        {"id": "in-node", "title": "In Node", "threads": ["the caller's thread"]},
+        {"id": "in-the-browser", "title": "In the browser", "threads": ["the page's main thread"]}
+      ],
+      "threads": [
+        {
+          "name": "the caller's thread",
+          "side": "server",
+          "kind": "the caller's",
+          "daemon": false,
+          "created": "never by the system: previewPage runs where the command calls it",
+          "runs": "the reading of the document, the numbering, the drawing and the page's text. Every call is synchronous and does no I/O.",
+          "sends": ["the page's text, to its caller"],
+          "note": "The hash of the script is taken there too, by node:crypto, the one thing the system takes from Node.",
+          "start": {"kind": "eager", "word": "the caller's"},
+          "short": "`previewPage` and everything it draws, without I/O"
+        },
+        {
+          "name": "the page's main thread",
+          "side": "client",
+          "kind": "the browser's",
+          "daemon": false,
+          "created": "by the browser, when the page is opened",
+          "runs": "the page's one script: the text of each time, once, and then a pass that measures, computes and writes only what differs, for as long as the page is open.",
+          "sends": [],
+          "note": "After the first pass it asks the browser for one frame at most at a time. It never stops listening, and it is not run where the script is off or on paper.",
+          "start": {"kind": "eager", "word": "the page's"},
+          "short": "the page's one script: a first pass, then one before the next frame after a change"
+        }
+      ],
+      "after": [
+        {
+          "id": "what-runs-there",
+          "title": "What runs there",
+          "lede": "A page is whole as text before a browser opens it.",
+          "body": [
+            {
+              "id": "table",
+              "kind": "table",
+              "use": "matrix",
+              "columns": [
+                {"id": "work", "text": "Work"},
+                {"id": "caller-s-thread", "text": "The caller's thread"},
+                {"id": "page-s-thread", "text": "The page's main thread"}
+              ],
+              "rows": [
+                {"id": "every-element-its-words-its-marks", "cells": ["Every element, its words, its marks and its colours", "{dot}", ""]},
+                {
+                  "id": "each-arrow-and-tracer-in-words",
+                  "cells": ["Each Arrow and Tracer in words, each Orbit as a list, each time as its stamp in UTC", "{dot}", ""]
+                },
+                {"id": "the-lines-between-elements-and-an", "cells": ["The lines between elements, and an Orbit's items on their circles", "", "{dot}"]},
+                {"id": "each-time-in-the-viewer-s", "cells": ["Each time in the viewer's language and time zone", "", "{dot}"]}
+              ],
+              "wide": true
+            }
+          ]
+        }
+      ],
+      "legend": [
+        {"id": "in-node", "mark": {"thread": "server"}, "text": "drawing the text"},
+        {"id": "in-the-browser", "mark": {"thread": "client"}, "text": "the open page"},
+        {"id": "starts", "mark": {"start": "eager", "word": "the caller's"}, "text": "runs where its owner runs it"},
+        {"id": "does-work", "mark": {"shape": "dot"}, "text": "does the work (table below)"}
+      ]
+    },
+    {
+      "id": "datagrams",
+      "label": "Decision path",
+      "title": "How is an element drawn, and when does an Orbit stand in circles?",
+      "lede": "Pick an element, or an Orbit; the path lights up and ends at what the page shows.",
+      "alt": "Decision path",
+      "flows": [
+        {
+          "id": "element",
+          "label": "an element",
+          "kicker": "AN ELEMENT TO DRAW",
+          "runsOn": "the caller's thread",
+          "foot": "drawBody and drawElement, for each element in document order · runs on the caller's thread",
+          "controls": [
+            {"id": "depth", "label": "Depth", "def": "near", "options": [["near", "64 levels or fewer"], ["deep", "deeper than 64"]]},
+            {"id": "kind", "label": "Kind", "def": "known", "options": [["known", "one of the 31"], ["newer", "one the page does not know"]]}
+          ],
+          "names": {
+            "near": "an element within 64 levels",
+            "deep": "an element deeper than 64 levels",
+            "known": "a kind the page knows",
+            "newer": "a kind of a newer document"
+          },
+          "nodes": {
+            "IN": {"c": 0, "r": 0, "k": "p", "t": ["an element,", "in its place"]},
+            "DEEP": {"c": 1, "r": 0, "k": "d", "t": ["within", "64 levels?"]},
+            "KNOWN": {"c": 2, "r": 0, "k": "d", "t": ["a drawer for", "its kind?"]},
+            "BOX": {"c": 3, "r": 0, "k": "t", "lvl": "DRAWN", "status": "good", "t": ["drawn by its", "kind's drawer"]},
+            "LINE": {"c": 3, "r": 1, "k": "t", "lvl": "ONE LINE", "t": ["its kind and key,", "and that it could", "not be drawn"]},
+            "APART": {"c": 2, "r": 2, "k": "t", "lvl": "APART", "t": ["a link in place,", "drawn below"]}
+          },
+          "edges": [["IN", "DEEP"], ["DEEP", "KNOWN", "yes"], ["KNOWN", "BOX", "yes"], ["KNOWN", "LINE", "no"], ["DEEP", "APART", "no"]],
+          "paths": [
+            {
+              "id": "known",
+              "when": {"depth": "near", "kind": "known"},
+              "path": ["IN", "DEEP", "KNOWN", "BOX"],
+              "outcome": "Its box, its words, its marks and, after them, the children it holds, each put to the same questions. A field, a mark, an action or a placement the page does not know is left out, and a named value it does not know is drawn as its default, which the facts then say.",
+              "irrelevant": []
+            },
+            {
+              "id": "newer",
+              "when": {"depth": "near", "kind": "newer"},
+              "path": ["IN", "DEEP", "KNOWN", "LINE"],
+              "outcome": "One line: \"This part could not be drawn from the board's data; the rest of the board is unaffected.\", with the element's kind and key, and nothing else of it is read.",
+              "irrelevant": []
+            },
+            {
+              "id": "deep",
+              "when": {"depth": "deep"},
+              "path": ["IN", "DEEP", "APART"],
+              "outcome": "A line in its place links to the section Drawn apart, where it starts again at the first level, with a link back. What is drawn apart may itself be cut.",
+              "irrelevant": ["kind"]
+            }
+          ]
+        },
+        {
+          "id": "orbit",
+          "label": "an Orbit",
+          "kicker": "AN ORBIT TO DRAW",
+          "runsOn": "the caller's thread, then the page's",
+          "foot": "orbit, then the page's script where the page is on a screen",
+          "controls": [
+            {
+              "id": "items",
+              "label": "Items and tracks",
+              "def": "some",
+              "options": [["none", "no item"], ["some", "at most 100 of each"], ["many", "more than 100"]]
+            },
+            {"id": "within", "label": "Stands in", "def": "few", "options": [["few", "fewer than 3 Orbits"], ["three", "3 Orbits or more"]]},
+            {"id": "page", "label": "Page", "def": "screen", "options": [["screen", "on a screen, its script on"], ["other", "on paper, or its script off"]]}
+          ],
+          "names": {
+            "none": "no item",
+            "some": "at most 100 items and tracks",
+            "many": "more than 100",
+            "few": "fewer than 3 others",
+            "three": "3 others or more",
+            "screen": "a screen",
+            "other": "paper, or no script"
+          },
+          "nodes": {
+            "IN": {"c": 0, "r": 0, "k": "p", "t": ["an Orbit"]},
+            "ANY": {"c": 1, "r": 0, "k": "d", "t": ["any item?"]},
+            "MANY": {"c": 2, "r": 0, "k": "d", "t": ["100 or fewer", "of each?"]},
+            "NEST": {"c": 3, "r": 0, "k": "d", "t": ["in fewer than", "3 others?"]},
+            "ON": {"c": 4, "r": 0, "k": "d", "t": ["a screen, with", "the script?"]},
+            "RINGS": {"c": 5, "r": 0, "k": "t", "lvl": "CIRCLES", "status": "good", "t": ["items on circles", "round the centre"]},
+            "EMPTY": {"c": 1, "r": 2, "k": "t", "lvl": "CENTRE", "t": ["its centre", "alone"]},
+            "WHY": {"c": 3, "r": 2, "k": "t", "lvl": "LISTED", "t": ["a list, and", "the words why"]},
+            "LIST": {"c": 4, "r": 2, "k": "t", "lvl": "LISTED", "t": ["the same items", "as a list"]}
+          },
+          "edges": [
+            ["IN", "ANY"],
+            ["ANY", "MANY", "yes"],
+            ["MANY", "NEST", "yes"],
+            ["NEST", "ON", "yes"],
+            ["ON", "RINGS", "yes"],
+            ["ANY", "EMPTY", "no"],
+            ["MANY", "WHY", "no"],
+            ["NEST", "WHY", "no"],
+            ["ON", "LIST", "no"]
+          ],
+          "paths": [
+            {
+              "id": "none",
+              "when": {"items": "none"},
+              "path": ["IN", "ANY", "EMPTY"],
+              "outcome": "There is nothing to stand round the centre, whatever the number of its tracks, and no words say otherwise.",
+              "irrelevant": ["within", "page"]
+            },
+            {
+              "id": "many",
+              "when": {"items": "many"},
+              "path": ["IN", "ANY", "MANY", "WHY"],
+              "outcome": "Its items are listed for good, and the page says how many items stand on how many tracks, too many to stand round a centre.",
+              "irrelevant": ["within", "page"]
+            },
+            {
+              "id": "nested",
+              "when": {"items": "some", "within": "three"},
+              "path": ["IN", "ANY", "MANY", "NEST", "WHY"],
+              "outcome": "Each Orbit goes round the whole of those in it, so each multiplies the page: this one's items are listed, and the page says within how many others it stands.",
+              "irrelevant": ["page"]
+            },
+            {
+              "id": "circles",
+              "when": {"items": "some", "within": "few", "page": "screen"},
+              "path": ["IN", "ANY", "MANY", "NEST", "ON", "RINGS"],
+              "outcome": "The page's script stands each track's items on a circle, the innermost Orbit first, and keeps them there as sizes change.",
+              "irrelevant": []
+            },
+            {
+              "id": "paper",
+              "when": {"items": "some", "within": "few", "page": "other"},
+              "path": ["IN", "ANY", "MANY", "NEST", "ON", "LIST"],
+              "outcome": "The page is written as a list, which is what is read on paper and where no script runs.",
+              "irrelevant": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reliable",
+      "label": "Sequence",
+      "title": "A document drawn, and its page opened",
+      "lede": "As built: step through it, or click any message.",
+      "alt": "Sequence diagram",
+      "sequence": {
+        "kicker": "A DOCUMENT DRAWN, AND ITS PAGE OPENED",
+        "lifelines": [
+          {"id": "caller", "n": "the command", "side": "consumer"},
+          {"id": "previewpage", "n": "previewPage", "side": "server"},
+          {"id": "elements", "n": "Elements", "side": "external"},
+          {"id": "drawing", "n": "the drawing", "side": "server"},
+          {"id": "viewer", "n": "the browser", "side": "consumer"},
+          {"id": "script", "n": "the page's script", "side": "client"}
+        ],
+        "steps": [
+          {
+            "id": "previewpage-document",
+            "from": "caller",
+            "to": "previewpage",
+            "label": "previewPage(document)",
+            "n": "A document the command has already held to validate, which gave no problem."
+          },
+          {
+            "id": "readdocument",
+            "from": "previewpage",
+            "to": "elements",
+            "label": "readDocument(document)",
+            "n": "Elements' one walk of a document, without recursion."
+          },
+          {
+            "id": "placed",
+            "from": "elements",
+            "to": "previewpage",
+            "label": "every element, in order",
+            "ret": true,
+            "n": "Each with its place, before what it holds."
+          },
+          {
+            "id": "draw",
+            "from": "previewpage",
+            "to": "drawing",
+            "label": "number, draw, connect",
+            "n": "numberDocument gives each element its id and name; drawBody writes the sections; connectorsHtml writes the overlay."
+          },
+          {
+            "id": "html",
+            "from": "drawing",
+            "to": "previewpage",
+            "label": "the body, as HTML",
+            "ret": true,
+            "n": "Every string of the document has gone through text.js."
+          },
+          {
+            "id": "page-text",
+            "from": "previewpage",
+            "to": "caller",
+            "label": "one text",
+            "ret": true,
+            "n": "Begun by PAGE_START, with the policy before the first style and script. The command writes it; the preview opens no file."
+          },
+          {
+            "id": "runs",
+            "from": "viewer",
+            "to": "script",
+            "label": "runs the one script",
+            "n": "A person opens the file. The policy lets this script run by its hash, and nothing else be run or fetched."
+          },
+          {
+            "id": "once",
+            "from": "script",
+            "to": "script",
+            "label": "times, and what is joined",
+            "self": true,
+            "n": "Once: each time in the viewer's zone, its stamp kept in the tooltip, and a mark on each element a connector joins."
+          },
+          {
+            "id": "first-pass",
+            "from": "script",
+            "to": "script",
+            "label": "a pass: Orbits, then lines",
+            "self": true,
+            "n": "The Orbits, innermost first, then the connectors and their overlay."
+          },
+          {
+            "id": "again",
+            "from": "viewer",
+            "to": "script",
+            "label": "something changes",
+            "n": "A size, the window, the text's size, the checkbox, the page shown again, or the end of printing."
+          },
+          {
+            "id": "next-pass",
+            "from": "script",
+            "to": "script",
+            "label": "one more pass, next frame",
+            "self": true,
+            "n": "It measures, computes and writes only what differs; one pass at most for a frame."
+          }
+        ],
+        "phases": [
+          {"id": "draw", "label": "DRAW", "from": "previewpage-document", "to": "page-text"},
+          {"id": "open", "label": "OPEN", "from": "runs", "to": "first-pass"},
+          {"id": "keep", "label": "KEEP IN PLACE", "from": "again", "to": "next-pass"}
+        ]
+      }
+    },
+    {
+      "id": "lifecycles",
+      "label": "Lifecycles",
+      "title": "How a page is made, and how it lives in a browser",
+      "lede": "The page is whole as text; a browser only places its lines and its Orbits.",
+      "cards": [
+        {
+          "id": "a-page-drawn",
+          "title": "A page drawn",
+          "sub": "previewPage, in order",
+          "phase": "start",
+          "body": [
+            {
+              "id": "steps",
+              "kind": "steps",
+              "items": [
+                {"id": "every-element-read-in-document-order", "text": "every element read in document order, by Elements"},
+                {"id": "an-id-and-a-name-for", "text": "an id and a name for each element, part, slot and step"},
+                {"id": "the-policy-by-the-hash-of", "text": "the policy, by the hash of the page's one script"},
+                {
+                  "id": "the-sections-header-tabs-inspector-legends",
+                  "text": "the sections Header, Tabs, Inspector, Legends and Footer, then what is drawn apart"
+                },
+                {"id": "the-overlay-of-the-connectors", "text": "the overlay of the connectors"},
+                {"id": "one-text-begun-by-page-start", "text": "one text, begun by `PAGE_START` and ended by a line feed"}
+              ]
+            },
+            {
+              "id": "the-same-document-gives-the-same",
+              "kind": "note",
+              "text": "**The same document gives the same text:** no time of writing, no path and no version is in it."
+            }
+          ]
+        },
+        {
+          "id": "an-open-page",
+          "title": "An open page",
+          "sub": "the script, in a browser",
+          "phase": "run",
+          "body": [
+            {
+              "id": "steps",
+              "kind": "steps",
+              "items": [
+                {"id": "each-time-written-in-the-viewer", "text": "each time written in the viewer's zone, once"},
+                {"id": "each-element-a-connector-joins-marked", "text": "each element a connector joins marked, once"},
+                {"id": "the-orbits-placed-innermost-first", "text": "the Orbits placed, innermost first"},
+                {"id": "the-connectors-placed-and-their-overlay", "text": "the connectors placed, and their overlay as large as they ask"},
+                {"id": "again-before-the-next-frame-after", "text": "again, before the next frame, after any change that can move an end"}
+              ]
+            },
+            {
+              "id": "it-never-stops-listening-while-the",
+              "kind": "note",
+              "text": "**It never stops listening** while the page is open, and keeps nothing once it is closed."
+            }
+          ]
+        },
+        {
+          "id": "bounds",
+          "title": "Bounds",
+          "sub": "the preview's own, not the contract's",
+          "phase": "start",
+          "body": [
+            {
+              "id": "table",
+              "kind": "table",
+              "use": "facts",
+              "columns": [{"id": "bound", "text": "Bound"}, {"id": "what-it-holds", "text": "What it holds"}],
+              "rows": [
+                {"id": "n64-levels", "cells": ["64 levels", "of elements drawn one in another; deeper ones are drawn apart"]},
+                {"id": "n100-000-px", "cells": ["100,000 px", "the farthest place, size or point drawn to measure"]},
+                {"id": "n100", "cells": ["100", "columns of a grid, empty slots of a SlotBar, items and tracks of an Orbit drawn as circles"]},
+                {"id": "n3-orbits", "cells": ["3 Orbits", "around one, from which on it is listed"]},
+                {"id": "n60-characters", "cells": ["60 characters", "of a name in a link and of a Tracer's text"]},
+                {"id": "lanes-0-to-4", "cells": ["lanes 0 to 4", "between one pair of ends"]},
+                {"id": "n5-steps", "cells": ["5 steps", "that a ring stands out from its element"]}
+              ]
+            }
+          ]
+        },
+        {
+          "id": "rules",
+          "title": "Rules",
+          "phase": "run",
+          "body": [
+            {
+              "id": "no-string-of-a-document-becomes",
+              "kind": "note",
+              "text": "**No string of a document becomes** a tag, an attribute's name, a style or a script of the page."
+            },
+            {
+              "id": "everything-can-be-read-with-the",
+              "kind": "note",
+              "text": "**Everything can be read with the script off:** each connector stands in words with a link to its end, an Orbit as a list, a time as its stamp in UTC."
+            },
+            {
+              "id": "a-kind-of-element-added-to",
+              "kind": "note",
+              "text": "**A kind of element added to the contract** comes with its drawer: without one the type check and a gating test fail."
+            }
+          ]
+        }
+      ],
+      "legend": [
+        {"id": "drawn", "mark": {"phase": "start"}, "text": "drawing the page's text"},
+        {"id": "open", "mark": {"phase": "run"}, "text": "the open page, and the rules"}
+      ]
+    }
+  ],
+  "guarantees": [
+    {
+      "id": "failure-model",
+      "title": "Failure model",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [
+            {
+              "id": "any-document-validate-gives-no-problem",
+              "text": "Any document `validate` gives no problem for is drawn, whatever its size and depth; what is not drawn to measure says so in words."
+            },
+            {
+              "id": "thrown-a-rangeerror-by-previewpage-for",
+              "text": "Thrown: a `RangeError` by `previewPage`, for a page longer than the longest string Node makes."
+            },
+            {
+              "id": "gap-a-document-with-problems-is",
+              "text": "{gap|A document with problems is not refused here: it may throw, or give a page that means nothing. The command validates first.}"
+            },
+            {
+              "id": "gap-a-part-of-a-bar",
+              "text": "{gap|A part of a bar with a share of 0 has nothing drawn, so a Tracer to it ends on the strip beside other parts; its words still name it.}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extension-points",
+      "title": "Extension points",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [
+            {"id": "none-closed-it-is-one-function", "text": "None: closed. It is one function, reached by the `preview` command {tier|closed}"},
+            {"id": "it-is-not-reachable-by-the", "text": "It is not reachable by the package's name, and its words, tags, ids and look are promised to nobody."},
+            {
+              "id": "page-start-a-page-s-first",
+              "text": "`PAGE_START`, a page's first five lines, stays as it is, so that a later command knows an earlier one's page."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "test-sets",
+      "title": "Test sets",
+      "sub": "20 files · 235 cases",
+      "body": [
+        {
+          "id": "bars",
+          "kind": "bars",
+          "label": "Test files per test set",
+          "rows": [
+            {"id": "gating", "name": "gating", "count": 5, "text": "5"},
+            {"id": "component", "name": "component", "count": 11, "text": "11"},
+            {"id": "deterministic", "name": "deterministic", "count": 2, "text": "2"},
+            {"id": "nonfunctional", "name": "nonfunctional", "count": 2, "text": "2"}
+          ]
+        },
+        {
+          "id": "under-preview",
+          "kind": "text",
+          "text": "Under `test/<set>/preview/`. The gating set draws every valid and every newer document of the contract. {gap|No browser runs in a test set: how one lays out, moves and prints a page is checked by hand, by the eight steps of `CONTRIBUTING.md`.}"
+        }
+      ]
+    },
+    {
+      "id": "compatibility-versioning",
+      "title": "Compatibility & versioning",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [
+            {"id": "n0-1-0-snapshot-with-the", "text": "`0.1.0-SNAPSHOT`, with the package; private, nothing released."},
+            {"id": "draws-board-elements-1-a-newer", "text": "Draws `board-elements/1`, a newer document of it by the contract's rule for versions."},
+            {
+              "id": "a-page-needs-a-browser-of",
+              "text": "A page needs a browser of 2024 or later. Checked by hand in Edge 159 and Chrome 159 on Windows. {gap|Firefox and Safari were not run.}"
+            },
+            {"id": "checked-a-gating-test-holds-its", "text": "Checked: a gating test holds its 43 tones equal to the contract's."}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "thread-safety",
+      "title": "Thread safety",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [
+            {"id": "previewpage-is-pure-the-document-is", "text": "`previewPage` is pure: the document is not changed, and nothing is kept between calls."},
+            {"id": "every-constant-it-shares-is-frozen", "text": "Every constant it shares is frozen."},
+            {"id": "the-page-s-script-keeps-its", "text": "The page's script keeps its state in its own page alone."}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "resources-to-close",
+      "title": "Resources to close",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [
+            {"id": "nothing-to-close-it-opens-no", "text": "Nothing to close: it opens no file, socket or timer."},
+            {"id": "an-open-page-fetches-nothing-its", "text": "An open page fetches nothing; its listeners end with the page."}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "on-your-classpath",
+      "title": "On your classpath",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [
+            {
+              "id": "nothing-no-package-one-node-module",
+              "text": "Nothing: no package. One Node module, `node:crypto`, for the hash of the page's script, so it runs in Node alone."
+            },
+            {"id": "gap-who-may-use-it-is", "text": "{gap|Who may use it is not recorded yet: the registry of systems holds no visibility for dashboards-js.}"}
+          ]
+        }
+      ]
+    }
+  ],
+  "context": [
+    {
+      "id": "roadmap",
+      "title": "Roadmap",
+      "sub": "1 item · 2026-12-25",
+      "body": [
+        {
+          "id": "roadmap",
+          "kind": "roadmap",
+          "rows": [
+            {
+              "id": "dashboards-1",
+              "issue": 1,
+              "repo": "SpartanLaboratories/.dashboards",
+              "title": "[The contract and dashboards-js: the repository, the contract and module 1 up to its first release](board:1) {small|tracking issue · its units in landing order}",
+              "chain": {
+                "landed": 3,
+                "total": 10,
+                "units": [
+                  {"name": "The repository and the JavaScript package", "state": "done"},
+                  {"name": "The contract", "state": "done"},
+                  {"name": "Elements and the board-kind registry, in JavaScript", "state": "done"},
+                  {"name": "The plain HTML preview", "state": "current"},
+                  {"name": "The repository work board's JavaScript definition", "state": "todo"},
+                  {"name": "The org work board's JavaScript definition", "state": "todo"},
+                  {"name": "The issue and tracking boards in JavaScript: the board itself", "state": "todo"},
+                  {"name": "The issue and tracking boards in JavaScript: the remaining Tabs", "state": "todo"},
+                  {"name": "The tooling and the built file", "state": "todo"},
+                  {"name": "Module 1's first release", "state": "todo"}
+                ]
+              },
+              "badges": [{"id": "open", "text": "open"}],
+              "holds": [
+                {
+                  "id": "issues",
+                  "kind": "issues",
+                  "rows": [
+                    {
+                      "id": "dashboards-7",
+                      "issue": 7,
+                      "repo": "SpartanLaboratories/.dashboards",
+                      "title": "The plain HTML preview",
+                      "board": true,
+                      "note": "its branch is what this board shows",
+                      "badges": [{"id": "open", "text": "open"}]
+                    },
+                    {
+                      "id": "dashboards-8",
+                      "issue": 8,
+                      "repo": "SpartanLaboratories/.dashboards",
+                      "title": "The repository work board's JavaScript definition",
+                      "board": true,
+                      "note": "reads its expected document through in the preview before it is committed",
+                      "badges": [{"id": "open", "text": "open"}]
+                    },
+                    {
+                      "id": "dashboards-12",
+                      "issue": 12,
+                      "repo": "SpartanLaboratories/.dashboards",
+                      "title": "The tooling and the built file",
+                      "board": true,
+                      "note": "carries the page's script in the one built file, its text unchanged",
+                      "badges": [{"id": "open", "text": "open"}]
+                    },
+                    {
+                      "id": "dashboards-13",
+                      "issue": 13,
+                      "repo": "SpartanLaboratories/.dashboards",
+                      "title": "Module 1's first release",
+                      "board": true,
+                      "note": "the preview seen in Firefox and Safari by then at the latest",
+                      "badges": [{"id": "open", "text": "open"}]
+                    }
+                  ]
+                },
+                {
+                  "id": "other-units",
+                  "kind": "text",
+                  "text": "Three of its units are landed: the package this code stands in ([#4](issue:4)), the contract it draws ([#5](issue:5)) and the elements it reads ([#6](issue:6)). The other kinds of board read their documents through in it as #8 does ([#9](issue:9), [#10](issue:10), [#11](issue:11)).",
+                  "role": "more"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unscheduled-issues",
+      "title": "Unscheduled issues",
+      "sub": "0 open touch this system · 2026-12-25",
+      "body": [
+        {
+          "id": "none-touches-this-system",
+          "kind": "text",
+          "text": "None of the repository's four unscheduled open issues touches this system.",
+          "role": "remark"
+        }
+      ]
+    },
+    {
+      "id": "plans-documents",
+      "title": "Plans and documents",
+      "body": [
+        {
+          "id": "documents",
+          "kind": "documents",
+          "items": [
+            {
+              "id": "n1-design",
+              "text": "[#1 design](file:docs/plans/1-contract-and-dashboards-js/architecture.md) — the repository's systems design: this system is in its §6.2, its extension and stability in §9"
+            },
+            {
+              "id": "n7-plan-as-built-consequences",
+              "text": "[#7 plan](file:docs/plans/1-contract-and-dashboards-js/7-js-preview/plan.md) · [as built](file:docs/plans/1-contract-and-dashboards-js/7-js-preview/final-implementation.md) · [consequences](file:docs/plans/1-contract-and-dashboards-js/7-js-preview/consequences.md) — the change file by file, what it built and measured, the known gaps and the follow-ups"
+            },
+            {"id": "contributing", "text": "[CONTRIBUTING](file:CONTRIBUTING.md) — the eight steps that check a page in a browser"},
+            {"id": "readme", "text": "[README](file:README.md) — looking at a document"},
+            {"id": "workspace-dsl", "text": "`workspace.dsl` — the C4 model beside this board; the C4 tab is rendered from it"},
+            {"id": "issue-board", "text": "Issue board that shaped the system: [#7](issue:7)"},
+            {"id": "repository-work-board", "text": "[Repository work board](work-board:) — every planning and development run in the repository"}
+          ]
+        }
+      ]
+    }
+  ],
+  "footer": "Corresponds to `workspace.dsl`. Code is authoritative on any conflict.",
+  "links": {
+    "repository": "https://github.com/SpartanLaboratories/.dashboards",
+    "source": "https://github.com/SpartanLaboratories/.dashboards/blob/main/dashboards-js/src/",
+    "workBoard": "at:docs/plans",
+    "boards": {
+      "1": "at:docs/plans/1-contract-and-dashboards-js",
+      "4": "at:docs/plans/1-contract-and-dashboards-js/4-repository-foundation",
+      "5": "at:docs/plans/1-contract-and-dashboards-js/5-contract",
+      "6": "at:docs/plans/1-contract-and-dashboards-js/6-js-elements",
+      "7": "at:docs/plans/1-contract-and-dashboards-js/7-js-preview"
+    }
+  },
+  "record": ["divergences from the template: none"]
+}

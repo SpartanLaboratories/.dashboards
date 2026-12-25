@@ -8,7 +8,7 @@
   "title": "Elements and the board-kind registry, in JavaScript",
   "issueTitle": "Elements and the board-kind registry, in JavaScript",
   "function": "Elements builds a board's elements as a tree of plain immutable values, one constructor per element kind, and checks a tree or a `board-elements/1` document against the contract, returning a list of problems. Board kinds is the registry that names each kind of board and its data documents, and tells a data document's kind by the schema it names. This unit builds both in `dashboards-js`, with no kind registered, and tests them on the contract's documents. It also takes up two follow-ups the contract left: reading again which names Windows reserves, and recording the contract's runs of continuous integration. It is unit 3 of #1 and lands after #5.",
-  "status": "building",
+  "status": "built",
   "sized": "2026-12-20T23:06:42Z",
   "parent": {
     "issue": 1,
@@ -21,7 +21,833 @@
     "sha": "405e6ac7a551a2d695305948a09c62cb4cbef61b",
     "date": "2026-12-20"
   },
-  "asBuilt": null,
+  "asBuilt": {
+    "sha": "58e74a68e06e345a8272b4b0446dcf01cae05737",
+    "merge": "58e74a68e06e345a8272b4b0446dcf01cae05737",
+    "pr": 39,
+    "date": "2026-12-22",
+    "at": "2026-12-22T19:20:08Z",
+    "commits": [
+      {
+        "sha": "c290876",
+        "at": "2026-12-22T14:40:36Z",
+        "step": "research"
+      },
+      {
+        "sha": "0ca8cdf",
+        "at": "2026-12-22T14:59:16Z",
+        "step": "research"
+      },
+      {
+        "sha": "67912df",
+        "at": "2026-12-22T15:10:12Z",
+        "step": "research"
+      }
+    ],
+    "footprint": {
+      "computed": {
+        "base": "405e6ac",
+        "merge": "58e74a6",
+        "from": "git diff --numstat --no-renames"
+      },
+      "totals": {
+        "files": 123,
+        "add": 52740,
+        "del": 7337,
+        "byKind": {
+          "code": {
+            "files": 85,
+            "add": 8201,
+            "del": 10
+          },
+          "build": {
+            "files": 1,
+            "add": 3,
+            "del": 0
+          },
+          "documents": {
+            "files": 12,
+            "add": 3313,
+            "del": 28
+          },
+          "boards": {
+            "files": 25,
+            "add": 41223,
+            "del": 7299
+          }
+        }
+      },
+      "tree": [
+        {
+          "path": "docs/",
+          "files": 33,
+          "add": 44428,
+          "del": 7311,
+          "kinds": {
+            "documents": 3217,
+            "boards": 48522
+          },
+          "system": null,
+          "children": [
+            {
+              "path": "docs/plans/",
+              "files": 23,
+              "add": 39157,
+              "del": 7221,
+              "kinds": {
+                "documents": 3217,
+                "boards": 43161
+              },
+              "system": null,
+              "children": [
+                {
+                  "path": "docs/plans/1-contract-and-dashboards-js/",
+                  "files": 20,
+                  "add": 37612,
+                  "del": 6987,
+                  "kinds": {
+                    "documents": 3217,
+                    "boards": 41382
+                  },
+                  "system": null,
+                  "children": [
+                    {
+                      "path": "docs/plans/1-contract-and-dashboards-js/6-js-elements/",
+                      "files": 10,
+                      "add": 23254,
+                      "del": 0,
+                      "kinds": {
+                        "documents": 3173,
+                        "boards": 20081
+                      },
+                      "system": null
+                    },
+                    {
+                      "path": "docs/plans/1-contract-and-dashboards-js/5-contract/",
+                      "files": 4,
+                      "add": 5996,
+                      "del": 3138,
+                      "kinds": {
+                        "documents": 44,
+                        "boards": 9090
+                      },
+                      "system": null
+                    },
+                    {
+                      "path": "docs/plans/1-contract-and-dashboards-js/4-repository-foundation/",
+                      "files": 3,
+                      "add": 6,
+                      "del": 3,
+                      "kinds": {
+                        "boards": 9
+                      },
+                      "system": null
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "path": "docs/dashboards/",
+              "files": 10,
+              "add": 5271,
+              "del": 90,
+              "kinds": {
+                "boards": 5361
+              },
+              "system": null,
+              "children": [
+                {
+                  "path": "docs/dashboards/dashboards-js-elements/",
+                  "files": 3,
+                  "add": 2557,
+                  "del": 0,
+                  "kinds": {
+                    "boards": 2557
+                  },
+                  "system": null
+                },
+                {
+                  "path": "docs/dashboards/dashboards-js-board-kinds/",
+                  "files": 3,
+                  "add": 2493,
+                  "del": 0,
+                  "kinds": {
+                    "boards": 2493
+                  },
+                  "system": null
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "path": "dashboards-js/",
+          "files": 72,
+          "add": 7990,
+          "del": 8,
+          "kinds": {
+            "code": 7995,
+            "build": 3
+          },
+          "system": null,
+          "systems": 3,
+          "children": [
+            {
+              "path": "dashboards-js/test/",
+              "files": 49,
+              "add": 4287,
+              "del": 8,
+              "kinds": {
+                "code": 4295
+              },
+              "system": "dashboards-js",
+              "children": [
+                {
+                  "path": "dashboards-js/test/component/",
+                  "files": 17,
+                  "add": 2181,
+                  "del": 0,
+                  "kinds": {
+                    "code": 2181
+                  },
+                  "system": "dashboards-js",
+                  "children": [
+                    {
+                      "path": "dashboards-js/test/component/elements/",
+                      "files": 13,
+                      "add": 1952,
+                      "del": 0,
+                      "kinds": {
+                        "code": 1952
+                      },
+                      "system": "dashboards-js"
+                    },
+                    {
+                      "path": "dashboards-js/test/component/kinds/",
+                      "files": 3,
+                      "add": 229,
+                      "del": 0,
+                      "kinds": {
+                        "code": 229
+                      },
+                      "system": "dashboards-js"
+                    }
+                  ]
+                },
+                {
+                  "path": "dashboards-js/test/gating/",
+                  "files": 18,
+                  "add": 1495,
+                  "del": 8,
+                  "kinds": {
+                    "code": 1503
+                  },
+                  "system": "dashboards-js",
+                  "children": [
+                    {
+                      "path": "dashboards-js/test/gating/elements/",
+                      "files": 8,
+                      "add": 833,
+                      "del": 0,
+                      "kinds": {
+                        "code": 833
+                      },
+                      "system": "dashboards-js"
+                    },
+                    {
+                      "path": "dashboards-js/test/gating/kinds/",
+                      "files": 4,
+                      "add": 140,
+                      "del": 0,
+                      "kinds": {
+                        "code": 140
+                      },
+                      "system": "dashboards-js"
+                    },
+                    {
+                      "path": "dashboards-js/test/gating/contract/",
+                      "files": 3,
+                      "add": 104,
+                      "del": 5,
+                      "kinds": {
+                        "code": 109
+                      },
+                      "system": "dashboards-js"
+                    }
+                  ]
+                },
+                {
+                  "path": "dashboards-js/test/deterministic/",
+                  "files": 11,
+                  "add": 392,
+                  "del": 0,
+                  "kinds": {
+                    "code": 392
+                  },
+                  "system": "dashboards-js",
+                  "children": [
+                    {
+                      "path": "dashboards-js/test/deterministic/elements/",
+                      "files": 8,
+                      "add": 310,
+                      "del": 0,
+                      "kinds": {
+                        "code": 310
+                      },
+                      "system": "dashboards-js"
+                    },
+                    {
+                      "path": "dashboards-js/test/deterministic/kinds/",
+                      "files": 2,
+                      "add": 82,
+                      "del": 0,
+                      "kinds": {
+                        "code": 82
+                      },
+                      "system": "dashboards-js"
+                    }
+                  ]
+                },
+                {
+                  "path": "dashboards-js/test/nonfunctional/",
+                  "files": 3,
+                  "add": 219,
+                  "del": 0,
+                  "kinds": {
+                    "code": 219
+                  },
+                  "system": "dashboards-js",
+                  "children": [
+                    {
+                      "path": "dashboards-js/test/nonfunctional/elements/",
+                      "files": 2,
+                      "add": 219,
+                      "del": 0,
+                      "kinds": {
+                        "code": 219
+                      },
+                      "system": "dashboards-js"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "path": "dashboards-js/src/",
+              "files": 22,
+              "add": 3700,
+              "del": 0,
+              "kinds": {
+                "code": 3700
+              },
+              "system": null,
+              "systems": 3,
+              "children": [
+                {
+                  "path": "dashboards-js/src/elements/",
+                  "files": 16,
+                  "add": 3041,
+                  "del": 0,
+                  "kinds": {
+                    "code": 3041
+                  },
+                  "system": "dashboards-js-elements"
+                },
+                {
+                  "path": "dashboards-js/src/kinds/",
+                  "files": 5,
+                  "add": 279,
+                  "del": 0,
+                  "kinds": {
+                    "code": 279
+                  },
+                  "system": "dashboards-js-board-kinds"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "path": "contract/",
+          "files": 15,
+          "add": 235,
+          "del": 13,
+          "kinds": {
+            "code": 216,
+            "documents": 32
+          },
+          "system": null,
+          "systems": 1,
+          "children": [
+            {
+              "path": "contract/fixtures/",
+              "files": 13,
+              "add": 212,
+              "del": 0,
+              "kinds": {
+                "code": 212
+              },
+              "system": "contract",
+              "children": [
+                {
+                  "path": "contract/fixtures/board-elements/",
+                  "files": 13,
+                  "add": 212,
+                  "del": 0,
+                  "kinds": {
+                    "code": 212
+                  },
+                  "system": "contract",
+                  "children": [
+                    {
+                      "path": "contract/fixtures/board-elements/invalid/",
+                      "files": 12,
+                      "add": 140,
+                      "del": 0,
+                      "kinds": {
+                        "code": 140
+                      },
+                      "system": "contract"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "path": "contract/schema/",
+              "files": 1,
+              "add": 2,
+              "del": 2,
+              "kinds": {
+                "code": 4
+              },
+              "system": "contract",
+              "children": [
+                {
+                  "path": "contract/schema/board-elements/",
+                  "files": 1,
+                  "add": 2,
+                  "del": 2,
+                  "kinds": {
+                    "code": 4
+                  },
+                  "system": "contract"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "largest": [
+        {
+          "path": "docs/plans/1-contract-and-dashboards-js/6-js-elements/dashboard.html",
+          "add": 10458,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-contract-and-dashboards-js/6-js-elements/plan.js",
+          "add": 4813,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-contract-and-dashboards-js/6-js-elements/plan.json",
+          "add": 4810,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-contract-and-dashboards-js/dashboard.html",
+          "add": 2820,
+          "del": 1304,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-contract-and-dashboards-js/plan.js",
+          "add": 2768,
+          "del": 1271,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-contract-and-dashboards-js/plan.json",
+          "add": 2768,
+          "del": 1271,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-contract-and-dashboards-js/5-contract/dashboard.html",
+          "add": 1988,
+          "del": 1042,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-contract-and-dashboards-js/5-contract/plan.js",
+          "add": 1988,
+          "del": 1042,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-contract-and-dashboards-js/5-contract/plan.json",
+          "add": 1988,
+          "del": 1042,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/dashboards-js-elements/index.html",
+          "add": 2455,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/dashboards-js-board-kinds/index.html",
+          "add": 2410,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-contract-and-dashboards-js/6-js-elements/plan.md",
+          "add": 1232,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/plans/board.js",
+          "add": 515,
+          "del": 78,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/board.json",
+          "add": 515,
+          "del": 78,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/index.html",
+          "add": 515,
+          "del": 78,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-contract-and-dashboards-js/6-js-elements/research/value-or-problems.md",
+          "add": 457,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "dashboards-js/src/elements/types.js",
+          "add": 435,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "dashboards-js-elements"
+        },
+        {
+          "path": "docs/plans/1-contract-and-dashboards-js/6-js-elements/final-implementation.md",
+          "add": 395,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "dashboards-js/src/elements/build.js",
+          "add": 386,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "dashboards-js-elements"
+        },
+        {
+          "path": "dashboards-js/src/index.js",
+          "add": 380,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "dashboards-js"
+        },
+        {
+          "path": "dashboards-js/test/component/elements/build.test.js",
+          "add": 374,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "dashboards-js"
+        },
+        {
+          "path": "dashboards-js/src/elements/elements.js",
+          "add": 353,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "dashboards-js-elements"
+        },
+        {
+          "path": "docs/plans/1-contract-and-dashboards-js/6-js-elements/research/calendar-stamp-pattern.md",
+          "add": 330,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "dashboards-js/src/elements/rules.js",
+          "add": 323,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "dashboards-js-elements"
+        },
+        {
+          "path": "dashboards-js/test/component/elements/reading.test.js",
+          "add": 321,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "dashboards-js"
+        },
+        {
+          "path": "dashboards-js/src/elements/reading.js",
+          "add": 319,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "dashboards-js-elements"
+        },
+        {
+          "path": "dashboards-js/src/elements/forms.js",
+          "add": 310,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "dashboards-js-elements"
+        },
+        {
+          "path": "dashboards-js/test/gating/elements/validate.test.js",
+          "add": 307,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "dashboards-js"
+        },
+        {
+          "path": "docs/plans/1-contract-and-dashboards-js/6-js-elements/research/README.md",
+          "add": 274,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "dashboards-js/test/component/elements/rules.test.js",
+          "add": 259,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "dashboards-js"
+        },
+        {
+          "path": "docs/plans/1-contract-and-dashboards-js/6-js-elements/consequences.md",
+          "add": 243,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-contract-and-dashboards-js/6-js-elements/research/windows-reserved-names.md",
+          "add": 242,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "dashboards-js/test/gating/src.test.js",
+          "add": 234,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "dashboards-js"
+        },
+        {
+          "path": "dashboards-js/test/component/elements/elements.test.js",
+          "add": 231,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "dashboards-js"
+        },
+        {
+          "path": "docs/dashboards/index.html",
+          "add": 140,
+          "del": 67,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "dashboards-js/test/gating/elements/forms.test.js",
+          "add": 200,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "dashboards-js"
+        },
+        {
+          "path": "dashboards-js/test/gating/index.test.js",
+          "add": 171,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "dashboards-js"
+        },
+        {
+          "path": "dashboards-js/test/nonfunctional/elements/validate.test.js",
+          "add": 153,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "dashboards-js"
+        },
+        {
+          "path": "dashboards-js/src/kinds/registry.js",
+          "add": 151,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "dashboards-js-board-kinds"
+        },
+        {
+          "path": "dashboards-js/test/component/elements/patterns.test.js",
+          "add": 149,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "dashboards-js"
+        },
+        {
+          "path": "dashboards-js/src/elements/names.js",
+          "add": 147,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "dashboards-js-elements"
+        },
+        {
+          "path": "dashboards-js/src/elements/refusal.js",
+          "add": 147,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "dashboards-js-elements"
+        },
+        {
+          "path": "dashboards-js/test/component/kinds/registry.test.js",
+          "add": 143,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "dashboards-js"
+        },
+        {
+          "path": "dashboards-js/test/component/elements/validate.test.js",
+          "add": 137,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "dashboards-js"
+        },
+        {
+          "path": "dashboards-js/src/elements/order.js",
+          "add": 126,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "dashboards-js-elements"
+        },
+        {
+          "path": "dashboards-js/test/component/elements/refusal.test.js",
+          "add": 108,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "dashboards-js"
+        },
+        {
+          "path": "dashboards-js/src/elements/patterns.js",
+          "add": 107,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "dashboards-js-elements"
+        },
+        {
+          "path": "dashboards-js/test/gating/elements/build.test.js",
+          "add": 106,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "dashboards-js"
+        },
+        {
+          "path": "dashboards-js/src/elements/problem.js",
+          "add": 101,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "dashboards-js-elements"
+        },
+        {
+          "path": "docs/dashboards/dashboards-js-elements/workspace.dsl",
+          "add": 94,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        }
+      ],
+      "rest": {
+        "files": 73,
+        "add": 2344,
+        "del": 64
+      }
+    }
+  },
   "systems": [
     {
       "slug": "dashboards-js",
@@ -65,10 +891,10 @@
     }
   ],
   "wip": {
-    "step": "document",
-    "since": "2026-12-22T17:41:52Z",
-    "updated": "2026-12-22T19:13:43Z",
-    "detail": "Document: 6 of 6 stages done; every stage done.",
+    "step": "landed",
+    "since": "2026-12-22T19:24:57Z",
+    "updated": "2026-12-22T19:24:57Z",
+    "detail": "Landed in PR #39.",
     "steps": [
       "sizing",
       "interview",
@@ -83,9 +909,7 @@
       "merge",
       "landed"
     ],
-    "current": [
-      "built"
-    ],
+    "current": [],
     "questions": [],
     "research": null,
     "interview": [
@@ -528,9 +1352,8 @@
     },
     "open": [],
     "event": {
-      "name": "document",
-      "at": "2026-12-22T19:13:43Z",
-      "note": "6 of 6 stages done"
+      "name": "landed",
+      "at": "2026-12-22T19:24:57Z"
     },
     "history": {
       "sizing": [
@@ -1407,6 +2230,220 @@
             }
           ]
         }
+      ],
+      "document": [
+        {
+          "since": "2026-12-22T17:41:52Z",
+          "ended": "2026-12-22T19:15:24Z",
+          "endedBy": "halted",
+          "to": "document",
+          "event": {
+            "name": "document",
+            "at": "2026-12-22T19:13:43Z",
+            "note": "6 of 6 stages done"
+          },
+          "detail": "Document: 6 of 6 stages done; every stage done.",
+          "document": {
+            "tasks": [
+              {
+                "id": "documentation-review",
+                "name": "Documentation review",
+                "state": "done",
+                "started": "2026-12-22T17:41:52Z",
+                "finished": "2026-12-22T17:53:28Z"
+              },
+              {
+                "id": "reconcile-documentation",
+                "name": "Reconcile documentation",
+                "state": "done",
+                "started": "2026-12-22T17:53:28Z",
+                "finished": "2026-12-22T18:12:21Z"
+              },
+              {
+                "id": "reconcile-plan",
+                "name": "Reconcile plan",
+                "state": "done",
+                "started": "2026-12-22T18:12:21Z",
+                "finished": "2026-12-22T18:58:55Z"
+              },
+              {
+                "id": "readme-changelog",
+                "name": "README and CHANGELOG",
+                "state": "done",
+                "started": "2026-12-22T18:58:55Z",
+                "finished": "2026-12-22T19:00:09Z"
+              },
+              {
+                "id": "state-boards",
+                "name": "State boards",
+                "state": "done",
+                "started": "2026-12-22T19:00:09Z",
+                "finished": "2026-12-22T19:11:26Z"
+              },
+              {
+                "id": "document-landing",
+                "name": "Document commit",
+                "state": "done",
+                "started": "2026-12-22T19:11:26Z",
+                "finished": "2026-12-22T19:13:43Z"
+              }
+            ]
+          },
+          "held": true,
+          "asked": [
+            {
+              "text": "Land the branch now that every finding of the third review is fixed?",
+              "options": [
+                "Land it",
+                "Hold it"
+              ],
+              "answer": null,
+              "asked": "2026-12-22T19:15:24Z",
+              "answered": "2026-12-22T19:16:57Z"
+            }
+          ]
+        },
+        {
+          "since": "2026-12-22T19:16:57Z",
+          "ended": "2026-12-22T19:17:14Z",
+          "endedBy": "halted",
+          "to": "document",
+          "event": {
+            "name": "resumed",
+            "at": "2026-12-22T19:16:57Z"
+          },
+          "detail": "The landing was approved at the version-control console and goes ahead.",
+          "document": {
+            "tasks": [
+              {
+                "id": "documentation-review",
+                "name": "Documentation review",
+                "state": "done",
+                "started": "2026-12-22T17:41:52Z",
+                "finished": "2026-12-22T17:53:28Z"
+              },
+              {
+                "id": "reconcile-documentation",
+                "name": "Reconcile documentation",
+                "state": "done",
+                "started": "2026-12-22T17:53:28Z",
+                "finished": "2026-12-22T18:12:21Z"
+              },
+              {
+                "id": "reconcile-plan",
+                "name": "Reconcile plan",
+                "state": "done",
+                "started": "2026-12-22T18:12:21Z",
+                "finished": "2026-12-22T18:58:55Z"
+              },
+              {
+                "id": "readme-changelog",
+                "name": "README and CHANGELOG",
+                "state": "done",
+                "started": "2026-12-22T18:58:55Z",
+                "finished": "2026-12-22T19:00:09Z"
+              },
+              {
+                "id": "state-boards",
+                "name": "State boards",
+                "state": "done",
+                "started": "2026-12-22T19:00:09Z",
+                "finished": "2026-12-22T19:11:26Z"
+              },
+              {
+                "id": "document-landing",
+                "name": "Document commit",
+                "state": "done",
+                "started": "2026-12-22T19:11:26Z",
+                "finished": "2026-12-22T19:13:43Z"
+              }
+            ]
+          },
+          "held": true,
+          "asked": [
+            {
+              "text": "Land with the last fixes unreviewed, have them reviewed once more, or hold?",
+              "options": [
+                "Land",
+                "Review once more",
+                "Hold"
+              ],
+              "answer": null,
+              "asked": "2026-12-22T19:17:14Z",
+              "answered": "2026-12-22T19:18:33Z"
+            }
+          ]
+        },
+        {
+          "since": "2026-12-22T19:18:33Z",
+          "ended": "2026-12-22T19:21:29Z",
+          "endedBy": "landed",
+          "to": "merge",
+          "event": {
+            "name": "resumed",
+            "at": "2026-12-22T19:18:33Z"
+          },
+          "detail": "The landing is approved with the last fixes unreviewed, and is running.",
+          "document": {
+            "tasks": [
+              {
+                "id": "documentation-review",
+                "name": "Documentation review",
+                "state": "done",
+                "started": "2026-12-22T17:41:52Z",
+                "finished": "2026-12-22T17:53:28Z"
+              },
+              {
+                "id": "reconcile-documentation",
+                "name": "Reconcile documentation",
+                "state": "done",
+                "started": "2026-12-22T17:53:28Z",
+                "finished": "2026-12-22T18:12:21Z"
+              },
+              {
+                "id": "reconcile-plan",
+                "name": "Reconcile plan",
+                "state": "done",
+                "started": "2026-12-22T18:12:21Z",
+                "finished": "2026-12-22T18:58:55Z"
+              },
+              {
+                "id": "readme-changelog",
+                "name": "README and CHANGELOG",
+                "state": "done",
+                "started": "2026-12-22T18:58:55Z",
+                "finished": "2026-12-22T19:00:09Z"
+              },
+              {
+                "id": "state-boards",
+                "name": "State boards",
+                "state": "done",
+                "started": "2026-12-22T19:00:09Z",
+                "finished": "2026-12-22T19:11:26Z"
+              },
+              {
+                "id": "document-landing",
+                "name": "Document commit",
+                "state": "done",
+                "started": "2026-12-22T19:11:26Z",
+                "finished": "2026-12-22T19:13:43Z"
+              }
+            ]
+          }
+        }
+      ],
+      "merge": [
+        {
+          "since": "2026-12-22T19:21:29Z",
+          "ended": "2026-12-22T19:24:57Z",
+          "endedBy": "landed",
+          "to": "landed",
+          "event": {
+            "name": "landed",
+            "at": "2026-12-22T19:21:29Z"
+          },
+          "detail": "Landed in PR #39."
+        }
       ]
     },
     "next": null,
@@ -1485,6 +2522,18 @@
         "since": "2026-12-22T17:26:29Z",
         "ended": "2026-12-22T17:37:10Z",
         "by": "halted"
+      },
+      {
+        "step": "document",
+        "since": "2026-12-22T19:15:24Z",
+        "ended": "2026-12-22T19:16:57Z",
+        "by": "halted"
+      },
+      {
+        "step": "document",
+        "since": "2026-12-22T19:17:14Z",
+        "ended": "2026-12-22T19:18:33Z",
+        "by": "halted"
       }
     ],
     "asked": [
@@ -1499,6 +2548,29 @@
         "answer": "Fix all of them and land once the tests pass, with no further review.",
         "asked": "2026-12-22T17:26:29Z",
         "answered": "2026-12-22T17:37:10Z"
+      },
+      {
+        "step": "document",
+        "text": "Land the branch now that every finding of the third review is fixed?",
+        "options": [
+          "Land it",
+          "Hold it"
+        ],
+        "answer": null,
+        "asked": "2026-12-22T19:15:24Z",
+        "answered": "2026-12-22T19:16:57Z"
+      },
+      {
+        "step": "document",
+        "text": "Land with the last fixes unreviewed, have them reviewed once more, or hold?",
+        "options": [
+          "Land",
+          "Review once more",
+          "Hold"
+        ],
+        "answer": null,
+        "asked": "2026-12-22T19:17:14Z",
+        "answered": "2026-12-22T19:18:33Z"
       }
     ],
     "document": {
@@ -1583,6 +2655,13 @@
       "date": "2026-12-22",
       "ref": "research/README.md#summary",
       "note": "the alternatives the plan and its research weighed: the stamp's pattern, the form of an outcome and of a problem's ids, and the top level's name"
+    },
+    {
+      "column": "built",
+      "label": "Merged",
+      "date": "2026-12-22",
+      "ref": "PR #39",
+      "note": "merged as 58e74a6"
     }
   ],
   "trail": [
@@ -1805,6 +2884,27 @@
       "date": "2026-12-22",
       "column": "built",
       "label": "Document: every stage done"
+    },
+    {
+      "date": "2026-12-22",
+      "column": "built",
+      "label": "Halted at the Document step: waiting on you (The landing waits for a yes at the version-control console, because the last review verdict asked for changes.)"
+    },
+    {
+      "date": "2026-12-22",
+      "column": "built",
+      "label": "Resumed at the Document step"
+    },
+    {
+      "date": "2026-12-22",
+      "column": "built",
+      "label": "Halted at the Document step: waiting on you (The landing still waits for an answer at the version-control console; none has been given there yet.)"
+    },
+    {
+      "date": "2026-12-22",
+      "column": "built",
+      "label": "Landed in PR #39, merge 58e74a6",
+      "ref": "PR #39"
     }
   ],
   "rows": [
@@ -1870,49 +2970,6 @@
           "link": "plan.md#the-constructors"
         }
       ],
-      "asBuilt": {
-        "state": "amended",
-        "summary": null,
-        "statements": [
-          {
-            "state": "amended",
-            "text": "The 31 element constructors, the 7 marks, the 7 actions and the 4 placements are in `elements.js`, `marks.js`, `actions.js` and `placements.js` under `src/elements/`, each named as the kind it writes and a one-line wrapper of the one builder in `build.js`; the entry point `src/index.js` re-exports them, with the type of each element, part, mark, action and placement beside the forms of a tree, a problem and a board kind."
-          },
-          {
-            "text": "`boardElements`, in `board.js`, writes the top level of a `board-elements/1` document, its `schema` included; every valid document of the contract, rebuilt through the entry point's constructors, equals the document, frozen and kind first, and passes `validate`.",
-            "state": "as-planned"
-          },
-          {
-            "text": "Each takes one object of its form's fields as the document writes them, `kind` aside.",
-            "state": "as-planned"
-          },
-          {
-            "state": "amended",
-            "text": "Each throws a `TypeError` naming itself and the field at the first break of its kind's form, a break of text-or-time or bar-bounds and a hole in a list, read as an entry that is undefined, among them; a value too long for the pattern engine to test is refused the same way, as failing its pattern, and a data document's key more than twice the longest allowed is refused by its length alone, its characters never walked."
-          },
-          {
-            "text": "The code is plain JavaScript in ES modules with JSDoc types; the manifest has no dependency at run time and exports the entry point alone, and a gating guard holds `src/elements/` and `src/kinds/` to imports of `src/` and to no file, clock, randomness, network or timer.",
-            "state": "as-planned"
-          }
-        ],
-        "changes": [
-          {
-            "what": "The entry point re-exports the types of parts, marks, actions, placements and each element besides those first planned.",
-            "why": "So that a consumer can name every type the constructors and the validation take and give from the entry point alone, no deeper path of the package being reachable.",
-            "when": "the Correction of Quality Review 1"
-          },
-          {
-            "what": "A value the pattern engine cannot test is refused as failing its pattern.",
-            "why": "Quality Review 2 found that a pattern test could still throw on a value of several million characters; the refusal now names the constructor and the field, as every other one does.",
-            "when": "the Correction of Quality Review 2"
-          },
-          {
-            "what": "A data document's key is counted by code point only when its length could be within the maximum.",
-            "why": "Quality Review 3 found that counting the characters of a string of millions could end the process; a code point is one or two units, so a value of more than twice the most units is too long whatever it holds.",
-            "when": "the Correction of Quality Review 3"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -2012,6 +3069,49 @@
         ],
         "source": "plan.md, The constructors, S3 and S6",
         "link": "plan.md#the-constructors"
+      },
+      "asBuilt": {
+        "state": "amended",
+        "summary": null,
+        "statements": [
+          {
+            "state": "amended",
+            "text": "The 31 element constructors, the 7 marks, the 7 actions and the 4 placements are in `elements.js`, `marks.js`, `actions.js` and `placements.js` under `src/elements/`, each named as the kind it writes and a one-line wrapper of the one builder in `build.js`; the entry point `src/index.js` re-exports them, with the type of each element, part, mark, action and placement beside the forms of a tree, a problem and a board kind."
+          },
+          {
+            "text": "`boardElements`, in `board.js`, writes the top level of a `board-elements/1` document, its `schema` included; every valid document of the contract, rebuilt through the entry point's constructors, equals the document, frozen and kind first, and passes `validate`.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Each takes one object of its form's fields as the document writes them, `kind` aside.",
+            "state": "as-planned"
+          },
+          {
+            "state": "amended",
+            "text": "Each throws a `TypeError` naming itself and the field at the first break of its kind's form, a break of text-or-time or bar-bounds and a hole in a list, read as an entry that is undefined, among them; a value too long for the pattern engine to test is refused the same way, as failing its pattern, and a data document's key more than twice the longest allowed is refused by its length alone, its characters never walked."
+          },
+          {
+            "text": "The code is plain JavaScript in ES modules with JSDoc types; the manifest has no dependency at run time and exports the entry point alone, and a gating guard holds `src/elements/` and `src/kinds/` to imports of `src/` and to no file, clock, randomness, network or timer.",
+            "state": "as-planned"
+          }
+        ],
+        "changes": [
+          {
+            "what": "The entry point re-exports the types of parts, marks, actions, placements and each element besides those first planned.",
+            "why": "So that a consumer can name every type the constructors and the validation take and give from the entry point alone, no deeper path of the package being reachable.",
+            "when": "the Correction of Quality Review 1"
+          },
+          {
+            "what": "A value the pattern engine cannot test is refused as failing its pattern.",
+            "why": "Quality Review 2 found that a pattern test could still throw on a value of several million characters; the refusal now names the constructor and the field, as every other one does.",
+            "when": "the Correction of Quality Review 2"
+          },
+          {
+            "what": "A data document's key is counted by code point only when its length could be within the maximum.",
+            "why": "Quality Review 3 found that counting the characters of a string of millions could end the process; a code point is one or two units, so a value of more than twice the most units is too long whatever it holds.",
+            "when": "the Correction of Quality Review 3"
+          }
+        ]
       }
     },
     {
@@ -2040,28 +3140,6 @@
           "link": "../architecture.md#61-the-contract-contract"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "summary": null,
-        "statements": [
-          {
-            "text": "The builder in `src/elements/build.js` writes `kind` first (the top level's `schema`, then its `kind`), then the fields in the order of the package's forms table, which is the schema's.",
-            "state": "as-planned"
-          },
-          {
-            "text": "It leaves out every field at its default, the tone of a mark, a part, a slot and a side that equals its holder's among them, and a field given as `undefined`; it writes no `null`.",
-            "state": "as-planned"
-          },
-          {
-            "state": "as-planned",
-            "text": "Its value is a copy that shares nothing with the argument, frozen at every depth; a value that is not plain JSON, and a hole in a list at any depth, is refused with a `TypeError` naming its path."
-          },
-          {
-            "text": "`Text`'s `time` takes a string alone, checked against the package's copy of the stamp pattern, which holds it to the whole second.",
-            "state": "as-planned"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -2140,6 +3218,28 @@
         ],
         "source": "plan.md, The writer's form, S2 and S3",
         "link": "plan.md#the-writers-form"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "summary": null,
+        "statements": [
+          {
+            "text": "The builder in `src/elements/build.js` writes `kind` first (the top level's `schema`, then its `kind`), then the fields in the order of the package's forms table, which is the schema's.",
+            "state": "as-planned"
+          },
+          {
+            "text": "It leaves out every field at its default, the tone of a mark, a part, a slot and a side that equals its holder's among them, and a field given as `undefined`; it writes no `null`.",
+            "state": "as-planned"
+          },
+          {
+            "state": "as-planned",
+            "text": "Its value is a copy that shares nothing with the argument, frozen at every depth; a value that is not plain JSON, and a hole in a list at any depth, is refused with a `TypeError` naming its path."
+          },
+          {
+            "text": "`Text`'s `time` takes a string alone, checked against the package's copy of the stamp pattern, which holds it to the whole second.",
+            "state": "as-planned"
+          }
+        ]
       }
     },
     {
@@ -2179,50 +3279,6 @@
           "link": "plan.md#the-validation"
         }
       ],
-      "asBuilt": {
-        "state": "deviated",
-        "summary": null,
-        "statements": [
-          {
-            "state": "amended",
-            "text": "`validate(document)` in `src/elements/validate.js` reads a parsed document as a reader of the major reads it and returns every problem in one frozen list, gathered one at a time; it throws for no JSON value, one whose words cannot be written as text and a string of millions of characters among them, a string the pattern engine cannot test being refused as failing its pattern, and a data document's key more than twice the longest allowed by its length alone, its characters never walked; a header of 200,000 Chips and a chain of 200,000 Groups are read without throwing."
-          },
-          {
-            "text": "Each problem is a frozen `schemaProblem` or `ruleProblem`, naming one of nine schema keywords or one of the eight rules, its place as a JSON Pointer and its words.",
-            "state": "as-planned"
-          },
-          {
-            "state": "deviated",
-            "text": "`order.js` gathers the places of the problems into a tree of their segments and walks the document along that tree alone, iteratively, in the order its text holds them, so the order costs what the problems' places hold and not a place for every value; problems at one place keep their order, the schema's before the rules'."
-          },
-          {
-            "text": "`rules.js` checks the eight rules over the elements `reading.js` reads, and a gating test holds its problems equal to the test helper's for every valid, newer and invalid document of the contract but the one that names another schema.",
-            "state": "as-planned"
-          }
-        ],
-        "changes": [
-          {
-            "what": "The places of problems are ordered without the planned map of every place, which is gone.",
-            "why": "The review found that numbering a place for every value of the document made the order slow quadratically on deep documents; walking only the places the problems name keeps the same order at the cost of what the problems hold.",
-            "when": "the Correction of Quality Review 1"
-          },
-          {
-            "what": "A value the pattern engine cannot test is refused as failing its pattern.",
-            "why": "Quality Review 2 found that a pattern test could still throw on a value of several million characters, where the validation throws for no JSON value.",
-            "when": "the Correction of Quality Review 2"
-          },
-          {
-            "what": "The patterns module exports `matches`, one function that tests a value against a pattern, beside the planned copies.",
-            "why": "The constructors and the validation both test through it, so a value the engine cannot test is read the same way by each.",
-            "when": "the Correction of Quality Review 2"
-          },
-          {
-            "what": "A data document's key is counted by code point only when its length could be within the maximum.",
-            "why": "Quality Review 3 found that counting the characters of a string of millions could end the process, where the validation returns every problem; the value is now refused with `maxLength` before any walk.",
-            "when": "the Correction of Quality Review 3"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -2311,6 +3367,50 @@
         ],
         "source": "plan.md, The validation and S4",
         "link": "plan.md#the-validation"
+      },
+      "asBuilt": {
+        "state": "deviated",
+        "summary": null,
+        "statements": [
+          {
+            "state": "amended",
+            "text": "`validate(document)` in `src/elements/validate.js` reads a parsed document as a reader of the major reads it and returns every problem in one frozen list, gathered one at a time; it throws for no JSON value, one whose words cannot be written as text and a string of millions of characters among them, a string the pattern engine cannot test being refused as failing its pattern, and a data document's key more than twice the longest allowed by its length alone, its characters never walked; a header of 200,000 Chips and a chain of 200,000 Groups are read without throwing."
+          },
+          {
+            "text": "Each problem is a frozen `schemaProblem` or `ruleProblem`, naming one of nine schema keywords or one of the eight rules, its place as a JSON Pointer and its words.",
+            "state": "as-planned"
+          },
+          {
+            "state": "deviated",
+            "text": "`order.js` gathers the places of the problems into a tree of their segments and walks the document along that tree alone, iteratively, in the order its text holds them, so the order costs what the problems' places hold and not a place for every value; problems at one place keep their order, the schema's before the rules'."
+          },
+          {
+            "text": "`rules.js` checks the eight rules over the elements `reading.js` reads, and a gating test holds its problems equal to the test helper's for every valid, newer and invalid document of the contract but the one that names another schema.",
+            "state": "as-planned"
+          }
+        ],
+        "changes": [
+          {
+            "what": "The places of problems are ordered without the planned map of every place, which is gone.",
+            "why": "The review found that numbering a place for every value of the document made the order slow quadratically on deep documents; walking only the places the problems name keeps the same order at the cost of what the problems hold.",
+            "when": "the Correction of Quality Review 1"
+          },
+          {
+            "what": "A value the pattern engine cannot test is refused as failing its pattern.",
+            "why": "Quality Review 2 found that a pattern test could still throw on a value of several million characters, where the validation throws for no JSON value.",
+            "when": "the Correction of Quality Review 2"
+          },
+          {
+            "what": "The patterns module exports `matches`, one function that tests a value against a pattern, beside the planned copies.",
+            "why": "The constructors and the validation both test through it, so a value the engine cannot test is read the same way by each.",
+            "when": "the Correction of Quality Review 2"
+          },
+          {
+            "what": "A data document's key is counted by code point only when its length could be within the maximum.",
+            "why": "Quality Review 3 found that counting the characters of a string of millions could end the process, where the validation returns every problem; the value is now refused with `maxLength` before any walk.",
+            "when": "the Correction of Quality Review 3"
+          }
+        ]
       }
     },
     {
@@ -2340,32 +3440,6 @@
           "link": "../5-contract/consequences.md#4-sibling-units"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "summary": null,
-        "statements": [
-          {
-            "state": "as-planned",
-            "text": "A document that names another schema or another major gets one `const` problem at `/schema`, and nothing below it is read, the rules included."
-          },
-          {
-            "state": "as-planned",
-            "text": "A field a form does not take is never read, a mark, an action or a placement of a kind the reader does not know is passed over, and the `at` and `size` of a child of a Group placed in a way it does not know are not read."
-          },
-          {
-            "state": "as-planned",
-            "text": "A tone, text role, state or other named value that is a string outside its set gives no problem, the reader taking its default; every newer document of the contract gives none."
-          },
-          {
-            "state": "as-planned",
-            "text": "A named value that is no string is refused by `enum` at the field, as the contract's invalid document of a tone that is a number records and its README states."
-          },
-          {
-            "state": "as-planned",
-            "text": "An element of a kind the reader does not know is read for its kind and its key alone: its key is counted and found by the rules, and nothing it holds is read."
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -2451,6 +3525,32 @@
         ],
         "source": "plan.md, The reading of a newer document, A named value that is no string, S1 and S4",
         "link": "plan.md#the-reading-of-a-newer-document"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "summary": null,
+        "statements": [
+          {
+            "state": "as-planned",
+            "text": "A document that names another schema or another major gets one `const` problem at `/schema`, and nothing below it is read, the rules included."
+          },
+          {
+            "state": "as-planned",
+            "text": "A field a form does not take is never read, a mark, an action or a placement of a kind the reader does not know is passed over, and the `at` and `size` of a child of a Group placed in a way it does not know are not read."
+          },
+          {
+            "state": "as-planned",
+            "text": "A tone, text role, state or other named value that is a string outside its set gives no problem, the reader taking its default; every newer document of the contract gives none."
+          },
+          {
+            "state": "as-planned",
+            "text": "A named value that is no string is refused by `enum` at the field, as the contract's invalid document of a tone that is a number records and its README states."
+          },
+          {
+            "state": "as-planned",
+            "text": "An element of a kind the reader does not know is read for its kind and its key alone: its key is counted and found by the rules, and nothing it holds is read."
+          }
+        ]
       }
     },
     {
@@ -2514,32 +3614,6 @@
           "link": "plan.md#the-stamp"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "summary": null,
-        "statements": [
-          {
-            "state": "as-planned",
-            "text": "The contract's stamp pattern states the calendar by month lengths, with 29 February in a branch of its own for the leap years, a century only when divisible by 400."
-          },
-          {
-            "state": "as-planned",
-            "text": "It refuses an hour of 24 and a minute or a second of 60, and the schema's description and the contract's README say so."
-          },
-          {
-            "state": "as-planned",
-            "text": "Six invalid documents show the refusal, one for each part of the stamp, each refused with `pattern` at its record's place by Ajv and by `validate`."
-          },
-          {
-            "state": "as-planned",
-            "text": "The package's copy of the pattern in `src/elements/patterns.js` is held equal to the schema's by a gating test."
-          },
-          {
-            "state": "as-planned",
-            "text": "The constructors and `validate` test a stamp against that copy alone; nothing under `src/` parses a date."
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -2637,6 +3711,32 @@
         ],
         "source": "plan.md, The stamp and S1",
         "link": "plan.md#the-stamp"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "summary": null,
+        "statements": [
+          {
+            "state": "as-planned",
+            "text": "The contract's stamp pattern states the calendar by month lengths, with 29 February in a branch of its own for the leap years, a century only when divisible by 400."
+          },
+          {
+            "state": "as-planned",
+            "text": "It refuses an hour of 24 and a minute or a second of 60, and the schema's description and the contract's README say so."
+          },
+          {
+            "state": "as-planned",
+            "text": "Six invalid documents show the refusal, one for each part of the stamp, each refused with `pattern` at its record's place by Ajv and by `validate`."
+          },
+          {
+            "state": "as-planned",
+            "text": "The package's copy of the pattern in `src/elements/patterns.js` is held equal to the schema's by a gating test."
+          },
+          {
+            "state": "as-planned",
+            "text": "The constructors and `validate` test a stamp against that copy alone; nothing under `src/` parses a date."
+          }
+        ]
       }
     },
     {
@@ -2715,39 +3815,6 @@
           "link": "research/README.md#a-value-or-its-problems"
         }
       ],
-      "asBuilt": {
-        "state": "amended",
-        "summary": null,
-        "statements": [
-          {
-            "text": "A registry is a frozen plain object `{ kinds }` with no class, in `src/kinds/registry.js`; `addBoardKind` returns a new frozen registry and leaves the first as it was, and the shipped `boardKinds` holds no kind, a gating test holding any kind it comes to ship to the contract's ids and to what `addBoardKind` takes.",
-            "state": "as-planned"
-          },
-          {
-            "text": "A kind is added as a frozen copy holding its id, a frozen copy of its exact schema names, each `<name>/<major>`, and its `makeTree`, which the registry never calls.",
-            "state": "as-planned"
-          },
-          {
-            "state": "as-planned",
-            "text": "`makeTree` is typed to return an `Outcome`, `{ success: true, value }` or `{ success: false, problems }`, which `success` and `failure` in `src/kinds/outcome.js` build frozen, `failure` refusing a hole in its list as an entry that is no problem; its type states it never throws for any JSON values, and the type check holds that the union narrows on `success` alone."
-          },
-          {
-            "state": "amended",
-            "text": "`addBoardKind` throws a `TypeError` naming the field for an id outside the three board kind ids, which a gating test holds equal to both schemas', for an id or a schema name already held, and for a malformed schema name, one too long for the pattern engine to test among them, a hole among the schema names or a `makeTree` that is no function."
-          },
-          {
-            "text": "The registry is open, a kind of the caller's added through `addBoardKind`; the entry point's header, written in S6, states it experimental until module 1's first release.",
-            "state": "as-planned"
-          }
-        ],
-        "changes": [
-          {
-            "what": "A schema name too long for the pattern engine to test is refused as no schema name.",
-            "why": "Quality Review 3 found that such a name threw the engine's own error; the refusal is now the `TypeError` naming the field that every other malformed name gives.",
-            "when": "the Correction of Quality Review 3"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -2844,6 +3911,39 @@
         ],
         "source": "plan.md, The registry of board kinds and S5",
         "link": "plan.md#the-registry-of-board-kinds"
+      },
+      "asBuilt": {
+        "state": "amended",
+        "summary": null,
+        "statements": [
+          {
+            "text": "A registry is a frozen plain object `{ kinds }` with no class, in `src/kinds/registry.js`; `addBoardKind` returns a new frozen registry and leaves the first as it was, and the shipped `boardKinds` holds no kind, a gating test holding any kind it comes to ship to the contract's ids and to what `addBoardKind` takes.",
+            "state": "as-planned"
+          },
+          {
+            "text": "A kind is added as a frozen copy holding its id, a frozen copy of its exact schema names, each `<name>/<major>`, and its `makeTree`, which the registry never calls.",
+            "state": "as-planned"
+          },
+          {
+            "state": "as-planned",
+            "text": "`makeTree` is typed to return an `Outcome`, `{ success: true, value }` or `{ success: false, problems }`, which `success` and `failure` in `src/kinds/outcome.js` build frozen, `failure` refusing a hole in its list as an entry that is no problem; its type states it never throws for any JSON values, and the type check holds that the union narrows on `success` alone."
+          },
+          {
+            "state": "amended",
+            "text": "`addBoardKind` throws a `TypeError` naming the field for an id outside the three board kind ids, which a gating test holds equal to both schemas', for an id or a schema name already held, and for a malformed schema name, one too long for the pattern engine to test among them, a hole among the schema names or a `makeTree` that is no function."
+          },
+          {
+            "text": "The registry is open, a kind of the caller's added through `addBoardKind`; the entry point's header, written in S6, states it experimental until module 1's first release.",
+            "state": "as-planned"
+          }
+        ],
+        "changes": [
+          {
+            "what": "A schema name too long for the pattern engine to test is refused as no schema name.",
+            "why": "Quality Review 3 found that such a name threw the engine's own error; the refusal is now the `TypeError` naming the field that every other malformed name gives.",
+            "when": "the Correction of Quality Review 3"
+          }
+        ]
       }
     },
     {
@@ -2881,20 +3981,6 @@
           "wins": "Once the data rules live in this repository (F2, F5)."
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "summary": null,
-        "statements": [
-          {
-            "state": "as-planned",
-            "text": "`boardKindOfDocument(registry, document)` finds the kind whose schema names hold the `schema` string at the document's top level."
-          },
-          {
-            "state": "as-planned",
-            "text": "A document that is no object, names no schema or one that is no string, or names a schema no kind declares finds no kind: `undefined`."
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -2937,6 +4023,20 @@
         "risks": [],
         "source": "plan.md, A data document's kind and S5",
         "link": "plan.md#a-data-documents-kind"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "summary": null,
+        "statements": [
+          {
+            "state": "as-planned",
+            "text": "`boardKindOfDocument(registry, document)` finds the kind whose schema names hold the `schema` string at the document's top level."
+          },
+          {
+            "state": "as-planned",
+            "text": "A document that is no object, names no schema or one that is no string, or names a schema no kind declares finds no kind: `undefined`."
+          }
+        ]
       }
     },
     {
@@ -2965,28 +4065,6 @@
           "link": "../5-contract/consequences.md#6-follow-ups-this-unit-leaves"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "summary": null,
-        "statements": [
-          {
-            "state": "as-planned",
-            "text": "Three invalid documents show an element of an unknown kind with no key, a key that is no string and a key holding white space, each refused with `discriminator` at the element by Ajv and by `validate`."
-          },
-          {
-            "state": "as-planned",
-            "text": "Two invalid documents show an entry of an unknown kind in `tabs` and in `legends`, each refused with `const` at the entry's `kind` by Ajv and by `validate`."
-          },
-          {
-            "state": "as-planned",
-            "text": "The tests' helper reads an entry whose kind is a string as an element and its key only when the key is a string, held by a case of `fixtures.test.js`, and `validate` gives the rules' problems the helper gives."
-          },
-          {
-            "state": "as-planned",
-            "text": "The contract's README states each refusal in its rule for versions."
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -3072,6 +4150,28 @@
         ],
         "source": "plan.md, An unknown kind with no usable key and S1",
         "link": "plan.md#an-unknown-kind-with-no-usable-key"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "summary": null,
+        "statements": [
+          {
+            "state": "as-planned",
+            "text": "Three invalid documents show an element of an unknown kind with no key, a key that is no string and a key holding white space, each refused with `discriminator` at the element by Ajv and by `validate`."
+          },
+          {
+            "state": "as-planned",
+            "text": "Two invalid documents show an entry of an unknown kind in `tabs` and in `legends`, each refused with `const` at the entry's `kind` by Ajv and by `validate`."
+          },
+          {
+            "state": "as-planned",
+            "text": "The tests' helper reads an entry whose kind is a string as an element and its key only when the key is a string, held by a case of `fixtures.test.js`, and `validate` gives the rules' problems the helper gives."
+          },
+          {
+            "state": "as-planned",
+            "text": "The contract's README states each refusal in its rule for versions."
+          }
+        ]
       }
     },
     {
@@ -3111,10 +4211,6 @@
           "link": "../5-contract/consequences.md#6-follow-ups-this-unit-leaves"
         }
       ],
-      "asBuilt": {
-        "state": "partially-built",
-        "summary": "The key rule, both schemas' `documentKey` patterns and the refused keys are unchanged, and the package's copy of the pattern takes the same rule: a component test holds that it accepts `com0` and `lpt0` and refuses `com1`, `lpt9` and `con`. Left for the Document step: the outcome of the reading recorded in the contract's `../5-contract/consequences.md`."
-      },
       "verdict": {
         "kind": "leave",
         "statements": [
@@ -3160,6 +4256,20 @@
         ],
         "source": "plan.md, The names Windows reserves",
         "link": "plan.md#the-names-windows-reserves"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "summary": null,
+        "statements": [
+          {
+            "text": "The page was read on 2026-12-22 and lists neither `COM0` nor `LPT0`; the research holds the reading, and the contract's `consequences.md` records it and closes its follow-up.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The key rule, both schemas' `documentKey` patterns and the refused keys are unchanged; the package's copy of the pattern takes the same rule, a component test holding that it accepts `com0` and `lpt0` and refuses `com1`, `lpt9` and `con`.",
+            "state": "as-planned"
+          }
+        ]
       }
     },
     {
@@ -3189,57 +4299,6 @@
           "link": "../architecture.md#11-decomposition"
         }
       ],
-      "asBuilt": {
-        "state": "amended",
-        "summary": null,
-        "statements": [
-          {
-            "text": "Gating tests hold the package's copies of the contract's names, patterns and forms, and its board kind ids, equal to the schemas; others hold the refusals of all 50 constructors, the places a problem takes, the outcome, the registry and the registry the package ships to the contract.",
-            "state": "as-planned"
-          },
-          {
-            "text": "A gating test holds `validate` to the record of every valid, newer and invalid document of the contract, and its rules' problems to the test helper's.",
-            "state": "as-planned"
-          },
-          {
-            "text": "A gating case changes each valid document in one place at a time, a required field taken out, a field of a wrong type, a refused pattern, a number below its minimum or an emptied list, and holds `validate` to Ajv's keyword at Ajv's place.",
-            "state": "as-planned"
-          },
-          {
-            "text": "Component tests hold the modules of `src/elements/` and `src/kinds/` one by one, among them the edges of the rules that no document shows.",
-            "state": "as-planned"
-          },
-          {
-            "state": "as-planned",
-            "text": "A gating guard, `src.test.js`, holds the code under `src/elements/` and `src/kinds/` to imports of `src/` alone, static or dynamic, each a relative specifier ending in `.js`, and to naming no Node module, package, file, clock, randomness, network or timer."
-          },
-          {
-            "state": "as-planned",
-            "text": "Deterministic tests hold that the builder, the patterns' matching, the refusals, the reading, the rules, `validate`, the order of problems, the problems, the outcome and the registry give equal values for equal arguments and change no argument."
-          },
-          {
-            "state": "amended",
-            "text": "Nonfunctional tests hold `validate` to a header of 200,000 Chips, a Group of 200,000 Chips sharing one key, each but the first a problem, and a chain of 200,000 Groups, each read without throwing, and to Groups nested 2,000 deep holding 4,000 Chips, whose problems are ordered in under 10 seconds; they hold `validate` and the constructors to values too long for the pattern engine, each refused, and to values a million characters long, read in under 10 seconds, and hold both to refusing a data document's key more than twice too long without walking its characters."
-          }
-        ],
-        "changes": [
-          {
-            "what": "The nonfunctional tests use 200,000 elements and add a shared key in one Group and 2,000 nested Groups with 4,000 Chips.",
-            "why": "The review found the validation overflowing on very wide documents and the order of problems slowing quadratically on deep ones; the larger and added cases hold both fixes.",
-            "when": "the Correction of Quality Review 1"
-          },
-          {
-            "what": "Nonfunctional tests hold the constructors and the validation to values of a million characters and more.",
-            "why": "Quality Review 2 found that a pattern test could throw on such a value; the cases hold the fix and the time the patterns take.",
-            "when": "the Correction of Quality Review 2"
-          },
-          {
-            "what": "Nonfunctional tests hold that a data document's key more than twice too long is refused without its characters being walked.",
-            "why": "Quality Review 3 found that counting the characters of a very long string could end the process; the cases hold the fix in the constructors and in the validation.",
-            "when": "the Correction of Quality Review 3"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -3359,6 +4418,57 @@
         ],
         "source": "plan.md, The tests and Test plan",
         "link": "plan.md#the-tests"
+      },
+      "asBuilt": {
+        "state": "amended",
+        "summary": null,
+        "statements": [
+          {
+            "text": "Gating tests hold the package's copies of the contract's names, patterns and forms, and its board kind ids, equal to the schemas; others hold the refusals of all 50 constructors, the places a problem takes, the outcome, the registry and the registry the package ships to the contract.",
+            "state": "as-planned"
+          },
+          {
+            "text": "A gating test holds `validate` to the record of every valid, newer and invalid document of the contract, and its rules' problems to the test helper's.",
+            "state": "as-planned"
+          },
+          {
+            "text": "A gating case changes each valid document in one place at a time, a required field taken out, a field of a wrong type, a refused pattern, a number below its minimum or an emptied list, and holds `validate` to Ajv's keyword at Ajv's place.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Component tests hold the modules of `src/elements/` and `src/kinds/` one by one, among them the edges of the rules that no document shows.",
+            "state": "as-planned"
+          },
+          {
+            "state": "as-planned",
+            "text": "A gating guard, `src.test.js`, holds the code under `src/elements/` and `src/kinds/` to imports of `src/` alone, static or dynamic, each a relative specifier ending in `.js`, and to naming no Node module, package, file, clock, randomness, network or timer."
+          },
+          {
+            "state": "as-planned",
+            "text": "Deterministic tests hold that the builder, the patterns' matching, the refusals, the reading, the rules, `validate`, the order of problems, the problems, the outcome and the registry give equal values for equal arguments and change no argument."
+          },
+          {
+            "state": "amended",
+            "text": "Nonfunctional tests hold `validate` to a header of 200,000 Chips, a Group of 200,000 Chips sharing one key, each but the first a problem, and a chain of 200,000 Groups, each read without throwing, and to Groups nested 2,000 deep holding 4,000 Chips, whose problems are ordered in under 10 seconds; they hold `validate` and the constructors to values too long for the pattern engine, each refused, and to values a million characters long, read in under 10 seconds, and hold both to refusing a data document's key more than twice too long without walking its characters."
+          }
+        ],
+        "changes": [
+          {
+            "what": "The nonfunctional tests use 200,000 elements and add a shared key in one Group and 2,000 nested Groups with 4,000 Chips.",
+            "why": "The review found the validation overflowing on very wide documents and the order of problems slowing quadratically on deep ones; the larger and added cases hold both fixes.",
+            "when": "the Correction of Quality Review 1"
+          },
+          {
+            "what": "Nonfunctional tests hold the constructors and the validation to values of a million characters and more.",
+            "why": "Quality Review 2 found that a pattern test could throw on such a value; the cases hold the fix and the time the patterns take.",
+            "when": "the Correction of Quality Review 2"
+          },
+          {
+            "what": "Nonfunctional tests hold that a data document's key more than twice too long is refused without its characters being walked.",
+            "why": "Quality Review 3 found that counting the characters of a very long string could end the process; the cases hold the fix in the constructors and in the validation.",
+            "when": "the Correction of Quality Review 3"
+          }
+        ]
       }
     },
     {
@@ -3388,27 +4498,6 @@
           "link": "../architecture.md#11-decomposition"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "statements": [
-          {
-            "state": "as-planned",
-            "text": "The README says that `dashboards-js` holds the Elements and Board kinds systems and no kind of board, and a section on what it holds gives one example that builds a tree, checks a document with `validate` and adds a kind to a registry, with the three ways these fail."
-          },
-          {
-            "state": "as-planned",
-            "text": "The CHANGELOG's Unreleased section has an Added bullet for the two systems, the entry point, their tests and the contract's twelve new invalid documents."
-          },
-          {
-            "state": "as-planned",
-            "text": "It has a Changed bullet for the stamp, which refuses a time that names no instant."
-          },
-          {
-            "state": "as-planned",
-            "text": "`CONTRIBUTING.md` states that the code under `src/elements/` and `src/kinds/`, and the kinds' code after it, imports only files of `src/` and reads no file and no clock, that `src.test.js` holds it, and that `exports` names the entry point alone."
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -3489,6 +4578,27 @@
         ],
         "source": "plan.md, The README and the CHANGELOG and S7",
         "link": "plan.md#the-readme-and-the-changelog"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "statements": [
+          {
+            "state": "as-planned",
+            "text": "The README says that `dashboards-js` holds the Elements and Board kinds systems and no kind of board, and a section on what it holds gives one example that builds a tree, checks a document with `validate` and adds a kind to a registry, with the three ways these fail."
+          },
+          {
+            "state": "as-planned",
+            "text": "The CHANGELOG's Unreleased section has an Added bullet for the two systems, the entry point, their tests and the contract's twelve new invalid documents."
+          },
+          {
+            "state": "as-planned",
+            "text": "It has a Changed bullet for the stamp, which refuses a time that names no instant."
+          },
+          {
+            "state": "as-planned",
+            "text": "`CONTRIBUTING.md` states that the code under `src/elements/` and `src/kinds/`, and the kinds' code after it, imports only files of `src/` and reads no file and no clock, that `src.test.js` holds it, and that `exports` names the entry point alone."
+          }
+        ]
       }
     },
     {
@@ -3518,10 +4628,6 @@
           "link": "../5-contract/consequences.md#6-follow-ups-this-unit-leaves"
         }
       ],
-      "asBuilt": {
-        "state": "in-progress",
-        "summary": "Nothing is recorded yet. Left for the Document step: the closed mark and the dated note on both runs of continuous integration in the contract's `../5-contract/consequences.md`, written with this unit's own as-built record."
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -3562,6 +4668,20 @@
         "risks": [],
         "source": "plan.md, The contract's runs of continuous integration, recorded",
         "link": "plan.md#the-contracts-runs-of-continuous-integration-recorded"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "summary": null,
+        "statements": [
+          {
+            "text": "The contract's `consequences.md` records both runs, on pull request 38 and on `main` after it merged, each passing on Linux and on Windows, and its follow-up on them carries a closed mark.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Its dated note of 2026-12-22 says that P1 held, that acceptance 6 is shown and that the line endings hold on Windows.",
+            "state": "as-planned"
+          }
+        ]
       }
     },
     {
@@ -3599,9 +4719,6 @@
           "wins": "If the HTML boards were never to draw from the tree and the Kotlin modules did not have to wait for the build framework."
         }
       ],
-      "asBuilt": {
-        "state": "pending"
-      },
       "verdict": {
         "kind": "leave",
         "statements": [
@@ -3634,12 +4751,26 @@
         "risks": [],
         "source": "plan.md, Non-goals",
         "link": "plan.md#non-goals"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "summary": null,
+        "statements": [
+          {
+            "text": "No kind of board was registered: `boardKinds`, in `src/kinds/shipped.js`, is the empty registry, and a component test holds that it has no kind.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Each kind is left to the unit that writes its code, #8 first, then #9 to #11, as the consequences record.",
+            "state": "as-planned"
+          }
+        ]
       }
     }
   ],
   "impact": {
-    "basis": "plan",
-    "summary": "Module 1's first code: Elements and Board kinds in `dashboards-js/src/`, the package's one entry point and the tests that hold them on the contract's documents. The contract's stamp now refuses a time that names no instant, and twelve invalid documents show the new refusals. Nothing is published and no version moves.",
+    "basis": "as-built",
+    "summary": "Module 1's first code landed: Elements and Board kinds in `dashboards-js/src/`, the package's one entry point and the tests that hold them on the contract's documents. The contract's stamp now refuses a time that names no instant, and twelve invalid documents show the new refusals. Nothing is published and no version moves.",
     "none": null,
     "release": {
       "bump": "none",
@@ -3652,7 +4783,7 @@
         "kind": "system",
         "system": "dashboards-js",
         "effect": "additive",
-        "summary": "Code under `src/elements/`, `src/kinds/` and the kinds' code imports only files of `src/` and reads no file and no clock, held by `src.test.js`; `exports` names the entry point alone; a test file holds one module at its path.",
+        "summary": "Code under `src/elements/`, `src/kinds/` and the kinds' code imports only files of `src/` and reads no file and no clock, held by `src.test.js`; `exports` names the entry point alone; a value is tested against a pattern through `matches`, and a length is counted in code points; a test file holds one module at its path.",
         "link": "consequences.md#4-sibling-units"
       },
       {
@@ -3676,7 +4807,7 @@
         "kind": "system",
         "system": null,
         "effect": "additive",
-        "summary": "They are held to the problem's shape, the keywords and their places, the order of problems, every pattern read with ECMA-262's meaning, the twelve new documents, and the registry's shape.",
+        "summary": "They are held to the problem's shape, the keywords and their places, the order of problems, every pattern read with ECMA-262's meaning, a length counted in code points, the twelve new documents, and the registry's shape with the form of its schema names.",
         "link": "consequences.md#4-sibling-units"
       },
       {
@@ -3752,8 +4883,42 @@
         "what": "The entry point names the type of each element, part, mark, action and placement besides the forms first planned.",
         "why": "So that a consumer can name every type the constructors and the validation take and give from the entry point alone; the surface stays Experimental and unpublished.",
         "when": "the Correction of Quality Review 1"
+      },
+      {
+        "entry": "downstream.0",
+        "what": "The units that add to the package test a value against a pattern through `matches`, and count a length in code points.",
+        "why": "A pattern test can throw on a string of millions of characters, and the schema counts a length in code points; one way of reading each keeps the constructors, the validation and later code alike.",
+        "when": "the Corrections of Quality Reviews 2 and 3",
+        "ref": "consequences.md#4-sibling-units"
+      },
+      {
+        "entry": "downstream.3",
+        "what": "The Kotlin units are held to more: a length counted in code points, a value refused by its pattern where the engine cannot test it, the place of fields named as an array index in the order of problems, and the form of a schema name.",
+        "why": "The plan left these unstated, and the two languages could differ on them.",
+        "when": "Document step: reconciling the consequences",
+        "ref": "consequences.md#4-sibling-units"
+      },
+      {
+        "what": "Known gaps recorded for the code as built: Groups nested thousands deep under one key cost the validation minutes and gigabytes, the two rules within one element read inherited fields, and what the entry point imports is held by no test.",
+        "why": "Each is what the package does as built, left as it is and written down for the units after it.",
+        "when": "Document step: reconciling the consequences",
+        "ref": "consequences.md#7-known-gaps"
+      },
+      {
+        "what": "The follow-up on continuous integration is met: both runs on the change's pull request passed, on Linux and on Windows at Node 22.12.0, before the merge.",
+        "why": "The package had run only on a later Node when the consequences were reconciled, so its floor and Windows were still to be shown.",
+        "when": "#6 landing",
+        "ref": "consequences.md#6-follow-ups-this-unit-leaves"
       }
-    ]
+    ],
+    "dump": {
+      "computed": {
+        "base": "405e6ac",
+        "merge": "58e74a6",
+        "from": "git"
+      },
+      "dumps": []
+    }
   },
   "tests": {
     "updated": "2026-12-22T17:41:52Z",
@@ -4762,27 +5927,56 @@
       }
     ]
   },
-  "followUps": [],
+  "followUps": [
+    {
+      "name": "The first kind of board registered",
+      "note": "`work-board/1`'s code, its fixture board and its expected document, with `src/boards/` added to the list of `src.test.js`: #8, then #9 to #11."
+    },
+    {
+      "name": "The plain HTML preview, which draws any tree",
+      "note": "#7."
+    },
+    {
+      "name": "The `elements` command and the built file",
+      "note": "#12, which writes a data file's tree."
+    },
+    {
+      "name": "The first release of module 1",
+      "note": "#13, which releases the entry point's exports."
+    },
+    {
+      "name": "The Kotlin reader held to the same documents and lists",
+      "note": "#15, every pattern of the contract read with ECMA-262's meaning."
+    },
+    {
+      "name": "An adapter of a problem to Standard Schema's issue",
+      "note": "In a change of its own, if a consumer asks for one."
+    },
+    {
+      "name": "The key rule, should Microsoft's page come to list `COM0` or `LPT0`",
+      "note": "In a change of its own, before #22 writes the first index: the rule, both patterns and a refused key for each."
+    }
+  ],
   "documents": [
     {
-      "label": "Issue #6",
-      "path": "https://github.com/SpartanLaboratories/.dashboards/issues/6",
-      "note": "the unit's scope"
+      "label": "Research",
+      "path": "research/README.md",
+      "note": "the unit's three questions, their verification and summary"
     },
     {
-      "label": "Systems design",
-      "path": "../architecture.md",
-      "note": "section 11, unit 3, with sections 6.2, 7 and 9"
+      "label": "Plan",
+      "path": "plan.md",
+      "note": "the eight stages and every file the change writes"
     },
     {
-      "label": "Consequences of #5",
-      "path": "../5-contract/consequences.md",
-      "note": "what the contract leaves for this unit: section 4's entry and three of section 6's follow-ups"
+      "label": "Consequences",
+      "path": "consequences.md",
+      "note": "what the change does to the repository, its follow-ups and its known gaps, as built"
     },
     {
-      "label": "The contract's README",
-      "path": "../../../../contract/README.md",
-      "note": "the rule for versions and the rules beyond the schemas this unit's reader applies"
+      "label": "Final implementation",
+      "path": "final-implementation.md",
+      "note": "what was built, the acceptance, the measurements and the twelve deviations"
     }
   ],
   "notes": {

@@ -2708,7 +2708,7 @@ window.dashboardLive&&window.dashboardLive("plan",
             }
           }
         ],
-        "defense": "Build files only. They come first, so that every later file is written with LF endings and the editor settings and no `node_modules/` is ever staged; they follow the build framework's and `claude-global`'s files, save the ignored output folders.",
+        "defense": "Build files only. They come first, so that every later file is written with LF endings and the editor settings and no `node_modules/` is ever staged; they follow the files of the build framework and of another of the organization's repositories, save the ignored output folders.",
         "steps": [
           {
             "id": "S1.gitattributes",
@@ -4199,7 +4199,13 @@ window.dashboardLive&&window.dashboardLive("plan",
     }
   ],
   "notes": {
-    "columns": "The Gap and Considered columns come from the systems design of #1, written at the start of this unit's run; the Verdict column and the options the plan adds come from this unit's plan as accepted, and the As built column from its record of the build, `final-implementation.md`, where each change since the plan's acceptance is recorded."
+    "columns": "The Gap and Considered columns come from the systems design of #1, written at the start of this unit's run; the Verdict column and the options the plan adds come from this unit's plan as accepted, and the As built column from its record of the build, `final-implementation.md`, where each change since the plan's acceptance is recorded.",
+    "corrections": [
+      {
+        "what": "The defence of the root files' verdict named a private repository; it now says \"another of the organization's repositories\", and the plan's forms on this board show its name as \"…\". Nothing else changed.",
+        "when": "2026-12-25T17:05:05Z"
+      }
+    ]
   },
   "links": {
     "workBoard": "../../index.html",
@@ -4210,7 +4216,8 @@ window.dashboardLive&&window.dashboardLive("plan",
   },
   "issueBoards": {
     "5": "../5-contract/dashboard.html",
-    "6": "../6-js-elements/dashboard.html"
+    "6": "../6-js-elements/dashboard.html",
+    "7": "../7-js-preview/dashboard.html"
   }
 }
 );
