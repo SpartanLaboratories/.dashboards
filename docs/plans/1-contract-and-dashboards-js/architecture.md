@@ -522,6 +522,11 @@ Elements, Board kinds and Board definitions are pure: they read no file and no c
 later run in a board's own script. The other two systems touch the machine. Nothing in a Kotlin module calls,
 starts or reads the output of any of the five.
 
+> **Noted 2026-12-25 ([issue 7](https://github.com/SpartanLaboratories/.dashboards/issues/7)):** as built, the
+> Preview reads no file and no clock either, and returns its page as text. It takes one thing from Node, the hash
+> of the page's script, so it runs in Node alone. The Tooling reads and writes the files, and calls the validation
+> of Elements itself, an arrow the chart of [section 7](#7-interactions) does not show.
+
 ### 6.3 Module 2: the Kotlin library, `dashboards-core` and `dashboards-desktop`
 
 `dashboards-core` is Kotlin Multiplatform with the targets `jvm` and `wasmJs`, all of its code common.
@@ -868,7 +873,7 @@ changes.
 | `plan/scripts/footprint.js`, `plan/scripts/dumpchange.js`, `system/scripts/dumplib.js` | what a landing records: the footprint and the ABI dumps' change | Follow-up F2. The definitions draw what these have already written into the data |
 | `system/scripts/statelib.js`, `surfacelib.js`, `figureslib.js`, `consumerslib.js`, `systemtypes.js` | the state boards' data rules and readers | Follow-up F1 for what a definition reads, F2 for the scripts |
 | `plan/scripts/lib.js` | the shared helpers of the work boards' scripts, 2,941 lines | In scope now as a port of one rule, the newest board on the machine, into the Kotlin Workspace reader (unit 19). The file: F5 |
-| `system/scripts/cliargs.js` | the strict option parser | In scope now as a port: the tooling refuses an unknown option the same way (unit 9). The file: F3 |
+| `system/scripts/cliargs.js` | the strict option parser | **Noted 2026-12-23 ([issue 7](https://github.com/SpartanLaboratories/.dashboards/issues/7)):** no port is made. From unit 4 on the tooling refuses an unknown option through `readArguments` (`dashboards-js/src/cli/arguments.js`), which reads the line with Node's own `parseArgs`. In scope now as a port: the tooling refuses an unknown option the same way (unit 9). The file: F3 |
 | `plan/scripts/embed.js`, `system/scripts/embed.js` | embedding data into a board, and its sidecar | Follow-up F3 |
 | `system/scripts/deviation.js`, `features.js`, `splice.js`, `history.js` | a board against its template | Follow-up F3 |
 | `system/scripts/check-board.js` | the browser checker | Follow-up F3 |

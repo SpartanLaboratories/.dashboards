@@ -176,7 +176,38 @@ The findings' statements about this repository hold against it: `* text=auto eol
 rule for the pure folders refuses in `test/gating/src.test.js`, the libraries `tsconfig.json` names, and the places
 `CONTRIBUTING.md` gives a test.
 
+### What did not hold in the build
+
+Four statements of the findings and of the summary, held against the page as built in Edge 159 and Chrome 159. None
+caused a deviation from the plan, which has each point as it is built ([the connectors and the page's
+script](../plan.md#the-connectors-and-the-pages-script), [the stylesheet](../plan.md#the-stylesheet)).
+
+- **The overlay clips what it draws, and the stylesheet alone sizes it** ([the
+  overlay](connectors-in-place.md#1-the-overlay), [coming to rest](connectors-in-place.md#3-coming-to-rest), and "The
+  overlay" below). A canvas may place a child past its own width or height, outside the wrapper, and an overlay that
+  clips at the wrapper's size cuts off the line to it. As built the overlay clips nothing, and the script gives it the
+  least width and height that hold every end and every Tracer's text, so that the page scrolls to a line as it does to
+  the child. It comes to rest all the same: the overlay is out of the flow, so its size moves no element.
+- **`:has()` is left out, as not needed** ([features](page-limits.md#5-features)). Two rules of the stylesheet ask
+  whether a Group holds a canvas, `:has(> .canvas)`, since the Group's edge and width depend on it. Neither looks among
+  siblings, the form that is slow in Firefox ([a large page](page-limits.md#6-a-large-page)), and a page of 20,000
+  canvases opened in about 0.9 s with them and without.
+- **A connector joins the sides of two rectangles, and no case is special** ([one
+  connector](connectors-in-place.md#4-one-connector), and "The curve" below). A round Box, a Pill, a Badge, a
+  DualStatePill, a step, a Line and a circle of an Orbit do not reach their rectangle's sides at every height, so that a
+  line to the side ends beside what is drawn. As built such an element names its shape, and the script finds the drawn
+  edge at the height of each end; on a low box the ends stand closer together, and none beyond it. A Group, a Text and a
+  Tag have no edge of their own to end on: the script marks what a connector joins, and the stylesheet draws one there.
+  So the script writes more than numbers.
+- **In forced colours a bar's part is a box with a border** ([features](page-limits.md#5-features), and "Features"
+  below). As built a part has a border towards the part before it alone, inside the one round the whole strip, so that
+  the value of a StatBar is not told from the rest of its total there; its words say it ([known
+  gaps](../consequences.md#7-known-gaps)).
+
 ## Summary
+
+Three points below did not hold in the build, on the overlay, on the curve and on forced colours: [what did not hold in
+the build](#what-did-not-hold-in-the-build).
 
 ### Lines between elements that the browser has laid out
 
