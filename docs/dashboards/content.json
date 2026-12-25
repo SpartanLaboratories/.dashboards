@@ -1,0 +1,1113 @@
+{
+  "schema": "state-board/2",
+  "kind": "repository",
+  "slug": "dashboards",
+  "header": {
+    "trail": ".dashboards",
+    "name": ".dashboards",
+    "function": "One repository for dashboards, apart from any one way of drawing them. Built: the contract, the form of the documents the modules exchange, as data; and the first two code systems of the private package dashboards-js, Elements, which builds a board's elements and checks a document of them, and Board kinds, the registry a kind of board is added to. Six test sets and a type check hold them, on Linux and Windows. Planned: the code of each kind of board, the preview and the tooling.",
+    "chips": [{"from": "systems"}, {"from": "asis"}, {"from": "written"}, {"from": "model"}]
+  },
+  "sides": {"consumer": "a contributor's push or pull request", "external": "GitHub Actions, outside the repository"},
+  "tabs": [
+    {
+      "id": "systems",
+      "label": "Systems",
+      "title": "Systems",
+      "lede": "Each system keeps its colour on every tab of this board; a built card opens the system's own board."
+    },
+    {
+      "id": "structure",
+      "label": "Structure",
+      "title": "How the systems compose and depend on each other",
+      "lede": "Click a system for its role, its dependencies both ways and its place in the C4 model.",
+      "alt": "How the systems compose and depend on each other",
+      "map": {
+        "height": 330,
+        "lanes": [{"id": "built", "text": "BUILT", "at": {"x": 40, "y": 30}, "align": "start"}],
+        "notes": [
+          {
+            "id": "elements-takes-ids-board-kinds",
+            "at": {"x": 40, "y": 284},
+            "lines": [
+              "Elements takes the ids of the board kinds from Board kinds, which takes the words of its refusals and the check of a problem's place from Elements.",
+              "The code of both holds copies of what it needs of the contract, which the gating tests hold equal to it; only the tests read the contract's files."
+            ]
+          }
+        ],
+        "nodes": [
+          {
+            "id": "js",
+            "sys": "dashboards-js",
+            "x": 40,
+            "y": 50,
+            "w": 400,
+            "h": 206,
+            "container": true,
+            "t": "dashboards-js",
+            "s": "built · 22 source files · 0.1.0-SNAPSHOT",
+            "d": {
+              "role": "Module 1, the abstractions of dashboards in JavaScript. Built: a private package with one entry point, src/index.js, that exports 59 values and 74 types; Elements and Board kinds behind it; 238 test cases in 50 test files; a type check of its JSDoc with TypeScript 7.1.2; and a job in continuous integration on Linux and Windows at Node 22.12.0. Its three other code systems, Board definitions, Preview and Tooling, are planned."
+            }
+          },
+          {
+            "id": "elements",
+            "sys": "dashboards-js-elements",
+            "x": 80,
+            "y": 108,
+            "w": 320,
+            "h": 46,
+            "t": "Elements",
+            "s": "built · 50 constructors · validate · ruleProblem",
+            "d": {
+              "role": "Builds a board's elements as frozen plain values, and checks a parsed document of them against board-elements/1 and its eight rules beyond the schema. A constructor throws a TypeError that names the field; validate returns the problems of a document. It takes the three board kind ids from Board kinds."
+            }
+          },
+          {
+            "id": "kinds",
+            "sys": "dashboards-js-board-kinds",
+            "x": 80,
+            "y": 198,
+            "w": 320,
+            "h": 46,
+            "t": "Board kinds",
+            "s": "built · the registry of board kinds · no kind shipped yet",
+            "d": {
+              "role": "The registry a kind of board is added to: its id, the schema names of the data it reads and its code. Adding a kind gives a new frozen registry; two lookups find a kind by id or by a document's schema. It takes the check of a problem's place and the words of its refusals from Elements."
+            }
+          },
+          {
+            "id": "contract",
+            "sys": "contract",
+            "x": 640,
+            "y": 123,
+            "w": 300,
+            "h": 60,
+            "t": "the contract",
+            "s": "built · data only · no version line",
+            "d": {
+              "role": "The form of the documents the modules exchange or are held to, as data: the JSON Schemas board-elements/1, board-index/1 and board-tokens/1; the token document; 109 documents to test against, with their records, and the fixture boards' index; and a pinned copy of SpartanUI's vocabulary. It has no code and no version line: a schema's major is its version."
+            }
+          }
+        ],
+        "deps": [["js", "contract", "its tests read as files"], ["elements", "kinds", "each imports from the other"], ["kinds", "elements", ""]]
+      }
+    },
+    {
+      "id": "c4",
+      "label": "C4 model",
+      "lede": "The context the repository sits in, the systems as containers, and any flow that crosses them.",
+      "elements": {"js": "repo.js", "contract": "repo.contract", "elements": "repo.js.elements", "kinds": "repo.js.kinds"}
+    },
+    {
+      "id": "threads",
+      "label": "Threads",
+      "title": "Threads and processes across systems",
+      "lede": "One column per system that starts a thread or a child process. Click one for details.",
+      "groups": [
+        {"id": "dashboards-js", "title": "dashboards-js", "sub": "built", "system": "dashboards-js", "threads": ["test-files", "ci-runs"]},
+        {
+          "id": "elements-board-kinds-start-no",
+          "kind": "text",
+          "text": "Elements and Board kinds start no thread and no process: every call runs on its caller's thread, without I/O. The contract is data only and starts nothing; its files are read by the package's tests.",
+          "role": "remark"
+        }
+      ],
+      "threads": [
+        {
+          "name": "test-files",
+          "sys": "dashboards-js",
+          "kind": "process",
+          "created": "by node --test, once per test file a test script matches: npm test for all six sets, npm run test:<set> for one, after npm ci",
+          "runs": "one test file's cases, with Node's own modules, the package's own files and, in the contract's tests, Ajv 8.20.0: the gating set's 21 files hold 105 cases, the component set's 16 hold 103, the integration set's one file one, the deterministic set's 10 hold 20 and the nonfunctional set's two hold nine; the e2e set has none.",
+          "note": "The contract's tests share a helper module, test/gating/contract/support.js, which no set runs as a test. The integration case reads a SpartanUI checkout where one stands beside this one, or where SPARTAN_CHECKOUT_SPARTANUI names one, and is skipped with its reason otherwise.",
+          "short": "one per test file a test script matches: node --test runs each file in a process of its own, after npm ci",
+          "shown": "test files {kind|process}"
+        },
+        {
+          "name": "ci-runs",
+          "sys": "dashboards-js",
+          "kind": "process",
+          "created": "by GitHub Actions for every push and pull request to main, and by hand; a newer push to a pull request cancels the run before it",
+          "runs": "the job dashboards-js on a fresh ubuntu-latest and a fresh windows-latest runner at Node 22.12.0: in both runs the install from the lock file, then the test sets; on Windows the type check once the install has passed. Both runs always finish, and the job stops after 15 minutes.",
+          "note": "The workflow has run four times, on two pull requests and on main after each merge, all passing; it has not run on the code of Elements and Board kinds yet.",
+          "short": "the job dashboards-js on a fresh Linux and a fresh Windows runner, for every push and pull request to main: the install, then the test sets",
+          "shown": "two runs {kind|process}"
+        }
+      ]
+    },
+    {
+      "id": "datagrams",
+      "label": "Decision path",
+      "title": "Which checks run, and where are the kinds held to the vocabulary?",
+      "lede": "Pick a variant, then a check or a set; the path lights up and ends at what runs.",
+      "alt": "Cross-system decision path",
+      "flows": [
+        {
+          "id": "ci",
+          "label": "what each run checks",
+          "kicker": "DECISION PATH",
+          "runsOn": "GitHub Actions",
+          "foot": "the workflow's own matrix, at every push and pull request to main",
+          "controls": [
+            {"id": "check", "label": "Check", "def": "tests", "options": [["tests", "the test sets"], ["types", "the type check"]]},
+            {"id": "run", "label": "Run", "def": "windows", "options": [["linux", "Linux"], ["windows", "Windows"]]}
+          ],
+          "names": {"tests": "the test sets", "types": "the type check"},
+          "nodes": {
+            "IN": {"c": 0, "r": 0, "k": "p", "t": ["a push or pull", "request to main"]},
+            "I": {"c": 1, "r": 0, "k": "t", "sys": "dashboards-js", "t": ["npm ci,", "in both runs"]},
+            "Q": {"c": 2, "r": 0, "k": "d", "t": ["which", "check?"]},
+            "T": {"c": 3, "r": 0, "k": "t", "sys": "dashboards-js", "t": ["npm test,", "in both runs"]},
+            "R": {"c": 3, "r": 1, "k": "d", "t": ["which", "run?"]},
+            "TC": {"c": 4, "r": 1, "k": "t", "sys": "dashboards-js", "t": ["npm run", "typecheck"]},
+            "NONE": {"c": 4, "r": 2, "k": "t", "lvl": "NONE", "t": ["no type check", "on Linux"]}
+          },
+          "edges": [["IN", "I"], ["I", "Q"], ["Q", "T", "test sets"], ["Q", "R", "type check"], ["R", "TC", "Windows"], ["R", "NONE", "Linux"]],
+          "paths": [
+            {
+              "id": "tests",
+              "when": {"check": "tests"},
+              "path": ["IN", "I", "Q", "T"],
+              "outcome": "Both runs, Linux and Windows, install from the lock file with npm ci, then run npm test: the six test sets, 238 cases, the integration case among them, which is skipped there with its reason, since no SpartanUI checkout stands beside the repository.",
+              "irrelevant": ["run"]
+            },
+            {
+              "id": "types-linux",
+              "when": {"check": "types", "run": "linux"},
+              "path": ["IN", "I", "Q", "R", "NONE"],
+              "outcome": "The Linux run runs no type check: it installs and runs the test sets alone.",
+              "irrelevant": []
+            },
+            {
+              "id": "types-windows",
+              "when": {"check": "types", "run": "windows"},
+              "path": ["IN", "I", "Q", "R", "TC"],
+              "outcome": "The Windows run runs npm run typecheck once the install has passed, whatever the tests' outcome: TypeScript 7.1.2 over the package's JSDoc, 22 files of source and 51 of tests.",
+              "irrelevant": []
+            }
+          ]
+        },
+        {
+          "id": "vocab",
+          "label": "where the kinds are held to the vocabulary",
+          "kicker": "DECISION PATH",
+          "runsOn": "node --test",
+          "foot": "the gating and integration tests of contract/vocabulary/, at every npm test",
+          "controls": [
+            {"id": "set", "label": "Set", "def": "gating", "options": [["gating", "the gating set"], ["integration", "the integration set"]]},
+            {
+              "id": "where",
+              "label": "SpartanUI checkout",
+              "def": "none",
+              "options": [
+                ["beside", "one beside this one"],
+                ["named", "named by the variable"],
+                ["empty", "the variable names a folder with no ui.md"],
+                ["none", "none, and no variable"]
+              ]
+            }
+          ],
+          "names": {"gating": "the gating set", "integration": "the integration set"},
+          "nodes": {
+            "IN": {"c": 0, "r": 0, "k": "p", "t": ["npm test"]},
+            "Q": {"c": 1, "r": 0, "k": "d", "t": ["which", "set?"]},
+            "PIN": {"c": 2, "r": 0, "k": "t", "sys": "contract", "t": ["the pinned copy,", "contract/vocabulary/ui.md"]},
+            "W": {"c": 2, "r": 1, "k": "d", "t": ["a checkout", "to read?"]},
+            "CO": {"c": 3, "r": 1, "k": "t", "sys": "dashboards-js", "t": ["the checkout's", "ui.md"]},
+            "FAIL": {"c": 3, "r": 2, "k": "t", "status": "critical", "lvl": "FAIL", "t": ["the case", "fails"]},
+            "SKIP": {"c": 3, "r": 3, "k": "t", "lvl": "SKIPPED", "t": ["skipped,", "with its reason"]}
+          },
+          "edges": [["IN", "Q"], ["Q", "PIN", "gating"], ["Q", "W", "integration"], ["W", "CO", "found"], ["W", "FAIL", "named, no file"], ["W", "SKIP", "none"]],
+          "paths": [
+            {
+              "id": "gating",
+              "when": {"set": "gating"},
+              "path": ["IN", "Q", "PIN"],
+              "outcome": "On every machine the gating set holds the copy to its recorded SHA-256, every kind of the contract to a term of the copy and every term to a kind; it reads nothing outside the repository.",
+              "irrelevant": ["where"]
+            },
+            {
+              "id": "integration-beside-named",
+              "when": {"set": "integration", "where": ["beside", "named"]},
+              "path": ["IN", "Q", "W", "CO"],
+              "outcome": "The integration case holds every kind of the contract to a term of that checkout's docs/nomenclature/ui.md.",
+              "irrelevant": []
+            },
+            {
+              "id": "integration-empty",
+              "when": {"set": "integration", "where": "empty"},
+              "path": ["IN", "Q", "W", "FAIL"],
+              "outcome": "The case fails, naming the folder the variable names and the address of the file it looked for.",
+              "irrelevant": []
+            },
+            {
+              "id": "integration-none",
+              "when": {"set": "integration", "where": "none"},
+              "path": ["IN", "Q", "W", "SKIP"],
+              "outcome": "The case is skipped, its reason naming the address it looked at, as in continuous integration.",
+              "irrelevant": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reliable",
+      "label": "Sequence",
+      "title": "A run of continuous integration",
+      "lede": "One interaction that crosses systems: step through it, or click any message.",
+      "alt": "Cross-system sequence diagram",
+      "sequence": {
+        "kicker": "SEQUENCE",
+        "lifelines": [
+          {"id": "push-or-pull-request", "n": "push or pull request", "side": "consumer"},
+          {"id": "github-actions", "n": "GitHub Actions", "side": "external"},
+          {"id": "dashboards-js", "n": "dashboards-js", "sys": "dashboards-js"},
+          {"id": "contract", "n": "the contract", "sys": "contract"}
+        ],
+        "steps": [
+          {
+            "id": "push-or-pull-request-to",
+            "from": "push-or-pull-request",
+            "to": "github-actions",
+            "label": "push or pull request to main",
+            "n": "Every push and pull request to main starts the workflow; it can also be started by hand. A newer push to the same pull request cancels the run before it."
+          },
+          {
+            "id": "two-runs-linux-windows",
+            "from": "github-actions",
+            "to": "dashboards-js",
+            "label": "two runs, Linux and Windows",
+            "n": "The job dashboards-js runs on a fresh Linux and a fresh Windows runner, each at Node 22.12.0, with a read-only token and every action pinned to its release's commit; the checkout keeps no token in the clone's git configuration."
+          },
+          {
+            "id": "npm-ci",
+            "from": "dashboards-js",
+            "to": "dashboards-js",
+            "label": "npm ci",
+            "self": true,
+            "n": "Both runs install the nine packages of the lock file: TypeScript 7.1.2 with its compiler for the runner's system, the Node type definitions and Ajv 8.20.0 with its four packages."
+          },
+          {
+            "id": "npm-test",
+            "from": "dashboards-js",
+            "to": "dashboards-js",
+            "label": "npm test",
+            "self": true,
+            "n": "Both runs run the six test sets: 141 cases of Elements, 28 of Board kinds, 44 of the contract, 24 of the package and its entry point, and the integration case, skipped with its reason."
+          },
+          {
+            "id": "reads-schemas-tokens-documents-copy",
+            "from": "dashboards-js",
+            "to": "contract",
+            "label": "reads the schemas, tokens, documents and copy",
+            "n": "The contract's gating tests read its three schemas, the token document, the 118 files of its three folders of documents with their SHA-256 and the pinned copy of SpartanUI's vocabulary, as files."
+          },
+          {
+            "id": "npm-run-typecheck",
+            "from": "dashboards-js",
+            "to": "dashboards-js",
+            "label": "npm run typecheck",
+            "self": true,
+            "n": "On Windows alone, once the install has passed and whatever the tests' outcome: TypeScript 7.1.2 over the JSDoc of src/, bin/ and test/."
+          },
+          {
+            "id": "two-checks",
+            "from": "dashboards-js",
+            "to": "github-actions",
+            "label": "two checks",
+            "ret": true,
+            "n": "Each run reports its own check, dashboards-js (Linux) and dashboards-js (Windows); both passed on each of the workflow's four runs so far, none of them on the code of Elements and Board kinds."
+          }
+        ],
+        "phases": [
+          {"id": "start", "label": "START", "from": "push-or-pull-request-to", "to": "two-runs-linux-windows"},
+          {"id": "check", "label": "CHECK", "from": "npm-ci", "to": "npm-run-typecheck"},
+          {"id": "report", "label": "REPORT", "from": "two-checks", "to": "two-checks"}
+        ]
+      }
+    },
+    {
+      "id": "lifecycles",
+      "label": "Lifecycles",
+      "title": "Lifecycles across systems",
+      "lede": "Lifecycles that span systems, from source to a release, and each system's version line.",
+      "cards": [
+        {
+          "id": "source-to-checked-change",
+          "title": "Source to a checked change",
+          "sub": "the path a change of dashboards-js or the contract takes",
+          "body": [
+            {
+              "id": "steps",
+              "kind": "steps",
+              "items": [
+                {"id": "source", "text": "source", "phase": "start"},
+                {"id": "npm-ci", "text": "npm ci", "phase": "run"},
+                {"id": "npm-test", "text": "npm test", "phase": "run"},
+                {"id": "npm-run-typecheck", "text": "npm run typecheck", "phase": "run"},
+                {"id": "linux-run", "text": "Linux run", "phase": "stop"},
+                {"id": "windows-run", "text": "Windows run", "phase": "stop"}
+              ]
+            },
+            {
+              "id": "nothing-is-released-yet-package",
+              "kind": "note",
+              "text": "**Nothing is released yet** — the package is private, and no workflow publishes or tags anything; continuous integration only checks a push or a pull request to main (`.github/workflows/ci.yml`). The contract's first content is released with module 1's first release.",
+              "phase": "stop"
+            }
+          ]
+        },
+        {
+          "id": "version-lines",
+          "title": "Version lines",
+          "sub": "one per system",
+          "phase": "stop",
+          "body": [
+            {
+              "id": "table",
+              "kind": "table",
+              "use": "facts",
+              "columns": [{"id": "system", "text": "System"}, {"id": "version", "text": "Version"}, {"id": "moves-by", "text": "Moves by"}],
+              "rows": [
+                {
+                  "id": "dashboards-js",
+                  "cells": [
+                    "{swatch system=dashboards-js|}dashboards-js",
+                    "`0.1.0-SNAPSHOT`",
+                    "at its first release to `0.1.0`, tagged `dashboards-js-<version>`; a fix moves the minor number, never a trailing letter (`CONTRIBUTING.md`); Elements and Board kinds carry the package's version"
+                  ]
+                },
+                {
+                  "id": "contract",
+                  "part": "sys:contract",
+                  "cells": [
+                    "{swatch system=contract|}the contract",
+                    "none",
+                    "no version line: a schema's major is its version, each major in a file of its own, `<name>/1.schema.json`; while the contract is Experimental an incompatible change is made under the same major (`contract/README.md`)"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "legend": [
+        {"id": "source", "mark": {"phase": "start"}, "text": "source"},
+        {"id": "checked-on-machine", "mark": {"phase": "run"}, "text": "checked on the machine"},
+        {"id": "continuous-integration", "mark": {"phase": "stop"}, "text": "continuous integration"},
+        {"id": "planned-not-built", "mark": {"state": "planned"}, "text": "planned, not built"}
+      ]
+    }
+  ],
+  "guarantees": [
+    {
+      "id": "failure-model",
+      "title": "Failure model",
+      "body": [
+        {
+          "id": "table",
+          "kind": "table",
+          "use": "systems",
+          "rows": [
+            {
+              "id": "dashboards-js",
+              "system": "dashboards-js",
+              "cells": [
+                {"text": "dashboards-js", "head": true},
+                "a wrong argument is thrown, a `TypeError` that names the field; wrong data is returned, as problems with their places"
+              ]
+            },
+            {
+              "id": "dashboards-js-elements",
+              "system": "dashboards-js-elements",
+              "cells": [
+                {"text": "dashboards-js-elements", "head": true},
+                "a constructor throws at the first break; `validate` returns every problem of a document and never throws for a JSON value"
+              ]
+            },
+            {
+              "id": "dashboards-js-board-kinds",
+              "system": "dashboards-js-board-kinds",
+              "cells": [
+                {"text": "dashboards-js-board-kinds", "head": true},
+                "`addBoardKind` and `failure` throw for a wrong argument; a lookup that finds no kind returns `undefined`"
+              ]
+            },
+            {
+              "id": "contract",
+              "system": "contract",
+              "part": "sys:contract",
+              "cells": [
+                {"text": "the contract", "head": true},
+                "a reader accepts its major and refuses a document of another schema or major whole, and one that breaks a requirement of the schema or one of its rules beyond it; within its major it ignores what it does not know (`contract/README.md`); Elements' `validate` is its first reader, for `board-elements/1`"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extension-points",
+      "title": "Extension points",
+      "body": [
+        {
+          "id": "table",
+          "kind": "table",
+          "use": "systems",
+          "rows": [
+            {
+              "id": "dashboards-js",
+              "system": "dashboards-js",
+              "cells": [
+                {"text": "dashboards-js", "head": true},
+                "one, in Board kinds; the entry point exports 59 values and 74 types, all Experimental until its first release"
+              ]
+            },
+            {
+              "id": "dashboards-js-elements",
+              "system": "dashboards-js-elements",
+              "cells": [{"text": "dashboards-js-elements", "head": true}, "none: closed, plain functions and frozen values"]
+            },
+            {
+              "id": "dashboards-js-board-kinds",
+              "system": "dashboards-js-board-kinds",
+              "cells": [{"text": "dashboards-js-board-kinds", "head": true}, "open: a kind of board, written outside the package or in it, is added with `addBoardKind`"]
+            },
+            {
+              "id": "contract",
+              "system": "contract",
+              "part": "sys:contract",
+              "cells": [
+                {"text": "the contract", "head": true},
+                "growth within a major is additive; a kind waits for its term in SpartanUI's vocabulary; an incompatible change is a new major in a new file beside the first, or, while the contract is Experimental, one change under the same major with both languages' types and the documents"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "test-sets",
+      "title": "Test sets",
+      "sub": "50 test files · 238 cases",
+      "body": [
+        {
+          "id": "table",
+          "kind": "table",
+          "use": "systems",
+          "wide": true,
+          "columns": [
+            {"id": "system", "text": "System"},
+            {"id": "gating", "text": "gating", "number": true},
+            {"id": "component", "text": "component", "number": true},
+            {"id": "integration", "text": "integration", "number": true},
+            {"id": "deterministic", "text": "deterministic", "number": true},
+            {"id": "e2e", "text": "e2e", "number": true},
+            {"id": "nonfunctional", "text": "nonfunctional", "number": true},
+            {"id": "uat", "text": "uat", "number": true}
+          ],
+          "rows": [
+            {
+              "id": "dashboards-js",
+              "system": "dashboards-js",
+              "cells": [
+                {"text": "dashboards-js", "head": true},
+                {"text": "21", "number": true},
+                {"text": "16", "number": true},
+                {"text": "1", "number": true},
+                {"text": "10", "number": true},
+                {"text": "0", "number": true},
+                {"text": "2", "number": true},
+                {"text": "—", "number": true}
+              ]
+            },
+            {
+              "id": "dashboards-js-elements",
+              "system": "dashboards-js-elements",
+              "cells": [
+                {"text": "dashboards-js-elements", "head": true},
+                {"text": "8", "number": true},
+                {"text": "13", "number": true},
+                {"text": "0", "number": true},
+                {"text": "8", "number": true},
+                {"text": "0", "number": true},
+                {"text": "2", "number": true},
+                {"text": "—", "number": true}
+              ]
+            },
+            {
+              "id": "dashboards-js-board-kinds",
+              "system": "dashboards-js-board-kinds",
+              "cells": [
+                {"text": "dashboards-js-board-kinds", "head": true},
+                {"text": "4", "number": true},
+                {"text": "3", "number": true},
+                {"text": "0", "number": true},
+                {"text": "2", "number": true},
+                {"text": "0", "number": true},
+                {"text": "0", "number": true},
+                {"text": "—", "number": true}
+              ]
+            },
+            {
+              "id": "contract",
+              "system": "contract",
+              "part": "sys:contract",
+              "cells": [
+                {"text": "the contract", "head": true},
+                {
+                  "text": "held by dashboards-js's sets: four gating test files, 44 cases, and one integration test file, one case, skipped with its reason where no SpartanUI checkout stands",
+                  "span": 7
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "compatibility-versioning",
+      "title": "Compatibility & versioning",
+      "body": [
+        {
+          "id": "table",
+          "kind": "table",
+          "use": "systems",
+          "rows": [
+            {
+              "id": "dashboards-js",
+              "system": "dashboards-js",
+              "cells": [
+                {"text": "dashboards-js", "head": true},
+                "`0.1.0-SNAPSHOT` · private, nothing published · Node 22.12.0 or later · the gating set holds the version's form, the exact pins and the entry point's list of names"
+              ]
+            },
+            {
+              "id": "dashboards-js-elements",
+              "system": "dashboards-js-elements",
+              "cells": [
+                {"text": "dashboards-js-elements", "head": true},
+                "the package's version · writes and reads `board-elements/1`; gating tests hold its copy equal to the schema and `validate` to every document the contract is tested with"
+              ]
+            },
+            {
+              "id": "dashboards-js-board-kinds",
+              "system": "dashboards-js-board-kinds",
+              "cells": [
+                {"text": "dashboards-js-board-kinds", "head": true},
+                "the package's version · a kind reads exactly the schema names it lists, each with its major"
+              ]
+            },
+            {
+              "id": "contract",
+              "system": "contract",
+              "part": "sys:contract",
+              "cells": [
+                {"text": "the contract", "head": true},
+                "Experimental · no version line: a schema's major is its version, named in each document as `\"schema\": \"<name>/<major>\"` · nothing released: its first content is released with module 1's"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "thread-safety",
+      "title": "Thread safety",
+      "body": [
+        {
+          "id": "table",
+          "kind": "table",
+          "use": "systems",
+          "rows": [
+            {
+              "id": "dashboards-js",
+              "system": "dashboards-js",
+              "cells": [{"text": "dashboards-js", "head": true}, "no state is kept between calls, and every value it returns is frozen"]
+            },
+            {
+              "id": "dashboards-js-elements",
+              "system": "dashboards-js-elements",
+              "cells": [{"text": "dashboards-js-elements", "head": true}, "pure: it never calls the caller's code"]
+            },
+            {
+              "id": "dashboards-js-board-kinds",
+              "system": "dashboards-js-board-kinds",
+              "cells": [
+                {"text": "dashboards-js-board-kinds", "head": true},
+                "no registry changes in place; it never calls a kind's code, and a success holds its value as given"
+              ]
+            },
+            {"id": "contract", "system": "contract", "part": "sys:contract", "cells": [{"text": "the contract", "head": true}, "data only: nothing runs"]}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "resources-to-close",
+      "title": "Resources to close",
+      "body": [
+        {
+          "id": "table",
+          "kind": "table",
+          "use": "systems",
+          "rows": [
+            {"id": "dashboards-js", "system": "dashboards-js", "cells": [{"text": "dashboards-js", "head": true}, "nothing to close"]},
+            {
+              "id": "dashboards-js-elements",
+              "system": "dashboards-js-elements",
+              "cells": [{"text": "dashboards-js-elements", "head": true}, "nothing to close: no file, socket or timer"]
+            },
+            {
+              "id": "dashboards-js-board-kinds",
+              "system": "dashboards-js-board-kinds",
+              "cells": [{"text": "dashboards-js-board-kinds", "head": true}, "nothing to close: no file, socket or timer"]
+            },
+            {"id": "contract", "system": "contract", "part": "sys:contract", "cells": [{"text": "the contract", "head": true}, "nothing to close: data only"]}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "on-your-classpath",
+      "title": "On your classpath",
+      "body": [
+        {
+          "id": "table",
+          "kind": "table",
+          "use": "systems",
+          "rows": [
+            {
+              "id": "dashboards-js",
+              "system": "dashboards-js",
+              "cells": [
+                {"text": "dashboards-js", "head": true},
+                "nothing: private, not published; no dependency at run time; three development dependencies pinned exactly, `typescript` 7.1.2, `@types/node` 22.20.8 and `ajv` 8.20.0"
+              ]
+            },
+            {
+              "id": "dashboards-js-elements",
+              "system": "dashboards-js-elements",
+              "cells": [{"text": "dashboards-js-elements", "head": true}, "nothing: it imports no package and no Node module"]
+            },
+            {
+              "id": "dashboards-js-board-kinds",
+              "system": "dashboards-js-board-kinds",
+              "cells": [{"text": "dashboards-js-board-kinds", "head": true}, "nothing: it imports no package and no Node module"]
+            },
+            {
+              "id": "contract",
+              "system": "contract",
+              "part": "sys:contract",
+              "cells": [{"text": "the contract", "head": true}, "nothing: read as files, never a dependency"]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "context": [
+    {
+      "id": "roadmap",
+      "title": "Roadmap",
+      "sub": "3 items · 32 issues · 2026-12-22",
+      "body": [
+        {
+          "id": "roadmap",
+          "kind": "roadmap",
+          "rows": [
+            {
+              "id": "dashboards-1",
+              "issue": 1,
+              "repo": "SpartanLaboratories/.dashboards",
+              "title": "[The contract and dashboards-js: the repository, the contract and module 1 up to its first release](board:1) {small|tracking issue · 10 units, #4 to #13 · 2 landed}",
+              "chain": {
+                "landed": 2,
+                "total": 10,
+                "units": [
+                  {"name": "The repository and the JavaScript package", "state": "done"},
+                  {"name": "The contract", "state": "done"},
+                  {"name": "Elements and the board-kind registry, in JavaScript", "state": "current"},
+                  {"name": "The plain HTML preview", "state": "todo"},
+                  {"name": "The repository work board's JavaScript definition", "state": "todo"},
+                  {"name": "The org work board's JavaScript definition", "state": "todo"},
+                  {"name": "The issue and tracking boards in JavaScript: the board itself", "state": "todo"},
+                  {"name": "The issue and tracking boards in JavaScript: the remaining Tabs", "state": "todo"},
+                  {"name": "The tooling and the built file", "state": "todo"},
+                  {"name": "Module 1's first release", "state": "todo"}
+                ]
+              },
+              "badges": [{"id": "open", "text": "open"}],
+              "holds": [
+                {
+                  "id": "issues",
+                  "kind": "issues",
+                  "rows": [
+                    {
+                      "id": "dashboards-4",
+                      "issue": 4,
+                      "repo": "SpartanLaboratories/.dashboards",
+                      "title": "The repository and the JavaScript package",
+                      "board": true,
+                      "badges": [
+                        {"id": "dashboards-js", "text": "dashboards-js", "system": "dashboards-js"},
+                        {"id": "contract", "text": "the contract", "system": "contract"},
+                        {"id": "closed", "text": "closed"}
+                      ]
+                    },
+                    {
+                      "id": "dashboards-5",
+                      "issue": 5,
+                      "repo": "SpartanLaboratories/.dashboards",
+                      "title": "The contract",
+                      "board": true,
+                      "badges": [
+                        {"id": "contract", "text": "the contract", "system": "contract"},
+                        {"id": "dashboards-js", "text": "dashboards-js", "system": "dashboards-js"},
+                        {"id": "closed", "text": "closed"}
+                      ]
+                    },
+                    {
+                      "id": "dashboards-6",
+                      "issue": 6,
+                      "repo": "SpartanLaboratories/.dashboards",
+                      "title": "Elements and the board-kind registry, in JavaScript",
+                      "board": true,
+                      "badges": [
+                        {"id": "dashboards-js", "text": "dashboards-js", "system": "dashboards-js"},
+                        {"id": "contract", "text": "the contract", "system": "contract"},
+                        {"id": "open", "text": "open"}
+                      ]
+                    },
+                    {
+                      "id": "dashboards-7",
+                      "issue": 7,
+                      "repo": "SpartanLaboratories/.dashboards",
+                      "title": "The plain HTML preview",
+                      "board": true,
+                      "badges": [{"id": "dashboards-js", "text": "dashboards-js", "system": "dashboards-js"}, {"id": "open", "text": "open"}]
+                    },
+                    {
+                      "id": "dashboards-8",
+                      "issue": 8,
+                      "repo": "SpartanLaboratories/.dashboards",
+                      "title": "The repository work board's JavaScript definition",
+                      "board": true,
+                      "badges": [{"id": "dashboards-js", "text": "dashboards-js", "system": "dashboards-js"}, {"id": "open", "text": "open"}]
+                    },
+                    {
+                      "id": "dashboards-9",
+                      "issue": 9,
+                      "repo": "SpartanLaboratories/.dashboards",
+                      "title": "The org work board's JavaScript definition",
+                      "board": true,
+                      "badges": [{"id": "dashboards-js", "text": "dashboards-js", "system": "dashboards-js"}, {"id": "open", "text": "open"}]
+                    },
+                    {
+                      "id": "dashboards-10",
+                      "issue": 10,
+                      "repo": "SpartanLaboratories/.dashboards",
+                      "title": "The issue and tracking boards in JavaScript: the board itself",
+                      "board": true,
+                      "badges": [{"id": "dashboards-js", "text": "dashboards-js", "system": "dashboards-js"}, {"id": "open", "text": "open"}]
+                    },
+                    {
+                      "id": "dashboards-11",
+                      "issue": 11,
+                      "repo": "SpartanLaboratories/.dashboards",
+                      "title": "The issue and tracking boards in JavaScript: the remaining Tabs",
+                      "board": true,
+                      "badges": [{"id": "dashboards-js", "text": "dashboards-js", "system": "dashboards-js"}, {"id": "open", "text": "open"}]
+                    },
+                    {
+                      "id": "dashboards-12",
+                      "issue": 12,
+                      "repo": "SpartanLaboratories/.dashboards",
+                      "title": "The tooling and the built file",
+                      "board": true,
+                      "badges": [{"id": "dashboards-js", "text": "dashboards-js", "system": "dashboards-js"}, {"id": "open", "text": "open"}]
+                    },
+                    {
+                      "id": "dashboards-13",
+                      "issue": 13,
+                      "repo": "SpartanLaboratories/.dashboards",
+                      "title": "Module 1's first release",
+                      "board": true,
+                      "badges": [{"id": "dashboards-js", "text": "dashboards-js", "system": "dashboards-js"}, {"id": "open", "text": "open"}]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "dashboards-2",
+              "issue": 2,
+              "repo": "SpartanLaboratories/.dashboards",
+              "title": "The Kotlin library and the Compose applications: modules 2 and 3 up to their first releases",
+              "board": true,
+              "note": "tracking issue · 19 units, #14 to #32",
+              "badges": [{"id": "open", "text": "open"}],
+              "holds": [
+                {
+                  "id": "issues",
+                  "kind": "issues",
+                  "rows": [
+                    {
+                      "id": "dashboards-14",
+                      "issue": 14,
+                      "repo": "SpartanLaboratories/.dashboards",
+                      "title": "The Gradle build",
+                      "board": true,
+                      "badges": [{"id": "open", "text": "open"}]
+                    },
+                    {
+                      "id": "dashboards-15",
+                      "issue": 15,
+                      "repo": "SpartanLaboratories/.dashboards",
+                      "title": "The Kotlin element model and palette",
+                      "board": true,
+                      "badges": [{"id": "open", "text": "open"}]
+                    },
+                    {
+                      "id": "dashboards-16",
+                      "issue": 16,
+                      "repo": "SpartanLaboratories/.dashboards",
+                      "title": "View state and browsing",
+                      "board": true,
+                      "badges": [{"id": "open", "text": "open"}]
+                    },
+                    {
+                      "id": "dashboards-17",
+                      "issue": 17,
+                      "repo": "SpartanLaboratories/.dashboards",
+                      "title": "Board kinds, the board source and the workspace source",
+                      "board": true,
+                      "badges": [{"id": "open", "text": "open"}]
+                    },
+                    {
+                      "id": "dashboards-18",
+                      "issue": 18,
+                      "repo": "SpartanLaboratories/.dashboards",
+                      "title": "The repository work board's Kotlin definition",
+                      "board": true,
+                      "badges": [{"id": "open", "text": "open"}]
+                    },
+                    {
+                      "id": "dashboards-19",
+                      "issue": 19,
+                      "repo": "SpartanLaboratories/.dashboards",
+                      "title": "The org work board's Kotlin definition",
+                      "board": true,
+                      "badges": [{"id": "open", "text": "open"}]
+                    },
+                    {
+                      "id": "dashboards-20",
+                      "issue": 20,
+                      "repo": "SpartanLaboratories/.dashboards",
+                      "title": "The issue and tracking boards in Kotlin: the board itself",
+                      "board": true,
+                      "badges": [{"id": "open", "text": "open"}]
+                    },
+                    {
+                      "id": "dashboards-21",
+                      "issue": 21,
+                      "repo": "SpartanLaboratories/.dashboards",
+                      "title": "The issue and tracking boards in Kotlin: the remaining Tabs",
+                      "board": true,
+                      "badges": [{"id": "open", "text": "open"}]
+                    },
+                    {
+                      "id": "dashboards-22",
+                      "issue": 22,
+                      "repo": "SpartanLaboratories/.dashboards",
+                      "title": "The desktop's boards",
+                      "board": true,
+                      "badges": [{"id": "open", "text": "open"}]
+                    },
+                    {
+                      "id": "dashboards-23",
+                      "issue": 23,
+                      "repo": "SpartanLaboratories/.dashboards",
+                      "title": "The project site",
+                      "board": true,
+                      "badges": [{"id": "open", "text": "open"}]
+                    },
+                    {
+                      "id": "dashboards-24",
+                      "issue": 24,
+                      "repo": "SpartanLaboratories/.dashboards",
+                      "title": "The Compose modules and the Theme",
+                      "board": true,
+                      "badges": [{"id": "open", "text": "open"}]
+                    },
+                    {
+                      "id": "dashboards-25",
+                      "issue": 25,
+                      "repo": "SpartanLaboratories/.dashboards",
+                      "title": "The Board renderer: containers, labels and controls",
+                      "board": true,
+                      "badges": [{"id": "open", "text": "open"}]
+                    },
+                    {
+                      "id": "dashboards-26",
+                      "issue": 26,
+                      "repo": "SpartanLaboratories/.dashboards",
+                      "title": "The Board renderer: bars and marks",
+                      "board": true,
+                      "badges": [{"id": "open", "text": "open"}]
+                    },
+                    {
+                      "id": "dashboards-27",
+                      "issue": 27,
+                      "repo": "SpartanLaboratories/.dashboards",
+                      "title": "The Workspace view",
+                      "board": true,
+                      "badges": [{"id": "open", "text": "open"}]
+                    },
+                    {
+                      "id": "dashboards-28",
+                      "issue": 28,
+                      "repo": "SpartanLaboratories/.dashboards",
+                      "title": "The Compose desktop application",
+                      "board": true,
+                      "badges": [{"id": "open", "text": "open"}]
+                    },
+                    {
+                      "id": "dashboards-29",
+                      "issue": 29,
+                      "repo": "SpartanLaboratories/.dashboards",
+                      "title": "The Compose web application",
+                      "board": true,
+                      "badges": [{"id": "open", "text": "open"}]
+                    },
+                    {
+                      "id": "dashboards-30",
+                      "issue": 30,
+                      "repo": "SpartanLaboratories/.dashboards",
+                      "title": "The local server",
+                      "board": true,
+                      "badges": [{"id": "open", "text": "open"}]
+                    },
+                    {
+                      "id": "dashboards-31",
+                      "issue": 31,
+                      "repo": "SpartanLaboratories/.dashboards",
+                      "title": "Module 2's first release",
+                      "board": true,
+                      "badges": [{"id": "open", "text": "open"}]
+                    },
+                    {
+                      "id": "dashboards-32",
+                      "issue": 32,
+                      "repo": "SpartanLaboratories/.dashboards",
+                      "title": "Module 3's first release",
+                      "board": true,
+                      "badges": [{"id": "open", "text": "open"}]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "dashboards-3",
+              "issue": 3,
+              "repo": "SpartanLaboratories/.dashboards",
+              "title": "The SpartanUI application: module 4 up to its first release",
+              "board": true,
+              "note": "tracking issue · 3 units, #33 to #35",
+              "badges": [{"id": "open", "text": "open"}],
+              "holds": [
+                {
+                  "id": "issues",
+                  "kind": "issues",
+                  "rows": [
+                    {
+                      "id": "dashboards-33",
+                      "issue": 33,
+                      "repo": "SpartanLaboratories/.dashboards",
+                      "title": "The SpartanUI application: Layout",
+                      "board": true,
+                      "badges": [{"id": "open", "text": "open"}]
+                    },
+                    {
+                      "id": "dashboards-34",
+                      "issue": 34,
+                      "repo": "SpartanLaboratories/.dashboards",
+                      "title": "The SpartanUI application: the window",
+                      "board": true,
+                      "badges": [{"id": "open", "text": "open"}]
+                    },
+                    {
+                      "id": "dashboards-35",
+                      "issue": 35,
+                      "repo": "SpartanLaboratories/.dashboards",
+                      "title": "Module 4's first release",
+                      "board": true,
+                      "badges": [{"id": "open", "text": "open"}]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unscheduled-issues",
+      "title": "Unscheduled issues",
+      "sub": "0 open · 2026-12-22",
+      "body": [{"id": "none-every-open-issue-belongs", "kind": "text", "text": "None: every open issue belongs to one of the three tracking issues.", "role": "remark"}]
+    },
+    {
+      "id": "plans-documents",
+      "title": "Plans and documents",
+      "body": [
+        {
+          "id": "documents",
+          "kind": "documents",
+          "items": [
+            {"id": "readme", "text": "[README](https://github.com/SpartanLaboratories/.dashboards/blob/main/README.md)"},
+            {"id": "systems-json-registry-this-board", "text": "`systems.json` — the registry this board is built from"},
+            {
+              "id": "plans-1-its-systems-design",
+              "text": "Plans: [#1](issue:1) — [its systems design](file:docs/plans/1-contract-and-dashboards-js/architecture.md), which plans every system on this board"
+            },
+            {
+              "id": "4-repository-javascript-package-issue",
+              "text": "[#4](https://github.com/SpartanLaboratories/.dashboards/issues/4) [The repository and the JavaScript package](board:4) — the issue board that built the repository's foundation and dashboards-js as a package with no source file; [as built](file:docs/plans/1-contract-and-dashboards-js/4-repository-foundation/final-implementation.md), [its consequences and known gaps](file:docs/plans/1-contract-and-dashboards-js/4-repository-foundation/consequences.md)"
+            },
+            {
+              "id": "5-contract-issue-board-that",
+              "text": "[#5](https://github.com/SpartanLaboratories/.dashboards/issues/5) [The contract](board:5) — the issue board that built the contract and its tests in dashboards-js; [as built](file:docs/plans/1-contract-and-dashboards-js/5-contract/final-implementation.md), [its consequences and known gaps](file:docs/plans/1-contract-and-dashboards-js/5-contract/consequences.md); [the contract's README](file:contract/README.md)"
+            },
+            {
+              "id": "6-elements-board-kind-registry",
+              "text": "[#6](https://github.com/SpartanLaboratories/.dashboards/issues/6) [Elements and the board-kind registry, in JavaScript](board:6) — the issue board that built Elements and Board kinds and tightened the contract's form of a time; [as built](file:docs/plans/1-contract-and-dashboards-js/6-js-elements/final-implementation.md), [its consequences and known gaps](file:docs/plans/1-contract-and-dashboards-js/6-js-elements/consequences.md)"
+            },
+            {
+              "id": "system-boards-dashboards-js-elements",
+              "text": "System boards: [dashboards-js-elements](at:docs/dashboards/dashboards-js-elements), [dashboards-js-board-kinds](at:docs/dashboards/dashboards-js-board-kinds)"
+            },
+            {
+              "id": "repository-work-board-every-planning",
+              "text": "[Repository work board](work-board:) — every planning and development run in the repository"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "footer": "Corresponds to `docs/dashboards/systems.json` and `workspace.dsl`. Code is authoritative on any conflict.",
+  "links": {
+    "workBoard": "at:docs/plans",
+    "boards": {
+      "1": "at:docs/plans/1-contract-and-dashboards-js",
+      "4": "at:docs/plans/1-contract-and-dashboards-js/4-repository-foundation",
+      "5": "at:docs/plans/1-contract-and-dashboards-js/5-contract",
+      "6": "at:docs/plans/1-contract-and-dashboards-js/6-js-elements"
+    }
+  }
+}
