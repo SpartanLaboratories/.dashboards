@@ -40,11 +40,17 @@ their first unit on. Neither starts the other.
 - Tests use `node:test` and `node:assert/strict`. A test imports Node's own modules, the package's own files, and, of
   what `npm ci` installs, only the JSON Schema validator, as `import { Ajv2020 } from "ajv/dist/2020.js";` (the default
   import and the path without `.js` fail the type check). So the test sets run after `npm ci`. Code under `src/` and
-  `bin/` imports no package.
-- Code under `src/elements/` and `src/kinds/`, and the kinds' code that follows them, is pure: it imports no package and
-  no Node module, only files of `src/`, reads no file and no clock, and reaches nothing under `contract/`;
-  `test/gating/src.test.js` holds it. What the package needs from the contract it holds as its own copies, which gating
-  tests hold to the schema. `package.json`'s `exports` names `./src/index.js` alone.
+  `bin/` imports no package; `test/gating/src.test.js` holds that.
+- Code under `src/elements/`, `src/kinds/` and `src/preview/`, and the kinds' code that follows them, is pure: it
+  imports no package and no Node module, only files of `src/`, reads no file and no clock, and reaches nothing under
+  `contract/`; `test/gating/src.test.js` holds it, with two allowances: `src/preview/script.js` imports `node:crypto`,
+  for the hash in the page's policy, and `src/preview/page-script.js` names `Date`, which runs in the page. Only
+  `src/cli/` and `bin/` read and write files. What the package needs from the contract it holds as its own copies, which
+  gating tests hold to the contract's files. `package.json`'s `exports` names `./src/index.js` alone.
+- `src/preview/page-script.js` holds one function, which the preview's file carries as its own source text. The module
+  imports nothing and holds nothing beside the function and its types; the function names nothing outside itself but the
+  language's globals and the page it is given; and its text holds no `<!--`, `<script` or `</script`.
+  `test/gating/preview/page-script.test.js` holds the module, and `test/component/preview/script.test.js` runs the text.
 - A test file is named `*.test.js` and sits in `test/<set>/`, at the path of the module it tests below `src/`, with one
   test file per module under test. A test of the package's own files sits at the path of the file below the package
   root.
@@ -52,9 +58,11 @@ their first unit on. Neither starts the other.
   (`test/gating/contract/schema.test.js` for `contract/schema/`), and reaches the contract by
   `new URL("../../../../contract/…", import.meta.url)` from its own place. What the contract's tests share sits in
   `test/gating/contract/support.js`, beside the gating tests, a module whose name does not end in `.test.js`, which no
-  set runs; a test of another set imports it from there. A test that reads another repository's checkout, such as
-  SpartanUI's beside this one, is an integration test: it is skipped, with its reason, where that checkout is not there
-  and no variable names one, and it fails where a variable names a folder that does not hold the file it reads.
+  set runs; a test of another set imports it from there. What the preview's tests share sits beside its gating tests in
+  the same way, in `test/gating/preview/support.js`, with `browser-check.json`, a document that shows what only a
+  browser can check. A test that reads another repository's checkout, such as SpartanUI's beside this one, is an
+  integration test: it is skipped, with its reason, where that checkout is not there and no variable names one, and it
+  fails where a variable names a folder that does not hold the file it reads.
 - The test sets are `gating`, `component`, `integration`, `deterministic`, `e2e` and `nonfunctional`. uat is an
   assessment, not a test the runner runs, and has no folder.
 - `test/` holds the six set folders and no other folder, and no test file outside them. Each set runs through its own
@@ -83,6 +91,49 @@ All of them run from `dashboards-js/`:
 | `npm run typecheck` | the type check, `tsc -p .`; needs `npm ci` first |
 
 Node 22.12.0 is the floor; a later release runs them too. The commands of later modules arrive with them.
+
+## Checking the preview in a browser
+
+No browser runs in the test sets. Make this check for every change to the styles, the script or the markup of
+`dashboards-js/src/preview/`, in each browser at hand among Chrome, Edge, Firefox and Safari, noting its name and
+version with the outcome. The paths are from `dashboards-js/`.
+
+1. Write the page of each of `../contract/fixtures/board-elements/valid/containers.json`, `bars-and-marks.json`,
+   `labels-and-controls.json` and `actions-and-selection.json` of the same folder, and
+   `test/gating/preview/browser-check.json`, into a folder outside the repository, and open each from disk with the
+   browser's console open.
+2. The console stays empty. Each time is in the viewer's own zone, and its tooltip holds the stamp.
+3. Every Arrow and Tracer runs whole from its element to what its words link to, also where that stands past its
+   canvas's edge. Each of its ends is on what is drawn there, however many join the two: on the curve of a round Box or
+   a Pill, in the notch of a step or at its point, on a Line, on the side of any other box. A Group, a Text or a Tag
+   with no edge of its own has a faint one where a line joins it, that of a Group close round what it holds. An Arrow's
+   head touches its end with its tip alone; a Tracer's text is beside that end. An Orbit's items stand on circles round
+   its centre; none lies on another. An Image and a Box of the same stated size are equally large.
+4. The same holds after each of: the window narrowed to about 400 px and widened again; the checkbox ticked, which
+   shows every element's facts, and unticked; the page zoomed to 200 % and back; the browser's text size made larger;
+   the page reloaded with the checkbox left ticked.
+5. In the print preview, from a dark theme too: dark words on a light ground, no connector, every Orbit a list, each
+   Arrow and Tracer in words, and what a line joins with neither its faint edge nor its narrower width.
+6. With reduced motion asked for, no Pulse moves, and each still shows. In a light and in a dark theme the words are
+   easy to read; in forced colours every line, head, ring and chevron shows.
+7. With JavaScript off: no connector, every Orbit a list, each Arrow and Tracer in words, each time its stamp in UTC,
+   and what a line joins with neither its faint edge nor its narrower width.
+8. The link in the words of an Arrow or a Tracer goes to its other end, which is then outlined; the browser's Back
+   returns, and no connector moves. Then make a document nested deeper than a page draws in place, by this command,
+   `<folder>` being the one of step 1, and write and open its page:
+
+   ```sh
+   node -e "
+     let nested = { kind: 'Chip', key: 'deep', text: 'deep' };
+     for (let level = 64; level > 0; level -= 1) nested = { kind: 'Group', key: 'g' + level, children: [nested] };
+     const top = { kind: 'Chip', key: 'top', text: 'top', marks: [{ kind: 'Arrow', to: 'deep' }] };
+     const document = { schema: 'board-elements/1', kind: 'plan-board', title: 'Deep', header: [top, nested] };
+     require('node:fs').writeFileSync(process.argv[1], JSON.stringify(document));
+   " <folder>/deep.json
+   ```
+
+   Where its Chip `deep` would stand a line says that it is drawn apart, below. The line's link goes to the Chip, in
+   the section "Drawn apart", where the Arrow of the Chip `top` ends; "Where it stands", over the Chip, goes back.
 
 ## The lock file
 

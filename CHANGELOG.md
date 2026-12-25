@@ -33,6 +33,14 @@ organization's [versioning rule](https://github.com/SpartanLaboratories/.github/
   JavaScript engine to test against one of the schema's patterns is refused as one the pattern does not take. The
   contract gains twelve invalid documents: six for a time that names no instant, one for a tone that is no string, and
   five for an element of a kind a reader does not know with no usable key.
+- The preview in `dashboards-js`: any valid `board-elements/1` document drawn as one self-contained HTML file to look
+  at, each kind of element by its kind alone, in the boards' tones for a light and a dark theme, an Arrow and a Tracer
+  as a line between two elements, an Orbit's items on circles and a Pulse that stands still where reduced motion is
+  asked for; a newer document drawn by the contract's rule for versions; the kind, key, tone, state and subject of
+  every element shown on request; and its command, `node bin/dashboards.js preview <document> --out <page>`, the
+  package's first, which replaces a file only when it wrote it itself, prints a document's problems and refuses an
+  option it does not know. The test of the package's pure folders holds the preview too, and holds that no file of
+  `src/` or `bin/` imports a package.
 
 ### Changed
 
