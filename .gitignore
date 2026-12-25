@@ -8,6 +8,12 @@ Thumbs.db
 desktop.ini
 # Editor and IDE files
 .idea/
+*.iws
+*.ipr
+.nbproject/
+.settings/
+.project
+.classpath
 *.iml
 .vscode/
 .fleet/
