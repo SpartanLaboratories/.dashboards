@@ -3,21 +3,22 @@
 // between calls. Its name does not end in .test.js, so no test set runs it as a test.
 import { readFileSync } from "node:fs";
 import vm from "node:vm";
-import { listJson, readContractJson } from "../contract/support.js";
+import { listJson, listJsonBelow, readContractJson } from "../contract/support.js";
 
 /** @import { Tree } from "../../../src/elements/types.js" */
 /** @import { Box } from "../../../src/preview/page-script.js" */
 
 //region The documents
 /**
- * A document the preview draws, with its name: its group and its file's name for one of the contract's, such as
- * "valid/minimal.json", else its file's name.
+ * A document the preview draws, with its name: its group and its file's path in the group for one of the contract's,
+ * such as "valid/minimal.json", else its file's name.
  * @typedef {{ readonly name: string; readonly document: Tree }} DrawnDocument
  */
 
 /**
- * The documents the preview is held to: every valid and every newer document of the contract, and the document the
- * browser checks are made on. Each is parsed once and shared: no test changes one.
+ * The documents the preview is held to: every valid and every newer document of the contract, the fixture boards'
+ * expected documents, and the document the browser checks are made on. Each is parsed once and shared: no test changes
+ * one.
  * @type {readonly DrawnDocument[]}
  */
 export const drawnDocuments = Object.freeze([
@@ -27,6 +28,10 @@ export const drawnDocuments = Object.freeze([
       document: treeOf(readContractJson(`fixtures/board-elements/${group}/${file}`)),
     })),
   ),
+  ...listJsonBelow("fixtures/expected").map((path) => ({
+    name: `expected/${path}`,
+    document: treeOf(readContractJson(`fixtures/expected/${path}`)),
+  })),
   {
     name: "browser-check.json",
     document: treeOf(JSON.parse(readFileSync(new URL("browser-check.json", import.meta.url), "utf8"))),

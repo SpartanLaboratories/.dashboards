@@ -229,6 +229,25 @@ export function listJson(folder) {
 }
 
 /**
+ * The .json files below a folder of the contract, at any depth: the path of each from the folder, its names parted by
+ * "/", sorted.
+ * @param {string} folder  the folder's path below contract/
+ * @returns {readonly string[]}
+ * @throws Node's error for a folder that is missing.
+ */
+export function listJsonBelow(folder) {
+  return readdirSync(contractUrl(`${folder}/`), { withFileTypes: true })
+    .flatMap((entry) =>
+      entry.isDirectory()
+        ? listJsonBelow(`${folder}/${entry.name}`).map((path) => `${entry.name}/${path}`)
+        : entry.isFile() && entry.name.endsWith(".json")
+          ? [entry.name]
+          : [],
+    )
+    .sort();
+}
+
+/**
  * A new validator, built the one way the contract's tests build it: strict, so that it refuses what the meta-schema
  * lets through; with every error of a document, so that a record's place can be checked against all of them; and
  * with the discriminator, which checks an element, a mark, an action or a placement against the one definition its

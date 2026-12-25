@@ -11,7 +11,7 @@ import { describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
 
 // The folders of src/ whose code is pure.
-const PURE_FOLDERS = ["elements", "kinds", "preview"];
+const PURE_FOLDERS = ["boards", "elements", "kinds", "preview"];
 const SRC = new URL("../../src/", import.meta.url);
 const BIN = new URL("../../bin/", import.meta.url);
 

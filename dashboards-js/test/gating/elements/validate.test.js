@@ -2,16 +2,14 @@
 // problem, every invalid one gives its record's, the rules' problems are the helper's, every list is in document order
 // and frozen, and a valid document changed in one place gives the keyword Ajv gives, at the place Ajv gives it.
 import assert from "node:assert/strict";
-import { existsSync } from "node:fs";
 import { describe, it } from "node:test";
 import { formOf, UNIONS } from "../../../src/elements/forms.js";
 import { PATTERNS } from "../../../src/elements/patterns.js";
 import { validate } from "../../../src/elements/validate.js";
 import {
-  contractUrl,
   createAjv,
   elementProblems,
-  listJson,
+  listJsonBelow,
   majorOf,
   readContractJson,
   readRecord,
@@ -38,10 +36,7 @@ const EXPECTED = "fixtures/expected";
  */
 function documentsOf(group) {
   if (group === "expected") {
-    if (!existsSync(contractUrl(`${EXPECTED}/`))) {
-      return [];
-    }
-    return listJson(EXPECTED).map((file) => ({ file, document: readContractJson(`${EXPECTED}/${file}`) }));
+    return listJsonBelow(EXPECTED).map((file) => ({ file, document: readContractJson(`${EXPECTED}/${file}`) }));
   }
   const { entries, faults } = readRecord("board-elements", group);
   assert.deepEqual(faults, []);
@@ -188,6 +183,10 @@ describe("src/elements/validate.js", () => {
         assert.deepEqual(lines(validate(document)), "none", `${group}/${file}`);
       }
     }
+  });
+
+  it("finds the expected documents below their folders", () => {
+    assert.ok(documentsOf("expected").length > 0);
   });
 
   it("gives no problem for every newer document", () => {
