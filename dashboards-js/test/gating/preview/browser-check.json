@@ -1,0 +1,526 @@
+{
+  "schema": "board-elements/1",
+  "kind": "work-board",
+  "title": "Lines, circles and marks to look at in a browser",
+  "header": [
+    {
+      "kind": "Group",
+      "key": "pair",
+      "place": { "kind": "wrap" },
+      "children": [
+        {
+          "kind": "Chip",
+          "key": "one",
+          "text": "one",
+          "marks": [
+            { "kind": "Arrow", "tone": "system-1", "to": "two" },
+            { "kind": "Arrow", "tone": "system-3", "to": "one" }
+          ]
+        },
+        {
+          "kind": "Chip",
+          "key": "two",
+          "text": "two",
+          "marks": [{ "kind": "Arrow", "tone": "system-2", "to": "one" }]
+        },
+        {
+          "kind": "DualStatePill",
+          "key": "both",
+          "first": { "text": "passed", "glyph": "✓", "tone": "good" },
+          "second": { "text": "refused", "glyph": "✗", "tone": "critical" },
+          "marks": [{ "kind": "Ring", "tone": "accent" }, { "kind": "FillPulse", "tone": "system-6" }]
+        }
+      ]
+    }
+  ],
+  "tabs": [
+    {
+      "kind": "Tab",
+      "key": "tab-circles",
+      "text": "Circles",
+      "children": [
+        {
+          "kind": "Orbit",
+          "key": "outer",
+          "text": "Centre",
+          "children": [
+            {
+              "kind": "Group",
+              "key": "near",
+              "tone": "system-1",
+              "children": [
+                { "kind": "Chip", "key": "near-1", "text": "first" },
+                {
+                  "kind": "Orbit",
+                  "key": "inner",
+                  "text": "An Orbit in an Orbit",
+                  "children": [
+                    { "kind": "Chip", "key": "inner-1", "text": "alone on its circle" },
+                    {
+                      "kind": "Group",
+                      "key": "inner-far",
+                      "state": "planned",
+                      "children": [
+                        { "kind": "Chip", "key": "inner-2", "text": "planned" },
+                        {
+                          "kind": "Chip",
+                          "key": "inner-3",
+                          "text": "too",
+                          "marks": [{ "kind": "Arrow", "to": "near-1" }]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "Card",
+                  "key": "near-3",
+                  "text": "A Card",
+                  "marks": [{ "kind": "RingPulse", "tone": "accent" }]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "Tab",
+      "key": "tab-marks",
+      "text": "Marks",
+      "children": [
+        {
+          "kind": "Group",
+          "key": "sheet",
+          "place": { "kind": "canvas", "width": 700, "height": 200 },
+          "children": [
+            {
+              "kind": "Card",
+              "key": "at-40",
+              "text": "40, 40",
+              "at": { "x": 40, "y": 40 },
+              "size": { "width": 160, "height": 80 },
+              "marks": [{ "kind": "Ring", "tone": "system-2" }, { "kind": "FullPulse", "tone": "system-1" }]
+            },
+            {
+              "kind": "Chip",
+              "key": "at-400",
+              "text": "400, 60",
+              "at": { "x": 400, "y": 60 },
+              "marks": [{ "kind": "FillPulse", "tone": "system-6" }, { "kind": "Arrow", "to": "at-40" }]
+            }
+          ]
+        },
+        {
+          "kind": "Bar",
+          "key": "bar",
+          "parts": [
+            { "key": "part-1", "text": "left", "tone": "system-1", "value": 1 },
+            { "key": "part-2", "text": "right", "tone": "system-3", "value": 2 }
+          ]
+        },
+        {
+          "kind": "Tile",
+          "key": "tile",
+          "text": "A Tile",
+          "figure": "2",
+          "marks": [
+            { "kind": "Tracer", "tone": "system-3", "to": "part-2", "text": "the right part" },
+            { "kind": "Tracer", "tone": "system-1", "to": "part-2", "text": "and once more" }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "Tab",
+      "key": "tab-places",
+      "text": "Places and sizes",
+      "children": [
+        {
+          "kind": "Group",
+          "key": "side-by-side",
+          "place": { "kind": "canvas", "width": 700, "height": 180 },
+          "children": [
+            {
+              "kind": "Chip",
+              "key": "left",
+              "text": "left",
+              "at": { "x": 40, "y": 40 },
+              "marks": [
+                { "kind": "Arrow", "tone": "system-1", "to": "right" },
+                { "kind": "Arrow", "tone": "system-2", "to": "right" },
+                { "kind": "Arrow", "tone": "system-3", "to": "right" },
+                { "kind": "Arrow", "tone": "system-4", "to": "right" },
+                { "kind": "Arrow", "tone": "system-5", "to": "right" }
+              ]
+            },
+            { "kind": "Chip", "key": "right", "text": "right", "at": { "x": 400, "y": 40 } },
+            {
+              "kind": "Image",
+              "key": "small-image",
+              "text": "of 60 by 30",
+              "at": { "x": 560, "y": 20 },
+              "size": { "width": 60, "height": 30 }
+            },
+            {
+              "kind": "Box",
+              "key": "small-box",
+              "at": { "x": 560, "y": 100 },
+              "size": { "width": 60, "height": 30 }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "Tab",
+      "key": "tab-edges",
+      "text": "Edges that are no box's",
+      "children": [
+        {
+          "kind": "Group",
+          "key": "edges",
+          "place": { "kind": "canvas", "width": 700, "height": 300 },
+          "children": [
+            {
+              "kind": "Pill",
+              "key": "a-pill",
+              "text": "a Pill",
+              "at": { "x": 40, "y": 30 },
+              "marks": [
+                { "kind": "Arrow", "tone": "system-1", "to": "wide" },
+                { "kind": "Arrow", "tone": "system-2", "to": "wide" },
+                { "kind": "Arrow", "tone": "system-3", "to": "wide" },
+                { "kind": "Arrow", "tone": "system-4", "to": "bent" }
+              ]
+            },
+            {
+              "kind": "Box",
+              "key": "wide",
+              "corners": "round",
+              "tone": "system-5",
+              "at": { "x": 300, "y": 32 },
+              "size": { "width": 200, "height": 20 }
+            },
+            {
+              "kind": "Line",
+              "key": "bent",
+              "points": [{ "x": 0, "y": 40 }, { "x": 60, "y": 0 }, { "x": 120, "y": 30 }],
+              "at": { "x": 300, "y": 90 }
+            },
+            {
+              "kind": "Box",
+              "key": "round-1",
+              "corners": "round",
+              "tone": "system-6",
+              "at": { "x": 520, "y": 100 },
+              "size": { "width": 40, "height": 40 },
+              "marks": [{ "kind": "Arrow", "to": "round-2" }]
+            },
+            {
+              "kind": "Box",
+              "key": "round-2",
+              "corners": "round",
+              "tone": "system-6",
+              "at": { "x": 570, "y": 100 },
+              "size": { "width": 40, "height": 40 }
+            },
+            {
+              "kind": "Tile",
+              "key": "steps-done",
+              "text": "Steps done",
+              "figure": "1",
+              "at": { "x": 40, "y": 190 },
+              "marks": [{ "kind": "Tracer", "tone": "system-3", "to": "step-1", "text": "this one" }]
+            },
+            {
+              "kind": "StepBar",
+              "key": "steps",
+              "steps": [
+                { "key": "step-1", "text": "Plan", "status": "done" },
+                { "key": "step-2", "text": "Build", "status": "current" }
+              ],
+              "at": { "x": 300, "y": 200 }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "Tab",
+      "key": "tab-frames",
+      "text": "Edges round Groups, a Text, a Tag and a listed circle",
+      "children": [
+        {
+          "kind": "Chip",
+          "key": "to-canvas",
+          "text": "to the canvas",
+          "marks": [
+            { "kind": "Arrow", "tone": "system-1", "to": "small-canvas" },
+            { "kind": "Arrow", "tone": "system-3", "to": "planned-canvas" },
+            { "kind": "Arrow", "tone": "system-4", "to": "tinted-canvas" }
+          ]
+        },
+        {
+          "kind": "Group",
+          "key": "small-canvas",
+          "place": { "kind": "canvas", "width": 300, "height": 100 },
+          "children": [{ "kind": "Chip", "key": "on-it", "text": "on a canvas", "at": { "x": 20, "y": 20 } }]
+        },
+        {
+          "kind": "Group",
+          "key": "planned-canvas",
+          "state": "planned",
+          "place": { "kind": "canvas", "width": 300, "height": 60 },
+          "children": [{ "kind": "Chip", "key": "on-planned", "text": "on a planned one", "at": { "x": 20, "y": 20 } }]
+        },
+        {
+          "kind": "Group",
+          "key": "tinted-canvas",
+          "background": true,
+          "place": { "kind": "canvas", "width": 300, "height": 60 },
+          "children": [{ "kind": "Chip", "key": "on-tinted", "text": "on a ground", "at": { "x": 20, "y": 20 } }]
+        },
+        {
+          "kind": "Group",
+          "key": "holds-sized",
+          "place": { "kind": "canvas", "width": 700, "height": 260 },
+          "children": [
+            {
+              "kind": "Group",
+              "key": "sized-canvas",
+              "at": { "x": 20, "y": 20 },
+              "size": { "width": 320, "height": 80 },
+              "place": { "kind": "canvas", "width": 200, "height": 60 },
+              "children": [{ "kind": "Chip", "key": "on-sized", "text": "on a sized one", "at": { "x": 20, "y": 15 } }]
+            },
+            {
+              "kind": "Chip",
+              "key": "to-sized",
+              "text": "to the sized ones",
+              "at": { "x": 480, "y": 40 },
+              "marks": [
+                { "kind": "Arrow", "tone": "system-5", "to": "sized-canvas" },
+                { "kind": "Arrow", "tone": "system-2", "to": "sized-text" },
+                { "kind": "Arrow", "tone": "system-3", "to": "sized-column" }
+              ]
+            },
+            {
+              "kind": "Text",
+              "key": "sized-text",
+              "text": "a sized Text",
+              "at": { "x": 20, "y": 120 },
+              "size": { "width": 320, "height": 40 }
+            },
+            {
+              "kind": "Group",
+              "key": "sized-column",
+              "at": { "x": 20, "y": 180 },
+              "size": { "width": 320, "height": 60 },
+              "children": [{ "kind": "Chip", "key": "in-sized", "text": "in a sized column" }]
+            }
+          ]
+        },
+        {
+          "kind": "Chip",
+          "key": "to-plain",
+          "text": "to Groups with no edge of their own",
+          "marks": [
+            { "kind": "Arrow", "tone": "system-1", "to": "plain-column" },
+            { "kind": "Arrow", "tone": "system-2", "to": "plain-inner" },
+            { "kind": "Arrow", "tone": "system-3", "to": "plain-wrap" },
+            { "kind": "Arrow", "tone": "system-4", "to": "plain-grid" }
+          ]
+        },
+        {
+          "kind": "Group",
+          "key": "plain-column",
+          "children": [
+            { "kind": "Card", "key": "in-column", "text": "a Card in a column of two" },
+            {
+              "kind": "Group",
+              "key": "plain-inner",
+              "children": [{ "kind": "Chip", "key": "in-inner", "text": "in a column in it" }]
+            }
+          ]
+        },
+        {
+          "kind": "Group",
+          "key": "plain-wrap",
+          "place": { "kind": "wrap" },
+          "children": [
+            { "kind": "Chip", "key": "in-wrap", "text": "in a wrap" },
+            { "kind": "Chip", "key": "beside-in-wrap", "text": "beside it" }
+          ]
+        },
+        {
+          "kind": "Group",
+          "key": "plain-grid",
+          "place": { "kind": "grid", "columns": 2 },
+          "children": [
+            { "kind": "Chip", "key": "in-grid", "text": "in a grid" },
+            { "kind": "Chip", "key": "beside-in-grid", "text": "beside it" }
+          ]
+        },
+        {
+          "kind": "Chip",
+          "key": "to-others",
+          "text": "to a planned Group, one with a ground, one in a Group and one with a bar",
+          "marks": [
+            { "kind": "Arrow", "tone": "system-1", "to": "planned-column" },
+            { "kind": "Arrow", "tone": "system-2", "to": "ground-column" },
+            { "kind": "Arrow", "tone": "system-3", "to": "around-one" },
+            { "kind": "Arrow", "tone": "system-4", "to": "only-one" },
+            { "kind": "Arrow", "tone": "system-5", "to": "bar-column" }
+          ]
+        },
+        {
+          "kind": "Group",
+          "key": "planned-column",
+          "state": "planned",
+          "children": [{ "kind": "Chip", "key": "in-planned", "text": "in a planned column" }]
+        },
+        {
+          "kind": "Group",
+          "key": "ground-column",
+          "background": true,
+          "children": [{ "kind": "Chip", "key": "in-ground", "text": "in a column with a ground" }]
+        },
+        {
+          "kind": "Group",
+          "key": "around-one",
+          "children": [
+            {
+              "kind": "Group",
+              "key": "only-one",
+              "children": [{ "kind": "Chip", "key": "in-only", "text": "in the one Group of a Group" }]
+            }
+          ]
+        },
+        {
+          "kind": "Group",
+          "key": "bar-column",
+          "children": [
+            {
+              "kind": "ShareBar",
+              "key": "a-bar",
+              "parts": [
+                { "key": "bar-done", "text": "done", "value": 5, "tone": "good" },
+                { "key": "bar-left", "text": "left", "value": 3 }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "Chip",
+          "key": "to-words",
+          "text": "to a Text and a Tag",
+          "marks": [
+            { "kind": "Arrow", "tone": "system-5", "to": "a-text" },
+            { "kind": "Arrow", "tone": "system-1", "to": "a-tag" }
+          ]
+        },
+        { "kind": "Text", "key": "a-text", "tone": "system-5", "text": "a Text of two lines,\none short" },
+        { "kind": "Tag", "key": "a-tag", "text": "a Tag" },
+        {
+          "kind": "Orbit",
+          "key": "orbit-1",
+          "children": [
+            {
+              "kind": "Orbit",
+              "key": "orbit-2",
+              "children": [
+                {
+                  "kind": "Orbit",
+                  "key": "orbit-3",
+                  "children": [
+                    {
+                      "kind": "Orbit",
+                      "key": "orbit-4",
+                      "children": [
+                        {
+                          "kind": "Group",
+                          "key": "listed",
+                          "children": [
+                            {
+                              "kind": "Chip",
+                              "key": "listed-1",
+                              "text": "first",
+                              "marks": [{ "kind": "Arrow", "tone": "system-2", "to": "listed" }]
+                            },
+                            { "kind": "Chip", "key": "listed-2", "text": "second" }
+                          ]
+                        },
+                        {
+                          "kind": "Group",
+                          "key": "listed-planned",
+                          "state": "planned",
+                          "children": [
+                            {
+                              "kind": "Chip",
+                              "key": "listed-planned-1",
+                              "text": "on a planned one",
+                              "marks": [{ "kind": "Arrow", "tone": "system-3", "to": "listed-planned" }]
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "Group",
+                          "key": "listed-tinted",
+                          "background": true,
+                          "children": [
+                            {
+                              "kind": "Chip",
+                              "key": "listed-tinted-1",
+                              "text": "on a ground",
+                              "marks": [{ "kind": "Arrow", "tone": "system-4", "to": "listed-tinted" }]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "inspector": [
+    {
+      "subject": "a subject",
+      "children": [
+        { "kind": "Text", "key": "stamp", "time": "2026-12-20T14:07:00Z" },
+        {
+          "kind": "Chip",
+          "key": "far",
+          "text": "far from the head",
+          "marks": [{ "kind": "Arrow", "tone": "critical", "to": "two" }]
+        }
+      ]
+    }
+  ],
+  "footer": [
+    {
+      "kind": "Group",
+      "key": "past-its-edges",
+      "place": { "kind": "canvas", "width": 300, "height": 100 },
+      "children": [
+        {
+          "kind": "Chip",
+          "key": "inside",
+          "text": "on the canvas",
+          "at": { "x": 20, "y": 20 },
+          "marks": [
+            { "kind": "Arrow", "tone": "system-1", "to": "past-side" },
+            { "kind": "Tracer", "tone": "system-3", "to": "past-foot", "text": "a text beside its end" }
+          ]
+        },
+        { "kind": "Chip", "key": "past-side", "text": "past its side", "at": { "x": 1400, "y": 40 } },
+        { "kind": "Chip", "key": "past-foot", "text": "past its foot", "at": { "x": 200, "y": 240 } }
+      ]
+    }
+  ]
+}
