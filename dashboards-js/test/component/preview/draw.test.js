@@ -73,6 +73,7 @@ describe("src/preview/draw.js", () => {
       header: [Label("one"), Label("two")],
     });
     assert.deepEqual(
+      //language=RegExp
       [...html.matchAll(/<h2>([^<]*)<\/h2>/gu)].map((match) => match[1]),
       ["Header", "Tabs", "Inspector", "Legends", "Footer"],
     );

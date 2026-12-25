@@ -23,7 +23,7 @@ function systemMessage(error) {
 
 /**
  * Reads a file as JSON in UTF-8, strictly: a byte that is no UTF-8 refuses the file and is never replaced. A byte order
- * mark at its start is passed over.
+ * mark at its start is passed over. It blocks until the file is read.
  * @param {string} path
  * @returns {JsonRead}  a failure for a file that cannot be read, is not UTF-8 or is not JSON, its message naming the
  *   file
@@ -66,6 +66,8 @@ function namesStream(path) {
  */
 function openForWriting(path) {
   try {
+    // "wx" makes a new file, or fails where there is one; "r+" below opens that one and cuts nothing off, so that it
+    // can be checked before a byte of it is written.
     return { handle: openSync(path, "wx"), isNew: true };
   } catch (error) {
     if (codeOf(error) !== "EEXIST") {
@@ -93,9 +95,9 @@ function beginsWith(handle, start) {
 
 /**
  * Writes a text to a file as UTF-8: to a new file, or over one that begins with a given start, which it replaces whole.
- * Any other file that is there, a device, a pipe and a folder among them, is left as it is, byte for byte: what the
- * file is and what it begins with are read through the handle it is written by, after it is opened, so that nothing can
- * change between the check and the write. A stream inside a file, which Windows would make in any file, is not written.
+ * Any other file that is there, a device, a pipe and a folder among them, is left as it is, byte for byte. The file
+ * that is checked is the one that is written, whatever its path comes to name meanwhile. On Windows a path with a colon
+ * after its drive names a stream inside a file, and is refused. It blocks until the file is written.
  * A write that fails part-way, as on a full disk, leaves what it wrote so far, with the rest of the page that was there
  * after it where that one was longer.
  * @param {string} path
@@ -112,9 +114,11 @@ export function replaceFile(path, text, start) {
   try {
     const { handle, isNew } = openForWriting(path);
     try {
+      // Both are read through the handle that writes, and not by the path, which may name another file by then.
       if (!fstatSync(handle).isFile() || !(isNew || beginsWith(handle, Buffer.from(start, "utf8")))) {
         return `${path} is there already and is no file this command wrote: it is left as it is`;
       }
+      // A write may take fewer bytes than it is given: the next goes on where it stopped.
       for (let written = 0; written < bytes.length; ) {
         written += writeSync(handle, bytes, written, bytes.length - written, written);
       }

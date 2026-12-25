@@ -132,6 +132,8 @@ function decoration(marks, tone) {
     if (mark.kind === "Arrow" || mark.kind === "Tracer") {
       continue;
     }
+    // Every mark but a FillPulse has a ring, which stands still for a Ring alone; a FillPulse and a FullPulse have a
+    // fill.
     if (mark.kind !== "FillPulse") {
       const pulse = mark.kind === "Ring" ? "" : " pulse";
       spans.push(`<span class="mark ring${pulse} t-${own}" style="--n:${Math.min(rings, RINGS)}"></span>`);

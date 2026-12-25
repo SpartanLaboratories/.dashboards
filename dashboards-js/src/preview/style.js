@@ -6,6 +6,7 @@ import { TONE_COLOURS } from "./palette.js";
 
 /** @import { Tone } from "../elements/types.js" */
 
+// The value of each tone, by its name: its colour in the light theme and in the dark one.
 const COLOURS = new Map(TONE_COLOURS.map(({ name, light, dark }) => [name, `light-dark(${light}, ${dark})`]));
 
 /**
@@ -15,6 +16,7 @@ const COLOURS = new Map(TONE_COLOURS.map(({ name, light, dark }) => [name, `ligh
  */
 const colour = (name) => /** @type {string} */ (COLOURS.get(name));
 
+// The colours: those the page's own parts take, by what they are for, and a class for each tone.
 const PALETTE = `:root {
   color-scheme: light dark;
   --ink: ${colour("plain")};
@@ -26,6 +28,7 @@ const PALETTE = `:root {
 ${TONE_COLOURS.map(({ name }) => `.t-${name} { --tone: ${colour(name)}; }`).join("\n")}
 `;
 
+// The rules that draw the page, whose colours are the palette's.
 const RULES = `
 /* On paper the light theme's colours, whatever the viewer's: a printer leaves the page's dark ground out. */
 @media print { :root { color-scheme: light; } }
@@ -41,6 +44,7 @@ label { margin-left: .4rem; }
 a { color: inherit; }
 :target { outline: 3px solid var(--accent); outline-offset: 3px; }
 bdi { white-space: pre-wrap; overflow-wrap: anywhere; }
+/* An empty text still takes a line, as high as any other. */
 bdi:empty::before { content: "\\200B"; }
 code { font-family: ui-monospace, monospace; font-size: .9em; }
 .ch { padding: 0 .2em; border: 1px solid; font: .75em ui-monospace, monospace; }
@@ -211,7 +215,8 @@ code { font-family: ui-monospace, monospace; font-size: .9em; }
 @keyframes breathe { 0%, 100% { opacity: .15; } 50% { opacity: .85; } }
 @keyframes tint { 0%, 100% { opacity: .05; } 50% { opacity: .25; } }
 
-/* In the system's own colours, a line, a head and a chevron take them, since an SVG keeps its own. */
+/* Where the system puts its own colours in place of the page's, an SVG keeps the page's: its parts are given the
+   system's here. */
 @media (forced-colors: active) {
   #wires .wire, .k-line svg { color: CanvasText; }
   #wires text { fill: CanvasText; stroke: Canvas; }

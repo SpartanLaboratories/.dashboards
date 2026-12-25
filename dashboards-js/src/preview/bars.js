@@ -11,10 +11,13 @@ import { textHtml } from "./text.js";
 /** @import { StepBarElement, StepStatus, TimelineElement, Tone } from "../elements/types.js" */
 /** @import { Piece, Place } from "./boxes.js" */
 
+// A step's chevron, stretched to the step's size: a notch in its left side and a point at its right one, each a tenth
+// of its width deep.
 const CHEVRON =
   '<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">' +
   '<path d="M0 0H90L100 50L90 100H0L10 50Z"/></svg>';
 
+// Each status in words, with a sign before it but for a step still to do.
 /** @type {Readonly<Record<StepStatus, string>>} */
 const STATUS_WORDS = Object.freeze({ done: "✓ done", current: "▸ current", todo: "to do" });
 
@@ -81,7 +84,8 @@ function entryHtml(part, tone, words) {
 
 /**
  * A Bar, a ShareBar or a Timeline: its parts side by side, each at its share of the total, and an entry for each with
- * its value, and its share as well on a ShareBar and a Timeline. A part's tone is its own, else the bar's. Pure.
+ * its value, and its share as well on a ShareBar and a Timeline. A Timeline's values are whole seconds, written as a
+ * duration. A part's tone is its own, else the bar's. Pure.
  * @param {BarElement | ShareBarElement | TimelineElement} element
  * @param {Place} place
  * @returns {readonly Piece[]}

@@ -191,6 +191,7 @@ describe("src/preview/places.js", () => {
       children: [{ kind: "Group", key: "near", children: items(count) }],
     });
     const why = (/** @type {string} */ html) =>
+      //language=RegExp
       /<\/div><div><span class="said">([^<]*)<\/span><\/div>/u.exec(html)?.[1];
     const many = "too many to stand round a centre: they are listed";
     /** @type {readonly (readonly [Record<string, unknown>, number, string | undefined])[]} */

@@ -205,6 +205,7 @@ function chevron() {
   );
   const path = all.find(({ attributes }) => attributes.get("data-outline") === "step")?.children[0]?.children[0];
   let y = 0;
+  //language=RegExp
   return [...String(path?.attributes.get("d")).matchAll(/[MHL]([\d.]+)(?: ([\d.]+))?/gu)].map(([, across, down]) => {
     y = down === undefined ? y : Number(down);
     return [Number(across), y];

@@ -49,6 +49,7 @@ export function connectorsHtml(placed, numbering) {
       }
       const from = idOf(numbering, element.key);
       const to = idOf(numbering, mark.to);
+      // Sorted, the two ends give one key, whichever of them the connector starts at.
       const lane = Math.min(countOf(pairs, [from, to].sort().join(" ")), LANES);
       const tone = toneOr(mark.tone, toneOr(element.tone, "neutral"));
       const wire = `<g class="wire t-${tone}" data-from="${from}" data-to="${to}" data-lane="${lane}"`;

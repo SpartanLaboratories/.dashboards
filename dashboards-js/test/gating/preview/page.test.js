@@ -191,6 +191,7 @@ describe("src/preview/page.js", () => {
       for (const { name: tag, attributes } of all) {
         assert.ok(!["link", "img", "iframe", "object"].includes(tag), `${name} holds ${tag}`);
         const names = [...attributes.keys()];
+        //language=RegExp
         assert.deepEqual(names.filter((attribute) => /^(?:src|on.*)$/iu.test(attribute)), [], name);
         const href = attributes.get("href");
         if (href !== undefined && !href.startsWith("#")) {

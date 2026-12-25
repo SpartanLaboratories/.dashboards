@@ -81,7 +81,7 @@ function titled(element, place, look = "") {
 }
 
 /**
- * A Row: its subject's name with its notes, and beside them its Cells.
+ * A Row: its text as its title with its notes under it, and beside them its Cells.
  * @param {RowElement} element
  * @param {Place} place
  * @returns {readonly Piece[]}

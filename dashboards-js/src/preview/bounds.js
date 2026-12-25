@@ -8,12 +8,15 @@
  */
 export const LEVELS = 64;
 
-/** The farthest place, size or point drawn to measure, in CSS pixels. */
+/**
+ * The farthest place, size or point drawn to measure, in CSS pixels: a round number well inside the browsers' own
+ * limits, the lowest of which is about 16.7 million.
+ */
 export const FAR = 100_000;
 
 /**
  * The most columns of a grid and empty slots of a SlotBar drawn, and the most items, and tracks, of an Orbit drawn as
- * circles.
+ * circles. A round number: the radius of a circle grows with the items on it.
  */
 export const MANY = 100;
 
@@ -26,7 +29,10 @@ export const NEST = 3;
 /** The most characters, counted as code points, of a name in a link and of a Tracer's text beside its end. */
 export const NAME = 60;
 
-/** The highest number of a lane between one pair of ends, the first being 0. */
+/**
+ * The highest number of a lane between one pair of ends, the first being 0. The page's script keeps room beside each
+ * end for an arc in the last one.
+ */
 export const LANES = 4;
 
 /** The most steps a ring stands out from its element. */

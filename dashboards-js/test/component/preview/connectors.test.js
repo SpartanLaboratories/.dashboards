@@ -21,6 +21,7 @@ function wires(header) {
   const html = connectorsHtml(placed, numberDocument(document, placed));
   const [start, end] = ['<svg id="wires" aria-hidden="true">', "</svg>"];
   assert.ok(html.startsWith(start) && html.endsWith(end), html);
+  //language=RegExp
   return html.slice(start.length, -end.length).match(/<g .*?<\/g>/gu) ?? [];
 }
 
@@ -28,6 +29,7 @@ function wires(header) {
 const chip = (key, marks, fields = {}) => ({ kind: "Chip", key, text: key, marks, ...fields });
 
 /** @param {readonly string[]} found @returns {readonly (string | undefined)[]} */
+//language=RegExp
 const lanes = (found) => found.map((wire) => /data-lane="(\d+)"/u.exec(wire)?.[1]);
 
 describe("src/preview/connectors.js", () => {

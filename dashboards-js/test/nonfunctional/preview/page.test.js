@@ -188,6 +188,7 @@ describe("src/preview/page.js, safety", () => {
 
   it("makes no tag and no attribute of any string of a document of every kind, mark and action", () => {
     const hostile = whole(HOSTILE);
+    //language=RegExp
     const kinds = new Set(JSON.stringify(hostile).match(/(?<="kind":")[A-Za-z]+(?=")/gu));
     assert.deepEqual([...ELEMENT_KINDS, ...MARK_KINDS, ...ACTION_KINDS].filter((kind) => !kinds.has(kind)), []);
 
@@ -215,6 +216,7 @@ describe("src/preview/page.js, accessibility", () => {
       assert.equal(root.attributes.get("lang"), "en", name);
       const title = all.find((node) => node.name === "title");
       assert.equal(title?.text, `\u2068${document.title}\u2069: preview`, name);
+      //language=RegExp
       const heads = all.filter((node) => /^h[1-6]$/u.test(node.name));
       const firsts = heads.filter((node) => node.name === "h1");
       assert.deepEqual(firsts.map(({ children }) => children.map(({ text }) => text)), [[document.title]], name);
@@ -295,6 +297,7 @@ describe("src/preview/page.js, accessibility", () => {
     };
 
     // The shares are the stylesheet's own: every tint of a tone, a step's apart, and the fill at its strongest.
+    //language=RegExp
     const tints = [...STYLE.matchAll(/^(.*)color-mix\(in srgb, var\(--tone\) ([\d.]+)%/gmu)].map((match) => ({
       step: match[1]?.startsWith(".s-") === true,
       share: Number(match[2]) / 100,
@@ -304,9 +307,12 @@ describe("src/preview/page.js, accessibility", () => {
     const [box, step] = [strongest(false), strongest(true)];
     assert.ok(box > 0 && box < 1 && step > 0 && step < 1, "the stylesheet tints a box and a step");
     const fades = [
+      //language=RegExp
       /@keyframes tint \{(.*)\}/u.exec(STYLE)?.[1] ?? "",
+      //language=RegExp
       /\.fill\.pulse \{([^}]*)\}/u.exec(STYLE)?.[1] ?? "",
     ];
+    //language=RegExp
     const opacities = fades.map((rule) => [...rule.matchAll(/opacity: ([\d.]+)/gu)].map((match) => Number(match[1])));
     assert.ok(opacities.every((list) => list.length > 0), "the stylesheet fades a fill");
     const fill = Math.max(...opacities.flat());

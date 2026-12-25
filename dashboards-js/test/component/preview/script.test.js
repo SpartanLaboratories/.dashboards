@@ -32,6 +32,7 @@ const idOf = (node) => node.attributes.get("id") ?? "";
 const within = (node) => node.children.flatMap((child) => [child, ...within(child)]);
 
 /** @param {PageNode} node @param {string} name @returns {number} */
+//language=RegExp
 const pixels = (node, name) => Number(/^(-?[\d.]+)px$/u.exec(node.attributes.get(name) ?? "")?.[1]);
 
 // Where the sheet and the overlay stand in the window: every place is measured from here.
@@ -55,6 +56,7 @@ function layout() {
     if (id === "sheet" || id === "wires") {
       return GROUND;
     }
+    //language=RegExp
     const number = Number(/^e(\d+)$/u.exec(id)?.[1] ?? 0);
     const box = {
       x: GROUND.x + ((number * 137) % 700) + (moved.get(id) ?? 0),
@@ -184,7 +186,7 @@ function holdOrbits({ all, boxOf }) {
       ),
     );
     assert.ok(stage.attributes.has("data-placed"));
-    // Each track is a circle from now on, and what ends at one ends on the circle.
+    // Each placed track is drawn as a circle, so that what ends at one ends on that circle.
     assert.ok(tracks.every(({ attributes }) => attributes.get("data-outline") === "round"));
   }
 }
@@ -565,15 +567,18 @@ describe("src/preview/script.js", () => {
     assert.ok(wires.length > 1);
     // The page has no Orbit. The script writes each time and marks the connectors' ends and the overlay before it
     // measures.
+    //language=RegExp
     assert.match(workOf(page), /^w+r+w+$/u);
     for (const { attributes } of wires) {
       moved.set(String(attributes.get("data-to")), 25);
     }
     page.work.length = 0;
     pass(page);
+    //language=RegExp
     assert.match(workOf(page), /^r+w+$/u);
     // With two Orbits side by side: the Arrow's two ends marked, and the overlay; its box asked for; both Orbits
     // marked, measured and placed; and then the connectors.
+    //language=RegExp
     assert.match(workOf(runPage(SIDE_BY_SIDE).page), /^wwwrwwr+w+r+w+$/u);
     // A time's text comes before all of it, since it moves what stands beside it.
     assert.deepEqual(run("browser-check.json").page.writes[0]?.slice(0, 2), ["time", "textContent"]);

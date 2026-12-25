@@ -1,7 +1,7 @@
 // The script of the preview's page, as one function that holds all it needs. The page carries the function's own
 // source text, so nothing stands in this module beside it, it names nothing outside itself but the language's own
 // globals, and its text begins no comment and no script tag of HTML. Its geometry, edges, connector and rings, is pure;
-// draw reads and writes the page it is given and nothing else.
+// draw reads and writes the page it is given, and reads the viewer's language and time zone, and nothing else.
 
 //region What the script works with
 /**
@@ -9,9 +9,16 @@
  * @typedef {{ readonly x: number; readonly y: number; readonly w: number; readonly h: number }} Box
  */
 
-/** @typedef {{ readonly w: number; readonly h: number }} Size */
+/**
+ * The size of a box, in CSS pixels.
+ * @typedef {{ readonly w: number; readonly h: number }} Size
+ */
 
-/** @typedef {{ readonly x: number; readonly y: number }} Spot */
+/**
+ * A point, in CSS pixels, from the top left corner of what it stands in: the overlay for a connector, the stage for an
+ * Orbit's centre and its tracks, the track's circle for an item.
+ * @typedef {{ readonly x: number; readonly y: number }} Spot
+ */
 
 /**
  * What is drawn in an element's box where it does not fill the box, as the element's data-outline names it: round, an
@@ -103,6 +110,27 @@
  * line between two such; rings, which places an Orbit's items on circles round its centre; and draw, which the page
  * runs once, with its window, and which then keeps the page's connectors and Orbits in their places for as long as the
  * page is open. The four share nothing that changes.
+ *
+ * draw runs on the page's main thread. Once, it writes the text of each time and marks what a connector joins; in each
+ * pass, it writes the places, the sizes and the paths of the Orbits, of the connectors and of their overlay. After the
+ * first pass it asks for another, one at most for a frame, when the sheet, the text's size, an end of a connector, or
+ * the centre or an item of an Orbit changes its size, when the window does, when the checkbox is used, when the page is
+ * shown again and when printing ends. It never stops listening.
+ *
+ * ```mermaid
+ * sequenceDiagram
+ *     participant B as Browser
+ *     participant D as draw
+ *     B->>D: the page's script runs
+ *     D->>B: write the times, mark what is joined
+ *     D->>B: first pass: the Orbits, innermost first, then the connectors
+ *     loop for as long as the page is open
+ *         B->>D: something changes
+ *         D->>B: ask for one frame, if none is asked for
+ *         B->>D: the frame
+ *         D->>B: a pass: measure, compute, write only what differs
+ *     end
+ * ```
  * @returns {PageScript}
  */
 export function pageScript() {
@@ -253,6 +281,7 @@ export function pageScript() {
       radius = Math.max(radius + (before + widest) / 2 + GAP, around);
       before = widest;
       const own = radius;
+      // The first item stands at the top of its circle, the others clockwise from there at equal angles.
       const boxes = items.map((item, index) => {
         const angle = (2 * Math.PI * index) / items.length - Math.PI / 2;
         return { x: own * Math.cos(angle) - item.w / 2, y: own * Math.sin(angle) - item.h / 2, w: item.w, h: item.h };
@@ -301,6 +330,7 @@ export function pageScript() {
     const overlay = byId("wires");
     const probe = byId("probe");
     const orbits = [...document.querySelectorAll("[data-orbit]")].map((stage) => {
+      // The page writes a stage's centre first, then its tracks.
       const [centre, ...circles] = /** @type {[PageElement, ...PageElement[]]} */ ([...stage.children]);
       const tracks = circles.map((track) => ({
         track,
@@ -311,6 +341,7 @@ export function pageScript() {
     // The innermost Orbits first: an Orbit's size is known once those in it are placed.
     const depths = [...new Set(orbits.map((orbit) => orbit.within))].sort((one, other) => other - one);
     const wires = [...document.querySelectorAll("[data-from]")].map((wire) => {
+      // The page writes a connector's line first, then its head or its text.
       const [line, mark] = /** @type {[PageElement, PageElement]} */ ([...wire.children]);
       return {
         wire,
@@ -432,6 +463,7 @@ export function pageScript() {
         // A Tracer's text stands beside its end and, where that end is inside the sheet (a pixel aside, for rounding),
         // inside it too; one longer than the sheet begins at its left side, and the page is wider by the rest. Each has
         // a row of its own: the first ones over the middle of the edge there, one above another, the others under it.
+        // It keeps 4 px from its end and 2 from the sheet's sides, and the overlay reaches 4 px below its baseline.
         const edge = path.towards > 0 ? end.left : end.right;
         const beside = path.towards > 0 ? edge.x - 4 - long : edge.x + 4;
         const past = end.right.x + ROOM > wide + 1;

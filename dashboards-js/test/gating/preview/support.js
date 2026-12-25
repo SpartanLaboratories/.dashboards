@@ -95,7 +95,7 @@ function unescaped(text) {
 /**
  * Reads a page of the preview, strictly: the doctype, then one root; every tag in lower case, its attributes in double
  * quotes and each once; every tag closed in its turn, but for meta and input, which have no end tag, and for one that
- * closes itself, inside an SVG alone. It is a loop, so that no depth exhausts the stack.
+ * closes itself, inside an SVG alone. No depth of tags exhausts the stack.
  * @param {string} html
  * @returns {{ readonly root: PageNode; readonly all: readonly PageNode[]; readonly depth: number }}  the root, every
  *   element in document order, and the deepest nesting of tags

@@ -22,6 +22,7 @@ export const PAGE_START = `<!doctype html>
 <meta name="generator" content="dashboards preview">
 `;
 
+// The page's own words over its title, as HTML.
 const ABOUT =
   "A preview of a board&#39;s data: each element drawn by its kind alone, and all of it at once. It is no board and " +
   "not how the boards look; only its links and the checkbox below work.";
@@ -33,7 +34,8 @@ const ABOUT =
  * @param {Tree} document  a document validate gives no problem for; for any other value it may throw, and what it
  *   returns means nothing
  * @returns {string}  HTML, begun by PAGE_START and ended by a line feed
- * @throws {RangeError} for a page longer than the longest string, of some two million elements.
+ * @throws {RangeError} for a page longer than the longest string the JavaScript engine makes, which on Node is
+ *   buffer.constants.MAX_STRING_LENGTH.
  */
 export function previewPage(document) {
   const { placed } = readDocument(document);

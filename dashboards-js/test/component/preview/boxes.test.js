@@ -205,6 +205,7 @@ describe("src/preview/boxes.js", () => {
   it("stands rings one outside another, five steps out at most", () => {
     const kinds = ["Ring", "FillPulse", "Pulse", "RingPulse", "FullPulse", "Ring", "Ring", "Ring", "Ring"];
     const { marks } = about({ marks: kinds.map((kind) => ({ kind })) });
+    //language=RegExp
     const steps = [...marks.matchAll(/--n:(\d+)/gu)].map((match) => Number(match[1]));
     assert.deepEqual(steps, [0, 1, 2, 3, 4, 5, 5, 5]);
   });

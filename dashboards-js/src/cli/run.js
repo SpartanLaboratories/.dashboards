@@ -13,8 +13,8 @@ export const COMMANDS = Object.freeze([previewCommand]);
 
 /**
  * Runs a command line: the command its first word names, given the rest, or the program's usage for --help or -h in
- * the name's place. It reads and writes files as the command does, and prints nothing: its caller writes the result
- * out.
+ * the name's place. It reads and writes files as the command does, blocks until that is done, and prints nothing: its
+ * caller writes the result out.
  * @param {readonly string[]} args  the command line after the program
  * @returns {CommandResult}
  * @throws {Error} for a defect of the program alone.

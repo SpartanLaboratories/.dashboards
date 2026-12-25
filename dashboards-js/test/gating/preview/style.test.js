@@ -24,7 +24,9 @@ function rulesOf(css) {
   const rules = [];
   /** @type {string[]} */
   const open = [];
+  //language=RegExp
   let rest = css.replaceAll(/\/\*[\s\S]*?\*\//gu, "");
+  //language=RegExp
   for (let next = /[{}]/u.exec(rest); next !== null; next = /[{}]/u.exec(rest)) {
     const before = rest.slice(0, next.index).trim();
     rest = rest.slice(next.index + 1);
@@ -71,18 +73,21 @@ function holdRule(selector, ...declarations) {
 
 describe("src/preview/style.js", () => {
   it("names no address, no import and no font, and holds nothing that ends a style element", () => {
+    //language=RegExp
     assert.doesNotMatch(STYLE, /url\(|@import|@font-face|</iu);
   });
 
   it("gives every tone its class, with a colour for each theme", () => {
     for (const name of TONES) {
       const rule = RULES.find(({ selector }) => selector === `.t-${name}`);
+      //language=RegExp
       assert.match(String(rule?.body), /^--tone: light-dark\(#[0-9a-f]{6}, #[0-9a-f]{6}\);$/u, name);
       assert.deepEqual(rule?.within, []);
     }
   });
 
   it("moves nothing where the viewer asks for reduced motion", () => {
+    //language=RegExp
     const moving = RULES.filter(({ body }) => /\b(?:animation|transition)\b/u.test(body));
     assert.ok(moving.length > 0);
     for (const { selector, within } of moving) {
@@ -207,12 +212,15 @@ describe("src/preview/style.js", () => {
     const places = starts.map((start) => RULES.findIndex(({ selector }) => selector.startsWith(start)));
     assert.equal(Math.min(...places), places[0]);
     // A Line is met at a point of its own path; a Group, a Text and a Tag have the edge of what is joined.
+    //language=RegExp
     const drawn = [...edged.selector.split(/,\s+/u), ".k-box", ".k-line", ".k-group", ".k-text", ".k-tag"];
     const kinds = [...ELEMENT_KINDS, "Unknown"].map((kind) => `.k-${kind.toLowerCase()}`);
     assert.deepEqual(drawn.toSorted(), kinds.toSorted());
     // No other rule of a kind takes the edge away but that of a Line, which has no box to draw one round.
+    //language=RegExp
     const none = /(?<![\w.#-])(?:0(?:[a-z]+)?|none|hidden|transparent)(?![\w.%-])/u;
     const away = (/** @type {string} */ body) =>
+      //language=RegExp
       body.split(";").some((one) => /^\s*border(?!-radius)/u.test(one) && none.test(one.slice(one.indexOf(":"))));
     const bare = RULES.filter(({ selector, body }) => selector.includes(".k-") && away(body));
     assert.deepEqual(bare.map(({ selector }) => selector), [".k-line"]);

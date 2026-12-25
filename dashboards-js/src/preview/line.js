@@ -66,6 +66,7 @@ export function headPath(tip, before) {
     return undefined;
   }
   const [x, y] = [across / length, down / length];
+  // A corner stands a head's length back from the tip, along the line, and half a head's width to one side of it.
   /** @param {number} side  1 or -1 @returns {string} */
   const corner = (side) =>
     `L${written(tip.x - LENGTH * x - side * HALF * y)} ${written(tip.y - LENGTH * y + side * HALF * x)}`;
@@ -73,8 +74,8 @@ export function headPath(tip, before) {
 }
 
 /**
- * A Line: its path and its heads. One with no points, or with a point too far to draw, is a short horizontal Line, and
- * the second says where its points are. Pure.
+ * A Line: its path and its heads. One with no points, or with a point too far to draw, is a short horizontal Line; one
+ * with a point too far to draw also says in words where its points are. Pure.
  * @param {LineElement} element
  * @param {Place} place
  * @returns {readonly Piece[]}
@@ -89,10 +90,12 @@ export function line(element, place) {
     const path = headPath(/** @type {Point} */ (points.at(tip)), /** @type {Point} */ (points.at(before)));
     return path === undefined ? "" : `<path class="head" d="${path}"/>`;
   };
+  // Each head points away from the point next to its own: the last but one for the end's, the second for the start's.
   const end = heads === "end" || heads === "both" ? head(-1, -2) : "";
   const start = heads === "start" || heads === "both" ? head(0, 1) : "";
   const left = points.reduce((most, one) => (one.x < most.x ? one : most));
   const right = points.reduce((most, one) => (one.x > most.x ? one : most));
+  // A pixel each way at least: an SVG with no width or no height, as a level Line at 0 would have, is not drawn.
   const width = Math.max(right.x, 1);
   const height = points.reduce((most, { y }) => Math.max(most, y), 1);
   const path = linePath(points, element.curved === true);

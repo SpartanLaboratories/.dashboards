@@ -30,16 +30,27 @@ const ALLOWANCES = Object.freeze([
 
 // What pure code never names, each as a whole word or a call.
 const FORBIDDEN = [
+  //language=RegExp
   /\bimport\.meta\b/u,
+  //language=RegExp
   /\brequire\s*\(/u,
+  //language=RegExp
   /\bprocess\b/u,
+  //language=RegExp
   /\breadFile\w*/u,
+  //language=RegExp
   /\breaddir\w*/u,
+  //language=RegExp
   /\bDate\b/u,
+  //language=RegExp
   /\bperformance\b/u,
+  //language=RegExp
   /\bMath\.random\b/u,
+  //language=RegExp
   /\bfetch\b/u,
+  //language=RegExp
   /\bsetTimeout\b/u,
+  //language=RegExp
   /\bsetInterval\b/u,
 ];
 
@@ -123,7 +134,9 @@ function withoutComments(text) {
       if (templates.length > 0 && (char === "{" || char === "}")) {
         templates[templates.length - 1] = /** @type {number} */ (templates.at(-1)) + (char === "{" ? 1 : -1);
       }
+      //language=RegExp
       if (!/\s/u.test(char)) {
+        //language=RegExp
         regexAllowed = /[(,=:[!&|?{};+\-*%<>~^]/u.test(char) || /\b(?:return|typeof|case|of|in)$/u.test(out + char);
       }
       out += char;
@@ -141,9 +154,12 @@ function withoutComments(text) {
  */
 function specifiersOf(code) {
   const fixed = [
+    //language=RegExp
     ...code.matchAll(/\b(?:import|export)\b[^;"'`]*?\bfrom\s*(["'])([^"']*)\1/gu),
+    //language=RegExp
     ...code.matchAll(/\bimport\s*(["'])([^"']*)\1/gu),
   ].map((match) => /** @type {string} */ (match[2]));
+  //language=RegExp
   const dynamic = [...code.matchAll(/\bimport\s*\(\s*([^)]*)\)/gu)].map((match) => /** @type {string} */ (match[1]));
   return { fixed, dynamic };
 }
@@ -183,6 +199,7 @@ function importFaults(file, code) {
   // A dynamic import's argument is held as a static specifier where it is a string written whole, a template with no
   // ${ } among them; any other argument names no fixed file.
   for (const argument of dynamic) {
+    //language=RegExp
     const literal = /^\s*(["'`])([^"'`$\\]*)\1\s*$/u.exec(argument);
     if (literal === null) {
       faults.push(`${name} imports ${argument} dynamically, which is no fixed specifier`);
@@ -210,7 +227,9 @@ function allowancesOf(file) {
  */
 function packageFaults(code) {
   const { fixed, dynamic } = specifiersOf(code);
+  //language=RegExp
   const quoted = dynamic.map((argument) => /^\s*(["'`])([^"'`$\\]*)\1\s*$/u.exec(argument)?.[2] ?? argument);
+  //language=RegExp
   return [...fixed, ...quoted].filter((specifier) => !/^(?:\.{1,2}\/|node:)/u.test(specifier));
 }
 
@@ -257,8 +276,10 @@ describe("src/", () => {
 
   it("sets the exit code of the program in bin/, and never ends the process there", () => {
     const code = withoutComments(readFileSync(new URL("dashboards.js", BIN), "utf8"));
+    //language=RegExp
     assert.match(code, /\bprocess\.exitCode = outcome\.code;/u);
     // The word alone, so that process.exit is found by whatever way it is reached; exitCode is another word.
+    //language=RegExp
     assert.doesNotMatch(code, /\bexit\b/u);
   });
 
@@ -301,6 +322,7 @@ describe("src/", () => {
     ].join("\n");
     const stripped = withoutComments(code);
     assert.ok(stripped.includes('"// kept"') && stripped.includes("// kept`") && stripped.includes("/\\/\\/[/]x/u"));
+    //language=RegExp
     assert.ok(!/Date|process|fetch|gone/u.test(stripped), stripped);
   });
 });

@@ -46,6 +46,7 @@ export function readArguments(args, form) {
       },
     });
   } catch (error) {
+    // The codes of parseArgs' refusals of a line all begin so; any other error is a defect of the program.
     if (error instanceof Error && codeOf(error)?.startsWith("ERR_PARSE_ARGS_") === true) {
       return { kind: "refused", message: String(error.message.split("\n")[0]) };
     }

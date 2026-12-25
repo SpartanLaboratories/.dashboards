@@ -11,11 +11,13 @@ import { NAME } from "./bounds.js";
 const UNSHOWN =
   //language=RegExp
   /[\u0000-\u0008\u000B-\u001F\u007F-\u009F\uFEFF\u202A-\u202E\u2066-\u2069\p{Surrogate}\p{Noncharacter_Code_Point}]/u;
+// The same, for every such character of a text.
 const EACH_UNSHOWN = new RegExp(UNSHOWN.source, "gu");
 
 // The five characters HTML gives a meaning in a text or in an attribute's value.
 //language=RegExp
 const MARKUP = /[&<>"']/gu;
+// Each of the five, with the entity written for it.
 /** @type {ReadonlyMap<string, string>} */
 const ESCAPES = new Map([
   ["&", "&amp;"],

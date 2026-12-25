@@ -9,6 +9,7 @@ import { readJsonFile, replaceFile } from "./files.js";
 /** @import { Problem, Tree } from "../elements/types.js" */
 /** @import { Command, CommandResult } from "./command.js" */
 
+// The usage after the program's name, the line that states it, and what the help says after that line.
 const USAGE = "preview <document> --out <page>";
 const USAGE_LINE = `usage: dashboards ${USAGE}`;
 const ABOUT = Object.freeze([
