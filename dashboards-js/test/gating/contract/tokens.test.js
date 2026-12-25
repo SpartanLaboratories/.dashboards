@@ -1,5 +1,5 @@
 // Holds the token document, contract/tokens/tokens.json, to its schema, to the boards' colour coding (the twelve
-// system slots of claude-global/skills/dashboards/GUIDANCE.md, section 1, and the status-hue rule of that folder's
+// system slots of the dashboards skill's GUIDANCE.md, section 1, and the status-hue rule of that folder's
 // system/scripts/palette.js, ported here) and to the names board-elements/1 uses.
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";

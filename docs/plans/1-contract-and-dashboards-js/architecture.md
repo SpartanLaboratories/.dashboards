@@ -14,7 +14,7 @@ Status: systems design — implementation plans to follow.
 
 Related:
 
-- the dashboards as they are today: `claude-global/skills/dashboards/` (`SKILL.md`, `GUIDANCE.md`,
+- the dashboards as they are today: `skills/dashboards/` in a private repository, the skill's (`SKILL.md`, `GUIDANCE.md`,
   `system/RULES.md`, `plan/RULES.md`);
 - the names: `SpartanUI/docs/nomenclature/ui.md` (the elements) and `.github/policy/nomenclature/boards.md`
   (the boards);
@@ -29,7 +29,7 @@ Related:
 
 **How to read the citations.** A file is cited as `repository/path:line`. A path with no repository in front
 of it (`GUIDANCE.md`, `plan/scripts/…`, `system/…`, `templates/…`, `verify/…`) is under
-`claude-global/skills/dashboards/`; `ui.md` and `boards.md` are the two files of names above; `api.md` is
+`skills/dashboards/` in the skill's repository; `ui.md` and `boards.md` are the two files of names above; `api.md` is
 `.github/design/architecture/api.md`; "split plan", "roadmap", "web-target findings", "framework README",
 "framework design" and "framework board" before a line number are the six documents above.
 
@@ -130,7 +130,7 @@ cloned afresh at the end of that day and had not moved:
 | Repository | Commit | What it holds for this design |
 |---|---|---|
 | `SpartanLaboratories/.dashboards` | no public repository of that name on 2026-12-19 | nothing |
-| `SpartanLaboratories/claude-global` | `3dacf87` (2026-12-16) | the dashboards skill, `skills/dashboards/` |
+| the dashboards skill's repository, which is private | `3dacf87` (2026-12-16) | the dashboards skill, `skills/dashboards/` |
 | `SpartanLaboratories/.github` | `e35ab25` (2026-12-13) | Policy, Design and the boards' names |
 | `SpartanLaboratories/SpartanUI` | `721762d` (2026-11-20) | the split plan and the element vocabulary; no code |
 | `SpartanLaboratories/SpartanGraphics` | `d90f9e4` (2026-11-13) | the roadmap and its research; no code |
@@ -147,13 +147,13 @@ cloned afresh at the end of that day and had not moved:
   repository work board, the org work board) show how the work is going
   (`.github/policy/nomenclature/boards.md:11-16`, `:24-32`). The kinds that data and scripts tell apart are
   `plan-board` (an issue or a tracking board), `work-board` and `org-work-board`; a board with none of these
-  marks is a state board (`boards.md:34-38`; `claude-global/skills/dashboards/system/scripts/check-board.js:8`).
+  marks is a state board (`boards.md:34-38`; `system/scripts/check-board.js:8`).
 - **A board is a template plus data.** A board is one self-contained HTML file. Its content is a data file
   beside it, embedded verbatim, and it is never edited by hand
-  (`claude-global/skills/dashboards/GUIDANCE.md:283-287`). An issue board and the repository work board are
+  (`GUIDANCE.md:283-287`). An issue board and the repository work board are
   their template plus their data, byte for byte (`GUIDANCE.md:292-293`). A system board also carries a script
   object of its own, `MODEL`, with a function in it, and hand-written Panels
-  (`claude-global/skills/dashboards/system/RULES.md:59`, `:74`, `:88`).
+  (`system/RULES.md:59`, `:74`, `:88`).
 - **The data.** `plan.json` with `schema: "plan-board/1"` (`templates/work/plan.json:3`); the repository work
   board's `board.json` with `"work-board/1"` (`templates/work/board.json:3`); the org work board's `board.json`
   with `"org-work-board/2"` (`plan/scripts/org-board.js:45`, `plan/RULES.md:3050`; `boards.md:38` still names
@@ -197,7 +197,7 @@ cloned afresh at the end of that day and had not moved:
 - **Verification.** `verify/` holds 130 case files and their fixtures. A template is verified once and its hash
   recorded, and a board made from it is checked only where it deviates (`GUIDANCE.md:600-605`).
 - **Names.** R-126 keeps a list of names out of every committed document, board and source comment, and exempts
-  the files of `claude-global`, which name them by design (`claude-global/nomenclature/internal-names.md:4-13`).
+  the files of the skill's repository, which name them by design (its `nomenclature/internal-names.md:4-13`).
   A plain word search for a handful of those names (not the commit scan's own finder) finds them on 80 lines of
   `apply-event.js`, 43 of `lib.js`, 34 of `levelrefs.js`, 23 of `apply-state.js` and 19 of `check.js`, on five
   lines of the five templates together, and on no line of 24 of the 43 scripts.
@@ -827,7 +827,7 @@ nothing else of the organization.
 
 ## 8. Integration with existing systems
 
-### 8.1 The dashboards skill (`claude-global/skills/dashboards/`)
+### 8.1 The dashboards skill (`skills/dashboards/`)
 
 **How they meet.** In this work, on one side only: the definitions and the Workspace reader read the data files
 the skill's writers leave in a checkout (`docs/plans/board.json`, each `plan.json`, the org work board's
@@ -839,7 +839,7 @@ with nothing installed.
 
 **The seam R-126 draws.** The skill's rules and its event writers name what no other repository may commit
 (section 2.1). What moves into `.dashboards`, now or later, is what describes a board in its own terms: its
-data, what is derived from it, its elements. What describes how the work is run stays in `claude-global`.
+data, what is derived from it, its elements. What describes how the work is run stays in the skill's repository.
 
 **What a definition takes from a template.** Each kind's two definitions are ports of what its template's
 renderer reads and derives: which Tabs, Rows, Cells and Tiles a board has, and what stands in them. The
@@ -882,11 +882,11 @@ changes.
 | `plan/scripts/progress-index.js`, `plan/scripts/updating.js` | the progress notes' index; the mark of a board being updated | Stay in the skill. No application reads either in this work (F7) |
 | `plan/scripts/apply-event.js`, `fill.js`, `new.js`, `board.js`, `org-board.js`, `check.js`; `system/scripts/apply-state.js` | the writers, the generators and the data checker | Follow-up F5. Until then they stay, and the definitions read what they write |
 | `plan/scripts/levels.js` | what a board keeps of an issue's sizing, read from the machine's state | Stays in the skill |
-| `system/scripts/termrefs.js`, `namerefs.js`, `levelrefs.js`, `privaterefs.js`, `sweep.js`, `sweeplib.js` | the finders of names a board must not carry, and their sweep | Stay in the skill, with the vocabularies they read and the finding tool beside it (`claude-global/tools/finding/`). They plug into the library's checks in F6 |
+| `system/scripts/termrefs.js`, `namerefs.js`, `levelrefs.js`, `privaterefs.js`, `sweep.js`, `sweeplib.js` | the finders of names a board must not carry, and their sweep | Stay in the skill, with the vocabularies they read and the finding tool beside it (`tools/finding/`). They plug into the library's checks in F6 |
 | `verify/fixtures/work-board.json`, `work-board-live.json`, `org-work-board.json`, `tracking.plan.json`, `sub-issue.plan.json`, `live-issue.plan.json`; `plan/examples/38-handshake-empty-name/plan.json` | fixture boards' data | In scope now as ports: copied into `contract/fixtures/` as the input of both definitions of their kind (units 5 to 7), once the commit scan passes them (A6) |
 | `verify/verify-templates.js`, `slots.js`, `slots.json`, `verified.json`, `commentscan.js`, `scratch.js`, `childexit.js`, `browser-view-follow.js`, the 130 `verify/cases-*.js`, `verify/prp/`, the rest of `verify/fixtures/` | the verification of the templates and scripts | Follow-up F3: they move with what they verify, never before it |
 | `system/examples/webtools-udp/`, the rest of `plan/examples/38-handshake-empty-name/` | worked examples | Follow-up F1 and F3 |
-| `SKILL.md`, `GUIDANCE.md`, `system/RULES.md`, `plan/RULES.md` | the rules | Stay in `claude-global` for good. The Theme and the Board renderer are written to them. One rule gains a clause when the first definition lands (section 8.8) |
+| `SKILL.md`, `GUIDANCE.md`, `system/RULES.md`, `plan/RULES.md` | the rules | Stay in the skill's repository for good. The Theme and the Board renderer are written to them. One rule gains a clause when the first definition lands (section 8.8) |
 
 No Kotlin code of the organization reads a board's data (section 2.1), so nothing in Kotlin stands beside the
 library's definitions to adopt them.
@@ -1344,12 +1344,12 @@ landed, module 4 publishes nothing, and no unit changes anything in another repo
 
 | # | Follow-up | Where | What it waits for |
 |---|---|---|---|
-| F1 | The state boards on the element tree: definitions, in both languages, for the system, supersystem and repository state boards. First a system board's `MODEL`, the function in it and its hand-written Panels get a data form | the rule and the templates in `claude-global`; the definitions in `.dashboards` | that data form; units 3 and 14 |
-| F2 | The boards' data rules move into `dashboards-js`, and the skill takes the library: the scripts section 8.1 names for F2 become calls into one built file of the library, and what a script, a template and a JavaScript definition each hold today gets one source | `.dashboards` and `claude-global` | module 1's first release, unit 10 |
-| F3 | The HTML boards as a module of this repository: the templates, the embedders, the template checks, the browser checker and the verification suite, each file reworded for R-126 as it moves | `.dashboards`, with what is left at the old paths in `claude-global` | F2 |
+| F1 | The state boards on the element tree: definitions, in both languages, for the system, supersystem and repository state boards. First a system board's `MODEL`, the function in it and its hand-written Panels get a data form | the rule and the templates in the skill's repository; the definitions in `.dashboards` | that data form; units 3 and 14 |
+| F2 | The boards' data rules move into `dashboards-js`, and the skill takes the library: the scripts section 8.1 names for F2 become calls into one built file of the library, and what a script, a template and a JavaScript definition each hold today gets one source | `.dashboards` and the skill's repository | module 1's first release, unit 10 |
+| F3 | The HTML boards as a module of this repository: the templates, the embedders, the template checks, the browser checker and the verification suite, each file reworded for R-126 as it moves | `.dashboards`, with what is left at the old paths in the skill's repository | F2 |
 | F4 | The templates draw from the element tree: an HTML renderer of trees replaces each template's own renderer, display by display, so that an HTML board is made by the JavaScript definition every other renderer's tree is held equal to | `.dashboards` | F3 |
-| F5 | The writers and generators: what is the board's own (an event's effect on its data) moves into the JavaScript library, and what handles a request stays in the skill | `.dashboards` and `claude-global` | F3 |
-| F6 | The finders plug into the library's checks from outside it | `claude-global` | F2 |
+| F5 | The writers and generators: what is the board's own (an event's effect on its data) moves into the JavaScript library, and what handles a request stays in the skill | `.dashboards` and the skill's repository | F3 |
+| F6 | The finders plug into the library's checks from outside it | the skill's repository | F2 |
 | F7 | In the applications: sound, the progress notes, and the Source Tab's plan forms as elements | `.dashboards` | units 25 and 26 |
 | F9 | Kotlin code that writes a board's data, and with it the definitions' models of the data as a surface of the library | `.dashboards` | a consumer that needs one |
 | F10 | A library that draws boards with SpartanUI, for another application or device family; and SpartanUI's own layout containers in place of the application's Layout, if SpartanUI gains them | `.dashboards`; `SpartanUI` | unit 31 |
@@ -1446,7 +1446,7 @@ landed, module 4 publishes nothing, and no unit changes anything in another repo
   - `.github`: the names of section 8.8 in `boards.md`; R-133's clause on convention plugins, revised before
     unit 11 lands; and the CHANGELOG rule's words for a module that is released and not published, before
     unit 10 lands.
-  - `claude-global`: the org work board's list of repositories at the repository's creation; the clause in
+  - The skill's repository: the org work board's list of repositories at the repository's creation; the clause in
     `GUIDANCE.md` §11 with the first definition; the release process for a module released as files; and every
     follow-up from F1 to F6.
   - `SpartanUI`: new stages of its plan, for the Line and for each specific element the four boards use, up to

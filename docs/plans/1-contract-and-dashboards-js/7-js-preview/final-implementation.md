@@ -11,7 +11,7 @@ build departs from the plan and why. What the unit leaves behind is in [`consequ
 - **The design:** the unit is the Preview system and the first command of the Tooling system of
   [§6.2](../architecture.md#62-module-1-dashboards-js), which takes a dated note: the Preview reads no file and no clock
   either, and the Tooling calls the validation of Elements itself. One row of
-  [§8.1](../architecture.md#81-the-dashboards-skill-claude-globalskillsdashboards) takes another: the skill's option
+  [§8.1](../architecture.md#81-the-dashboards-skill-skillsdashboards) takes another: the skill's option
   parser is not ported.
 - **Host of the measurements:** Windows 11, Node 24.19.0. Nothing was run on Node 22.12.0 or on Linux: those runs are
   continuous integration's.

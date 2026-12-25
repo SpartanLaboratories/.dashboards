@@ -197,8 +197,8 @@ findings files stand as written: this section says where a claim failed and what
 1.3.0 refuses that schema.
 
 **Claims about this repository and the organization's.** They were checked against the tree at `0b137e8` and against
-`SpartanUI` at `721762d`, `.github` at `e35ab25` and `claude-global` at `3dacf87`, each up to date with its remote on
-2026-12-20. They hold: `ui.md`'s 38 terms, each one CamelCase word, with "type word" for the last word of a compound
+`SpartanUI` at `721762d`, `.github` at `e35ab25` and the dashboards skill's repository at `3dacf87`, each up to date with its remote
+on 2026-12-20. They hold: `ui.md`'s 38 terms, each one CamelCase word, with "type word" for the last word of a compound
 name; the compiler options of `dashboards-js/tsconfig.json`, `exactOptionalPropertyTypes` among them; the gating tests'
 reading of their files with `readFileSync` and `JSON.parse`; `CONTRIBUTING.md`'s rules on what a test imports and on
 moving a pin; the boards' data naming its schema (`"schema": "plan-board/1"`, `"schema": "work-board/1"`) and its kind
