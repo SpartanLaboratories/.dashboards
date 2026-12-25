@@ -143,9 +143,9 @@ later unit is pinned to the architecture's slice. The values fixed at each seam 
 
 | Follow-up | Where it lands | What it brings |
 |---|---|---|
-| Both runs of continuous integration on the change's pull request: every test set at Node 22.12.0, the command on Linux and on Windows, and the Windows run's type check | The change's pull request, before it merges | The package shown on its floor and the command on both systems ([`plan.md`, Assumptions](plan.md#assumptions), A4) |
+| **Closed** ([pull request 46](https://github.com/SpartanLaboratories/.dashboards/pull/46); section 8). Both runs of continuous integration on the change's pull request: every test set at Node 22.12.0, the command on Linux and on Windows, and the Windows run's type check | The change's pull request, before it merges | The package shown on its floor and the command on both systems ([`plan.md`, Assumptions](plan.md#assumptions), A4) |
 | The repository's state boards, which show `dashboards-js` with two systems and no command | The landing, which refreshes them | The state boards show the Preview system and the first command of the Tooling system |
-| The first expected document read through in the preview | [#8][i8] | A document seen before it is committed |
+| **Closed** ([issue 8][i8]): the three expected documents, read through in the preview. The first expected document read through in the preview | [#8][i8] | A document seen before it is committed |
 | The `elements` command beside `preview`, and the one built file with the page's script unchanged | [#12][i12] | A data file's document written, and the tool as one file |
 | The preview checked in Firefox and in Safari, where neither is at hand when this lands | The first change to the preview on a machine that has them; the first release, [#13][i13], at the latest | The page shown in the two browsers it was not run in ([`plan.md`, Assumptions](plan.md#assumptions), A1) |
 | Three parts of the check by hand, not seen in Edge or Chrome: a reload that keeps the checkbox ticked, the print preview's own window, the page having been printed to PDF, and a contrast theme of the system itself, forced colours having been seen by the browsers' own switch ([`final-implementation.md`, The browser checks](final-implementation.md#the-browser-checks)) | The next check of the preview by hand | Steps 4, 5 and 6 of the check seen whole |
@@ -172,6 +172,15 @@ limits the plan accepts, among them a connector that runs over a box and a write
 No assumption of [`plan.md`](plan.md#assumptions) has failed. A1 and A4 are still to be shown (section 6), and A3's
 built file is [#12][i12]'s.
 
+> **Settled 2026-12-25 ([pull request 46](https://github.com/SpartanLaboratories/.dashboards/pull/46)):** A4 held. On
+> the pull request ([run 51820853505](https://github.com/SpartanLaboratories/.dashboards/actions/runs/51820853505)) and
+> again on `main` after it merged as `796226e` ([run
+> 51821007540](https://github.com/SpartanLaboratories/.dashboards/actions/runs/51821007540)), `dashboards-js (Linux)`
+> and `dashboards-js (Windows)` both passed at Node 22.12.0: each installed nine packages from the lock file and ran 520
+> tests, 518 passing and two skipped on Linux, 519 passing and one skipped on Windows, and the Windows run's type check
+> passed. What this section says of A4, in the paragraph above and in its bullet below, and that the follow-ups are all
+> open, is no longer current: section 6 marks what is closed.
+
 - **A1, Firefox and Safari lay the page out as Chrome and Edge do: to be shown.** Neither was run (section 7). Edge 159
   and Chrome 159 gave the same outcome at every step of the check
   ([`final-implementation.md`, The browser checks](final-implementation.md#the-browser-checks)).
@@ -181,8 +190,9 @@ built file is [#12][i12]'s.
 - **A3, `Function.prototype.toString` gives the script's source text: held** in Node 24.19.0, by
   `test/gating/preview/page-script.test.js`, which compares it with the module's. That the one built file keeps the
   text is [#12][i12]'s to show (section 4).
-- **A4, Node 22.12.0 runs everything used: to be shown** by both runs of continuous integration on the change's pull
-  request (section 6). The runs so far are on Node 24.19.0.
+- **Closed** ([pull request 46](https://github.com/SpartanLaboratories/.dashboards/pull/46); the note above). **A4, Node
+  22.12.0 runs everything used: to be shown** by both runs of continuous integration on the change's pull request
+  (section 6). The runs so far are on Node 24.19.0.
 - **A5, a document reaches the preview as `JSON.parse` or the constructors make it: held** by the command, the one
   caller of `previewPage`, which only parses. Another caller has [#41][i41] to mind.
 - **A6, the page is opened from disk or from a server with no stricter policy of its own: held** from disk, in both

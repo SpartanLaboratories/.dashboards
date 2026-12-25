@@ -3,11 +3,11 @@ window.dashboardLive&&window.dashboardLive("board",
 {
   "schema": "work-board/1",
   "repo": "SpartanLaboratories/.dashboards",
-  "generated": "2026-12-25T17:13:56Z",
+  "generated": "2026-12-25T18:49:53Z",
   "asOf": "2026-12-25",
   "tree": {
-    "ref": "feat/issue-7-js-preview",
-    "sha": "7aa0eee"
+    "ref": "feat/issue-8-js-work-board",
+    "sha": "ac64cde"
   },
   "links": {
     "repoBoard": "../dashboards/index.html"
@@ -68,9 +68,9 @@ window.dashboardLive&&window.dashboardLive("board",
       "branch": null,
       "system": null,
       "step": "implementation",
-      "detail": "3 of 10 units landed; #7 in progress; #8 up next.",
+      "detail": "4 of 10 units landed; #8 in progress; #9 up next.",
       "since": "2026-12-20T01:34:57Z",
-      "updated": "2026-12-24T00:23:11Z",
+      "updated": "2026-12-25T18:49:35Z",
       "qa": [],
       "qaMax": 3,
       "status": "building",
@@ -78,13 +78,13 @@ window.dashboardLive&&window.dashboardLive("board",
       "landed": null,
       "reconciliation": {
         "state": "partial",
-        "landed": 3,
+        "landed": 4,
         "total": 10
       },
       "active": false,
       "chain": {
         "total": 10,
-        "landed": 3,
+        "landed": 4,
         "dropped": 0,
         "deferred": 0,
         "left": 0,
@@ -92,15 +92,19 @@ window.dashboardLive&&window.dashboardLive("board",
         "done": false,
         "current": [
           {
-            "issue": 7,
-            "slug": "js-preview",
-            "step": "document"
+            "issue": 8,
+            "slug": "js-work-board",
+            "step": "interview"
           }
         ],
         "next": {
-          "issue": 8,
-          "slug": "js-work-board",
-          "blockedBy": []
+          "issue": 9,
+          "slug": "js-org-work-board",
+          "blockedBy": [
+            {
+              "issue": 8
+            }
+          ]
         },
         "units": [
           {
@@ -125,13 +129,13 @@ window.dashboardLive&&window.dashboardLive("board",
             "n": 4,
             "issue": 7,
             "name": "The plain HTML preview",
-            "state": "current"
+            "state": "done"
           },
           {
             "n": 5,
             "issue": 8,
             "name": "The repository work board's JavaScript definition",
-            "state": "todo"
+            "state": "current"
           },
           {
             "n": 6,
@@ -755,7 +759,9 @@ window.dashboardLive&&window.dashboardLive("board",
         },
         {
           "issue": 7,
-          "state": "OPEN",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-25T17:20:33Z",
           "hold": "enables"
         }
       ],
@@ -1043,7 +1049,8 @@ window.dashboardLive&&window.dashboardLive("board",
     {
       "issue": 7,
       "title": "The plain HTML preview",
-      "state": "OPEN",
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
       "created": "2026-12-20",
       "parent": 1,
       "waitsOn": [
@@ -1060,17 +1067,17 @@ window.dashboardLive&&window.dashboardLive("board",
         {
           "issue": 13,
           "state": "OPEN",
-          "hold": "blocks"
+          "hold": "enables"
         }
       ],
       "board": "1-contract-and-dashboards-js/7-js-preview/dashboard.html",
       "folder": "1-contract-and-dashboards-js/7-js-preview/",
-      "branch": "feat/issue-7-js-preview",
+      "branch": null,
       "system": "dashboards-js",
-      "step": "document",
-      "detail": "Document: 5 of 6 stages done; Document commit current.",
-      "since": "2026-12-25T16:40:10Z",
-      "updated": "2026-12-25T17:13:45Z",
+      "step": "landed",
+      "detail": "Landed in PR #46.",
+      "since": "2026-12-25T17:24:50Z",
+      "updated": "2026-12-25T17:24:50Z",
       "qa": [
         {
           "pass": 1,
@@ -1171,15 +1178,20 @@ window.dashboardLive&&window.dashboardLive("board",
         }
       ],
       "qaMax": 3,
-      "status": "building",
+      "status": "landed",
       "fixOf": null,
-      "landed": null,
+      "landed": {
+        "pr": 46,
+        "merge": "796226ece61977ac61f6c3957d8bdf084e619cf6",
+        "version": null,
+        "date": "2026-12-25"
+      },
       "reconciliation": {
-        "state": "partial",
+        "state": "as-built",
         "landed": null,
         "total": null
       },
-      "active": true,
+      "active": false,
       "systemName": "dashboards-js",
       "run": {
         "visits": [
@@ -1358,13 +1370,40 @@ window.dashboardLive&&window.dashboardLive("board",
             "step": "document",
             "label": "Document · visit 1",
             "family": "landing",
-            "shade": 50,
+            "shade": 0,
             "from": "2026-12-25T09:07:50Z",
             "to": "2026-12-25T09:27:13Z",
             "ms": 1163000
+          },
+          {
+            "step": "document",
+            "label": "Document · visit 2",
+            "family": "landing",
+            "shade": 0,
+            "from": "2026-12-25T16:40:10Z",
+            "to": "2026-12-25T17:18:36Z",
+            "ms": 2306000
+          },
+          {
+            "step": "landing",
+            "label": "Landing",
+            "family": "landing",
+            "shade": 50,
+            "from": "2026-12-25T17:18:36Z",
+            "to": "2026-12-25T17:19:20Z",
+            "ms": 44000
+          },
+          {
+            "step": "merge",
+            "label": "Merge",
+            "family": "landing",
+            "shade": 100,
+            "from": "2026-12-25T17:19:20Z",
+            "to": "2026-12-25T17:20:32Z",
+            "ms": 72000
           }
         ],
-        "activeMs": 71226000,
+        "activeMs": 73648000,
         "untimed": 1,
         "rows": 8,
         "asBuilt": {
@@ -1434,7 +1473,7 @@ window.dashboardLive&&window.dashboardLive("board",
           }
         ],
         "sized": "2026-12-24T00:23:11Z",
-        "merged": null
+        "merged": "2026-12-25T17:20:32Z"
       },
       "group": "1",
       "order": 4
@@ -1482,22 +1521,32 @@ window.dashboardLive&&window.dashboardLive("board",
           "hold": "blocks"
         }
       ],
-      "board": null,
-      "folder": null,
+      "board": "1-contract-and-dashboards-js/8-js-work-board/dashboard.html",
+      "folder": "1-contract-and-dashboards-js/8-js-work-board/",
       "branch": null,
       "system": "dashboards-js",
-      "step": null,
-      "detail": "Filed as #8; its run has not started.",
+      "step": "interview",
+      "detail": "Sized; the interview starts.",
+      "since": "2026-12-25T18:49:35Z",
+      "updated": "2026-12-25T18:49:35Z",
       "qa": [],
-      "qaMax": null,
-      "status": "next",
+      "qaMax": 3,
+      "status": "planning",
+      "fixOf": null,
       "landed": null,
       "reconciliation": null,
-      "active": false,
-      "next": true,
-      "blockedBy": [],
+      "active": true,
       "systemName": "dashboards-js",
-      "run": null,
+      "run": {
+        "visits": [],
+        "activeMs": null,
+        "untimed": 1,
+        "rows": 0,
+        "asBuilt": {},
+        "qa": [],
+        "sized": "2026-12-25T18:49:35Z",
+        "merged": null
+      },
       "group": "1",
       "order": 5
     },
@@ -1535,10 +1584,16 @@ window.dashboardLive&&window.dashboardLive("board",
       "detail": "Filed as #9; its run has not started.",
       "qa": [],
       "qaMax": null,
-      "status": "not-started",
+      "status": "next",
       "landed": null,
       "reconciliation": null,
       "active": false,
+      "next": true,
+      "blockedBy": [
+        {
+          "issue": 8
+        }
+      ],
       "systemName": "dashboards-js",
       "run": null,
       "group": "1",
@@ -1712,8 +1767,10 @@ window.dashboardLive&&window.dashboardLive("board",
         },
         {
           "issue": 7,
-          "state": "OPEN",
-          "build": "blocking",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-25T17:20:33Z",
+          "build": "clear",
           "locality": "local-repository"
         },
         {
@@ -1772,7 +1829,8 @@ window.dashboardLive&&window.dashboardLive("board",
         {
           "issue": 7,
           "title": "The plain HTML preview",
-          "state": "OPEN"
+          "state": "CLOSED",
+          "stateReason": "COMPLETED"
         },
         {
           "issue": 8,
