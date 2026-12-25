@@ -9,10 +9,11 @@ is what every module is held to.
 
 ## Status
 
-Nothing is released. `dashboards-js` is at `0.1.0-SNAPSHOT` and holds the Elements and Board kinds systems and no kind
-of board: its test sets, its type check and its continuous integration exist. The contract's schemas, token sets and the
-documents every module is tested against are in [`contract/`](contract/README.md), with the tests that hold them.
-Modules 2 to 4 are planned, and each waits for something:
+Nothing is released. `dashboards-js` is at `0.1.0-SNAPSHOT` and holds the Elements, Board kinds and Preview systems, the
+`preview` command and no kind of board: its test sets, its type check and its continuous integration exist. The
+contract's schemas, token sets and the documents every module is tested against are in
+[`contract/`](contract/README.md), with the tests that hold them. Modules 2 to 4 are planned, and each waits for
+something:
 
 - module 1 waits for nothing outside the repository;
 - modules 2 and 3 wait for the organization's build framework,
@@ -23,7 +24,7 @@ Modules 2 to 4 are planned, and each waits for something:
 
 | Module | Folders | What it is | State |
 |---|---|---|---|
-| 1 | `dashboards-js/` | a JavaScript module that holds the abstractions of dashboards: what a dashboard is, apart from any one way of drawing it | Elements and Board kinds built; no kind of board registered |
+| 1 | `dashboards-js/` | a JavaScript module that holds the abstractions of dashboards: what a dashboard is, apart from any one way of drawing it | Elements, Board kinds and Preview built; no kind of board registered |
 | 2 | `dashboards-core/`, `dashboards-desktop/` | a Kotlin library that holds the same abstractions for Kotlin code, and everything the Kotlin applications share that draws nothing | planned |
 | 3 | `app-compose/`, `app-compose-desktop/`, `app-compose-web/`, `app-compose-server/` | a rewrite from the ground up, in Kotlin with Compose Multiplatform, for the web and the desktop | planned |
 | 4 | `app-spartan-desktop/` | a desktop application that displays the dashboards locally, drawn with SpartanUI | planned |
@@ -32,17 +33,17 @@ Only `dashboards-js/` exists. The other folders are named as the design plans th
 
 ## What `dashboards-js` holds
 
-`dashboards-js` holds the Elements and Board kinds systems, under one entry point, `@spartanlaboratories/dashboards`
-(`src/index.js`); no other path of the package can be imported. It exports one constructor for each of the 31 kinds of
-element, the 7 marks, the 7 actions and the 4 placements, and `boardElements` for the top level of a `board-elements/1`
-document, each returning a frozen plain value in the form a writer of the contract writes; `validate`, which reads a
-`board-elements/1` document as a reader of the contract reads it; and the registry of board kinds, an immutable value
-shipped as `boardKinds` with no kind, with `addBoardKind`, `boardKindById`, `boardKindOfDocument` and the builders
-`success`, `failure` and `ruleProblem` for a kind's code. It also exports, as JSDoc types, the forms a consumer names:
-`Tree`, `BoardElement` and one type for each kind of element, mark, action and placement, the named values such as
-`Tone`, the forms of a part such as `Part`, `Problem` with `SchemaProblem` and `RuleProblem`, and `BoardKindId`,
-`BoardKind`, `BoardKinds` and `Outcome`. Everything it exports is pure. From `dashboards-js/`, this module runs as
-written:
+`dashboards-js` holds the Elements, Board kinds and Preview systems. Elements and Board kinds stand under one entry
+point, `@spartanlaboratories/dashboards` (`src/index.js`); no other path of the package can be imported, and the preview
+is reached by its command alone. The entry point exports one constructor for each of the 31 kinds of element, the 7
+marks, the 7 actions and the 4 placements, and `boardElements` for the top level of a `board-elements/1` document, each
+returning a frozen plain value in the form a writer of the contract writes; `validate`, which reads a `board-elements/1`
+document as a reader of the contract reads it; and the registry of board kinds, an immutable value shipped as
+`boardKinds` with no kind, with `addBoardKind`, `boardKindById`, `boardKindOfDocument` and the builders `success`,
+`failure` and `ruleProblem` for a kind's code. It also exports, as JSDoc types, the forms a consumer names: `Tree`,
+`BoardElement` and one type for each kind of element, mark, action and placement, the named values such as `Tone`, the
+forms of a part such as `Part`, `Problem` with `SchemaProblem` and `RuleProblem`, and `BoardKindId`, `BoardKind`,
+`BoardKinds` and `Outcome`. Everything it exports is pure. From `dashboards-js/`, this module runs as written:
 
 ```js
 import {
@@ -93,6 +94,24 @@ is not of a kind's form, an id the registry already holds or a schema name anoth
 and `boardKindOfDocument` answer `undefined` where they find no kind.
 
 The package is private, at `0.1.0-SNAPSHOT`, and not yet released; the contract it writes is Experimental.
+
+## Looking at a document
+
+The preview draws any valid `board-elements/1` document as one HTML file to look at. From `dashboards-js/`, with Node
+alone:
+
+```sh
+node bin/dashboards.js preview ../contract/fixtures/board-elements/valid/containers.json --out <page>
+```
+
+The file holds everything the document holds at once, each element drawn by its kind alone, in its tone's colour, light
+or dark. It is not how the boards look, and no control of a board works in it: only its links do, and the checkbox at
+its head, which shows the kind, key, tone, state and subject of every element. It needs nothing else and fetches
+nothing.
+
+`--out` names a new file, or one this command wrote before, which it replaces; any other file is left as it is. The
+command exits with 0 when the file is written, 1 for a file (a document that cannot be read or has problems, or a file
+that cannot be written) and 2 for a command line it does not take. The command line is Experimental.
 
 ## Building and testing `dashboards-js`
 

@@ -1,0 +1,962 @@
+{
+  "schema": "state-board/2",
+  "kind": "system",
+  "slug": "dashboards-js-tooling",
+  "header": {
+    "trail": "[.dashboards](at:docs/dashboards) › dashboards-js › dashboards-js-tooling",
+    "name": "dashboards-js-tooling",
+    "function": "Runs the systems of dashboards-js from the command line: `node dashboards-js/bin/dashboards.js <command>`. One command is built, `preview <document> --out <page>`, which reads a `board-elements/1` document, validates it and writes the page the Preview draws of it, to a new file or over a page of its own alone. An option it does not know is refused. The `elements` command and the one built file that carries all of module 1 are planned. It is part of the private package dashboards-js; nothing is released yet.",
+    "chips": [
+      {"from": "version"},
+      {"id": "platform", "label": "platform", "value": "**JavaScript · Node 22.12.0 or later**"},
+      {"id": "part", "label": "part of", "value": "**dashboards-js**"},
+      {"id": "visibility", "label": "visibility", "value": "**? not set**"},
+      {"from": "asis"},
+      {"from": "written"},
+      {"from": "model"}
+    ]
+  },
+  "figures": [
+    {"id": "source", "label": "Source", "value": "7 files", "note": "392 lines · src/cli/ and bin/"},
+    {"id": "commands", "label": "Commands", "value": "1 of 2", "note": "preview built · elements planned"},
+    {"id": "exit-codes", "label": "Exit codes", "value": "3", "note": "0 done · 1 a file · 2 the command line"},
+    {"id": "threads", "label": "Threads", "value": "0 of its own", "note": "one process a run, all of it synchronous"},
+    {"id": "tests", "label": "Tests", "value": "12 files", "note": "44 cases across 5 test sets"},
+    {"id": "open-issues", "label": "Open issues", "value": "3", "note": "none a bug"}
+  ],
+  "sides": {"server": "the command line", "client": "the commands", "wire": "the files", "consumer": "a person at a terminal", "external": "another system"},
+  "tabs": [
+    {
+      "id": "structure",
+      "label": "Structure",
+      "title": "Component map",
+      "lede": "Nesting is ownership. Click a box for its role, files and threads, and its place in the C4 model.",
+      "alt": "Component map of dashboards-js-tooling",
+      "map": {
+        "h": 390,
+        "lanes": [
+          {"id": "command-line", "text": "THE COMMAND LINE", "at": {"x": 40, "y": 44}, "align": "start"},
+          {"id": "commands", "text": "THE COMMANDS", "at": {"x": 520, "y": 44}, "align": "start"},
+          {"id": "files", "text": "THE FILES", "at": {"x": 520, "y": 232}, "align": "start"}
+        ],
+        "notes": [
+          {
+            "id": "systems-it-runs",
+            "at": {"x": 40, "y": 350},
+            "lines": ["The validation of a document is Elements', and its page and the words made safe for a terminal are the Preview's."]
+          }
+        ],
+        "nodes": [
+          {
+            "id": "bin",
+            "side": "server",
+            "vis": "pub",
+            "x": 40,
+            "y": 56,
+            "w": 440,
+            "h": 62,
+            "t": "bin/dashboards.js",
+            "s": ["the program: runs the line, writes out what it returns", "and sets the exit code; it never ends the process itself"],
+            "d": {
+              "role": "The program a person starts. It hands the words after its name to run, writes the two outputs and sets the exit code. It does not end the process itself, so that what it writes reaches a pipe whole.",
+              "vis": "internal",
+              "files": ["../bin/dashboards.js"],
+              "threads": ["the program's main thread"]
+            }
+          },
+          {
+            "id": "run",
+            "side": "server",
+            "vis": "int",
+            "x": 40,
+            "y": 128,
+            "w": 440,
+            "h": 62,
+            "t": "run · COMMANDS",
+            "s": ["the command its first word names, given the rest;", "--help and -h print the program's usage"],
+            "d": {
+              "role": "Holds every command of the program and chooses one by its name. A line with no command, or one it does not know, ends with 2 and the usage.",
+              "vis": "internal",
+              "files": ["cli/run.js"],
+              "threads": ["the program's main thread"]
+            }
+          },
+          {
+            "id": "args",
+            "side": "server",
+            "vis": "int",
+            "x": 40,
+            "y": 200,
+            "w": 215,
+            "h": 62,
+            "t": "readArguments",
+            "s": ["strict, by Node's own parseArgs;", "an unknown option is refused"],
+            "d": {
+              "role": "Reads a command's part of the line. An option the command does not name, one with no value, one given twice, and an argument too few or too many are each refused, in words, before the command does anything.",
+              "vis": "internal",
+              "files": ["cli/arguments.js"],
+              "threads": ["the program's main thread"]
+            }
+          },
+          {
+            "id": "ends",
+            "side": "server",
+            "vis": "int",
+            "x": 265,
+            "y": 200,
+            "w": 215,
+            "h": 62,
+            "t": "CommandResult",
+            "s": ["done 0, fileRefused 1,", "lineRefused 2, each with words"],
+            "d": {
+              "role": "The three ways a command ends: an exit code and the texts of its two outputs, a line each, through plainText, so that no string of a file reaches a terminal as a control character. A command prints nothing itself.",
+              "vis": "internal",
+              "files": ["cli/command.js"],
+              "threads": ["the program's main thread"]
+            }
+          },
+          {
+            "id": "codes",
+            "side": "server",
+            "vis": "int",
+            "x": 40,
+            "y": 272,
+            "w": 440,
+            "h": 48,
+            "t": "codeOf",
+            "s": "tells a file's or a line's fault from a defect of the program",
+            "d": {
+              "role": "The code of a system error or of one of Node's own. An error without one is a defect of the program, and is thrown.",
+              "vis": "internal",
+              "files": ["cli/errors.js"],
+              "threads": ["the program's main thread"]
+            }
+          },
+          {
+            "id": "preview",
+            "side": "client",
+            "vis": "pub",
+            "x": 520,
+            "y": 56,
+            "w": 440,
+            "h": 74,
+            "t": "preview <document> --out <page>",
+            "s": ["reads the document, validates it and writes its page;", "writes nothing for a document with problems"],
+            "d": {
+              "role": "The one command built. It prints a line for each problem of a document that has any, and writes its page only to a new file or over one this command wrote.",
+              "vis": "internal",
+              "files": ["cli/preview.js"],
+              "threads": ["the program's main thread"]
+            }
+          },
+          {
+            "id": "elements",
+            "side": "client",
+            "vis": "int",
+            "x": 520,
+            "y": 140,
+            "w": 215,
+            "h": 62,
+            "kind": "planned",
+            "t": "elements",
+            "s": ["one board's data", "into its elements document"],
+            "d": {
+              "role": "Planned: turns one board's data into its board-elements/1 document. It waits for the first kind of board.",
+              "vis": "planned",
+              "files": [],
+              "threads": []
+            }
+          },
+          {
+            "id": "built",
+            "side": "client",
+            "vis": "int",
+            "x": 745,
+            "y": 140,
+            "w": 215,
+            "h": 62,
+            "kind": "planned",
+            "t": "the one built file",
+            "s": ["all of module 1 in one file", "to run or to require"],
+            "d": {"role": "Planned: one file that carries the package, the text of the page's script unchanged.", "vis": "planned", "files": [], "threads": []}
+          },
+          {
+            "id": "read",
+            "side": "wire",
+            "vis": "int",
+            "x": 520,
+            "y": 244,
+            "w": 215,
+            "h": 62,
+            "t": "readJsonFile",
+            "s": ["strict UTF-8 and JSON, or why", "not, in words that name the file"],
+            "d": {
+              "role": "Reads a file as JSON. A byte that is no UTF-8 refuses the file and is never replaced; a byte order mark at its start is passed over.",
+              "vis": "internal",
+              "files": ["cli/files.js"],
+              "threads": ["the program's main thread"]
+            }
+          },
+          {
+            "id": "replace",
+            "side": "wire",
+            "vis": "int",
+            "x": 745,
+            "y": 244,
+            "w": 215,
+            "h": 62,
+            "t": "replaceFile",
+            "s": ["a new file, or over one that", "begins as the command's own"],
+            "d": {
+              "role": "Writes a text to a new file, or over one that begins with a given start, which it replaces whole. Any other file there is left byte for byte. The file that is checked is the one that is written, through one handle; on Windows a name that stands for a stream inside a file is refused.",
+              "vis": "internal",
+              "files": ["cli/files.js"],
+              "threads": ["the program's main thread"]
+            }
+          }
+        ]
+      },
+      "legend": [
+        {"id": "public-line", "mark": {"side": "server", "visibility": "public"}, "text": "public · the command line"},
+        {"id": "internal-line", "mark": {"side": "server", "visibility": "internal"}, "text": "internal · the command line"},
+        {"id": "public-command", "mark": {"side": "client", "visibility": "public"}, "text": "public · a command"},
+        {"id": "files", "mark": {"side": "wire", "visibility": "internal"}, "text": "internal · the files"},
+        {"id": "planned", "mark": {"state": "planned"}, "text": "planned, not built"}
+      ]
+    },
+    {
+      "id": "c4",
+      "label": "C4 model",
+      "lede": "Nothing here is drawn by hand. Step down the ladder to zoom in; hover an element to see what it touches.",
+      "elements": {
+        "bin": "repo.tooling.program",
+        "run": "repo.tooling.runner",
+        "args": "repo.tooling.arguments",
+        "ends": "repo.tooling.results",
+        "codes": "repo.tooling.results",
+        "preview": "repo.tooling.previewcmd",
+        "elements": "repo.tooling.elementscmd",
+        "built": "repo.tooling.builtfile",
+        "read": "repo.tooling.files",
+        "replace": "repo.tooling.files"
+      }
+    },
+    {
+      "id": "threads",
+      "label": "Threads",
+      "title": "Thread inventory",
+      "lede": "One process a run, and no thread of its own. Click the row for what runs there.",
+      "groups": [
+        {"id": "a-run", "title": "A run of the program", "threads": ["the program's main thread"]},
+        {
+          "id": "threads-of-its-own",
+          "title": "Threads of its own",
+          "body": [{"id": "none", "kind": "text", "text": "None: no worker, no timer, no promise, and no process it starts."}]
+        }
+      ],
+      "threads": [
+        {
+          "name": "the program's main thread",
+          "side": "server",
+          "kind": "the process's",
+          "daemon": false,
+          "created": "by Node, when a person or a script starts bin/dashboards.js",
+          "runs": "the whole of a run: the line read, the file read, the validation, the drawing, the page written, the words printed.",
+          "sends": ["standard output and standard error, once the command has returned"],
+          "note": "Every read and write blocks until it is done. The process ends by itself once its output has gone, with the exit code set.",
+          "start": {"kind": "eager", "word": "the process's"},
+          "short": "the whole of a run, its reads and writes among them, one after another"
+        }
+      ],
+      "after": [
+        {
+          "id": "what-runs-there",
+          "title": "What runs there",
+          "lede": "One thing after another, the files included.",
+          "body": [
+            {
+              "id": "table",
+              "kind": "table",
+              "use": "matrix",
+              "columns": [{"id": "work", "text": "Work"}, {"id": "program-s-thread", "text": "The program's main thread"}],
+              "rows": [
+                {"id": "run-readarguments-the-command-chosen-its", "cells": ["`run`, `readArguments`: the command chosen, its line read", "{dot}"]},
+                {
+                  "id": "readjsonfile-replacefile-the-document-read-the",
+                  "cells": ["`readJsonFile`, `replaceFile`: the document read, the page written", "{dot}"]
+                },
+                {"id": "elements-validate-and-the-preview-s", "cells": ["Elements' `validate` and the Preview's `previewPage`", "{dot}"]}
+              ],
+              "wide": true
+            }
+          ]
+        }
+      ],
+      "legend": [
+        {"id": "line", "mark": {"thread": "server"}, "text": "the command line"},
+        {"id": "starts", "mark": {"start": "eager", "word": "the process's"}, "text": "starts with the process"},
+        {"id": "does-work", "mark": {"shape": "dot"}, "text": "does the work (table below)"}
+      ]
+    },
+    {
+      "id": "datagrams",
+      "label": "Decision path",
+      "title": "Is the line taken, and is the page written?",
+      "lede": "Pick a command line, or a document and a page to write it to; the path ends at the exit code.",
+      "alt": "Decision path",
+      "flows": [
+        {
+          "id": "line",
+          "label": "the command line",
+          "kicker": "A COMMAND LINE",
+          "runsOn": "the program's main thread",
+          "foot": "run, then readArguments, before a command does anything",
+          "controls": [
+            {
+              "id": "line",
+              "label": "Line",
+              "def": "ok",
+              "options": [
+                ["ok", "preview, a document, --out"],
+                ["none", "nothing"],
+                ["help", "--help"],
+                ["chelp", "preview --help"],
+                ["cmd", "an unknown command"],
+                ["opt", "an unknown option"],
+                ["out", "no --out"],
+                ["twice", "--out twice"],
+                ["two", "two documents"]
+              ]
+            }
+          ],
+          "names": {
+            "ok": "a whole line",
+            "none": "no command",
+            "help": "the program's help",
+            "chelp": "a command's help",
+            "cmd": "an unknown command",
+            "opt": "an unknown option",
+            "out": "no --out",
+            "twice": "--out given twice",
+            "two": "two documents"
+          },
+          "nodes": {
+            "IN": {"c": 0, "r": 0, "k": "p", "t": ["the words after", "the program"]},
+            "HELP": {"c": 1, "r": 0, "k": "d", "t": ["does it ask", "for help?"]},
+            "CMD": {"c": 2, "r": 0, "k": "d", "t": ["a command", "it knows?"]},
+            "ARGS": {"c": 3, "r": 0, "k": "d", "t": ["does the command", "take the rest?"]},
+            "RUN": {"c": 4, "r": 0, "k": "t", "lvl": "RUN", "status": "good", "t": ["the command", "runs"]},
+            "USAGE": {"c": 3, "r": 2, "k": "t", "lvl": "EXIT 0", "status": "good", "t": ["the usage, on", "standard output"]},
+            "NO": {"c": 4, "r": 1, "k": "t", "lvl": "EXIT 2", "status": "critical", "t": ["why and usage, on", "standard error"]}
+          },
+          "edges": [
+            ["IN", "HELP"],
+            ["HELP", "CMD", "no"],
+            ["CMD", "ARGS", "yes"],
+            ["ARGS", "RUN", "yes"],
+            ["HELP", "USAGE", "yes"],
+            ["CMD", "NO", "no"],
+            ["ARGS", "NO", "no"],
+            ["ARGS", "USAGE", "its help"]
+          ],
+          "paths": [
+            {
+              "id": "ok",
+              "when": {"line": "ok"},
+              "path": ["IN", "HELP", "CMD", "ARGS", "RUN"],
+              "outcome": "The command runs, with its arguments in order and its options by name, each present.",
+              "irrelevant": []
+            },
+            {
+              "id": "none",
+              "when": {"line": "none"},
+              "path": ["IN", "HELP", "CMD", "NO"],
+              "outcome": "\"a command must be given\", then the usage. Nothing is written.",
+              "irrelevant": []
+            },
+            {
+              "id": "help",
+              "when": {"line": "help"},
+              "path": ["IN", "HELP", "USAGE"],
+              "outcome": "The usage names every command and says what each does.",
+              "irrelevant": []
+            },
+            {
+              "id": "chelp",
+              "when": {"line": "chelp"},
+              "path": ["IN", "HELP", "CMD", "ARGS", "USAGE"],
+              "outcome": "The command's own usage and what its option holds.",
+              "irrelevant": []
+            },
+            {
+              "id": "cmd",
+              "when": {"line": "cmd"},
+              "path": ["IN", "HELP", "CMD", "NO"],
+              "outcome": "\"unknown command:\" and the word, then the usage.",
+              "irrelevant": []
+            },
+            {
+              "id": "opt",
+              "when": {"line": "opt"},
+              "path": ["IN", "HELP", "CMD", "ARGS", "NO"],
+              "outcome": "Node's own words for an option it was not told of, then the command's usage. The option is never passed over.",
+              "irrelevant": []
+            },
+            {
+              "id": "out",
+              "when": {"line": "out"},
+              "path": ["IN", "HELP", "CMD", "ARGS", "NO"],
+              "outcome": "\"--out must be given, with a value\", then the command's usage.",
+              "irrelevant": []
+            },
+            {
+              "id": "twice",
+              "when": {"line": "twice"},
+              "path": ["IN", "HELP", "CMD", "ARGS", "NO"],
+              "outcome": "\"--out must be given once\": the last is not taken in silence.",
+              "irrelevant": []
+            },
+            {
+              "id": "two",
+              "when": {"line": "two"},
+              "path": ["IN", "HELP", "CMD", "ARGS", "NO"],
+              "outcome": "\"<document> must be given, and nothing more; received 2\", then the command's usage.",
+              "irrelevant": []
+            }
+          ]
+        },
+        {
+          "id": "page",
+          "label": "the preview command",
+          "kicker": "A DOCUMENT AND A PAGE",
+          "runsOn": "the program's main thread",
+          "foot": "the preview command, on a line that was taken",
+          "controls": [
+            {
+              "id": "doc",
+              "label": "Document",
+              "def": "ok",
+              "options": [["ok", "a valid one"], ["read", "missing, or a folder"], ["json", "no UTF-8, or no JSON"], ["bad", "one with problems"]]
+            },
+            {
+              "id": "page",
+              "label": "Page",
+              "def": "new",
+              "options": [
+                ["new", "a new file"],
+                ["own", "a page it wrote before"],
+                ["other", "any other file"],
+                ["fail", "in a folder that is not there"],
+                ["stream", "a stream's name, on Windows"]
+              ]
+            }
+          ],
+          "names": {
+            "ok": "a valid document",
+            "read": "a file that cannot be read",
+            "json": "a file that is no JSON",
+            "bad": "a document with problems",
+            "new": "a new file",
+            "own": "a page of its own",
+            "other": "another's file",
+            "fail": "a path it cannot open",
+            "stream": "a stream inside a file"
+          },
+          "nodes": {
+            "IN": {"c": 0, "r": 0, "k": "p", "t": ["<document>", "and <page>"]},
+            "READ": {"c": 1, "r": 0, "k": "d", "t": ["read, as", "JSON?"]},
+            "VALID": {"c": 2, "r": 0, "k": "d", "t": ["no problem,", "by validate?"]},
+            "WHERE": {"c": 3, "r": 0, "k": "d", "t": ["a new file, or", "one of its own?"]},
+            "WROTE": {"c": 4, "r": 0, "k": "t", "lvl": "EXIT 0", "status": "good", "t": ["the page written,", "\"wrote <page>\""]},
+            "NO": {"c": 3, "r": 2, "k": "t", "lvl": "EXIT 1", "status": "critical", "t": ["why, on standard", "error; no page"]}
+          },
+          "edges": [
+            ["IN", "READ"],
+            ["READ", "VALID", "yes"],
+            ["VALID", "WHERE", "yes"],
+            ["WHERE", "WROTE", "yes"],
+            ["READ", "NO", "no"],
+            ["VALID", "NO", "no"],
+            ["WHERE", "NO", "no"]
+          ],
+          "paths": [
+            {
+              "id": "new",
+              "when": {"doc": "ok", "page": "new"},
+              "path": ["IN", "READ", "VALID", "WHERE", "WROTE"],
+              "outcome": "The Preview's page of the document stands in the new file.",
+              "irrelevant": []
+            },
+            {
+              "id": "own",
+              "when": {"doc": "ok", "page": "own"},
+              "path": ["IN", "READ", "VALID", "WHERE", "WROTE"],
+              "outcome": "The file begins as every page of the command does, so it is replaced whole, a longer one cut to the new length.",
+              "irrelevant": []
+            },
+            {
+              "id": "other",
+              "when": {"doc": "ok", "page": "other"},
+              "path": ["IN", "READ", "VALID", "WHERE", "NO"],
+              "outcome": "The file is there already and is no file this command wrote: it is left as it is, byte for byte, the document itself among them.",
+              "irrelevant": []
+            },
+            {
+              "id": "fail",
+              "when": {"doc": "ok", "page": "fail"},
+              "path": ["IN", "READ", "VALID", "WHERE", "NO"],
+              "outcome": "The page could not be written, with the system's own words for why.",
+              "irrelevant": []
+            },
+            {
+              "id": "stream",
+              "when": {"doc": "ok", "page": "stream"},
+              "path": ["IN", "READ", "VALID", "WHERE", "NO"],
+              "outcome": "On Windows a colon after the drive names a stream hidden inside a file, and is refused; elsewhere it is a character like any other.",
+              "irrelevant": []
+            },
+            {
+              "id": "read",
+              "when": {"doc": "read"},
+              "path": ["IN", "READ", "NO"],
+              "outcome": "The document could not be read, with the system's own words for why.",
+              "irrelevant": ["page"]
+            },
+            {
+              "id": "json",
+              "when": {"doc": "json"},
+              "path": ["IN", "READ", "NO"],
+              "outcome": "The document is not UTF-8, or is not JSON, and says which.",
+              "irrelevant": ["page"]
+            },
+            {
+              "id": "bad",
+              "when": {"doc": "bad"},
+              "path": ["IN", "READ", "VALID", "NO"],
+              "outcome": "The document is no valid board-elements/1 document: a line for each problem, its keyword or rule and its place. Nothing is written.",
+              "irrelevant": ["page"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reliable",
+      "label": "Sequence",
+      "title": "A page written by the preview command",
+      "lede": "As built, for a valid document and a new page: step through it, or click any message.",
+      "alt": "Sequence diagram",
+      "sequence": {
+        "kicker": "A PAGE WRITTEN BY THE PREVIEW COMMAND",
+        "lifelines": [
+          {"id": "person", "n": "a person", "side": "consumer"},
+          {"id": "program", "n": "the program", "side": "server"},
+          {"id": "command", "n": "preview", "side": "client"},
+          {"id": "files", "n": "the files", "side": "wire"},
+          {"id": "elements", "n": "Elements", "side": "external"},
+          {"id": "previewsys", "n": "Preview", "side": "external"}
+        ],
+        "steps": [
+          {
+            "id": "starts",
+            "from": "person",
+            "to": "program",
+            "label": "preview <document> --out <page>",
+            "n": "node dashboards-js/bin/dashboards.js, then the line."
+          },
+          {
+            "id": "run",
+            "from": "program",
+            "to": "command",
+            "label": "run(the rest)",
+            "n": "run chooses the command by its name; the command reads its own arguments."
+          },
+          {"id": "read", "from": "command", "to": "files", "label": "readJsonFile(document)", "n": "The file read whole, as strict UTF-8 and JSON."},
+          {"id": "value", "from": "files", "to": "command", "label": "its value", "ret": true, "n": "Or why there is none, which ends the command with 1."},
+          {
+            "id": "validate",
+            "from": "command",
+            "to": "elements",
+            "label": "validate(value)",
+            "n": "The Preview relies on this: it draws valid documents alone."
+          },
+          {
+            "id": "no-problem",
+            "from": "elements",
+            "to": "command",
+            "label": "no problem",
+            "ret": true,
+            "n": "A document with problems ends here with 1, a line for each."
+          },
+          {"id": "draw", "from": "command", "to": "previewsys", "label": "previewPage(document)", "n": "A pure function: it touches no file."},
+          {
+            "id": "text",
+            "from": "previewsys",
+            "to": "command",
+            "label": "the page's text",
+            "ret": true,
+            "n": "Begun by PAGE_START, the start every page of the command has."
+          },
+          {
+            "id": "write",
+            "from": "command",
+            "to": "files",
+            "label": "replaceFile(page, text, start)",
+            "n": "A new file, or one that begins with that start, checked through the handle that writes it."
+          },
+          {
+            "id": "written",
+            "from": "files",
+            "to": "command",
+            "label": "written",
+            "ret": true,
+            "n": "Or why it is not, which ends the command with 1 and leaves another's file as it was."
+          },
+          {"id": "result", "from": "command", "to": "program", "label": "code 0 and its words", "ret": true, "n": "A command prints nothing itself."},
+          {"id": "wrote", "from": "program", "to": "person", "label": "wrote <page>", "ret": true, "n": "On standard output, with the exit code 0."}
+        ],
+        "phases": [
+          {"id": "line", "label": "THE LINE", "from": "starts", "to": "run"},
+          {"id": "document", "label": "THE DOCUMENT", "from": "read", "to": "no-problem"},
+          {"id": "page", "label": "THE PAGE", "from": "draw", "to": "written"},
+          {"id": "end", "label": "THE END", "from": "result", "to": "wrote"}
+        ]
+      }
+    },
+    {
+      "id": "lifecycles",
+      "label": "Lifecycles",
+      "title": "A run of the program, from its line to its exit code",
+      "lede": "A run keeps nothing for the next: what it leaves is the page it wrote.",
+      "cards": [
+        {
+          "id": "a-run",
+          "title": "A run",
+          "sub": "in order",
+          "phase": "start",
+          "body": [
+            {
+              "id": "steps",
+              "kind": "steps",
+              "items": [
+                {"id": "the-command-chosen-by-the-line", "text": "the command chosen by the line's first word"},
+                {"id": "its-arguments-read-strictly", "text": "its arguments read, strictly"},
+                {"id": "the-document-read-and-validated", "text": "the document read and validated"},
+                {"id": "its-page-drawn-as-a-text", "text": "its page drawn, as a text"},
+                {"id": "the-page-written", "text": "the page written"},
+                {"id": "the-words-printed-and-the-exit", "text": "the words printed and the exit code set; the process ends by itself"}
+              ]
+            }
+          ]
+        },
+        {
+          "id": "writing-a-page",
+          "title": "Writing a page",
+          "sub": "replaceFile, in order",
+          "phase": "run",
+          "body": [
+            {
+              "id": "steps",
+              "kind": "steps",
+              "items": [
+                {"id": "on-windows-a-name-that-stands", "text": "on Windows, a name that stands for a stream is refused"},
+                {"id": "a-new-file-is-made-or", "text": "a new file is made, or the one there is opened and not changed"},
+                {"id": "one-that-is-there-must-be", "text": "one that is there must be a plain file and begin as the command's own do"},
+                {"id": "the-text-is-written-over-it", "text": "the text is written over it, and the file cut to its length"},
+                {"id": "the-file-is-closed-whatever-happened", "text": "the file is closed, whatever happened"}
+              ]
+            },
+            {"id": "a-write-that-fails-part-way", "kind": "note", "text": "**A write that fails part-way,** as on a full disk, leaves what it wrote so far."}
+          ]
+        },
+        {
+          "id": "exit-codes",
+          "title": "Exit codes",
+          "sub": "one meaning each, for every command",
+          "phase": "stop",
+          "body": [
+            {
+              "id": "table",
+              "kind": "table",
+              "use": "facts",
+              "columns": [{"id": "code", "text": "Code"}, {"id": "when", "text": "When"}],
+              "rows": [
+                {"id": "n0", "cells": ["`0`", "what was asked is done, or help was asked for"]},
+                {"id": "n1", "cells": ["`1`", "a file: it cannot be read, has problems, cannot be written or is another's"]},
+                {"id": "n2", "cells": ["`2`", "the command line is not taken"]}
+              ]
+            },
+            {"id": "a-defect-of-the-program-is", "kind": "note", "text": "**A defect of the program** is thrown, and Node ends the run with its own words."}
+          ]
+        }
+      ],
+      "legend": [
+        {"id": "line", "mark": {"phase": "start"}, "text": "the run"},
+        {"id": "write", "mark": {"phase": "run"}, "text": "the page written"},
+        {"id": "end", "mark": {"phase": "stop"}, "text": "the end"}
+      ]
+    }
+  ],
+  "guarantees": [
+    {
+      "id": "failure-model",
+      "title": "Failure model",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [
+            {
+              "id": "said-in-words-on-standard-error",
+              "text": "Said in words on standard error: a file's fault with exit code 1, the command line's with 2. A program reads the code; the words are promised to nobody."
+            },
+            {"id": "a-document-with-problems-gives-every", "text": "A document with problems gives every one of them, a line each, and writes nothing."},
+            {"id": "a-defect-of-the-program-is", "text": "A defect of the program is thrown, never told as a file's fault. Nothing is retried."},
+            {"id": "gap-a-write-that-fails-part", "text": "{gap|A write that fails part-way leaves a page that is not whole.}"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extension-points",
+      "title": "Extension points",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [
+            {
+              "id": "the-command-line-its-command-out",
+              "text": "The command line — its command, `--out`, `--help` and the three exit codes {tier|call · Experimental} {tier|closed}"
+            },
+            {
+              "id": "a-later-command-or-option-is",
+              "text": "A later command or option is added beside them, in the package: `COMMANDS` of `src/cli/run.js` is not reachable from outside it."
+            },
+            {"id": "no-bin-field-yet-the-program", "text": "No `bin` field yet: the program is started by its path."}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "test-sets",
+      "title": "Test sets",
+      "sub": "12 files · 44 cases",
+      "body": [
+        {
+          "id": "bars",
+          "kind": "bars",
+          "label": "Test files per test set",
+          "rows": [
+            {"id": "gating", "name": "gating", "count": 2, "text": "2"},
+            {"id": "component", "name": "component", "count": 5, "text": "5"},
+            {"id": "integration", "name": "integration", "count": 2, "text": "2"},
+            {"id": "deterministic", "name": "deterministic", "count": 2, "text": "2"},
+            {"id": "e2e", "name": "e2e", "count": 1, "text": "1"}
+          ]
+        },
+        {
+          "id": "under-cli",
+          "kind": "text",
+          "text": "Under `test/<set>/cli/`, and `test/e2e/bin/`, whose five cases start Node as a process of its own. The integration set writes into a temporary folder and takes it away. {gap|The runs so far are on Windows and Node 24.19.0: continuous integration has not run on this code yet, on Linux or at Node 22.12.0.}"
+        }
+      ]
+    },
+    {
+      "id": "compatibility-versioning",
+      "title": "Compatibility & versioning",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [
+            {"id": "n0-1-0-snapshot-with-the", "text": "`0.1.0-SNAPSHOT`, with the package; private, nothing released."},
+            {
+              "id": "the-command-line-is-experimental-it",
+              "text": "The command line is Experimental: it may change until something outside the repository runs it."
+            },
+            {"id": "a-page-written-by-an-earlier", "text": "A page written by an earlier version is known by its first five lines, which stay as they are."}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "thread-safety",
+      "title": "Thread safety",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [
+            {"id": "one-process-a-run-one-thread", "text": "One process a run, one thread in it; nothing is kept between runs."},
+            {"id": "two-runs-that-write-one-page", "text": "Two runs that write one page at one time are not kept apart. {gap|Nothing locks the page.}"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "resources-to-close",
+      "title": "Resources to close",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [
+            {
+              "id": "nothing-for-the-person-who-runs",
+              "text": "Nothing for the person who runs it: the file it opens is closed before the command returns, a failure among them."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "on-your-classpath",
+      "title": "On your classpath",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [
+            {"id": "nothing-no-package-of-node-it", "text": "Nothing: no package. Of Node it takes `node:util`, `node:fs` and `node:path`."},
+            {
+              "id": "of-the-package-it-takes-elements",
+              "text": "Of the package it takes Elements' `validate`, and the Preview's `previewPage`, `PAGE_START` and `plainText`."
+            },
+            {"id": "gap-who-may-use-it-is", "text": "{gap|Who may use it is not recorded yet: the registry of systems holds no visibility for dashboards-js.}"}
+          ]
+        }
+      ]
+    }
+  ],
+  "context": [
+    {
+      "id": "roadmap",
+      "title": "Roadmap",
+      "sub": "1 item · 2026-12-25",
+      "body": [
+        {
+          "id": "roadmap",
+          "kind": "roadmap",
+          "rows": [
+            {
+              "id": "dashboards-1",
+              "issue": 1,
+              "repo": "SpartanLaboratories/.dashboards",
+              "title": "[The contract and dashboards-js: the repository, the contract and module 1 up to its first release](board:1) {small|tracking issue · its units in landing order}",
+              "chain": {
+                "landed": 3,
+                "total": 10,
+                "units": [
+                  {"name": "The repository and the JavaScript package", "state": "done"},
+                  {"name": "The contract", "state": "done"},
+                  {"name": "Elements and the board-kind registry, in JavaScript", "state": "done"},
+                  {"name": "The plain HTML preview", "state": "current"},
+                  {"name": "The repository work board's JavaScript definition", "state": "todo"},
+                  {"name": "The org work board's JavaScript definition", "state": "todo"},
+                  {"name": "The issue and tracking boards in JavaScript: the board itself", "state": "todo"},
+                  {"name": "The issue and tracking boards in JavaScript: the remaining Tabs", "state": "todo"},
+                  {"name": "The tooling and the built file", "state": "todo"},
+                  {"name": "Module 1's first release", "state": "todo"}
+                ]
+              },
+              "badges": [{"id": "open", "text": "open"}],
+              "holds": [
+                {
+                  "id": "issues",
+                  "kind": "issues",
+                  "rows": [
+                    {
+                      "id": "dashboards-7",
+                      "issue": 7,
+                      "repo": "SpartanLaboratories/.dashboards",
+                      "title": "The plain HTML preview",
+                      "board": true,
+                      "note": "its branch is what this board shows",
+                      "badges": [{"id": "open", "text": "open"}]
+                    },
+                    {
+                      "id": "dashboards-12",
+                      "issue": 12,
+                      "repo": "SpartanLaboratories/.dashboards",
+                      "title": "The tooling and the built file",
+                      "board": true,
+                      "note": "adds the elements command, the one built file and the bin field",
+                      "badges": [{"id": "open", "text": "open"}]
+                    },
+                    {
+                      "id": "dashboards-13",
+                      "issue": 13,
+                      "repo": "SpartanLaboratories/.dashboards",
+                      "title": "Module 1's first release",
+                      "board": true,
+                      "note": "releases the command line, Experimental, with the package",
+                      "badges": [{"id": "open", "text": "open"}]
+                    }
+                  ]
+                },
+                {
+                  "id": "other-units",
+                  "kind": "text",
+                  "text": "Three of its units are landed: the package this code stands in ([#4](issue:4)), the contract ([#5](issue:5)) and the elements it validates ([#6](issue:6)). The kinds of board, whose documents the planned command writes, land before it ([#8](issue:8), [#9](issue:9), [#10](issue:10), [#11](issue:11)).",
+                  "role": "more"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unscheduled-issues",
+      "title": "Unscheduled issues",
+      "sub": "0 open touch this system · 2026-12-25",
+      "body": [
+        {
+          "id": "none-touches-this-system",
+          "kind": "text",
+          "text": "None of the repository's four unscheduled open issues is of this system's code. Two are of the validation the command runs first, and so of its time and its answers: [#41](issue:41) and [#42](issue:42).",
+          "role": "remark"
+        }
+      ]
+    },
+    {
+      "id": "plans-documents",
+      "title": "Plans and documents",
+      "body": [
+        {
+          "id": "documents",
+          "kind": "documents",
+          "items": [
+            {
+              "id": "n1-design",
+              "text": "[#1 design](file:docs/plans/1-contract-and-dashboards-js/architecture.md) — the repository's systems design: this system is in its §6.2, its extension and stability in §9"
+            },
+            {
+              "id": "n7-plan-as-built-consequences",
+              "text": "[#7 plan](file:docs/plans/1-contract-and-dashboards-js/7-js-preview/plan.md) · [as built](file:docs/plans/1-contract-and-dashboards-js/7-js-preview/final-implementation.md) · [consequences](file:docs/plans/1-contract-and-dashboards-js/7-js-preview/consequences.md) — the change file by file, what it built and measured, the known gaps and the follow-ups"
+            },
+            {"id": "readme", "text": "[README](file:README.md) — looking at a document: the command, its option and its exit codes"},
+            {"id": "workspace-dsl", "text": "`workspace.dsl` — the C4 model beside this board; the C4 tab is rendered from it"},
+            {"id": "issue-board", "text": "Issue board that shaped the system: [#7](issue:7)"},
+            {"id": "repository-work-board", "text": "[Repository work board](work-board:) — every planning and development run in the repository"}
+          ]
+        }
+      ]
+    }
+  ],
+  "footer": "Corresponds to `workspace.dsl`. Code is authoritative on any conflict.",
+  "links": {
+    "repository": "https://github.com/SpartanLaboratories/.dashboards",
+    "source": "https://github.com/SpartanLaboratories/.dashboards/blob/main/dashboards-js/src/",
+    "workBoard": "at:docs/plans",
+    "boards": {
+      "1": "at:docs/plans/1-contract-and-dashboards-js",
+      "4": "at:docs/plans/1-contract-and-dashboards-js/4-repository-foundation",
+      "5": "at:docs/plans/1-contract-and-dashboards-js/5-contract",
+      "6": "at:docs/plans/1-contract-and-dashboards-js/6-js-elements",
+      "7": "at:docs/plans/1-contract-and-dashboards-js/7-js-preview"
+    }
+  },
+  "record": ["divergences from the template: none"]
+}

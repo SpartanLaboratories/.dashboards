@@ -163,10 +163,10 @@ pinned to the architecture's slice. The values fixed at each seam are given in f
 
 | Follow-up | Where it lands | What it brings |
 |---|---|---|
-| Both runs of continuous integration on the change's pull request: every test set at Node 22.12.0 and on Windows, and the Windows run's type check over `src/` | The change's pull request, before it merges | The package shown on its floor and on Windows ([`plan.md`, Assumptions](plan.md#assumptions), A7) |
+| **Closed** ([pull request 39][pr39]; section 8). Both runs of continuous integration on the change's pull request: every test set at Node 22.12.0 and on Windows, and the Windows run's type check over `src/` | The change's pull request, before it merges | The package shown on its floor and on Windows ([`plan.md`, Assumptions](plan.md#assumptions), A7) |
 | The repository's state boards, which say that `dashboards-js` holds no source | The landing, which refreshes them | The state boards show module 1's two systems |
 | The first kind of board registered: `work-board/1`'s code, its fixture board and its expected document under `contract/fixtures/expected/`, and `src/boards/` in the list of `src.test.js` | [#8][i8], then [#9][i9] to [#11][i11] | The shipped registry holds a kind |
-| The plain HTML preview, which draws any tree | [#7][i7] | A tree seen |
+| **Closed** ([issue 7][i7]). The plain HTML preview, which draws any tree | [#7][i7] | A tree seen |
 | The `elements` command and the built file | [#12][i12] | A data file's tree written |
 | The first release of module 1 | [#13][i13] | The exports a released surface |
 | The Kotlin reader held to the same documents and lists, every pattern of the contract read with ECMA-262's meaning | [#15][i15] | The two languages read one document alike |
@@ -185,7 +185,7 @@ held by no test of this unit; the last three are what the package does as built 
 | A consumer's editor reading the types; the quality of the JSDoc and of a refusal's words; the README's example | The type check over the typedefs and the narrowing lines of `test/component/kinds/outcome.test.js`; the example run once, as written, from a clean copy before the change lands; a person's reading | A typedef that reads one way to the compiler and another in an editor, a word that misleads, or an example a later change breaks, each passing every test |
 | The pure modules running in a browser | `test/gating/src.test.js`, which holds that they import and read nothing of Node's | A module that uses a global Node has and a browser lacks, other than those the test looks for, passes here and fails in a board's own script |
 | A key with a segment `lpt0`, which the key rule and both `documentKey` patterns let through and Git for Windows refuses to check out | No key of the contract's documents holds one; the Windows run of continuous integration checks the repository out | A set of boards committed under such a key fails to check out on Windows, the Windows run first |
-| What `src/index.js` imports: the entry point stands outside the folders `test/gating/src.test.js` holds | It imports only files of `src/elements/` and `src/kinds/`, as read ([`final-implementation.md`, Acceptance](final-implementation.md#acceptance), item 7); `index.test.js` imports it in the gating set | An import of a Node module or of a package added to the entry point passes every test, and fails in a browser or where the package is installed without its development dependencies |
+| **Noted 2026-12-23 ([issue 7][i7]):** `test/gating/src.test.js` now holds every import of `src/` and `bin/` to a relative one or one of Node's own modules, so a package imported by the entry point fails; that it imports no Node module is still as read. What `src/index.js` imports: the entry point stands outside the folders `test/gating/src.test.js` holds | It imports only files of `src/elements/` and `src/kinds/`, as read ([`final-implementation.md`, Acceptance](final-implementation.md#acceptance), item 7); `index.test.js` imports it in the gating set | An import of a Node module or of a package added to the entry point passes every test, and fails in a browser or where the package is installed without its development dependencies |
 | Groups nested one in another whose keys are all one: the validation gives a `key-once` for every Group but the first, each at a place as long as its depth, so the problems' places alone hold a number of characters that grows with the square of the depth, and so do its time and its memory: 14 s and 835 MB at 10,000 deep, 52 s and 2.7 GB at 20,000 ([`final-implementation.md`, Measurements](final-implementation.md#measurements)) | The nonfunctional set, which holds 200,000 problems at one level, a chain of 200,000 Groups with one problem, and one problem under 4,000 elements 2,000 deep, each in seconds | A document so nested, from a writer gone wrong, takes the validation minutes and gigabytes, or runs it out of memory, where its problems would be read in seconds |
 | The rules within one element, `text-or-time` and `bar-bounds`, read an element's fields as JavaScript gives them, inherited ones included, in `validate` and in the constructors, while the reading and the rules across elements read own fields only; so `validate` is not documented as reading own fields only | Nothing: no test sets a field on `Object.prototype` | With `Object.prototype.time` a stamp, a valid Text is refused, by `validate` and by `Text`; with `Object.prototype.slots` a list of two slots, so is a valid SlotBar of `max` 1 that holds no `slots` ([`final-implementation.md`, Measurements](final-implementation.md#measurements)) |
 | A file's path with a drive segment, such as `C:/x`, `C:` or `c:/Windows/x`, or a segment such as `NUL`: `openFile` and `validate` take it, as the contract's pattern does, whose gap the contract's record holds ([`../5-contract/consequences.md`, section 7](../5-contract/consequences.md#7-known-gaps)). Closing it is a change to that pattern, with the package's copy in `src/elements/patterns.js` and the pattern's lists, under the contract's major, which is Experimental and moves no version before the first release | As the contract's record says: the Opener of [#22][i22] | As the contract's record says |
@@ -194,6 +194,15 @@ held by no test of this unit; the last three are what the package does as built 
 
 No assumption of [`plan.md`](plan.md#assumptions) has failed. A7 is still to be shown, by continuous integration on the
 change's pull request (section 6); A8 is the Kotlin reader's.
+
+> **Settled 2026-12-23 ([pull request 39][pr39]):** A7 held. On the pull request ([run
+> 51147300987](https://github.com/SpartanLaboratories/.dashboards/actions/runs/51147300987)) and again on `main` after
+> it merged as `58e74a6` ([run
+> 51147463161](https://github.com/SpartanLaboratories/.dashboards/actions/runs/51147463161)), `dashboards-js (Linux)`
+> and `dashboards-js (Windows)` both passed at Node 22.12.0: each installed nine packages from the lock file and ran 238
+> tests, 237 passing and the integration set's one case skipped, and the Windows run's type check passed. What this
+> section says of A7, in the paragraph above and in its bullet below, and that the follow-ups are all open, is no longer
+> current: section 6 marks what is closed.
 
 - **A1, TypeScript 7.1.2's narrowing, `@template` and casts: held.** The type check passes over `src/` and `test/`, with
   `Outcome`'s `@template`, the constructors' casts of the builder's frozen result, and the narrowing lines of
@@ -209,8 +218,9 @@ change's pull request (section 6); A8 is the Kotlin reader's.
 - **A5, the three board kind ids: held.** `test/gating/kinds/ids.test.js` holds `src/kinds/ids.js` to the `enum` of
   `board-elements/1` and of `board-index/1`.
 - **A6, Microsoft's page as read on 2026-12-22: held at that reading.** The follow-up on the key rule stays (section 6).
-- **A7, Node 22.12.0 runs everything `src/` and the tests use: to be shown** by both runs of continuous integration on
-  the change's pull request (section 6). The tree's runs are on Node 24.19.0, with the type check's `lib` as the guard.
+- **Closed** ([pull request 39][pr39]; the note above). **A7, Node 22.12.0 runs everything `src/` and the tests use: to
+  be shown** by both runs of continuous integration on the change's pull request (section 6). The tree's runs are on
+  Node 24.19.0, with the type check's `lib` as the guard.
 - **A8, values reach the validation as `JSON.parse` makes them: the Kotlin reader's to prove**, with the contract's P4
   ([#15][i15]).
 
@@ -241,3 +251,4 @@ contract's record were taken into this unit, and its record closes them
 [i17]: https://github.com/SpartanLaboratories/.dashboards/issues/17
 [i22]: https://github.com/SpartanLaboratories/.dashboards/issues/22
 [pr38]: https://github.com/SpartanLaboratories/.dashboards/pull/38
+[pr39]: https://github.com/SpartanLaboratories/.dashboards/pull/39

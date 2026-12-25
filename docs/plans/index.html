@@ -631,11 +631,11 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
 {
   "schema": "work-board/1",
   "repo": "SpartanLaboratories/.dashboards",
-  "generated": "2026-12-22T19:11:25Z",
-  "asOf": "2026-12-22",
+  "generated": "2026-12-25T17:13:56Z",
+  "asOf": "2026-12-25",
   "tree": {
-    "ref": "feat/issue-6-js-elements",
-    "sha": "0752932"
+    "ref": "feat/issue-7-js-preview",
+    "sha": "7aa0eee"
   },
   "links": {
     "repoBoard": "../dashboards/index.html"
@@ -664,6 +664,14 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "top": "dashboards-js",
       "status": "built",
       "board": null
+    },
+    {
+      "slug": "dashboards-js-elements",
+      "name": "Elements",
+      "slot": 1,
+      "top": "dashboards-js",
+      "status": "built",
+      "board": "docs/dashboards/dashboards-js-elements/index.html"
     }
   ],
   "groups": [
@@ -688,9 +696,9 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "branch": null,
       "system": null,
       "step": "implementation",
-      "detail": "2 of 10 units landed; #6 in progress; #7 up next.",
+      "detail": "3 of 10 units landed; #7 in progress; #8 up next.",
       "since": "2026-12-20T01:34:57Z",
-      "updated": "2026-12-20T23:06:42Z",
+      "updated": "2026-12-24T00:23:11Z",
       "qa": [],
       "qaMax": 3,
       "status": "building",
@@ -698,13 +706,13 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "landed": null,
       "reconciliation": {
         "state": "partial",
-        "landed": 2,
+        "landed": 3,
         "total": 10
       },
       "active": false,
       "chain": {
         "total": 10,
-        "landed": 2,
+        "landed": 3,
         "dropped": 0,
         "deferred": 0,
         "left": 0,
@@ -712,19 +720,15 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         "done": false,
         "current": [
           {
-            "issue": 6,
-            "slug": "js-elements",
+            "issue": 7,
+            "slug": "js-preview",
             "step": "document"
           }
         ],
         "next": {
-          "issue": 7,
-          "slug": "js-preview",
-          "blockedBy": [
-            {
-              "issue": 6
-            }
-          ]
+          "issue": 8,
+          "slug": "js-work-board",
+          "blockedBy": []
         },
         "units": [
           {
@@ -743,13 +747,13 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
             "n": 3,
             "issue": 6,
             "name": "Elements and the board-kind registry, in JavaScript",
-            "state": "current"
+            "state": "done"
           },
           {
             "n": 4,
             "issue": 7,
             "name": "The plain HTML preview",
-            "state": "todo"
+            "state": "current"
           },
           {
             "n": 5,
@@ -789,7 +793,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
           }
         ]
       },
-      "systemName": "contract, dashboards-js",
+      "systemName": "contract, dashboards-js, Preview, Tooling",
       "run": null,
       "group": "1",
       "order": 0
@@ -1105,7 +1109,9 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         },
         {
           "issue": 6,
-          "state": "OPEN",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-22T19:20:10Z",
           "hold": "enables"
         }
       ],
@@ -1350,7 +1356,8 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
     {
       "issue": 6,
       "title": "Elements and the board-kind registry, in JavaScript",
-      "state": "OPEN",
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
       "created": "2026-12-20",
       "parent": 1,
       "waitsOn": [
@@ -1367,27 +1374,27 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         {
           "issue": 13,
           "state": "OPEN",
-          "hold": "blocks"
+          "hold": "enables"
         },
         {
           "issue": 8,
           "state": "OPEN",
-          "hold": "blocks"
+          "hold": "enables"
         },
         {
           "issue": 7,
           "state": "OPEN",
-          "hold": "blocks"
+          "hold": "enables"
         }
       ],
       "board": "1-contract-and-dashboards-js/6-js-elements/dashboard.html",
       "folder": "1-contract-and-dashboards-js/6-js-elements/",
-      "branch": "feat/issue-6-js-elements",
+      "branch": null,
       "system": "dashboards-js",
-      "step": "document",
-      "detail": "Document: 4 of 6 stages done; State boards current.",
-      "since": "2026-12-22T17:41:52Z",
-      "updated": "2026-12-22T19:00:57Z",
+      "step": "landed",
+      "detail": "Landed in PR #39.",
+      "since": "2026-12-22T19:24:57Z",
+      "updated": "2026-12-22T19:24:57Z",
       "qa": [
         {
           "pass": 1,
@@ -1444,15 +1451,20 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         }
       ],
       "qaMax": 3,
-      "status": "building",
+      "status": "landed",
       "fixOf": null,
-      "landed": null,
+      "landed": {
+        "pr": 39,
+        "merge": "58e74a68e06e345a8272b4b0446dcf01cae05737",
+        "version": null,
+        "date": "2026-12-22"
+      },
       "reconciliation": {
-        "state": "partial",
+        "state": "as-built",
         "landed": null,
         "total": null
       },
-      "active": true,
+      "active": false,
       "systemName": "dashboards-js",
       "run": {
         "visits": [
@@ -1563,18 +1575,60 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
             "from": "2026-12-22T17:37:10Z",
             "to": "2026-12-22T17:41:52Z",
             "ms": 282000
+          },
+          {
+            "step": "document",
+            "label": "Document · visit 1",
+            "family": "landing",
+            "shade": 0,
+            "from": "2026-12-22T17:41:52Z",
+            "to": "2026-12-22T19:15:24Z",
+            "ms": 5612000
+          },
+          {
+            "step": "document",
+            "label": "Document · visit 2",
+            "family": "landing",
+            "shade": 0,
+            "from": "2026-12-22T19:16:57Z",
+            "to": "2026-12-22T19:17:14Z",
+            "ms": 17000
+          },
+          {
+            "step": "document",
+            "label": "Document · visit 3",
+            "family": "landing",
+            "shade": 0,
+            "from": "2026-12-22T19:18:33Z",
+            "to": "2026-12-22T19:21:29Z",
+            "ms": 176000
+          },
+          {
+            "step": "landing",
+            "label": "Landing",
+            "family": "landing",
+            "shade": 50,
+            "from": "2026-12-22T19:21:29Z",
+            "to": "2026-12-22T19:21:29Z",
+            "ms": 0
+          },
+          {
+            "step": "merge",
+            "label": "Merge",
+            "family": "landing",
+            "shade": 100,
+            "from": "2026-12-22T19:21:29Z",
+            "to": "2026-12-22T19:24:57Z",
+            "ms": 208000
           }
         ],
-        "activeMs": 115505000,
+        "activeMs": 121518000,
         "untimed": 1,
         "rows": 13,
         "asBuilt": {
           "amended": 3,
-          "as-planned": 6,
-          "deviated": 1,
-          "partially-built": 1,
-          "in-progress": 1,
-          "pending": 1
+          "as-planned": 9,
+          "deviated": 1
         },
         "qa": [
           {
@@ -1609,7 +1663,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
           }
         ],
         "sized": "2026-12-20T23:06:42Z",
-        "merged": null
+        "merged": "2026-12-22T19:20:08Z"
       },
       "group": "1",
       "order": 3
@@ -1623,8 +1677,10 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "waitsOn": [
         {
           "issue": 6,
-          "state": "OPEN",
-          "build": "blocking",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-22T19:20:10Z",
+          "build": "clear",
           "locality": "local-repository"
         }
       ],
@@ -1635,26 +1691,379 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
           "hold": "blocks"
         }
       ],
-      "board": null,
-      "folder": null,
-      "branch": null,
+      "board": "1-contract-and-dashboards-js/7-js-preview/dashboard.html",
+      "folder": "1-contract-and-dashboards-js/7-js-preview/",
+      "branch": "feat/issue-7-js-preview",
       "system": "dashboards-js",
-      "step": null,
-      "detail": "Filed as #7; its run has not started.",
-      "qa": [],
-      "qaMax": null,
-      "status": "next",
-      "landed": null,
-      "reconciliation": null,
-      "active": false,
-      "next": true,
-      "blockedBy": [
+      "step": "document",
+      "detail": "Document: 5 of 6 stages done; Document commit current.",
+      "since": "2026-12-25T16:40:10Z",
+      "updated": "2026-12-25T17:13:45Z",
+      "qa": [
         {
-          "issue": 6
+          "pass": 1,
+          "verdict": "changes-requested",
+          "date": "2026-12-24",
+          "at": "2026-12-24T03:56:38Z",
+          "findings": {
+            "test": 10,
+            "code": 4
+          },
+          "severity": {
+            "minor": 0,
+            "other": 14
+          },
+          "route": "re-plan-then-remediation",
+          "note": "All 425 tests pass. Changes requested, with four findings in the code and ten in the tests: a line to an element outside a canvas is cut off at the sheet's edge, three smaller edge cases need a fix or a stated limit, and ten tests are missing or weak. The plan is amended before the fixes that rest on it, for lines that leave the sheet, small sizes, crowded ends and named streams."
+        },
+        {
+          "pass": 2,
+          "verdict": "changes-requested",
+          "date": "2026-12-24",
+          "at": "2026-12-24T05:15:49Z",
+          "findings": {
+            "test": 8,
+            "code": 1
+          },
+          "severity": {
+            "minor": 0,
+            "other": 9
+          },
+          "route": "re-plan-then-remediation",
+          "note": "All 452 tests pass, and the four fixes of the first review hold. Changes requested, with one finding in the code and eight in the tests: an Arrow between two low boxes very close together on a canvas can end just off its box, and eight tests are missing or weak. The plan is gone over again for them while the fixes are made."
+        },
+        {
+          "pass": 3,
+          "verdict": "changes-requested",
+          "date": "2026-12-24",
+          "at": "2026-12-24T06:15:07Z",
+          "findings": {
+            "test": 6,
+            "code": 3
+          },
+          "severity": {
+            "minor": 8,
+            "other": 1
+          },
+          "route": "remediation",
+          "note": "All 470 tests pass, and every finding of the first two reviews is fixed. Changes requested, with no defect in behaviour: six tests are worth adding, two texts need a correction, and an Arrow's end can stand up to 20 px off a wide oval box, which the plan does not say. That last one is either stated as a known limit or settled by lines that follow the outline."
+        },
+        {
+          "pass": 4,
+          "verdict": "changes-requested",
+          "date": "2026-12-24",
+          "at": "2026-12-24T16:08:40Z",
+          "findings": {
+            "test": 11,
+            "code": 3
+          },
+          "severity": {
+            "minor": 0,
+            "other": 14
+          },
+          "route": "re-plan-then-remediation",
+          "note": "All 508 tests pass, and lines end on every outline the plan names. Changes requested, with three findings in the code and the plan's words and eleven in the tests: an Arrow to a canvas narrower than the page ends past the canvas's drawn edge, two statements of the plan need a correction, and eleven tests are worth adding. How the work goes on waits for an answer: the fixes checked alone, a full review after them, or the limit stated."
+        },
+        {
+          "pass": 5,
+          "verdict": "changes-requested",
+          "date": "2026-12-25",
+          "at": "2026-12-25T02:45:16Z",
+          "findings": {
+            "test": 2,
+            "code": 1
+          },
+          "severity": {
+            "minor": 2,
+            "other": 1
+          },
+          "route": "on-the-spot",
+          "note": "All 516 tests pass. Every finding of the fourth review is corrected, and no defect was found in the corrections, which are all this review looked at. Changes requested, with three findings: two tests worth adding and one clause of the plan, all put right on the spot. What to do with an Arrow to a Group that draws no edge, which ends at the right side of the page with nothing there, waits for an answer: changed now, filed as an issue for later, or left as it is."
+        },
+        {
+          "pass": 6,
+          "verdict": "changes-requested",
+          "date": "2026-12-25",
+          "at": "2026-12-25T08:52:04Z",
+          "findings": {
+            "test": 3,
+            "code": 0
+          },
+          "severity": {
+            "minor": 1,
+            "other": 2
+          },
+          "route": "on-the-spot",
+          "note": "All 520 tests pass. No defect was found in the edge a Group, a Text or a Tag is now given where a line joins it, which is all this review looked at. Changes requested, with three findings, all in the tests and put right on the spot: one test is made stricter, and the browser check gains a few cases. That bars in a Group a line joins are drawn narrower is already stated in the plan's risks.",
+          "inPlace": "fixed"
         }
       ],
+      "qaMax": 3,
+      "status": "building",
+      "fixOf": null,
+      "landed": null,
+      "reconciliation": {
+        "state": "partial",
+        "landed": null,
+        "total": null
+      },
+      "active": true,
       "systemName": "dashboards-js",
-      "run": null,
+      "run": {
+        "visits": [
+          {
+            "step": "interview",
+            "label": "Interview · visit 1",
+            "family": "planning",
+            "shade": 33,
+            "from": "2026-12-24T00:23:11Z",
+            "to": "2026-12-24T00:42:31Z",
+            "ms": 1160000
+          },
+          {
+            "step": "interview",
+            "label": "Interview · visit 2",
+            "family": "planning",
+            "shade": 33,
+            "from": "2026-12-24T01:03:23Z",
+            "to": "2026-12-24T01:06:51Z",
+            "ms": 208000
+          },
+          {
+            "step": "research",
+            "label": "Research",
+            "family": "planning",
+            "shade": 67,
+            "from": "2026-12-24T01:06:51Z",
+            "to": "2026-12-24T01:53:19Z",
+            "ms": 2788000
+          },
+          {
+            "step": "plan",
+            "label": "Plan",
+            "family": "planning",
+            "shade": 100,
+            "from": "2026-12-24T01:53:19Z",
+            "to": "2026-12-24T03:19:26Z",
+            "ms": 5167000
+          },
+          {
+            "step": "branch",
+            "label": "Branch",
+            "family": "build",
+            "shade": 0,
+            "from": "2026-12-24T03:19:26Z",
+            "to": "2026-12-24T03:20:45Z",
+            "ms": 79000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-12-24T03:20:45Z",
+            "to": "2026-12-24T03:46:03Z",
+            "ms": 1518000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 1",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-24T03:46:03Z",
+            "to": "2026-12-24T03:56:38Z",
+            "ms": 635000
+          },
+          {
+            "step": "remediation",
+            "label": "Resolution",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-24T03:56:38Z",
+            "to": "2026-12-24T05:01:58Z",
+            "ms": 3920000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 2",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-24T05:01:58Z",
+            "to": "2026-12-24T05:15:49Z",
+            "ms": 831000
+          },
+          {
+            "step": "remediation",
+            "label": "Resolution of Quality Review 2",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-24T05:15:49Z",
+            "to": "2026-12-24T05:59:53Z",
+            "ms": 2644000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 3",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-24T05:59:53Z",
+            "to": "2026-12-24T06:15:07Z",
+            "ms": 914000
+          },
+          {
+            "step": "remediation",
+            "label": "Correction of Quality Review 3",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-24T14:15:00Z",
+            "to": "2026-12-24T15:39:36Z",
+            "ms": 5076000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 4",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-24T15:39:36Z",
+            "to": "2026-12-24T16:08:40Z",
+            "ms": 1744000
+          },
+          {
+            "step": "remediation",
+            "label": "Resolution of Quality Review 4",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-24T16:28:54Z",
+            "to": "2026-12-25T02:29:45Z",
+            "ms": 36051000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 5",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-25T02:29:45Z",
+            "to": "2026-12-25T02:45:16Z",
+            "ms": 931000
+          },
+          {
+            "step": "remediation",
+            "label": "Correction of Quality Review 5 · visit 1",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-25T02:49:25Z",
+            "to": "2026-12-25T03:40:58Z",
+            "ms": 3093000
+          },
+          {
+            "step": "remediation",
+            "label": "Correction of Quality Review 5 · visit 2",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-25T08:12:46Z",
+            "to": "2026-12-25T08:40:06Z",
+            "ms": 1640000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 6",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-25T08:40:06Z",
+            "to": "2026-12-25T08:52:04Z",
+            "ms": 718000
+          },
+          {
+            "step": "remediation",
+            "label": "Correction of Quality Review 6",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-25T08:52:04Z",
+            "to": "2026-12-25T09:07:50Z",
+            "ms": 946000
+          },
+          {
+            "step": "document",
+            "label": "Document · visit 1",
+            "family": "landing",
+            "shade": 50,
+            "from": "2026-12-25T09:07:50Z",
+            "to": "2026-12-25T09:27:13Z",
+            "ms": 1163000
+          }
+        ],
+        "activeMs": 71226000,
+        "untimed": 1,
+        "rows": 8,
+        "asBuilt": {
+          "amended": 5,
+          "as-planned": 3
+        },
+        "qa": [
+          {
+            "pass": 1,
+            "verdict": "changes-requested",
+            "at": "2026-12-24T03:56:38Z",
+            "findings": {
+              "test": 10,
+              "code": 4
+            },
+            "route": "re-plan-then-remediation"
+          },
+          {
+            "pass": 2,
+            "verdict": "changes-requested",
+            "at": "2026-12-24T05:15:49Z",
+            "findings": {
+              "test": 8,
+              "code": 1
+            },
+            "route": "re-plan-then-remediation"
+          },
+          {
+            "pass": 3,
+            "verdict": "changes-requested",
+            "at": "2026-12-24T06:15:07Z",
+            "findings": {
+              "test": 6,
+              "code": 3
+            },
+            "route": "remediation"
+          },
+          {
+            "pass": 4,
+            "verdict": "changes-requested",
+            "at": "2026-12-24T16:08:40Z",
+            "findings": {
+              "test": 11,
+              "code": 3
+            },
+            "route": "re-plan-then-remediation"
+          },
+          {
+            "pass": 5,
+            "verdict": "changes-requested",
+            "at": "2026-12-25T02:45:16Z",
+            "findings": {
+              "test": 2,
+              "code": 1
+            },
+            "route": "on-the-spot"
+          },
+          {
+            "pass": 6,
+            "verdict": "changes-requested",
+            "at": "2026-12-25T08:52:04Z",
+            "findings": {
+              "test": 3,
+              "code": 0
+            },
+            "route": "on-the-spot"
+          }
+        ],
+        "sized": "2026-12-24T00:23:11Z",
+        "merged": null
+      },
       "group": "1",
       "order": 4
     },
@@ -1667,8 +2076,10 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "waitsOn": [
         {
           "issue": 6,
-          "state": "OPEN",
-          "build": "blocking",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-22T19:20:10Z",
+          "build": "clear",
           "locality": "local-repository"
         }
       ],
@@ -1707,10 +2118,12 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "detail": "Filed as #8; its run has not started.",
       "qa": [],
       "qaMax": null,
-      "status": "not-started",
+      "status": "next",
       "landed": null,
       "reconciliation": null,
       "active": false,
+      "next": true,
+      "blockedBy": [],
       "systemName": "dashboards-js",
       "run": null,
       "group": "1",
@@ -1933,8 +2346,10 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         },
         {
           "issue": 6,
-          "state": "OPEN",
-          "build": "blocking",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-22T19:20:10Z",
+          "build": "clear",
           "locality": "local-repository"
         }
       ],
@@ -1979,7 +2394,8 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         {
           "issue": 6,
           "title": "Elements and the board-kind registry, in JavaScript",
-          "state": "OPEN"
+          "state": "CLOSED",
+          "stateReason": "COMPLETED"
         },
         {
           "issue": 7,
@@ -2145,7 +2561,36 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       ]
     }
   ],
-  "unscheduled": []
+  "unscheduled": [
+    {
+      "issue": 43,
+      "title": "Add to the design: repositories keep their boards' data, not the drawn boards",
+      "labels": [],
+      "created": "2026-12-23",
+      "system": "dashboards"
+    },
+    {
+      "issue": 42,
+      "title": "Validating deeply nested elements that share a key costs time and memory with the square of the depth",
+      "labels": [],
+      "created": "2026-12-22",
+      "system": "dashboards-js-elements"
+    },
+    {
+      "issue": 41,
+      "title": "The JavaScript validation reads inherited properties in its one-element rules",
+      "labels": [],
+      "created": "2026-12-22",
+      "system": "dashboards-js-elements"
+    },
+    {
+      "issue": 40,
+      "title": "An openFile path can name a Windows drive",
+      "labels": [],
+      "created": "2026-12-22",
+      "system": "contract"
+    }
+  ]
 }
 </script>
 
@@ -2209,6 +2654,7 @@ const STATUS={
   "in-progress":{g:"▸",l:"in progress",c:"neutral",desc:"no board: a branch or an open pull request refers to it"}, merged:{g:"✓",l:"merged · awaiting close",c:"good",desc:"no board: its pull request merged, the issue still open"},
   "not-planned":{g:"⊖",l:"closed · not planned",c:"neutral",desc:"no board: closed on the tracker as not planned"},
   duplicate:{g:"⊜",l:"closed · duplicate",c:"neutral",desc:"no board: closed on the tracker as a duplicate of another issue"},
+  closed:{g:"✓",l:"closed",c:"good",desc:"a tracking issue closed with every sub-issue of it closed: no merge of its own"},
   "no-board":{g:"–",l:"no board",c:"neutral",d:1}};
 /* an issue's closed state in a list (a roadmap item, a waits-on or blocks entry): "closed · not planned" when the tracker closed it as
    not planned, "closed · duplicate" when it closed it as a duplicate, "closed" otherwise, nothing while it is open */
@@ -2277,6 +2723,9 @@ const HOLD={blocks:{g:"⊘",l:"blocks",c:"warning",desc:"this issue is still ope
 const holdOf=(x,r)=>HOLD[x.hold]?x.hold:r.state==="CLOSED"||stOf(r)==="landed"?"enables":"blocks";
 const pill=(d,word,extra)=>`<span class="verdict-pill ${d.c}${d.d?" dashed":""}${d.h?" hollow":""}${extra||""}"><i aria-hidden="true">${d.g}</i>${esc(word||d.l)}</span>`;
 const stOf=r=>STATUS[r.status]?r.status:"no-board";
+/* the state a Row shows: "closed" for a tracking issue closed with no merge of its own (plan/RULES.md §4, the closed row; §5), whose status is landed
+   and whose Row carries closed; else its status. What only asks whether the work is done reads stOf(). */
+const stShown=r=>r&&r.closed===true&&stOf(r)==="landed"?"closed":stOf(r);
 /* [route-line] A unit landed into its tracking issue's branch, not the default branch (plan/RULES.md §5; §3, "The units' own runs"): the row's
    landed.into while the tracking issue's own row is not landed (its board not built), "" otherwise; its State cell reads "landed into <name>",
    and plain "landed" once the tracking issue has landed. LANDED_INTO_KEY() is its Legend entry, drawn only where a row reads so. */
@@ -2288,10 +2737,10 @@ const LANDED_INTO_KEY=()=>ROWS.some(r=>landedInto(r))?`<span>${pill(STATUS.lande
    "1 of 11 landed · #47 in progress (Plan) · #62 up next", with a thin bar of units landed; "planned · 11 units" before any unit
    starts; "landed · 11 of 11" once all have landed. A unit whose run waits reads "waiting on you". A halted, escalated or cancelled
    tracking issue keeps its pill above the summary. A unit at its fix step is named by the route board.js records for it, "Correction"
-   or "Resolution" (GUIDANCE.md §11, "A run's step by its name where a line still showed its id"). */
+   or "Resolution" (GUIDANCE.md §4, "A qa pass is named "Quality Review N""). */
 const unitRunWord=u=>u.step==="halted"?"waiting on you":u.step==="escalated"?"escalated":u.step==="cancelled"?"run cancelled":`in progress${u.step?` (${esc(stepLabel(u.step,{route:u.route||null}))})`:""}`;
 function chainText(c){ const extra=[c.dropped?`${c.dropped} dropped`:"",c.deferred?`${c.deferred} deferred`:"",c.left?`${c.left} left for later`:""].filter(Boolean);
-  if(c.done) return [`<b>landed</b> · ${c.landed} of ${c.total}`,...extra].join(" · ");
+  if(c.done) return [`<b>${c.closed?"closed":"landed"}</b> · ${c.landed} of ${c.total}`,...extra].join(" · ");
   if(c.planned) return [`<b>planned</b> · ${c.total?`${c.total} unit${c.total===1?"":"s"}`:"no units yet"}`,...extra].join(" · ");
   return [`<b>${c.landed} of ${c.total} landed</b>`,...(c.current||[]).map(u=>`${u.issue?ilink(u.issue):esc(u.slug)} ${unitRunWord(u)}`),
     c.next?`${c.next.issue?ilink(c.next.issue):esc(c.next.slug)} up next${(c.next.blockedBy||[]).length?`, blocked by ${c.next.blockedBy.map(blockerRef).join(", ")}`:""}`:"",...extra].filter(Boolean).join(" · "); }
@@ -2333,7 +2782,7 @@ function liveMark(src,key,cb){ if(!src){ cb(null); return; } const sc=document.c
 const relTo=(base,href)=>/^[a-z][a-z0-9+.-]*:/i.test(href)||href.startsWith("/")?href:base.replace(/[^/]*$/,"")+href;
 const relLink=b=>typeof b==="string"&&!!b.trim()&&!/^[a-z][a-z0-9+.-]*:/i.test(b)&&!/^[\\/]/.test(b);
 const hasLinks=()=>!!B.links&&typeof B.links==="object"&&!Array.isArray(B.links);
-/* the links' keys: repoBoard (GUIDANCE.md §11, "Boards, never pages"); a board written before reads repoPage alike */
+/* the links' keys: repoBoard (plan/RULES.md §5, "Its links"); a board written before reads repoPage alike */
 const linkOf=(L,k)=>L?(L[k]!==undefined?L[k]:L[{repoBoard:"repoPage"}[k]]):undefined;
 const sharedLink=k=>hasLinks()?(relLink(linkOf(B.links,k))?linkOf(B.links,k):null):({repoBoard:`${BASE}../dashboards/index.html`,readme:`${BASE}README.md`})[k]||null;
 const linkOr=(href,text)=>href?`<a href="${esc(href)}">${text}</a>`:text;
@@ -2396,7 +2845,7 @@ const treeBtn=e=>{ const x=e.x, n=x.kids.length; return n?`<button type="button"
 const treeGuides=e=>e.depth?`${e.rails.map((c,i)=>c?`<span class="tg v" style="--i:${i}"></span>`:"").join("")}<span class="tg ${e.last?"l":"t"}" style="--i:${e.depth-1}"></span>`:"";
 /* what is under a level: its direct sub-issues, and what is at work, waiting, up next and landed below it; a tracking Row with children counts only through them */
 const treeCount=(x,p)=>x.kids.length?x.kids.reduce((s,c)=>s+treeCount(c,p),0)||(x.row&&p(x.row)?1:0):(x.row&&p(x.row)?1:0);
-const treeBelow=x=>{ let w=0; x.kids.forEach(c=>{ w+=treeCount(c,r=>!!r.active); }); const sum=p=>x.kids.reduce((s,c)=>s+treeCount(c,p),0), wait=sum(r=>["halted","escalated"].includes(stOf(r))), nx=sum(r=>stOf(r)==="next"), ld=sum(r=>stOf(r)==="landed");
+const treeBelow=x=>{ let w=0; x.kids.forEach(c=>{ w+=treeCount(c,r=>!!r.active); }); const sum=p=>x.kids.reduce((s,c)=>s+treeCount(c,p),0), wait=sum(r=>["halted","escalated"].includes(stOf(r))), nx=sum(r=>stOf(r)==="next"), ld=sum(r=>stShown(r)==="landed");
   return `<div class="sub">${[treeWord(x.kids.length),w?`${w} at work`:"",wait?`${wait} waiting on you`:"",nx?`${nx} up next`:"",ld?`${ld} landed`:""].filter(Boolean).join(" · ")}</div>`; };
 /* a line with no Row of its own: the tracker's state, and "not started" (dashed) for an open sub-issue with no run; a closing reason as the status Legend names it */
 const treeBareStatus=x=>x.state==="CLOSED"?(x.stateReason==="NOT_PLANNED"?"not-planned":x.stateReason==="DUPLICATE"?"duplicate":null):(!x.kids.length&&x.state==="OPEN"?"not-started":null);
@@ -2419,24 +2868,24 @@ function render(){
   /* the tags (GUIDANCE.md §6, "The header"): each its label (.ck) and its value; when and from which commit it was generated are one tag */
   const tag=(ck,v,cls)=>`<span class="chip${cls?" "+cls:""}"><span class="ck">${ck}</span> ${v}</span>`;
   $("#chips").innerHTML=[tag("generated",`<b>${when(B.generated||"")}</b>${t.sha?` · from <b>${esc(t.ref||"")} ${esc(t.sha)}</b>`:""}`),B.live?tag("live view",`from <b>${esc(B.live.worktrees)}</b> worktree${B.live.worktrees===1?"":"s"}, each issue's freshest board`):"",tag("tracker as of",`<b>${day(B.asOf||"")}</b>`)].filter(Boolean).join("");
-  const n=k=>ROWS.filter(r=>stOf(r)===k).length;
+  const n=k=>ROWS.filter(r=>stShown(r)===k).length;
   const nexts=ROWS.filter(r=>stOf(r)==="next");
   /* the Runs tile's bar: every run by its state; the Landed tile's: landed, complete, merged, and the closed ones not counted */
-  const RUNSEG=[["landed","good","landed"],["merged","good","merged · awaiting close"],["complete","hollow","complete · not merged"],["building","accent","building"],["planning","accent","planning"],["in-progress","accent","in progress, no board"],["halted","warning","waiting on you"],["escalated","serious","escalated"],["next","pln","next · not started"],["not-started","pln","not started"],["no-board","pln","no board"],["abandoned","critical","cancelled"],["not-planned","neutral","closed · not planned"],["duplicate","neutral","closed · duplicate"]];
+  const RUNSEG=[["landed","good","landed"],["merged","good","merged · awaiting close"],["complete","hollow","complete · not merged"],["building","accent","building"],["planning","accent","planning"],["in-progress","accent","in progress, no board"],["halted","warning","waiting on you"],["escalated","serious","escalated"],["next","pln","next · not started"],["not-started","pln","not started"],["no-board","pln","no board"],["abandoned","critical","cancelled"],["not-planned","neutral","closed · not planned"],["duplicate","neutral","closed · duplicate"],["closed","neutral","closed, no merge of its own"]];
   const segOf=keys=>{ const parts=RUNSEG.filter(([k])=>keys.includes(k)).map(([k,c,l])=>({n:n(k),c,l:`${STATUS[k].g} ${l}`})).filter(p=>p.n);
     return parts.length?`<div class="seg-bar" role="img" aria-label="${esc(parts.map(p=>`${p.n} ${p.l}`).join(", "))}">${parts.map(p=>`<i class="${p.c}" style="flex:${p.n}" title="${esc(`${p.n} ${p.l}`)}"></i>`).join("")}</div><div class="legend">${[...new Map(parts.map(p=>[p.c+p.l,p])).values()].map(p=>`<span><i class="segk ${p.c}"></i>${esc(p.l)}</span>`).join("")}</div>`:""; };
-  const bars={Runs:segOf(RUNSEG.map(x=>x[0])),Landed:segOf(["landed","complete","merged","not-planned","duplicate"])};
-  $("#kpis").innerHTML=[["Runs",ROWS.length,`${(B.roadmap||[]).length} tracking issue${(B.roadmap||[]).length===1?"":"s"}`],["Active now",ROWS.filter(r=>r.active).length,"in a FullPulse below"],["Waiting on you",n("halted"),"halted runs"],["Landed",n("landed"),[n("complete")?`${n("complete")} more complete, not merged`:"",n("merged")?`${n("merged")} merged, awaiting close`:"",n("not-planned")?`${n("not-planned")} closed as not planned, not counted`:"",n("duplicate")?`${n("duplicate")} closed as duplicates, not counted`:""].filter(Boolean).join(" · ")||"merged"],["Up next",nexts.length,{html:nexts.length?nexts.map(r=>ilink(r.issue)).join(", ")+" · not started":"no unit named next"}],["Not started",n("not-started")+n("no-board"),(()=>{ const ns=ROWS.filter(r=>["not-started","no-board"].includes(stOf(r))), o=ns.filter(r=>r.tracker||stOf(r)==="no-board").length, u=ns.length-o; return [u?`${u} unit${u===1?"":"s"} of a tracking issue`:"",o?`${o} other issue${o===1?"":"s"}, from the tracker`:""].filter(Boolean).join(" · ")||"none"; })()]].map(([l,v,s])=>`<div class="kpi-tile"><div class="l">${l}</div><div class="v">${v}</div><div class="s">${s&&s.html!=null?s.html:esc(s)}</div>${bars[l]||""}</div>`).join("");
+  const bars={Runs:segOf(RUNSEG.map(x=>x[0])),Landed:segOf(["landed","complete","merged","not-planned","duplicate","closed"])};
+  $("#kpis").innerHTML=[["Runs",ROWS.length,`${(B.roadmap||[]).length} tracking issue${(B.roadmap||[]).length===1?"":"s"}`],["Active now",ROWS.filter(r=>r.active).length,"in a FullPulse below"],["Waiting on you",n("halted"),"halted runs"],["Landed",n("landed"),[n("complete")?`${n("complete")} more complete, not merged`:"",n("merged")?`${n("merged")} merged, awaiting close`:"",n("not-planned")?`${n("not-planned")} closed as not planned, not counted`:"",n("duplicate")?`${n("duplicate")} closed as duplicates, not counted`:"",n("closed")?`${n("closed")} closed with no merge of ${n("closed")===1?"its":"their"} own, not counted`:""].filter(Boolean).join(" · ")||"merged"],["Up next",nexts.length,{html:nexts.length?nexts.map(r=>ilink(r.issue)).join(", ")+" · not started":"no unit named next"}],["Not started",n("not-started")+n("no-board"),(()=>{ const ns=ROWS.filter(r=>["not-started","no-board"].includes(stOf(r))), o=ns.filter(r=>r.tracker||stOf(r)==="no-board").length, u=ns.length-o; return [u?`${u} unit${u===1?"":"s"} of a tracking issue`:"",o?`${o} other issue${o===1?"":"s"}, from the tracker`:""].filter(Boolean).join(" · ")||"none"; })()]].map(([l,v,s])=>`<div class="kpi-tile"><div class="l">${l}</div><div class="v">${v}</div><div class="s">${s&&s.html!=null?s.html:esc(s)}</div>${bars[l]||""}</div>`).join("");
   let h=`<thead><tr><th>Issue</th><th>State</th><th>Now</th><th>${PASS_NAME}s</th><th>Depends on</th><th>Blocks · enables</th></tr></thead><tbody>`;
   const treeFocused=treeFocus(), forest=issueForest(ROWS,B.groups||[],B.roadmap||[]);
   treeFlat(forest,"").forEach(e=>{ if(e.head){ const g=e.head; h+=`<tr class="grp"><th colspan="6">${esc(g.title)}</th></tr>`; return; } if(!e.x.row){ h+=treeBare(e); return; } const r=e.x.row;
     const st=stOf(r), qa=qaShown(r);
       /* "closed" beside a clear dependency says nothing its pill does not: only a closing reason is kept there */
       const iss=(x,bub,dep)=>{ const cw=closedWord(x), say=cw&&!(dep&&x.build==="clear"&&cw==="closed"); return `<span class="dep-item">${ilink(x.issue,x.repo)} ${bub}${say?`<small>${esc(cw)}</small>`:""}</span>`; };
-      h+=`<tr class="run${st==="no-board"||st==="not-started"||st==="next"?" nob":""}" data-sys="${esc(r.system||"")}" style="--d:${e.depth}"${treeAttrs(e)}><td>${treeBtn(e)}<span class="t">${pair(r.issue,r.title)}</span>${e.x.kids.length?treeBelow(e.x):""}<div class="sub"><span class="${r.systemArchived?"sysarch":""}"><span class="sw" data-sys="${esc(r.system||"")}"></span>${esc(r.systemName||"no system recorded")}</span>${r.systemArchived?` <span class="archtag">⊟ archived</span>`:""}${r.parent&&!e.x.up?` · part of ${ilink(r.parent)}`:""}${r.fixOf?` · fix to ${ilink(r.fixOf)}`:""}</div>${treeGuides(e)}</td><td>${r.chain?chainCell(r,st):pill(STATUS[st],landedInto(r)?`landed into ${landedInto(r)}`:"",r.active?" fullpulse":st==="next"?" upnext-ring":heldRow(r)?" held":"")}${st==="next"?`<div class="tags">${TAG_NEXT}${blockedPill(r)}</div>`:""}${reconTag(r)}${r.tracker&&r.tracker.pr?`<div class="sub">${ext(`https://github.com/${B.repo}/pull/${r.tracker.pr.number}`,`PR #${esc(r.tracker.pr.number)}`)} ${r.tracker.pr.state==="MERGED"?"merged":"open"}</div>`:""}${r.step?`<div class="sub">step ${esc(stepLabel(r.step,rowCtx(r)))}</div>`:""}${r.branch?`<div class="sub">branch <code>${esc(r.branch)}</code></div>`:""}</td><td>${rich(r.detail||"")}${r.landed?`<div class="sub">${[r.landed.pr?`PR #${esc(r.landed.pr)}`:"",r.landed.version?esc(r.landed.version):"",r.landed.date?when(r.landed.date):""].filter(Boolean).join(" · ")}</div>`:""}</td><td>${qa.length?`<div class="qas">${qa.map(p=>{ const d=QA[qaKey(r,p)]; return `<span class="qa1">${pill(d,`${passName(p.pass)} · ${d.l}`)}${inPlaceMark(p)}${(typeof hook==="function"?hook("review-cell",r,p):"")}</span>`; }).join("")}</div>`:""}${qa.length&&r.qaMax?`<div class="sub">of at most ${esc(r.qaMax)}</div>`:""}</td><td>${(r.waitsOn||[]).length?`<div class="deps">${r.waitsOn.map(x=>iss(x,depPill(x),1)).join("")}</div>`:""}</td><td>${(r.blocks||[]).length?`<div class="deps">${r.blocks.map(x=>iss(x,pill(HOLD[holdOf(x,r)]))).join("")}</div>`:""}</td></tr>${chainRow(r,e)}`; });
+      h+=`<tr class="run${st==="no-board"||st==="not-started"||st==="next"?" nob":""}" data-sys="${esc(r.system||"")}" style="--d:${e.depth}"${treeAttrs(e)}><td>${treeBtn(e)}<span class="t">${pair(r.issue,r.title)}</span>${e.x.kids.length?treeBelow(e.x):""}<div class="sub"><span class="${r.systemArchived?"sysarch":""}"><span class="sw" data-sys="${esc(r.system||"")}"></span>${esc(r.systemName||"no system recorded")}</span>${r.systemArchived?` <span class="archtag">⊟ archived</span>`:""}${r.parent&&!e.x.up?` · part of ${ilink(r.parent)}`:""}${r.fixOf?` · fix to ${ilink(r.fixOf)}`:""}</div>${treeGuides(e)}</td><td>${r.chain?chainCell(r,st):pill(STATUS[stShown(r)],landedInto(r)?`landed into ${landedInto(r)}`:"",r.active?" fullpulse":st==="next"?" upnext-ring":heldRow(r)?" held":"")}${st==="next"?`<div class="tags">${TAG_NEXT}${blockedPill(r)}</div>`:""}${reconTag(r)}${r.tracker&&r.tracker.pr?`<div class="sub">${ext(`https://github.com/${B.repo}/pull/${r.tracker.pr.number}`,`PR #${esc(r.tracker.pr.number)}`)} ${r.tracker.pr.state==="MERGED"?"merged":"open"}</div>`:""}${r.step?`<div class="sub">step ${esc(stepLabel(r.step,rowCtx(r)))}</div>`:""}${r.branch?`<div class="sub">branch <code>${esc(r.branch)}</code></div>`:""}</td><td>${rich(r.detail||"")}${r.landed?`<div class="sub">${[r.landed.pr?`PR #${esc(r.landed.pr)}`:"",r.landed.version?esc(r.landed.version):"",r.landed.date?when(r.landed.date):""].filter(Boolean).join(" · ")}</div>`:""}</td><td>${qa.length?`<div class="qas">${qa.map(p=>{ const d=QA[qaKey(r,p)]; return `<span class="qa1">${pill(d,`${passName(p.pass)} · ${d.l}`)}${inPlaceMark(p)}${(typeof hook==="function"?hook("review-cell",r,p):"")}</span>`; }).join("")}</div>`:""}${qa.length&&r.qaMax?`<div class="sub">of at most ${esc(r.qaMax)}</div>`:""}</td><td>${(r.waitsOn||[]).length?`<div class="deps">${r.waitsOn.map(x=>iss(x,depPill(x),1)).join("")}</div>`:""}</td><td>${(r.blocks||[]).length?`<div class="deps">${r.blocks.map(x=>iss(x,pill(HOLD[holdOf(x,r)]))).join("")}</div>`:""}</td></tr>${chainRow(r,e)}`; });
   $("#runs").innerHTML=h+"</tbody>"; paint($("#runs")); treeRefocus(treeFocused);
   const tops=new Map(); ROWS.filter(r=>!r.systemArchived).forEach(r=>{ const s=sysOf(r.system), k=sysLit(s)?sysK(s):0; if(!tops.has(k)) tops.set(k,{c:sysColour(r.system),n:new Set()}); tops.get(k).n.add(k?(s.top||s.name):"no system colour"); });
-  const used=new Set([...ROWS.filter(r=>!r.chain||["halted","escalated","abandoned"].includes(stOf(r))).map(stOf),...treeUsed(forest)]), qv=new Set(ROWS.flatMap(r=>qaShown(r).map(p=>qaKey(r,p)))), dv=new Set(ROWS.flatMap(r=>(r.waitsOn||[]).map(x=>x.build).filter(k=>DEP[k]))), lv=new Set(ROWS.flatMap(r=>(r.waitsOn||[]).map(locOf).filter(Boolean).map(L=>L.k))), dn=ROWS.some(r=>(r.waitsOn||[]).some(x=>x.why)), hv=new Set(ROWS.flatMap(r=>(r.blocks||[]).map(x=>holdOf(x,r))));
+  const used=new Set([...ROWS.filter(r=>!r.chain||["halted","escalated","abandoned"].includes(stOf(r))).map(stShown),...treeUsed(forest)]), qv=new Set(ROWS.flatMap(r=>qaShown(r).map(p=>qaKey(r,p)))), dv=new Set(ROWS.flatMap(r=>(r.waitsOn||[]).map(x=>x.build).filter(k=>DEP[k]))), lv=new Set(ROWS.flatMap(r=>(r.waitsOn||[]).map(locOf).filter(Boolean).map(L=>L.k))), dn=ROWS.some(r=>(r.waitsOn||[]).some(x=>x.why)), hv=new Set(ROWS.flatMap(r=>(r.blocks||[]).map(x=>holdOf(x,r))));
   $("#runs-key").innerHTML=treeLegend(forest)+[...tops.values()].map(v=>`<span><i class="sbar" style="--c:${v.c}"></i>${esc([...v.n].join(", "))}</span>`).join("")+(ROWS.some(r=>r.systemArchived)?`<span><i class="sbar arch" style="--c:var(--muted)"></i><span class="archtag">⊟ archived</span>its system is archived: no longer developed, no colour of its own</span>`:"")+(()=>{ const sts=new Set(forest.nodes.flatMap(x=>chainUnits(x.row||x,x).map(u=>u.st))); return (sts.has("done")?`<span><i class="sbk"></i>a tracking issue's unit, in landing order: landed</span>`:"")+(sts.has("cur")?`<span><i class="sbk cur"></i>bold: a unit in progress, or complete and not merged</span>`:"")+(sts.has("todo")?`<span><i class="sbk todo"></i>dashed: a unit to come</span>`:""); })()+Object.keys(STATUS).filter(k=>used.has(k)).map(k=>`<span>${pill(STATUS[k])}${STATUS[k].desc?` ${esc(STATUS[k].desc)}`:""}</span>`).join("")+LANDED_INTO_KEY()+[...qv].filter(v=>QA[v]).map(v=>`<span>${pill(QA[v])} ${v==="running"?`the ${REVIEW} running now`:v==="none"?`a ${REVIEW} recorded as running on a board that has landed or was cancelled: no verdict on record`:`a ${REVIEW} verdict`}, by its ${PASS_NAME} number</span>`).join("")+["fixed","fixing"].map(k=>ROWS.flatMap(r=>qaShown(r)).find(p=>p.inPlace===k)).filter(Boolean).map(p=>`<span>${inPlaceMark(p)} ${esc(INPLACE.desc[p.inPlace])}</span>`).join("")+Object.keys(DEP).filter(k=>dv.has(k)).map(k=>`<span>${pill(DEP[k])} a dependency's build state: ${esc(DEP[k].desc)}</span>`).join("")+Object.keys(LOC).filter(k=>lv.has(k)).map(k=>`<span>${locChip({k},k==="external"?"external · name":"")} a dependency's locality: ${esc(LOC[k].desc)}</span>`).join("")+(dn?`<span>a dependency with no build state or locality drawn: no rule fits (its reason on hover)</span>`:"")+Object.keys(HOLD).filter(k=>hv.has(k)).map(k=>`<span>${pill(HOLD[k])} ${esc(HOLD[k].desc)}</span>`).join("")+(ROWS.some(r=>r.active)?`<span><i class="gl"></i>FullPulse, breathing: being worked on now</span>`:"")+(ROWS.some(heldRow)?`<span><i class="hold"></i>Ring alone, still: being worked on, paused while the run waits on you</span>`:"")+(used.has("next")?`<span><i class="nx"></i>${TAG_NEXT} still outer Ring: the next unit, not started</span>`:"")+(ROWS.some(r=>stOf(r)==="next"&&(r.blockedBy||[]).length)?`<span>${pill(BLOCKED,"blocked by #n")} a blocker of the next unit has not landed</span>`:"")+(used.has("no-board")||used.has("not-started")||used.has("next")?`<span><i class="pln"></i>dashed: not started</span>`:"")+Object.keys(RECON).filter(k=>ROWS.some(r=>(reconOf(r)||{}).state===k)).map(k=>`<span>${pill(RECON[k])} ${esc(RECON[k].desc)}</span>`).join("")+(ROWS.length?"":`<span><i class="pln"></i>no runs recorded yet</span>`)+(typeof hook==="function"?hook("runs-legend"):"");
   const cards=[];
   cards.push(`<div class="card"><h3>Roadmap <small>${(B.roadmap||[]).length} item${(B.roadmap||[]).length===1?"":"s"} · ${day(B.asOf||"")}</small></h3>${(B.roadmap||[]).length?`<ul class="issues">${B.roadmap.map(m=>`<li><span class="nm">${pair(m.issue,m.title)}</span><ul class="issues">${(m.items||[]).map(i=>`<li><span class="nm">${i.title?pair(i.issue,i.title):ilink(i.issue)} <small>${esc(closedWord(i)||(i.state||"").toLowerCase())}</small></span></li>`).join("")}</ul></li>`).join("")}</ul>`:`<p class="lede">No tracking issue is open.</p>`}</div>`);
@@ -2923,9 +3372,9 @@ function flowWire(el,id){ if(!el||el.__flowWired) return; el.__flowWired=true;
 /* The repository work board's cumulative flow: on Runs, under its lede (its host, slot-s31), from board.json rows' created and landed.date; an
    issue closed without landing (cancelled, not planned or a duplicate) is counted, not drawn, so the band stays the work still open */
 const FLOW_ID="flow", FLOW_CLOSED=["abandoned","not-planned","duplicate"];
-const flowItems=()=>(ROWS||[]).filter(r=>r&&r.issue!=null).map(r=>{ const st=stOf(r); return {issue:r.issue,title:r.title,created:r.created,landed:r.landed&&r.landed.date,isLanded:st==="landed",closed:FLOW_CLOSED.includes(st)}; });
+const flowItems=()=>(ROWS||[]).filter(r=>r&&r.issue!=null).map(r=>{ const st=stOf(r); return {issue:r.issue,title:r.title,created:r.created,landed:r.landed&&r.landed.date,isLanded:st==="landed"&&!r.closed,closed:r.closed===true||FLOW_CLOSED.includes(st)}; });
 const flowDate=()=>B.generated||B.asOf||null;
-const FLOW_OPTS={what:"issue",closedWords:"closed without landing (cancelled, not planned or a duplicate)",lede:"The issues on this board, filed and landed, day by day: the band between the two lines is the work still open.",
+const FLOW_OPTS={what:"issue",closedWords:"closed without landing (cancelled, not planned, a duplicate, or a tracking issue closed with no merge of its own)",lede:"The issues on this board, filed and landed, day by day: the band between the two lines is the work still open.",
   none:"No issue on this board has a recorded filing date: there is nothing to draw yet.",kicker:"issues on this board · one day",key:d=>"flow:"+d,issueKey:r=>issueKey(B.repo,r.issue),link:r=>ilink(r.issue),pair:r=>pair(r.issue,r.title)};
 addDisplay({id:FLOW_ID,host:"slot-s31",
   has(){ return flowItems().some(x=>!x.closed&&!!flowDay(x.created)); },
@@ -3040,7 +3489,7 @@ const isOpen=n=>n.row?n.row.state!=="CLOSED"&&!["landed","merged","abandoned","n
 const short=repo=>String(repo).split("/").pop().slice(0,2).toUpperCase();
 function kit(N){ const label=k=>{ const n=N.get(k); return !n?String(k):n.repo?`${short(n.repo)}#${n.issue}`:`#${n.issue}`; };
   const cls=k=>{ const n=N.get(k); return n&&n.row?ROW_CLS[stOf(n.row)]||"st-pending":"st-none"; };
-  const state=k=>{ const n=N.get(k); if(!n) return ""; if(n.row) return STATUS[stOf(n.row)].l; return `no board here · ${n.dep&&n.dep.state==="CLOSED"?closedWord(n.dep)||"closed":"open"}`; };
+  const state=k=>{ const n=N.get(k); if(!n) return ""; if(n.row) return STATUS[stShown(n.row)].l; return `no board here · ${n.dep&&n.dep.state==="CLOSED"?closedWord(n.dep)||"closed":"open"}`; };
   const name=k=>{ const n=N.get(k); if(!n) return esc(k); return n.row?pair(n.issue,n.row.title):ilink(n.issue,n.repo); };
   const word=k=>{ const n=N.get(k); return !n?String(k):n.repo?`${n.repo}#${n.issue}`:`#${n.issue}`; };
   return {label,cls,state,name,word}; }
