@@ -69,7 +69,7 @@ Nothing to adopt. No code in the repository draws a `board-elements/1` document,
 this unit replaces. What the unit stands beside stays as it is:
 
 - **The HTML boards** keep drawing from their templates, which are the dashboards skill's and whose verdicts are the
-  architecture's, unit by unit ([§8.1](../architecture.md#81-the-dashboards-skill-claude-globalskillsdashboards)). The
+  architecture's, unit by unit ([§8.1](../architecture.md#81-the-dashboards-skill-skillsdashboards)). The
   preview is no board and replaces none.
 - **The skill's strict option parser**, `system/scripts/cliargs.js`, stays in the skill. The design has it ported into
   the tooling; no port is made, since `readArguments` (`src/cli/arguments.js`) refuses an unknown option, an option with

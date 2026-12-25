@@ -70,7 +70,7 @@ contract, Experimental, changes in place under its major: its stamp refuses a ti
 
 Nothing to adopt. No code in the repository builds or reads a `board-elements/1` document, and no file in it uses a
 mechanism this unit replaces. The HTML boards keep drawing from their templates, which are the dashboards skill's and
-whose verdicts are the architecture's, unit by unit ([§8.1](../architecture.md#81-the-dashboards-skill-claude-globalskillsdashboards)).
+whose verdicts are the architecture's, unit by unit ([§8.1](../architecture.md#81-the-dashboards-skill-skillsdashboards)).
 The contract's tests keep their own check of the documents: `elementProblems` in `test/gating/contract/support.js`
 is not rewritten onto `validate`, since it is the contract's statement of the eight rules apart from the package, and
 the package's validation is held to it document by document; only its reading of an entry with a kind and no key

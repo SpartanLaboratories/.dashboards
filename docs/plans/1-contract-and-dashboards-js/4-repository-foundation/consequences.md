@@ -99,7 +99,7 @@ later unit, as built:
 - **Outside this repository**, the design places three changes before later units, none of them this unit's: the names
   of the architecture's section 6 in `.github`'s `boards.md`, before any committed text here uses them; the CHANGELOG
   rule's words for a module that is released and not published, in `.github`, before [#13][i13]; and this repository
-  in the org work board's list of repositories, in `claude-global`.
+  in the org work board's list of repositories, in the dashboards skill's repository.
 
 ## 6. Follow-ups this unit leaves
 
