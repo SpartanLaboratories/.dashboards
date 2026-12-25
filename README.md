@@ -10,8 +10,8 @@ is what every module is held to.
 ## Status
 
 Nothing is released. `dashboards-js` is at `0.1.0-SNAPSHOT` and holds the Elements, Board kinds and Preview systems, the
-`preview` command and no kind of board: its test sets, its type check and its continuous integration exist. The
-contract's schemas, token sets and the documents every module is tested against are in
+`preview` command and one kind of board, the repository work board: its test sets, its type check and its continuous
+integration exist. The contract's schemas, token sets and the documents every module is tested against are in
 [`contract/`](contract/README.md), with the tests that hold them. Modules 2 to 4 are planned, and each waits for
 something:
 
@@ -24,7 +24,7 @@ something:
 
 | Module | Folders | What it is | State |
 |---|---|---|---|
-| 1 | `dashboards-js/` | a JavaScript module that holds the abstractions of dashboards: what a dashboard is, apart from any one way of drawing it | Elements, Board kinds and Preview built; no kind of board registered |
+| 1 | `dashboards-js/` | a JavaScript module that holds the abstractions of dashboards: what a dashboard is, apart from any one way of drawing it | Elements, Board kinds and Preview built; one kind of board, the repository work board |
 | 2 | `dashboards-core/`, `dashboards-desktop/` | a Kotlin library that holds the same abstractions for Kotlin code, and everything the Kotlin applications share that draws nothing | planned |
 | 3 | `app-compose/`, `app-compose-desktop/`, `app-compose-web/`, `app-compose-server/` | a rewrite from the ground up, in Kotlin with Compose Multiplatform, for the web and the desktop | planned |
 | 4 | `app-spartan-desktop/` | a desktop application that displays the dashboards locally, drawn with SpartanUI | planned |
@@ -39,11 +39,12 @@ is reached by its command alone. The entry point exports one constructor for eac
 marks, the 7 actions and the 4 placements, and `boardElements` for the top level of a `board-elements/1` document, each
 returning a frozen plain value in the form a writer of the contract writes; `validate`, which reads a `board-elements/1`
 document as a reader of the contract reads it; and the registry of board kinds, an immutable value shipped as
-`boardKinds` with no kind, with `addBoardKind`, `boardKindById`, `boardKindOfDocument` and the builders `success`,
-`failure` and `ruleProblem` for a kind's code. It also exports, as JSDoc types, the forms a consumer names: `Tree`,
-`BoardElement` and one type for each kind of element, mark, action and placement, the named values such as `Tone`, the
-forms of a part such as `Part`, `Problem` with `SchemaProblem` and `RuleProblem`, and `BoardKindId`, `BoardKind`,
-`BoardKinds` and `Outcome`. Everything it exports is pure. From `dashboards-js/`, this module runs as written:
+`boardKinds` with one kind, the repository work board, with `addBoardKind`, `boardKindById`, `boardKindOfDocument` and
+the builders `success`, `failure` and `ruleProblem` for a kind's code. It also exports, as JSDoc types, the forms a
+consumer names: `Tree`, `BoardElement` and one type for each kind of element, mark, action and placement, the named
+values such as `Tone`, the forms of a part such as `Part`, `Problem` with `SchemaProblem` and `RuleProblem`, and
+`BoardKindId`, `BoardKind`, `BoardKinds` and `Outcome`. Everything it exports is pure. From `dashboards-js/`, this
+module runs as written:
 
 ```js
 import {
@@ -112,6 +113,33 @@ nothing.
 `--out` names a new file, or one this command wrote before, which it replaces; any other file is left as it is. The
 command exits with 0 when the file is written, 1 for a file (a document that cannot be read or has problems, or a file
 that cannot be written) and 2 for a command line it does not take. The command line is Experimental.
+
+## The repository work board
+
+The kind `work-board` reads a repository work board's data file, `board.json` (schema `work-board/1`), and makes its
+`board-elements/1` document: the header and its Tiles, the runs as the tree of their sub-issue chain with the
+cumulative flow, the landed runs side by side, the runs on one clock, what waits on an issue, the Context and an
+inspector entry for each issue. From `dashboards-js/`, this module runs as written:
+
+```js
+import { readFileSync } from "node:fs";
+import { boardKindOfDocument, boardKinds } from "@spartanlaboratories/dashboards";
+
+const file = "../contract/fixtures/boards/example-owner/example-repo/docs/plans/board.json";
+const data = JSON.parse(readFileSync(file, "utf8"));
+const outcome = boardKindOfDocument(boardKinds, data)?.makeTree([data]);
+if (outcome?.success) {
+  console.log(outcome.value.tabs?.map((tab) => tab.text)); // [ 'Runs', 'Run record', 'Blocking' ]
+} else {
+  console.log(outcome?.problems ?? "no kind of board reads this document");
+}
+```
+
+The same tree stands as a file, at the same path under `contract/fixtures/expected/`, and
+[the preview](#looking-at-a-document) draws it.
+
+A kind's code is pure and reads no file: what it is given is the parsed document, and what it gives is the tree, or
+every problem of the data, each by its rule and its place.
 
 ## Building and testing `dashboards-js`
 

@@ -41,6 +41,11 @@ organization's [versioning rule](https://github.com/SpartanLaboratories/.github/
   package's first, which replaces a file only when it wrote it itself, prints a document's problems and refuses an
   option it does not know. The test of the package's pure folders holds the preview too, and holds that no file of
   `src/` or `bin/` imports a package.
+- The first kind of board in `dashboards-js`, the repository work board, registered in `boardKinds`: it reads
+  `work-board/1`, checks it, and makes its `board-elements/1` document, the same for the same data wherever it runs.
+  The contract gains three fixture boards, their index's entries and their expected documents: the dashboards skill's
+  two, copied with every name and sentence made up, and a third for what those never show. The tests that list the
+  expected documents now find them in their folders.
 
 ### Changed
 
