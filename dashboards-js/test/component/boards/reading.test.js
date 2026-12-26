@@ -151,6 +151,7 @@ describe("src/boards/reading.js", () => {
     assert.deepEqual(reading(readRepository, "o/r"), { read: "o/r", faults: [] });
     assert.deepEqual(reading(readName, "a"), { read: "a", faults: [] });
     const written = "2026-10-22T01:30:00+02:00";
+    // 1792625400 is that instant in whole seconds from 1970.
     assert.deepEqual(reading(readStamp, written), { read: 1792625400, faults: [] });
     const { read, faults } = reading(readMoment, written);
     // 20748 is the number of 22 Oct 2026, the day the string is written with.

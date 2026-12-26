@@ -53,6 +53,7 @@ describe("src/boards/runs/forest.js", () => {
       { issue: 9, parent: 99 },
     ];
     const roadmap = [{ issue: 2, items: [{ issue: 5 }, { issue: 4 }] }, { issue: 1, items: [{ issue: 5 }] }];
+    // #8 hangs under #9 by its folder, 9-gone/8-h.
     assert.equal(treeOf({ rows, roadmap }), "#1 (#4), #2 (#5), #3 (#6), #7, #8, #9".replace("#8, #9", "#9 (#8)"));
     const { nodes } = boardOf({ rows, roadmap }).forest;
     assert.deepEqual(nodes.filter(({ byFolder }) => byFolder).map(({ identity }) => identity), ["#6", "#8"]);

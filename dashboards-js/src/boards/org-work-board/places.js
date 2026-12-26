@@ -108,7 +108,8 @@ function spanOf(flows) {
 export function boardsOf(model, place) {
   const read = repositoriesOf(model).flatMap((repository) => {
     const { board } = repository;
-    // Every figure stops at the day this board was made: a repository's own dates say when its data was read.
+    // Every figure runs to the day this board was made, not to the repository's own dates, which say when its data was
+    // read. One with a later day recorded runs to that day.
     return board === undefined
       ? []
       : [{ repository, ...board, flow: flowModel(board.model.rows, model.generated?.day) }];

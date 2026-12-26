@@ -23,6 +23,7 @@ export const ODD = [
   {},
   "",
   "`#1` ``o/r#2 #0 `",
+  // Far longer than the 160 characters a document key may have.
   "x".repeat(50_000),
   "../../../../x/dashboard.html",
   "file:///C:/x/dashboard.html",
@@ -56,7 +57,7 @@ export function placesOf(value) {
 }
 
 /**
- * A JSON value with one place changed.
+ * A copy of a JSON value with one place changed; the value itself is left as it was.
  * @param {unknown} value
  * @param {Path} path
  * @param {(holder: Record<string | number, unknown>, name: string | number) => void} change

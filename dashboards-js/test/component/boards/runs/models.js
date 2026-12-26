@@ -72,6 +72,7 @@ export function elementsOf(element) {
  * @param {string} key
  * @param {...(BoardElement | undefined)} roots
  * @returns {BoardElement}
+ * @throws {assert.AssertionError}  for a key no element has
  */
 export function at(key, ...roots) {
   const element = roots.flatMap((root) => (root === undefined ? [] : elementsOf(root))).find((one) => one.key === key);
@@ -80,8 +81,8 @@ export function at(key, ...roots) {
 }
 
 /**
- * What an element says: its glyph and text, a moment as its stamp, a figure and its children's words, nothing of what
- * it says by colour alone.
+ * What an element says: its glyph and text, those of both sides of a DualStatePill, a moment as its stamp, a figure and
+ * its children's words, nothing of what it says by colour alone.
  * @param {BoardElement} element
  * @returns {string}
  */

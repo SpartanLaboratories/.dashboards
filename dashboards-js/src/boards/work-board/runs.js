@@ -31,7 +31,7 @@ export const FLOW = Object.freeze({
  * The Tab Runs.
  * @param {WorkBoard} model
  * @param {Forest} forest  the board's issue tree
- * @param {Flow} flow  the board's flow, left out for a board with no Row
+ * @param {Flow} flow  the board's flow, whose figure a board with no Row does not show
  * @param {Place} place
  * @returns {TabElement}
  */

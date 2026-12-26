@@ -106,8 +106,8 @@ describe("src/boards/org-work-board/kind.js, faults and size", () => {
 
   it("makes a board of 40 repositories in a stated time", () => {
     const start = Date.UTC(2026, 0, 1);
+    // 3,600,000 milliseconds are an hour.
     /** @param {number} hour */
-    // Milliseconds in an hour.
     const stamp = (hour) => new Date(start + hour * 3_600_000).toISOString().replace(".000Z", "Z");
     const repositories = Array.from({ length: 40 }, (_, repository) =>
       Array.from({ length: 25 }, (_unused, index) => {

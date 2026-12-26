@@ -367,6 +367,7 @@ export function buildOf(dependency) {
 export function localityOf(dependency, repo) {
   const { issue, locality } = dependency;
   if (locality === undefined) {
+    // The identity of an issue of the board's own repository is its number alone. Of any other, the owner decides.
     if (issueIdentity(issue, dependency.repo, repo).startsWith("#")) {
       return { key: "local-repository" };
     }

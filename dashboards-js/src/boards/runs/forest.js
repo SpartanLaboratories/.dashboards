@@ -244,8 +244,8 @@ function orderOf(draft) {
  * @returns {readonly Draft[]}
  */
 function rootsOf(drafts, groups) {
-  // The ranks of run, in the order they are drawn: 0, the issue of a group; 1, any other root but those of rank 2; 2, a
-  // root whose group has no issue, which stands under that group as its heading.
+  // Each root's rank is its run, and a lower rank is drawn first: 0, the issue of a group; 2, a root whose group has no
+  // issue, which stands under that group as its heading; 1, every other root.
   const ranked = drafts
     .filter(({ up }) => up === undefined)
     .map((draft) => {
@@ -400,8 +400,8 @@ function titleOf({ issue: own, title }, { groups, roadmap }) {
 }
 
 /**
- * The units of a tracking issue, for its StepBar: those its board records; else, for a Row with a chain, the Rows that
- * name it as their parent; else its sub-issues in the tree.
+ * The units of a tracking issue, for its StepBar: those its board records; else, for a Row with a chain, the Rows of its
+ * own group that name it as their parent, abandoned ones left out; else its sub-issues in the tree.
  * @param {Node} node
  * @param {WorkBoard} model
  * @returns {readonly UnitStep[]}  frozen; empty for an issue with none

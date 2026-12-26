@@ -163,7 +163,7 @@ function isRelative(address) {
  * @param {string} address
  * @param {boolean} live  whether the board is the live one
  * @returns {string | undefined}  undefined for an address with another scheme, one that begins with '/' or '\', a
- *   file: URL with no /docs/plans/ or with a '%' after it, and one that leads out of the repository
+ *   file: URL with no /docs/plans/ or with a '%' after it, and a relative one that leads out of the repository
  */
 export function repositoryPath(address, live) {
   let path;

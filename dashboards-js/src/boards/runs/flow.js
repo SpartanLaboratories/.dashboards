@@ -73,7 +73,8 @@ const CLOSED = Object.freeze(["abandoned", "not-planned", "duplicate"]);
 /**
  * The flow of a repository's Rows.
  * @param {readonly Issue[]} rows
- * @param {number} [boardDay]  the day the board shows, by its number; the last day recorded when left out
+ * @param {number} [boardDay]  the day the board shows, by its number. The flow ends on it, or on the last day recorded
+ *   where that is later or boardDay is left out
  * @returns {Flow}  its days empty where no issue has a filing day
  */
 export function flowModel(rows, boardDay) {
