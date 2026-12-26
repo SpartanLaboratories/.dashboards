@@ -1,8 +1,8 @@
 // The elements every display of a board repeats: an issue's Chip, a line of an issue and its title, a labelled fact, a
-// Cell, a moment, a sentence with code and references, and a Legend with its entries and their samples. Each function
-// returns elements in the writer's form, frozen, or undefined where there is nothing to say. Every function here is
-// pure, and takes values a reader has checked: what a key is made of holds no white space.
-import { openLink } from "../elements/actions.js";
+// Cell, a moment, a sentence with code and references, a Legend with its entries and their samples, and the lines of
+// the footer. Each function returns elements in the writer's form, frozen, or undefined where there is nothing to say.
+// Every function here is pure, and takes values a reader has checked: what a key is made of holds no white space.
+import { openFile, openLink } from "../elements/actions.js";
 import { Box, Cell, Chip, CodeLabel, Group, Label, Legend, Text } from "../elements/elements.js";
 import { wrap } from "../elements/placements.js";
 import { issueIdentity, issueLabel, issueUrl, pullUrl } from "./links.js";
@@ -11,9 +11,10 @@ import { piecesOf } from "./prose.js";
 /** @import * as Types from "../elements/types.js" */
 
 /**
- * Where a repository's issues stand on a board: prefix, the string the keys of its Rows begin with; repo, the
- * repository its numbers stand in; and boardOf, which gives the action that opens an issue's board, or undefined for
- * an issue that has none to open.
+ * Where issues stand on a board: prefix, the string the keys of its Rows begin with; repo, the repository whose issues
+ * are written with their number alone; and boardOf, which gives the action that opens an issue's board, or undefined
+ * for an issue that has none to open. An empty repo stands for a display of several repositories: every issue is
+ * written with its repository there, and none is given without one.
  * @typedef {{
  *   readonly prefix: string;
  *   readonly repo: string;
@@ -260,5 +261,26 @@ export function boxEntry(key, look, words) {
 export function legendOf(key, head, entries) {
   const held = kept(entries);
   return held.length === 0 ? undefined : Legend({ key, ...(head === undefined ? {} : { text: head }), children: held });
+}
+//endregion
+
+//region The footer
+/**
+ * The lines a board ends with: the data file it is made from, and what is right where the two differ.
+ * @param {string} path  the file's path in the board's own repository
+ * @returns {readonly Types.BoardElement[]}
+ */
+export function footerLines(path) {
+  const key = "footer/line";
+  return kept([
+    lineOf(key, [
+      Text({ key: `${key}/words`, text: "Corresponds to" }),
+      CodeLabel({ key: `${key}/file`, action: openFile({ path }), text: path }),
+    ]),
+    Text({
+      key: "footer/authority",
+      text: "Code and the Markdown beside this board are authoritative on any conflict.",
+    }),
+  ]);
 }
 //endregion

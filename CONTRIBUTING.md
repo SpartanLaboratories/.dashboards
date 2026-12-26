@@ -48,8 +48,9 @@ their first unit on. Neither starts the other.
   `bin/` read and write files. What the package needs from the contract it holds as its own copies, which gating tests
   hold to the contract's files. `package.json`'s `exports` names `./src/index.js` alone.
 - A kind of board stands in `src/boards/<kind>/` and is added to the registry in `src/kinds/shipped.js`; what two kinds
-  share stands in `src/boards/`. A kind checks every value of its data before a constructor sees it, returns a data
-  fault as a rule problem and throws for none.
+  share stands in `src/boards/`, and what the boards of runs share, the repository work board and the org work board, in
+  `src/boards/runs/`, which is no kind. A kind checks every value of its data before a constructor sees it, returns a
+  data fault as a rule problem and throws for none.
 - `src/preview/page-script.js` holds one function, which the preview's file carries as its own source text. The module
   imports nothing and holds nothing beside the function and its types; the function names nothing outside itself but the
   language's globals and the page it is given; and its text holds no `<!--`, `<script` or `</script`.

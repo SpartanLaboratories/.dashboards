@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { placeOf, workBoard } from "../../../../src/boards/work-board/kind.js";
 import { validate } from "../../../../src/elements/validate.js";
-import { modelOf } from "./models.js";
+import { at, keys, lines, modelOf, wordsOf } from "../runs/models.js";
 
 /** @param {object} [fields] */
 const dataOf = (fields) => ({ schema: "work-board/1", repo: "o/r", rows: [{ issue: 1 }], ...fields });
@@ -92,5 +92,48 @@ describe("src/boards/work-board/kind.js", () => {
 
   it("reads the first document alone", () => {
     assert.deepEqual(treeOf([dataOf(), dataOf({ rows: 5 })]), treeOf([dataOf()]));
+  });
+
+  it("gives the board's Legend the systems of its unarchived Rows, then of its unscheduled issues", () => {
+    const systems = [
+      { slug: "a", name: "A", slot: 3 },
+      { slug: "b", name: "B", slot: 2 },
+      { slug: "c", name: "C", slot: 3 },
+    ];
+    const rows = [
+      { issue: 1, system: "a" },
+      { issue: 2, system: "b", systemArchived: true },
+    ];
+    const [legend] = treeOf([dataOf({ systems, rows, unscheduled: [{ issue: 3, system: "c" }] })]).legends ?? [];
+    assert.deepEqual(keys(legend), ["legend/systems/system-3", "legend/systems/archived"]);
+    assert.equal(lines(legend)[0], "A, C");
+  });
+
+  it("ends the flow on the tracker's day where the data was generated on none", () => {
+    const rows = [{ issue: 1, created: "2027-03-10" }];
+    /** @param {object} fields */
+    const until = (fields) => {
+      const [runs] = treeOf([dataOf({ rows, asOf: "2027-03-12T08:00:00Z", ...fields })]).tabs ?? [];
+      assert.ok(runs !== undefined);
+      return wordsOf(at("flow/until", runs));
+    };
+    assert.equal(until({}), "no projection: the lines stop at the board's date, 12 Mar 2027");
+    assert.equal(until({ generated: "one day" }), until({}));
+    assert.notEqual(until({ generated: "2027-03-14" }), until({}));
+  });
+
+  it("names the file the board is made from, and what is right where the two differ", () => {
+    for (const [fields, path] of /** @type {const} */ ([
+      [{}, "docs/plans/board.json"],
+      [{ live: {} }, "docs/plans/.live/board.json"],
+    ])) {
+      const made = workBoard.makeTree([{ schema: "work-board/1", repo: "o/r", ...fields }]);
+      assert.ok(made.success);
+      const [, line, authority] = made.value.footer ?? [];
+      assert.ok(line !== undefined && authority !== undefined);
+      assert.equal(wordsOf(line), `Corresponds to ${path}`);
+      assert.deepEqual(at("footer/line/file", line).action, { kind: "openFile", path });
+      assert.equal(wordsOf(authority), "Code and the Markdown beside this board are authoritative on any conflict.");
+    }
   });
 });

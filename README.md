@@ -10,10 +10,10 @@ is what every module is held to.
 ## Status
 
 Nothing is released. `dashboards-js` is at `0.1.0-SNAPSHOT` and holds the Elements, Board kinds and Preview systems, the
-`preview` command and one kind of board, the repository work board: its test sets, its type check and its continuous
-integration exist. The contract's schemas, token sets and the documents every module is tested against are in
-[`contract/`](contract/README.md), with the tests that hold them. Modules 2 to 4 are planned, and each waits for
-something:
+`preview` command and two kinds of board, the repository work board and the org work board: its test sets, its type
+check and its continuous integration exist. The contract's schemas, token sets and the documents every module is tested
+against are in [`contract/`](contract/README.md), with the tests that hold them. Modules 2 to 4 are planned, and each
+waits for something:
 
 - module 1 waits for nothing outside the repository;
 - modules 2 and 3 wait for the organization's build framework,
@@ -24,7 +24,7 @@ something:
 
 | Module | Folders | What it is | State |
 |---|---|---|---|
-| 1 | `dashboards-js/` | a JavaScript module that holds the abstractions of dashboards: what a dashboard is, apart from any one way of drawing it | Elements, Board kinds and Preview built; one kind of board, the repository work board |
+| 1 | `dashboards-js/` | a JavaScript module that holds the abstractions of dashboards: what a dashboard is, apart from any one way of drawing it | Elements, Board kinds and Preview built; two kinds of board, the repository work board and the org work board |
 | 2 | `dashboards-core/`, `dashboards-desktop/` | a Kotlin library that holds the same abstractions for Kotlin code, and everything the Kotlin applications share that draws nothing | planned |
 | 3 | `app-compose/`, `app-compose-desktop/`, `app-compose-web/`, `app-compose-server/` | a rewrite from the ground up, in Kotlin with Compose Multiplatform, for the web and the desktop | planned |
 | 4 | `app-spartan-desktop/` | a desktop application that displays the dashboards locally, drawn with SpartanUI | planned |
@@ -39,12 +39,12 @@ is reached by its command alone. The entry point exports one constructor for eac
 marks, the 7 actions and the 4 placements, and `boardElements` for the top level of a `board-elements/1` document, each
 returning a frozen plain value in the form a writer of the contract writes; `validate`, which reads a `board-elements/1`
 document as a reader of the contract reads it; and the registry of board kinds, an immutable value shipped as
-`boardKinds` with one kind, the repository work board, with `addBoardKind`, `boardKindById`, `boardKindOfDocument` and
-the builders `success`, `failure` and `ruleProblem` for a kind's code. It also exports, as JSDoc types, the forms a
-consumer names: `Tree`, `BoardElement` and one type for each kind of element, mark, action and placement, the named
-values such as `Tone`, the forms of a part such as `Part`, `Problem` with `SchemaProblem` and `RuleProblem`, and
-`BoardKindId`, `BoardKind`, `BoardKinds` and `Outcome`. Everything it exports is pure. From `dashboards-js/`, this
-module runs as written:
+`boardKinds` with two kinds, the repository work board and the org work board, with `addBoardKind`, `boardKindById`,
+`boardKindOfDocument` and the builders `success`, `failure` and `ruleProblem` for a kind's code. It also exports, as
+JSDoc types, the forms a consumer names: `Tree`, `BoardElement` and one type for each kind of element, mark, action and
+placement, the named values such as `Tone`, the forms of a part such as `Part`, `Problem` with `SchemaProblem` and
+`RuleProblem`, and `BoardKindId`, `BoardKind`, `BoardKinds` and `Outcome`. Everything it exports is pure. From
+`dashboards-js/`, this module runs as written:
 
 ```js
 import {
@@ -140,6 +140,34 @@ The same tree stands as a file, at the same path under `contract/fixtures/expect
 
 A kind's code is pure and reads no file: what it is given is the parsed document, and what it gives is the tree, or
 every problem of the data, each by its rule and its place.
+
+## The org work board
+
+The kind `org-work-board` reads an organization's work board data file, `board.json` (schema `org-work-board/2`, and
+`/1` alike), which holds the work-board data of each of its repositories, and makes its `board-elements/1` document: the
+header and its Tiles over every repository; a Panel for each repository, with its links, its figure of issues filed and
+landed, and its runs drawn as the repository work board draws them; every run on one clock and the runs landed in each
+repository week by week; what waits on an issue across the repositories; the Context; and an inspector entry for each
+issue, day and week. From `dashboards-js/`, this module runs as written:
+
+```js
+import { readFileSync } from "node:fs";
+import { boardKindOfDocument, boardKinds } from "@spartanlaboratories/dashboards";
+
+const file = "../contract/fixtures/boards/example-owner/example-org/docs/plans/org-work-board/board.json";
+const data = JSON.parse(readFileSync(file, "utf8"));
+const outcome = boardKindOfDocument(boardKinds, data)?.makeTree([data]);
+if (outcome?.success) {
+  console.log(outcome.value.tabs?.map((tab) => tab.text)); // [ 'Repositories', 'Run record', 'Blocking' ]
+} else {
+  console.log(outcome?.problems ?? "no kind of board reads this document");
+}
+```
+
+A repository's own board and an issue's board open by their keys. A repository's state board and its
+`docs/plans/README.md` open their page on GitHub, and so does an issue's board whose folder makes no key, where GitHub
+holds it. The board shows the runs as its `board.json` was last written: the kind reads that document alone, and no
+repository's own file.
 
 ## Building and testing `dashboards-js`
 

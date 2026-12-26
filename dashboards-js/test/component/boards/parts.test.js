@@ -4,7 +4,9 @@ import { describe, it } from "node:test";
 import {
   boxEntry,
   cellOf,
+  chipsOf,
   factGroup,
+  footerLines,
   issueChip,
   legendEntry,
   legendOf,
@@ -126,5 +128,42 @@ describe("src/boards/parts.js", () => {
       children: [entry],
     });
     assert.equal(legendOf("l", undefined, [entry])?.text, undefined);
+  });
+
+  it("ends a board with its data file and what is authoritative", () => {
+    const path = "docs/plans/org-work-board/board.json";
+    assert.deepEqual(footerLines(path), [
+      {
+        kind: "Group",
+        key: "footer/line",
+        place: { kind: "wrap" },
+        children: [
+          { kind: "Text", key: "footer/line/words", text: "Corresponds to" },
+          { kind: "CodeLabel", key: "footer/line/file", action: { kind: "openFile", path }, text: path },
+        ],
+      },
+      {
+        kind: "Text",
+        key: "footer/authority",
+        text: "Code and the Markdown beside this board are authoritative on any conflict.",
+      },
+    ]);
+  });
+
+  it("names an issue with its repository where the place has none", () => {
+    /** @type {import("../../../src/boards/parts.js").Place} */
+    const place = { prefix: "", repo: "", boardOf: () => undefined };
+    const chip = issueChip("k", 5, "o/lib", place);
+    assert.deepEqual(chip, { kind: "Chip", key: "k", action: github("o/lib/issues/5"), text: "lib#5" });
+    assert.deepEqual(chipsOf("k", [{ number: 5, repo: "o/lib" }], place), [{ ...chip, key: "k/o/lib#5" }]);
+  });
+
+  it("writes a title line in such a place", () => {
+    /** @type {import("../../../src/boards/parts.js").Place} */
+    const place = { prefix: "", repo: "", boardOf: () => BOARD };
+    assert.deepEqual(titleLine("k", { number: 5, repo: "o/lib", title: "T" }, place).children, [
+      { kind: "Chip", key: "k/number", action: github("o/lib/issues/5"), text: "lib#5" },
+      { kind: "Text", key: "k/title", action: BOARD, text: "T" },
+    ]);
   });
 });

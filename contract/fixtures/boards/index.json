@@ -56,6 +56,43 @@
           "live": true
         }
       ]
+    },
+    {
+      "owner": "example-owner",
+      "name": "example-org",
+      "boards": [
+        {
+          "kind": "org-work-board",
+          "title": "example-owner · org work board",
+          "documents": [
+            {
+              "key": "example-owner/example-org/docs/plans/org-work-board/board.json",
+              "revision": "c5edc35e449ae418a04055bcfdfabc59f1f024ec2511e885e84b4ed0b8aa9f4d",
+              "file": "file:///home/example/example-org/docs/plans/org-work-board/board.json"
+            }
+          ],
+          "html": "file:///home/example/example-org/docs/plans/org-work-board/index.html"
+        }
+      ]
+    },
+    {
+      "owner": "other-owner",
+      "name": "example-org",
+      "boards": [
+        {
+          "kind": "org-work-board",
+          "title": "other-owner · org work board",
+          "documents": [
+            {
+              "key": "other-owner/example-org/docs/plans/org-work-board/board.json",
+              "revision": "f22a07122aa1db548ba24445fb07bffe84d24b5d0dca6fd24855086602ffde1d",
+              "file": "file:///home/example/example-org/docs/plans/.live/org-work-board/board.json"
+            }
+          ],
+          "html": "file:///home/example/example-org/docs/plans/.live/org-work-board/index.html",
+          "live": true
+        }
+      ]
     }
   ]
 }

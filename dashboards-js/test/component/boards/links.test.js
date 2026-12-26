@@ -1,9 +1,14 @@
-// Holds src/boards/links.js: what a board calls an issue, and where an address of its data leads.
+// Holds src/boards/links.js: what a board calls an issue, where an address of its data leads, and what opens the
+// board and the files of any repository.
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import {
   boardAction,
+  boardLink,
+  documentKey,
   fileAction,
+  fileUrl,
+  githubUrl,
   issueIdentity,
   issueLabel,
   issueUrl,
@@ -93,5 +98,73 @@ describe("src/boards/links.js", () => {
     assert.deepEqual(fileAction("../README.md", true), { kind: "openFile", path: "docs/plans/README.md" });
     assert.equal(fileAction("file:///home/example/docs/plans/README.md", false), undefined);
     assert.equal(fileAction("../../..", false), undefined);
+  });
+
+  it("gives the page of an owner and of a repository", () => {
+    assert.equal(githubUrl("o"), "https://github.com/o");
+    assert.equal(githubUrl("o/r"), "https://github.com/o/r");
+  });
+
+  it("gives a file's page at a branch", () => {
+    assert.equal(
+      fileUrl("o/r", "main", "docs/plans/README.md"),
+      "https://github.com/o/r/blob/main/docs/plans/README.md",
+    );
+  });
+
+  it("escapes each segment and keeps each '/'", () => {
+    assert.equal(
+      fileUrl("o/r", "feat/a b#c?", "docs/ü(1)!.md"),
+      "https://github.com/o/r/blob/feat/a%20b%23c%3F/docs/%C3%BC(1)!.md",
+    );
+  });
+
+  it("gives no address for what makes none", () => {
+    assert.equal(fileUrl("o/r", undefined, "a"), undefined);
+    assert.equal(fileUrl("o/r", "main", undefined), undefined);
+    for (const text of ["../x", "a\\b", "a//b", "/a", "\ud800"]) {
+      assert.equal(fileUrl("o/r", text, "a"), undefined, `ref ${JSON.stringify(text)}`);
+      assert.equal(fileUrl("o/r", "main", text), undefined, `path ${JSON.stringify(text)}`);
+    }
+  });
+
+  it("gives a key at 160 characters and none at 161", () => {
+    // The key's length: 4 characters of o/r/, 5 of .json, and the file's name.
+    const name = "a".repeat(160 - 4 - 5);
+    assert.equal(documentKey("o/r", `${name}.json`), `o/r/${name}.json`);
+    assert.equal(documentKey("o/r", `${name}a.json`), undefined);
+  });
+
+  it("gives no key for a capital letter", () => {
+    assert.equal(documentKey("o/r", "docs/plans/5-Shared-names/plan.json"), undefined);
+  });
+
+  it("opens a board by the key beside its page", () => {
+    assert.deepEqual(boardLink("o/r", { path: "docs/plans/7-a/dashboard.html", ref: "main" }), {
+      kind: "openBoard",
+      board: "o/r/docs/plans/7-a/plan.json",
+    });
+  });
+
+  it("puts '!' before a marked name, and takes another data file", () => {
+    assert.deepEqual(boardLink("o/.x", { path: "docs/plans/index.html" }, "board.json"), {
+      kind: "openBoard",
+      board: "o/!.x/docs/plans/board.json",
+    });
+  });
+
+  it("opens the page where the folder makes no key", () => {
+    assert.deepEqual(boardLink("o/r", { path: "docs/plans/5-A/dashboard.html", ref: "feat/5-a" }), {
+      kind: "openLink",
+      href: "https://github.com/o/r/blob/feat/5-a/docs/plans/5-A/dashboard.html",
+    });
+  });
+
+  it("opens nothing where neither can be made", () => {
+    assert.equal(boardLink("o/r", { path: "docs/plans/5-A/dashboard.html" }), undefined);
+    assert.equal(boardLink("o/r", { ref: "main" }), undefined);
+    for (const path of ["https://example.com/x.html", "../x/dashboard.html"]) {
+      assert.equal(boardLink("o/r", { path, ref: "main" }), undefined, path);
+    }
   });
 });

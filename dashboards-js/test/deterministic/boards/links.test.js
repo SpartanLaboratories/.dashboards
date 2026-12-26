@@ -4,7 +4,11 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import {
   boardAction,
+  boardLink,
+  documentKey,
   fileAction,
+  fileUrl,
+  githubUrl,
   issueIdentity,
   issueLabel,
   issueUrl,
@@ -17,6 +21,9 @@ import {
 
 const OWN = "example-owner/.example";
 const OTHER = "o/lib";
+
+const PAGE = Object.freeze({ path: "docs/plans/5-a/dashboard.html", ref: "main" });
+const CAPITALS = Object.freeze({ path: "docs/plans/5-A/dashboard.html", ref: "main" });
 
 /** @param {string} path */
 const board = (path) => ({ kind: "openBoard", board: path });
@@ -83,6 +90,32 @@ const CALLS = [
     [() => fileAction("../5-a/plan.md", true), { kind: "openFile", path: "docs/plans/5-a/plan.md" }],
     [() => fileAction("../6-b/plan.md", true), { kind: "openFile", path: "docs/plans/6-b/plan.md" }],
     [() => fileAction("../5-a/plan.md", false), { kind: "openFile", path: "docs/5-a/plan.md" }],
+  ],
+  [
+    [() => githubUrl("o"), "https://github.com/o"],
+    [() => githubUrl(OTHER), "https://github.com/o/lib"],
+  ],
+  [
+    [() => fileUrl(OTHER, "main", "a b.md"), "https://github.com/o/lib/blob/main/a%20b.md"],
+    [() => fileUrl(OTHER, "main", "c.md"), "https://github.com/o/lib/blob/main/c.md"],
+    [() => fileUrl(OTHER, "feat/x", "a b.md"), "https://github.com/o/lib/blob/feat/x/a%20b.md"],
+    [() => fileUrl(OWN, "main", "a b.md"), "https://github.com/example-owner/.example/blob/main/a%20b.md"],
+    [() => fileUrl(OTHER, "main", "../c.md"), undefined],
+  ],
+  [
+    [() => documentKey(OWN, "docs/a.json"), "example-owner/!.example/docs/a.json"],
+    [() => documentKey(OWN, "docs/b.json"), "example-owner/!.example/docs/b.json"],
+    [() => documentKey(OTHER, "docs/a.json"), "o/lib/docs/a.json"],
+    [() => documentKey(OTHER, "docs/A.json"), undefined],
+  ],
+  [
+    [() => boardLink(OTHER, PAGE), board("o/lib/docs/plans/5-a/plan.json")],
+    [() => boardLink(OWN, PAGE), board("example-owner/!.example/docs/plans/5-a/plan.json")],
+    [() => boardLink(OTHER, PAGE, "board.json"), board("o/lib/docs/plans/5-a/board.json")],
+    [
+      () => boardLink(OTHER, CAPITALS),
+      { kind: "openLink", href: "https://github.com/o/lib/blob/main/docs/plans/5-A/dashboard.html" },
+    ],
   ],
 ];
 

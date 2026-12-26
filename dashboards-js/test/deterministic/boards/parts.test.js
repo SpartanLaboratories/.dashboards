@@ -9,6 +9,7 @@ import {
   cellOf,
   chipsOf,
   factGroup,
+  footerLines,
   issueChip,
   kept,
   legendEntry,
@@ -111,6 +112,7 @@ const CALLS = {
     () => legendOf("k", "A", frozen([entry("a"), undefined])),
     () => legendOf("k", undefined, frozen([entry("a")])),
   ],
+  footerLines: [() => footerLines("docs/a.json"), () => footerLines("docs/b.json")],
 };
 
 const WRAP = { kind: "wrap" };
@@ -188,6 +190,27 @@ const EXPECTED = {
     text: "A",
     children: [{ kind: "Group", key: "a", place: WRAP, children: [label("a/words", "a")] }],
   },
+  footerLines: [
+    {
+      kind: "Group",
+      key: "footer/line",
+      place: WRAP,
+      children: [
+        { kind: "Text", key: "footer/line/words", text: "Corresponds to" },
+        {
+          kind: "CodeLabel",
+          key: "footer/line/file",
+          action: { kind: "openFile", path: "docs/a.json" },
+          text: "docs/a.json",
+        },
+      ],
+    },
+    {
+      kind: "Text",
+      key: "footer/authority",
+      text: "Code and the Markdown beside this board are authoritative on any conflict.",
+    },
+  ],
 };
 
 describe("src/boards/parts.js", () => {

@@ -859,7 +859,7 @@ changes.
 | Existing file | What it is | Verdict |
 |---|---|---|
 | `templates/work/board.html` | the repository work board: its renderer and its styles | **Noted 2026-12-25 ([issue 8](https://github.com/SpartanLaboratories/.dashboards/issues/8)):** this board's Source Tab, its data file as text, is left out; its form as elements is part of F7. In scope now as a port of the renderer, in both languages: unit 5 writes its JavaScript definition from it, and unit 15 its Kotlin definition, to unit 5's golden trees. Its styles are ported nowhere (above). The template: F3, then F4 |
-| `templates/work/org-board.html` | the org work board: its renderer and its styles | In scope now as a port of the renderer (units 6 and 16). The template: F3, then F4 |
+| `templates/work/org-board.html` | the org work board: its renderer and its styles | **Noted 2026-12-26 ([issue 9](https://github.com/SpartanLaboratories/.dashboards/issues/9)):** this board's Source Tab, its data file as text, is left out; its form as elements is part of F7. In scope now as a port of the renderer (units 6 and 16). The template: F3, then F4 |
 | `templates/work/dashboard.html` | the issue and tracking board: its renderer and its styles | In scope now as a port of the renderer (units 7 and 8, then 17 and 18; its Source Tab is left out, F7). The template: F3, then F4 |
 | `templates/state/system.html`, `templates/state/supersystem.html` | the state boards: their renderers and their styles | Follow-up F1, then F3 and F4 |
 | `templates/work/plan.json`, `templates/work/board.json` | the shapes of the work boards' data | In scope now: the reference both languages' models are read from (units 5 and 7, 15 and 17). The files stay |
@@ -1015,6 +1015,12 @@ of the organization: until `templates/work/org-board.repositories.json` lists it
 unaccounted (`plan/scripts/org-board.js:191`). OrganizationPage's front end is Kotlin/JS (section 2.4), and
 `dashboards-core` has no Kotlin/JS target, so that front end reads no board through the library (F11). Nothing
 there changes.
+
+> **Noted 2026-12-26 ([issue 9](https://github.com/SpartanLaboratories/.dashboards/issues/9)):** the org work
+> board's tree is made from its one `board.json`, which its generator writes at a landing, so between two landings
+> an application shows the board as last written, where the HTML live view reads each checkout's work board again.
+> How it follows the runs is open, and is settled with unit 14, which plans the registry and the Workspace source:
+> the index names a data document once, so it cannot name a repository's `board.json` under this board too.
 
 ### 8.7 The organization's build framework
 
@@ -1286,7 +1292,7 @@ repository, the unit starts only once that has landed there and, for the build f
 | 3 | `js-elements` | Elements and the board-kind registry, in JavaScript | The Elements and Board kinds systems of section 6.2, with no kind registered: building and validating a tree, the registry's interface, and their tests on the contract's fixtures. | 2 |
 | 4 | `js-preview` | The plain HTML preview | The Preview system and the `preview` command: any valid tree as one self-contained file, each element kind drawn generically. | 3 |
 | 5 | `js-work-board` | The repository work board's JavaScript definition | The first board definition: `board.json` (`work-board/1`) read, checked and turned into its tree, its Tabs, Rows, Tiles, Legends and inspector entries. The skill's work-board fixtures copied into the contract, under its fixture index, and their golden trees written, read through in the preview and committed. | 3 |
-| 6 | `js-org-work-board` | The org work board's JavaScript definition | `org-work-board/2`, with `/1` read alike: the organization and repository Panels, each repository's Rows through unit 5's parts, the Ideas Panel. Its fixture and its golden tree. | 5 |
+| 6 | `js-org-work-board` | The org work board's JavaScript definition | **Noted 2026-12-26 ([issue 9](https://github.com/SpartanLaboratories/.dashboards/issues/9)):** no Ideas Panel is drawn, as the template this unit ports draws none: the `ideas` a data document may still hold are read past, and are no fault. What that template draws beside the Panels is part of this unit: each repository's figure of issues filed and landed, and the Tabs `Run record` and `Blocking`. `org-work-board/2`, with `/1` read alike: the organization and repository Panels, each repository's Rows through unit 5's parts, the Ideas Panel. Its fixture and its golden tree. | 5 |
 | 7 | `js-plan-board-core` | The issue and tracking boards in JavaScript: the board itself | `plan-board/1`: the header, the WIP Panel with its StepBar and step Panel, the Design Tab's four columns as Rows and Cells, the Timeline Tab with the Timeline Tile and the KPI Tiles, the inspector entries of a Row and an option; a tracking board's units and chain. Their fixtures and golden trees. | 5 |
 | 8 | `js-plan-board-tabs` | The issue and tracking boards in JavaScript: the remaining Tabs | The Decisions Tab, the As built Tab and its sub-Tabs, the Tests Tab, the Context; a tracking board's Landing Order Tab and the Tab of its units' runs. The Source Tab is left to the HTML board (F7). The golden trees of unit 7 grow by them. | 7 |
 | 9 | `js-tooling` | The tooling and the built file | The Tooling system: the `elements` command, one board's data into its elements document; the refusal of an option it does not know; the one self-contained file that carries all of module 1, built from the package's own source. | 5 |
@@ -1350,7 +1356,7 @@ landed, module 4 publishes nothing, and no unit changes anything in another repo
 | F4 | The templates draw from the element tree: an HTML renderer of trees replaces each template's own renderer, display by display, so that an HTML board is made by the JavaScript definition every other renderer's tree is held equal to | `.dashboards` | F3 |
 | F5 | The writers and generators: what is the board's own (an event's effect on its data) moves into the JavaScript library, and what handles a request stays in the skill | `.dashboards` and the skill's repository | F3 |
 | F6 | The finders plug into the library's checks from outside it | the skill's repository | F2 |
-| F7 | **Noted 2026-12-25 ([issue 8](https://github.com/SpartanLaboratories/.dashboards/issues/8)):** it covers the repository work board's Source Tab too. In the applications: sound, the progress notes, and the Source Tab's plan forms as elements | `.dashboards` | units 25 and 26 |
+| F7 | **Noted 2026-12-25 ([issue 8](https://github.com/SpartanLaboratories/.dashboards/issues/8)):** it covers the repository work board's Source Tab too. **Noted 2026-12-26 ([issue 9](https://github.com/SpartanLaboratories/.dashboards/issues/9)):** it covers the org work board's Source Tab too. In the applications: sound, the progress notes, and the Source Tab's plan forms as elements | `.dashboards` | units 25 and 26 |
 | F9 | Kotlin code that writes a board's data, and with it the definitions' models of the data as a surface of the library | `.dashboards` | a consumer that needs one |
 | F10 | A library that draws boards with SpartanUI, for another application or device family; and SpartanUI's own layout containers in place of the application's Layout, if SpartanUI gains them | `.dashboards`; `SpartanUI` | unit 31 |
 | F11 | The Board renderer and the Theme as a published library, `dashboards-compose`; the store behind a web address as `dashboards-web`; a Kotlin/JS target on `dashboards-core` | `.dashboards` | a second Compose application, or a second reader in a browser, such as OrganizationPage's Kotlin/JS front end, that wants to show a board |

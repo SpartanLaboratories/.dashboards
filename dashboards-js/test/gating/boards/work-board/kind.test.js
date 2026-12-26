@@ -13,7 +13,7 @@ import {
   LOCALITIES,
   ROW_STATES,
   VERDICTS,
-} from "../../../../src/boards/work-board/states.js";
+} from "../../../../src/boards/runs/states.js";
 import { PATTERNS } from "../../../../src/elements/patterns.js";
 import { validate } from "../../../../src/elements/validate.js";
 import { boardKindOfDocument } from "../../../../src/kinds/registry.js";

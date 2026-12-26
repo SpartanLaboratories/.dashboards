@@ -169,10 +169,11 @@ action it does not know as none.
 | `openLink` | `href`, an absolute `https:` or `http:` address | opens the address |
 | `openFile` | `path`, a file of the board's own repository, by its path there with `/` between its segments and no backslash | opens or names the file |
 
-An element may also name one selection key, its `subject`, and is marked while the selection holds that key. Nothing
-is implied between the two: an element that both shows a key and chooses it carries both. A selection key is an
-issue's `<owner>/<name>#<n>`, a Row's `row:<id>` or a day's `day:<date>`; the schema holds it only to a string with a
-character other than white space, so that a board may add a form of key without a new major.
+An element may also name one selection key, its `subject`, and is marked while the selection holds that key. Nothing is
+implied between the two: an element that both shows a key and chooses it carries both. A selection key is an issue's
+`<owner>/<name>#<n>`, a Row's `row:<id>`, a day's `day:<date>`, or, on a board of several repositories, a repository's
+day `day:<owner>/<name>:<date>` or its week `week:<owner>/<name>:<YYYY>-W<ww>`; the schema holds it only to a string
+with a character other than white space, so that a board may add a form of key without a new major.
 
 **The placements**, on a Group alone. A reader that does not know a placement uses a column, and ignores the `at` and
 `size` its children carry.

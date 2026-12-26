@@ -3,7 +3,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { landedRuns, recordTab } from "../../../../src/boards/work-board/record.js";
-import { at, boardOf, keys, lines, modelOf, wordsOf } from "./models.js";
+import { at, boardOf, keys, lines, modelOf, wordsOf } from "../runs/models.js";
 
 /** @param {object} fields */
 function tabOf(fields) {
