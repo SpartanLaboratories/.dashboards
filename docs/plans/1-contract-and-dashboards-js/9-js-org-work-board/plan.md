@@ -59,17 +59,20 @@ that draw them on the repository work board, and not by a second set.
 2. Two org work boards stand among the fixture boards, each named in the fixture boards' index and each with its
    expected `board-elements/1` document. The kind makes each expected document from its data, on Linux and on Windows.
    Every made document is valid, and every board it opens by a key is named by a valid document key.
-3. Each repository's issues are drawn by the code the repository work board uses: a gating test holds a repository's
-   tree on the org work board equal to the same repository's tree on its own board, but for the names of the keys and
-   for the one link that
-   [differs](#repositories-places-and-names).
+3. Each repository's issues are drawn by the code the repository work board uses: a gating test holds each fixture
+   repository's tree on the org work board equal to its tree on its own board, but for the names of the keys and for
+   what one title opens. The folder `28-Reader-page` makes no key, so its own board opens the file and this one its page
+   on GitHub ([Repositories, places and names](#repositories-places-and-names)). On other data the title of an issue of
+   another repository differs too, since this board opens the boards of all its repositories.
 4. The repository work board's three expected documents do not change by a byte, and its public behaviour does not
    change: the same data gives the same document and the same problems, in the same words and at the same places.
 5. Data at fault gives every problem found, each by its rule and its place, and makes no document. Nothing throws, for
    any JSON value.
 6. An issue's title opens its board by its key, in a live copy and in a committed one, whether or not the data says
-   that the board stands on GitHub. A repository's state board, its `docs/plans/README.md`, and an issue board whose
-   folder makes no key open their page on GitHub. `openFile` names the board's own data file and nothing else.
+   that the board stands on GitHub. A repository's state board and its `docs/plans/README.md` open their page on
+   GitHub. So does an issue board whose folder makes no key, where GitHub holds it (`boards`); one that GitHub does not
+   hold yet (`unlinked`) and whose folder makes no key has neither a key nor a page, and its title opens nothing.
+   `openFile` names the board's own data file and nothing else.
 7. A document's `ideas`, whatever they hold, change nothing and are no fault.
 8. The copy of the skill's fixture differs from it only in the strings that
    [the mapping](#board-1-a-copy-with-every-name-and-sentence-made-up) lists.
@@ -91,9 +94,8 @@ Baseline: commit `093237188bb73cf4c6864a5298682afb150df94f` (`main`, after the r
   `{ id, schemas, makeTree }` (`src/kinds/types.js:24-28`); `makeTree(documents)` returns an `Outcome`,
   `{ success: true, value }` or `{ success: false, problems }` (`src/kinds/outcome.js:43`, `:56`). A schema name belongs
   to one kind (`src/kinds/registry.js:109-111`), and `boardKindOfDocument` finds a data document's kind by the `schema`
-  it names (`registry.js:141-151`). `org-work-board` is already one of the kinds'
-  names in `src/kinds/ids.js:9` and in both contract schemas, and the registry's tests already use its two schema
-  names: no schema of the contract changes.
+  it names (`registry.js:141-151`). `org-work-board` is already one of the kinds' names in `src/kinds/ids.js:9` and in
+  both contract schemas, and the registry's tests already use its two schema names: no schema of the contract changes.
 - **The boards' shared code**, `src/boards/*.js`: `calendar.js` (days and times as whole numbers, UTC), `links.js`
   (names, keys, addresses, the actions that open them), `names.js` (steps, passes, findings, kinds of work),
   `parts.js` (lines, titles, Chips, captions, facts, Cells, Legends, and the `Place` a part is made for,
@@ -136,13 +138,13 @@ Baseline: commit `093237188bb73cf4c6864a5298682afb150df94f` (`main`, after the r
   the notes dated 2026-12-26: no Ideas Panel is drawn; each repository's figure of issues filed and landed and the Tabs
   `Run record` and `Blocking` are part of the unit; the template's Tab `Source` is not
   ([8.1](../architecture.md#81-the-dashboards-skill-skillsdashboards) and F7); how the board follows runs between two
-  landings is open and settled with unit 14 ([8.6](../architecture.md#86-the-org-work-board-and-organizationpage)).
+  landings is left open, to be settled with unit 14
+  ([8.6](../architecture.md#86-the-org-work-board-and-organizationpage)).
 
 **What the code as built decides, where the architecture leaves it open**
 
 - A key of a document is `<owner>/<name>/<path>`, at most 160 characters, lower case (`links.js:80-96`, `:180-182`;
-  `src/elements/patterns.js:29-39`, `:107`); a folder such as
-  `5-Shared-names` makes none.
+  `src/elements/patterns.js:29-39`, `:107`); a folder such as `5-Shared-names` makes none.
 - `openFile` names a file of the board's **own** repository (`contract/README.md:170`). The org work board stands in one
   repository and draws many, so for a file of another repository the contract has `openBoard` and `openLink`.
 - A kind reads the documents that the index lists for the board, and the index names a document once
@@ -201,6 +203,7 @@ Each states what would change if it turned out false.
 - **Two follow-ups of the repository work board stay where they are:** a Row with no title of its own named by its
   number alone in the run record, the clock, `Blocking`, the Context and a day's entry; and the reckoning and drawing
   of a loop of waits. This change moves and widens the code of those displays without changing what they show.
+
 ## Design
 
 The org work board is a second kind of board beside the repository work board. What both draw moves to a folder both
@@ -293,11 +296,10 @@ Tiles, the clock, the weeks, `Blocking` and the inspector (`repo` empty).
 ### What every board shares
 
 **`reading.js`** (286 lines today, about 500 to 540 after the change) takes from `work-board/read.js:38-198` the
-readers that no run needs, unchanged in what they
-accept and say: `isName`, `readRepository`, `readName`, `readStamp`, `readMoment`, `made`, `withOneOf`, `onceBy` and
-`modelled`, all exported, and the typedef `Moment`, which `runs/types.js` goes on naming as
-`import("../reading.js").Moment`. It then imports `calendar.js` and, for `readDocument`, `../kinds/outcome.js`; no
-import goes back. New:
+readers that no run needs, unchanged in what they accept and say: `isName`, `readRepository`, `readName`, `readStamp`,
+`readMoment`, `made`, `withOneOf`, `onceBy` and `modelled`, all exported, and the typedef `Moment`, which
+`runs/types.js` goes on naming as `import("../reading.js").Moment`. It then imports `calendar.js` and, for
+`readDocument`, `../kinds/outcome.js`; no import goes back. New:
 
 ```js
 /** Reads an object whose names are issue numbers, as pairs in the order of the numbers.
@@ -518,6 +520,7 @@ Its words, which become what it gives to the shared displays, exactly as they ar
 | The clock's none line | `No run on this board has a step time or a landing date recorded: there is nothing to put on the clock yet.` |
 | `Blocking`'s lede | `The open issues something waits on, ranked by how many wait on each, directly or through others.` |
 | `Blocking`'s none line | `Nothing open on this board has anything waiting on it.` |
+
 ### The kind
 
 `src/boards/org-work-board/kind.js` exports `orgWorkBoard`, frozen:
@@ -743,7 +746,9 @@ runs by their start, each with the text `#<n> <title>`.
 ```
 
 - **A landing** is a Row shown as landed and not `closed`. Its day is the UTC day of its landing's time, or the day
-  as written where the data gives a day alone; a landing with neither is counted and stands in no week.
+  as written where the data gives a day alone; a landing with neither is counted and stands in no week. A figure counts
+  it on the day its date begins with, as `flowModel` does today, so a time written with an offset can stand on
+  neighbouring days in the two, as it does on the template's board.
 - A repository's landings of one week stand by day, then number. `most` is the greatest number in one Cell.
 - `columns` is every ISO week from the first landing's to the last's, those between them with no landing too, where
   they are 520 or fewer; else only the weeks with a landing, and `skipped` is how many the rest are, reckoned from the
@@ -808,7 +813,7 @@ with the repository's own place, so that its issues read `#<n>`, their keys belo
 |---|---|---|---|---|
 | `Roadmap` | `context/roadmap` | `<n> tracking issues` | each entry with its state, then its items with theirs, as `roadmapLines` writes them with `entryStates` | `No tracking issue is open.` |
 | `Unscheduled issues` | `context/unscheduled` | `<n> open` | each issue: a sample of its system's colour, its title, its labels joined with ` · ` | `Every open issue sits on a roadmap item.` |
-| `Boards and documents` | `context/documents` | none | `Repository work board`, `every run in the repository`; `Repository state board`, `the repository as built`, where `links.repoBoard` is given; `docs/plans/README.md`, `how to read an issue board`, where `links.readme` is given; then each Row whose board this board can open, its title and `issue board` | |
+| `Boards and documents` | `context/documents` | none | `Repository work board`, `every run in the repository`; `Repository state board`, `the repository as built`, where `links.repoBoard` is given; `docs/plans/README.md`, `how to read an issue board`, where `links.readme` is given; then each Row whose board this board can open, its title and `issue board` | `No repository on this board has work-board data.` |
 | `Not shown` | `context/not-shown` | `<n> entries` | no such Group: a line for each, `context/not-shown/repository/<owner>/<name>`: the Text `…/name`, `<owner>/<name>`, opening its page on GitHub, and the caption `…/why`, its reason, where one is given | `Every repository of the organization is shown.` |
 
 `Boards and documents` lists every repository with data, so its line `Repository work board` always stands there. A
@@ -842,12 +847,13 @@ last choice is kept is the renderer's.
 | what the page does about its data: `followed live from each repository's checkout on this machine`, `on a machine with the checkouts its live view follows them`, `every few seconds`, the counts of checkouts followed, the word `snapshot` | the time the data was generated, and on a live board how many repositories were read from their live view |
 | the week ramp's darkness | the count in each Cell, and the most in one Cell in the Legend |
 | a Cell's and a Button's spoken words, and `chosen again, it clears` | a Cell's own text and count; a renderer that offers more says so itself |
-| tooltips, `unlinked[].why` among them | the figure `<n> boards not on GitHub yet`; each such board opens by its key |
+| tooltips, `unlinked[].why` among them | the figure `<n> boards not on GitHub yet`; each such board opens by its key, where its folder makes one |
 | two letters and a number for an issue in an Orbit, and the Legend that explains them | the label `<name>#<n>` |
 | a landed pull request as a link in a Row's Cell `Now` | the same words without a link, as on the repository work board; the week's entry opens it |
 | the link of a repository with no work-board data to its repository work board | nothing: there is no data file a reader could open it from |
 | `no board linked yet` | nothing: a repository with data always has its own board to open |
 | the Tab `Source` | nothing; follow-up F7 of the architecture |
+
 ### The fixture boards
 
 #### The two boards and their index
@@ -946,10 +952,10 @@ value (the file is the same value as two-space JSON, 22,979 bytes with its final
           { "slug": "vault", "name": "Vault", "top": "Vault", "slot": 1, "status": "built" },
           { "slug": "reader", "name": "Reader", "top": "Reader", "slot": 2, "status": "built" }
         ],
-        "groups": [{ "key": "vault", "title": "Vault: one store for every board", "issue": 10 }],
+        "groups": [{ "key": "vault", "title": "Vault: one place for every board", "issue": 10 }],
         "rows": [
           {
-            "issue": 10, "title": "Vault: one store for every board", "state": "OPEN", "created": "2026-12-14",
+            "issue": 10, "title": "Vault: one place for every board", "state": "OPEN", "created": "2026-12-14",
             "spans": "three repositories",
             "waitsOn": [
               { "issue": 12, "state": "OPEN" },
@@ -1028,7 +1034,7 @@ value (the file is the same value as two-space JSON, 22,979 bytes with its final
         ],
         "roadmap": [
           {
-            "issue": 10, "title": "Vault: one store for every board", "state": "OPEN", "spans": "three repositories",
+            "issue": 10, "title": "Vault: one place for every board", "state": "OPEN", "spans": "three repositories",
             "items": [
               { "issue": 11, "title": "Shelves", "state": "CLOSED", "stateReason": "COMPLETED" },
               { "issue": 12, "title": "Index", "state": "OPEN" },
@@ -1301,9 +1307,10 @@ value (the file is the same value as two-space JSON, 22,979 bytes with its final
   recorded`.
 - **The inspector** has 38 entries: 13 of Rows, 6 of issues with no Row, 15 of days, 4 of weeks.
 
-Together the two boards show every case that a board can show of the tables from [The data read](#the-data-read)
-to [The inspector](#the-inspector); the cases that
-neither shows, such as more than 520 weeks or a board where nothing has landed, are the component tests'.
+Between them the two boards show each display that the tables from
+[The header and its Tiles](#the-header-and-its-tiles) to [The inspector](#the-inspector) describe. What neither shows,
+such as more than 520 weeks, a board where nothing has landed or one on which no repository has data, the component
+tests hold.
 
 ### The expected documents
 
@@ -1311,8 +1318,8 @@ neither shows, such as more than 520 weeks or a board where nothing has landed, 
 twice, the second run changes no byte, and neither run changes a byte of the repository work board's three. Each new
 one is then drawn by `node bin/dashboards.js preview <document> --out <page>` and **read through in a browser before
 it is committed**, Tab by Tab, against [The kind](#the-kind) through [The inspector](#the-inspector) and
-[The fixture boards](#the-fixture-boards), board 1 beside the skill's own HTML
-board of its data. What was read, what it corrected, and each file's size go in `final-implementation.md`.
+[The fixture boards](#the-fixture-boards), board 1 beside the skill's own HTML board of its data. What was read, what
+it corrected, and each file's size go in `final-implementation.md`.
 
 The preview draws a Row as its title and its Cells in a wrapping line, so the weeks stand there as Cells that each
 name their week, not as aligned columns; whether a renderer aligns them is its own.
@@ -1361,8 +1368,8 @@ call's changed arguments differ, so that what they hold of the repository work b
   repository twice, in one list and across the two, and in another case; a nested board with no schema, another schema,
   another repository, faults of its own at their places, and 33 levels; problems in the document's order.
 - `boards/org-work-board/places.test.js`: the repositories' order; shown names; each row of the first table in
-  [Repositories, places and names](#repositories-places-and-names);
-  `boards` over `unlinked`; a place's prefix; the dates the figures share, and none where no figure has a day.
+  [Repositories, places and names](#repositories-places-and-names); `boards` over `unlinked`; a place's prefix; the
+  dates the figures share, and none where no figure has a day.
 - `boards/org-work-board/{header,repositories,weeks,record,context}.test.js`: each element of the tables, present and
   left out as they say, its key, its words and what it opens; for the weeks also the week across a year's end, an
   empty week between two, a landing by its UTC date, no date, nothing landed, the bound at 520 and at 521 weeks, a
@@ -1437,8 +1444,9 @@ title, its Tabs' names and a sub-organization's name.
   `[ 'Repositories', 'Run record', 'Blocking' ]`; then:
 
   > A repository's own board and an issue's board open by their keys. A repository's state board and its
-  > `docs/plans/README.md`, and an issue's board whose folder makes no key, open their page on GitHub. The board shows
-  > the runs as its `board.json` was last written: the kind reads that document alone, and no repository's own file.
+  > `docs/plans/README.md` open their page on GitHub, and so does an issue's board whose folder makes no key, where
+  > GitHub holds it. The board shows the runs as its `board.json` was last written: the kind reads that document alone,
+  > and no repository's own file.
 
 - The README has no table of contents, so none gains the section.
 
@@ -1503,7 +1511,7 @@ documents of the repository work board stay the same bytes after every step of S
 
 Which Rows each names: S1 `repository-rows`; S2 `data-read`; S3 `board-made`, `repository-rows`; S4 `board-made`; S5
 `kind-registered`; S6 `fixture-board`, `tests`; S7 `documents`; S8 none, it checks all. A module's component test is
-written in the step that writes the module. Per step, as the first kind's plan has it, name the files.
+written in the step that writes the module.
 
 - S1 `moves`: `git mv` of the ten modules, their tests and `models.js`, import paths alone changed; the whole suite
   passes and `write-expected.js` changes no byte. Then each later step generalises one display, runs the suite and
@@ -1515,10 +1523,8 @@ written in the step that writes the module. Per step, as the first kind's plan h
   documents](#the-documents) keep out, over every file the change writes, and every link and anchor. Continuous
   integration runs on the change's pull request and is read there; it is no step of a stage.
 
-**Runs.** While building: `npm run test:component`, `npm run test:gating` and `npm run typecheck`, from
-`dashboards-js/`, and a single file by `node --test <path>`. At the end, from a clean copy: `npm ci`, `npm test`,
-`npm run typecheck`. The change touches one module and the contract's files, which its tests read: every set here
-exercises the change, and there is no other module's suite to run.
+What is run in a step, and at the end, is in [Runs](#runs).
+
 #### S1 — Shared parts
 
 Rows: `repository-rows`. After every step the whole suite passes, `npm run typecheck` passes, and
@@ -1754,8 +1760,8 @@ Gains:
 export function issueIn(repo);   // (row: { issue: number, title?: string }) => { number, repo, title }
 ```
 
-Frozen or not, as `asIssue` (`:61-63`) returns a plain object. `asIssue` takes one argument alone, since `map` passes an
-index as the second. Nothing else changes: `issueRow(node, model, place)` (`:489`) and `bareRow(node, place)`
+It returns a plain object, as `asIssue` (`:61-63`) does. `asIssue` goes on taking one argument alone, since `map` passes
+an index as the second. Nothing else changes: `issueRow(node, model, place)` (`:489`) and `bareRow(node, place)`
 (`:526`) already take their keys, repository and boards from the place.
 
 #### `src/boards/runs/tree.js` (new)
@@ -2110,12 +2116,12 @@ files); `.github/` (`npm test` runs new files by its globs); `src/elements/`, `s
 `test/gating/contract/fixtures.test.js`, `test/gating/boards/support.js` and `write-expected.js` (they go by the
 index and the registry); `test/gating/index.test.js`, `test/gating/elements/validate.test.js` and
 `test/gating/preview/support.js` (they walk the expected documents).
+
 ## Documentation impact
 
-**Levels**, as
-[R-11](https://github.com/SpartanLaboratories/.github/blob/main/policy/documentation/README.md) has them. Level 1, in
-the code. Level 2: nothing generated. Level 3: the README, the CHANGELOG, `CONTRIBUTING.md` and `contract/README.md`,
-with the texts of [The documents](#the-documents). Level 4: this plan, `consequences.md` and
+**Levels**, as [R-11](https://github.com/SpartanLaboratories/.github/blob/main/policy/documentation/README.md) has them.
+Level 1, in the code. Level 2: nothing generated. Level 3: the README, the CHANGELOG, `CONTRIBUTING.md` and
+`contract/README.md`, with the texts of [The documents](#the-documents). Level 4: this plan, `consequences.md` and
 `final-implementation.md`.
 
 **Level 1 parts.** Each new module's opening comment; the opening comment of each moved module, which says that it
@@ -2142,6 +2148,7 @@ definitions at its end: `[i9]: https://github.com/SpartanLaboratories/.dashboard
 | the same table, the row "The repository's state boards, which say that no kind is shipped" | "**Closed**: they were refreshed when the first kind landed." at the head of its first cell |
 | the same table, the row "The other kinds of board, each with its fixture board" | "**Noted `<date>` ([issue 9][i9]):** the org work board's is added." at the head of its first cell |
 | the same table, the row "A Row with no title of its own, …", whose second cell names `src/boards/work-board/` | "**Noted `<date>` ([issue 9][i9]):** the clock, `Blocking`, the Context's lines and a day's entry are now in `src/boards/runs/`; the run record stays in `src/boards/work-board/`." at the head of its second cell |
+| [the same file, section 7](../8-js-work-board/consequences.md#7-known-gaps), the row "A day is a day in UTC, where the HTML board takes the reader's: …" | "**Noted `<date>` ([issue 9][i9]):** the cumulative flow counts a landing on the day its date begins with, as the HTML board does; the days of the clock alone differ." at the head of its first cell |
 
 `../7-js-preview/consequences.md` needs no note: its section 4 says of #9 to #11 that their expected documents are drawn
 and read through in the preview as the first kind's is, which stays true of #10 and #11, and this change follows it;
@@ -2345,10 +2352,10 @@ New cases in the moved files:
 | says where its data was read from | `view` `live`, `committed`, other | the three words, the file, `generated`, `tracker as of` |
 | says that there is no data | no `source`, no `board` | `no work-board data yet`, `no runs recorded`; no figures, no flow, no Disclosure |
 | links its boards | data and `repoBoard` with a branch; with no branch; no data and no `repoBoard` | `openBoard` `o/a/docs/plans/board.json` and `openLink` `…/blob/main/docs/dashboards/index.html`; the work board's link alone; no line of links |
-| counts its figures | 1 run; 2 with a landed, an active, a halted, a next; 1 and 2 unlinked | `1 run`; each Chip under `…/figures/` with the state's tone, `next` planned; `1 board not on GitHub yet`, `2 boards …`; a count of 0 left out |
+| counts its figures | one run; four, one landed, one active, one halted and one next; one and two boards under `unlinked` | `1 run`; each Chip under `…/figures/` with the state's tone, `next` planned; `1 board not on GitHub yet`, `2 boards …`; a count of 0 left out |
 | draws the figure where there is a Row | a Row; none | the Group `…/flow` with its lede `…opened 1, landed 0, open 1; every Panel shares the dates.`; no `…/flow` |
 | says so where no issue has a filing day | Rows with no `created` | `No issue on this repository's work board has a recorded filing date: …` and the notes |
-| opens its runs under its own name | a repository with data; with data and no Row | a Disclosure, open, `a, 1 run`; `0 runs`, `No runs recorded yet.` |
+| opens its runs under its own name | a repository with data; with data and no Row | a Disclosure, open, `a, 1 run`; `a, 0 runs`, `No runs recorded yet.` |
 | explains its own systems | unarchived `a`, archived `b` | `…/runs/legend/systems` with `a` and `archived` |
 
 `component/boards/org-work-board/weeks.test.js`:
@@ -2374,7 +2381,7 @@ New cases in the moved files:
 |---|---|---|
 | stands for a visit or a landing | a Row with a visit; a landed Row; a tracking issue with units and a visit; a closed landed Row; no Row | a Tab twice; `undefined` thrice |
 | holds the clock, then the weeks | a visit and no landing; a landing and no time | each with its own words where it has nothing to draw |
-| heads each repository's runs | two repositories | the lede, `Most at once` first, the headings by shown name |
+| heads each repository's runs | two repositories, a run of each active at the same time | the lede, `Most at once` first, the headings by shown name |
 
 `component/boards/org-work-board/context.test.js`:
 
@@ -2428,8 +2435,10 @@ case, the validation's and the preview's.
 
 `deterministic/boards/org-work-board/kind.test.js`: for each fixture board `gives the expected document …, byte for
 byte, each time` and `… from frozen data, and from data with its fields reversed`; `keeps every key when the board
-gains a repository, and a repository an issue`: board 2's data with one more repository with data at the end of
-`repositories`, and with a Row #99 `not-started` in `.example-boards`: every key of the first tree stands in each.
+gains a repository, and a repository an issue`: board 2's data with one more repository at the end of `repositories`,
+its data one Row with neither a date nor a visit, and with a Row #99 `not-started` and no filing day in
+`.example-boards`: every key of the first tree stands in each. A new date or visit is not given, since the figures'
+axes and the clock's cuts are keyed by the days they show.
 
 The shared modules' files gain one case for each new function, "the same result for the same arguments with other calls
 between, the arguments left as they were": `calendar` (`weekOfDay`, `formatWeek`); `links` (`githubUrl`, `fileUrl`,
@@ -2532,11 +2541,9 @@ their tests, the registry, the fixture boards with their index's entries and exp
 the architecture's four notes. These must land together: the registry without the fixtures leaves the kind unheld, and
 the index names only boards that stand. Its type is `feat:`; the move in S1 and the notes in the earlier documents are
 parts of it (`refactor:` and `docs:` where they stand apart in its history). Moved files are moved, not deleted and
-written again, so that their history follows. The architecture's four notes stand in the working tree, not yet
-committed, and belong to this change; no other change of the working tree is part of it. Commit messages end with the
-attribution trailers the session that commits gives. No version moves: `dashboards-js` is private at `0.1.0-SNAPSHOT`.
-Nothing is committed that names a private repository. The unit lands on the default branch by itself and leaves
-nothing broken: no public name, schema or command changes.
+written again, so that their history follows. No version moves: `dashboards-js` is private at `0.1.0-SNAPSHOT`. Nothing
+is committed that names a private repository. The unit lands on the default branch by itself and leaves nothing broken:
+no public name, schema or command changes.
 
 ## Interfaces with sibling units
 
@@ -2563,9 +2570,9 @@ shared parts of `src/boards/`, its reader, its forest, its Rows and its displays
   as they stand; one kind reads a schema.
 - `kotlin-org-work-board` (#19): the two data documents and their expected documents, which its tree equals element for
   element; and the rules they rest on: the escaping of `encodeURIComponent` in `fileUrl`, the ISO week in whole numbers,
-  UTC days, the order of the repositories, of the issues of `Blocking` and of the inspector's entries, the stable sorts,
-  and which data is refused at which place ([The data read](#the-data-read)), of which no document of the contract shows
-  the refusals.
+  the day a landing counts on ([The Tab Run record](#the-tab-run-record)), the clock's days in UTC, the order of the
+  repositories, of the issues of `Blocking` and of the inspector's entries, the stable sorts, and which data is refused
+  at which place ([The data read](#the-data-read)), of which no document of the contract shows the refusals.
 - `kotlin-desktop-workspace` (#22): an org work board whose titles open boards by their keys, which its index holds
   where it has the repository's checkout.
 
