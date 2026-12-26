@@ -69,8 +69,8 @@ window.dashboardLive&&window.dashboardLive("plan",
   "wip": {
     "step": "document",
     "since": "2026-12-25T23:38:07Z",
-    "updated": "2026-12-26T00:53:13Z",
-    "detail": "Document: 5 of 6 stages done; Document commit current.",
+    "updated": "2026-12-26T00:55:19Z",
+    "detail": "Document: 6 of 6 stages done; every stage done.",
     "steps": [
       "sizing",
       "interview",
@@ -472,9 +472,9 @@ window.dashboardLive&&window.dashboardLive("plan",
     },
     "open": [],
     "event": {
-      "name": "state-boards",
-      "at": "2026-12-26T00:53:13Z",
-      "note": "the state boards; 5 of 6 stages done"
+      "name": "document",
+      "at": "2026-12-26T00:55:19Z",
+      "note": "6 of 6 stages done"
     },
     "history": {
       "sizing": [
@@ -1373,8 +1373,9 @@ window.dashboardLive&&window.dashboardLive("plan",
         {
           "id": "document-landing",
           "name": "Document commit",
-          "state": "current",
-          "started": "2026-12-26T00:53:13Z"
+          "state": "done",
+          "started": "2026-12-26T00:53:13Z",
+          "finished": "2026-12-26T00:55:19Z"
         }
       ]
     }
@@ -1578,6 +1579,11 @@ window.dashboardLive&&window.dashboardLive("plan",
       "date": "2026-12-26",
       "column": "built",
       "label": "Document: Document commit current"
+    },
+    {
+      "date": "2026-12-26",
+      "column": "built",
+      "label": "Document: every stage done"
     }
   ],
   "rows": [
@@ -1634,7 +1640,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "final-implementation.md#measurements",
               "heading": "Measurements",
               "paragraph": "",
-              "hash": "da3b1df8e06c"
+              "hash": "84a8ea45a666"
             }
           },
           {
@@ -1645,7 +1651,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "final-implementation.md#measurements",
               "heading": "Measurements",
               "paragraph": "",
-              "hash": "da3b1df8e06c"
+              "hash": "84a8ea45a666"
             }
           },
           {
@@ -1812,8 +1818,8 @@ window.dashboardLive&&window.dashboardLive("plan",
             "excerpt": {
               "ref": "final-implementation.md#deviations",
               "heading": "Deviations",
-              "paragraph": "An issue chip with no board. `issueChip` (`src/boards/parts.js`), where the board names none for the issue, opens the issue on GitHub, as the plan's Design says. The test plan's entry for `component/boards/parts.test.js` lists \"no board (no action)\"; that is held for the title of `titleLine` instead, which has no action there. The two parts of the plan contradict each other on the chip alone. · An odd backtick. `piecesOf` (`src/boards/prose.js`) reads every second stretch between backticks as code, as the plan's Design says, so an odd backtick with text after it gives code and one with …",
-              "hash": "d54c4a237557"
+              "paragraph": "Each states the plan section the build departs from, what was built, why, and what that part of the plan rests on. D1, D2 and D7 are places where two statements of the plan meet and the build takes the one the template holds; D3 is what the modules share; D4 and D5 are the tests; D6 is a sample the plan does not name; D8 is the place of one line.",
+              "hash": "27e153983af4"
             }
           },
           {
@@ -2299,7 +2305,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "final-implementation.md#measurements",
               "heading": "Measurements",
               "paragraph": "",
-              "hash": "da3b1df8e06c"
+              "hash": "84a8ea45a666"
             }
           },
           {
@@ -2314,7 +2320,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "final-implementation.md#measurements",
               "heading": "Measurements",
               "paragraph": "",
-              "hash": "da3b1df8e06c"
+              "hash": "84a8ea45a666"
             }
           },
           {
@@ -2325,7 +2331,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "final-implementation.md#the-read-through",
               "heading": "The read-through",
               "paragraph": "Each expected document was read as text, every element of it in order, with its words, tones, marks and parts, against its data and the plan's tables, and board 3 against what it must show. Every figure, order, window, distance and caption of that list stands in the document. The reading corrected nothing.",
-              "hash": "af6f436baf6a"
+              "hash": "fdf9aa45f7dc"
             }
           }
         ]
@@ -2459,8 +2465,8 @@ window.dashboardLive&&window.dashboardLive("plan",
             "excerpt": {
               "ref": "final-implementation.md#deviations",
               "heading": "Deviations",
-              "paragraph": "An issue chip with no board. `issueChip` (`src/boards/parts.js`), where the board names none for the issue, opens the issue on GitHub, as the plan's Design says. The test plan's entry for `component/boards/parts.test.js` lists \"no board (no action)\"; that is held for the title of `titleLine` instead, which has no action there. The two parts of the plan contradict each other on the chip alone. · An odd backtick. `piecesOf` (`src/boards/prose.js`) reads every second stretch between backticks as code, as the plan's Design says, so an odd backtick with text after it gives code and one with …",
-              "hash": "d54c4a237557"
+              "paragraph": "Each states the plan section the build departs from, what was built, why, and what that part of the plan rests on. D1, D2 and D7 are places where two statements of the plan meet and the build takes the one the template holds; D3 is what the modules share; D4 and D5 are the tests; D6 is a sample the plan does not name; D8 is the place of one line.",
+              "hash": "27e153983af4"
             }
           },
           {
@@ -2471,7 +2477,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "final-implementation.md#measurements",
               "heading": "Measurements",
               "paragraph": "",
-              "hash": "da3b1df8e06c"
+              "hash": "84a8ea45a666"
             }
           },
           {
@@ -2482,7 +2488,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "final-implementation.md#measurements",
               "heading": "Measurements",
               "paragraph": "",
-              "hash": "da3b1df8e06c"
+              "hash": "84a8ea45a666"
             }
           },
           {
@@ -2668,7 +2674,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "final-implementation.md#measurements",
               "heading": "Measurements",
               "paragraph": "",
-              "hash": "da3b1df8e06c"
+              "hash": "84a8ea45a666"
             }
           },
           {
@@ -2847,7 +2853,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "consequences.md#4-sibling-units",
               "heading": "4. Sibling units",
               "paragraph": "Four siblings have landed, [#4][i4] to [#7][i7], and this unit is pinned to their files as built; every later unit is pinned to the architecture's slice. What passes at each seam is in `plan.md`; what binds each later unit:",
-              "hash": "6a62022a6383"
+              "hash": "b22867f69b72"
             }
           }
         ]
@@ -2912,7 +2918,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "consequences.md#4-sibling-units",
               "heading": "4. Sibling units",
               "paragraph": "Four siblings have landed, [#4][i4] to [#7][i7], and this unit is pinned to their files as built; every later unit is pinned to the architecture's slice. What passes at each seam is in `plan.md`; what binds each later unit:",
-              "hash": "6a62022a6383"
+              "hash": "b22867f69b72"
             }
           }
         ]
@@ -2986,7 +2992,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "consequences.md#8-the-plans-assumptions-and-follow-ups-as-built",
               "heading": "8. The plan's assumptions and follow-ups, as built",
               "paragraph": "No assumption of `plan.md` has failed.",
-              "hash": "28f98df00c92"
+              "hash": "d34e39a8a669"
             }
           }
         ]

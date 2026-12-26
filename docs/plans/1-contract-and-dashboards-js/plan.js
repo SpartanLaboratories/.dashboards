@@ -3472,8 +3472,8 @@ window.dashboardLive&&window.dashboardLive("plan",
         "live": {
           "step": "document",
           "since": "2026-12-25T23:38:07Z",
-          "updated": "2026-12-26T00:53:13Z",
-          "detail": "Document: 5 of 6 stages done; Document commit current.",
+          "updated": "2026-12-26T00:55:19Z",
+          "detail": "Document: 6 of 6 stages done; every stage done.",
           "steps": [
             "sizing",
             "interview",
@@ -3544,9 +3544,9 @@ window.dashboardLive&&window.dashboardLive("plan",
           "status": "building",
           "branch": "feat/issue-8-js-work-board",
           "event": {
-            "name": "state-boards",
-            "at": "2026-12-26T00:53:13Z",
-            "note": "the state boards; 5 of 6 stages done"
+            "name": "document",
+            "at": "2026-12-26T00:55:19Z",
+            "note": "6 of 6 stages done"
           },
           "interview": [
             {
@@ -3980,8 +3980,9 @@ window.dashboardLive&&window.dashboardLive("plan",
               {
                 "id": "document-landing",
                 "name": "Document commit",
-                "state": "current",
-                "started": "2026-12-26T00:53:13Z"
+                "state": "done",
+                "started": "2026-12-26T00:53:13Z",
+                "finished": "2026-12-26T00:55:19Z"
               }
             ]
           },
