@@ -102,6 +102,9 @@ describe("src/boards/org-work-board/repositories.js", () => {
     const branch = panelFor(repositoryData("a", { defaultBranch: "main" }));
     assert.equal(wordsOf(at("repository/o/a/head/branch", branch)), "default branch main");
     assert.equal(wordsOf(at("repository/o/a/head", panelFor(repositoryData("a", { head: HEAD })))), "o/a");
+    // The seventh character is two code units.
+    const pair = panelFor(repositoryData("a", { defaultBranch: "main", head: "123456\u{1F600}89" }));
+    assert.equal(wordsOf(at("repository/o/a/head/branch", pair)), "default branch main @ 123456\u{1F600}");
   });
 
   it("says where its data was read from", () => {
@@ -115,6 +118,8 @@ describe("src/boards/org-work-board/repositories.js", () => {
     assert.equal(words({ view: "committed" }), "read from its committed repository work board");
     assert.equal(words({ view: "other" }), "read from its work-board data");
     assert.equal(words({}), "read from its work-board data");
+    const unsaid = drawnFor();
+    assert.ok(!has("repository/o/a/source", unsaid) && !has("repository/o/a/source/none", unsaid));
   });
 
   it("says that there is no data", () => {
@@ -139,6 +144,14 @@ describe("src/boards/org-work-board/repositories.js", () => {
       "repository/o/a/links/work-board",
     ]);
     assert.ok(!has("repository/o/a/links", panelFor(repositoryData("a", { defaultBranch: "main" }))));
+    // A key of more than 160 characters is none.
+    const [owner, name] = ["p".repeat(39), "n".repeat(100)];
+    const long = repositoryData(name, { board: boardData(`${owner}/${name}`), defaultBranch: "main" }, owner);
+    const line = `repository/${owner}/${name}/links/work-board`;
+    assert.deepEqual(at(line, tabFor({ repositories: [long] })).action, {
+      kind: "openLink",
+      href: `https://github.com/${owner}/${name}/blob/main/docs/plans/index.html`,
+    });
   });
 
   it("counts its figures", () => {

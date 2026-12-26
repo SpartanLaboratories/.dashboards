@@ -206,6 +206,16 @@ describe("src/boards/org-work-board/read.js", () => {
     }
   });
 
+  it("requires a nameless entry's name alone, whatever its data and however many there are", () => {
+    assert.deepEqual(faults({ repositories: [{ owner: "o", board: boardData("o/a") }] }), [
+      "field-required at '/repositories/0'",
+    ]);
+    assert.deepEqual(faults({ repositories: [{ owner: "o" }, { owner: "o" }] }), [
+      "field-required at '/repositories/0'",
+      "field-required at '/repositories/1'",
+    ]);
+  });
+
   it("holds each field to its type and its form", () => {
     for (const place of [...REQUIRED.filter((one) => !one.endsWith("/issue")), ...TEXTS]) {
       assert.deepEqual(faultsOf(withValue(place, 5)), [`field-type at '${place}'`]);

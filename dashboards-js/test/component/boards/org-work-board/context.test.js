@@ -105,6 +105,14 @@ describe("src/boards/org-work-board/context.js", () => {
       `${group}/name`,
       `${group}/work-board`,
     ]);
+    // A key of more than 160 characters is none.
+    const [owner, name] = ["p".repeat(39), "n".repeat(100)];
+    const long = repositoryData(name, { board: boardData(`${owner}/${name}`), defaultBranch: "main" }, owner);
+    const line = `context/documents/repository/${owner}/${name}/work-board/name`;
+    assert.deepEqual(at(line, card("documents", { repositories: [long] })).action, {
+      kind: "openLink",
+      href: `${GITHUB}/${owner}/${name}/blob/main/docs/plans/index.html`,
+    });
   });
 
   it("lists the repositories not shown", () => {

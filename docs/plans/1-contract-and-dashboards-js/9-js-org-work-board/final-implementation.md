@@ -13,7 +13,7 @@ What the unit leaves behind is in [`consequences.md`](consequences.md).
 ## What was built
 
 Every file of [File-by-file changes](plan.md#file-by-file-changes), with the exports, words, keys and cases the plan
-gives.
+gives, save what [Deviations](#deviations) names.
 
 - **`dashboards-js/src/boards/runs/`**: what the boards of runs share, ten modules moved from `work-board/` and four new
   ones, the tree, the Tiles, the systems' Legend and the Context's lines.
@@ -52,9 +52,9 @@ The eleven items of [Acceptance](plan.md#acceptance):
 | Check | Result |
 |---|---|
 | `npm ci`, in a copy of the working tree with no `node_modules` | exit 0 |
-| `npm test`, in the same copy | 893 tests: 892 passing, and one skipped, the integration set's comparison with a SpartanUI checkout, since none stands beside the copy |
+| `npm test`, in the same copy | 896 tests: 895 passing, and one skipped, `writes to a path in Windows' long form, whose drive has a colon` of `test/integration/cli/files.test.js`, which only Windows runs. The integration set's comparison with a SpartanUI checkout ran and passed |
 | `npm run typecheck`, in the same copy | exit 0 |
-| The sets, in the same copy | gating 166, component 613, deterministic 54, nonfunctional 36, integration 17, e2e 7; before the change they were 745 in all |
+| The sets, in the same copy | gating 166, component 616, deterministic 54, nonfunctional 36, integration 17, e2e 7; before the change they were 745 in all |
 | Board 1 against the skill's fixture, every path, type and value | 365 values, 187 of them strings: 55 strings differ, each at a place of [the mapping](plan.md#board-1-a-copy-with-every-name-and-sentence-made-up); no key, number, date, order or length differs |
 | The two boards' data files | 13,066 and 22,979 bytes |
 | The expected documents, written twice | the second run changed no byte |
@@ -134,6 +134,7 @@ fixture file, or the case's own file.
 | groups each Card's lines by repository | `org-work-board/context.js` | `sum, { board }) => sum + listOf(board` | `sum, { board }) => sum - listOf(board` |
 | holds four Cards, each with its words for none | `org-work-board/context.js` | `organization is shown." });` | `organization is shown.~" });` |
 | lists each repository's documents and boards | `org-work-board/context.js` | `return href === undefined` | `return href !== undefined` |
+| lists each repository's documents and boards: a repository that makes no key | `org-work-board/context.js` | `{ path: "docs/plans/index.html", ...(defaultBranch === undefined ? {} : { ref: defaultBranch }) }` | `{ path: "docs/plans/index.html" }` |
 | lists the repositories not shown | `org-work-board/context.js` | `` repository/${repository}`; `` | `` repository/${repository}~`; `` |
 | says an entry's state | `org-work-board/context.js` | `place, { entryStates: true }),` | `place, { entryStates: false }),` |
 
@@ -194,6 +195,8 @@ fixture file, or the case's own file.
 | reads the smallest board, under each schema name | `org-work-board/read.js` | `live: false,` | `live: true,` |
 | refuses issues nested deeper than 32 levels | `org-work-board/read.js` | `` than ${MAX_LEVELS} levels`; `` | `` than ${MAX_LEVELS} levels~`; `` |
 | requires what names an organization, a repository and an issue | `org-work-board/read.js` | `path: readText }, ["issue"]),` | `path: readText }, ["issue~"]),` |
+| requires a nameless entry's name alone, whatever its data and however many there are: an entry with a `board` | `org-work-board/read.js` | `if (repo !== "" && model.repo !== undefined` | `if (model.repo !== undefined` |
+| requires a nameless entry's name alone, whatever its data and however many there are: two entries | `org-work-board/read.js` | `repo === "" ? undefined : repo.toLowerCase()` | `repo.toLowerCase()` |
 | takes a repository once, whatever its case | `org-work-board/read.js` | `"on the board",` | `"on the board~",` |
 | takes an owner, an unlinked issue and a repository not shown once | `org-work-board/read.js` | `({ issue }) => (issue === undefined` | `({ issue }) => (issue !== undefined` |
 
@@ -215,12 +218,15 @@ fixture file, or the case's own file.
 | heads a sub-organization | `org-work-board/repositories.js` | `repository", "repositories");` | `repository", "repositories~");` |
 | holds its heading, lede, count, Panels and caption in order | `org-work-board/repositories.js` | `, then the rest by age";` | `, then the rest by age~";` |
 | links its boards | `org-work-board/repositories.js` | `` const line = `${key}/links`; `` | `` const line = `${key}/links~`; `` |
+| links its boards: a repository that makes no key | `org-work-board/repositories.js` | `{ path: "docs/plans/index.html", ...(defaultBranch === undefined ? {} : { ref: defaultBranch }) }` | `{ path: "docs/plans/index.html" }` |
 | names a repository, its branch and its commit | `org-work-board/repositories.js` | `const COMMIT_LENGTH = 7;` | `const COMMIT_LENGTH = 8;` |
+| names a repository, its branch and its commit: a pair across the seventh place | `org-work-board/repositories.js` | `[...head].slice(0, COMMIT_LENGTH).join("")` | `head.slice(0, COMMIT_LENGTH)` |
 | opens its runs under its own name | `org-work-board/repositories.js` | `` model.rows.length, "run")}`, `` | `` model.rows.length, "run")}~`, `` |
 | says so where no issue has a filing day | `org-work-board/repositories.js` | `model.rows.length === 0 ? undefined` | `model.rows.length !== 0 ? undefined` |
 | says that there is no data | `org-work-board/repositories.js` | `no work-board data yet") : undefined` | `no work-board data yet~") : undefined` |
 | says what a live board reads | `org-work-board/repositories.js` | `state is on its own board.";` | `state is on its own board.~";` |
 | says where its data was read from | `org-work-board/repositories.js` | `from its work-board data";` | `from its work-board data~";` |
+| says where its data was read from: data with no `source` | `org-work-board/repositories.js` | `` board === undefined ? captionOf(`${line}/none`, "no work-board data yet") : undefined `` | `` captionOf(`${line}/none`, "no work-board data yet") `` |
 
 **`component/boards/org-work-board/weeks.test.js`**
 
@@ -229,6 +235,7 @@ fixture file, or the case's own file.
 | selects a week's runs by day, then number | `org-work-board/weeks.js` | `a.day - b.day \|\| a.row` | `a.row` |
 | counts landed runs alone | `org-work-board/weeks.js` | `shownState(one) === "landed")) {` | `shownState(one) === "landed~")) {` |
 | draws 520 weeks and leaves the empty ones of 521 out | `org-work-board/weeks.js` | `const MOST_WEEKS = 520;` | `const MOST_WEEKS = 521;` |
+| says that one week is left out | `org-work-board/weeks.js` | `skipped === 1 ? "is" : "are"` | `"are"` |
 | draws Rows with their totals where no landing is dated | `org-work-board/weeks.js` | `.freeze([]), skipped: 0 };` | `.freeze([]), skipped: 1 };` |
 | draws every week between the first and the last | `org-work-board/weeks.js` | `> weekAt(first.monday + WEEK_DAYS *` | `> weekAt(first.monday - WEEK_DAYS *` |
 | lists a week in the inspector | `org-work-board/weeks.js` | `monday + WEEK_DAYS - 1;` | `monday + WEEK_DAYS - 2;` |
@@ -353,6 +360,7 @@ fixture file, or the case's own file.
 | Case | In | As it is | As planted |
 |---|---|---|---|
 | gives the board's Legend the systems of its unarchived Rows, then of its unscheduled issues | `work-board/kind.js` | `model.rows.filter((row) => !row.systemArchived)` | `model.rows` |
+| ends the flow on the tracker's day where the data was generated on none | `work-board/kind.js` | `model.generated?.day ?? model.asOf?.day` | `model.generated?.day` |
 
 **`component/boards/work-board/runs.test.js`**
 
@@ -449,4 +457,23 @@ holds the three expected documents of the repository work board:
 
 ## Deviations
 
-None.
+Each states the plan section the build departs from, what was built and why. Both are the place of a test; what is held
+is what the plan has held.
+
+### D1. No figure for a board with no Row
+
+- **Plan:** [The boards of runs](plan.md#the-boards-of-runs), the entry for `runs/flow.test.js`: the case on no filing
+  day also asserts, through `runsTab`, that a board with no Row has no `flow`.
+- **Built:** that case of `test/component/boards/runs/flow.test.js`, `says so where no issue has a filing day`, asserts
+  the words for no filing day alone. That a board with no Row has no figure is held by `draws no flow for a board with
+  no Row` in `test/component/boards/work-board/runs.test.js`, which the plan gives too.
+- **Why:** `runsTab` stands in `src/boards/work-board/runs.js` and leaves the figure out itself, so its own test file
+  holds it, once.
+
+### D2. The file a board is made from
+
+- **Plan:** [The repository work board's own modules](plan.md#the-repository-work-boards-own-modules), the entry for
+  `work-board/context.test.js`: the case on the file the board is made from stands there.
+- **Built:** the case, `names the file the board is made from, and what is right where the two differ`, stands in
+  `test/component/boards/work-board/kind.test.js`, unchanged.
+- **Why:** `makeTree` of `src/boards/work-board/kind.js` makes the footer now, and `context.js` no longer does.

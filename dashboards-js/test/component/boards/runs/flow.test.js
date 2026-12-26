@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { dayNumber, formatDay } from "../../../../src/boards/calendar.js";
 import { SMALL_FRAME, flowModel, flowOf, labelledDays } from "../../../../src/boards/runs/flow.js";
-import { FLOW, runsTab } from "../../../../src/boards/work-board/runs.js";
+import { FLOW } from "../../../../src/boards/work-board/runs.js";
 import { at, boardOf, elementsOf, keys, lines, modelOf, wordsOf } from "./models.js";
 
 /** @typedef {import("../../../../src/elements/types.js").BoardElement} BoardElement */
@@ -293,9 +293,7 @@ describe("src/boards/runs/flow.js", () => {
     assert.equal(notes({ issue: 2 }, undated, early, { issue: 5, closed: true }).length, 4);
   });
 
-  it("says so where no issue has a filing day, and writes nothing for no Row", () => {
-    const { model, forest, place } = boardOf({});
-    assert.ok(!keys(runsTab(model, forest, flowModel([]), place)).includes("flow"));
+  it("says so where no issue has a filing day", () => {
     const none = "No issue on this board has a recorded filing date: there is nothing to draw yet.";
     assert.deepEqual(flowFor({ rows: [{ issue: 1 }, { issue: 2, closed: true }] }), {
       kind: "Group",

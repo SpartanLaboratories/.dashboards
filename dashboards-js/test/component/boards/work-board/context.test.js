@@ -1,9 +1,8 @@
-// Holds src/boards/work-board/context.js: the three Cards and the footer.
+// Holds src/boards/work-board/context.js: the three Cards.
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { contextPanel } from "../../../../src/boards/work-board/context.js";
-import { workBoard } from "../../../../src/boards/work-board/kind.js";
-import { at, boardOf, keys, lines, wordsOf } from "../runs/models.js";
+import { at, boardOf, keys, lines } from "../runs/models.js";
 
 /** @param {object} [fields] */
 function panelOf(fields) {
@@ -48,20 +47,5 @@ describe("src/boards/work-board/context.js", () => {
   it("lists the issue boards of the Rows that have a board alone", () => {
     const rows = [{ issue: 1 }, { issue: 2, title: "Two", board: "2-b/dashboard.html" }, { issue: 3, board: "/x" }];
     assert.deepEqual(lines(card("documents", { rows })).slice(2), ["#2 Two issue board", "#3 issue board"]);
-  });
-
-  it("names the file the board is made from, and what is right where the two differ", () => {
-    for (const [fields, path] of /** @type {const} */ ([
-      [{}, "docs/plans/board.json"],
-      [{ live: {} }, "docs/plans/.live/board.json"],
-    ])) {
-      const made = workBoard.makeTree([{ schema: "work-board/1", repo: "o/r", ...fields }]);
-      assert.ok(made.success);
-      const [, line, authority] = made.value.footer ?? [];
-      assert.ok(line !== undefined && authority !== undefined);
-      assert.equal(wordsOf(line), `Corresponds to ${path}`);
-      assert.deepEqual(at("footer/line/file", line).action, { kind: "openFile", path });
-      assert.equal(wordsOf(authority), "Code and the Markdown beside this board are authoritative on any conflict.");
-    }
   });
 });

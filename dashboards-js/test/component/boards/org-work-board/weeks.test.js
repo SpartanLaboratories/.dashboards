@@ -143,6 +143,19 @@ describe("src/boards/org-work-board/weeks.js", () => {
     );
   });
 
+  it("says that one week is left out", () => {
+    // The Mondays of 521 weeks, the second left out: 86,400,000 milliseconds are a day.
+    const mondays = Array.from({ length: 521 }, (_, index) =>
+      new Date(Date.UTC(2020, 0, 6) + index * 7 * 86_400_000).toISOString().slice(0, 10),
+    ).filter((_, index) => index !== 1);
+    const { weeks, group } = ofA(mondays.map((date, index) => landing(index + 1, date)));
+    assert.deepEqual([weeks.columns.length, weeks.skipped], [520, 1]);
+    assert.equal(
+      wordsOf(at("weeks/left-out", group)),
+      "1 week with no landing is left out between the first and the last",
+    );
+  });
+
   it("says where nothing has landed", () => {
     const { group, entries } = made({ repositories: [landedIn("a", [{ issue: 1 }]), repositoryData("b")] });
     assert.deepEqual(keys(group), ["weeks/none", "weeks/without"]);
