@@ -54,13 +54,21 @@
       "top": ".dashboards",
       "status": "built",
       "board": "docs/dashboards/index.html"
+    },
+    {
+      "slug": "dashboards-js-board-definitions",
+      "name": "Board definitions",
+      "slot": 1,
+      "top": "dashboards-js",
+      "status": "built",
+      "board": "docs/dashboards/dashboards-js-board-definitions/index.html"
     }
   ],
   "wip": {
     "step": "document",
     "since": "2026-12-25T23:38:07Z",
-    "updated": "2026-12-25T23:38:07Z",
-    "detail": "Document: 0 of 6 stages done; Documentation review current.",
+    "updated": "2026-12-26T00:53:13Z",
+    "detail": "Document: 5 of 6 stages done; Document commit current.",
     "steps": [
       "sizing",
       "interview",
@@ -99,7 +107,10 @@
         "id": "S1",
         "name": "Shared parts",
         "state": "done",
-        "rows": [],
+        "rows": [
+          "names-ported",
+          "board-made"
+        ],
         "brief": "What every board's code shares: the reading of data, days, words, names, links, prose and the elements every display repeats",
         "kind": "work",
         "steps": [
@@ -143,7 +154,10 @@
         "id": "S2",
         "name": "The data read",
         "state": "done",
-        "rows": [],
+        "rows": [
+          "data-read",
+          "names-ported"
+        ],
         "brief": "A repository work board's data checked into a model, and the state words and the issue tree derived from it",
         "kind": "work",
         "steps": [
@@ -175,7 +189,9 @@
         "id": "S3",
         "name": "The first Tab",
         "state": "done",
-        "rows": [],
+        "rows": [
+          "board-made"
+        ],
         "brief": "The header, the Tiles, the tree of runs with its Rows, and the cumulative flow",
         "kind": "work",
         "steps": [
@@ -213,7 +229,9 @@
         "id": "S4",
         "name": "The other displays",
         "state": "done",
-        "rows": [],
+        "rows": [
+          "board-made"
+        ],
         "brief": "The landed runs, the runs on one clock, what waits on an issue, the Context and the inspector",
         "kind": "work",
         "steps": [
@@ -257,7 +275,9 @@
         "id": "S5",
         "name": "The kind",
         "state": "done",
-        "rows": [],
+        "rows": [
+          "kind-registered"
+        ],
         "brief": "The kind of board made from the parts, registered, and held pure",
         "kind": "work",
         "steps": [
@@ -289,7 +309,10 @@
         "id": "S6",
         "name": "The fixture boards",
         "state": "done",
-        "rows": [],
+        "rows": [
+          "fixture-boards",
+          "tests"
+        ],
         "brief": "Three fixture boards, their index and their expected documents, read through in the preview",
         "kind": "work",
         "steps": [
@@ -333,7 +356,9 @@
         "id": "S7",
         "name": "The documents",
         "state": "done",
-        "rows": [],
+        "rows": [
+          "documents"
+        ],
         "brief": "What the unit adds, said where a reader looks for it",
         "kind": "work",
         "steps": [
@@ -363,7 +388,9 @@
           },
           {
             "id": "notes",
-            "name": "Notes in the earlier documents"
+            "name": "Notes in the earlier documents",
+            "state": "done",
+            "finished": "2026-12-25T22:05:12Z"
           }
         ],
         "ref": "plan.md#s7--the-documents",
@@ -443,9 +470,9 @@
     },
     "open": [],
     "event": {
-      "name": "document",
-      "at": "2026-12-25T23:38:07Z",
-      "note": "0 of 6 stages done"
+      "name": "state-boards",
+      "at": "2026-12-26T00:53:13Z",
+      "note": "the state boards; 5 of 6 stages done"
     },
     "history": {
       "sizing": [
@@ -594,7 +621,10 @@
               "id": "S1",
               "name": "Shared parts",
               "state": "done",
-              "rows": [],
+              "rows": [
+                "names-ported",
+                "board-made"
+              ],
               "brief": "What every board's code shares: the reading of data, days, words, names, links, prose and the elements every display repeats",
               "kind": "work",
               "steps": [
@@ -638,7 +668,10 @@
               "id": "S2",
               "name": "The data read",
               "state": "done",
-              "rows": [],
+              "rows": [
+                "data-read",
+                "names-ported"
+              ],
               "brief": "A repository work board's data checked into a model, and the state words and the issue tree derived from it",
               "kind": "work",
               "steps": [
@@ -670,7 +703,9 @@
               "id": "S3",
               "name": "The first Tab",
               "state": "done",
-              "rows": [],
+              "rows": [
+                "board-made"
+              ],
               "brief": "The header, the Tiles, the tree of runs with its Rows, and the cumulative flow",
               "kind": "work",
               "steps": [
@@ -708,7 +743,9 @@
               "id": "S4",
               "name": "The other displays",
               "state": "done",
-              "rows": [],
+              "rows": [
+                "board-made"
+              ],
               "brief": "The landed runs, the runs on one clock, what waits on an issue, the Context and the inspector",
               "kind": "work",
               "steps": [
@@ -752,7 +789,9 @@
               "id": "S5",
               "name": "The kind",
               "state": "done",
-              "rows": [],
+              "rows": [
+                "kind-registered"
+              ],
               "brief": "The kind of board made from the parts, registered, and held pure",
               "kind": "work",
               "steps": [
@@ -784,7 +823,10 @@
               "id": "S6",
               "name": "The fixture boards",
               "state": "done",
-              "rows": [],
+              "rows": [
+                "fixture-boards",
+                "tests"
+              ],
               "brief": "Three fixture boards, their index and their expected documents, read through in the preview",
               "kind": "work",
               "steps": [
@@ -826,7 +868,9 @@
               "id": "S7",
               "name": "The documents",
               "state": "done",
-              "rows": [],
+              "rows": [
+                "documents"
+              ],
               "brief": "What the unit adds, said where a reader looks for it",
               "kind": "work",
               "steps": [
@@ -949,7 +993,8 @@
                 "minor": 0,
                 "other": 15
               },
-              "route": "remediation"
+              "route": "remediation",
+              "note": "Changes requested, with twelve findings in the tests and three in the code. All were fixed; the package then had 728 tests, up from 703, and every one passed."
             }
           ]
         },
@@ -978,7 +1023,8 @@
                 "minor": 1,
                 "other": 4
               },
-              "route": "remediation"
+              "route": "remediation",
+              "note": "Changes requested, with four findings in the tests and one in the code, one of the five minor. All were fixed; the package then had 739 tests, up from 728, and every one passed."
             }
           ]
         },
@@ -1006,7 +1052,8 @@
               "severity": {
                 "minor": 0,
                 "other": 7
-              }
+              },
+              "note": "Changes requested, with five findings in the tests and two in the code, small faults in the text of a title. All seven were fixed, with one more gap of the same kind, and each fix in the code had a test seen failing before it. The package then had 745 tests, and every one passed. No review has read the build since these fixes."
             }
           ]
         }
@@ -1055,7 +1102,8 @@
                 "minor": 0,
                 "other": 15
               },
-              "route": "remediation"
+              "route": "remediation",
+              "note": "Changes requested, with twelve findings in the tests and three in the code. All were fixed; the package then had 728 tests, up from 703, and every one passed."
             }
           ]
         },
@@ -1102,7 +1150,8 @@
                 "minor": 1,
                 "other": 4
               },
-              "route": "remediation"
+              "route": "remediation",
+              "note": "Changes requested, with four findings in the tests and one in the code, one of the five minor. All were fixed; the package then had 739 tests, up from 728, and every one passed."
             }
           ]
         },
@@ -1133,7 +1182,8 @@
               "severity": {
                 "minor": 0,
                 "other": 7
-              }
+              },
+              "note": "Changes requested, with five findings in the tests and two in the code, small faults in the text of a title. All seven were fixed, with one more gap of the same kind, and each fix in the code had a test seen failing before it. The package then had 745 tests, and every one passed. No review has read the build since these fixes."
             }
           ],
           "held": true,
@@ -1145,7 +1195,7 @@
                 "Land it as it stands and file the findings",
                 "Leave the branch for now"
               ],
-              "answer": null,
+              "answer": "Fix the findings and move on.",
               "asked": "2026-12-25T23:29:56Z",
               "answered": "2026-12-25T23:32:10Z"
             }
@@ -1188,7 +1238,8 @@
                 "minor": 0,
                 "other": 7
               },
-              "route": "on-the-spot"
+              "route": "on-the-spot",
+              "note": "Changes requested, with five findings in the tests and two in the code, small faults in the text of a title. All seven were fixed, with one more gap of the same kind, and each fix in the code had a test seen failing before it. The package then had 745 tests, and every one passed. No review has read the build since these fixes."
             }
           ]
         }
@@ -1209,7 +1260,8 @@
           "minor": 0,
           "other": 15
         },
-        "route": "remediation"
+        "route": "remediation",
+        "note": "Changes requested, with twelve findings in the tests and three in the code. All were fixed; the package then had 728 tests, up from 703, and every one passed."
       },
       {
         "pass": 2,
@@ -1224,7 +1276,8 @@
           "minor": 1,
           "other": 4
         },
-        "route": "remediation"
+        "route": "remediation",
+        "note": "Changes requested, with four findings in the tests and one in the code, one of the five minor. All were fixed; the package then had 739 tests, up from 728, and every one passed."
       },
       {
         "pass": 3,
@@ -1239,7 +1292,8 @@
           "minor": 0,
           "other": 7
         },
-        "route": "on-the-spot"
+        "route": "on-the-spot",
+        "note": "Changes requested, with five findings in the tests and two in the code, small faults in the text of a title. All seven were fixed, with one more gap of the same kind, and each fix in the code had a test seen failing before it. The package then had 745 tests, and every one passed. No review has read the build since these fixes."
       }
     ],
     "qaMax": 3,
@@ -1273,7 +1327,7 @@
           "Land it as it stands and file the findings",
           "Leave the branch for now"
         ],
-        "answer": null,
+        "answer": "Fix the findings and move on.",
         "asked": "2026-12-25T23:29:56Z",
         "answered": "2026-12-25T23:32:10Z"
       }
@@ -1283,33 +1337,42 @@
         {
           "id": "documentation-review",
           "name": "Documentation review",
-          "state": "current",
-          "started": "2026-12-25T23:38:07Z"
+          "state": "done",
+          "started": "2026-12-25T23:38:07Z",
+          "finished": "2026-12-25T23:51:47Z"
         },
         {
           "id": "reconcile-documentation",
           "name": "Reconcile documentation",
-          "state": "todo"
+          "state": "done",
+          "started": "2026-12-25T23:51:47Z",
+          "finished": "2026-12-26T00:14:03Z"
         },
         {
           "id": "reconcile-plan",
           "name": "Reconcile plan",
-          "state": "todo"
+          "state": "done",
+          "started": "2026-12-26T00:14:03Z",
+          "finished": "2026-12-26T00:37:49Z"
         },
         {
           "id": "readme-changelog",
           "name": "README and CHANGELOG",
-          "state": "todo"
+          "state": "done",
+          "finished": "2026-12-26T00:37:49Z"
         },
         {
           "id": "state-boards",
           "name": "State boards",
-          "state": "todo"
+          "state": "done",
+          "started": "2026-12-26T00:39:50Z",
+          "finished": "2026-12-26T00:53:13Z"
         },
         {
           "id": "document-landing",
           "name": "Document commit",
-          "state": "todo"
+          "state": "current",
+          "started": "2026-12-26T00:53:13Z"
         }
       ]
     }
@@ -1333,7 +1396,8 @@
       "column": "verdict",
       "label": "Plan accepted",
       "date": "2026-12-25",
-      "ref": "plan.md"
+      "ref": "plan.md",
+      "note": "eight stages, from the shared parts to the checks; the interview added the third fixture board, and consequences.md says what the change leaves for the later units"
     }
   ],
   "trail": [
@@ -1487,6 +1551,31 @@
       "date": "2026-12-25",
       "column": "built",
       "label": "Document: Documentation review current"
+    },
+    {
+      "date": "2026-12-25",
+      "column": "built",
+      "label": "Document: Reconcile documentation current"
+    },
+    {
+      "date": "2026-12-26",
+      "column": "built",
+      "label": "Document: Reconcile plan current"
+    },
+    {
+      "date": "2026-12-26",
+      "column": "built",
+      "label": "Document: 4 of 6 stages done"
+    },
+    {
+      "date": "2026-12-26",
+      "column": "built",
+      "label": "Document: State boards current"
+    },
+    {
+      "date": "2026-12-26",
+      "column": "built",
+      "label": "Document: Document commit current"
     }
   ],
   "rows": [
@@ -1528,7 +1617,44 @@
         }
       ],
       "asBuilt": {
-        "state": "pending"
+        "state": "as-planned",
+        "summary": null,
+        "statements": [
+          {
+            "state": "as-planned",
+            "text": "`readWorkBoard`, in `src/boards/work-board/read.js`, read `board.json` into a frozen model, and nothing was made of the data before it had passed."
+          },
+          {
+            "state": "as-planned",
+            "text": "Every fault came back at once, in the order of the document, each with its rule and its place; the third fixture board, damaged at each distinct place of its data, gave a valid tree or problems and never a throw.",
+            "ref": "final-implementation.md#measurements",
+            "excerpt": {
+              "ref": "final-implementation.md#measurements",
+              "heading": "Measurements",
+              "paragraph": "",
+              "hash": "da3b1df8e06c"
+            }
+          },
+          {
+            "state": "as-planned",
+            "text": "A field of another type or form refused the whole board. The 16 work boards at hand all made valid trees, so the reading was widened for no field.",
+            "ref": "final-implementation.md#measurements",
+            "excerpt": {
+              "ref": "final-implementation.md#measurements",
+              "heading": "Measurements",
+              "paragraph": "",
+              "hash": "da3b1df8e06c"
+            }
+          },
+          {
+            "state": "as-planned",
+            "text": "A field the board does not read was passed over, whatever it held."
+          },
+          {
+            "state": "as-planned",
+            "text": "An unknown value took what the template takes for it: an unknown status reads as no board, and an unknown verdict as running."
+          }
+        ]
       },
       "verdict": {
         "kind": "build",
@@ -1583,7 +1709,38 @@
               "hash": "3c0475ab714e"
             }
           }
-        ]
+        ],
+        "defense": "One system, behind one function. No schema states the form of the data, so the reading does, and it refuses rather than guesses: a constructor throws for a field out of form, so every value is checked before one sees it.",
+        "steps": [
+          {
+            "id": "S1.reading",
+            "what": "Write the checked reading every kind shares: it gathers each fault with its rule and its place and never stops at the first.",
+            "files": [
+              "dashboards-js/src/boards/reading.js"
+            ],
+            "check": "`component/boards/reading.test.js` passes",
+            "link": "plan.md#s1--shared-parts"
+          },
+          {
+            "id": "S2.read",
+            "what": "Read `board.json` into a frozen model, or give its problems in the order of the document.",
+            "files": [
+              "dashboards-js/src/boards/work-board/types.js",
+              "dashboards-js/src/boards/work-board/read.js"
+            ],
+            "check": "`read.test.js` passes; S8: every work board at hand makes a valid tree",
+            "link": "plan.md#s2--the-data-read"
+          }
+        ],
+        "tests": [
+          "component — `reading.test.js` and `work-board/read.test.js`: every rule at its place, in every field that is read",
+          "nonfunctional — `work-board/kind.test.js`: the third fixture board damaged at each place of its data"
+        ],
+        "risks": [
+          "The generator can come to write a field in another form; the board then makes no tree and says where (A2)."
+        ],
+        "source": "plan.md, The reading and Error handling and logging",
+        "link": "plan.md#the-reading"
       }
     },
     {
@@ -1643,7 +1800,82 @@
         }
       ],
       "asBuilt": {
-        "state": "pending"
+        "state": "amended",
+        "summary": null,
+        "statements": [
+          {
+            "state": "amended",
+            "text": "The header and its Tiles, the three Tabs, the Context, the footer, the Legends and the inspector were made as elements. Where the plan was silent or held two answers, the build settled it.",
+            "ref": "final-implementation.md#deviations",
+            "excerpt": {
+              "ref": "final-implementation.md#deviations",
+              "heading": "Deviations",
+              "paragraph": "An issue chip with no board. `issueChip` (`src/boards/parts.js`), where the board names none for the issue, opens the issue on GitHub, as the plan's Design says. The test plan's entry for `component/boards/parts.test.js` lists \"no board (no action)\"; that is held for the title of `titleLine` instead, which has no action there. The two parts of the plan contradict each other on the chip alone. · An odd backtick. `piecesOf` (`src/boards/prose.js`) reads every second stretch between backticks as code, as the plan's Design says, so an odd backtick with text after it gives code and one with …",
+              "hash": "d54c4a237557"
+            }
+          },
+          {
+            "state": "as-planned",
+            "text": "The same data gave the same bytes twice in one run, from frozen data and from data with its fields in reverse order."
+          },
+          {
+            "state": "as-planned",
+            "text": "Every key was made from the data's own identities: the third fixture board with one more issue kept every key it had."
+          },
+          {
+            "state": "as-planned",
+            "text": "Each issue took one entry in the inspector, the days after them, with all the board says of it."
+          },
+          {
+            "state": "as-planned",
+            "text": "A tree of 32 levels was made and a deeper one refused, with the rule `tree-depth`."
+          },
+          {
+            "state": "as-planned",
+            "text": "The clock carried each piece's start and end as times and no hour mark, midnight or name of a day."
+          },
+          {
+            "state": "as-planned",
+            "text": "The Source Tab was left out, and the design's follow-up F7 now names it.",
+            "ref": "../architecture.md#11-decomposition",
+            "excerpt": {
+              "ref": "../architecture.md#11-decomposition",
+              "heading": "11. Decomposition",
+              "paragraph": "Each unit is a sub-issue of one of the three tracking issues of section 8.8 (units 1 to 10, units 11 to 29 and units 30 to 32), lands on its own, and leaves the repository building with its tests passing. Each adds its part to the README and its entry to the CHANGELOG (R-135). Where the last column names something outside this repository, the unit starts only once that has landed there and, for the build framework, been released.",
+              "hash": "5c694483019f"
+            }
+          }
+        ],
+        "changes": [
+          {
+            "what": "An issue's Chip with no board to open opens the issue on GitHub.",
+            "why": "The plan's Design says so and its test plan says it does nothing; the build follows the Design, and a title line is what has no action there.",
+            "when": "Implementation",
+            "ref": "3cf0a64",
+            "link": "final-implementation.md#deviations"
+          },
+          {
+            "what": "A backtick with no partner makes code of the text after it, and stays text where nothing follows it.",
+            "why": "The plan's Design reads every second stretch as code, and its test plan calls the odd one text; the test holds both forms.",
+            "when": "Implementation",
+            "ref": "3cf0a64",
+            "link": "final-implementation.md#deviations"
+          },
+          {
+            "what": "In the Legend of the Quality Reviews, the two entries for a fix made in place stand beside a neutral Box.",
+            "why": "The plan names the entries and gives them no sample, and the Tag they explain has no tone.",
+            "when": "Implementation",
+            "ref": "3cf0a64",
+            "link": "final-implementation.md#deviations"
+          },
+          {
+            "what": "The modules export some helpers to each other that the plan does not list.",
+            "why": "Several displays need the same reading of a run, a title or a wait. None can be reached from outside the package.",
+            "when": "Implementation",
+            "ref": "3cf0a64",
+            "link": "final-implementation.md#deviations"
+          }
+        ]
       },
       "verdict": {
         "kind": "build",
@@ -1718,7 +1950,68 @@
               "hash": "a90d66804b4e"
             }
           }
-        ]
+        ],
+        "defense": "One system: a pure function from the data to a tree, built with the constructors the package has. The template's rules are ported and none is made up, so the tree can be read beside the HTML board of the same data.",
+        "steps": [
+          {
+            "id": "S1.parts",
+            "what": "Write what every display repeats: days and times by whole numbers, links, sentences with code and references, and the shared elements.",
+            "files": [
+              "dashboards-js/src/boards/calendar.js",
+              "dashboards-js/src/boards/links.js",
+              "dashboards-js/src/boards/prose.js",
+              "dashboards-js/src/boards/parts.js"
+            ],
+            "check": "their component tests pass; the calendar agrees with the language's own over 400 years",
+            "link": "plan.md#s1--shared-parts"
+          },
+          {
+            "id": "S2.forest",
+            "what": "Derive the tree of issues, its order and its counts.",
+            "files": [
+              "dashboards-js/src/boards/work-board/forest.js"
+            ],
+            "check": "`forest.test.js` passes: 32 levels and none deeper",
+            "link": "plan.md#s2--the-data-read"
+          },
+          {
+            "id": "S3.runs",
+            "what": "Make the first Tab: the header with its Tiles, the tree of runs with its Rows, and the cumulative flow.",
+            "files": [
+              "dashboards-js/src/boards/work-board/header.js",
+              "dashboards-js/src/boards/work-board/row.js",
+              "dashboards-js/src/boards/work-board/runs.js",
+              "dashboards-js/src/boards/work-board/flow.js"
+            ],
+            "check": "their component tests pass",
+            "link": "plan.md#s3--the-first-tab"
+          },
+          {
+            "id": "S4.displays",
+            "what": "Make the other displays: the landed runs, the runs on one clock, what waits on an issue, the Context and the inspector.",
+            "files": [
+              "dashboards-js/src/boards/work-board/run.js",
+              "dashboards-js/src/boards/work-board/record.js",
+              "dashboards-js/src/boards/work-board/clock.js",
+              "dashboards-js/src/boards/work-board/waits.js",
+              "dashboards-js/src/boards/work-board/context.js",
+              "dashboards-js/src/boards/work-board/inspector.js"
+            ],
+            "check": "their component tests pass",
+            "link": "plan.md#s4--the-other-displays"
+          }
+        ],
+        "tests": [
+          "component — one file for each module of the displays, against values written by hand",
+          "deterministic — the same data gives the same bytes, and a calendar of 400 years",
+          "nonfunctional — boards of 1,000 Rows and of 100 issues that wait on each other"
+        ],
+        "risks": [
+          "The template can change after its commit `0edc08d`, and nothing carries the change into this code until the two copies become one (F2 to F4).",
+          "A visit near midnight can stand on the neighbouring day, since a day is a day in UTC."
+        ],
+        "source": "plan.md, What makes the board and the displays' sections",
+        "link": "plan.md#what-makes-the-board-maketree"
       }
     },
     {
@@ -1757,7 +2050,18 @@
         }
       ],
       "asBuilt": {
-        "state": "pending"
+        "state": "as-planned",
+        "summary": null,
+        "statements": [
+          {
+            "state": "as-planned",
+            "text": "`src/boards/names.js` took the names of the steps, of the fix step by its route, of a Quality Review and of its findings, and `words.js` beside it the counts, spans and shares."
+          },
+          {
+            "state": "as-planned",
+            "text": "`states.js` held each state's word, glyph and tone in frozen tables, and a gating case found the word of each in the three expected documents."
+          }
+        ]
       },
       "verdict": {
         "kind": "build",
@@ -1782,7 +2086,38 @@
               "hash": "f11d0e919531"
             }
           }
-        ]
+        ],
+        "defense": "The words are copied from the skill at one commit, so the board can be made with nothing of the skill at hand. They stand in one module and in frozen tables, so the later kinds take them from there and F2 has one place to replace.",
+        "steps": [
+          {
+            "id": "S1.words",
+            "what": "Write the names of the steps, of the fix step by its route, of the reviews and their findings, and the kinds of work.",
+            "files": [
+              "dashboards-js/src/boards/words.js",
+              "dashboards-js/src/boards/names.js"
+            ],
+            "check": "`words.test.js` and `names.test.js` pass",
+            "link": "plan.md#s1--shared-parts"
+          },
+          {
+            "id": "S2.states",
+            "what": "Write the tables of the states' words, glyphs and tones, each frozen.",
+            "files": [
+              "dashboards-js/src/boards/work-board/states.js"
+            ],
+            "check": "`states.test.js` passes; S6: each state's word stands in an expected document",
+            "link": "plan.md#s2--the-data-read"
+          }
+        ],
+        "tests": [
+          "component — `words.test.js`, `names.test.js` and `work-board/states.test.js`",
+          "gating — `boards/work-board/kind.test.js`: every state the tables hold is shown"
+        ],
+        "risks": [
+          "The template and this package say the same words, and nothing mechanical ties them."
+        ],
+        "source": "plan.md, The words, glyphs and tones of the states",
+        "link": "plan.md#the-words-glyphs-and-tones-of-the-states"
       }
     },
     {
@@ -1813,7 +2148,22 @@
         }
       ],
       "asBuilt": {
-        "state": "pending"
+        "state": "as-planned",
+        "summary": null,
+        "statements": [
+          {
+            "state": "as-planned",
+            "text": "`boardKinds` held the work board, and `boardKindOfDocument` found it for the data of each fixture board."
+          },
+          {
+            "state": "as-planned",
+            "text": "`src/index.js` changed in its opening comment alone, and `package.json` did not change."
+          },
+          {
+            "state": "as-planned",
+            "text": "`src/boards/` joined the pure folders of `test/gating/src.test.js`, which passed over its 22 modules."
+          }
+        ]
       },
       "verdict": {
         "kind": "build",
@@ -1848,7 +2198,45 @@
               "hash": "4d6c65b33966"
             }
           }
-        ]
+        ],
+        "defense": "The registry was made to take a kind this way, so nothing a consumer imports changes: `boardKinds` holds one more value.",
+        "steps": [
+          {
+            "id": "S5.kind",
+            "what": "Make the kind of the parts: read, derive, build, or give every problem.",
+            "files": [
+              "dashboards-js/src/boards/work-board/kind.js"
+            ],
+            "check": "`component/boards/work-board/kind.test.js` passes",
+            "link": "plan.md#s5--the-kind"
+          },
+          {
+            "id": "S5.registry",
+            "what": "Add the kind to the registry the package ships.",
+            "files": [
+              "dashboards-js/src/kinds/shipped.js",
+              "dashboards-js/src/index.js"
+            ],
+            "check": "`component/kinds/shipped.test.js` lists it, and the gating case over the shipped kinds holds it",
+            "link": "plan.md#s5--the-kind"
+          },
+          {
+            "id": "S5.guard",
+            "what": "Add the new folder to the pure ones.",
+            "files": [
+              "dashboards-js/test/gating/src.test.js"
+            ],
+            "check": "S8: `Date` named in a pure file fails it",
+            "link": "plan.md#s5--the-kind"
+          }
+        ],
+        "tests": [
+          "component — `work-board/kind.test.js`, and `kinds/shipped.test.js` rewritten for a registry with one kind",
+          "gating — `src.test.js` over `src/boards/`; `kinds/shipped.test.js`, unchanged, has its first kind to hold"
+        ],
+        "risks": [],
+        "source": "plan.md, Public surface and S5",
+        "link": "plan.md#public-surface"
       }
     },
     {
@@ -1877,11 +2265,68 @@
           "verdict": "accepted",
           "why": "They are the input of both languages' code, and the Kotlin code is written to the documents they give.",
           "source": "`../architecture.md` §8.1, §11",
-          "link": "../architecture.md#81-the-dashboards-skill-skillsdashboards"
+          "link": "../architecture.md#81-the-dashboards-skill-skillsdashboards",
+          "summary": "With a third board beside them, small and made up, for the cases the two never show."
+        },
+        {
+          "id": "two-copies-only",
+          "name": "The two copies alone, the other cases held by the JavaScript tests",
+          "verdict": "declined",
+          "why": "Those cases would be held in JavaScript alone, and the Kotlin code could read them otherwise unseen.",
+          "source": "`../architecture.md` §12; plan.md, Board 3",
+          "link": "plan.md#board-3-what-the-two-never-show"
+        },
+        {
+          "id": "cases-in-the-copies",
+          "name": "The missing cases put into the two copies",
+          "verdict": "declined",
+          "why": "The copies would no longer be the skill's boards field for field, which is what shows them faithful.",
+          "source": "plan.md, Boards 1 and 2",
+          "link": "plan.md#boards-1-and-2-copies-with-every-name-and-sentence-made-up"
         }
       ],
       "asBuilt": {
-        "state": "pending"
+        "state": "as-planned",
+        "summary": null,
+        "statements": [
+          {
+            "state": "as-planned",
+            "text": "The two copies differ from the skill's fixtures in 127 and 97 strings, each a place of the mapping; no key, number, date, order or length differs, and no name of the originals is left.",
+            "ref": "final-implementation.md#measurements",
+            "excerpt": {
+              "ref": "final-implementation.md#measurements",
+              "heading": "Measurements",
+              "paragraph": "",
+              "hash": "da3b1df8e06c"
+            }
+          },
+          {
+            "state": "as-planned",
+            "text": "The third board, of the made-up `other-owner/.example-boards`, shows what the two never do, a loop of waits among it."
+          },
+          {
+            "state": "as-planned",
+            "text": "`write-expected.js` wrote one document for each board, of 352, 254 and 591 KB, and its second run changed no byte.",
+            "ref": "final-implementation.md#measurements",
+            "excerpt": {
+              "ref": "final-implementation.md#measurements",
+              "heading": "Measurements",
+              "paragraph": "",
+              "hash": "da3b1df8e06c"
+            }
+          },
+          {
+            "state": "as-planned",
+            "text": "The three were read through as text and then drawn in a browser, the two copies beside the HTML board of the same data. The reading corrected nothing; one line was read as text alone.",
+            "ref": "final-implementation.md#the-read-through",
+            "excerpt": {
+              "ref": "final-implementation.md#the-read-through",
+              "heading": "The read-through",
+              "paragraph": "Each expected document was read as text, every element of it in order, with its words, tones, marks and parts, against its data and the plan's tables, and board 3 against what it must show. Every figure, order, window, distance and caption of that list stands in the document. The reading corrected nothing.",
+              "hash": "af6f436baf6a"
+            }
+          }
+        ]
       },
       "verdict": {
         "kind": "build",
@@ -1926,7 +2371,48 @@
               "hash": "b5f68a1e07ef"
             }
           }
-        ]
+        ],
+        "defense": "An expected document is the code's own output, so a wrong word would be held as right. What guards against it is a person's reading of each document, beside the HTML board where there is one, and the component tests' values written by hand.",
+        "steps": [
+          {
+            "id": "S6.boards",
+            "what": "Copy the skill's two fixtures by the mapping, make the third board, and list the three in the index.",
+            "files": [
+              "contract/fixtures/boards/example-owner/",
+              "contract/fixtures/boards/other-owner/",
+              "contract/fixtures/boards/index.json"
+            ],
+            "check": "S8: the copies differ from the skill's files only in the mapped strings",
+            "link": "plan.md#s6--the-fixture-boards"
+          },
+          {
+            "id": "S6.expected",
+            "what": "Write the module that makes the expected documents, and write each twice.",
+            "files": [
+              "dashboards-js/test/gating/boards/write-expected.js",
+              "dashboards-js/test/gating/boards/support.js",
+              "contract/fixtures/expected/"
+            ],
+            "check": "the second run changes no byte",
+            "link": "plan.md#s6--the-fixture-boards"
+          },
+          {
+            "id": "S6.reading",
+            "what": "Draw each expected document with the preview and read it through against the plan's tables.",
+            "files": [],
+            "check": "what was read and corrected is recorded",
+            "link": "plan.md#s6--the-fixture-boards"
+          }
+        ],
+        "tests": [
+          "gating — `boards/work-board/kind.test.js`: each document valid, in the writer's form, and every state shown",
+          "gating — `contract/fixtures.test.js`, unchanged, holds the index and one expected document for each board"
+        ],
+        "risks": [
+          "The repository is public, so no name of the originals may be left in the copies (A3)."
+        ],
+        "source": "plan.md, The fixture boards and The expected documents",
+        "link": "plan.md#the-fixture-boards"
       }
     },
     {
@@ -1957,7 +2443,88 @@
         }
       ],
       "asBuilt": {
-        "state": "pending"
+        "state": "amended",
+        "summary": null,
+        "statements": [
+          {
+            "state": "as-planned",
+            "text": "Each fixture board's data gave its expected document byte for byte, each time."
+          },
+          {
+            "state": "amended",
+            "text": "Each module but the one of types got a component test with values written by hand, and six of the shared modules a deterministic one too, beyond the plan's list.",
+            "ref": "final-implementation.md#deviations",
+            "excerpt": {
+              "ref": "final-implementation.md#deviations",
+              "heading": "Deviations",
+              "paragraph": "An issue chip with no board. `issueChip` (`src/boards/parts.js`), where the board names none for the issue, opens the issue on GitHub, as the plan's Design says. The test plan's entry for `component/boards/parts.test.js` lists \"no board (no action)\"; that is held for the title of `titleLine` instead, which has no action there. The two parts of the plan contradict each other on the chip alone. · An odd backtick. `piecesOf` (`src/boards/prose.js`) reads every second stretch between backticks as code, as the plan's Design says, so an odd backtick with text after it gives code and one with …",
+              "hash": "d54c4a237557"
+            }
+          },
+          {
+            "state": "as-planned",
+            "text": "The third board damaged at each distinct place gave a valid tree or problems, in 14.5 s for all.",
+            "ref": "final-implementation.md#measurements",
+            "excerpt": {
+              "ref": "final-implementation.md#measurements",
+              "heading": "Measurements",
+              "paragraph": "",
+              "hash": "da3b1df8e06c"
+            }
+          },
+          {
+            "state": "amended",
+            "text": "1,000 Rows with 32 levels were made and checked in 0.9 s, against a limit of 30 s that each case measures itself.",
+            "ref": "final-implementation.md#measurements",
+            "excerpt": {
+              "ref": "final-implementation.md#measurements",
+              "heading": "Measurements",
+              "paragraph": "",
+              "hash": "da3b1df8e06c"
+            }
+          },
+          {
+            "state": "as-planned",
+            "text": "The two landed tests found the expected documents below their folders, and each gained a case that fails where none is found."
+          }
+        ],
+        "changes": [
+          {
+            "what": "The six shared modules beside the calendar have a deterministic test each, and an end-to-end case makes a board's tree through the package's own name and has the command draw it.",
+            "why": "The plan gave the deterministic set two files and the end-to-end set none; these came with the fixes of the first two reviews.",
+            "when": "Corrections of Quality Reviews 1 and 2",
+            "ref": "3cf0a64",
+            "link": "final-implementation.md#deviations"
+          },
+          {
+            "what": "Two more large boards are timed: 100 issues that each wait on every one before them, and 60 that each wait on every other.",
+            "why": "The plan's large boards hold a chain of waits and one loop alone.",
+            "when": "Correction of Quality Review 1",
+            "ref": "3cf0a64",
+            "link": "final-implementation.md#deviations"
+          },
+          {
+            "what": "The limit on a large board's time is measured inside each case, not set as the test runner's `timeout`.",
+            "why": "A case that never gives way does not meet that `timeout`. A run that never ended would hang there, and not fail.",
+            "when": "Implementation",
+            "ref": "3cf0a64",
+            "link": "final-implementation.md#deviations"
+          },
+          {
+            "what": "`models.js` holds what the board's component tests share.",
+            "why": "The plan names no such file; no test set runs it.",
+            "when": "Implementation",
+            "ref": "3cf0a64",
+            "link": "final-implementation.md#deviations"
+          },
+          {
+            "what": "The package went from 703 tests to 728 after the first review, to 739 after the second and to 745 after the third.",
+            "why": "The three reviews found twelve, four and five gaps in the tests.",
+            "when": "Corrections of Quality Reviews 1 to 3",
+            "ref": "3cf0a64",
+            "link": "final-implementation.md#measurements"
+          }
+        ]
       },
       "verdict": {
         "kind": "build",
@@ -2012,7 +2579,52 @@
               "hash": "4d6c65b33966"
             }
           }
-        ]
+        ],
+        "defense": "Every module is pure, so each is given data and compared with values written out, with no stand-in for anything. What the tests cannot hold is said: how the board reads, and that the copies are the skill's.",
+        "steps": [
+          {
+            "id": "S6.held",
+            "what": "List the expected documents below their folders in the two landed tests, and write the kind's own tests on the fixture boards.",
+            "files": [
+              "dashboards-js/test/gating/contract/support.js",
+              "dashboards-js/test/gating/index.test.js",
+              "dashboards-js/test/gating/elements/validate.test.js",
+              "dashboards-js/test/gating/boards/work-board/kind.test.js",
+              "dashboards-js/test/deterministic/boards/work-board/kind.test.js",
+              "dashboards-js/test/nonfunctional/boards/work-board/kind.test.js"
+            ],
+            "check": "the runs pass, and each of the two lists finds one document or more",
+            "link": "plan.md#s6--the-fixture-boards"
+          },
+          {
+            "id": "S6.preview",
+            "what": "Have the preview's tests draw the expected documents too.",
+            "files": [
+              "dashboards-js/test/gating/preview/support.js"
+            ],
+            "check": "the time they take before and after is recorded",
+            "link": "plan.md#s6--the-fixture-boards"
+          },
+          {
+            "id": "S8.planted",
+            "what": "Make each new or changed case fail once by a planted fault, read the failure, and take the fault back.",
+            "files": [],
+            "check": "every case was seen failing",
+            "link": "plan.md#s8--the-checks"
+          }
+        ],
+        "tests": [
+          "component — one file for each module",
+          "gating — the kind on the fixture boards, and three landed files changed",
+          "deterministic — the expected documents byte for byte, and the calendar",
+          "nonfunctional — damaged data and large boards"
+        ],
+        "risks": [
+          "The machine the change was built on gives wrong values now and then; its runs were held off the processor's first core.",
+          "Node 22.12.0 and Linux are shown by continuous integration, on the change's pull request."
+        ],
+        "source": "plan.md, Test plan",
+        "link": "plan.md#test-plan"
       }
     },
     {
@@ -2043,7 +2655,44 @@
         }
       ],
       "asBuilt": {
-        "state": "pending"
+        "state": "as-planned",
+        "summary": null,
+        "statements": [
+          {
+            "state": "as-planned",
+            "text": "The README gained the section \"The repository work board\"; its example ran as written and named the three Tabs. Its status, its table of modules and its account of the registry say that one kind is shipped.",
+            "ref": "final-implementation.md#measurements",
+            "excerpt": {
+              "ref": "final-implementation.md#measurements",
+              "heading": "Measurements",
+              "paragraph": "",
+              "hash": "da3b1df8e06c"
+            }
+          },
+          {
+            "state": "as-planned",
+            "text": "The CHANGELOG gained one entry under Unreleased, Added, on the kind, its three fixture boards and the tests that now find the expected documents."
+          },
+          {
+            "state": "as-planned",
+            "text": "`CONTRIBUTING.md` says where a kind's code stands, what it may do with a fault, and which command writes an expected document before it is read in the preview."
+          },
+          {
+            "state": "as-planned",
+            "text": "`contract/README.md` says that each fixture board has one expected document at the key of its data, and how the pieces of a sentence are keyed."
+          },
+          {
+            "state": "as-planned",
+            "text": "The design took two dated notes on the Source Tab, and the records of #5, #6 and #7 their closed marks and dated notes.",
+            "ref": "plan.md#documentation-impact",
+            "excerpt": {
+              "ref": "plan.md#documentation-impact",
+              "heading": "Documentation impact",
+              "paragraph": "Levels. Level 1, in the code. Level 2: nothing generated. Level 3: the README, `CONTRIBUTING.md`, the CHANGELOG and `contract/README.md`. Level 4: this plan, `consequences.md` and `final-implementation.md`.",
+              "hash": "ed88c808ea10"
+            }
+          }
+        ]
       },
       "verdict": {
         "kind": "build",
@@ -2098,7 +2747,64 @@
               "hash": "ed88c808ea10"
             }
           }
-        ]
+        ],
+        "defense": "Documentation only, in words the plan gives. A reader finds what the package makes in the README, and how to add a kind or write an expected document in the contributing guide.",
+        "steps": [
+          {
+            "id": "S7.readme",
+            "what": "Write the README's status, module 1's state, its account of the registry and the section on the board.",
+            "files": [
+              "README.md"
+            ],
+            "check": "the example runs as written",
+            "link": "plan.md#s7--the-documents"
+          },
+          {
+            "id": "S7.changelog",
+            "what": "Add the kind and its fixture boards under Unreleased.",
+            "files": [
+              "CHANGELOG.md"
+            ],
+            "check": "S8: the wording scan finds nothing",
+            "link": "plan.md#s7--the-documents"
+          },
+          {
+            "id": "S7.contributing",
+            "what": "Write where a kind stands and how an expected document is written.",
+            "files": [
+              "CONTRIBUTING.md"
+            ],
+            "check": "S8: every link resolves",
+            "link": "plan.md#s7--the-documents"
+          },
+          {
+            "id": "S7.contract",
+            "what": "Say what the fixture boards and their expected documents are.",
+            "files": [
+              "contract/README.md"
+            ],
+            "check": "S8: every link resolves",
+            "link": "plan.md#s7--the-documents"
+          },
+          {
+            "id": "S7.notes",
+            "what": "Write the dated notes in the design and the closed marks in the records of #5, #6 and #7.",
+            "files": [
+              "docs/plans/1-contract-and-dashboards-js/architecture.md",
+              "docs/plans/1-contract-and-dashboards-js/5-contract/consequences.md",
+              "docs/plans/1-contract-and-dashboards-js/6-js-elements/consequences.md",
+              "docs/plans/1-contract-and-dashboards-js/7-js-preview/consequences.md"
+            ],
+            "check": "S8: every link resolves",
+            "link": "plan.md#documentation-impact"
+          }
+        ],
+        "tests": [],
+        "risks": [
+          "No test reads the README's example or the command the contributing guide gives; each is run once as written."
+        ],
+        "source": "plan.md, The README, the CHANGELOG and CONTRIBUTING.md, Documentation impact and S7",
+        "link": "plan.md#the-readme-the-changelog-and-contributingmd"
       }
     },
     {
@@ -2128,7 +2834,21 @@
         }
       ],
       "asBuilt": {
-        "state": "pending"
+        "state": "as-planned",
+        "summary": null,
+        "statements": [
+          {
+            "state": "as-planned",
+            "text": "No command was added. The tests' own `write-expected.js` writes the fixture boards' documents, and #12's command can take its place.",
+            "ref": "consequences.md#4-sibling-units",
+            "excerpt": {
+              "ref": "consequences.md#4-sibling-units",
+              "heading": "4. Sibling units",
+              "paragraph": "Four siblings have landed, [#4][i4] to [#7][i7], and this unit is pinned to their files as built; every later unit is pinned to the architecture's slice. What passes at each seam is in `plan.md`; what binds each later unit:",
+              "hash": "6a62022a6383"
+            }
+          }
+        ]
       },
       "verdict": {
         "kind": "leave",
@@ -2143,7 +2863,13 @@
               "hash": "a90d66804b4e"
             }
           }
-        ]
+        ],
+        "defense": "Left for later: the kind is pure and takes parsed data, so a command can be put round it without changing it. #12 brings that command, with this kind as the first it can run.",
+        "steps": [],
+        "tests": [],
+        "risks": [],
+        "source": "plan.md, Non-goals",
+        "link": "plan.md#non-goals"
       }
     },
     {
@@ -2173,7 +2899,21 @@
         }
       ],
       "asBuilt": {
-        "state": "pending"
+        "state": "as-planned",
+        "summary": null,
+        "statements": [
+          {
+            "state": "as-planned",
+            "text": "No Kotlin code was written; the three expected documents that #18's tree must equal stand in the contract.",
+            "ref": "consequences.md#4-sibling-units",
+            "excerpt": {
+              "ref": "consequences.md#4-sibling-units",
+              "heading": "4. Sibling units",
+              "paragraph": "Four siblings have landed, [#4][i4] to [#7][i7], and this unit is pinned to their files as built; every later unit is pinned to the architecture's slice. What passes at each seam is in `plan.md`; what binds each later unit:",
+              "hash": "6a62022a6383"
+            }
+          }
+        ]
       },
       "verdict": {
         "kind": "leave",
@@ -2188,7 +2928,15 @@
               "hash": "a90d66804b4e"
             }
           }
-        ]
+        ],
+        "defense": "Left for later: the Kotlin library does not exist yet. What #18 is held to is committed here, the three boards' data and their expected documents, with the rules they rest on.",
+        "steps": [],
+        "tests": [],
+        "risks": [
+          "No document of the contract shows which data is refused, so the two languages could differ there."
+        ],
+        "source": "plan.md, Non-goals",
+        "link": "plan.md#non-goals"
       }
     },
     {
@@ -2225,7 +2973,21 @@
         }
       ],
       "asBuilt": {
-        "state": "pending"
+        "state": "as-planned",
+        "summary": null,
+        "statements": [
+          {
+            "state": "as-planned",
+            "text": "The skill's template was not touched, and it has not changed since the commit this unit was ported from.",
+            "ref": "consequences.md#8-the-plans-assumptions-and-follow-ups-as-built",
+            "excerpt": {
+              "ref": "consequences.md#8-the-plans-assumptions-and-follow-ups-as-built",
+              "heading": "8. The plan's assumptions and follow-ups, as built",
+              "paragraph": "No assumption of `plan.md` has failed.",
+              "hash": "28f98df00c92"
+            }
+          }
+        ]
       },
       "verdict": {
         "kind": "leave",
@@ -2240,13 +3002,152 @@
               "hash": "a90d66804b4e"
             }
           }
-        ]
+        ],
+        "defense": "Left for later: the HTML board moves onto the kind's tree with the design's follow-ups F2 to F4, once the boards' code stands in this repository.",
+        "steps": [],
+        "tests": [],
+        "risks": [
+          "Until then two copies of the words stand, and a change to the template does not reach this package."
+        ],
+        "source": "plan.md, Non-goals",
+        "link": "plan.md#non-goals"
       }
     }
   ],
-  "impact": null,
+  "impact": {
+    "basis": "plan",
+    "none": null,
+    "summary": "The first kind of board is added to `dashboards-js`, with 22 new modules under `src/boards/`, and three fixture boards with their expected documents to the contract. `boardKinds`, exported already, holds its first kind. Nothing is published, no version moves, and the package's exports, its dependencies and the contract's schemas do not change.",
+    "release": {
+      "bump": "none",
+      "nothingPublished": true,
+      "note": "`dashboards-js` stays private at `0.1.0-SNAPSHOT`; its first release is #13"
+    },
+    "downstream": [
+      {
+        "who": "The kinds of board that follow in JavaScript (#9 to #11)",
+        "kind": "system",
+        "system": "dashboards-js",
+        "effect": "additive",
+        "summary": "Each stands in `src/boards/<kind>/`, is pure, checks every value through the shared reading and returns its faults under this kind's rules. The names of steps and reviews, the days and the sentences are the shared modules'.",
+        "link": "consequences.md#4-sibling-units"
+      },
+      {
+        "who": "The tooling (#12) and the first release (#13)",
+        "kind": "system",
+        "system": "dashboards-js",
+        "effect": "additive",
+        "summary": "`elements` has a first kind to run, whose failure carries every problem of the data at once. This kind is the first that release ships, Experimental with the registry.",
+        "link": "consequences.md#4-sibling-units"
+      },
+      {
+        "who": "The Kotlin library's units (#15, #16 and #18)",
+        "kind": "system",
+        "system": null,
+        "effect": "additive",
+        "summary": "Three more documents are read and written alike, the largest of the contract. #18's tree equals them element for element, and rests on the same rules: whole numbers, the order of strings, days in UTC.",
+        "link": "consequences.md#4-sibling-units"
+      },
+      {
+        "who": "The Compose applications (#25, #26 and #29)",
+        "kind": "system",
+        "system": null,
+        "effect": "additive",
+        "summary": "What this board leaves to a renderer is listed: the zone of a time, the hour marks of the clock, the selection. Disclosures one in another to 32 levels, Tabs in a Group inside a Tab and a canvas whose Lines give their own points are new to the contract's documents.",
+        "link": "consequences.md#4-sibling-units"
+      },
+      {
+        "who": "The dashboards skill",
+        "kind": "repository",
+        "system": null,
+        "effect": "none",
+        "summary": "Its template stays as it is and keeps drawing the HTML board. Until F2 to F4 land, a change to that board has one more place to be made: this kind.",
+        "link": "consequences.md#3-adoption"
+      },
+      {
+        "who": "The repository's maintainers",
+        "kind": "operator",
+        "system": "dashboards",
+        "effect": "additive",
+        "summary": "The commands and the workflow do not change. A change to the kind that alters an expected document fails the deterministic set until the document is written anew and read in the preview.",
+        "link": "consequences.md#2-blast-radius-in-this-repository"
+      }
+    ],
+    "adaptation": [
+      {
+        "who": "The repository",
+        "system": "dashboards",
+        "need": "none",
+        "summary": "Nothing to adopt: no code here makes a work board's display, and the preview takes nothing from the kinds' code.",
+        "link": "consequences.md#3-adoption"
+      },
+      {
+        "who": "The dashboards skill",
+        "system": null,
+        "need": "optional",
+        "summary": "Its guidance gains the kinds of this package as one more place a change to a board is made. Nothing here waits for it.",
+        "link": "consequences.md#5-neighbouring-issues"
+      }
+    ],
+    "api": [
+      {
+        "surface": "The kind `work-board` in `boardKinds`, for the schema `work-board/1`",
+        "change": "added",
+        "tier": "experimental",
+        "extendTier": "experimental",
+        "system": "dashboards-js-board-kinds",
+        "summary": "`boardKindOfDocument(boardKinds, data)` finds it where it found none. The registry takes further kinds, and no new name is exported.",
+        "link": "plan.md#public-surface"
+      },
+      {
+        "surface": "The tree's keys, its words and its arrangement",
+        "change": "added",
+        "tier": "experimental",
+        "extendTier": "closed",
+        "system": "dashboards-js",
+        "summary": "A consumer draws the tree and does not read the form of its keys.",
+        "link": "plan.md#public-surface"
+      },
+      {
+        "surface": "The rule ids of the data's problems",
+        "change": "added",
+        "tier": "experimental",
+        "extendTier": "closed",
+        "system": "dashboards-js",
+        "summary": "Six, from `data-document` to `tree-depth`; a later rule is added beside them.",
+        "link": "plan.md#public-surface"
+      },
+      {
+        "surface": "The three fixture boards and their expected documents",
+        "change": "added",
+        "tier": "experimental",
+        "extendTier": "closed",
+        "system": "contract",
+        "summary": "What every later reader, in either language, is held to.",
+        "link": "plan.md#public-surface"
+      }
+    ],
+    "conversion": [],
+    "source": "consequences.md",
+    "link": "consequences.md#1-published-artifacts",
+    "changes": [
+      {
+        "entry": "downstream.5",
+        "what": "The tests that hold the kind reach further than planned: a deterministic file for each of six more shared modules, and an end-to-end case from a board's data to its page.",
+        "why": "They came with the fixes of the first two reviews.",
+        "when": "Corrections of Quality Reviews 1 and 2",
+        "link": "consequences.md#2-blast-radius-in-this-repository"
+      },
+      {
+        "what": "Two follow-ups added: how a loop of waits is counted and drawn, and an issue with no title of its own shown by its number alone in some displays.",
+        "why": "The loop's figure and Arrows are the template's own reckoning, ported as it is, so the template changes first; the other is left to the next change of those displays.",
+        "when": "Recording the build",
+        "link": "consequences.md#6-follow-ups-this-unit-leaves"
+      }
+    ]
+  },
   "tests": {
-    "updated": "2026-12-25T22:03:48Z",
+    "updated": "2026-12-25T23:37:47Z",
     "added": [
       {
         "class": "reading.test.js",
@@ -2254,7 +3155,18 @@
         "testSet": "component",
         "path": "dashboards-js/test/component/boards/reading.test.js",
         "tests": 9,
-        "stage": "S1"
+        "stage": "S1",
+        "rows": [
+          "data-read",
+          "tests"
+        ],
+        "result": {
+          "state": "passed",
+          "passed": 9,
+          "failed": 0,
+          "skipped": 0,
+          "at": "2026-12-25T23:37:47Z"
+        }
       },
       {
         "class": "calendar.test.js",
@@ -2262,15 +3174,18 @@
         "testSet": "component",
         "path": "dashboards-js/test/component/boards/calendar.test.js",
         "tests": 10,
-        "stage": "S1"
-      },
-      {
-        "class": "calendar.test.js",
-        "module": "dashboards-js",
-        "testSet": "deterministic",
-        "path": "dashboards-js/test/deterministic/boards/calendar.test.js",
-        "tests": 1,
-        "stage": "S1"
+        "stage": "S1",
+        "rows": [
+          "board-made",
+          "tests"
+        ],
+        "result": {
+          "state": "passed",
+          "passed": 10,
+          "failed": 0,
+          "skipped": 0,
+          "at": "2026-12-25T23:37:47Z"
+        }
       },
       {
         "class": "words.test.js",
@@ -2278,7 +3193,18 @@
         "testSet": "component",
         "path": "dashboards-js/test/component/boards/words.test.js",
         "tests": 4,
-        "stage": "S1"
+        "stage": "S1",
+        "rows": [
+          "names-ported",
+          "tests"
+        ],
+        "result": {
+          "state": "passed",
+          "passed": 4,
+          "failed": 0,
+          "skipped": 0,
+          "at": "2026-12-25T23:37:47Z"
+        }
       },
       {
         "class": "names.test.js",
@@ -2286,7 +3212,18 @@
         "testSet": "component",
         "path": "dashboards-js/test/component/boards/names.test.js",
         "tests": 5,
-        "stage": "S1"
+        "stage": "S1",
+        "rows": [
+          "names-ported",
+          "tests"
+        ],
+        "result": {
+          "state": "passed",
+          "passed": 5,
+          "failed": 0,
+          "skipped": 0,
+          "at": "2026-12-25T23:37:47Z"
+        }
       },
       {
         "class": "links.test.js",
@@ -2294,7 +3231,18 @@
         "testSet": "component",
         "path": "dashboards-js/test/component/boards/links.test.js",
         "tests": 5,
-        "stage": "S1"
+        "stage": "S1",
+        "rows": [
+          "board-made",
+          "tests"
+        ],
+        "result": {
+          "state": "passed",
+          "passed": 5,
+          "failed": 0,
+          "skipped": 0,
+          "at": "2026-12-25T23:37:47Z"
+        }
       },
       {
         "class": "prose.test.js",
@@ -2302,7 +3250,18 @@
         "testSet": "component",
         "path": "dashboards-js/test/component/boards/prose.test.js",
         "tests": 2,
-        "stage": "S1"
+        "stage": "S1",
+        "rows": [
+          "board-made",
+          "tests"
+        ],
+        "result": {
+          "state": "passed",
+          "passed": 2,
+          "failed": 0,
+          "skipped": 0,
+          "at": "2026-12-25T23:37:47Z"
+        }
       },
       {
         "class": "parts.test.js",
@@ -2310,15 +3269,37 @@
         "testSet": "component",
         "path": "dashboards-js/test/component/boards/parts.test.js",
         "tests": 6,
-        "stage": "S1"
+        "stage": "S1",
+        "rows": [
+          "board-made",
+          "tests"
+        ],
+        "result": {
+          "state": "passed",
+          "passed": 6,
+          "failed": 0,
+          "skipped": 0,
+          "at": "2026-12-25T23:37:47Z"
+        }
       },
       {
         "class": "read.test.js",
         "module": "dashboards-js",
         "testSet": "component",
         "path": "dashboards-js/test/component/boards/work-board/read.test.js",
-        "tests": 9,
-        "stage": "S2"
+        "tests": 16,
+        "stage": "S2",
+        "rows": [
+          "data-read",
+          "tests"
+        ],
+        "result": {
+          "state": "passed",
+          "passed": 16,
+          "failed": 0,
+          "skipped": 0,
+          "at": "2026-12-25T23:37:47Z"
+        }
       },
       {
         "class": "states.test.js",
@@ -2326,15 +3307,37 @@
         "testSet": "component",
         "path": "dashboards-js/test/component/boards/work-board/states.test.js",
         "tests": 11,
-        "stage": "S2"
+        "stage": "S2",
+        "rows": [
+          "names-ported",
+          "tests"
+        ],
+        "result": {
+          "state": "passed",
+          "passed": 11,
+          "failed": 0,
+          "skipped": 0,
+          "at": "2026-12-25T23:37:47Z"
+        }
       },
       {
         "class": "forest.test.js",
         "module": "dashboards-js",
         "testSet": "component",
         "path": "dashboards-js/test/component/boards/work-board/forest.test.js",
-        "tests": 11,
-        "stage": "S2"
+        "tests": 14,
+        "stage": "S2",
+        "rows": [
+          "board-made",
+          "tests"
+        ],
+        "result": {
+          "state": "passed",
+          "passed": 14,
+          "failed": 0,
+          "skipped": 0,
+          "at": "2026-12-25T23:37:47Z"
+        }
       },
       {
         "class": "header.test.js",
@@ -2342,15 +3345,37 @@
         "testSet": "component",
         "path": "dashboards-js/test/component/boards/work-board/header.test.js",
         "tests": 6,
-        "stage": "S3"
+        "stage": "S3",
+        "rows": [
+          "board-made",
+          "tests"
+        ],
+        "result": {
+          "state": "passed",
+          "passed": 6,
+          "failed": 0,
+          "skipped": 0,
+          "at": "2026-12-25T23:37:47Z"
+        }
       },
       {
         "class": "row.test.js",
         "module": "dashboards-js",
         "testSet": "component",
         "path": "dashboards-js/test/component/boards/work-board/row.test.js",
-        "tests": 12,
-        "stage": "S3"
+        "tests": 13,
+        "stage": "S3",
+        "rows": [
+          "board-made",
+          "tests"
+        ],
+        "result": {
+          "state": "passed",
+          "passed": 13,
+          "failed": 0,
+          "skipped": 0,
+          "at": "2026-12-25T23:37:47Z"
+        }
       },
       {
         "class": "runs.test.js",
@@ -2358,23 +3383,56 @@
         "testSet": "component",
         "path": "dashboards-js/test/component/boards/work-board/runs.test.js",
         "tests": 9,
-        "stage": "S3"
+        "stage": "S3",
+        "rows": [
+          "board-made",
+          "tests"
+        ],
+        "result": {
+          "state": "passed",
+          "passed": 9,
+          "failed": 0,
+          "skipped": 0,
+          "at": "2026-12-25T23:37:47Z"
+        }
       },
       {
         "class": "flow.test.js",
         "module": "dashboards-js",
         "testSet": "component",
         "path": "dashboards-js/test/component/boards/work-board/flow.test.js",
-        "tests": 9,
-        "stage": "S3"
+        "tests": 11,
+        "stage": "S3",
+        "rows": [
+          "board-made",
+          "tests"
+        ],
+        "result": {
+          "state": "passed",
+          "passed": 11,
+          "failed": 0,
+          "skipped": 0,
+          "at": "2026-12-25T23:37:47Z"
+        }
       },
       {
         "class": "component/boards/work-board/run.test.js",
         "module": "dashboards-js",
         "testSet": "component",
         "path": "dashboards-js/test/component/boards/work-board/run.test.js",
-        "tests": 5,
-        "stage": "S4"
+        "tests": 6,
+        "stage": "S4",
+        "rows": [
+          "board-made",
+          "tests"
+        ],
+        "result": {
+          "state": "passed",
+          "passed": 6,
+          "failed": 0,
+          "skipped": 0,
+          "at": "2026-12-25T23:37:47Z"
+        }
       },
       {
         "class": "component/boards/work-board/record.test.js",
@@ -2382,7 +3440,18 @@
         "testSet": "component",
         "path": "dashboards-js/test/component/boards/work-board/record.test.js",
         "tests": 8,
-        "stage": "S4"
+        "stage": "S4",
+        "rows": [
+          "board-made",
+          "tests"
+        ],
+        "result": {
+          "state": "passed",
+          "passed": 8,
+          "failed": 0,
+          "skipped": 0,
+          "at": "2026-12-25T23:37:47Z"
+        }
       },
       {
         "class": "component/boards/work-board/clock.test.js",
@@ -2390,15 +3459,37 @@
         "testSet": "component",
         "path": "dashboards-js/test/component/boards/work-board/clock.test.js",
         "tests": 10,
-        "stage": "S4"
+        "stage": "S4",
+        "rows": [
+          "board-made",
+          "tests"
+        ],
+        "result": {
+          "state": "passed",
+          "passed": 10,
+          "failed": 0,
+          "skipped": 0,
+          "at": "2026-12-25T23:37:47Z"
+        }
       },
       {
         "class": "component/boards/work-board/waits.test.js",
         "module": "dashboards-js",
         "testSet": "component",
         "path": "dashboards-js/test/component/boards/work-board/waits.test.js",
-        "tests": 10,
-        "stage": "S4"
+        "tests": 11,
+        "stage": "S4",
+        "rows": [
+          "board-made",
+          "tests"
+        ],
+        "result": {
+          "state": "passed",
+          "passed": 11,
+          "failed": 0,
+          "skipped": 0,
+          "at": "2026-12-25T23:37:47Z"
+        }
       },
       {
         "class": "component/boards/work-board/context.test.js",
@@ -2406,31 +3497,190 @@
         "testSet": "component",
         "path": "dashboards-js/test/component/boards/work-board/context.test.js",
         "tests": 7,
-        "stage": "S4"
+        "stage": "S4",
+        "rows": [
+          "board-made",
+          "tests"
+        ],
+        "result": {
+          "state": "passed",
+          "passed": 7,
+          "failed": 0,
+          "skipped": 0,
+          "at": "2026-12-25T23:37:47Z"
+        }
       },
       {
         "class": "component/boards/work-board/inspector.test.js",
         "module": "dashboards-js",
         "testSet": "component",
         "path": "dashboards-js/test/component/boards/work-board/inspector.test.js",
-        "tests": 10,
-        "stage": "S4"
+        "tests": 19,
+        "stage": "S4",
+        "rows": [
+          "board-made",
+          "tests"
+        ],
+        "result": {
+          "state": "passed",
+          "passed": 19,
+          "failed": 0,
+          "skipped": 0,
+          "at": "2026-12-25T23:37:47Z"
+        }
       },
       {
         "class": "component/boards/work-board/kind.test.js",
         "module": "dashboards-js",
         "testSet": "component",
         "path": "dashboards-js/test/component/boards/work-board/kind.test.js",
-        "tests": 6,
-        "stage": "S5"
+        "tests": 8,
+        "stage": "S5",
+        "rows": [
+          "board-made",
+          "kind-registered",
+          "tests"
+        ],
+        "result": {
+          "state": "passed",
+          "passed": 8,
+          "failed": 0,
+          "skipped": 0,
+          "at": "2026-12-25T23:37:47Z"
+        }
       },
       {
-        "class": "gating/boards/work-board/kind.test.js",
+        "class": "calendar.test.js",
         "module": "dashboards-js",
-        "testSet": "gating",
-        "path": "dashboards-js/test/gating/boards/work-board/kind.test.js",
+        "testSet": "deterministic",
+        "path": "dashboards-js/test/deterministic/boards/calendar.test.js",
+        "tests": 1,
+        "stage": "S1",
+        "rows": [
+          "board-made",
+          "tests"
+        ],
+        "result": {
+          "state": "passed",
+          "passed": 1,
+          "failed": 0,
+          "skipped": 0,
+          "at": "2026-12-25T23:37:47Z"
+        }
+      },
+      {
+        "class": "links.test.js",
+        "module": "dashboards-js",
+        "testSet": "deterministic",
+        "path": "dashboards-js/test/deterministic/boards/links.test.js",
+        "tests": 1,
+        "rows": [
+          "board-made",
+          "tests"
+        ],
+        "result": {
+          "state": "passed",
+          "passed": 1,
+          "failed": 0,
+          "skipped": 0,
+          "at": "2026-12-25T23:37:47Z"
+        },
+        "stage": "Quality Review 1 or 2 fixes"
+      },
+      {
+        "class": "names.test.js",
+        "module": "dashboards-js",
+        "testSet": "deterministic",
+        "path": "dashboards-js/test/deterministic/boards/names.test.js",
+        "tests": 2,
+        "rows": [
+          "names-ported",
+          "tests"
+        ],
+        "result": {
+          "state": "passed",
+          "passed": 2,
+          "failed": 0,
+          "skipped": 0,
+          "at": "2026-12-25T23:37:47Z"
+        },
+        "stage": "Quality Review 1 or 2 fixes"
+      },
+      {
+        "class": "parts.test.js",
+        "module": "dashboards-js",
+        "testSet": "deterministic",
+        "path": "dashboards-js/test/deterministic/boards/parts.test.js",
+        "tests": 1,
+        "rows": [
+          "board-made",
+          "tests"
+        ],
+        "result": {
+          "state": "passed",
+          "passed": 1,
+          "failed": 0,
+          "skipped": 0,
+          "at": "2026-12-25T23:37:47Z"
+        },
+        "stage": "Quality Review 1 or 2 fixes"
+      },
+      {
+        "class": "prose.test.js",
+        "module": "dashboards-js",
+        "testSet": "deterministic",
+        "path": "dashboards-js/test/deterministic/boards/prose.test.js",
+        "tests": 1,
+        "rows": [
+          "board-made",
+          "tests"
+        ],
+        "result": {
+          "state": "passed",
+          "passed": 1,
+          "failed": 0,
+          "skipped": 0,
+          "at": "2026-12-25T23:37:47Z"
+        },
+        "stage": "Quality Review 1 or 2 fixes"
+      },
+      {
+        "class": "reading.test.js",
+        "module": "dashboards-js",
+        "testSet": "deterministic",
+        "path": "dashboards-js/test/deterministic/boards/reading.test.js",
         "tests": 5,
-        "stage": "S6"
+        "rows": [
+          "data-read",
+          "tests"
+        ],
+        "result": {
+          "state": "passed",
+          "passed": 5,
+          "failed": 0,
+          "skipped": 0,
+          "at": "2026-12-25T23:37:47Z"
+        },
+        "stage": "Quality Review 1 or 2 fixes"
+      },
+      {
+        "class": "words.test.js",
+        "module": "dashboards-js",
+        "testSet": "deterministic",
+        "path": "dashboards-js/test/deterministic/boards/words.test.js",
+        "tests": 2,
+        "rows": [
+          "names-ported",
+          "tests"
+        ],
+        "result": {
+          "state": "passed",
+          "passed": 2,
+          "failed": 0,
+          "skipped": 0,
+          "at": "2026-12-25T23:37:47Z"
+        },
+        "stage": "Quality Review 1 or 2 fixes"
       },
       {
         "class": "deterministic/boards/work-board/kind.test.js",
@@ -2438,31 +3688,79 @@
         "testSet": "deterministic",
         "path": "dashboards-js/test/deterministic/boards/work-board/kind.test.js",
         "tests": 7,
-        "stage": "S6"
+        "stage": "S6",
+        "rows": [
+          "board-made",
+          "fixture-boards",
+          "tests"
+        ],
+        "result": {
+          "state": "passed",
+          "passed": 7,
+          "failed": 0,
+          "skipped": 0,
+          "at": "2026-12-25T23:37:47Z"
+        }
+      },
+      {
+        "class": "gating/boards/work-board/kind.test.js",
+        "module": "dashboards-js",
+        "testSet": "gating",
+        "path": "dashboards-js/test/gating/boards/work-board/kind.test.js",
+        "tests": 6,
+        "stage": "S6",
+        "rows": [
+          "kind-registered",
+          "names-ported",
+          "fixture-boards",
+          "tests"
+        ],
+        "result": {
+          "state": "passed",
+          "passed": 6,
+          "failed": 0,
+          "skipped": 0,
+          "at": "2026-12-25T23:37:47Z"
+        }
       },
       {
         "class": "nonfunctional/boards/work-board/kind.test.js",
         "module": "dashboards-js",
         "testSet": "nonfunctional",
         "path": "dashboards-js/test/nonfunctional/boards/work-board/kind.test.js",
-        "tests": 4,
-        "stage": "S6"
+        "tests": 6,
+        "stage": "S6",
+        "rows": [
+          "data-read",
+          "board-made",
+          "tests"
+        ],
+        "result": {
+          "state": "passed",
+          "passed": 6,
+          "failed": 0,
+          "skipped": 0,
+          "at": "2026-12-25T23:37:47Z"
+        }
       },
       {
-        "class": "gating/index.test.js",
+        "class": "kind.test.js",
         "module": "dashboards-js",
-        "testSet": "gating",
-        "path": "dashboards-js/test/gating/index.test.js",
+        "testSet": "e2e",
+        "path": "dashboards-js/test/e2e/boards/work-board/kind.test.js",
         "tests": 1,
-        "stage": "S6"
-      },
-      {
-        "class": "gating/elements/validate.test.js",
-        "module": "dashboards-js",
-        "testSet": "gating",
-        "path": "dashboards-js/test/gating/elements/validate.test.js",
-        "tests": 1,
-        "stage": "S6"
+        "rows": [
+          "kind-registered",
+          "tests"
+        ],
+        "result": {
+          "state": "passed",
+          "passed": 1,
+          "failed": 0,
+          "skipped": 0,
+          "at": "2026-12-25T23:37:47Z"
+        },
+        "stage": "Quality Review 1 fixes"
       }
     ],
     "amended": [
@@ -2472,10 +3770,182 @@
         "testSet": "component",
         "path": "dashboards-js/test/component/kinds/shipped.test.js",
         "tests": 1,
+        "stage": "S5",
+        "rows": [
+          "kind-registered",
+          "tests"
+        ],
+        "result": {
+          "state": "passed",
+          "passed": 1,
+          "failed": 0,
+          "skipped": 0,
+          "at": "2026-12-25T23:37:47Z"
+        }
+      },
+      {
+        "class": "src.test.js",
+        "module": "dashboards-js",
+        "testSet": "gating",
+        "path": "dashboards-js/test/gating/src.test.js",
+        "tests": 8,
+        "rows": [
+          "kind-registered",
+          "tests"
+        ],
+        "result": {
+          "state": "passed",
+          "passed": 8,
+          "failed": 0,
+          "skipped": 0,
+          "at": "2026-12-25T23:37:47Z"
+        },
         "stage": "S5"
+      },
+      {
+        "class": "gating/index.test.js",
+        "module": "dashboards-js",
+        "testSet": "gating",
+        "path": "dashboards-js/test/gating/index.test.js",
+        "tests": 4,
+        "rows": [
+          "fixture-boards",
+          "tests"
+        ],
+        "result": {
+          "state": "passed",
+          "passed": 4,
+          "failed": 0,
+          "skipped": 0,
+          "at": "2026-12-25T23:37:47Z"
+        },
+        "stage": "S6"
+      },
+      {
+        "class": "gating/elements/validate.test.js",
+        "module": "dashboards-js",
+        "testSet": "gating",
+        "path": "dashboards-js/test/gating/elements/validate.test.js",
+        "tests": 7,
+        "rows": [
+          "fixture-boards",
+          "tests"
+        ],
+        "result": {
+          "state": "passed",
+          "passed": 7,
+          "failed": 0,
+          "skipped": 0,
+          "at": "2026-12-25T23:37:47Z"
+        },
+        "stage": "S6"
       }
     ],
-    "relevant": []
+    "relevant": [
+      {
+        "class": "fixtures.test.js",
+        "module": "dashboards-js",
+        "testSet": "gating",
+        "path": "dashboards-js/test/gating/contract/fixtures.test.js",
+        "tests": 11,
+        "rows": [
+          "fixture-boards"
+        ],
+        "result": {
+          "state": "passed",
+          "passed": 11,
+          "failed": 0,
+          "skipped": 0,
+          "at": "2026-12-25T23:37:47Z"
+        }
+      },
+      {
+        "class": "shipped.test.js",
+        "module": "dashboards-js",
+        "testSet": "gating",
+        "path": "dashboards-js/test/gating/kinds/shipped.test.js",
+        "tests": 1,
+        "rows": [
+          "kind-registered"
+        ],
+        "result": {
+          "state": "passed",
+          "passed": 1,
+          "failed": 0,
+          "skipped": 0,
+          "at": "2026-12-25T23:37:47Z"
+        }
+      },
+      {
+        "class": "page.test.js",
+        "module": "dashboards-js",
+        "testSet": "gating",
+        "path": "dashboards-js/test/gating/preview/page.test.js",
+        "tests": 11,
+        "rows": [
+          "fixture-boards"
+        ],
+        "result": {
+          "state": "passed",
+          "passed": 11,
+          "failed": 0,
+          "skipped": 0,
+          "at": "2026-12-25T23:37:47Z"
+        }
+      },
+      {
+        "class": "kinds.test.js",
+        "module": "dashboards-js",
+        "testSet": "gating",
+        "path": "dashboards-js/test/gating/preview/kinds.test.js",
+        "tests": 2,
+        "rows": [
+          "fixture-boards"
+        ],
+        "result": {
+          "state": "passed",
+          "passed": 2,
+          "failed": 0,
+          "skipped": 0,
+          "at": "2026-12-25T23:37:47Z"
+        }
+      },
+      {
+        "class": "page.test.js",
+        "module": "dashboards-js",
+        "testSet": "deterministic",
+        "path": "dashboards-js/test/deterministic/preview/page.test.js",
+        "tests": 2,
+        "rows": [
+          "fixture-boards"
+        ],
+        "result": {
+          "state": "passed",
+          "passed": 2,
+          "failed": 0,
+          "skipped": 0,
+          "at": "2026-12-25T23:37:47Z"
+        }
+      },
+      {
+        "class": "page.test.js",
+        "module": "dashboards-js",
+        "testSet": "nonfunctional",
+        "path": "dashboards-js/test/nonfunctional/preview/page.test.js",
+        "tests": 16,
+        "rows": [
+          "fixture-boards"
+        ],
+        "result": {
+          "state": "passed",
+          "passed": 16,
+          "failed": 0,
+          "skipped": 0,
+          "at": "2026-12-25T23:37:47Z"
+        }
+      }
+    ],
+    "base": "main"
   },
   "roadmap": {
     "issue": 1,
@@ -2538,10 +4008,63 @@
       }
     ]
   },
-  "followUps": [],
-  "documents": [],
+  "followUps": [
+    {
+      "name": "Both runs of continuous integration: every test set at Node 22.12.0, on Linux and on Windows",
+      "note": "On the change's pull request, before it merges."
+    },
+    {
+      "name": "The state boards show the registry's first kind",
+      "note": "At this unit's landing."
+    },
+    {
+      "name": "An issue with no title of its own shown by the title its group or roadmap gives, in every display",
+      "note": "At the next change to the run record, the clock, Blocking or a day's entry."
+    },
+    {
+      "name": "How a loop of waits is counted and drawn",
+      "note": "In the skill's template first, then here with the expected document."
+    },
+    {
+      "name": "The other kinds of board, each with its fixture board",
+      "note": "#9 to #11."
+    },
+    {
+      "name": "This board's Source Tab as elements",
+      "note": "The design's follow-up F7."
+    },
+    {
+      "name": "One source for the words and rules of the template and of this kind",
+      "note": "The design's follow-ups F2 to F4."
+    },
+    {
+      "name": "The clause on this package's kinds in the skill's guidance",
+      "note": "In the skill's repository, when this unit lands."
+    },
+    {
+      "name": "The clock's hours, midnights and days in the reader's own zone",
+      "note": "The Compose renderer, #25 and #26."
+    }
+  ],
+  "documents": [
+    {
+      "label": "Plan",
+      "path": "plan.md",
+      "note": "the eight stages, the reading of the data, every display, the fixture boards and the test plan"
+    },
+    {
+      "label": "Consequences",
+      "path": "consequences.md",
+      "note": "what the change does to the repository, what binds the later units, its follow-ups and its known gaps"
+    },
+    {
+      "label": "Final implementation",
+      "path": "final-implementation.md",
+      "note": "what was built, the acceptance, the measurements, the read-through and the departures from the plan"
+    }
+  ],
   "notes": {
-    "columns": "The Gap and Considered columns come from the systems design of #1 and from what the landings of #5, #6 and #7 leave this unit, written at the start of this unit's run. Where the design weighs no alternative, a Row holds the one option it settles. This unit's own research and plan add to them.",
+    "columns": "The Gap and Considered columns come from the systems design of #1 and from what the landings of #5, #6 and #7 leave this unit, written at the start of this unit's run. Where the design weighs no alternative, a Row holds the one option it settles. This unit had no question to research; its interview adds two options to the fixture boards' Row.",
     "corrections": [
       {
         "what": "A Quality Review was recorded at 2026-12-25 22:53:00 UTC: The time was written without reading the clock and lay after the event was applied; 22:50:40Z is when the pass returned, from its start and its duration. It is recorded at 22:50:40 UTC; the visits it bounds (remediation, qa) and the review's time move with it.",
@@ -2565,7 +4088,8 @@
     "repoBoard": "../../../dashboards/index.html",
     "boards": {
       "dashboards-js-board-kinds": "../../../dashboards/dashboards-js-board-kinds/index.html",
-      "dashboards": "../../../dashboards/index.html"
+      "dashboards": "../../../dashboards/index.html",
+      "dashboards-js-board-definitions": "../../../dashboards/dashboards-js-board-definitions/index.html"
     }
   }
 }

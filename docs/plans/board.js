@@ -3,11 +3,11 @@ window.dashboardLive&&window.dashboardLive("board",
 {
   "schema": "work-board/1",
   "repo": "SpartanLaboratories/.dashboards",
-  "generated": "2026-12-25T18:49:53Z",
-  "asOf": "2026-12-25",
+  "generated": "2026-12-26T00:51:34Z",
+  "asOf": "2026-12-26",
   "tree": {
-    "ref": "feat/issue-8-js-work-board",
-    "sha": "ac64cde"
+    "ref": "main",
+    "sha": "3cf0a64"
   },
   "links": {
     "repoBoard": "../dashboards/index.html"
@@ -94,7 +94,7 @@ window.dashboardLive&&window.dashboardLive("board",
           {
             "issue": 8,
             "slug": "js-work-board",
-            "step": "interview"
+            "step": "document"
           }
         ],
         "next": {
@@ -1523,27 +1523,233 @@ window.dashboardLive&&window.dashboardLive("board",
       ],
       "board": "1-contract-and-dashboards-js/8-js-work-board/dashboard.html",
       "folder": "1-contract-and-dashboards-js/8-js-work-board/",
-      "branch": null,
+      "branch": "feat/issue-8-js-work-board",
       "system": "dashboards-js",
-      "step": "interview",
-      "detail": "Sized; the interview starts.",
-      "since": "2026-12-25T18:49:35Z",
-      "updated": "2026-12-25T18:49:35Z",
-      "qa": [],
+      "step": "document",
+      "detail": "Document: 4 of 6 stages done; State boards current.",
+      "since": "2026-12-25T23:38:07Z",
+      "updated": "2026-12-26T00:39:50Z",
+      "qa": [
+        {
+          "pass": 1,
+          "verdict": "changes-requested",
+          "date": "2026-12-25",
+          "at": "2026-12-25T22:27:09Z",
+          "findings": {
+            "test": 12,
+            "code": 3
+          },
+          "severity": {
+            "minor": 0,
+            "other": 15
+          },
+          "route": "remediation",
+          "note": "Changes requested, with twelve findings in the tests and three in the code. All were fixed; the package then had 728 tests, up from 703, and every one passed."
+        },
+        {
+          "pass": 2,
+          "verdict": "changes-requested",
+          "date": "2026-12-25",
+          "at": "2026-12-25T22:50:40Z",
+          "findings": {
+            "test": 4,
+            "code": 1
+          },
+          "severity": {
+            "minor": 1,
+            "other": 4
+          },
+          "route": "remediation",
+          "note": "Changes requested, with four findings in the tests and one in the code, one of the five minor. All were fixed; the package then had 739 tests, up from 728, and every one passed."
+        },
+        {
+          "pass": 3,
+          "verdict": "changes-requested",
+          "date": "2026-12-25",
+          "at": "2026-12-25T23:29:25Z",
+          "findings": {
+            "test": 5,
+            "code": 2
+          },
+          "severity": {
+            "minor": 0,
+            "other": 7
+          },
+          "route": "on-the-spot",
+          "note": "Changes requested, with five findings in the tests and two in the code, small faults in the text of a title. All seven were fixed, with one more gap of the same kind, and each fix in the code had a test seen failing before it. The package then had 745 tests, and every one passed. No review has read the build since these fixes.",
+          "inPlace": "fixed"
+        }
+      ],
       "qaMax": 3,
-      "status": "planning",
+      "status": "building",
       "fixOf": null,
       "landed": null,
-      "reconciliation": null,
+      "reconciliation": {
+        "state": "partial",
+        "landed": null,
+        "total": null
+      },
       "active": true,
       "systemName": "dashboards-js",
       "run": {
-        "visits": [],
-        "activeMs": null,
+        "visits": [
+          {
+            "step": "interview",
+            "label": "Interview · visit 1",
+            "family": "planning",
+            "shade": 33,
+            "from": "2026-12-25T18:49:35Z",
+            "to": "2026-12-25T19:05:49Z",
+            "ms": 974000
+          },
+          {
+            "step": "interview",
+            "label": "Interview · visit 2",
+            "family": "planning",
+            "shade": 33,
+            "from": "2026-12-25T19:08:08Z",
+            "to": "2026-12-25T19:08:45Z",
+            "ms": 37000
+          },
+          {
+            "step": "research",
+            "label": "Research",
+            "family": "planning",
+            "shade": 67,
+            "from": "2026-12-25T19:08:45Z",
+            "to": "2026-12-25T19:08:45Z",
+            "ms": 0
+          },
+          {
+            "step": "plan",
+            "label": "Plan",
+            "family": "planning",
+            "shade": 100,
+            "from": "2026-12-25T19:08:45Z",
+            "to": "2026-12-25T21:26:58Z",
+            "ms": 8293000
+          },
+          {
+            "step": "branch",
+            "label": "Branch",
+            "family": "build",
+            "shade": 0,
+            "from": "2026-12-25T21:26:58Z",
+            "to": "2026-12-25T21:29:04Z",
+            "ms": 126000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-12-25T21:29:04Z",
+            "to": "2026-12-25T22:12:00Z",
+            "ms": 2576000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 1",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-25T22:12:00Z",
+            "to": "2026-12-25T22:27:09Z",
+            "ms": 909000
+          },
+          {
+            "step": "remediation",
+            "label": "Correction",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-25T22:27:09Z",
+            "to": "2026-12-25T22:38:10Z",
+            "ms": 661000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 2",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-25T22:38:10Z",
+            "to": "2026-12-25T22:50:40Z",
+            "ms": 750000
+          },
+          {
+            "step": "remediation",
+            "label": "Correction of Quality Review 2",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-25T22:50:40Z",
+            "to": "2026-12-25T22:57:46Z",
+            "ms": 426000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 3",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-25T22:57:46Z",
+            "to": "2026-12-25T23:29:25Z",
+            "ms": 1899000
+          },
+          {
+            "step": "remediation",
+            "label": "Correction of Quality Review 3 · visit 1",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-25T23:29:25Z",
+            "to": "2026-12-25T23:29:56Z",
+            "ms": 31000
+          },
+          {
+            "step": "remediation",
+            "label": "Correction of Quality Review 3 · visit 2",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-25T23:32:10Z",
+            "to": "2026-12-25T23:38:07Z",
+            "ms": 357000
+          }
+        ],
+        "activeMs": 17039000,
         "untimed": 1,
-        "rows": 0,
-        "asBuilt": {},
-        "qa": [],
+        "rows": 10,
+        "asBuilt": {
+          "as-planned": 8,
+          "amended": 2
+        },
+        "qa": [
+          {
+            "pass": 1,
+            "verdict": "changes-requested",
+            "at": "2026-12-25T22:27:09Z",
+            "findings": {
+              "test": 12,
+              "code": 3
+            },
+            "route": "remediation"
+          },
+          {
+            "pass": 2,
+            "verdict": "changes-requested",
+            "at": "2026-12-25T22:50:40Z",
+            "findings": {
+              "test": 4,
+              "code": 1
+            },
+            "route": "remediation"
+          },
+          {
+            "pass": 3,
+            "verdict": "changes-requested",
+            "at": "2026-12-25T23:29:25Z",
+            "findings": {
+              "test": 5,
+              "code": 2
+            },
+            "route": "on-the-spot"
+          }
+        ],
         "sized": "2026-12-25T18:49:35Z",
         "merged": null
       },

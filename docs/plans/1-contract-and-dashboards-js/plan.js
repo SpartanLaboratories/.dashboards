@@ -69,6 +69,14 @@ window.dashboardLive&&window.dashboardLive("plan",
       "status": "built",
       "board": "docs/dashboards/dashboards-js-tooling/index.html",
       "slot": 1
+    },
+    {
+      "slug": "dashboards-js-board-definitions",
+      "name": "Board definitions",
+      "slot": 1,
+      "top": "dashboards-js",
+      "status": "built",
+      "board": "docs/dashboards/dashboards-js-board-definitions/index.html"
     }
   ],
   "wip": {
@@ -555,7 +563,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#11-decomposition",
               "heading": "11. Decomposition",
               "paragraph": "Each unit is a sub-issue of one of the three tracking issues of section 8.8 (units 1 to 10, units 11 to 29 and units 30 to 32), lands on its own, and leaves the repository building with its tests passing. Each adds its part to the README and its entry to the CHANGELOG (R-135). Where the last column names something outside this repository, the unit starts only once that has landed there and, for the build framework, been released.",
-              "hash": "0f0fdcede24c"
+              "hash": "5c694483019f"
             }
           },
           {
@@ -595,7 +603,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#11-decomposition",
               "heading": "11. Decomposition",
               "paragraph": "Each unit is a sub-issue of one of the three tracking issues of section 8.8 (units 1 to 10, units 11 to 29 and units 30 to 32), lands on its own, and leaves the repository building with its tests passing. Each adds its part to the README and its entry to the CHANGELOG (R-135). Where the last column names something outside this repository, the unit starts only once that has landed there and, for the build framework, been released.",
-              "hash": "0f0fdcede24c"
+              "hash": "5c694483019f"
             }
           }
         ]
@@ -1111,7 +1119,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#11-decomposition",
               "heading": "11. Decomposition",
               "paragraph": "Each unit is a sub-issue of one of the three tracking issues of section 8.8 (units 1 to 10, units 11 to 29 and units 30 to 32), lands on its own, and leaves the repository building with its tests passing. Each adds its part to the README and its entry to the CHANGELOG (R-135). Where the last column names something outside this repository, the unit starts only once that has landed there and, for the build framework, been released.",
-              "hash": "0f0fdcede24c"
+              "hash": "5c694483019f"
             }
           }
         ]
@@ -2401,7 +2409,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#11-decomposition",
               "heading": "11. Decomposition",
               "paragraph": "Each unit is a sub-issue of one of the three tracking issues of section 8.8 (units 1 to 10, units 11 to 29 and units 30 to 32), lands on its own, and leaves the repository building with its tests passing. Each adds its part to the README and its entry to the CHANGELOG (R-135). Where the last column names something outside this repository, the unit starts only once that has landed there and, for the build framework, been released.",
-              "hash": "0f0fdcede24c"
+              "hash": "5c694483019f"
             }
           }
         ]
@@ -3431,7 +3439,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#11-decomposition",
               "heading": "11. Decomposition",
               "paragraph": "Each unit is a sub-issue of one of the three tracking issues of section 8.8 (units 1 to 10, units 11 to 29 and units 30 to 32), lands on its own, and leaves the repository building with its tests passing. Each adds its part to the README and its entry to the CHANGELOG (R-135). Where the last column names something outside this repository, the unit starts only once that has landed there and, for the build framework, been released.",
-              "hash": "0f0fdcede24c"
+              "hash": "5c694483019f"
             }
           }
         ]
@@ -3464,8 +3472,8 @@ window.dashboardLive&&window.dashboardLive("plan",
         "live": {
           "step": "document",
           "since": "2026-12-25T23:38:07Z",
-          "updated": "2026-12-25T23:38:07Z",
-          "detail": "Document: 0 of 6 stages done; Documentation review current.",
+          "updated": "2026-12-26T00:53:13Z",
+          "detail": "Document: 5 of 6 stages done; Document commit current.",
           "steps": [
             "sizing",
             "interview",
@@ -3496,7 +3504,8 @@ window.dashboardLive&&window.dashboardLive("plan",
                 "minor": 0,
                 "other": 15
               },
-              "route": "remediation"
+              "route": "remediation",
+              "note": "Changes requested, with twelve findings in the tests and three in the code. All were fixed; the package then had 728 tests, up from 703, and every one passed."
             },
             {
               "pass": 2,
@@ -3511,7 +3520,8 @@ window.dashboardLive&&window.dashboardLive("plan",
                 "minor": 1,
                 "other": 4
               },
-              "route": "remediation"
+              "route": "remediation",
+              "note": "Changes requested, with four findings in the tests and one in the code, one of the five minor. All were fixed; the package then had 739 tests, up from 728, and every one passed."
             },
             {
               "pass": 3,
@@ -3526,16 +3536,17 @@ window.dashboardLive&&window.dashboardLive("plan",
                 "minor": 0,
                 "other": 7
               },
-              "route": "on-the-spot"
+              "route": "on-the-spot",
+              "note": "Changes requested, with five findings in the tests and two in the code, small faults in the text of a title. All seven were fixed, with one more gap of the same kind, and each fix in the code had a test seen failing before it. The package then had 745 tests, and every one passed. No review has read the build since these fixes."
             }
           ],
           "qaMax": 3,
           "status": "building",
           "branch": "feat/issue-8-js-work-board",
           "event": {
-            "name": "document",
-            "at": "2026-12-25T23:38:07Z",
-            "note": "0 of 6 stages done"
+            "name": "state-boards",
+            "at": "2026-12-26T00:53:13Z",
+            "note": "the state boards; 5 of 6 stages done"
           },
           "interview": [
             {
@@ -3559,7 +3570,7 @@ window.dashboardLive&&window.dashboardLive("plan",
                 "Land it as it stands and file the findings",
                 "Leave the branch for now"
               ],
-              "answer": null,
+              "answer": "Fix the findings and move on.",
               "asked": "2026-12-25T23:29:56Z",
               "answered": "2026-12-25T23:32:10Z"
             }
@@ -3569,7 +3580,10 @@ window.dashboardLive&&window.dashboardLive("plan",
               "id": "S1",
               "name": "Shared parts",
               "state": "done",
-              "rows": [],
+              "rows": [
+                "names-ported",
+                "board-made"
+              ],
               "brief": "What every board's code shares: the reading of data, days, words, names, links, prose and the elements every display repeats",
               "kind": "work",
               "steps": [
@@ -3613,7 +3627,10 @@ window.dashboardLive&&window.dashboardLive("plan",
               "id": "S2",
               "name": "The data read",
               "state": "done",
-              "rows": [],
+              "rows": [
+                "data-read",
+                "names-ported"
+              ],
               "brief": "A repository work board's data checked into a model, and the state words and the issue tree derived from it",
               "kind": "work",
               "steps": [
@@ -3645,7 +3662,9 @@ window.dashboardLive&&window.dashboardLive("plan",
               "id": "S3",
               "name": "The first Tab",
               "state": "done",
-              "rows": [],
+              "rows": [
+                "board-made"
+              ],
               "brief": "The header, the Tiles, the tree of runs with its Rows, and the cumulative flow",
               "kind": "work",
               "steps": [
@@ -3683,7 +3702,9 @@ window.dashboardLive&&window.dashboardLive("plan",
               "id": "S4",
               "name": "The other displays",
               "state": "done",
-              "rows": [],
+              "rows": [
+                "board-made"
+              ],
               "brief": "The landed runs, the runs on one clock, what waits on an issue, the Context and the inspector",
               "kind": "work",
               "steps": [
@@ -3727,7 +3748,9 @@ window.dashboardLive&&window.dashboardLive("plan",
               "id": "S5",
               "name": "The kind",
               "state": "done",
-              "rows": [],
+              "rows": [
+                "kind-registered"
+              ],
               "brief": "The kind of board made from the parts, registered, and held pure",
               "kind": "work",
               "steps": [
@@ -3759,7 +3782,10 @@ window.dashboardLive&&window.dashboardLive("plan",
               "id": "S6",
               "name": "The fixture boards",
               "state": "done",
-              "rows": [],
+              "rows": [
+                "fixture-boards",
+                "tests"
+              ],
               "brief": "Three fixture boards, their index and their expected documents, read through in the preview",
               "kind": "work",
               "steps": [
@@ -3803,7 +3829,9 @@ window.dashboardLive&&window.dashboardLive("plan",
               "id": "S7",
               "name": "The documents",
               "state": "done",
-              "rows": [],
+              "rows": [
+                "documents"
+              ],
               "brief": "What the unit adds, said where a reader looks for it",
               "kind": "work",
               "steps": [
@@ -3833,7 +3861,9 @@ window.dashboardLive&&window.dashboardLive("plan",
                 },
                 {
                   "id": "notes",
-                  "name": "Notes in the earlier documents"
+                  "name": "Notes in the earlier documents",
+                  "state": "done",
+                  "finished": "2026-12-25T22:05:12Z"
                 }
               ],
               "ref": "plan.md#s7--the-documents",
@@ -3916,33 +3946,42 @@ window.dashboardLive&&window.dashboardLive("plan",
               {
                 "id": "documentation-review",
                 "name": "Documentation review",
-                "state": "current",
-                "started": "2026-12-25T23:38:07Z"
+                "state": "done",
+                "started": "2026-12-25T23:38:07Z",
+                "finished": "2026-12-25T23:51:47Z"
               },
               {
                 "id": "reconcile-documentation",
                 "name": "Reconcile documentation",
-                "state": "todo"
+                "state": "done",
+                "started": "2026-12-25T23:51:47Z",
+                "finished": "2026-12-26T00:14:03Z"
               },
               {
                 "id": "reconcile-plan",
                 "name": "Reconcile plan",
-                "state": "todo"
+                "state": "done",
+                "started": "2026-12-26T00:14:03Z",
+                "finished": "2026-12-26T00:37:49Z"
               },
               {
                 "id": "readme-changelog",
                 "name": "README and CHANGELOG",
-                "state": "todo"
+                "state": "done",
+                "finished": "2026-12-26T00:37:49Z"
               },
               {
                 "id": "state-boards",
                 "name": "State boards",
-                "state": "todo"
+                "state": "done",
+                "started": "2026-12-26T00:39:50Z",
+                "finished": "2026-12-26T00:53:13Z"
               },
               {
                 "id": "document-landing",
                 "name": "Document commit",
-                "state": "todo"
+                "state": "current",
+                "started": "2026-12-26T00:53:13Z"
               }
             ]
           },
@@ -4093,7 +4132,10 @@ window.dashboardLive&&window.dashboardLive("plan",
                     "id": "S1",
                     "name": "Shared parts",
                     "state": "done",
-                    "rows": [],
+                    "rows": [
+                      "names-ported",
+                      "board-made"
+                    ],
                     "brief": "What every board's code shares: the reading of data, days, words, names, links, prose and the elements every display repeats",
                     "kind": "work",
                     "steps": [
@@ -4137,7 +4179,10 @@ window.dashboardLive&&window.dashboardLive("plan",
                     "id": "S2",
                     "name": "The data read",
                     "state": "done",
-                    "rows": [],
+                    "rows": [
+                      "data-read",
+                      "names-ported"
+                    ],
                     "brief": "A repository work board's data checked into a model, and the state words and the issue tree derived from it",
                     "kind": "work",
                     "steps": [
@@ -4169,7 +4214,9 @@ window.dashboardLive&&window.dashboardLive("plan",
                     "id": "S3",
                     "name": "The first Tab",
                     "state": "done",
-                    "rows": [],
+                    "rows": [
+                      "board-made"
+                    ],
                     "brief": "The header, the Tiles, the tree of runs with its Rows, and the cumulative flow",
                     "kind": "work",
                     "steps": [
@@ -4207,7 +4254,9 @@ window.dashboardLive&&window.dashboardLive("plan",
                     "id": "S4",
                     "name": "The other displays",
                     "state": "done",
-                    "rows": [],
+                    "rows": [
+                      "board-made"
+                    ],
                     "brief": "The landed runs, the runs on one clock, what waits on an issue, the Context and the inspector",
                     "kind": "work",
                     "steps": [
@@ -4251,7 +4300,9 @@ window.dashboardLive&&window.dashboardLive("plan",
                     "id": "S5",
                     "name": "The kind",
                     "state": "done",
-                    "rows": [],
+                    "rows": [
+                      "kind-registered"
+                    ],
                     "brief": "The kind of board made from the parts, registered, and held pure",
                     "kind": "work",
                     "steps": [
@@ -4283,7 +4334,10 @@ window.dashboardLive&&window.dashboardLive("plan",
                     "id": "S6",
                     "name": "The fixture boards",
                     "state": "done",
-                    "rows": [],
+                    "rows": [
+                      "fixture-boards",
+                      "tests"
+                    ],
                     "brief": "Three fixture boards, their index and their expected documents, read through in the preview",
                     "kind": "work",
                     "steps": [
@@ -4325,7 +4379,9 @@ window.dashboardLive&&window.dashboardLive("plan",
                     "id": "S7",
                     "name": "The documents",
                     "state": "done",
-                    "rows": [],
+                    "rows": [
+                      "documents"
+                    ],
                     "brief": "What the unit adds, said where a reader looks for it",
                     "kind": "work",
                     "steps": [
@@ -4448,7 +4504,8 @@ window.dashboardLive&&window.dashboardLive("plan",
                       "minor": 0,
                       "other": 15
                     },
-                    "route": "remediation"
+                    "route": "remediation",
+                    "note": "Changes requested, with twelve findings in the tests and three in the code. All were fixed; the package then had 728 tests, up from 703, and every one passed."
                   }
                 ]
               },
@@ -4477,7 +4534,8 @@ window.dashboardLive&&window.dashboardLive("plan",
                       "minor": 1,
                       "other": 4
                     },
-                    "route": "remediation"
+                    "route": "remediation",
+                    "note": "Changes requested, with four findings in the tests and one in the code, one of the five minor. All were fixed; the package then had 739 tests, up from 728, and every one passed."
                   }
                 ]
               },
@@ -4505,7 +4563,8 @@ window.dashboardLive&&window.dashboardLive("plan",
                     "severity": {
                       "minor": 0,
                       "other": 7
-                    }
+                    },
+                    "note": "Changes requested, with five findings in the tests and two in the code, small faults in the text of a title. All seven were fixed, with one more gap of the same kind, and each fix in the code had a test seen failing before it. The package then had 745 tests, and every one passed. No review has read the build since these fixes."
                   }
                 ]
               }
@@ -4554,7 +4613,8 @@ window.dashboardLive&&window.dashboardLive("plan",
                       "minor": 0,
                       "other": 15
                     },
-                    "route": "remediation"
+                    "route": "remediation",
+                    "note": "Changes requested, with twelve findings in the tests and three in the code. All were fixed; the package then had 728 tests, up from 703, and every one passed."
                   }
                 ]
               },
@@ -4601,7 +4661,8 @@ window.dashboardLive&&window.dashboardLive("plan",
                       "minor": 1,
                       "other": 4
                     },
-                    "route": "remediation"
+                    "route": "remediation",
+                    "note": "Changes requested, with four findings in the tests and one in the code, one of the five minor. All were fixed; the package then had 739 tests, up from 728, and every one passed."
                   }
                 ]
               },
@@ -4632,7 +4693,8 @@ window.dashboardLive&&window.dashboardLive("plan",
                     "severity": {
                       "minor": 0,
                       "other": 7
-                    }
+                    },
+                    "note": "Changes requested, with five findings in the tests and two in the code, small faults in the text of a title. All seven were fixed, with one more gap of the same kind, and each fix in the code had a test seen failing before it. The package then had 745 tests, and every one passed. No review has read the build since these fixes."
                   }
                 ],
                 "held": true,
@@ -4644,7 +4706,7 @@ window.dashboardLive&&window.dashboardLive("plan",
                       "Land it as it stands and file the findings",
                       "Leave the branch for now"
                     ],
-                    "answer": null,
+                    "answer": "Fix the findings and move on.",
                     "asked": "2026-12-25T23:29:56Z",
                     "answered": "2026-12-25T23:32:10Z"
                   }
@@ -4687,11 +4749,21 @@ window.dashboardLive&&window.dashboardLive("plan",
                       "minor": 0,
                       "other": 7
                     },
-                    "route": "on-the-spot"
+                    "route": "on-the-spot",
+                    "note": "Changes requested, with five findings in the tests and two in the code, small faults in the text of a title. All seven were fixed, with one more gap of the same kind, and each fix in the code had a test seen failing before it. The package then had 745 tests, and every one passed. No review has read the build since these fixes."
                   }
                 ]
               }
             ]
+          },
+          "rowNames": {
+            "data-read": "`board.json` read and checked",
+            "board-made": "The board made as elements",
+            "names-ported": "The names of the steps and reviews",
+            "kind-registered": "The first kind in the registry",
+            "fixture-boards": "The first fixture boards and their expected documents",
+            "tests": "The tests of the kind",
+            "documents": "The README and the CHANGELOG"
           },
           "recon": {
             "research": {
@@ -4715,7 +4787,7 @@ window.dashboardLive&&window.dashboardLive("plan",
           }
         },
         "tests": {
-          "updated": "2026-12-25T22:03:48Z",
+          "updated": "2026-12-25T23:37:47Z",
           "added": [
             {
               "class": "reading.test.js",
@@ -4723,7 +4795,18 @@ window.dashboardLive&&window.dashboardLive("plan",
               "testSet": "component",
               "path": "dashboards-js/test/component/boards/reading.test.js",
               "tests": 9,
-              "stage": "S1"
+              "stage": "S1",
+              "rows": [
+                "data-read",
+                "tests"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 9,
+                "failed": 0,
+                "skipped": 0,
+                "at": "2026-12-25T23:37:47Z"
+              }
             },
             {
               "class": "calendar.test.js",
@@ -4731,15 +4814,18 @@ window.dashboardLive&&window.dashboardLive("plan",
               "testSet": "component",
               "path": "dashboards-js/test/component/boards/calendar.test.js",
               "tests": 10,
-              "stage": "S1"
-            },
-            {
-              "class": "calendar.test.js",
-              "module": "dashboards-js",
-              "testSet": "deterministic",
-              "path": "dashboards-js/test/deterministic/boards/calendar.test.js",
-              "tests": 1,
-              "stage": "S1"
+              "stage": "S1",
+              "rows": [
+                "board-made",
+                "tests"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 10,
+                "failed": 0,
+                "skipped": 0,
+                "at": "2026-12-25T23:37:47Z"
+              }
             },
             {
               "class": "words.test.js",
@@ -4747,7 +4833,18 @@ window.dashboardLive&&window.dashboardLive("plan",
               "testSet": "component",
               "path": "dashboards-js/test/component/boards/words.test.js",
               "tests": 4,
-              "stage": "S1"
+              "stage": "S1",
+              "rows": [
+                "names-ported",
+                "tests"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 4,
+                "failed": 0,
+                "skipped": 0,
+                "at": "2026-12-25T23:37:47Z"
+              }
             },
             {
               "class": "names.test.js",
@@ -4755,7 +4852,18 @@ window.dashboardLive&&window.dashboardLive("plan",
               "testSet": "component",
               "path": "dashboards-js/test/component/boards/names.test.js",
               "tests": 5,
-              "stage": "S1"
+              "stage": "S1",
+              "rows": [
+                "names-ported",
+                "tests"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 5,
+                "failed": 0,
+                "skipped": 0,
+                "at": "2026-12-25T23:37:47Z"
+              }
             },
             {
               "class": "links.test.js",
@@ -4763,7 +4871,18 @@ window.dashboardLive&&window.dashboardLive("plan",
               "testSet": "component",
               "path": "dashboards-js/test/component/boards/links.test.js",
               "tests": 5,
-              "stage": "S1"
+              "stage": "S1",
+              "rows": [
+                "board-made",
+                "tests"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 5,
+                "failed": 0,
+                "skipped": 0,
+                "at": "2026-12-25T23:37:47Z"
+              }
             },
             {
               "class": "prose.test.js",
@@ -4771,7 +4890,18 @@ window.dashboardLive&&window.dashboardLive("plan",
               "testSet": "component",
               "path": "dashboards-js/test/component/boards/prose.test.js",
               "tests": 2,
-              "stage": "S1"
+              "stage": "S1",
+              "rows": [
+                "board-made",
+                "tests"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 2,
+                "failed": 0,
+                "skipped": 0,
+                "at": "2026-12-25T23:37:47Z"
+              }
             },
             {
               "class": "parts.test.js",
@@ -4779,15 +4909,37 @@ window.dashboardLive&&window.dashboardLive("plan",
               "testSet": "component",
               "path": "dashboards-js/test/component/boards/parts.test.js",
               "tests": 6,
-              "stage": "S1"
+              "stage": "S1",
+              "rows": [
+                "board-made",
+                "tests"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 6,
+                "failed": 0,
+                "skipped": 0,
+                "at": "2026-12-25T23:37:47Z"
+              }
             },
             {
               "class": "read.test.js",
               "module": "dashboards-js",
               "testSet": "component",
               "path": "dashboards-js/test/component/boards/work-board/read.test.js",
-              "tests": 9,
-              "stage": "S2"
+              "tests": 16,
+              "stage": "S2",
+              "rows": [
+                "data-read",
+                "tests"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 16,
+                "failed": 0,
+                "skipped": 0,
+                "at": "2026-12-25T23:37:47Z"
+              }
             },
             {
               "class": "states.test.js",
@@ -4795,15 +4947,37 @@ window.dashboardLive&&window.dashboardLive("plan",
               "testSet": "component",
               "path": "dashboards-js/test/component/boards/work-board/states.test.js",
               "tests": 11,
-              "stage": "S2"
+              "stage": "S2",
+              "rows": [
+                "names-ported",
+                "tests"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 11,
+                "failed": 0,
+                "skipped": 0,
+                "at": "2026-12-25T23:37:47Z"
+              }
             },
             {
               "class": "forest.test.js",
               "module": "dashboards-js",
               "testSet": "component",
               "path": "dashboards-js/test/component/boards/work-board/forest.test.js",
-              "tests": 11,
-              "stage": "S2"
+              "tests": 14,
+              "stage": "S2",
+              "rows": [
+                "board-made",
+                "tests"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 14,
+                "failed": 0,
+                "skipped": 0,
+                "at": "2026-12-25T23:37:47Z"
+              }
             },
             {
               "class": "header.test.js",
@@ -4811,15 +4985,37 @@ window.dashboardLive&&window.dashboardLive("plan",
               "testSet": "component",
               "path": "dashboards-js/test/component/boards/work-board/header.test.js",
               "tests": 6,
-              "stage": "S3"
+              "stage": "S3",
+              "rows": [
+                "board-made",
+                "tests"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 6,
+                "failed": 0,
+                "skipped": 0,
+                "at": "2026-12-25T23:37:47Z"
+              }
             },
             {
               "class": "row.test.js",
               "module": "dashboards-js",
               "testSet": "component",
               "path": "dashboards-js/test/component/boards/work-board/row.test.js",
-              "tests": 12,
-              "stage": "S3"
+              "tests": 13,
+              "stage": "S3",
+              "rows": [
+                "board-made",
+                "tests"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 13,
+                "failed": 0,
+                "skipped": 0,
+                "at": "2026-12-25T23:37:47Z"
+              }
             },
             {
               "class": "runs.test.js",
@@ -4827,23 +5023,56 @@ window.dashboardLive&&window.dashboardLive("plan",
               "testSet": "component",
               "path": "dashboards-js/test/component/boards/work-board/runs.test.js",
               "tests": 9,
-              "stage": "S3"
+              "stage": "S3",
+              "rows": [
+                "board-made",
+                "tests"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 9,
+                "failed": 0,
+                "skipped": 0,
+                "at": "2026-12-25T23:37:47Z"
+              }
             },
             {
               "class": "flow.test.js",
               "module": "dashboards-js",
               "testSet": "component",
               "path": "dashboards-js/test/component/boards/work-board/flow.test.js",
-              "tests": 9,
-              "stage": "S3"
+              "tests": 11,
+              "stage": "S3",
+              "rows": [
+                "board-made",
+                "tests"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 11,
+                "failed": 0,
+                "skipped": 0,
+                "at": "2026-12-25T23:37:47Z"
+              }
             },
             {
               "class": "component/boards/work-board/run.test.js",
               "module": "dashboards-js",
               "testSet": "component",
               "path": "dashboards-js/test/component/boards/work-board/run.test.js",
-              "tests": 5,
-              "stage": "S4"
+              "tests": 6,
+              "stage": "S4",
+              "rows": [
+                "board-made",
+                "tests"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 6,
+                "failed": 0,
+                "skipped": 0,
+                "at": "2026-12-25T23:37:47Z"
+              }
             },
             {
               "class": "component/boards/work-board/record.test.js",
@@ -4851,7 +5080,18 @@ window.dashboardLive&&window.dashboardLive("plan",
               "testSet": "component",
               "path": "dashboards-js/test/component/boards/work-board/record.test.js",
               "tests": 8,
-              "stage": "S4"
+              "stage": "S4",
+              "rows": [
+                "board-made",
+                "tests"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 8,
+                "failed": 0,
+                "skipped": 0,
+                "at": "2026-12-25T23:37:47Z"
+              }
             },
             {
               "class": "component/boards/work-board/clock.test.js",
@@ -4859,15 +5099,37 @@ window.dashboardLive&&window.dashboardLive("plan",
               "testSet": "component",
               "path": "dashboards-js/test/component/boards/work-board/clock.test.js",
               "tests": 10,
-              "stage": "S4"
+              "stage": "S4",
+              "rows": [
+                "board-made",
+                "tests"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 10,
+                "failed": 0,
+                "skipped": 0,
+                "at": "2026-12-25T23:37:47Z"
+              }
             },
             {
               "class": "component/boards/work-board/waits.test.js",
               "module": "dashboards-js",
               "testSet": "component",
               "path": "dashboards-js/test/component/boards/work-board/waits.test.js",
-              "tests": 10,
-              "stage": "S4"
+              "tests": 11,
+              "stage": "S4",
+              "rows": [
+                "board-made",
+                "tests"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 11,
+                "failed": 0,
+                "skipped": 0,
+                "at": "2026-12-25T23:37:47Z"
+              }
             },
             {
               "class": "component/boards/work-board/context.test.js",
@@ -4875,31 +5137,190 @@ window.dashboardLive&&window.dashboardLive("plan",
               "testSet": "component",
               "path": "dashboards-js/test/component/boards/work-board/context.test.js",
               "tests": 7,
-              "stage": "S4"
+              "stage": "S4",
+              "rows": [
+                "board-made",
+                "tests"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 7,
+                "failed": 0,
+                "skipped": 0,
+                "at": "2026-12-25T23:37:47Z"
+              }
             },
             {
               "class": "component/boards/work-board/inspector.test.js",
               "module": "dashboards-js",
               "testSet": "component",
               "path": "dashboards-js/test/component/boards/work-board/inspector.test.js",
-              "tests": 10,
-              "stage": "S4"
+              "tests": 19,
+              "stage": "S4",
+              "rows": [
+                "board-made",
+                "tests"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 19,
+                "failed": 0,
+                "skipped": 0,
+                "at": "2026-12-25T23:37:47Z"
+              }
             },
             {
               "class": "component/boards/work-board/kind.test.js",
               "module": "dashboards-js",
               "testSet": "component",
               "path": "dashboards-js/test/component/boards/work-board/kind.test.js",
-              "tests": 6,
-              "stage": "S5"
+              "tests": 8,
+              "stage": "S5",
+              "rows": [
+                "board-made",
+                "kind-registered",
+                "tests"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 8,
+                "failed": 0,
+                "skipped": 0,
+                "at": "2026-12-25T23:37:47Z"
+              }
             },
             {
-              "class": "gating/boards/work-board/kind.test.js",
+              "class": "calendar.test.js",
               "module": "dashboards-js",
-              "testSet": "gating",
-              "path": "dashboards-js/test/gating/boards/work-board/kind.test.js",
+              "testSet": "deterministic",
+              "path": "dashboards-js/test/deterministic/boards/calendar.test.js",
+              "tests": 1,
+              "stage": "S1",
+              "rows": [
+                "board-made",
+                "tests"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 1,
+                "failed": 0,
+                "skipped": 0,
+                "at": "2026-12-25T23:37:47Z"
+              }
+            },
+            {
+              "class": "links.test.js",
+              "module": "dashboards-js",
+              "testSet": "deterministic",
+              "path": "dashboards-js/test/deterministic/boards/links.test.js",
+              "tests": 1,
+              "rows": [
+                "board-made",
+                "tests"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 1,
+                "failed": 0,
+                "skipped": 0,
+                "at": "2026-12-25T23:37:47Z"
+              },
+              "stage": "Quality Review 1 or 2 fixes"
+            },
+            {
+              "class": "names.test.js",
+              "module": "dashboards-js",
+              "testSet": "deterministic",
+              "path": "dashboards-js/test/deterministic/boards/names.test.js",
+              "tests": 2,
+              "rows": [
+                "names-ported",
+                "tests"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 2,
+                "failed": 0,
+                "skipped": 0,
+                "at": "2026-12-25T23:37:47Z"
+              },
+              "stage": "Quality Review 1 or 2 fixes"
+            },
+            {
+              "class": "parts.test.js",
+              "module": "dashboards-js",
+              "testSet": "deterministic",
+              "path": "dashboards-js/test/deterministic/boards/parts.test.js",
+              "tests": 1,
+              "rows": [
+                "board-made",
+                "tests"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 1,
+                "failed": 0,
+                "skipped": 0,
+                "at": "2026-12-25T23:37:47Z"
+              },
+              "stage": "Quality Review 1 or 2 fixes"
+            },
+            {
+              "class": "prose.test.js",
+              "module": "dashboards-js",
+              "testSet": "deterministic",
+              "path": "dashboards-js/test/deterministic/boards/prose.test.js",
+              "tests": 1,
+              "rows": [
+                "board-made",
+                "tests"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 1,
+                "failed": 0,
+                "skipped": 0,
+                "at": "2026-12-25T23:37:47Z"
+              },
+              "stage": "Quality Review 1 or 2 fixes"
+            },
+            {
+              "class": "reading.test.js",
+              "module": "dashboards-js",
+              "testSet": "deterministic",
+              "path": "dashboards-js/test/deterministic/boards/reading.test.js",
               "tests": 5,
-              "stage": "S6"
+              "rows": [
+                "data-read",
+                "tests"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 5,
+                "failed": 0,
+                "skipped": 0,
+                "at": "2026-12-25T23:37:47Z"
+              },
+              "stage": "Quality Review 1 or 2 fixes"
+            },
+            {
+              "class": "words.test.js",
+              "module": "dashboards-js",
+              "testSet": "deterministic",
+              "path": "dashboards-js/test/deterministic/boards/words.test.js",
+              "tests": 2,
+              "rows": [
+                "names-ported",
+                "tests"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 2,
+                "failed": 0,
+                "skipped": 0,
+                "at": "2026-12-25T23:37:47Z"
+              },
+              "stage": "Quality Review 1 or 2 fixes"
             },
             {
               "class": "deterministic/boards/work-board/kind.test.js",
@@ -4907,31 +5328,79 @@ window.dashboardLive&&window.dashboardLive("plan",
               "testSet": "deterministic",
               "path": "dashboards-js/test/deterministic/boards/work-board/kind.test.js",
               "tests": 7,
-              "stage": "S6"
+              "stage": "S6",
+              "rows": [
+                "board-made",
+                "fixture-boards",
+                "tests"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 7,
+                "failed": 0,
+                "skipped": 0,
+                "at": "2026-12-25T23:37:47Z"
+              }
+            },
+            {
+              "class": "gating/boards/work-board/kind.test.js",
+              "module": "dashboards-js",
+              "testSet": "gating",
+              "path": "dashboards-js/test/gating/boards/work-board/kind.test.js",
+              "tests": 6,
+              "stage": "S6",
+              "rows": [
+                "kind-registered",
+                "names-ported",
+                "fixture-boards",
+                "tests"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 6,
+                "failed": 0,
+                "skipped": 0,
+                "at": "2026-12-25T23:37:47Z"
+              }
             },
             {
               "class": "nonfunctional/boards/work-board/kind.test.js",
               "module": "dashboards-js",
               "testSet": "nonfunctional",
               "path": "dashboards-js/test/nonfunctional/boards/work-board/kind.test.js",
-              "tests": 4,
-              "stage": "S6"
+              "tests": 6,
+              "stage": "S6",
+              "rows": [
+                "data-read",
+                "board-made",
+                "tests"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 6,
+                "failed": 0,
+                "skipped": 0,
+                "at": "2026-12-25T23:37:47Z"
+              }
             },
             {
-              "class": "gating/index.test.js",
+              "class": "kind.test.js",
               "module": "dashboards-js",
-              "testSet": "gating",
-              "path": "dashboards-js/test/gating/index.test.js",
+              "testSet": "e2e",
+              "path": "dashboards-js/test/e2e/boards/work-board/kind.test.js",
               "tests": 1,
-              "stage": "S6"
-            },
-            {
-              "class": "gating/elements/validate.test.js",
-              "module": "dashboards-js",
-              "testSet": "gating",
-              "path": "dashboards-js/test/gating/elements/validate.test.js",
-              "tests": 1,
-              "stage": "S6"
+              "rows": [
+                "kind-registered",
+                "tests"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 1,
+                "failed": 0,
+                "skipped": 0,
+                "at": "2026-12-25T23:37:47Z"
+              },
+              "stage": "Quality Review 1 fixes"
             }
           ],
           "amended": [
@@ -4941,10 +5410,190 @@ window.dashboardLive&&window.dashboardLive("plan",
               "testSet": "component",
               "path": "dashboards-js/test/component/kinds/shipped.test.js",
               "tests": 1,
+              "stage": "S5",
+              "rows": [
+                "kind-registered",
+                "tests"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 1,
+                "failed": 0,
+                "skipped": 0,
+                "at": "2026-12-25T23:37:47Z"
+              }
+            },
+            {
+              "class": "src.test.js",
+              "module": "dashboards-js",
+              "testSet": "gating",
+              "path": "dashboards-js/test/gating/src.test.js",
+              "tests": 8,
+              "rows": [
+                "kind-registered",
+                "tests"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 8,
+                "failed": 0,
+                "skipped": 0,
+                "at": "2026-12-25T23:37:47Z"
+              },
               "stage": "S5"
+            },
+            {
+              "class": "gating/index.test.js",
+              "module": "dashboards-js",
+              "testSet": "gating",
+              "path": "dashboards-js/test/gating/index.test.js",
+              "tests": 4,
+              "rows": [
+                "fixture-boards",
+                "tests"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 4,
+                "failed": 0,
+                "skipped": 0,
+                "at": "2026-12-25T23:37:47Z"
+              },
+              "stage": "S6"
+            },
+            {
+              "class": "gating/elements/validate.test.js",
+              "module": "dashboards-js",
+              "testSet": "gating",
+              "path": "dashboards-js/test/gating/elements/validate.test.js",
+              "tests": 7,
+              "rows": [
+                "fixture-boards",
+                "tests"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 7,
+                "failed": 0,
+                "skipped": 0,
+                "at": "2026-12-25T23:37:47Z"
+              },
+              "stage": "S6"
             }
           ],
-          "relevant": []
+          "relevant": [
+            {
+              "class": "fixtures.test.js",
+              "module": "dashboards-js",
+              "testSet": "gating",
+              "path": "dashboards-js/test/gating/contract/fixtures.test.js",
+              "tests": 11,
+              "rows": [
+                "fixture-boards"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 11,
+                "failed": 0,
+                "skipped": 0,
+                "at": "2026-12-25T23:37:47Z"
+              }
+            },
+            {
+              "class": "shipped.test.js",
+              "module": "dashboards-js",
+              "testSet": "gating",
+              "path": "dashboards-js/test/gating/kinds/shipped.test.js",
+              "tests": 1,
+              "rows": [
+                "kind-registered"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 1,
+                "failed": 0,
+                "skipped": 0,
+                "at": "2026-12-25T23:37:47Z"
+              }
+            },
+            {
+              "class": "page.test.js",
+              "module": "dashboards-js",
+              "testSet": "gating",
+              "path": "dashboards-js/test/gating/preview/page.test.js",
+              "tests": 11,
+              "rows": [
+                "fixture-boards"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 11,
+                "failed": 0,
+                "skipped": 0,
+                "at": "2026-12-25T23:37:47Z"
+              }
+            },
+            {
+              "class": "kinds.test.js",
+              "module": "dashboards-js",
+              "testSet": "gating",
+              "path": "dashboards-js/test/gating/preview/kinds.test.js",
+              "tests": 2,
+              "rows": [
+                "fixture-boards"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 2,
+                "failed": 0,
+                "skipped": 0,
+                "at": "2026-12-25T23:37:47Z"
+              }
+            },
+            {
+              "class": "page.test.js",
+              "module": "dashboards-js",
+              "testSet": "deterministic",
+              "path": "dashboards-js/test/deterministic/preview/page.test.js",
+              "tests": 2,
+              "rows": [
+                "fixture-boards"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 2,
+                "failed": 0,
+                "skipped": 0,
+                "at": "2026-12-25T23:37:47Z"
+              }
+            },
+            {
+              "class": "page.test.js",
+              "module": "dashboards-js",
+              "testSet": "nonfunctional",
+              "path": "dashboards-js/test/nonfunctional/preview/page.test.js",
+              "tests": 16,
+              "rows": [
+                "fixture-boards"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 16,
+                "failed": 0,
+                "skipped": 0,
+                "at": "2026-12-25T23:37:47Z"
+              }
+            }
+          ],
+          "base": "main",
+          "rowNames": {
+            "data-read": "`board.json` read and checked",
+            "board-made": "The board made as elements",
+            "names-ported": "The names of the steps and reviews",
+            "kind-registered": "The first kind in the registry",
+            "fixture-boards": "The first fixture boards and their expected documents",
+            "tests": "The tests of the kind"
+          }
         },
         "run": {
           "visits": [
@@ -5070,7 +5719,8 @@ window.dashboardLive&&window.dashboardLive("plan",
           "untimed": 1,
           "rows": 10,
           "asBuilt": {
-            "pending": 10
+            "as-planned": 8,
+            "amended": 2
           },
           "qa": [
             {
@@ -5173,7 +5823,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#11-decomposition",
               "heading": "11. Decomposition",
               "paragraph": "Each unit is a sub-issue of one of the three tracking issues of section 8.8 (units 1 to 10, units 11 to 29 and units 30 to 32), lands on its own, and leaves the repository building with its tests passing. Each adds its part to the README and its entry to the CHANGELOG (R-135). Where the last column names something outside this repository, the unit starts only once that has landed there and, for the build framework, been released.",
-              "hash": "0f0fdcede24c"
+              "hash": "5c694483019f"
             }
           },
           {
@@ -5183,7 +5833,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#11-decomposition",
               "heading": "11. Decomposition",
               "paragraph": "Each unit is a sub-issue of one of the three tracking issues of section 8.8 (units 1 to 10, units 11 to 29 and units 30 to 32), lands on its own, and leaves the repository building with its tests passing. Each adds its part to the README and its entry to the CHANGELOG (R-135). Where the last column names something outside this repository, the unit starts only once that has landed there and, for the build framework, been released.",
-              "hash": "0f0fdcede24c"
+              "hash": "5c694483019f"
             }
           },
           {
@@ -5193,7 +5843,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#11-decomposition",
               "heading": "11. Decomposition",
               "paragraph": "Each unit is a sub-issue of one of the three tracking issues of section 8.8 (units 1 to 10, units 11 to 29 and units 30 to 32), lands on its own, and leaves the repository building with its tests passing. Each adds its part to the README and its entry to the CHANGELOG (R-135). Where the last column names something outside this repository, the unit starts only once that has landed there and, for the build framework, been released.",
-              "hash": "0f0fdcede24c"
+              "hash": "5c694483019f"
             }
           }
         ]
@@ -5254,7 +5904,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#11-decomposition",
               "heading": "11. Decomposition",
               "paragraph": "Each unit is a sub-issue of one of the three tracking issues of section 8.8 (units 1 to 10, units 11 to 29 and units 30 to 32), lands on its own, and leaves the repository building with its tests passing. Each adds its part to the README and its entry to the CHANGELOG (R-135). Where the last column names something outside this repository, the unit starts only once that has landed there and, for the build framework, been released.",
-              "hash": "0f0fdcede24c"
+              "hash": "5c694483019f"
             }
           },
           {
@@ -5264,7 +5914,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#11-decomposition",
               "heading": "11. Decomposition",
               "paragraph": "Each unit is a sub-issue of one of the three tracking issues of section 8.8 (units 1 to 10, units 11 to 29 and units 30 to 32), lands on its own, and leaves the repository building with its tests passing. Each adds its part to the README and its entry to the CHANGELOG (R-135). Where the last column names something outside this repository, the unit starts only once that has landed there and, for the build framework, been released.",
-              "hash": "0f0fdcede24c"
+              "hash": "5c694483019f"
             }
           }
         ]
@@ -5325,7 +5975,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#11-decomposition",
               "heading": "11. Decomposition",
               "paragraph": "Each unit is a sub-issue of one of the three tracking issues of section 8.8 (units 1 to 10, units 11 to 29 and units 30 to 32), lands on its own, and leaves the repository building with its tests passing. Each adds its part to the README and its entry to the CHANGELOG (R-135). Where the last column names something outside this repository, the unit starts only once that has landed there and, for the build framework, been released.",
-              "hash": "0f0fdcede24c"
+              "hash": "5c694483019f"
             }
           },
           {
@@ -5335,7 +5985,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#11-decomposition",
               "heading": "11. Decomposition",
               "paragraph": "Each unit is a sub-issue of one of the three tracking issues of section 8.8 (units 1 to 10, units 11 to 29 and units 30 to 32), lands on its own, and leaves the repository building with its tests passing. Each adds its part to the README and its entry to the CHANGELOG (R-135). Where the last column names something outside this repository, the unit starts only once that has landed there and, for the build framework, been released.",
-              "hash": "0f0fdcede24c"
+              "hash": "5c694483019f"
             }
           },
           {
@@ -5345,7 +5995,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#11-decomposition",
               "heading": "11. Decomposition",
               "paragraph": "Each unit is a sub-issue of one of the three tracking issues of section 8.8 (units 1 to 10, units 11 to 29 and units 30 to 32), lands on its own, and leaves the repository building with its tests passing. Each adds its part to the README and its entry to the CHANGELOG (R-135). Where the last column names something outside this repository, the unit starts only once that has landed there and, for the build framework, been released.",
-              "hash": "0f0fdcede24c"
+              "hash": "5c694483019f"
             }
           }
         ]
@@ -5405,7 +6055,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#11-decomposition",
               "heading": "11. Decomposition",
               "paragraph": "Each unit is a sub-issue of one of the three tracking issues of section 8.8 (units 1 to 10, units 11 to 29 and units 30 to 32), lands on its own, and leaves the repository building with its tests passing. Each adds its part to the README and its entry to the CHANGELOG (R-135). Where the last column names something outside this repository, the unit starts only once that has landed there and, for the build framework, been released.",
-              "hash": "0f0fdcede24c"
+              "hash": "5c694483019f"
             }
           },
           {
@@ -5415,7 +6065,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#11-decomposition",
               "heading": "11. Decomposition",
               "paragraph": "Each unit is a sub-issue of one of the three tracking issues of section 8.8 (units 1 to 10, units 11 to 29 and units 30 to 32), lands on its own, and leaves the repository building with its tests passing. Each adds its part to the README and its entry to the CHANGELOG (R-135). Where the last column names something outside this repository, the unit starts only once that has landed there and, for the build framework, been released.",
-              "hash": "0f0fdcede24c"
+              "hash": "5c694483019f"
             }
           },
           {
@@ -5425,7 +6075,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#11-decomposition",
               "heading": "11. Decomposition",
               "paragraph": "Each unit is a sub-issue of one of the three tracking issues of section 8.8 (units 1 to 10, units 11 to 29 and units 30 to 32), lands on its own, and leaves the repository building with its tests passing. Each adds its part to the README and its entry to the CHANGELOG (R-135). Where the last column names something outside this repository, the unit starts only once that has landed there and, for the build framework, been released.",
-              "hash": "0f0fdcede24c"
+              "hash": "5c694483019f"
             }
           },
           {
@@ -5435,7 +6085,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#11-decomposition",
               "heading": "11. Decomposition",
               "paragraph": "Each unit is a sub-issue of one of the three tracking issues of section 8.8 (units 1 to 10, units 11 to 29 and units 30 to 32), lands on its own, and leaves the repository building with its tests passing. Each adds its part to the README and its entry to the CHANGELOG (R-135). Where the last column names something outside this repository, the unit starts only once that has landed there and, for the build framework, been released.",
-              "hash": "0f0fdcede24c"
+              "hash": "5c694483019f"
             }
           }
         ]
@@ -5621,7 +6271,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#11-decomposition",
               "heading": "11. Decomposition",
               "paragraph": "Each unit is a sub-issue of one of the three tracking issues of section 8.8 (units 1 to 10, units 11 to 29 and units 30 to 32), lands on its own, and leaves the repository building with its tests passing. Each adds its part to the README and its entry to the CHANGELOG (R-135). Where the last column names something outside this repository, the unit starts only once that has landed there and, for the build framework, been released.",
-              "hash": "0f0fdcede24c"
+              "hash": "5c694483019f"
             }
           },
           {
@@ -5803,6 +6453,17 @@ window.dashboardLive&&window.dashboardLive("plan",
             "ref": "7-js-preview/consequences.md#6-follow-ups-this-unit-leaves"
           }
         ]
+      },
+      {
+        "unit": "js-work-board",
+        "basis": "plan",
+        "summary": "The first kind of board: a repository work board's data read, checked and turned into its elements, registered in `boardKinds`, with three fixture boards and their expected documents in the contract. The later kinds take its shared parts, and #18's Kotlin code is held to the same three documents. Nothing is published and no version moves.",
+        "release": {
+          "bump": "none",
+          "nothingPublished": true
+        },
+        "source": "8-js-work-board/consequences.md",
+        "link": "8-js-work-board/consequences.md#1-published-artifacts"
       }
     ],
     "changes": [
@@ -5878,7 +6539,8 @@ window.dashboardLive&&window.dashboardLive("plan",
       "dashboards-js-elements": "../../dashboards/dashboards-js-elements/index.html",
       "dashboards-js-board-kinds": "../../dashboards/dashboards-js-board-kinds/index.html",
       "dashboards-js-preview": "../../dashboards/dashboards-js-preview/index.html",
-      "dashboards-js-tooling": "../../dashboards/dashboards-js-tooling/index.html"
+      "dashboards-js-tooling": "../../dashboards/dashboards-js-tooling/index.html",
+      "dashboards-js-board-definitions": "../../dashboards/dashboards-js-board-definitions/index.html"
     }
   }
 }
