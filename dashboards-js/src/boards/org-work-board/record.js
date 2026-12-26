@@ -19,7 +19,8 @@ const NONE =
   "No repository's run has a step time or a landing date recorded: there is nothing to put on the clock yet.";
 
 /**
- * The Tab Run record.
+ * The Tab Run record: the runs of every repository on one clock, each repository's under its name, then the landings of
+ * every repository by week.
  * @param {OrgWorkBoard} model
  * @param {ReadonlyMap<string, Inspected>} boards  what each repository with work-board data is drawn from, by its
  *   <owner>/<name>

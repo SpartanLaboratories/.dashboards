@@ -75,6 +75,8 @@ export function weekdayOfDay(days) {
  *   Monday's number
  */
 export function weekOfDay(days) {
+  // A weekday counts from Sunday; with 6 added, its remainder by 7 counts from Monday. The Thursday stands 3 days after
+  // the Monday, and the week's number is one more than the whole weeks from 1 January to that Thursday.
   const monday = days - ((weekdayOfDay(days) + 6) % 7);
   const thursday = monday + 3;
   const { year } = dateOfDay(thursday);

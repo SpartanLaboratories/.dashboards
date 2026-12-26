@@ -33,7 +33,11 @@ import { rowStatus, shownState } from "./states.js";
  * @typedef {{ readonly nodes: readonly Node[]; readonly roots: readonly Node[] }} Forest
  */
 /** @typedef {"done" | "current" | "todo"} UnitStatus */
-/** @typedef {{ readonly identity: string; readonly name?: string; readonly status: UnitStatus }} UnitStep */
+/**
+ * A unit of an issue as a step of the issue's StepBar: identity, the identity of the unit's own issue, or unit-<n> for
+ * a unit with no issue; name, the words it is shown by, left out where the data gives none; and status.
+ * @typedef {{ readonly identity: string; readonly name?: string; readonly status: UnitStatus }} UnitStep
+ */
 /**
  * An issue of the tree while it is made: at, its place in the last roadmap entry that lists it, and parent, the number
  * of the issue it names as its parent.
@@ -240,6 +244,8 @@ function orderOf(draft) {
  * @returns {readonly Draft[]}
  */
 function rootsOf(drafts, groups) {
+  // The ranks of run, in the order they are drawn: 0, the issue of a group; 1, any other root but those of rank 2; 2, a
+  // root whose group has no issue, which stands under that group as its heading.
   const ranked = drafts
     .filter(({ up }) => up === undefined)
     .map((draft) => {

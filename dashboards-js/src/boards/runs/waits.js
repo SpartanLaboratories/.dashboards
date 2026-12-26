@@ -456,7 +456,8 @@ function waitsLegend(drawn) {
 }
 
 /**
- * The Tab Blocking.
+ * The Tab Blocking: the open issues something waits on, ranked, each with a Tab of what waits on it, and the Legend; or
+ * the words that no open issue is waited on.
  * @param {readonly WorkBoard[]} models  each repository's
  * @param {WaitsGraph} graph  their waits
  * @param {Place} place

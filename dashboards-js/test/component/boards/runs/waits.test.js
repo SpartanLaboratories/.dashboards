@@ -202,6 +202,7 @@ describe("src/boards/runs/waits.js", () => {
     const orbit = at("waits/on/#1/orbit", tab);
     assert.ok(orbit.kind === "Orbit");
     assert.deepEqual([orbit.text, orbit.subject, orbit.action], ["#1", "o/r#1", { kind: "select", keys: ["o/r#1"] }]);
+    // 18 is the length of waits/on/#1/orbit/, which each track's key begins with.
     assert.deepEqual(orbit.children?.map((track) => `${track.key.slice(18)}: ${lines(track).join(" ")}`), [
       "1: #2 #3 #6",
       "2: #5 #4",

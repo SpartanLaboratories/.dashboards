@@ -76,9 +76,11 @@ export function changed(value, path, change) {
  * Whether a JSON Pointer leads to a place of a JSON value.
  * @param {unknown} value
  * @param {string} at
+ * @returns {boolean}
  */
 export function leads(value, at) {
   let held = value;
+  // '~1' is read before '~0': '~01' stands for the text '~1', and with '~0' read first it would become a '/'.
   for (const step of at.split("/").slice(1).map((name) => name.replaceAll("~1", "/").replaceAll("~0", "~"))) {
     if (typeof held !== "object" || held === null || !Object.hasOwn(held, step)) {
       return false;

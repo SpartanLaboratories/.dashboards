@@ -154,6 +154,7 @@ describe("src/boards/reading.js", () => {
 
   it("reads entries under issue numbers alike each time and in any order, and changes nothing in them", () => {
     const readNumbered = numberedOf(readText);
+    // 9007199254740991 is Number.MAX_SAFE_INTEGER, the greatest issue number that is read.
     const given = () => ({ 10: "b", 2: "a", x: "c", 9007199254740991: "d" });
     /** @param {unknown} value */
     const gives = (value) => {

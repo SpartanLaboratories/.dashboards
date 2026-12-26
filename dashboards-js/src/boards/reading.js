@@ -23,8 +23,8 @@ import { dayOfMoment, formatStamp, parseStamp } from "./calendar.js";
  * @typedef {{ readonly rule: string; readonly path: Path; readonly message: string }} Gathered
  */
 /**
- * A reader of one value: it returns the value read, or undefined for one that is left out or at fault, whose fault it
- * gathers into found.
+ * A reader of one value: value, the value as JSON.parse gives it; path, its place in the document; and found, the list
+ * the reader adds each fault to. It returns the value read, or undefined for one that is left out or at fault.
  * @template T
  * @typedef {(value: unknown, path: Path, found: Gathered[]) => T | undefined} Reader
  */
@@ -35,7 +35,8 @@ import { dayOfMoment, formatStamp, parseStamp } from "./calendar.js";
  */
 /**
  * A moment as the data writes it: written, the string itself; for a stamp, stamp, its whole-second UTC form, and
- * seconds, its whole seconds from 1970; and day, the number of the day its first ten characters write, where they do.
+ * seconds, its whole seconds from 1970; and day, the number of the day its first ten characters write, once the white
+ * space at the string's ends is taken off, where they write one.
  * @typedef {{
  *   readonly written: string;
  *   readonly stamp?: string;

@@ -147,6 +147,9 @@ const DOCUMENT = {
   unscheduled: [{ issue: 40, title: "Forty", labels: ["bug"], system: "a b" }],
 };
 
+// The model of DOCUMENT. Of a moment, seconds is its stamp in whole seconds from 1970, and day the number of the day
+// its string is written with, counted from 1 Jan 1970: 20820 is 2 Jan 2027, 20821 the day after and 20889 is
+// 12 Mar 2027.
 const MODEL = {
   repo: REPO,
   generated: { written: "2027-03-12T10:30:00.5+02:00", stamp: "2027-03-12T08:30:00Z", seconds: 1804840200, day: 20889 },
@@ -310,7 +313,7 @@ function setValue(document, place, value) {
 }
 
 /**
- * The document of every place with one value set.
+ * The document that holds every place, with the value set at one of them.
  * @param {string} place  a JSON Pointer
  * @param {unknown} value
  * @returns {object}
@@ -639,6 +642,7 @@ describe("src/boards/runs/read.js", () => {
     ]);
     for (const name of ["a b", "a#b", "a/b", "a\tb", "a\nb"]) {
       assert.deepEqual(ofRun({ visits: [{ ...visit, step: name }] }), ["field-form at /rows/0/run/visits/0/step"]);
+      // A JSON Pointer writes a '/' in a key as '~1'.
       assert.deepEqual(ofRun({ asBuilt: { [name]: 1 } }), [
         `field-form at /rows/0/run/asBuilt/${name.replace("/", "~1")}`,
       ]);

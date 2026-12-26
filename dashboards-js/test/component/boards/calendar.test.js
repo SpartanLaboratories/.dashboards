@@ -133,17 +133,20 @@ describe("src/boards/calendar.js", () => {
     assert.equal(written(2021, 1, 3), "2020-W53");
     assert.equal(written(2024, 12, 30), "2025-W01");
     assert.equal(written(1970, 1, 1), "1970-W01");
+    // The Monday of the week of 1 Jan 1970, a Thursday, stands three days before it.
     assert.equal(weekOfDay(0).monday, -3);
   });
 
   it("takes the first and the last day a stamp writes", () => {
     assert.equal(formatWeek(weekOfDay(dayNumber(9999, 12, 31))), "9999-W52");
     const first = weekOfDay(dayNumber(0, 1, 1));
+    // 1 Jan of the year 0 is a Saturday, so its week is the last of the year before, week 52 of the year -1.
     assert.deepEqual([first.year, first.week], [-1, 52]);
     assert.equal(formatWeek(first), "-0001-W52");
   });
 
   it("moves to a new week on each Monday alone", () => {
+    // 2026 has 53 weeks, since it begins on a Thursday; 2027 has 52.
     for (const [year, weeks] of /** @type {const} */ ([[2026, 53], [2027, 52]])) {
       /** @type {Map<string, number>} */
       const days = new Map();

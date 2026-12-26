@@ -150,6 +150,7 @@ describe("src/boards/org-work-board/read.js", () => {
     const { repositories, ...rest } = outcome.value;
     const [first, second] = repositories;
     const { board, ...entry } = first ?? {};
+    // 20820 is the number of 2 Jan 2027, the day the string is written with.
     assert.deepEqual(rest, {
       organization: "o",
       generated: { written: "2027-01-02", day: 20820 },
@@ -164,6 +165,7 @@ describe("src/boards/org-work-board/read.js", () => {
       ],
       notShown: [{ repository: "o/d", why: "archived" }],
     });
+    // 20819 is the number of 1 Jan 2027, the day asOf is written with.
     assert.deepEqual(entry, {
       owner: "o",
       name: "a",
@@ -359,7 +361,8 @@ describe("src/boards/org-work-board/read.js", () => {
   });
 
   it("gives every problem in the document's order", () => {
-    // The repository that stands twice is found once every entry has been read, after the fault below it.
+    // The repeated repository is found only after every entry is read, and is still given at its own place in the
+    // document, before the faults that stand after it.
     const repositories = [
       repositoryData("a"),
       repositoryData("a", { head: 5 }),

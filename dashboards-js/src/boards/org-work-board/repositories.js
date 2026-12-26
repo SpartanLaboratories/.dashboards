@@ -219,7 +219,8 @@ function organizationPanel({ owner, parent, repositories }, panels) {
 //endregion
 
 /**
- * The Tab Repositories.
+ * The Tab Repositories: how many repositories the organization has on the board, a Panel for each of them, then a Panel
+ * for each sub-organization with those of its own, and how the Panels' colours are read.
  * @param {OrgWorkBoard} model
  * @param {ReadonlyMap<string, Inspected>} boards  what each repository with work-board data is drawn from, by its
  *   <owner>/<name>

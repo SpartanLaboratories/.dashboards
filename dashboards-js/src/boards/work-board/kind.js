@@ -51,9 +51,9 @@ export function placeOf(model) {
 /**
  * Makes a board's tree from its data.
  * @param {readonly unknown[]} documents  the board's data documents, parsed; only the first is read
- * @returns {Outcome<Tree>}  a success with the tree, or a failure with every problem found: data-document for no
- *   document or one of another schema, field-required, field-type, field-form or entry-once for data at fault, and
- *   tree-depth for issues nested deeper than 32 levels
+ * @returns {Outcome<Tree>}  a success with the tree, or a failure: with every problem of the reading, data-document for
+ *   no document or one of another schema, field-required, field-type, field-form or entry-once for data at fault; or,
+ *   for data that reads with no problem, with tree-depth alone where its issues nest deeper than 32 levels
  */
 function makeTree(documents) {
   const read = readFirst(documents, readWorkBoard);
@@ -89,7 +89,8 @@ function makeTree(documents) {
 }
 
 /**
- * The repository work board's kind.
+ * The repository work board's kind. It reads the schema work-board/1, and its makeTree gives the tree of the first
+ * document, or the problems of it.
  * @type {BoardKind}
  */
 export const workBoard = Object.freeze({

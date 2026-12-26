@@ -64,6 +64,7 @@ describe("src/boards/org-work-board/kind.js, on the fixture boards", () => {
 
   it("refuses no document, another schema, a field at fault and a tree nested too deep", () => {
     const data = { schema: "org-work-board/2", organization: "o" };
+    // 33 levels, each issue under the one before it: one more than the 32 a tree may nest.
     const rows = Array.from({ length: 33 }, (_, index) => ({ issue: index + 1, parent: index || null }));
     const nested = { owner: "o", name: "a", board: { schema: "work-board/1", repo: "o/a", rows } };
     /** @type {readonly (readonly [readonly unknown[], readonly string[]])[]} */

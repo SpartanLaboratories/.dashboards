@@ -27,9 +27,9 @@ const WAITS_WORDS = Object.freeze({
 /**
  * Makes a board's tree from its data.
  * @param {readonly unknown[]} documents  the board's data documents, parsed; only the first is read
- * @returns {Outcome<Tree>}  a success with the tree, or a failure with every problem found: data-document for no
- *   document or one of another schema, field-required, field-type, field-form or entry-once for data at fault, and
- *   tree-depth for a repository's issues nested deeper than 32 levels
+ * @returns {Outcome<Tree>}  a success with the tree, or a failure with every problem of the reading: data-document for
+ *   no document or one of another schema, field-required, field-type, field-form or entry-once for data at fault, and
+ *   tree-depth for issues nested deeper than 32 levels in a repository whose own data reads with no problem
  */
 function makeTree(documents) {
   const read = readFirst(documents, readOrgBoard);
@@ -62,7 +62,8 @@ function makeTree(documents) {
 }
 
 /**
- * The org work board's kind.
+ * The org work board's kind. It reads the schemas org-work-board/1 and org-work-board/2, and its makeTree gives the
+ * tree of the first document, or the problems of it.
  * @type {BoardKind}
  */
 export const orgWorkBoard = Object.freeze({ id: "org-work-board", schemas: SCHEMAS, makeTree });

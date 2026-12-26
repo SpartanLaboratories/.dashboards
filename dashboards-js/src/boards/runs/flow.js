@@ -204,6 +204,7 @@ export function labelledDays(first, count, x, width) {
       return index;
     }
     if (count <= Math.floor((width * 7) / LABEL_WIDTH)) {
+      // The days to the next Monday, 0 on a Monday: a weekday counts from Sunday, so a Monday is 1.
       return index + ((8 - weekdayOfDay(first + index)) % 7);
     }
     const { year, month, day } = dateOfDay(first + index);
@@ -277,6 +278,8 @@ function drawingOf({ days, end }, setting, repo) {
   const count = last - first + 1;
   const { filedTotal, landedTotal } = days.at(-1) ?? { filedTotal: 0, landedTotal: 0 };
   const most = Math.max(1, filedTotal);
+  // The days share the width evenly, and each stands at the centre of its slot, half a slot past the slot's start,
+  // rounded down to a whole pixel.
   /** @param {number} index */
   const placeX = (index) => LEFT + Math.floor(((right - LEFT) * (2 * index + 1)) / (2 * count));
   /** @param {number} day */

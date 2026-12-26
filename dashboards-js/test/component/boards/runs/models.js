@@ -1,5 +1,6 @@
-// The data the component tests of the work board's displays share: a board's model made from a data document of a few
-// fields, and the elements and words of a made tree found by key. It holds no expected value.
+// The data the component tests of the repository work board's and the org work board's displays share: a repository's
+// model made from a data document of a few fields, and the elements and words of a made tree found by key. It holds no
+// expected value.
 import assert from "node:assert/strict";
 import { forestOf } from "../../../../src/boards/runs/forest.js";
 import { placeOf } from "../../../../src/boards/work-board/kind.js";

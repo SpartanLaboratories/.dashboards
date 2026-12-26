@@ -292,8 +292,9 @@ function recordLegend(entries, slots) {
  * The landed runs side by side.
  * @param {Model.WorkBoard} model
  * @param {Place} place
- * @returns {readonly BoardElement[]}  the line of the runs with no record alone, or nothing, where no landed run has
- *   one
+ * @returns {readonly BoardElement[]}  how many landed runs have a record, their Timelines under a Switch of scale with
+ *   its note, the line of the runs with no record where there are any, and the Legend; where no landed run has a
+ *   record, that line alone, or nothing
  */
 function recordOf(model, place) {
   const { groups, missing } = landedRuns(model);

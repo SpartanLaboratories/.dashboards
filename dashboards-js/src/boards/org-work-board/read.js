@@ -1,9 +1,9 @@
 // The data of an org work board, of the schema org-work-board/1 or org-work-board/2, read and checked into the model of
 // types.js, or every problem of it. A field is required only where the board needs it to say which organization,
-// repository or issue it speaks of; null, an empty string and white space alone read as left out, and what the board
-// does not show is left unread, whatever it holds. A repository's own work-board data stands within the document and is
-// read by the reader of that data, at its place. The module is pure: it changes nothing of its argument and throws for
-// no JSON value.
+// repository or issue it speaks of; null, an empty string and white space alone read as left out, and a field no reader
+// names is left unread, whatever it holds. A repository's own work-board data stands within the document and is read by
+// the reader of that data, at its place. The module is pure: it changes nothing of its argument and throws for no JSON
+// value.
 import {
   checkOnce,
   countFrom,
@@ -185,7 +185,7 @@ const readBoard = made(
  * @returns {import("../../kinds/types.js").Outcome<Model.OrgWorkBoard>}  a success with the model, frozen at every
  *   depth, or a failure with the problems in the order of the document: data-document alone for a value that is no
  *   object, names no schema or names another than the two; else field-required, field-type, field-form, entry-once and,
- *   for a repository's issues nested deeper than 32 levels, tree-depth
+ *   for issues nested deeper than 32 levels in a repository whose own data reads with no problem, tree-depth
  */
 export function readOrgBoard(document) {
   return readDocument(document, SCHEMAS, () => readBoard);

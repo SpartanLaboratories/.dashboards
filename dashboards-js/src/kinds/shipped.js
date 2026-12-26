@@ -1,5 +1,5 @@
-// The registry of board kinds the package ships. It holds the repository work board and the org work board; each
-// further kind of board is added here, by addBoardKind, as its code lands.
+// The registry of board kinds the package ships. It holds the repository work board and the org work board; a further
+// kind of board is added here, by addBoardKind.
 import { orgWorkBoard } from "../boards/org-work-board/kind.js";
 import { workBoard } from "../boards/work-board/kind.js";
 import { addBoardKind, emptyBoardKinds } from "./registry.js";

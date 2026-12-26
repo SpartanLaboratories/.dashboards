@@ -37,8 +37,8 @@ const filed = (issue, created, date) => ({
  * @param {number} count
  * @param {number} [width]  how wide the axis is; the large drawing's, 522, when left out
  */
-// The drawing's left edge is 32 pixels.
 const labels = (first, count, width = 522) =>
+  // The drawing's left edge is 32 pixels.
   labelledDays(first, count, (index) => 32 + Math.floor((width * (2 * index + 1)) / (2 * count)), width);
 
 const THREE_DAYS = {

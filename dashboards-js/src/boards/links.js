@@ -136,7 +136,8 @@ export function keyPrefix(repo) {
 /**
  * The scheme an address begins with.
  * @param {string} address
- * @returns {string | undefined}  in lower case, without its colon; undefined for an address with none
+ * @returns {string | undefined}  in lower case, without its colon; undefined for an address with no colon, and for one
+ *   where what stands before the first colon is no scheme
  */
 function schemeOf(address) {
   const colon = address.indexOf(":");
@@ -169,10 +170,13 @@ export function repositoryPath(address, live) {
   if (schemeOf(address) === "file") {
     const at = address.lastIndexOf(`/${PLANS}`);
     path = at === -1 ? undefined : address.slice(at + 1);
+    // In a URL a '%' begins an escaped character. The path is given as written, so one that holds a '%' would name
+    // another file than the URL does.
     if (path === undefined || path.includes("%")) {
       return undefined;
     }
   } else if (isRelative(address)) {
+    // The segments start at the board's folder, and a '..' with none left to take off leads out of the repository.
     /** @type {string[]} */
     const segments = (live ? LIVE : PLANS).split("/").slice(0, -1);
     for (const segment of address.split("/")) {

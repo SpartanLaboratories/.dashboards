@@ -23,8 +23,11 @@ function orgPlacesOf(data) {
   const places = new Map();
   for (const path of placesOf(data)) {
     const inBoard = path.indexOf("board");
+    // A repository's entry in an organization's list is given the form of one in the board's own, so that the first met
+    // stands for both.
     const entry = path[0] === "organizations" && path[2] === "repositories" ? path.slice(2) : path;
     const form = entry.map((step) => (typeof step === "number" ? "*" : step)).join("/");
+    // Outside a repository's own data every place is taken; within it, the data itself and its fields alone.
     if ((inBoard === -1 || path.length <= inBoard + 2) && !places.has(form)) {
       places.set(form, path);
     }
@@ -126,6 +129,8 @@ describe("src/boards/org-work-board/kind.js, faults and size", () => {
         };
       }),
     );
+    // An issue's entry has a subject that begins with its repository, such as o/r1#1; a day's begins with day: and a
+    // week's with week:.
     assert.equal(make(repositories).inspector?.filter(({ subject }) => /^o\/r\d+#/.test(subject)).length, 1000);
   });
 

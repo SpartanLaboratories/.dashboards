@@ -319,7 +319,8 @@ function runRow(run, window, pieces, place) {
 }
 
 /**
- * The Tab of a window.
+ * The Tab of a window: its axis, a Row for each run in it, under the heading of the run's repository where the clock
+ * has headings, and how many runs stand outside it.
  * @param {Window} window
  * @param {readonly ClockRun[]} inside  the runs in the window
  * @param {readonly Span[]} pieces
