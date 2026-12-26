@@ -400,8 +400,8 @@ function titleOf({ issue: own, title }, { groups, roadmap }) {
 }
 
 /**
- * The units of a tracking issue, for its StepBar: those its board records; else, for a Row with a chain, the Rows of its
- * own group that name it as their parent, abandoned ones left out; else its sub-issues in the tree.
+ * The units of a tracking issue, for its StepBar: those its board records; else, for a Row with a chain, the Rows of
+ * its own group that name it as their parent, abandoned ones left out; else its sub-issues in the tree.
  * @param {Node} node
  * @param {WorkBoard} model
  * @returns {readonly UnitStep[]}  frozen; empty for an issue with none
