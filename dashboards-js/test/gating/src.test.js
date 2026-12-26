@@ -257,6 +257,7 @@ describe("src/", () => {
         assert.ok(specifiersOf(code).fixed.includes(imports), `${file} imports ${imports}`);
       }
       if (names !== undefined) {
+        //language=RegExp
         assert.ok(new RegExp(`\\b${names}\\b`, "u").test(code), `${file} names ${names}`);
       }
     }

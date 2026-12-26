@@ -8,9 +8,11 @@ describe("src/boards/calendar.js", () => {
   it("numbers every day of the 400 years from 1800-01-01, each one after the last, as the language dates it", () => {
     const first = dayNumber(1800, 1, 1);
     const end = dayNumber(2200, 1, 1);
+    // The days of one 400-year cycle.
     assert.equal(end - first, 146_097);
     for (let days = first; days < end; days += 1) {
       const { year, month, day } = dateOfDay(days);
+      // Milliseconds in a day.
       const date = new Date(days * 86_400_000);
       const told = [date.getUTCFullYear(), date.getUTCMonth() + 1, date.getUTCDate(), date.getUTCDay()];
       const found = [year, month, day, weekdayOfDay(days)];

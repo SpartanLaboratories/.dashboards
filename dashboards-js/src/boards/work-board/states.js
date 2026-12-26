@@ -357,11 +357,12 @@ export function buildOf(dependency) {
 }
 
 /**
- * A dependency's locality: the one recorded, or, where none is, the one its repository gives.
+ * A dependency's locality: the one recorded, or, where none is, the one its repository gives. The data writes an
+ * external one as external, or as external-<name> with whose it is, such as external-example.
  * @param {Dependency} dependency
  * @param {string} repo  the board's own repository
- * @returns {{ readonly key: Locality; readonly name?: string } | undefined}  name, whose an external one is, where it
- *   says; undefined where no locality fits
+ * @returns {{ readonly key: Locality; readonly name?: string } | undefined}  key, the locality, and name, the <name>
+ *   of an external one that has it; undefined where no locality fits
  */
 export function localityOf(dependency, repo) {
   const { issue, locality } = dependency;

@@ -33,9 +33,9 @@ each, which every later reader, in either language, is held to. They are Experim
   folder, with the expected document of each at the same key.
 - **New in `dashboards-js/test/`:** 32 test files: 21 in the component set, one for each module but `types.js`, which
   holds types alone; one in the gating set; eight in the deterministic set; one in the end-to-end set; and one in the
-  nonfunctional set. Three files are run by no set: `support.js` in `test/gating/boards/`, which reads the fixture boards for all of them;
-  `write-expected.js` beside it, which writes the expected documents; and `test/component/boards/work-board/models.js`,
-  which the board's component tests share.
+  nonfunctional set. Three files are run by no set: `support.js` in `test/gating/boards/`, which reads the fixture
+  boards for all of them; `write-expected.js` beside it, which writes the expected documents; and
+  `test/component/boards/work-board/models.js`, which the board's component tests share.
 - **Changed in `dashboards-js/`:** `src/kinds/shipped.js`, which registers the kind, and the header comment of
   `src/index.js`; and six files of `test/`: `gating/src.test.js`, whose list of pure folders the new one joins;
   `gating/contract/support.js`, which gains a listing that goes below a folder; `gating/index.test.js` and
@@ -119,13 +119,18 @@ pinned to the architecture's slice. What passes at each seam is in
 - **[#18][i18] `kotlin-work-board`:** its tree equals the three expected documents, element for element. What they rest
   on is stated in the plan and binds it: whole numbers alone, rounded half up; strings in the order of their UTF-16
   code units; every sort stable; days in UTC ([`plan.md`, What makes the board](plan.md#what-makes-the-board-maketree));
-  the words, glyphs and tones as the plan's tables give them. The data it refuses is the data this kind refuses
-  ([`plan.md`, The reading](plan.md#the-reading)), which no document of the contract shows (section 7).
+  the words, glyphs, tones and order that the plan's tables give, save where
+  [`final-implementation.md`](final-implementation.md#deviations) says that the build departs from them, three times
+  where no expected document shows it (section 7). The data it refuses is the data this kind refuses
+  ([`plan.md`, The reading](plan.md#the-reading)), which no document of the contract shows either (section 7).
+- **[#22][i22] `kotlin-desktop-workspace`:** the path of an `openFile` is a file's name as it stands, and the Opener
+  decodes nothing in it (section 6).
 - **[#25][i25] and [#26][i26]**, the Compose renderer: what this board leaves to a renderer is listed in
   [`plan.md`](plan.md#what-is-left-to-a-renderer-and-what-is-left-out). Three of its shapes are new to the contract's
   documents: Disclosures one in another as deep as the sub-issue chain, at most 32; Tabs that stand in a Group inside
   a Tab; and a canvas whose Lines begin at its corner and give their own points.
-- **[#29][i29] `compose-web-app`:** a fixture boards' index with three boards to show, two of them live copies.
+- **[#29][i29] `compose-web-app`:** a fixture boards' index with three boards to show, two of them live copies; and the
+  path of an `openFile`, which it names as it stands (section 6).
 - **The design's follow-up F7** gains this board's Source Tab (section 6).
 
 ## 5. Neighbouring issues
@@ -159,7 +164,8 @@ pinned to the architecture's slice. What passes at each seam is in
 
 | Follow-up | Where it lands | What it brings |
 |---|---|---|
-| A Row with no title of its own, whose group or roadmap gives one: its lines in the run record, the clock, `Blocking` and a day's entry of the inspector show its number alone, where the tree, a StepBar and the issue's own entry show the title | The next change to one of those displays, in `src/boards/work-board/` | One issue named alike everywhere on the board |
+| A Row with no title of its own, whose group or roadmap gives one: its lines in the run record, the clock, `Blocking`, the Context's Card `Plans and documents` and a day's entry of the inspector show its number alone, where the tree, a StepBar and the issue's own entry show the title. No Row of the boards at hand is without one | The next change to one of those displays, in `src/boards/work-board/` | One issue named alike everywhere on the board |
+| A relative address of the data that writes the dots of a `..` percent-encoded, such as `%2e%2e/x`: `src/boards/links.js` decodes nothing in it, so its `openFile` carries `docs/plans/%2e%2e/x`, a file's name inside the repository as it is written ([`plan.md`, Shared parts, words and links](plan.md#shared-parts-words-and-links)). A renderer that decoded the path first would follow the dots, and with enough of them leave the repository | What opens or names a file: the Opener of [#22][i22] on a desktop and the web application, [#29][i29], each of which takes the path as the file's name and decodes nothing in it | No address of the data leads to a file outside the repository, however it is written |
 | How a loop of waits is reckoned and drawn: on the third fixture board, [`plan.md`'s board 3](plan.md#board-3-what-the-two-never-show), four issues round #42 give "the longest chain 19 waits", and two of their Arrows point inward. The kind ports the template's reckoning exactly | Filed against the dashboards skill, whose template sets the rule; then this kind and its expected document, after it | A figure that says how many waits stand in a row where they form a loop |
 | This board's Source Tab, its data file as text, once the Source Tab's form as elements is settled for every board | The design's follow-up F7 | The one display of the skill's board that the tree does not hold |
 | The words and rules of this board from one source, for the skill's scripts and templates and for this kind | The design's follow-ups F2 to F4 | The two copies end (section 7) |
@@ -179,13 +185,14 @@ them, is in its [Risks & edge cases](plan.md#risks--edge-cases) and holds as it 
 |---|---|---|
 | The skill's template and this kind say the same words, and nothing ties the two: the words, glyphs and rules are ported from the template at one commit | The clause in the skill's guidance (section 5); the read-through beside the HTML board of the same data ([`plan.md`, The expected documents](plan.md#the-expected-documents)) | A state gains a word in the template, and the HTML board and the tree name one Row differently |
 | The data's forms against the generator that writes them: no schema states the shape of `board.json`, and the kind refuses a whole board for one read field of another form | A problem names the field, its rule and its place; a field the kind does not read is ignored, whatever it holds; the forms were counted in the data at hand ([`plan.md`, Current state](plan.md#current-state)) | The generator writes a number as a string, and the board makes no tree, though its HTML still draws |
-| A rule of the data that none of the three fixture boards exercises, which the two languages may read differently | The third board, made for the cases the skill's two never show; the case that asks for every known state in an expected document; each kind's own component tests | The two languages draw one real board differently while both equal every expected document |
+| A rule of the data that none of the three fixture boards exercises, which the two languages may read differently. Three are known, each a departure of the build from the plan: [an odd backtick](final-implementation.md#d2-an-odd-backtick), [the Legend's entry for a review not used](final-implementation.md#d7-the-legends-entry-for-a-review-not-used) and [the line of a run with no recorded times](final-implementation.md#d8-the-line-of-a-run-with-no-recorded-times) | The third board, made for the cases the skill's two never show; the case that asks for every known state in an expected document; each kind's own component tests | The two languages draw one real board differently while both equal every expected document |
 | Faulty data: no document of the contract holds what a kind gives for it, its rule ids and places among it | The component tests of this kind and its case that damages the data at every place, in JavaScript alone | The Kotlin kind draws a board that this one refuses, and every test of both passes |
 | An expected document is the code's own output, so a wrong word in it is held as right | Its read-through before it is committed, against the plan's tables; the component tests, whose values are written by hand | A wrong caption stands in the tree and in the expected document alike, and every test passes |
 | The two copies of the skill's fixture boards against its own: held once, by a comparison whose result `final-implementation.md` gives, since the skill's repository is not beside a checkout in continuous integration | The comparison, run again when the skill's fixtures change | The skill's fixtures gain a case that the copies lack |
 | An `openBoard` that names a board no renderer holds: its key is made from the Row's address, and only an index of real boards says whether that board is there | The key's form, held by a gating case; what an application does with a key its index lacks, which is [#16][i16]'s to say | A press on a title that opens nothing |
 | A day is a day in UTC, where the HTML board takes the reader's: the day on which a landing with a time of day counts in the cumulative flow, and the day that `Most at once` names | The landing in its Row and each visit in the inspector stand as times, which a renderer shows in the reader's zone | A landing near midnight stands on the neighbouring day of the flow |
 | The README's example and the command that `CONTRIBUTING.md` gives, which no test reads | Each run once as written before the change lands | A name is changed, the two still give the old one, and every test passes |
+| A large board that never came to its end: the cases of `test/nonfunctional/boards/work-board/kind.test.js` measure a board's time once it is made, and a time limit given to a case ends no code that does not give way | The bounded rounds of the reckoning ([`plan.md`, Risks & edge cases](plan.md#risks--edge-cases)); the 15 minutes the workflow gives each job (`.github/workflows/ci.yml`) | On a machine the set hangs and names no case; in continuous integration the job is ended, and no case is named |
 
 ## 8. The plan's assumptions and follow-ups, as built
 
@@ -200,8 +207,9 @@ No assumption of [`plan.md`](plan.md#assumptions) has failed.
   638 KB ([`final-implementation.md`](final-implementation.md#the-read-through)).
 - **A5, the skill's HTML board of the same data can be made, for the read-through to compare: held** for the two copies.
 
-Its follow-ups stand in section 6, each still open, with two more, the reckoning of a loop of
-waits and the lines that show an untitled Row by its number.
+The follow-ups of [`plan.md`](plan.md#sequencing--follow-ups) stand in section 6, each still open. The build adds three
+to them: the reckoning of a loop of waits, the lines that show an untitled Row by its number, and an address whose dots
+are written percent-encoded.
 
 [i1]: https://github.com/SpartanLaboratories/.dashboards/issues/1
 [i4]: https://github.com/SpartanLaboratories/.dashboards/issues/4
@@ -217,6 +225,7 @@ waits and the lines that show an untitled Row by its number.
 [i15]: https://github.com/SpartanLaboratories/.dashboards/issues/15
 [i16]: https://github.com/SpartanLaboratories/.dashboards/issues/16
 [i18]: https://github.com/SpartanLaboratories/.dashboards/issues/18
+[i22]: https://github.com/SpartanLaboratories/.dashboards/issues/22
 [i25]: https://github.com/SpartanLaboratories/.dashboards/issues/25
 [i26]: https://github.com/SpartanLaboratories/.dashboards/issues/26
 [i29]: https://github.com/SpartanLaboratories/.dashboards/issues/29

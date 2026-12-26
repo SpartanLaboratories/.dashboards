@@ -6,13 +6,19 @@ import { placeOf } from "../../../../src/boards/work-board/kind.js";
 import { readWorkBoard } from "../../../../src/boards/work-board/read.js";
 
 /** @typedef {import("../../../../src/elements/types.js").BoardElement} BoardElement */
+/** @typedef {import("../../../../src/boards/work-board/types.js").WorkBoard} WorkBoard */
+/** @typedef {import("../../../../src/boards/work-board/types.js").Row} Row */
+/** @typedef {import("../../../../src/boards/work-board/forest.js").Forest} Forest */
+/** @typedef {import("../../../../src/boards/parts.js").Place} Place */
 
 /** The repository of the tests' boards. */
 export const REPO = "o/r";
 
 /**
  * The model of a data document.
- * @param {object} [fields]  its fields beside schema and repo
+ * @param {object} [fields]  its fields beside schema and repo, none when left out
+ * @returns {WorkBoard}
+ * @throws {assert.AssertionError} for a document with a problem
  */
 export function modelOf(fields = {}) {
   const outcome = readWorkBoard({ schema: "work-board/1", repo: REPO, ...fields });
@@ -22,7 +28,9 @@ export function modelOf(fields = {}) {
 
 /**
  * The model of a data document, with its tree and its place.
- * @param {object} [fields]
+ * @param {object | undefined} fields  its fields beside schema and repo, none for undefined
+ * @returns {{ readonly model: WorkBoard; readonly forest: Forest; readonly place: Place }}
+ * @throws {assert.AssertionError} for a document with a problem, and for a tree nested too deep
  */
 export function boardOf(fields) {
   const model = modelOf(fields);
@@ -33,7 +41,9 @@ export function boardOf(fields) {
 
 /**
  * The model of one Row.
- * @param {object} [fields]  its fields beside its issue, 1
+ * @param {object | undefined} fields  its fields beside its issue, 1, none for undefined
+ * @returns {Row}
+ * @throws {assert.AssertionError} for a Row with a problem
  */
 export function rowOf(fields) {
   const [row] = modelOf({ rows: [{ issue: 1, ...fields }] }).rows;

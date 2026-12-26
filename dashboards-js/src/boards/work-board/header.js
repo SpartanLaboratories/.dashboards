@@ -14,7 +14,7 @@ import { ROW_STATES, rowStatus, shownState } from "./states.js";
 //region Facts
 /**
  * When the board was made and from what, the live view it is, and how recent the tracker's part of it is.
- * @param {WorkBoard} model
+ * @param {WorkBoard} args  the board's model, which gives generated, asOf, tree and live
  * @returns {readonly (BoardElement | undefined)[]}
  */
 function factsOf({ generated, asOf, tree, live }) {
@@ -86,7 +86,7 @@ function tileOf(name, text, count, note, more = []) {
 
 /**
  * The six Tiles.
- * @param {WorkBoard} model
+ * @param {WorkBoard} args  the board's model, which gives rows and roadmap
  * @param {Place} place
  * @returns {readonly BoardElement[]}
  */
@@ -121,6 +121,8 @@ function tilesOf({ rows, roadmap }, place) {
 
   const next = rows.filter((row) => rowStatus(row) === "next");
   const waiting = rows.filter((row) => ["not-started", "no-board"].includes(rowStatus(row)));
+  // Of the issues not started, one with a tracker entry or no board is from the tracker, and any other a tracking
+  // issue's unit.
   const others = waiting.filter((row) => row.tracker !== undefined || rowStatus(row) === "no-board").length;
   const units = waiting.length - others;
   const landed = joined([

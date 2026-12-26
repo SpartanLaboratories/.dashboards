@@ -148,6 +148,7 @@ describe("src/boards/work-board/kind.js, faults and size", () => {
   it("makes a board of 1,000 issues, 32 levels deep, in a stated time", () => {
     const start = Date.UTC(2026, 0, 1);
     /** @param {number} hour */
+    // Milliseconds in an hour.
     const stamp = (hour) => new Date(start + hour * 3_600_000).toISOString().replace(".000Z", "Z");
     const rows = Array.from({ length: 1000 }, (_, index) => ({
       issue: index + 1,

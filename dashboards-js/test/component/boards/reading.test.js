@@ -83,6 +83,7 @@ describe("src/boards/reading.js", () => {
 
   it("leaves unknown fields unread", () => {
     const reader = objectOf({ a: readText });
+    //language=JSON
     const value = JSON.parse('{ "x": 5, "__proto__": { "a": 1 }, "constructor": 7, "a": "b" }');
     const { read, faults } = reading(reader, value);
     assert.deepEqual(faults, []);

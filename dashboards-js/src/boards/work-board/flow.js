@@ -45,7 +45,7 @@ const CLOSED = Object.freeze(["abandoned", "not-planned", "duplicate"]);
 
 /**
  * The flow of a board.
- * @param {WorkBoard} model
+ * @param {WorkBoard} args  the board's model, which gives rows, generated and asOf
  * @returns {Flow}  its days empty where no issue has a filing day
  */
 export function flowModel({ rows, generated, asOf }) {
@@ -62,6 +62,9 @@ export function flowModel({ rows, generated, asOf }) {
     const status = rowStatus(row);
     const filedOn = row.created?.day;
     const landedOn = row.landed?.date?.day;
+    // An issue is counted once: as closed without landing, whatever its dates; else as unfiled, with no filing day;
+    // else it is drawn on its filing day. A landing with no day, or with one before the filing, leaves its issue drawn
+    // as open.
     if (row.closed || CLOSED.includes(status)) {
       closed += 1;
     } else if (filedOn === undefined) {
@@ -95,7 +98,7 @@ export function flowModel({ rows, generated, asOf }) {
 
 /**
  * What the flow leaves undrawn, in words, each by its name.
- * @param {Flow} flow
+ * @param {Flow} args  the flow, which gives unfiled, undated, early and closed
  * @returns {readonly (readonly [string, string])[]}  those whose count is over 0
  */
 function notesOf({ unfiled, undated, early, closed }) {
@@ -123,7 +126,7 @@ export function dayKey(day) {
 
 /**
  * The action that selects a day and its issues, those filed first, each once.
- * @param {FlowDay} day
+ * @param {FlowDay} args  the day, which gives day, filed and landed
  * @param {string} repo  the board's repository
  * @returns {Action}
  */
@@ -134,6 +137,8 @@ function selectDay({ day, filed, landed }, repo) {
 //endregion
 
 //region The drawing
+// The drawing's canvas in pixels: its size, the edges the lines run between, and the heights of the most issues filed
+// and of none. What is left of LEFT holds the counts, right of RIGHT the lines' totals, below FOOT the days.
 const WIDTH = 640;
 const HEIGHT = 196;
 const LEFT = 32;
@@ -151,6 +156,7 @@ const CORNER = Object.freeze({ x: 0, y: 0 });
  * @returns {number}
  */
 function gridStep(most) {
+  // Past 2,000 issues the lines stand 1,000 apart, however many that makes.
   return [1, 2, 5, 10, 20, 50, 100, 200, 500].find((step) => most / step <= 4) ?? 1000;
 }
 
@@ -232,7 +238,7 @@ function stepPoints(days, total, x, y) {
 /**
  * The drawing: the grid and the axis, the band, the two lines with what they end at, and a point for each day's
  * filings and landings.
- * @param {Flow} flow  one with a day
+ * @param {Flow} args  the flow, one with a day, which gives days and end
  * @param {string} repo  the board's repository
  * @returns {GroupElement}
  */
@@ -263,6 +269,8 @@ function drawingOf({ days, end }, repo) {
       ? []
       : [Box({ key: `flow/band/${formatDay(day)}`, at: { x: x(day), y: y(filed) }, size: { width, height } })];
   });
+  // A total stands 8 above its line's end, half the height of a line of words, and each total 14 below the last at
+  // least.
   const filedAt = Math.max(0, y(filedTotal) - 8);
   const landedAt = Math.max(y(landedTotal) - 8, filedAt + 14);
   const points = days.flatMap((day) => {
@@ -279,6 +287,7 @@ function drawingOf({ days, end }, repo) {
               key: `flow/point/${formatDay(day.day)}/${name}`,
               tone,
               subject: dayKey(day.day),
+              // A point of 8 by 8, its middle on the line.
               at: { x: x(day.day) - 4, y: y(total) - 4 },
               size: { width: 8, height: 8 },
               action: selectDay(day, repo),
@@ -298,15 +307,18 @@ function drawingOf({ days, end }, repo) {
         ]),
       ),
       ...grid.map((value) =>
+        // A count stands with its middle at its line.
         words(`flow/grid/${value}/count`, String(value), { x: 0, y: Math.max(0, y(value) - 8) }, "caption"),
       ),
       ...labelled.map((day) =>
+        // A stroke of 4 below the foot marks a day.
         line(`flow/axis/${formatDay(day)}`, "neutral", [
           { x: x(day), y: FOOT },
           { x: x(day), y: FOOT + 4 },
         ]),
       ),
       ...labelled.map((day) => {
+        // The day's name begins 20 to the left of its stroke, about half its width, and 6 below the foot.
         const at = { x: Math.max(0, x(day) - 20), y: FOOT + 6 };
         return words(`flow/axis/${formatDay(day)}/name`, shortDayWords(day), at, "caption");
       }),

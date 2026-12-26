@@ -27,6 +27,7 @@ const filed = (issue, created, date) => ({
  * @param {number} first
  * @param {number} count
  */
+// The drawing's left edge is 32 pixels, and the days' axis is 522 wide.
 const labels = (first, count) =>
   labelledDays(first, count, (index) => 32 + Math.floor((522 * (2 * index + 1)) / (2 * count)));
 

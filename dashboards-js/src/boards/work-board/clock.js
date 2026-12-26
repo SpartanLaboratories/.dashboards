@@ -59,6 +59,7 @@ function peakOf(runs) {
           { at: to, change: -1, run },
         ]),
     )
+    // At one moment the visits that end come before those that begin, so the two are not at work at once.
     .sort((a, b) => a.at - b.at || a.change - b.change);
   /** @type {Map<number, number>} */
   const open = new Map();
@@ -79,7 +80,7 @@ function peakOf(runs) {
 
 /**
  * The runs of the clock, in the order they started.
- * @param {WorkBoard} model
+ * @param {WorkBoard} args  the board's model, which gives rows
  * @returns {{
  *   readonly runs: readonly ClockRun[];
  *   readonly unplaced: number;
@@ -109,12 +110,19 @@ export function clockRuns({ rows }) {
 //endregion
 
 //region The windows
-/** @typedef {{ readonly name: string; readonly label: string; readonly from: number; readonly to: number }} Window */
-/** @typedef {{ readonly from: number; readonly to: number }} Span */
+/**
+ * A window of the clock: name, what its elements' keys hold; label, the text of its Tab; and its first and its last
+ * moment, in whole seconds from 1970, both in it.
+ * @typedef {{ readonly name: string; readonly label: string; readonly from: number; readonly to: number }} Window
+ */
+/**
+ * A stretch of time from one moment to another, in whole seconds from 1970.
+ * @typedef {{ readonly from: number; readonly to: number }} Span
+ */
 
 /**
  * The windows of the clock.
- * @param {ReturnType<typeof clockRuns>} clock  one with a run
+ * @param {ReturnType<typeof clockRuns>} args  the runs of the clock, one with a run, which gives runs and peak
  * @returns {readonly Window[]}
  */
 function windowsOf({ runs, peak }) {
@@ -139,7 +147,7 @@ function windowsOf({ runs, peak }) {
 
 /**
  * Whether a span of time touches a window.
- * @param {Span} span
+ * @param {Span} args  the span, which gives from and to
  * @param {Window} window
  * @returns {boolean}
  */
@@ -149,7 +157,7 @@ function touches({ from, to }, window) {
 
 /**
  * A visit cut to a window.
- * @param {Visit} visit
+ * @param {Visit} args  the visit, which gives from and to
  * @param {Window} window
  * @returns {Span}
  */
@@ -186,7 +194,7 @@ function piecesOf(runs, window) {
 
 /**
  * The parts of a run's bar in a window: its visits, each where it stands on the clock, and the blanks between them.
- * @param {ClockRun} run  one with a visit in the window
+ * @param {ClockRun} args  the run, one with a visit in the window, which gives visits
  * @param {Window} window
  * @param {readonly Span[]} pieces
  * @param {string} key  the bar's

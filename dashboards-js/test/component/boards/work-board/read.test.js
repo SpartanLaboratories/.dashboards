@@ -299,7 +299,6 @@ const everyPlace = () => ({
  * @param {object} document
  * @param {string} place  a JSON Pointer
  * @param {unknown} value
- * @returns {void}
  */
 function setValue(document, place, value) {
   const steps = place.split("/").slice(1);

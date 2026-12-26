@@ -24,7 +24,7 @@ export function visitsOf(run) {
 
 /**
  * A visit's identity, which its elements' keys hold.
- * @param {Visit} visit
+ * @param {Visit} args  the visit, which gives step and from
  * @returns {string}  <step>/<from>
  */
 export function visitIdentity({ step, from }) {
@@ -33,7 +33,7 @@ export function visitIdentity({ step, from }) {
 
 /**
  * What a visit is called.
- * @param {Visit} visit
+ * @param {Visit} args  the visit, which gives label and step
  * @returns {string}  its label, else its step's id
  */
 export function visitWords({ label, step }) {
@@ -127,7 +127,7 @@ export function activeWords(run, status) {
 //region As built
 /**
  * The parts of a run's As built bar, a part per state its Rows are in.
- * @param {Run} run
+ * @param {Run} args  the run, which gives asBuilt
  * @param {string} key  the key each state follows
  * @returns {readonly Part[]}
  */
@@ -173,7 +173,7 @@ export function slotsOf(reviews, row, key) {
 
 /**
  * A run's Quality Reviews: a slot each, what each found, and their counts one after the other.
- * @param {Run} run
+ * @param {Run} args  the run, which gives qa
  * @param {Row} row  the Row the run is of
  * @param {string} key  the key the elements stand below
  * @param {number} slots  the most reviews of any run beside it, so that every SlotBar has as many slots

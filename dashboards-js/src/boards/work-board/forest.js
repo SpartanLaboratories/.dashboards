@@ -1,7 +1,7 @@
 // The issue tree of a repository work board: its Rows, its groups' tracking issues and its roadmap's issues, each
 // standing once under the issue it is part of, in landing order; and what is read from the tree for each of them, its
-// units, whether anything at or below it is in flight and the counts below it. The tree is made in walks that keep a
-// stack of their own, so its depth is known before anything recurses over it. Every function here is pure.
+// units, whether anything at or below it is in flight and the counts below it. A tree deeper than MAX_LEVELS is
+// refused, however deep it is. Every function here is pure.
 import { issueIdentity, issueLabel } from "../links.js";
 import { titleWords } from "../parts.js";
 import { counted, joined } from "../words.js";
@@ -27,7 +27,11 @@ import { rowStatus, shownState } from "./states.js";
  *   readonly heading?: Group;
  * }} Node
  */
-/** @typedef {{ readonly nodes: readonly Node[]; readonly roots: readonly Node[] }} Forest */
+/**
+ * The issue tree of a board: nodes, every issue in the order the data names it, and roots, those that hang under none,
+ * in the order they are drawn.
+ * @typedef {{ readonly nodes: readonly Node[]; readonly roots: readonly Node[] }} Forest
+ */
 /** @typedef {"done" | "current" | "todo"} UnitStatus */
 /** @typedef {{ readonly identity: string; readonly name?: string; readonly status: UnitStatus }} UnitStep */
 /**
@@ -121,7 +125,8 @@ function issuesOf(model) {
   };
   /**
    * @param {Draft} draft
-   * @param {{ readonly title?: string; readonly state?: string; readonly stateReason?: string }} said
+   * @param {{ readonly title?: string; readonly state?: string; readonly stateReason?: string }} args  what the data
+   *   says of the issue, which gives title, state and stateReason
    */
   const fill = (draft, { title, state, stateReason }) => {
     if (draft.title === undefined && title !== undefined) {
@@ -163,6 +168,7 @@ function issuesOf(model) {
   // After every entry: what an entry says of its own issue comes before what an item says of it.
   listed.forEach(([draft, item]) => fill(draft, item));
   for (const draft of drafts.values()) {
+    // A fix names what it is a fix to, and its folder gives it no parent.
     const parent = draft.row?.fixOf === undefined ? folderParent(draft.row?.folder) : undefined;
     if (draft.parent === undefined && parent !== undefined && parent !== draft.number && drafts.has(`#${parent}`)) {
       draft.parent = parent;
@@ -175,7 +181,6 @@ function issuesOf(model) {
 /**
  * Hangs each issue under its parent, the ones on a loop of parents under none.
  * @param {ReadonlyMap<string, Draft>} drafts
- * @returns {void}
  */
 function hang(drafts) {
   /** @param {Draft} draft */
@@ -365,8 +370,8 @@ function unitsBelow(node, own) {
 /**
  * The title of a Row's issue as the tree has it: the Row's, else its group's, else its roadmap entry's, else that of an
  * item of an entry that spans no other issues.
- * @param {Row} row
- * @param {WorkBoard} model
+ * @param {Row} args  the Row, which gives issue and title
+ * @param {WorkBoard} moreArgs  the board's model, which gives groups and roadmap
  * @returns {string | undefined}
  */
 function titleOf({ issue: own, title }, { groups, roadmap }) {

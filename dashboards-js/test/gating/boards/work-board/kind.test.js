@@ -87,6 +87,7 @@ describe("src/boards/work-board/kind.js, on the fixture boards", () => {
       .filter(({ kind }) => kind === "openBoard")
       .map(({ board }) => String(board));
     assert.ok(boards.length > 0);
+    // 160 is the most characters a document key holds.
     assert.deepEqual(boards.filter((board) => !form.test(board) || board.length > 160), []);
   });
 

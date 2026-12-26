@@ -71,7 +71,7 @@ function branchOf(node, model, place) {
 
 /**
  * The tree, a group's heading before the first of its Rows where the group has no issue.
- * @param {Forest} forest
+ * @param {Forest} args  the board's issue tree, which gives roots
  * @param {WorkBoard} model
  * @param {Place} place
  * @returns {readonly BoardElement[]}
@@ -79,6 +79,7 @@ function branchOf(node, model, place) {
 function treeOf({ roots }, model, place) {
   return roots.flatMap((root, index) => {
     const { heading } = root;
+    // A heading stands once, before the first of the roots next to each other that have it.
     const starts = heading !== undefined && roots[index - 1]?.heading !== heading;
     const title =
       starts && heading.title !== undefined
@@ -135,7 +136,7 @@ const VERDICT_MEANINGS = Object.freeze({
 
 /**
  * The Legend of the Quality Reviews, and what its findings' figures are.
- * @param {WorkBoard} model
+ * @param {WorkBoard} args  the board's model, which gives rows
  * @returns {readonly (BoardElement | undefined)[]}
  */
 function reviewsLegend({ rows }) {
@@ -178,7 +179,7 @@ function hasFindings(review) {
 
 /**
  * The Legend of what the Rows wait on, hold up and are held up by.
- * @param {WorkBoard} model
+ * @param {WorkBoard} args  the board's model, which gives rows and repo
  * @returns {BoardElement | undefined}
  */
 function dependenciesLegend({ rows, repo }) {
@@ -237,7 +238,7 @@ function marksLegend(drawn) {
 
 /**
  * The Legend of the impacts.
- * @param {WorkBoard} model
+ * @param {WorkBoard} args  the board's model, which gives rows
  * @returns {BoardElement | undefined}
  */
 function impactLegend({ rows }) {
@@ -255,7 +256,7 @@ function impactLegend({ rows }) {
 /**
  * The Legends of what the Tab drew.
  * @param {WorkBoard} model
- * @param {Forest} forest
+ * @param {Forest} args  the board's issue tree, which gives nodes
  * @returns {readonly (BoardElement | undefined)[]}
  */
 function legendsOf(model, { nodes }) {

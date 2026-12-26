@@ -37,7 +37,11 @@ import { VERDICTS, asBuiltParts, namesOf, rowStatus, verdictOf } from "./states.
 /** @import * as Model from "./types.js" */
 
 //region The entries
-/** @typedef {{ readonly row: Model.Row; readonly run: Model.Run; readonly at?: number }} Entry */
+/**
+ * A landed run: the Row it is of, what the board records of it, and at, when it landed, in whole seconds from 1970,
+ * left out where no day is recorded.
+ * @typedef {{ readonly row: Model.Row; readonly run: Model.Run; readonly at?: number }} Entry
+ */
 /**
  * The landed runs that are part of one issue: parent, its number, left out for the runs that are part of none; and
  * above, the number of another issue that one is part of itself.
@@ -74,6 +78,7 @@ export function landedRuns(model) {
     if (run === undefined) {
       continue;
     }
+    // A landing with a day alone stands at the start of that day.
     const at = timeOf(run.merged ?? row.landed?.date, 0);
     const parent = parentOf(row.issue);
     const held = byParent.get(parent) ?? [];
@@ -98,7 +103,7 @@ export function landedRuns(model) {
 
 /**
  * The title of an issue the runs are part of.
- * @param {Model.WorkBoard} model
+ * @param {Model.WorkBoard} args  the board's model, which gives rows, roadmap and groups
  * @param {number} number
  * @returns {string | undefined}  its Row's, else its roadmap entry's, else that of an item of the board's own
  *   repository, else its group's
@@ -112,7 +117,11 @@ function parentTitle({ rows, roadmap, groups }, number) {
 //endregion
 
 //region The Rows
-/** @typedef {"shares" | "hours"} Scale */
+/**
+ * What the length of a run's bar stands for: shares, every bar at full width and each visit a share of its own run; or
+ * hours, every bar on one scale that the longest run sets.
+ * @typedef {"shares" | "hours"} Scale
+ */
 /**
  * The longest active time, and the most reviews, of the runs in view.
  * @typedef {{ readonly longest: number; readonly slots: number }} Most
@@ -150,7 +159,7 @@ function timesOf(run, key, scale, longest) {
 
 /**
  * The Row of a landed run.
- * @param {Entry} entry
+ * @param {Entry} args  the entry, which gives row and run
  * @param {Scale} scale
  * @param {Most} most
  * @param {Place} place
@@ -181,7 +190,7 @@ function runRow({ row, run }, scale, most, place) {
 
 /**
  * The landed runs that are part of one issue, under its title.
- * @param {RunGroup} group
+ * @param {RunGroup} args  the group, which gives parent, above and entries
  * @param {Scale} scale
  * @param {Most} most
  * @param {Model.WorkBoard} model

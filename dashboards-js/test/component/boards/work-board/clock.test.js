@@ -64,6 +64,7 @@ describe("src/boards/work-board/clock.js", () => {
       visit(day2("11:30"), day2("14:00")),
     ];
     const second = Date.parse(day2("00:00")) / 1000;
+    // Half past eleven, when the third begins.
     assert.deepEqual(peak([[a], [b], [c]]), { count: 3, at: second + 11.5 * 3600 });
     assert.equal(peak([[a], [visit(day2("12:00"), day2("13:00"))]]).count, 1, "one ends as another begins");
     assert.equal(peak([[a, b, c]]).count, 1, "one run's own visits");
@@ -115,7 +116,8 @@ describe("src/boards/work-board/clock.js", () => {
       "clock/days14/outside",
     ]);
     assert.equal(wordsOf(at("clock/days14/outside", clock)), "1 run outside this window");
-    // From midnight: 15 min on either side of the hour that is left, and of the visit of no length.
+    // From midnight: 15 min on either side of the hour that is left, and of the visit of no length, so 1 h 30 min and
+    // 30 min, in seconds.
     assert.deepEqual(parts("clock/days14/axis/bar", clock).map((part) => part.split(" ")[1]), ["5400", "1800"]);
     const bar = at("clock/days14/#2/on-the-clock/bar", clock);
     assert.deepEqual("parts" in bar && bar.parts[1], {
@@ -129,6 +131,7 @@ describe("src/boards/work-board/clock.js", () => {
   it("joins what 90 minutes or less part, and lays the pieces end to end", () => {
     const near = [visit(day2("10:00"), day2("11:00")), visit(day2("12:30"), day2("13:00"))];
     const far = [visit(day2("10:00"), day2("11:00")), visit(day2("12:31"), day2("13:00"))];
+    // From 10:00 to 13:00 with 15 min on either side: 3 h 30 min, in seconds.
     assert.equal(total("clock/all/axis/bar", clockFor([run(1, near)])), 12600);
     assert.deepEqual(keys(at("clock/all/axis/pieces", clockFor([run(1, near)]))), [
       "clock/all/axis/pieces/2027-01-02T09:45:00Z",

@@ -69,7 +69,7 @@ const ELSEWHERE = 1_000_000;
 
 /**
  * The waits of a board, those of a roadmap over other issues left out.
- * @param {WorkBoard} model
+ * @param {WorkBoard} args  the board's model, which gives rows and repo
  * @returns {WaitsGraph}
  */
 export function waitsGraph({ rows, repo: own }) {
@@ -111,9 +111,10 @@ export function waitsGraph({ rows, repo: own }) {
 
 /**
  * What waits on an issue, directly or through others.
- * @param {WaitsGraph} graph
+ * @param {WaitsGraph} args  the board's waits, which gives up
  * @param {string} centre  the issue's key
- * @returns {Reach}
+ * @returns {Reach}  each waiting issue's distance from it and the issue it is reached through, the greatest distance,
+ *   how many wait, and whether the waits form a loop
  */
 export function reach({ up }, centre) {
   const seen = new Set([centre]);
@@ -152,7 +153,7 @@ const SETTLED = Object.freeze(["clear", "dropped", "pre-built"]);
 
 /**
  * Whether an issue is open still.
- * @param {Waiter} waiter
+ * @param {Waiter} args  the issue, which gives row and entry
  * @returns {boolean}
  */
 function isOpen({ row, entry }) {
@@ -163,7 +164,7 @@ function isOpen({ row, entry }) {
 
 /**
  * The open issues something waits on: those most wait on first, then those with the longest chain of waits.
- * @param {WaitsGraph} graph
+ * @param {WaitsGraph} graph  the board's waits
  * @returns {readonly { readonly node: Waiter; readonly reached: Reach }[]}
  */
 export function rankedWaits(graph) {
@@ -182,7 +183,8 @@ export function rankedWaits(graph) {
 //region Words and looks
 /**
  * The state of an issue in words, as its Row has it, or as an entry that names it does.
- * @param {{ readonly state?: string; readonly stateReason?: string }} said
+ * @param {{ readonly state?: string; readonly stateReason?: string }} args  what the data says of the issue, which gives
+ *   state and stateReason
  * @param {Issue | undefined} row
  * @returns {string}
  */
@@ -192,12 +194,12 @@ export function stateWord({ state, stateReason }, row) {
     : ROW_STATES[shownState(row)].word;
 }
 
-/** @param {Waiter} waiter */
+/** @param {Waiter} args  the issue, which gives row and entry */
 const wordOf = ({ row, entry }) => stateWord(entry ?? {}, row);
 
 /**
  * The full name of an issue and, for one with a Row, its title.
- * @param {Waiter} waiter
+ * @param {Waiter} args  the issue, which gives row and identity
  * @returns {string}
  */
 function nameOf({ row, identity }) {
@@ -206,7 +208,7 @@ function nameOf({ row, identity }) {
 
 /**
  * How many issues wait, and the longest chain they wait by.
- * @param {Reach} reached
+ * @param {Reach} args  what waits on the issue, which gives count and deepest
  * @param {string} between  what stands between the two
  * @returns {string}
  */
@@ -253,7 +255,7 @@ const NO_BOARD = Object.freeze({
 
 /**
  * How an issue's Chip is drawn.
- * @param {Waiter} waiter
+ * @param {Waiter} args  the issue, which gives row
  * @returns {StateClass}
  */
 function classOf({ row }) {
@@ -262,7 +264,7 @@ function classOf({ row }) {
 
 /**
  * The tone and the state of a class, as an element's fields.
- * @param {StateClass} shown
+ * @param {StateClass} args  the class, which gives tone and planned
  * @returns {{ readonly tone: Tone; readonly state?: State }}
  */
 function lookOf({ tone, planned }) {
@@ -274,8 +276,8 @@ function lookOf({ tone, planned }) {
 /**
  * The issues round a centre, track by track, the nearest first. Those of a track stand by the place of the issue each
  * waits through on its own track, then in the issues' order.
- * @param {WaitsGraph} graph
- * @param {Reach} reached
+ * @param {WaitsGraph} args  the board's waits, which gives nodes and compare
+ * @param {Reach} moreArgs  what waits on the issue, which gives dist, via and deepest
  * @returns {readonly (readonly [number, readonly Waiter[]])[]}  each distance that holds an issue, with its issues
  */
 function tracksOf({ nodes, compare }, { dist, via, deepest }) {
@@ -290,7 +292,11 @@ function tracksOf({ nodes, compare }, { dist, via, deepest }) {
   // Where each issue stands on its track, as a share of the track: the first number of the second.
   /** @type {Map<string, readonly [number, number]>} */
   const places = new Map();
-  /** @param {Waiter} node @returns {readonly [number, number]} */
+  // An issue that waits on the centre itself takes the middle of the track, 1 of 2: the centre has no place on one.
+  /**
+   * @param {Waiter} args  the issue, which gives key
+   * @returns {readonly [number, number]}
+   */
   const through = ({ key }) => places.get(via.get(key) ?? "") ?? [1, 2];
   /** @type {(readonly [number, readonly Waiter[]])[]} */
   const tracks = [];
@@ -300,6 +306,7 @@ function tracksOf({ nodes, compare }, { dist, via, deepest }) {
       track.sort((a, b) => {
         const [first, ofFirst] = through(a);
         const [second, ofSecond] = through(b);
+        // The two shares compared in whole numbers, each multiplied by the other's second.
         return first * ofSecond - second * ofFirst || compare(a, b);
       });
       track.forEach(({ key }, index) => places.set(key, [index + 1, track.length + 1]));
@@ -312,7 +319,8 @@ function tracksOf({ nodes, compare }, { dist, via, deepest }) {
 /**
  * The Tab of one issue: what waits on it, round it and as a list.
  * @param {WaitsGraph} graph
- * @param {{ readonly node: Waiter; readonly reached: Reach }} ranked
+ * @param {{ readonly node: Waiter; readonly reached: Reach }} args  the issue and what waits on it, which gives node
+ *   and reached
  * @param {Place} place
  * @returns {TabElement}
  */
@@ -328,7 +336,7 @@ function centreTab(graph, { node, reached }, place) {
       arrows.set(through, [...(arrows.get(through) ?? []), waiter]);
     }
   }
-  /** @param {Waiter} waiter */
+  /** @param {Waiter} args  the issue, which gives identity */
   const chipKey = ({ identity }) => `${key}/orbit/${identity}`;
   /** @param {Waiter} waiter */
   const chipOf = (waiter) => {
@@ -397,7 +405,8 @@ function centreTab(graph, { node, reached }, place) {
 
 /**
  * The Row of an issue in the ranking, which shows its Tab.
- * @param {{ readonly node: Waiter; readonly reached: Reach }} ranked
+ * @param {{ readonly node: Waiter; readonly reached: Reach }} args  the issue and what waits on it, which gives node
+ *   and reached
  * @returns {BoardElement}
  */
 function rankRow({ node, reached }) {

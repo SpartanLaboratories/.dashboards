@@ -550,9 +550,12 @@ export function elementsOf(document, major) {
  * @returns {readonly string[]}
  */
 export function termsOf(text) {
+  // A table row: white space, a bar, one bold word of ASCII letters, and the next bar.
+  //language=RegExp
   const row = /^\s*\|\s*\*\*([A-Za-z]+)\*\*\s*\|/;
   /** @type {string[]} */
   const terms = [];
+  //language=RegExp
   for (const line of text.split(/\r?\n/)) {
     const term = row.exec(line)?.[1];
     if (term !== undefined) {

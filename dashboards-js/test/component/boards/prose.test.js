@@ -42,6 +42,7 @@ describe("src/boards/prose.js", () => {
   });
 
   it("reads a long run of backticks and of number signs in one pass", () => {
+    // Lengths that a reading which goes back over the text, or keeps a stack as long as it, does not get through.
     assert.deepEqual(piecesOf("`".repeat(200_000)), []);
     const signs = "#".repeat(200_000);
     assert.deepEqual(piecesOf(signs), [text(signs)]);

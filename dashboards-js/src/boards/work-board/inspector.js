@@ -144,7 +144,7 @@ function asBuiltOf(key, run) {
  * A run's Quality Reviews, with their verdicts and their findings.
  * @param {string} key  the entry's
  * @param {Model.Row} row
- * @param {Model.Run} run
+ * @param {Model.Run} args  the run, which gives qa
  * @returns {readonly BoardElement[]}  empty for a run with none
  */
 function reviewsOf(key, row, { qa }) {
@@ -192,7 +192,7 @@ function runOf(key, row) {
 /**
  * An issue's state, its system and the issue it is part of.
  * @param {string} key
- * @param {Subject} subject
+ * @param {Subject} args  the issue, which gives row, node, said and system
  * @param {number | undefined} parent
  * @param {Model.WorkBoard} model
  * @param {Place} place
@@ -230,7 +230,7 @@ function stateLine(key, { row, node, said, system: slug }, parent, model, place)
 /**
  * What waits on an issue, and what it waits on.
  * @param {string} key  the entry's
- * @param {Subject} subject
+ * @param {Subject} args  the issue, which gives subject and row
  * @param {WaitsGraph} graph
  * @param {(number: number, repo?: string) => string | undefined} titleOf
  * @param {Model.WorkBoard} model
@@ -238,6 +238,7 @@ function stateLine(key, { row, node, said, system: slug }, parent, model, place)
  * @returns {readonly (BoardElement | undefined)[]}
  */
 function waitsOf(key, { subject, row }, graph, titleOf, model, place) {
+  // A wait of an issue on itself is left out.
   const waitsOn = (row?.waitsOn ?? []).filter(({ issue, repo }) => selectionKey(repo ?? place.repo, issue) !== subject);
   const waited = graph.up.has(subject);
   if (!waited && waitsOn.length === 0) {
@@ -267,7 +268,7 @@ function waitsOf(key, { subject, row }, graph, titleOf, model, place) {
  * The issues the board lets a reader select, each once: its Rows, the tree's issues with none, those only a wait
  * names, and those only the Context lists.
  * @param {Model.WorkBoard} model
- * @param {Forest} forest
+ * @param {Forest} args  the board's issue tree, which gives nodes and roots
  * @param {WaitsGraph} graph
  * @returns {readonly Subject[]}
  */
@@ -277,7 +278,10 @@ function subjectsOf(model, { nodes, roots }, graph) {
   // names an issue may give none.
   /** @type {Map<string, string>} */
   const contextTitles = new Map();
-  /** @param {{ readonly issue?: number; readonly repo?: string; readonly title?: string }} said */
+  /**
+   * @param {{ readonly issue?: number; readonly repo?: string; readonly title?: string }} args  what the data says of
+   *   the issue, which gives issue, repo and title
+   */
   const noteTitle = ({ issue, repo, title }) => {
     const key = issue === undefined ? undefined : selectionKey(repo ?? model.repo, issue);
     if (key !== undefined && title !== undefined && !contextTitles.has(key)) {
@@ -289,7 +293,10 @@ function subjectsOf(model, { nodes, roots }, graph) {
   }
   /** @type {Map<string, Subject>} */
   const subjects = new Map();
-  /** @param {Issue} issue @param {Omit<Subject, keyof Issue | "subject" | "identity">} [more] */
+  /**
+   * @param {Issue} args  the issue, which gives number, repo and title
+   * @param {Omit<Subject, keyof Issue | "subject" | "identity">} [more]
+   */
   const add = ({ number, repo, title }, more) => {
     const subject = selectionKey(repo ?? model.repo, number);
     if (!subjects.has(subject)) {
@@ -328,7 +335,7 @@ function subjectsOf(model, { nodes, roots }, graph) {
 //region A day
 /**
  * The entry of a day of the flow: what was filed and landed on it.
- * @param {FlowDay} flowDay
+ * @param {FlowDay} args  the day, which gives day, filed, landed, filedTotal and landedTotal
  * @param {Place} place
  * @returns {InspectorEntry}
  */

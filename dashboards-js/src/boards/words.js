@@ -28,6 +28,7 @@ export function joined(parts) {
  * @returns {string}  such as under 1 min, 12 min, 3 h, 3 h 5 min, 1 day, 2 days 4 h
  */
 export function spanWords(seconds) {
+  // 30 seconds are half a minute, so a half is rounded up.
   const minutes = Math.floor((seconds + 30) / 60);
   if (minutes < 1) {
     return "under 1 min";
@@ -35,11 +36,13 @@ export function spanWords(seconds) {
   if (minutes < 60) {
     return `${minutes} min`;
   }
+  // The minutes of a day.
   if (minutes < 1440) {
     const rest = minutes % 60;
     return `${Math.floor(minutes / 60)} h${rest === 0 ? "" : ` ${rest} min`}`;
   }
   const whole = Math.floor(minutes / 1440);
+  // 30 minutes are half an hour, so a half is rounded up.
   const hours = Math.floor((minutes - 1440 * whole + 30) / 60);
   // Hours that round to 24 are a day more.
   const days = hours === 24 ? whole + 1 : whole;
@@ -53,5 +56,6 @@ export function spanWords(seconds) {
  * @returns {number}  0 for a total of 0
  */
 export function percentOf(part, total) {
+  // 100 * part / total with a half added, in whole numbers: both over 2 * total.
   return total === 0 ? 0 : Math.floor((200 * part + total) / (2 * total));
 }

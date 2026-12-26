@@ -57,7 +57,6 @@ function headOf(text, hash, from) {
  * Adds the pieces of a stretch of text that holds no code.
  * @param {string} text
  * @param {Piece[]} pieces  the list the pieces are added to
- * @returns {void}
  */
 function addText(text, pieces) {
   let done = 0;

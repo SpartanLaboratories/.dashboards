@@ -51,6 +51,7 @@ export function dateOfDay(days) {
     dayOfEra - Math.floor(dayOfEra / 1460) + Math.floor(dayOfEra / 36_524) - Math.floor(dayOfEra / 146_096);
   const yearOfEra = Math.floor(leapless / 365);
   const dayOfYear = dayOfEra - (365 * yearOfEra + Math.floor(yearOfEra / 4) - Math.floor(yearOfEra / 100));
+  // The month counted from 0 for March, 153 days to every five; January and February are the next year's.
   const fromMarch = Math.floor((5 * dayOfYear + 2) / 153);
   const month = ((fromMarch + 2) % 12) + 1;
   const year = yearOfEra + era * ERA_YEARS + (month <= 2 ? 1 : 0);
@@ -98,7 +99,7 @@ const NO_DIGIT = /[^0-9]/u;
  * The day a string writes.
  * @param {string} text
  * @returns {number | undefined}  the day's number, or undefined for a string that is no YYYY-MM-DD, that has anything
- *   around it, or that names a day its month has not
+ *   around it, or that names a day its month does not have
  */
 export function parseDay(text) {
   const [, year, month, day] = DAY.exec(text) ?? [];
@@ -124,8 +125,10 @@ export function dayOfMoment(text) {
  *   or one that names no instant of the years 0000 to 9999 in UTC
  */
 export function parseStamp(text) {
+  // The head, YYYY-MM-DDThh:mm, is 16 characters long.
   const [, date = "", hour = "", minute = ""] = STAMP_HEAD.exec(text.slice(0, 16)) ?? [];
   const day = parseDay(date);
+  // The longest zone, +hh:mm, is 6 characters long.
   const zone = STAMP_ZONE.exec(text.slice(-6));
   if (day === undefined || zone === null) {
     return undefined;

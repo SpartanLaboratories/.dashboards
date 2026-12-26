@@ -118,7 +118,9 @@ function isRelative(address) {
 /**
  * The path in the board's repository that an address of its data leads to: of a file: URL, the path from its last
  * /docs/plans/ on; of a relative address, the path below docs/plans/, or below docs/plans/.live/ on a live board. A
- * path below docs/plans/.live/view/ or docs/plans/.live/ reads as below docs/plans/.
+ * path below docs/plans/.live/view/ or docs/plans/.live/ reads as below docs/plans/. A relative address never leads out
+ * of the board's own repository. The path of a file: URL is given as written, with any '.' or '..' segment it holds; no
+ * openFile and no openBoard action takes such a segment, so an action of this module never leaves the repository.
  * @param {string} address
  * @param {boolean} live  whether the board is the live one
  * @returns {string | undefined}  undefined for an address with another scheme, one that begins with '/' or '\', a
@@ -167,7 +169,8 @@ function openPath(path) {
  * @param {string} address  the address the data gives the board
  * @param {string} repo  the board's own repository
  * @param {boolean} live  whether the board that names it is the live one
- * @returns {Action | undefined}  undefined for an address that leads to no path of the repository
+ * @returns {Action | undefined}  undefined for an address repositoryPath gives no path for, and for one whose path
+ *   makes no key and is none an openFile action takes, such as one with a '..' segment or a backslash
  */
 export function boardAction(address, repo, live) {
   const path = repositoryPath(address, live);
@@ -186,7 +189,8 @@ export function boardAction(address, repo, live) {
  * The action that opens the file a relative address leads to.
  * @param {string} address
  * @param {boolean} live  whether the board that names it is the live one
- * @returns {Action | undefined}  undefined for an address that is not relative or leads to no path of the repository
+ * @returns {Action | undefined}  undefined for an address that is not relative, for one repositoryPath gives no path
+ *   for, and for one whose path no openFile action takes, such as one with a backslash
  */
 export function fileAction(address, live) {
   const path = isRelative(address) ? repositoryPath(address, live) : undefined;

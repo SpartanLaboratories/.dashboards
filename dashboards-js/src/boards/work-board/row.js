@@ -54,7 +54,8 @@ export function isNotStarted(state) {
 
 /**
  * An issue of the board's own repository, as a line names it.
- * @param {{ readonly issue: number; readonly title?: string }} issue  its Row, or an entry of a list that names it
+ * @param {{ readonly issue: number; readonly title?: string }} args  its Row, or an entry of a list that names it,
+ *   which gives issue and title
  * @returns {import("../parts.js").Issue}
  */
 export function asIssue({ issue, title }) {
@@ -63,7 +64,7 @@ export function asIssue({ issue, title }) {
 
 /**
  * A Row's issue in words: its label and its title.
- * @param {Model.Row} row
+ * @param {Model.Row} args  the Row, which gives issue and title
  * @returns {string}  such as #47 Raise the floor; the label alone for an issue with no title
  */
 export function issueWords({ issue, title }) {
@@ -138,7 +139,7 @@ export function marksOf(mark) {
 
 /**
  * What the tracker says of an issue the board has no Row for: the state its Pill shows, or a word.
- * @param {Node} node
+ * @param {Node} args  the issue's node in the tree, which gives state, stateReason and kids
  * @returns {{ readonly state: RowState } | { readonly word: string } | undefined}  undefined where nothing is recorded
  */
 export function bareState({ state, stateReason, kids }) {
@@ -208,7 +209,8 @@ export function referenceLine(key, words, number, place) {
 /**
  * What a unit or a blocker is called where it has an issue, its Chip, else its slug or its number among the units.
  * @param {string} key
- * @param {{ readonly issue?: number; readonly repo?: string; readonly slug?: string; readonly unit?: number }} named
+ * @param {{ readonly issue?: number; readonly repo?: string; readonly slug?: string; readonly unit?: number }}
+ *   args  the unit or the blocker, which gives issue, repo, slug and unit
  * @param {Place} place
  * @returns {Types.BoardElement}
  */
@@ -235,7 +237,7 @@ function blockersOf(key, blockers, place) {
 
 /**
  * What the run of a unit at work does, in words.
- * @param {Model.Unit} unit
+ * @param {Model.Unit} args  the unit, which gives step and route
  * @returns {string}
  */
 function unitWords({ step, route }) {
@@ -360,7 +362,7 @@ function stateCell(key, row, model, place) {
 /**
  * What the Cell Now holds: what the run says of itself, and its landing.
  * @param {string} key
- * @param {Model.Row} row
+ * @param {Model.Row} args  the Row, which gives detail and landed
  * @param {Place} place
  * @returns {readonly (Types.BoardElement | undefined)[]}
  */
@@ -400,7 +402,7 @@ function reviewsCell(key, row) {
 
 /**
  * The words of a dependency's locality.
- * @param {NonNullable<ReturnType<typeof localityOf>>} locality
+ * @param {NonNullable<ReturnType<typeof localityOf>>} args  the locality, which gives key and name
  * @returns {string}
  */
 function localityWord({ key, name }) {
@@ -436,7 +438,7 @@ function dependencyState(key, dependency, repo) {
 /**
  * What the Cell Depends on holds: each issue the Row waits on, with its state and why it is so.
  * @param {string} key
- * @param {Model.Row} row
+ * @param {Model.Row} args  the Row, which gives waitsOn
  * @param {Place} place
  * @returns {readonly (Types.BoardElement | undefined)[]}
  */

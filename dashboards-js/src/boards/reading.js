@@ -86,8 +86,8 @@ export function readFlag(value, path, found) {
 }
 
 /**
- * The reader of a whole number that is not below a least one and that a JavaScript number holds exactly. A value that
- * is no number is a field-type; a number of another form is a field-form.
+ * The reader of a whole number of a least value or more that a JavaScript number holds exactly. A value that is no
+ * number is a field-type; a number of another form is a field-form.
  * @param {number} least  the least number the field takes
  * @returns {Reader<number>}
  */
@@ -215,9 +215,9 @@ export function knownFirst(known) {
 }
 
 /**
- * The reader of a map of names to whole numbers from 0: every name is kept, the known ones first, in their order, then
- * the others in the order of the names. A value that is no object is a field-type; a value of the map that is no such
- * number is a problem at it.
+ * The reader of a map of names to whole numbers from 0: the known names first, in their order, then the others in the
+ * order of the names. A name whose value is null, an empty string or white space alone is left out. A value that is no
+ * object is a field-type; a value of the map that is no such number is a problem at it.
  * @param {readonly string[]} known  the names the reader's caller knows
  * @returns {Reader<readonly (readonly [string, number])[]>}
  */
@@ -246,13 +246,12 @@ export function countsOf(known) {
 
 //region Problems
 /**
- * Gathers an entry-once for each entry of a list whose identity an entry before it has.
+ * Gathers each entry that repeats in a list, one with the identity of an earlier entry, as an entry-once.
  * @template T
  * @param {readonly T[]} entries
  * @param {(entry: T) => string | undefined} identity  an entry's identity; an entry with none is passed over
  * @param {(entry: T, index: number) => Path} identityPath  the place of an entry's identity
  * @param {Gathered[]} found
- * @returns {void}
  */
 export function checkOnce(entries, identity, identityPath, found) {
   /** @type {Set<string>} */

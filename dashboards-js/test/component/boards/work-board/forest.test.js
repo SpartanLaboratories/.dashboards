@@ -150,6 +150,7 @@ describe("src/boards/work-board/forest.js", () => {
     assert.equal(MAX_LEVELS, 32);
     assert.equal(depthFirst(forestOf(chain(32))?.roots ?? []).length, 32);
     assert.equal(forestOf(chain(33)), undefined);
+    // Far more levels than a call stack holds.
     assert.equal(forestOf(chain(100_000)), undefined);
   });
 

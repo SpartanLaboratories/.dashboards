@@ -104,7 +104,8 @@ function readMoment(value, path, found) {
 }
 
 /**
- * Reads a dependency's locality: null as null, which says that none fits.
+ * Reads a dependency's locality: null as null, which says that none fits, and any string as it is written, such as
+ * local-repository, or external-<name> as in external-example.
  * @type {Reader<string | null>}
  */
 function readLocality(value, path, found) {
@@ -198,7 +199,8 @@ function modelled(fields) {
 
 //region The document
 /**
- * The identity of an entry by a number, a string or an issue of a repository.
+ * What gives an entry its identity by its issue: the issue's number, and its repository where it is another than the
+ * board's.
  * @param {string} own  the board's own repository
  * @returns {(entry: { readonly issue?: number; readonly repo?: string }) => readonly [string, string] | undefined}
  */
@@ -217,6 +219,7 @@ function boardReader(own) {
     const repo = readRepository(value, path, found);
     return repo === own ? undefined : repo;
   };
+  // Any text says that the issue spans others; what it says is not kept.
   const readSpans = made(readText, () => true);
   const ofIssue = byIssue(own);
 
@@ -418,6 +421,7 @@ function boardReader(own) {
   const readLinks = made(
     objectOf({ repoBoard: readText, repoPage: readText, readme: readText }),
     ({ repoBoard, repoPage, readme }) => {
+      // repoPage is the older name of repoBoard, read where the data does not give the other.
       const board = repoBoard ?? repoPage;
       return Object.freeze({
         ...(board === undefined ? {} : { repoBoard: board }),

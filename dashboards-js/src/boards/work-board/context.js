@@ -19,7 +19,7 @@ import { closedWord, systemTone } from "./states.js";
  * A Card's first line: how many it lists, and how recent the tracker's data is.
  * @param {string} key  the Card's
  * @param {string} count
- * @param {WorkBoard} model
+ * @param {WorkBoard} args  the board's model, which gives asOf
  * @returns {BoardElement | undefined}
  */
 function countLine(key, count, { asOf }) {
@@ -105,7 +105,7 @@ function documentLine(key, name, action, what) {
 
 /**
  * The Card of the documents: the repository's state board, the README of its plans, and each issue board.
- * @param {WorkBoard} model
+ * @param {WorkBoard} args  the board's model, which gives rows, links, live and repo
  * @param {Place} place
  * @returns {BoardElement}
  */
@@ -159,7 +159,7 @@ export function contextPanel(model, place) {
 
 /**
  * The footer's line on the file the board is made from, and what is right where the two differ.
- * @param {WorkBoard} model
+ * @param {WorkBoard} args  the board's model, which gives live
  * @returns {readonly BoardElement[]}
  */
 export function footerLine({ live }) {
