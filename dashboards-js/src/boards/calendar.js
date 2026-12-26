@@ -1,7 +1,7 @@
 // Days and times by whole-number arithmetic, in UTC and in the calendar in use today carried back over every year, the
 // years 0000 to 9999: a day as the count of days from 1970-01-01, a moment as the count of whole seconds from its first
-// second. No time zone, no locale and no clock takes part, so a day and a moment read and are written the same
-// wherever the code runs. Every function here is pure.
+// second, a week as the ISO week a day stands in. No time zone, no locale and no clock takes part, so a day and a
+// moment read and are written the same wherever the code runs. Every function here is pure.
 
 /** The first second a stamp can write, 0000-01-01T00:00:00Z, in seconds from 1970. */
 export const MIN_SECOND = -62_167_219_200;
@@ -66,6 +66,19 @@ export function dateOfDay(days) {
 export function weekdayOfDay(days) {
   // 1970-01-01 was a Thursday; the second remainder brings a day before it to 0 or more.
   return (((days + 4) % 7) + 7) % 7;
+}
+
+/**
+ * The ISO 8601 week a day stands in: Monday to Sunday, numbered in the year its Thursday stands in.
+ * @param {number} days  the day's number
+ * @returns {Readonly<{ year: number, week: number, monday: number }>}  frozen: the year, the week, 1 to 53, and its
+ *   Monday's number
+ */
+export function weekOfDay(days) {
+  const monday = days - ((weekdayOfDay(days) + 6) % 7);
+  const thursday = monday + 3;
+  const { year } = dateOfDay(thursday);
+  return Object.freeze({ year, week: 1 + Math.floor((thursday - dayNumber(year, 1, 1)) / 7), monday });
 }
 
 /**
@@ -189,6 +202,15 @@ export function formatStamp(seconds) {
 export function formatDay(days) {
   const { year, month, day } = dateOfDay(days);
   return `${padded(year, 4)}-${padded(month, 2)}-${padded(day, 2)}`;
+}
+
+/**
+ * A week as its ISO form writes it.
+ * @param {Readonly<{ year: number, week: number }>} args  the week, which gives year and week
+ * @returns {string}  such as 2026-W53: the year in four digits, "-" before them for a year below 0, and the week in two
+ */
+export function formatWeek({ year, week }) {
+  return `${year < 0 ? "-" : ""}${padded(Math.abs(year), 4)}-W${padded(week, 2)}`;
 }
 
 /**

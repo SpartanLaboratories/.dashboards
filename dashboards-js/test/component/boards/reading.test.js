@@ -1,5 +1,5 @@
 // Holds src/boards/reading.js: what each reader takes, what it reads as left out, and what it gathers, where and in
-// which order.
+// which order; and how a document is read by the schema it names.
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import {
@@ -7,12 +7,22 @@ import {
   countFrom,
   countsOf,
   listOf,
+  numberedOf,
   objectOf,
+  onceBy,
   present,
   problemsOf,
+  readDocument,
+  readFirst,
   readFlag,
+  readMoment,
+  readName,
+  readRepository,
+  readStamp,
   readText,
+  withOneOf,
 } from "../../../src/boards/reading.js";
+import { success } from "../../../src/kinds/outcome.js";
 
 /** @typedef {import("../../../src/boards/reading.js").Gathered} Gathered */
 
@@ -28,6 +38,19 @@ function reading(reader, value) {
   const found = [];
   const read = reader(value, [], found);
   return { read, faults: found.map(({ rule, path }) => `${rule} at ${path.join(".")}`) };
+}
+
+/**
+ * The problems a reading refuses its value with, each as "rule at 'place': message".
+ * @param {import("../../../src/kinds/types.js").Outcome<unknown>} outcome
+ * @returns {readonly string[]}
+ */
+function refusals(outcome) {
+  assert.ok(!outcome.success);
+  return outcome.problems.map((problem) => {
+    assert.ok("rule" in problem);
+    return `${problem.rule} at '${problem.at}': ${problem.message}`;
+  });
 }
 
 describe("src/boards/reading.js", () => {
@@ -122,5 +145,127 @@ describe("src/boards/reading.js", () => {
       { rule: "field-type", at: "/a/c~0d", message: "m" },
     ]);
     assert.ok(Object.isFrozen(problems));
+  });
+
+  it("reads a repository, a name, a stamp and a moment", () => {
+    assert.deepEqual(reading(readRepository, "o/r"), { read: "o/r", faults: [] });
+    assert.deepEqual(reading(readName, "a"), { read: "a", faults: [] });
+    const written = "2026-10-22T01:30:00+02:00";
+    assert.deepEqual(reading(readStamp, written), { read: 1792625400, faults: [] });
+    const { read, faults } = reading(readMoment, written);
+    // 20748 is the number of 22 Oct 2026, the day the string is written with.
+    assert.deepEqual(read, { written, stamp: "2026-10-21T23:30:00Z", seconds: 1792625400, day: 20748 });
+    assert.deepEqual(faults, []);
+    assert.ok(Object.isFrozen(read));
+  });
+
+  it("refuses a repository, a name and a stamp of another form", () => {
+    assert.deepEqual(reading(readRepository, "o").faults, ["field-form at "]);
+    assert.deepEqual(reading(readName, "a b").faults, ["field-form at "]);
+    assert.deepEqual(reading(readName, "a#").faults, ["field-form at "]);
+    assert.deepEqual(reading(readStamp, "2026-10-22").faults, ["field-form at "]);
+  });
+
+  it("requires one of some fields", () => {
+    const reader = withOneOf(objectOf({ a: readText, b: readText }), ["a", "b"]);
+    /** @type {Gathered[]} */
+    const found = [];
+    reader({ c: "x" }, ["k"], found);
+    assert.deepEqual(found, [{ rule: "field-required", path: ["k"], message: 'must hold the field "a" or "b"' }]);
+    assert.deepEqual(reading(reader, { b: "x" }), { read: { b: "x" }, faults: [] });
+  });
+
+  it("takes an entry once by what onceBy reads", () => {
+    const reader = onceBy(objectOf({ a: readText }), ({ a }) => (a === undefined ? undefined : [a, "a"]));
+    assert.deepEqual(reading(reader, [{ a: "x" }, { a: "y" }, null, { a: "x" }]).faults, ["entry-once at 3.a"]);
+  });
+
+  it("reads numbered entries in the order of their numbers", () => {
+    const { read, faults } = reading(numberedOf(readText), { 10: "b", 9007199254740991: "c", 2: "a" });
+    assert.deepEqual(read, [[2, "a"], [10, "b"], [9007199254740991, "c"]]);
+    assert.deepEqual(faults, []);
+    assert.ok(Object.isFrozen(read) && read?.every(Object.isFrozen));
+  });
+
+  it("refuses a name that is no issue number", () => {
+    for (const name of ["07", "0", "x", "9007199254740993"]) {
+      /** @type {Gathered[]} */
+      const found = [];
+      assert.deepEqual(numberedOf(readText)({ [name]: 5 }, ["boards"], found), []);
+      assert.deepEqual(found, [
+        {
+          rule: "field-form",
+          path: ["boards", name],
+          message: `must be under an issue's number, a whole number of 1 or more. Received type string ("${name}")`,
+        },
+      ]);
+    }
+  });
+
+  it("leaves out an entry read as nothing, and takes no list", () => {
+    assert.deepEqual(reading(numberedOf(readText), { 7: null }), { read: [], faults: [] });
+    assert.deepEqual(reading(numberedOf(readText), { 7: 5 }), { read: [], faults: ["field-type at 7"] });
+    assert.deepEqual(reading(numberedOf(readText), []), { read: undefined, faults: ["field-type at "] });
+  });
+
+  it("reads the first document, and takes nothing else", () => {
+    /** @type {unknown[]} */
+    const seen = [];
+    /** @param {unknown} document */
+    const record = (document) => {
+      seen.push(document);
+      return success(`read ${document}`);
+    };
+    assert.deepEqual(readFirst(["a", "b"], record), { success: true, value: "read a" });
+    assert.deepEqual(seen, ["a"]);
+    for (const documents of [[], "x"]) {
+      const given = /** @type {readonly unknown[]} */ (documents);
+      const [refusal = "", ...others] = refusals(readFirst(given, record));
+      assert.ok(refusal.startsWith("data-document at '': must be a list that holds the board's data. Received "));
+      assert.deepEqual(others, []);
+    }
+    assert.deepEqual(seen, ["a"]);
+  });
+
+  it("names one schema as before and two in turn", () => {
+    /** @param {unknown} document @param {readonly string[]} schemas */
+    const refused = (document, schemas) =>
+      refusals(readDocument(document, schemas, () => readText))[0]?.split(" Received")[0];
+    assert.equal(refused(5, ["a/1"]), "data-document at '': must be an object that names its schema, a/1.");
+    assert.equal(
+      refused(5, ["a/1", "a/2"]),
+      "data-document at '': must be an object that names its schema, a/1 or a/2.",
+    );
+    assert.equal(refused({ schema: "x/1" }, ["a/1"]), "data-document at '/schema': must be \"a/1\".");
+    assert.equal(refused({ schema: "x/1" }, ["a/1", "a/2"]), "data-document at '/schema': must be \"a/1\" or \"a/2\".");
+  });
+
+  it("refuses an object with no schema given", () => {
+    for (const document of [{}, { schema: "  " }]) {
+      const [refusal = ""] = refusals(readDocument(document, ["a/1"], () => readText));
+      assert.ok(refusal.startsWith("data-document at '': "));
+    }
+  });
+
+  it("gathers what a reader found in the document's order", () => {
+    const document = { schema: "a/1", first: 1, second: 2 };
+    const outcome = readDocument(document, ["a/1"], () => (_, path, found) => {
+      found.push({ rule: "field-type", path: [...path, "second"], message: "m" });
+      found.push({ rule: "field-form", path: [...path, "first"], message: "m" });
+      return "read";
+    });
+    assert.deepEqual(refusals(outcome), ["field-form at '/first': m", "field-type at '/second': m"]);
+  });
+
+  it("says where an entry stands once", () => {
+    /** @param {string} [where] */
+    const said = (where) => {
+      /** @type {Gathered[]} */
+      const found = [];
+      checkOnce(["a", "a"], (entry) => entry, (_, index) => [index], found, ...(where === undefined ? [] : [where]));
+      return found.map(({ message }) => message);
+    };
+    assert.deepEqual(said("on the board"), ['must stand once on the board. type string ("a") stands before it']);
+    assert.deepEqual(said(), ['must stand once in its list. type string ("a") stands before it']);
   });
 });

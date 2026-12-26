@@ -1,0 +1,4753 @@
+{
+  "schema": "board-elements/1",
+  "kind": "org-work-board",
+  "title": "example-owner · org work board",
+  "header": [
+    {
+      "kind": "Text",
+      "key": "header/function",
+      "text": "Every planning and development run across the repositories of example-owner and of example-games: where each is, what it depends on, what it blocks or enables."
+    },
+    {
+      "kind": "Group",
+      "key": "header/facts",
+      "place": {
+        "kind": "wrap"
+      },
+      "children": [
+        {
+          "kind": "Group",
+          "key": "header/facts/generated",
+          "place": {
+            "kind": "wrap"
+          },
+          "children": [
+            {
+              "kind": "Label",
+              "key": "header/facts/generated/label",
+              "text": "generated"
+            },
+            {
+              "kind": "Text",
+              "key": "header/facts/generated/at",
+              "time": "2026-11-08T12:00:00Z"
+            }
+          ]
+        },
+        {
+          "kind": "Group",
+          "key": "header/facts/repositories",
+          "place": {
+            "kind": "wrap"
+          },
+          "children": [
+            {
+              "kind": "Label",
+              "key": "header/facts/repositories/label",
+              "text": "repositories"
+            },
+            {
+              "kind": "Text",
+              "key": "header/facts/repositories/count",
+              "text": "3 · 1 with work-board data, 2 with none"
+            }
+          ]
+        },
+        {
+          "kind": "Group",
+          "key": "header/facts/organizations",
+          "place": {
+            "kind": "wrap"
+          },
+          "children": [
+            {
+              "kind": "Label",
+              "key": "header/facts/organizations/label",
+              "text": "organizations"
+            },
+            {
+              "kind": "Text",
+              "key": "header/facts/organizations/names",
+              "text": "example-owner · example-games (sub-organization)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "Group",
+      "key": "header/tiles",
+      "place": {
+        "kind": "wrap"
+      },
+      "children": [
+        {
+          "kind": "Tile",
+          "key": "tile/runs",
+          "text": "Runs",
+          "figure": "3",
+          "children": [
+            {
+              "kind": "Text",
+              "key": "tile/runs/note",
+              "text": "0 tracking issues in 1 repository",
+              "role": "caption"
+            },
+            {
+              "kind": "ShareBar",
+              "key": "tile/runs/bar",
+              "parts": [
+                {
+                  "key": "tile/runs/bar/landed",
+                  "value": 1,
+                  "text": "✓ landed",
+                  "tone": "good"
+                },
+                {
+                  "key": "tile/runs/bar/building",
+                  "value": 1,
+                  "text": "● building",
+                  "tone": "accent"
+                },
+                {
+                  "key": "tile/runs/bar/halted",
+                  "value": 1,
+                  "text": "⏸ waiting on you",
+                  "tone": "warning"
+                }
+              ]
+            },
+            {
+              "kind": "Legend",
+              "key": "tile/runs/legend",
+              "children": [
+                {
+                  "kind": "Group",
+                  "key": "tile/runs/legend/landed",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Box",
+                      "key": "tile/runs/legend/landed/sample",
+                      "tone": "good"
+                    },
+                    {
+                      "kind": "Text",
+                      "key": "tile/runs/legend/landed/words",
+                      "text": "✓ landed",
+                      "role": "label"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Group",
+                  "key": "tile/runs/legend/building",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Box",
+                      "key": "tile/runs/legend/building/sample",
+                      "tone": "accent"
+                    },
+                    {
+                      "kind": "Text",
+                      "key": "tile/runs/legend/building/words",
+                      "text": "● building",
+                      "role": "label"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Group",
+                  "key": "tile/runs/legend/halted",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Box",
+                      "key": "tile/runs/legend/halted/sample",
+                      "tone": "warning"
+                    },
+                    {
+                      "kind": "Text",
+                      "key": "tile/runs/legend/halted/words",
+                      "text": "⏸ waiting on you",
+                      "role": "label"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "Tile",
+          "key": "tile/active",
+          "text": "Active now",
+          "figure": "1",
+          "children": [
+            {
+              "kind": "Text",
+              "key": "tile/active/note",
+              "text": "in a FullPulse below",
+              "role": "caption"
+            }
+          ]
+        },
+        {
+          "kind": "Tile",
+          "key": "tile/waiting",
+          "text": "Waiting on you",
+          "figure": "1",
+          "children": [
+            {
+              "kind": "Text",
+              "key": "tile/waiting/note",
+              "text": "halted runs",
+              "role": "caption"
+            }
+          ]
+        },
+        {
+          "kind": "Tile",
+          "key": "tile/landed",
+          "text": "Landed",
+          "figure": "1",
+          "children": [
+            {
+              "kind": "Text",
+              "key": "tile/landed/note",
+              "text": "merged",
+              "role": "caption"
+            },
+            {
+              "kind": "ShareBar",
+              "key": "tile/landed/bar",
+              "parts": [
+                {
+                  "key": "tile/landed/bar/landed",
+                  "value": 1,
+                  "text": "✓ landed",
+                  "tone": "good"
+                }
+              ]
+            },
+            {
+              "kind": "Legend",
+              "key": "tile/landed/legend",
+              "children": [
+                {
+                  "kind": "Group",
+                  "key": "tile/landed/legend/landed",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Box",
+                      "key": "tile/landed/legend/landed/sample",
+                      "tone": "good"
+                    },
+                    {
+                      "kind": "Text",
+                      "key": "tile/landed/legend/landed/words",
+                      "text": "✓ landed",
+                      "role": "label"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "Tile",
+          "key": "tile/next",
+          "text": "Up next",
+          "figure": "0",
+          "children": [
+            {
+              "kind": "Text",
+              "key": "tile/next/note",
+              "text": "no unit named next",
+              "role": "caption"
+            }
+          ]
+        },
+        {
+          "kind": "Tile",
+          "key": "tile/not-started",
+          "text": "Not started",
+          "figure": "0",
+          "children": [
+            {
+              "kind": "Text",
+              "key": "tile/not-started/note",
+              "text": "none",
+              "role": "caption"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "tabs": [
+    {
+      "kind": "Tab",
+      "key": "tab/repositories",
+      "text": "Repositories",
+      "children": [
+        {
+          "kind": "Text",
+          "key": "repositories/heading",
+          "text": "Every run in every repository, each repository's issues as a tree of its sub-issue chain, then the rest by age",
+          "role": "heading"
+        },
+        {
+          "kind": "Text",
+          "key": "repositories/lede",
+          "text": "Each repository's work-board data at the time stamped above; a run's live state is on its own board."
+        },
+        {
+          "kind": "Text",
+          "key": "repositories/count",
+          "text": "example-owner · 2 repositories",
+          "role": "caption"
+        },
+        {
+          "kind": "Panel",
+          "key": "repository/example-owner/example-repo",
+          "text": "example-repo",
+          "children": [
+            {
+              "kind": "Group",
+              "key": "repository/example-owner/example-repo/head",
+              "place": {
+                "kind": "wrap"
+              },
+              "children": [
+                {
+                  "kind": "Text",
+                  "key": "repository/example-owner/example-repo/head/name",
+                  "action": {
+                    "kind": "openLink",
+                    "href": "https://github.com/example-owner/example-repo"
+                  },
+                  "text": "example-owner/example-repo"
+                },
+                {
+                  "kind": "Group",
+                  "key": "repository/example-owner/example-repo/head/branch",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Label",
+                      "key": "repository/example-owner/example-repo/head/branch/label",
+                      "text": "default branch"
+                    },
+                    {
+                      "kind": "CodeLabel",
+                      "key": "repository/example-owner/example-repo/head/branch/name",
+                      "text": "main @ 0a1b2c3"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "Group",
+              "key": "repository/example-owner/example-repo/source",
+              "place": {
+                "kind": "wrap"
+              },
+              "children": [
+                {
+                  "kind": "Text",
+                  "key": "repository/example-owner/example-repo/source/words",
+                  "text": "read from its live view"
+                },
+                {
+                  "kind": "CodeLabel",
+                  "key": "repository/example-owner/example-repo/source/file",
+                  "text": "docs/plans/.live/board.json"
+                },
+                {
+                  "kind": "Group",
+                  "key": "repository/example-owner/example-repo/source/generated",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Label",
+                      "key": "repository/example-owner/example-repo/source/generated/label",
+                      "text": "generated"
+                    },
+                    {
+                      "kind": "Text",
+                      "key": "repository/example-owner/example-repo/source/generated/at",
+                      "time": "2026-11-08T11:58:00Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Group",
+                  "key": "repository/example-owner/example-repo/source/tracker",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Label",
+                      "key": "repository/example-owner/example-repo/source/tracker/label",
+                      "text": "tracker as of"
+                    },
+                    {
+                      "kind": "Text",
+                      "key": "repository/example-owner/example-repo/source/tracker/at",
+                      "text": "2026-11-08"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "Group",
+              "key": "repository/example-owner/example-repo/links",
+              "place": {
+                "kind": "wrap"
+              },
+              "children": [
+                {
+                  "kind": "Text",
+                  "key": "repository/example-owner/example-repo/links/work-board",
+                  "action": {
+                    "kind": "openBoard",
+                    "board": "example-owner/example-repo/docs/plans/board.json"
+                  },
+                  "text": "repository work board"
+                },
+                {
+                  "kind": "Text",
+                  "key": "repository/example-owner/example-repo/links/state-board",
+                  "action": {
+                    "kind": "openLink",
+                    "href": "https://github.com/example-owner/example-repo/blob/main/docs/dashboards/index.html"
+                  },
+                  "text": "repository state board"
+                }
+              ]
+            },
+            {
+              "kind": "Group",
+              "key": "repository/example-owner/example-repo/figures",
+              "place": {
+                "kind": "wrap"
+              },
+              "children": [
+                {
+                  "kind": "Chip",
+                  "key": "repository/example-owner/example-repo/figures/runs",
+                  "text": "3 runs"
+                },
+                {
+                  "kind": "Chip",
+                  "key": "repository/example-owner/example-repo/figures/landed",
+                  "tone": "good",
+                  "text": "1 landed"
+                },
+                {
+                  "kind": "Chip",
+                  "key": "repository/example-owner/example-repo/figures/active",
+                  "text": "1 active now"
+                },
+                {
+                  "kind": "Chip",
+                  "key": "repository/example-owner/example-repo/figures/waiting",
+                  "tone": "warning",
+                  "text": "1 waiting on you"
+                },
+                {
+                  "kind": "Chip",
+                  "key": "repository/example-owner/example-repo/figures/unlinked",
+                  "text": "1 board not on GitHub yet"
+                }
+              ]
+            },
+            {
+              "kind": "Group",
+              "key": "repository/example-owner/example-repo/flow",
+              "children": [
+                {
+                  "kind": "Text",
+                  "key": "repository/example-owner/example-repo/flow/lede",
+                  "text": "Issues on this repository's work board, filed and landed: opened 3, landed 1, open 2; every Panel shares the dates."
+                },
+                {
+                  "kind": "Group",
+                  "key": "repository/example-owner/example-repo/flow/drawing",
+                  "place": {
+                    "kind": "canvas",
+                    "width": 640,
+                    "height": 118
+                  },
+                  "children": [
+                    {
+                      "kind": "Line",
+                      "key": "repository/example-owner/example-repo/flow/grid/0",
+                      "at": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "points": [
+                        {
+                          "x": 32,
+                          "y": 98
+                        },
+                        {
+                          "x": 570,
+                          "y": 98
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Line",
+                      "key": "repository/example-owner/example-repo/flow/grid/1",
+                      "at": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "points": [
+                        {
+                          "x": 32,
+                          "y": 68
+                        },
+                        {
+                          "x": 570,
+                          "y": 68
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Line",
+                      "key": "repository/example-owner/example-repo/flow/grid/2",
+                      "at": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "points": [
+                        {
+                          "x": 32,
+                          "y": 39
+                        },
+                        {
+                          "x": 570,
+                          "y": 39
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Line",
+                      "key": "repository/example-owner/example-repo/flow/grid/3",
+                      "at": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "points": [
+                        {
+                          "x": 32,
+                          "y": 10
+                        },
+                        {
+                          "x": 570,
+                          "y": 10
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Text",
+                      "key": "repository/example-owner/example-repo/flow/grid/0/count",
+                      "at": {
+                        "x": 0,
+                        "y": 90
+                      },
+                      "text": "0",
+                      "role": "caption"
+                    },
+                    {
+                      "kind": "Text",
+                      "key": "repository/example-owner/example-repo/flow/grid/1/count",
+                      "at": {
+                        "x": 0,
+                        "y": 60
+                      },
+                      "text": "1",
+                      "role": "caption"
+                    },
+                    {
+                      "kind": "Text",
+                      "key": "repository/example-owner/example-repo/flow/grid/2/count",
+                      "at": {
+                        "x": 0,
+                        "y": 31
+                      },
+                      "text": "2",
+                      "role": "caption"
+                    },
+                    {
+                      "kind": "Text",
+                      "key": "repository/example-owner/example-repo/flow/grid/3/count",
+                      "at": {
+                        "x": 0,
+                        "y": 2
+                      },
+                      "text": "3",
+                      "role": "caption"
+                    },
+                    {
+                      "kind": "Line",
+                      "key": "repository/example-owner/example-repo/flow/axis/2026-10-05",
+                      "at": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "points": [
+                        {
+                          "x": 94,
+                          "y": 98
+                        },
+                        {
+                          "x": 94,
+                          "y": 102
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Line",
+                      "key": "repository/example-owner/example-repo/flow/axis/2026-10-12",
+                      "at": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "points": [
+                        {
+                          "x": 190,
+                          "y": 98
+                        },
+                        {
+                          "x": 190,
+                          "y": 102
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Line",
+                      "key": "repository/example-owner/example-repo/flow/axis/2026-10-19",
+                      "at": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "points": [
+                        {
+                          "x": 287,
+                          "y": 98
+                        },
+                        {
+                          "x": 287,
+                          "y": 102
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Line",
+                      "key": "repository/example-owner/example-repo/flow/axis/2026-10-26",
+                      "at": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "points": [
+                        {
+                          "x": 383,
+                          "y": 98
+                        },
+                        {
+                          "x": 383,
+                          "y": 102
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Line",
+                      "key": "repository/example-owner/example-repo/flow/axis/2026-11-02",
+                      "at": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "points": [
+                        {
+                          "x": 480,
+                          "y": 98
+                        },
+                        {
+                          "x": 480,
+                          "y": 102
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Text",
+                      "key": "repository/example-owner/example-repo/flow/axis/2026-10-05/name",
+                      "at": {
+                        "x": 74,
+                        "y": 104
+                      },
+                      "text": "5 Oct",
+                      "role": "caption"
+                    },
+                    {
+                      "kind": "Text",
+                      "key": "repository/example-owner/example-repo/flow/axis/2026-10-12/name",
+                      "at": {
+                        "x": 170,
+                        "y": 104
+                      },
+                      "text": "12 Oct",
+                      "role": "caption"
+                    },
+                    {
+                      "kind": "Text",
+                      "key": "repository/example-owner/example-repo/flow/axis/2026-10-19/name",
+                      "at": {
+                        "x": 267,
+                        "y": 104
+                      },
+                      "text": "19 Oct",
+                      "role": "caption"
+                    },
+                    {
+                      "kind": "Text",
+                      "key": "repository/example-owner/example-repo/flow/axis/2026-10-26/name",
+                      "at": {
+                        "x": 363,
+                        "y": 104
+                      },
+                      "text": "26 Oct",
+                      "role": "caption"
+                    },
+                    {
+                      "kind": "Text",
+                      "key": "repository/example-owner/example-repo/flow/axis/2026-11-02/name",
+                      "at": {
+                        "x": 460,
+                        "y": 104
+                      },
+                      "text": "2 Nov",
+                      "role": "caption"
+                    },
+                    {
+                      "kind": "Box",
+                      "key": "repository/example-owner/example-repo/flow/band/2026-10-01",
+                      "at": {
+                        "x": 38,
+                        "y": 68
+                      },
+                      "size": {
+                        "width": 125,
+                        "height": 30
+                      }
+                    },
+                    {
+                      "kind": "Box",
+                      "key": "repository/example-owner/example-repo/flow/band/2026-10-10",
+                      "at": {
+                        "x": 163,
+                        "y": 39
+                      },
+                      "size": {
+                        "width": 27,
+                        "height": 59
+                      }
+                    },
+                    {
+                      "kind": "Box",
+                      "key": "repository/example-owner/example-repo/flow/band/2026-10-12",
+                      "at": {
+                        "x": 190,
+                        "y": 10
+                      },
+                      "size": {
+                        "width": 111,
+                        "height": 88
+                      }
+                    },
+                    {
+                      "kind": "Box",
+                      "key": "repository/example-owner/example-repo/flow/band/2026-10-20",
+                      "at": {
+                        "x": 301,
+                        "y": 10
+                      },
+                      "size": {
+                        "width": 269,
+                        "height": 58
+                      }
+                    },
+                    {
+                      "kind": "Line",
+                      "key": "repository/example-owner/example-repo/flow/filed",
+                      "tone": "strong-neutral",
+                      "at": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "points": [
+                        {
+                          "x": 32,
+                          "y": 98
+                        },
+                        {
+                          "x": 38,
+                          "y": 98
+                        },
+                        {
+                          "x": 38,
+                          "y": 68
+                        },
+                        {
+                          "x": 163,
+                          "y": 68
+                        },
+                        {
+                          "x": 163,
+                          "y": 39
+                        },
+                        {
+                          "x": 190,
+                          "y": 39
+                        },
+                        {
+                          "x": 190,
+                          "y": 10
+                        },
+                        {
+                          "x": 570,
+                          "y": 10
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Line",
+                      "key": "repository/example-owner/example-repo/flow/landed",
+                      "tone": "plain",
+                      "at": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "points": [
+                        {
+                          "x": 32,
+                          "y": 98
+                        },
+                        {
+                          "x": 301,
+                          "y": 98
+                        },
+                        {
+                          "x": 301,
+                          "y": 68
+                        },
+                        {
+                          "x": 570,
+                          "y": 68
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Text",
+                      "key": "repository/example-owner/example-repo/flow/end/filed",
+                      "at": {
+                        "x": 576,
+                        "y": 2
+                      },
+                      "text": "opened 3",
+                      "role": "label"
+                    },
+                    {
+                      "kind": "Text",
+                      "key": "repository/example-owner/example-repo/flow/end/landed",
+                      "at": {
+                        "x": 576,
+                        "y": 60
+                      },
+                      "text": "landed 1",
+                      "role": "label"
+                    },
+                    {
+                      "kind": "Box",
+                      "key": "repository/example-owner/example-repo/flow/point/2026-10-01/filed",
+                      "tone": "strong-neutral",
+                      "subject": "day:example-owner/example-repo:2026-10-01",
+                      "at": {
+                        "x": 34,
+                        "y": 64
+                      },
+                      "size": {
+                        "width": 8,
+                        "height": 8
+                      },
+                      "action": {
+                        "kind": "select",
+                        "keys": [
+                          "day:example-owner/example-repo:2026-10-01",
+                          "example-owner/example-repo#7"
+                        ]
+                      },
+                      "corners": "round"
+                    },
+                    {
+                      "kind": "Box",
+                      "key": "repository/example-owner/example-repo/flow/point/2026-10-10/filed",
+                      "tone": "strong-neutral",
+                      "subject": "day:example-owner/example-repo:2026-10-10",
+                      "at": {
+                        "x": 159,
+                        "y": 35
+                      },
+                      "size": {
+                        "width": 8,
+                        "height": 8
+                      },
+                      "action": {
+                        "kind": "select",
+                        "keys": [
+                          "day:example-owner/example-repo:2026-10-10",
+                          "example-owner/example-repo#8"
+                        ]
+                      },
+                      "corners": "round"
+                    },
+                    {
+                      "kind": "Box",
+                      "key": "repository/example-owner/example-repo/flow/point/2026-10-12/filed",
+                      "tone": "strong-neutral",
+                      "subject": "day:example-owner/example-repo:2026-10-12",
+                      "at": {
+                        "x": 186,
+                        "y": 6
+                      },
+                      "size": {
+                        "width": 8,
+                        "height": 8
+                      },
+                      "action": {
+                        "kind": "select",
+                        "keys": [
+                          "day:example-owner/example-repo:2026-10-12",
+                          "example-owner/example-repo#9"
+                        ]
+                      },
+                      "corners": "round"
+                    },
+                    {
+                      "kind": "Box",
+                      "key": "repository/example-owner/example-repo/flow/point/2026-10-20/landed",
+                      "tone": "plain",
+                      "subject": "day:example-owner/example-repo:2026-10-20",
+                      "at": {
+                        "x": 297,
+                        "y": 64
+                      },
+                      "size": {
+                        "width": 8,
+                        "height": 8
+                      },
+                      "action": {
+                        "kind": "select",
+                        "keys": [
+                          "day:example-owner/example-repo:2026-10-20",
+                          "example-owner/example-repo#7"
+                        ]
+                      },
+                      "corners": "round"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Legend",
+                  "key": "repository/example-owner/example-repo/flow/legend",
+                  "children": [
+                    {
+                      "kind": "Group",
+                      "key": "repository/example-owner/example-repo/flow/legend/opened",
+                      "place": {
+                        "kind": "wrap"
+                      },
+                      "children": [
+                        {
+                          "kind": "Line",
+                          "key": "repository/example-owner/example-repo/flow/legend/opened/sample",
+                          "tone": "strong-neutral"
+                        },
+                        {
+                          "kind": "Text",
+                          "key": "repository/example-owner/example-repo/flow/legend/opened/words",
+                          "text": "opened: the issues on this board, by the day each was filed",
+                          "role": "label"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Group",
+                      "key": "repository/example-owner/example-repo/flow/legend/landed",
+                      "place": {
+                        "kind": "wrap"
+                      },
+                      "children": [
+                        {
+                          "kind": "Line",
+                          "key": "repository/example-owner/example-repo/flow/legend/landed/sample",
+                          "tone": "plain"
+                        },
+                        {
+                          "kind": "Text",
+                          "key": "repository/example-owner/example-repo/flow/legend/landed/words",
+                          "text": "landed: by the day each landed",
+                          "role": "label"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Group",
+                      "key": "repository/example-owner/example-repo/flow/legend/band",
+                      "place": {
+                        "kind": "wrap"
+                      },
+                      "children": [
+                        {
+                          "kind": "Box",
+                          "key": "repository/example-owner/example-repo/flow/legend/band/sample"
+                        },
+                        {
+                          "kind": "Text",
+                          "key": "repository/example-owner/example-repo/flow/legend/band/words",
+                          "text": "the band between the lines: issues on this board still open",
+                          "role": "label"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Group",
+                      "key": "repository/example-owner/example-repo/flow/legend/point",
+                      "place": {
+                        "kind": "wrap"
+                      },
+                      "children": [
+                        {
+                          "kind": "Box",
+                          "key": "repository/example-owner/example-repo/flow/legend/point/sample",
+                          "tone": "strong-neutral",
+                          "corners": "round"
+                        },
+                        {
+                          "kind": "Text",
+                          "key": "repository/example-owner/example-repo/flow/legend/point/words",
+                          "text": "a point: a day something was filed or landed; select it for that day's issues",
+                          "role": "label"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "Text",
+                  "key": "repository/example-owner/example-repo/flow/until",
+                  "text": "no projection: the lines stop at the board's date, 8 Nov 2026",
+                  "role": "caption"
+                },
+                {
+                  "kind": "Disclosure",
+                  "key": "repository/example-owner/example-repo/flow/days",
+                  "text": "Every point as a list (4 days)",
+                  "children": [
+                    {
+                      "kind": "Row",
+                      "key": "repository/example-owner/example-repo/flow/days/2026-10-01",
+                      "subject": "day:example-owner/example-repo:2026-10-01",
+                      "action": {
+                        "kind": "select",
+                        "keys": [
+                          "day:example-owner/example-repo:2026-10-01",
+                          "example-owner/example-repo#7"
+                        ]
+                      },
+                      "text": "1 Oct 2026",
+                      "children": [
+                        {
+                          "kind": "Cell",
+                          "key": "repository/example-owner/example-repo/flow/days/2026-10-01/filed",
+                          "text": "Filed",
+                          "children": [
+                            {
+                              "kind": "Chip",
+                              "key": "repository/example-owner/example-repo/flow/days/2026-10-01/filed/#7",
+                              "action": {
+                                "kind": "openBoard",
+                                "board": "example-owner/example-repo/docs/plans/7-empty-header/plan.json"
+                              },
+                              "text": "#7"
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "Cell",
+                          "key": "repository/example-owner/example-repo/flow/days/2026-10-01/open",
+                          "text": "Open",
+                          "children": [
+                            {
+                              "kind": "Text",
+                              "key": "repository/example-owner/example-repo/flow/days/2026-10-01/open/count",
+                              "text": "1"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Row",
+                      "key": "repository/example-owner/example-repo/flow/days/2026-10-10",
+                      "subject": "day:example-owner/example-repo:2026-10-10",
+                      "action": {
+                        "kind": "select",
+                        "keys": [
+                          "day:example-owner/example-repo:2026-10-10",
+                          "example-owner/example-repo#8"
+                        ]
+                      },
+                      "text": "10 Oct 2026",
+                      "children": [
+                        {
+                          "kind": "Cell",
+                          "key": "repository/example-owner/example-repo/flow/days/2026-10-10/filed",
+                          "text": "Filed",
+                          "children": [
+                            {
+                              "kind": "Chip",
+                              "key": "repository/example-owner/example-repo/flow/days/2026-10-10/filed/#8",
+                              "action": {
+                                "kind": "openBoard",
+                                "board": "example-owner/example-repo/docs/plans/8-kept-answers/plan.json"
+                              },
+                              "text": "#8"
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "Cell",
+                          "key": "repository/example-owner/example-repo/flow/days/2026-10-10/open",
+                          "text": "Open",
+                          "children": [
+                            {
+                              "kind": "Text",
+                              "key": "repository/example-owner/example-repo/flow/days/2026-10-10/open/count",
+                              "text": "2"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Row",
+                      "key": "repository/example-owner/example-repo/flow/days/2026-10-12",
+                      "subject": "day:example-owner/example-repo:2026-10-12",
+                      "action": {
+                        "kind": "select",
+                        "keys": [
+                          "day:example-owner/example-repo:2026-10-12",
+                          "example-owner/example-repo#9"
+                        ]
+                      },
+                      "text": "12 Oct 2026",
+                      "children": [
+                        {
+                          "kind": "Cell",
+                          "key": "repository/example-owner/example-repo/flow/days/2026-10-12/filed",
+                          "text": "Filed",
+                          "children": [
+                            {
+                              "kind": "Chip",
+                              "key": "repository/example-owner/example-repo/flow/days/2026-10-12/filed/#9",
+                              "action": {
+                                "kind": "openBoard",
+                                "board": "example-owner/example-repo/docs/plans/9-long-answers/plan.json"
+                              },
+                              "text": "#9"
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "Cell",
+                          "key": "repository/example-owner/example-repo/flow/days/2026-10-12/open",
+                          "text": "Open",
+                          "children": [
+                            {
+                              "kind": "Text",
+                              "key": "repository/example-owner/example-repo/flow/days/2026-10-12/open/count",
+                              "text": "3"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Row",
+                      "key": "repository/example-owner/example-repo/flow/days/2026-10-20",
+                      "subject": "day:example-owner/example-repo:2026-10-20",
+                      "action": {
+                        "kind": "select",
+                        "keys": [
+                          "day:example-owner/example-repo:2026-10-20",
+                          "example-owner/example-repo#7"
+                        ]
+                      },
+                      "text": "20 Oct 2026",
+                      "children": [
+                        {
+                          "kind": "Cell",
+                          "key": "repository/example-owner/example-repo/flow/days/2026-10-20/landed",
+                          "text": "Landed",
+                          "children": [
+                            {
+                              "kind": "Chip",
+                              "key": "repository/example-owner/example-repo/flow/days/2026-10-20/landed/#7",
+                              "action": {
+                                "kind": "openBoard",
+                                "board": "example-owner/example-repo/docs/plans/7-empty-header/plan.json"
+                              },
+                              "text": "#7"
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "Cell",
+                          "key": "repository/example-owner/example-repo/flow/days/2026-10-20/open",
+                          "text": "Open",
+                          "children": [
+                            {
+                              "kind": "Text",
+                              "key": "repository/example-owner/example-repo/flow/days/2026-10-20/open/count",
+                              "text": "2"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "Disclosure",
+              "key": "repository/example-owner/example-repo/runs",
+              "text": "example-repo, 3 runs",
+              "open": true,
+              "children": [
+                {
+                  "kind": "Group",
+                  "key": "repository/example-owner/example-repo/runs/tree",
+                  "children": [
+                    {
+                      "kind": "Text",
+                      "key": "repository/example-owner/example-repo/runs/group/all",
+                      "text": "Runs",
+                      "role": "heading"
+                    },
+                    {
+                      "kind": "Row",
+                      "key": "repository/example-owner/example-repo/runs/#7",
+                      "tone": "system-1",
+                      "subject": "example-owner/example-repo#7",
+                      "action": {
+                        "kind": "openBoard",
+                        "board": "example-owner/example-repo/docs/plans/7-empty-header/plan.json"
+                      },
+                      "text": "Header: an empty one is refused",
+                      "children": [
+                        {
+                          "kind": "Cell",
+                          "key": "repository/example-owner/example-repo/runs/#7/issue",
+                          "text": "Issue",
+                          "children": [
+                            {
+                              "kind": "Group",
+                              "key": "repository/example-owner/example-repo/runs/#7/issue/line",
+                              "place": {
+                                "kind": "wrap"
+                              },
+                              "children": [
+                                {
+                                  "kind": "Chip",
+                                  "key": "repository/example-owner/example-repo/runs/#7/issue/number",
+                                  "action": {
+                                    "kind": "openLink",
+                                    "href": "https://github.com/example-owner/example-repo/issues/7"
+                                  },
+                                  "text": "#7"
+                                },
+                                {
+                                  "kind": "Label",
+                                  "key": "repository/example-owner/example-repo/runs/#7/issue/system",
+                                  "tone": "system-1",
+                                  "text": "example-core"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "Cell",
+                          "key": "repository/example-owner/example-repo/runs/#7/state",
+                          "text": "State",
+                          "children": [
+                            {
+                              "kind": "Pill",
+                              "key": "repository/example-owner/example-repo/runs/#7/state/pill",
+                              "tone": "good",
+                              "text": "landed",
+                              "glyph": "✓"
+                            },
+                            {
+                              "kind": "Text",
+                              "key": "repository/example-owner/example-repo/runs/#7/state/step",
+                              "text": "step Landed",
+                              "role": "caption"
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "Cell",
+                          "key": "repository/example-owner/example-repo/runs/#7/now",
+                          "text": "Now",
+                          "children": [
+                            {
+                              "kind": "Group",
+                              "key": "repository/example-owner/example-repo/runs/#7/now/detail",
+                              "place": {
+                                "kind": "wrap"
+                              },
+                              "children": [
+                                {
+                                  "kind": "Text",
+                                  "key": "repository/example-owner/example-repo/runs/#7/now/detail/1",
+                                  "text": "Merged through"
+                                },
+                                {
+                                  "kind": "Chip",
+                                  "key": "repository/example-owner/example-repo/runs/#7/now/detail/2",
+                                  "action": {
+                                    "kind": "openLink",
+                                    "href": "https://github.com/example-owner/example-repo/pull/11"
+                                  },
+                                  "text": "PR #11"
+                                },
+                                {
+                                  "kind": "Text",
+                                  "key": "repository/example-owner/example-repo/runs/#7/now/detail/3",
+                                  "text": "."
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "Group",
+                              "key": "repository/example-owner/example-repo/runs/#7/now/landed",
+                              "place": {
+                                "kind": "wrap"
+                              },
+                              "children": [
+                                {
+                                  "kind": "Text",
+                                  "key": "repository/example-owner/example-repo/runs/#7/now/landed/pull-request",
+                                  "text": "PR #11",
+                                  "role": "caption"
+                                },
+                                {
+                                  "kind": "Text",
+                                  "key": "repository/example-owner/example-repo/runs/#7/now/landed/version",
+                                  "text": "1.2.0",
+                                  "role": "caption"
+                                },
+                                {
+                                  "kind": "Text",
+                                  "key": "repository/example-owner/example-repo/runs/#7/now/landed/date",
+                                  "text": "2026-10-20",
+                                  "role": "caption"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "Cell",
+                          "key": "repository/example-owner/example-repo/runs/#7/reviews",
+                          "text": "Quality Reviews",
+                          "children": [
+                            {
+                              "kind": "Group",
+                              "key": "repository/example-owner/example-repo/runs/#7/reviews/1",
+                              "place": {
+                                "kind": "wrap"
+                              },
+                              "children": [
+                                {
+                                  "kind": "Pill",
+                                  "key": "repository/example-owner/example-repo/runs/#7/reviews/1/verdict",
+                                  "tone": "good",
+                                  "text": "Quality Review 1 · approved",
+                                  "glyph": "✓"
+                                },
+                                {
+                                  "kind": "Text",
+                                  "key": "repository/example-owner/example-repo/runs/#7/reviews/1/findings",
+                                  "text": "findings not recorded",
+                                  "role": "caption"
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "Text",
+                              "key": "repository/example-owner/example-repo/runs/#7/reviews/most",
+                              "text": "of at most 3",
+                              "role": "caption"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Row",
+                      "key": "repository/example-owner/example-repo/runs/#8",
+                      "tone": "system-2",
+                      "subject": "example-owner/example-repo#8",
+                      "action": {
+                        "kind": "openBoard",
+                        "board": "example-owner/example-repo/docs/plans/8-kept-answers/plan.json"
+                      },
+                      "text": "Answers kept for a while",
+                      "children": [
+                        {
+                          "kind": "Cell",
+                          "key": "repository/example-owner/example-repo/runs/#8/issue",
+                          "text": "Issue",
+                          "children": [
+                            {
+                              "kind": "Group",
+                              "key": "repository/example-owner/example-repo/runs/#8/issue/line",
+                              "place": {
+                                "kind": "wrap"
+                              },
+                              "children": [
+                                {
+                                  "kind": "Chip",
+                                  "key": "repository/example-owner/example-repo/runs/#8/issue/number",
+                                  "action": {
+                                    "kind": "openLink",
+                                    "href": "https://github.com/example-owner/example-repo/issues/8"
+                                  },
+                                  "text": "#8"
+                                },
+                                {
+                                  "kind": "Label",
+                                  "key": "repository/example-owner/example-repo/runs/#8/issue/system",
+                                  "tone": "system-2",
+                                  "text": "example-cli"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "Cell",
+                          "key": "repository/example-owner/example-repo/runs/#8/state",
+                          "text": "State",
+                          "children": [
+                            {
+                              "kind": "Pill",
+                              "key": "repository/example-owner/example-repo/runs/#8/state/pill",
+                              "marks": [
+                                {
+                                  "kind": "FullPulse",
+                                  "tone": "accent"
+                                }
+                              ],
+                              "text": "building",
+                              "glyph": "●"
+                            },
+                            {
+                              "kind": "Text",
+                              "key": "repository/example-owner/example-repo/runs/#8/state/step",
+                              "text": "step Implementation",
+                              "role": "caption"
+                            },
+                            {
+                              "kind": "Group",
+                              "key": "repository/example-owner/example-repo/runs/#8/state/branch",
+                              "place": {
+                                "kind": "wrap"
+                              },
+                              "children": [
+                                {
+                                  "kind": "Text",
+                                  "key": "repository/example-owner/example-repo/runs/#8/state/branch/words",
+                                  "text": "branch"
+                                },
+                                {
+                                  "kind": "CodeLabel",
+                                  "key": "repository/example-owner/example-repo/runs/#8/state/branch/name",
+                                  "text": "feat/8-kept-answers"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "Cell",
+                          "key": "repository/example-owner/example-repo/runs/#8/now",
+                          "text": "Now",
+                          "children": [
+                            {
+                              "kind": "Group",
+                              "key": "repository/example-owner/example-repo/runs/#8/now/detail",
+                              "place": {
+                                "kind": "wrap"
+                              },
+                              "children": [
+                                {
+                                  "kind": "Text",
+                                  "key": "repository/example-owner/example-repo/runs/#8/now/detail/1",
+                                  "text": "Stage 2 of 4."
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Row",
+                      "key": "repository/example-owner/example-repo/runs/#9",
+                      "tone": "system-1",
+                      "subject": "example-owner/example-repo#9",
+                      "action": {
+                        "kind": "openBoard",
+                        "board": "example-owner/example-repo/docs/plans/9-long-answers/plan.json"
+                      },
+                      "text": "Long answers sent in pieces",
+                      "children": [
+                        {
+                          "kind": "Cell",
+                          "key": "repository/example-owner/example-repo/runs/#9/issue",
+                          "text": "Issue",
+                          "children": [
+                            {
+                              "kind": "Group",
+                              "key": "repository/example-owner/example-repo/runs/#9/issue/line",
+                              "place": {
+                                "kind": "wrap"
+                              },
+                              "children": [
+                                {
+                                  "kind": "Chip",
+                                  "key": "repository/example-owner/example-repo/runs/#9/issue/number",
+                                  "action": {
+                                    "kind": "openLink",
+                                    "href": "https://github.com/example-owner/example-repo/issues/9"
+                                  },
+                                  "text": "#9"
+                                },
+                                {
+                                  "kind": "Label",
+                                  "key": "repository/example-owner/example-repo/runs/#9/issue/system",
+                                  "tone": "system-1",
+                                  "text": "example-core"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "Cell",
+                          "key": "repository/example-owner/example-repo/runs/#9/state",
+                          "text": "State",
+                          "children": [
+                            {
+                              "kind": "Pill",
+                              "key": "repository/example-owner/example-repo/runs/#9/state/pill",
+                              "tone": "warning",
+                              "marks": [
+                                {
+                                  "kind": "Ring",
+                                  "tone": "accent"
+                                }
+                              ],
+                              "text": "waiting on you",
+                              "glyph": "⏸"
+                            },
+                            {
+                              "kind": "Text",
+                              "key": "repository/example-owner/example-repo/runs/#9/state/step",
+                              "text": "step Waiting on you",
+                              "role": "caption"
+                            },
+                            {
+                              "kind": "Group",
+                              "key": "repository/example-owner/example-repo/runs/#9/state/branch",
+                              "place": {
+                                "kind": "wrap"
+                              },
+                              "children": [
+                                {
+                                  "kind": "Text",
+                                  "key": "repository/example-owner/example-repo/runs/#9/state/branch/words",
+                                  "text": "branch"
+                                },
+                                {
+                                  "kind": "CodeLabel",
+                                  "key": "repository/example-owner/example-repo/runs/#9/state/branch/name",
+                                  "text": "feat/9-long-answers"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "Cell",
+                          "key": "repository/example-owner/example-repo/runs/#9/now",
+                          "text": "Now",
+                          "children": [
+                            {
+                              "kind": "Group",
+                              "key": "repository/example-owner/example-repo/runs/#9/now/detail",
+                              "place": {
+                                "kind": "wrap"
+                              },
+                              "children": [
+                                {
+                                  "kind": "Text",
+                                  "key": "repository/example-owner/example-repo/runs/#9/now/detail/1",
+                                  "text": "Waiting on you: how long a piece is to be."
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "Cell",
+                          "key": "repository/example-owner/example-repo/runs/#9/waits-on",
+                          "text": "Depends on",
+                          "children": [
+                            {
+                              "kind": "Group",
+                              "key": "repository/example-owner/example-repo/runs/#9/waits-on/#7",
+                              "place": {
+                                "kind": "wrap"
+                              },
+                              "children": [
+                                {
+                                  "kind": "Chip",
+                                  "key": "repository/example-owner/example-repo/runs/#9/waits-on/#7/number",
+                                  "action": {
+                                    "kind": "openBoard",
+                                    "board": "example-owner/example-repo/docs/plans/7-empty-header/plan.json"
+                                  },
+                                  "text": "#7"
+                                },
+                                {
+                                  "kind": "DualStatePill",
+                                  "key": "repository/example-owner/example-repo/runs/#9/waits-on/#7/state",
+                                  "first": {
+                                    "text": "clear",
+                                    "glyph": "✓",
+                                    "tone": "good"
+                                  },
+                                  "second": {
+                                    "text": "repo",
+                                    "glyph": "⌂",
+                                    "tone": "locality-repository"
+                                  }
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "Legend",
+                  "key": "repository/example-owner/example-repo/runs/legend/states",
+                  "text": "States",
+                  "children": [
+                    {
+                      "kind": "Group",
+                      "key": "repository/example-owner/example-repo/runs/legend/states/landed",
+                      "place": {
+                        "kind": "wrap"
+                      },
+                      "children": [
+                        {
+                          "kind": "Box",
+                          "key": "repository/example-owner/example-repo/runs/legend/states/landed/sample",
+                          "tone": "good"
+                        },
+                        {
+                          "kind": "Text",
+                          "key": "repository/example-owner/example-repo/runs/legend/states/landed/words",
+                          "text": "✓ landed",
+                          "role": "label"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Group",
+                      "key": "repository/example-owner/example-repo/runs/legend/states/building",
+                      "place": {
+                        "kind": "wrap"
+                      },
+                      "children": [
+                        {
+                          "kind": "Box",
+                          "key": "repository/example-owner/example-repo/runs/legend/states/building/sample"
+                        },
+                        {
+                          "kind": "Text",
+                          "key": "repository/example-owner/example-repo/runs/legend/states/building/words",
+                          "text": "● building",
+                          "role": "label"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Group",
+                      "key": "repository/example-owner/example-repo/runs/legend/states/halted",
+                      "place": {
+                        "kind": "wrap"
+                      },
+                      "children": [
+                        {
+                          "kind": "Box",
+                          "key": "repository/example-owner/example-repo/runs/legend/states/halted/sample",
+                          "tone": "warning"
+                        },
+                        {
+                          "kind": "Text",
+                          "key": "repository/example-owner/example-repo/runs/legend/states/halted/words",
+                          "text": "⏸ waiting on you",
+                          "role": "label"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "Legend",
+                  "key": "repository/example-owner/example-repo/runs/legend/reviews",
+                  "text": "Quality Reviews",
+                  "children": [
+                    {
+                      "kind": "Group",
+                      "key": "repository/example-owner/example-repo/runs/legend/reviews/approved",
+                      "place": {
+                        "kind": "wrap"
+                      },
+                      "children": [
+                        {
+                          "kind": "Box",
+                          "key": "repository/example-owner/example-repo/runs/legend/reviews/approved/sample",
+                          "tone": "good"
+                        },
+                        {
+                          "kind": "Text",
+                          "key": "repository/example-owner/example-repo/runs/legend/reviews/approved/words",
+                          "text": "✓ approved, a review verdict, by its Quality Review number",
+                          "role": "label"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "Legend",
+                  "key": "repository/example-owner/example-repo/runs/legend/dependencies",
+                  "text": "Dependencies",
+                  "children": [
+                    {
+                      "kind": "Group",
+                      "key": "repository/example-owner/example-repo/runs/legend/dependencies/build-clear",
+                      "place": {
+                        "kind": "wrap"
+                      },
+                      "children": [
+                        {
+                          "kind": "Box",
+                          "key": "repository/example-owner/example-repo/runs/legend/dependencies/build-clear/sample",
+                          "tone": "good"
+                        },
+                        {
+                          "kind": "Text",
+                          "key": "repository/example-owner/example-repo/runs/legend/dependencies/build-clear/words",
+                          "text": "✓ clear, a dependency's build state: its code is merged",
+                          "role": "label"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Group",
+                      "key": "repository/example-owner/example-repo/runs/legend/dependencies/locality-local-repository",
+                      "place": {
+                        "kind": "wrap"
+                      },
+                      "children": [
+                        {
+                          "kind": "Box",
+                          "key": "repository/example-owner/example-repo/runs/legend/dependencies/locality-local-repository/sample",
+                          "tone": "locality-repository"
+                        },
+                        {
+                          "kind": "Text",
+                          "key": "repository/example-owner/example-repo/runs/legend/dependencies/locality-local-repository/words",
+                          "text": "⌂ repo, a dependency's locality: this repository",
+                          "role": "label"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "Legend",
+                  "key": "repository/example-owner/example-repo/runs/legend/marks",
+                  "text": "Marks",
+                  "children": [
+                    {
+                      "kind": "Group",
+                      "key": "repository/example-owner/example-repo/runs/legend/marks/active",
+                      "place": {
+                        "kind": "wrap"
+                      },
+                      "children": [
+                        {
+                          "kind": "Box",
+                          "key": "repository/example-owner/example-repo/runs/legend/marks/active/sample",
+                          "marks": [
+                            {
+                              "kind": "FullPulse",
+                              "tone": "accent"
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "Text",
+                          "key": "repository/example-owner/example-repo/runs/legend/marks/active/words",
+                          "text": "FullPulse, breathing: being worked on now",
+                          "role": "label"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Group",
+                      "key": "repository/example-owner/example-repo/runs/legend/marks/held",
+                      "place": {
+                        "kind": "wrap"
+                      },
+                      "children": [
+                        {
+                          "kind": "Box",
+                          "key": "repository/example-owner/example-repo/runs/legend/marks/held/sample",
+                          "marks": [
+                            {
+                              "kind": "Ring",
+                              "tone": "accent"
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "Text",
+                          "key": "repository/example-owner/example-repo/runs/legend/marks/held/words",
+                          "text": "Ring alone, still: being worked on, paused while the run waits on you",
+                          "role": "label"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "Legend",
+                  "key": "repository/example-owner/example-repo/runs/legend/systems",
+                  "text": "Systems",
+                  "children": [
+                    {
+                      "kind": "Group",
+                      "key": "repository/example-owner/example-repo/runs/legend/systems/system-1",
+                      "place": {
+                        "kind": "wrap"
+                      },
+                      "children": [
+                        {
+                          "kind": "Box",
+                          "key": "repository/example-owner/example-repo/runs/legend/systems/system-1/sample",
+                          "tone": "system-1"
+                        },
+                        {
+                          "kind": "Text",
+                          "key": "repository/example-owner/example-repo/runs/legend/systems/system-1/words",
+                          "text": "example-core",
+                          "role": "label"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Group",
+                      "key": "repository/example-owner/example-repo/runs/legend/systems/system-2",
+                      "place": {
+                        "kind": "wrap"
+                      },
+                      "children": [
+                        {
+                          "kind": "Box",
+                          "key": "repository/example-owner/example-repo/runs/legend/systems/system-2/sample",
+                          "tone": "system-2"
+                        },
+                        {
+                          "kind": "Text",
+                          "key": "repository/example-owner/example-repo/runs/legend/systems/system-2/words",
+                          "text": "example-cli",
+                          "role": "label"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "Panel",
+          "key": "repository/example-owner/example-empty",
+          "text": "example-empty",
+          "children": [
+            {
+              "kind": "Group",
+              "key": "repository/example-owner/example-empty/head",
+              "place": {
+                "kind": "wrap"
+              },
+              "children": [
+                {
+                  "kind": "Text",
+                  "key": "repository/example-owner/example-empty/head/name",
+                  "action": {
+                    "kind": "openLink",
+                    "href": "https://github.com/example-owner/example-empty"
+                  },
+                  "text": "example-owner/example-empty"
+                },
+                {
+                  "kind": "Group",
+                  "key": "repository/example-owner/example-empty/head/branch",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Label",
+                      "key": "repository/example-owner/example-empty/head/branch/label",
+                      "text": "default branch"
+                    },
+                    {
+                      "kind": "CodeLabel",
+                      "key": "repository/example-owner/example-empty/head/branch/name",
+                      "text": "main @ abcdef0"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "Text",
+              "key": "repository/example-owner/example-empty/source/none",
+              "text": "no work-board data yet",
+              "role": "caption"
+            },
+            {
+              "kind": "Text",
+              "key": "repository/example-owner/example-empty/none",
+              "text": "no runs recorded",
+              "role": "caption"
+            }
+          ]
+        },
+        {
+          "kind": "Panel",
+          "key": "organization/example-games",
+          "text": "example-games",
+          "children": [
+            {
+              "kind": "Group",
+              "key": "organization/example-games/line",
+              "place": {
+                "kind": "wrap"
+              },
+              "children": [
+                {
+                  "kind": "Text",
+                  "key": "organization/example-games/line/owner",
+                  "action": {
+                    "kind": "openLink",
+                    "href": "https://github.com/example-games"
+                  },
+                  "text": "example-games"
+                },
+                {
+                  "kind": "Text",
+                  "key": "organization/example-games/line/words",
+                  "text": "sub-organization of example-owner · 1 repository",
+                  "role": "caption"
+                }
+              ]
+            },
+            {
+              "kind": "Panel",
+              "key": "repository/example-games/example-engine",
+              "text": "example-engine",
+              "children": [
+                {
+                  "kind": "Group",
+                  "key": "repository/example-games/example-engine/head",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Text",
+                      "key": "repository/example-games/example-engine/head/name",
+                      "action": {
+                        "kind": "openLink",
+                        "href": "https://github.com/example-games/example-engine"
+                      },
+                      "text": "example-games/example-engine"
+                    },
+                    {
+                      "kind": "Group",
+                      "key": "repository/example-games/example-engine/head/branch",
+                      "place": {
+                        "kind": "wrap"
+                      },
+                      "children": [
+                        {
+                          "kind": "Label",
+                          "key": "repository/example-games/example-engine/head/branch/label",
+                          "text": "default branch"
+                        },
+                        {
+                          "kind": "CodeLabel",
+                          "key": "repository/example-games/example-engine/head/branch/name",
+                          "text": "master @ 0123456"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "Text",
+                  "key": "repository/example-games/example-engine/source/none",
+                  "text": "no work-board data yet",
+                  "role": "caption"
+                },
+                {
+                  "kind": "Text",
+                  "key": "repository/example-games/example-engine/none",
+                  "text": "no runs recorded",
+                  "role": "caption"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "Text",
+          "key": "repositories/colours",
+          "text": "Each repository Panel's colours are its own registry's: read a colour inside its Panel, by the Legend at its foot",
+          "role": "caption"
+        }
+      ]
+    },
+    {
+      "kind": "Tab",
+      "key": "tab/record",
+      "text": "Run record",
+      "children": [
+        {
+          "kind": "Group",
+          "key": "clock",
+          "children": [
+            {
+              "kind": "Text",
+              "key": "clock/lede",
+              "text": "Every run of every repository on one clock, grouped by repository; where no run was active the clock is cut for every bar alike."
+            },
+            {
+              "kind": "Group",
+              "key": "clock/windows",
+              "children": [
+                {
+                  "kind": "Tab",
+                  "key": "clock/all",
+                  "text": "Whole record",
+                  "children": [
+                    {
+                      "kind": "Group",
+                      "key": "clock/all/axis",
+                      "children": [
+                        {
+                          "kind": "Bar",
+                          "key": "clock/all/axis/bar",
+                          "parts": [
+                            {
+                              "key": "clock/all/axis/2026-10-22T07:45:00Z",
+                              "value": 39960,
+                              "text": "1"
+                            },
+                            {
+                              "key": "clock/all/axis/2026-10-23T07:40:00Z",
+                              "value": 9900,
+                              "text": "2",
+                              "tone": "strong-neutral"
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "Disclosure",
+                          "key": "clock/all/axis/pieces",
+                          "text": "When each piece begins and ends (2 pieces)",
+                          "children": [
+                            {
+                              "kind": "Row",
+                              "key": "clock/all/axis/pieces/2026-10-22T07:45:00Z",
+                              "text": "1",
+                              "children": [
+                                {
+                                  "kind": "Cell",
+                                  "key": "clock/all/axis/pieces/2026-10-22T07:45:00Z/from",
+                                  "text": "From",
+                                  "children": [
+                                    {
+                                      "kind": "Text",
+                                      "key": "clock/all/axis/pieces/2026-10-22T07:45:00Z/from/time",
+                                      "time": "2026-10-22T07:45:00Z"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "kind": "Cell",
+                                  "key": "clock/all/axis/pieces/2026-10-22T07:45:00Z/to",
+                                  "text": "To",
+                                  "children": [
+                                    {
+                                      "kind": "Text",
+                                      "key": "clock/all/axis/pieces/2026-10-22T07:45:00Z/to/time",
+                                      "time": "2026-10-22T18:51:00Z"
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "Row",
+                              "key": "clock/all/axis/pieces/2026-10-23T07:40:00Z",
+                              "text": "2",
+                              "children": [
+                                {
+                                  "kind": "Cell",
+                                  "key": "clock/all/axis/pieces/2026-10-23T07:40:00Z/from",
+                                  "text": "From",
+                                  "children": [
+                                    {
+                                      "kind": "Text",
+                                      "key": "clock/all/axis/pieces/2026-10-23T07:40:00Z/from/time",
+                                      "time": "2026-10-23T07:40:00Z"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "kind": "Cell",
+                                  "key": "clock/all/axis/pieces/2026-10-23T07:40:00Z/to",
+                                  "text": "To",
+                                  "children": [
+                                    {
+                                      "kind": "Text",
+                                      "key": "clock/all/axis/pieces/2026-10-23T07:40:00Z/to/time",
+                                      "time": "2026-10-23T10:25:00Z"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Text",
+                      "key": "clock/all/repository/example-owner/example-repo",
+                      "text": "example-repo",
+                      "role": "heading"
+                    },
+                    {
+                      "kind": "Row",
+                      "key": "clock/all/example-owner/example-repo#7",
+                      "subject": "example-owner/example-repo#7",
+                      "action": {
+                        "kind": "select",
+                        "keys": [
+                          "example-owner/example-repo#7"
+                        ]
+                      },
+                      "text": "#7 Header: an empty one is refused",
+                      "children": [
+                        {
+                          "kind": "Cell",
+                          "key": "clock/all/example-owner/example-repo#7/active",
+                          "text": "Active",
+                          "children": [
+                            {
+                              "kind": "Text",
+                              "key": "clock/all/example-owner/example-repo#7/active/span",
+                              "text": "9 h 16 min active"
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "Cell",
+                          "key": "clock/all/example-owner/example-repo#7/on-the-clock",
+                          "text": "On the clock",
+                          "children": [
+                            {
+                              "kind": "Bar",
+                              "key": "clock/all/example-owner/example-repo#7/on-the-clock/bar",
+                              "parts": [
+                                {
+                                  "key": "clock/all/example-owner/example-repo#7/on-the-clock/bar/before",
+                                  "value": 900,
+                                  "tone": "background"
+                                },
+                                {
+                                  "key": "clock/all/example-owner/example-repo#7/on-the-clock/bar/research/2026-10-22T08:00:00Z",
+                                  "value": 4200,
+                                  "text": "Research: 1 h 10 min",
+                                  "tone": "work-planning-b"
+                                },
+                                {
+                                  "key": "clock/all/example-owner/example-repo#7/on-the-clock/bar/plan/2026-10-22T09:10:00Z",
+                                  "value": 1800,
+                                  "text": "Plan · visit 1: 30 min",
+                                  "tone": "work-planning-b"
+                                },
+                                {
+                                  "key": "clock/all/example-owner/example-repo#7/on-the-clock/bar/plan/2026-10-22T09:10:00Z/after",
+                                  "value": 4800,
+                                  "tone": "background"
+                                },
+                                {
+                                  "key": "clock/all/example-owner/example-repo#7/on-the-clock/bar/plan/2026-10-22T11:00:00Z",
+                                  "value": 1800,
+                                  "text": "Plan · visit 2: 30 min",
+                                  "tone": "work-planning-b"
+                                },
+                                {
+                                  "key": "clock/all/example-owner/example-repo#7/on-the-clock/bar/branch/2026-10-22T11:30:00Z",
+                                  "value": 0,
+                                  "text": "Branch: under 1 min",
+                                  "tone": "work-build-a"
+                                },
+                                {
+                                  "key": "clock/all/example-owner/example-repo#7/on-the-clock/bar/implementation/2026-10-22T11:30:00Z",
+                                  "value": 9000,
+                                  "text": "Implementation: 2 h 30 min",
+                                  "tone": "work-build-b"
+                                },
+                                {
+                                  "key": "clock/all/example-owner/example-repo#7/on-the-clock/bar/qa/2026-10-22T14:00:00Z",
+                                  "value": 1800,
+                                  "text": "Quality Review 1: 30 min",
+                                  "tone": "work-checking-b"
+                                },
+                                {
+                                  "key": "clock/all/example-owner/example-repo#7/on-the-clock/bar/document/2026-10-22T14:30:00Z",
+                                  "value": 14400,
+                                  "text": "Document: 4 h",
+                                  "tone": "work-landing-a"
+                                },
+                                {
+                                  "key": "clock/all/example-owner/example-repo#7/on-the-clock/bar/landing/2026-10-22T18:30:00Z",
+                                  "value": 300,
+                                  "text": "Landing: 5 min",
+                                  "tone": "work-landing-b"
+                                },
+                                {
+                                  "key": "clock/all/example-owner/example-repo#7/on-the-clock/bar/merge/2026-10-22T18:35:00Z",
+                                  "value": 60,
+                                  "text": "Merge: 1 min",
+                                  "tone": "work-landing-b"
+                                },
+                                {
+                                  "key": "clock/all/example-owner/example-repo#7/on-the-clock/bar/merge/2026-10-22T18:35:00Z/after",
+                                  "value": 10800,
+                                  "tone": "background"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Row",
+                      "key": "clock/all/example-owner/example-repo#8",
+                      "subject": "example-owner/example-repo#8",
+                      "action": {
+                        "kind": "select",
+                        "keys": [
+                          "example-owner/example-repo#8"
+                        ]
+                      },
+                      "text": "#8 Answers kept for a while",
+                      "children": [
+                        {
+                          "kind": "Cell",
+                          "key": "clock/all/example-owner/example-repo#8/active",
+                          "text": "Active",
+                          "children": [
+                            {
+                              "kind": "Text",
+                              "key": "clock/all/example-owner/example-repo#8/active/span",
+                              "text": "2 h 15 min active so far"
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "Cell",
+                          "key": "clock/all/example-owner/example-repo#8/on-the-clock",
+                          "text": "On the clock",
+                          "children": [
+                            {
+                              "kind": "Bar",
+                              "key": "clock/all/example-owner/example-repo#8/on-the-clock/bar",
+                              "parts": [
+                                {
+                                  "key": "clock/all/example-owner/example-repo#8/on-the-clock/bar/before",
+                                  "value": 40860,
+                                  "tone": "background"
+                                },
+                                {
+                                  "key": "clock/all/example-owner/example-repo#8/on-the-clock/bar/sizing/2026-10-23T07:55:00Z",
+                                  "value": 300,
+                                  "text": "Sizing: 5 min",
+                                  "tone": "work-planning-a"
+                                },
+                                {
+                                  "key": "clock/all/example-owner/example-repo#8/on-the-clock/bar/research/2026-10-23T08:00:00Z",
+                                  "value": 1800,
+                                  "text": "Research: 30 min",
+                                  "tone": "work-planning-b"
+                                },
+                                {
+                                  "key": "clock/all/example-owner/example-repo#8/on-the-clock/bar/plan/2026-10-23T08:30:00Z",
+                                  "value": 1800,
+                                  "text": "Plan: 30 min",
+                                  "tone": "work-planning-b"
+                                },
+                                {
+                                  "key": "clock/all/example-owner/example-repo#8/on-the-clock/bar/branch/2026-10-23T09:00:00Z",
+                                  "value": 60,
+                                  "text": "Branch: 1 min",
+                                  "tone": "work-build-a"
+                                },
+                                {
+                                  "key": "clock/all/example-owner/example-repo#8/on-the-clock/bar/implementation/2026-10-23T09:01:00Z",
+                                  "value": 3540,
+                                  "text": "Implementation: 59 min",
+                                  "tone": "work-build-b"
+                                },
+                                {
+                                  "key": "clock/all/example-owner/example-repo#8/on-the-clock/bar/qa/2026-10-23T10:00:00Z",
+                                  "value": 600,
+                                  "text": "Quality Review 1: 10 min",
+                                  "tone": "work-checking-b"
+                                },
+                                {
+                                  "key": "clock/all/example-owner/example-repo#8/on-the-clock/bar/qa/2026-10-23T10:00:00Z/after",
+                                  "value": 900,
+                                  "tone": "background"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "Tab",
+                  "key": "clock/days14",
+                  "text": "Last 14 days",
+                  "children": [
+                    {
+                      "kind": "Group",
+                      "key": "clock/days14/axis",
+                      "children": [
+                        {
+                          "kind": "Bar",
+                          "key": "clock/days14/axis/bar",
+                          "parts": [
+                            {
+                              "key": "clock/days14/axis/2026-10-22T07:45:00Z",
+                              "value": 39960,
+                              "text": "1"
+                            },
+                            {
+                              "key": "clock/days14/axis/2026-10-23T07:40:00Z",
+                              "value": 9900,
+                              "text": "2",
+                              "tone": "strong-neutral"
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "Disclosure",
+                          "key": "clock/days14/axis/pieces",
+                          "text": "When each piece begins and ends (2 pieces)",
+                          "children": [
+                            {
+                              "kind": "Row",
+                              "key": "clock/days14/axis/pieces/2026-10-22T07:45:00Z",
+                              "text": "1",
+                              "children": [
+                                {
+                                  "kind": "Cell",
+                                  "key": "clock/days14/axis/pieces/2026-10-22T07:45:00Z/from",
+                                  "text": "From",
+                                  "children": [
+                                    {
+                                      "kind": "Text",
+                                      "key": "clock/days14/axis/pieces/2026-10-22T07:45:00Z/from/time",
+                                      "time": "2026-10-22T07:45:00Z"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "kind": "Cell",
+                                  "key": "clock/days14/axis/pieces/2026-10-22T07:45:00Z/to",
+                                  "text": "To",
+                                  "children": [
+                                    {
+                                      "kind": "Text",
+                                      "key": "clock/days14/axis/pieces/2026-10-22T07:45:00Z/to/time",
+                                      "time": "2026-10-22T18:51:00Z"
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "Row",
+                              "key": "clock/days14/axis/pieces/2026-10-23T07:40:00Z",
+                              "text": "2",
+                              "children": [
+                                {
+                                  "kind": "Cell",
+                                  "key": "clock/days14/axis/pieces/2026-10-23T07:40:00Z/from",
+                                  "text": "From",
+                                  "children": [
+                                    {
+                                      "kind": "Text",
+                                      "key": "clock/days14/axis/pieces/2026-10-23T07:40:00Z/from/time",
+                                      "time": "2026-10-23T07:40:00Z"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "kind": "Cell",
+                                  "key": "clock/days14/axis/pieces/2026-10-23T07:40:00Z/to",
+                                  "text": "To",
+                                  "children": [
+                                    {
+                                      "kind": "Text",
+                                      "key": "clock/days14/axis/pieces/2026-10-23T07:40:00Z/to/time",
+                                      "time": "2026-10-23T10:25:00Z"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Text",
+                      "key": "clock/days14/repository/example-owner/example-repo",
+                      "text": "example-repo",
+                      "role": "heading"
+                    },
+                    {
+                      "kind": "Row",
+                      "key": "clock/days14/example-owner/example-repo#7",
+                      "subject": "example-owner/example-repo#7",
+                      "action": {
+                        "kind": "select",
+                        "keys": [
+                          "example-owner/example-repo#7"
+                        ]
+                      },
+                      "text": "#7 Header: an empty one is refused",
+                      "children": [
+                        {
+                          "kind": "Cell",
+                          "key": "clock/days14/example-owner/example-repo#7/active",
+                          "text": "Active",
+                          "children": [
+                            {
+                              "kind": "Text",
+                              "key": "clock/days14/example-owner/example-repo#7/active/span",
+                              "text": "9 h 16 min active"
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "Cell",
+                          "key": "clock/days14/example-owner/example-repo#7/on-the-clock",
+                          "text": "On the clock",
+                          "children": [
+                            {
+                              "kind": "Bar",
+                              "key": "clock/days14/example-owner/example-repo#7/on-the-clock/bar",
+                              "parts": [
+                                {
+                                  "key": "clock/days14/example-owner/example-repo#7/on-the-clock/bar/before",
+                                  "value": 900,
+                                  "tone": "background"
+                                },
+                                {
+                                  "key": "clock/days14/example-owner/example-repo#7/on-the-clock/bar/research/2026-10-22T08:00:00Z",
+                                  "value": 4200,
+                                  "text": "Research: 1 h 10 min",
+                                  "tone": "work-planning-b"
+                                },
+                                {
+                                  "key": "clock/days14/example-owner/example-repo#7/on-the-clock/bar/plan/2026-10-22T09:10:00Z",
+                                  "value": 1800,
+                                  "text": "Plan · visit 1: 30 min",
+                                  "tone": "work-planning-b"
+                                },
+                                {
+                                  "key": "clock/days14/example-owner/example-repo#7/on-the-clock/bar/plan/2026-10-22T09:10:00Z/after",
+                                  "value": 4800,
+                                  "tone": "background"
+                                },
+                                {
+                                  "key": "clock/days14/example-owner/example-repo#7/on-the-clock/bar/plan/2026-10-22T11:00:00Z",
+                                  "value": 1800,
+                                  "text": "Plan · visit 2: 30 min",
+                                  "tone": "work-planning-b"
+                                },
+                                {
+                                  "key": "clock/days14/example-owner/example-repo#7/on-the-clock/bar/branch/2026-10-22T11:30:00Z",
+                                  "value": 0,
+                                  "text": "Branch: under 1 min",
+                                  "tone": "work-build-a"
+                                },
+                                {
+                                  "key": "clock/days14/example-owner/example-repo#7/on-the-clock/bar/implementation/2026-10-22T11:30:00Z",
+                                  "value": 9000,
+                                  "text": "Implementation: 2 h 30 min",
+                                  "tone": "work-build-b"
+                                },
+                                {
+                                  "key": "clock/days14/example-owner/example-repo#7/on-the-clock/bar/qa/2026-10-22T14:00:00Z",
+                                  "value": 1800,
+                                  "text": "Quality Review 1: 30 min",
+                                  "tone": "work-checking-b"
+                                },
+                                {
+                                  "key": "clock/days14/example-owner/example-repo#7/on-the-clock/bar/document/2026-10-22T14:30:00Z",
+                                  "value": 14400,
+                                  "text": "Document: 4 h",
+                                  "tone": "work-landing-a"
+                                },
+                                {
+                                  "key": "clock/days14/example-owner/example-repo#7/on-the-clock/bar/landing/2026-10-22T18:30:00Z",
+                                  "value": 300,
+                                  "text": "Landing: 5 min",
+                                  "tone": "work-landing-b"
+                                },
+                                {
+                                  "key": "clock/days14/example-owner/example-repo#7/on-the-clock/bar/merge/2026-10-22T18:35:00Z",
+                                  "value": 60,
+                                  "text": "Merge: 1 min",
+                                  "tone": "work-landing-b"
+                                },
+                                {
+                                  "key": "clock/days14/example-owner/example-repo#7/on-the-clock/bar/merge/2026-10-22T18:35:00Z/after",
+                                  "value": 10800,
+                                  "tone": "background"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Row",
+                      "key": "clock/days14/example-owner/example-repo#8",
+                      "subject": "example-owner/example-repo#8",
+                      "action": {
+                        "kind": "select",
+                        "keys": [
+                          "example-owner/example-repo#8"
+                        ]
+                      },
+                      "text": "#8 Answers kept for a while",
+                      "children": [
+                        {
+                          "kind": "Cell",
+                          "key": "clock/days14/example-owner/example-repo#8/active",
+                          "text": "Active",
+                          "children": [
+                            {
+                              "kind": "Text",
+                              "key": "clock/days14/example-owner/example-repo#8/active/span",
+                              "text": "2 h 15 min active so far"
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "Cell",
+                          "key": "clock/days14/example-owner/example-repo#8/on-the-clock",
+                          "text": "On the clock",
+                          "children": [
+                            {
+                              "kind": "Bar",
+                              "key": "clock/days14/example-owner/example-repo#8/on-the-clock/bar",
+                              "parts": [
+                                {
+                                  "key": "clock/days14/example-owner/example-repo#8/on-the-clock/bar/before",
+                                  "value": 40860,
+                                  "tone": "background"
+                                },
+                                {
+                                  "key": "clock/days14/example-owner/example-repo#8/on-the-clock/bar/sizing/2026-10-23T07:55:00Z",
+                                  "value": 300,
+                                  "text": "Sizing: 5 min",
+                                  "tone": "work-planning-a"
+                                },
+                                {
+                                  "key": "clock/days14/example-owner/example-repo#8/on-the-clock/bar/research/2026-10-23T08:00:00Z",
+                                  "value": 1800,
+                                  "text": "Research: 30 min",
+                                  "tone": "work-planning-b"
+                                },
+                                {
+                                  "key": "clock/days14/example-owner/example-repo#8/on-the-clock/bar/plan/2026-10-23T08:30:00Z",
+                                  "value": 1800,
+                                  "text": "Plan: 30 min",
+                                  "tone": "work-planning-b"
+                                },
+                                {
+                                  "key": "clock/days14/example-owner/example-repo#8/on-the-clock/bar/branch/2026-10-23T09:00:00Z",
+                                  "value": 60,
+                                  "text": "Branch: 1 min",
+                                  "tone": "work-build-a"
+                                },
+                                {
+                                  "key": "clock/days14/example-owner/example-repo#8/on-the-clock/bar/implementation/2026-10-23T09:01:00Z",
+                                  "value": 3540,
+                                  "text": "Implementation: 59 min",
+                                  "tone": "work-build-b"
+                                },
+                                {
+                                  "key": "clock/days14/example-owner/example-repo#8/on-the-clock/bar/qa/2026-10-23T10:00:00Z",
+                                  "value": 600,
+                                  "text": "Quality Review 1: 10 min",
+                                  "tone": "work-checking-b"
+                                },
+                                {
+                                  "key": "clock/days14/example-owner/example-repo#8/on-the-clock/bar/qa/2026-10-23T10:00:00Z/after",
+                                  "value": 900,
+                                  "tone": "background"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "Legend",
+              "key": "clock/legend",
+              "children": [
+                {
+                  "kind": "Group",
+                  "key": "clock/legend/kind-planning",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Box",
+                      "key": "clock/legend/kind-planning/a",
+                      "tone": "work-planning-a"
+                    },
+                    {
+                      "kind": "Box",
+                      "key": "clock/legend/kind-planning/b",
+                      "tone": "work-planning-b"
+                    },
+                    {
+                      "kind": "Text",
+                      "key": "clock/legend/kind-planning/words",
+                      "text": "planning",
+                      "role": "label"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Group",
+                  "key": "clock/legend/kind-build",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Box",
+                      "key": "clock/legend/kind-build/a",
+                      "tone": "work-build-a"
+                    },
+                    {
+                      "kind": "Box",
+                      "key": "clock/legend/kind-build/b",
+                      "tone": "work-build-b"
+                    },
+                    {
+                      "kind": "Text",
+                      "key": "clock/legend/kind-build/words",
+                      "text": "building",
+                      "role": "label"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Group",
+                  "key": "clock/legend/kind-checking",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Box",
+                      "key": "clock/legend/kind-checking/b",
+                      "tone": "work-checking-b"
+                    },
+                    {
+                      "kind": "Text",
+                      "key": "clock/legend/kind-checking/words",
+                      "text": "checking",
+                      "role": "label"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Group",
+                  "key": "clock/legend/kind-landing",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Box",
+                      "key": "clock/legend/kind-landing/a",
+                      "tone": "work-landing-a"
+                    },
+                    {
+                      "kind": "Box",
+                      "key": "clock/legend/kind-landing/b",
+                      "tone": "work-landing-b"
+                    },
+                    {
+                      "kind": "Text",
+                      "key": "clock/legend/kind-landing/words",
+                      "text": "landing",
+                      "role": "label"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Group",
+                  "key": "clock/legend/segment",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Text",
+                      "key": "clock/legend/segment/words",
+                      "text": "a segment: one visit to a step, at its step's shade within its kind of work",
+                      "role": "label"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Group",
+                  "key": "clock/legend/blank",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Text",
+                      "key": "clock/legend/blank/words",
+                      "text": "a blank stretch within a bar: no visit of that run active; nothing is drawn there",
+                      "role": "label"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Group",
+                  "key": "clock/legend/cut",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Text",
+                      "key": "clock/legend/cut/words",
+                      "text": "the clock cut where no run was active, for every bar alike",
+                      "role": "label"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "Text",
+              "key": "clock/unplaced",
+              "text": "1 run with no step times and no landing date, not drawn",
+              "role": "caption"
+            }
+          ]
+        },
+        {
+          "kind": "Group",
+          "key": "weeks",
+          "children": [
+            {
+              "kind": "Text",
+              "key": "weeks/lede",
+              "text": "Runs landed in each repository by ISO week, Monday to Sunday; a Cell marks its runs wherever this board draws them."
+            },
+            {
+              "kind": "Row",
+              "key": "weeks/repository/example-owner/example-repo",
+              "action": {
+                "kind": "openLink",
+                "href": "https://github.com/example-owner/example-repo"
+              },
+              "text": "example-repo",
+              "children": [
+                {
+                  "kind": "Cell",
+                  "key": "weeks/repository/example-owner/example-repo/2026-W43",
+                  "subject": "week:example-owner/example-repo:2026-W43",
+                  "action": {
+                    "kind": "select",
+                    "keys": [
+                      "week:example-owner/example-repo:2026-W43",
+                      "example-owner/example-repo#7"
+                    ]
+                  },
+                  "text": "W43 · 19 Oct 2026",
+                  "children": [
+                    {
+                      "kind": "Text",
+                      "key": "weeks/repository/example-owner/example-repo/2026-W43/count",
+                      "text": "1"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Cell",
+                  "key": "weeks/repository/example-owner/example-repo/total",
+                  "text": "Total",
+                  "children": [
+                    {
+                      "kind": "Text",
+                      "key": "weeks/repository/example-owner/example-repo/total/count",
+                      "text": "1"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "Group",
+              "key": "weeks/without",
+              "place": {
+                "kind": "wrap"
+              },
+              "children": [
+                {
+                  "kind": "Text",
+                  "key": "weeks/without/words",
+                  "text": "Not counted, as they have no work-board data:"
+                },
+                {
+                  "kind": "Text",
+                  "key": "weeks/without/repository/example-owner/example-empty",
+                  "action": {
+                    "kind": "openLink",
+                    "href": "https://github.com/example-owner/example-empty"
+                  },
+                  "text": "example-empty"
+                },
+                {
+                  "kind": "Text",
+                  "key": "weeks/without/repository/example-games/example-engine",
+                  "action": {
+                    "kind": "openLink",
+                    "href": "https://github.com/example-games/example-engine"
+                  },
+                  "text": "example-games/example-engine"
+                }
+              ]
+            },
+            {
+              "kind": "Legend",
+              "key": "weeks/legend",
+              "children": [
+                {
+                  "kind": "Group",
+                  "key": "weeks/legend/count",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Text",
+                      "key": "weeks/legend/count/words",
+                      "text": "runs landed in the week, the count in every Cell; the most in one Cell, 1 run",
+                      "role": "label"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Group",
+                  "key": "weeks/legend/week",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Text",
+                      "key": "weeks/legend/week/words",
+                      "text": "a week is an ISO week, Monday to Sunday, of the date each landing records (a time by its UTC date): its number names its Cell, with its Monday beside it",
+                      "role": "label"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Group",
+                  "key": "weeks/legend/select",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Text",
+                      "key": "weeks/legend/select/words",
+                      "text": "select a Cell to mark its runs wherever this board draws them and to list them in the inspector",
+                      "role": "label"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Group",
+                  "key": "weeks/legend/total",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Text",
+                      "key": "weeks/legend/total/words",
+                      "text": "total: the runs placed in the Row's Cells",
+                      "role": "label"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "Tab",
+      "key": "tab/blocking",
+      "text": "Blocking",
+      "children": [
+        {
+          "kind": "Text",
+          "key": "waits/none",
+          "text": "Nothing open on this board has anything waiting on it, in any repository."
+        },
+        {
+          "kind": "Text",
+          "key": "waits/none/why",
+          "text": "Every issue something here waits on has landed, merged or closed.",
+          "role": "caption"
+        }
+      ]
+    }
+  ],
+  "inspector": [
+    {
+      "subject": "example-owner/example-repo#7",
+      "text": "example-repo#7 Header: an empty one is refused",
+      "children": [
+        {
+          "kind": "Group",
+          "key": "about/example-owner/example-repo#7/title",
+          "place": {
+            "kind": "wrap"
+          },
+          "children": [
+            {
+              "kind": "Chip",
+              "key": "about/example-owner/example-repo#7/title/number",
+              "action": {
+                "kind": "openLink",
+                "href": "https://github.com/example-owner/example-repo/issues/7"
+              },
+              "text": "example-repo#7"
+            },
+            {
+              "kind": "Text",
+              "key": "about/example-owner/example-repo#7/title/title",
+              "action": {
+                "kind": "openBoard",
+                "board": "example-owner/example-repo/docs/plans/7-empty-header/plan.json"
+              },
+              "text": "Header: an empty one is refused"
+            }
+          ]
+        },
+        {
+          "kind": "Group",
+          "key": "about/example-owner/example-repo#7/state",
+          "place": {
+            "kind": "wrap"
+          },
+          "children": [
+            {
+              "kind": "Pill",
+              "key": "about/example-owner/example-repo#7/state/pill",
+              "tone": "good",
+              "text": "landed",
+              "glyph": "✓"
+            },
+            {
+              "kind": "Label",
+              "key": "about/example-owner/example-repo#7/state/system",
+              "tone": "system-1",
+              "text": "example-core"
+            }
+          ]
+        },
+        {
+          "kind": "Group",
+          "key": "about/example-owner/example-repo#7/landed",
+          "place": {
+            "kind": "wrap"
+          },
+          "children": [
+            {
+              "kind": "Text",
+              "key": "about/example-owner/example-repo#7/landed/words",
+              "text": "landed"
+            },
+            {
+              "kind": "Text",
+              "key": "about/example-owner/example-repo#7/landed/at",
+              "text": "2026-10-20"
+            },
+            {
+              "kind": "Text",
+              "key": "about/example-owner/example-repo#7/landed/rows",
+              "text": "11 Rows"
+            }
+          ]
+        },
+        {
+          "kind": "Text",
+          "key": "about/example-owner/example-repo#7/active",
+          "text": "9 h 16 min active over 9 timed visits (1 visit without times, not counted)."
+        },
+        {
+          "kind": "Timeline",
+          "key": "about/example-owner/example-repo#7/timeline",
+          "parts": [
+            {
+              "key": "about/example-owner/example-repo#7/timeline/research/2026-10-22T08:00:00Z",
+              "value": 4200,
+              "text": "Research (planning): 1 h 10 min",
+              "tone": "work-planning-b"
+            },
+            {
+              "key": "about/example-owner/example-repo#7/timeline/plan/2026-10-22T09:10:00Z",
+              "value": 1800,
+              "text": "Plan · visit 1 (planning): 30 min",
+              "tone": "work-planning-b"
+            },
+            {
+              "key": "about/example-owner/example-repo#7/timeline/plan/2026-10-22T11:00:00Z",
+              "value": 1800,
+              "text": "Plan · visit 2 (planning): 30 min",
+              "tone": "work-planning-b"
+            },
+            {
+              "key": "about/example-owner/example-repo#7/timeline/branch/2026-10-22T11:30:00Z",
+              "value": 0,
+              "text": "Branch (build): under 1 min",
+              "tone": "work-build-a"
+            },
+            {
+              "key": "about/example-owner/example-repo#7/timeline/implementation/2026-10-22T11:30:00Z",
+              "value": 9000,
+              "text": "Implementation (build): 2 h 30 min",
+              "tone": "work-build-b"
+            },
+            {
+              "key": "about/example-owner/example-repo#7/timeline/qa/2026-10-22T14:00:00Z",
+              "value": 1800,
+              "text": "Quality Review 1 (checking): 30 min",
+              "tone": "work-checking-b"
+            },
+            {
+              "key": "about/example-owner/example-repo#7/timeline/document/2026-10-22T14:30:00Z",
+              "value": 14400,
+              "text": "Document (landing): 4 h",
+              "tone": "work-landing-a"
+            },
+            {
+              "key": "about/example-owner/example-repo#7/timeline/landing/2026-10-22T18:30:00Z",
+              "value": 300,
+              "text": "Landing (landing): 5 min",
+              "tone": "work-landing-b"
+            },
+            {
+              "key": "about/example-owner/example-repo#7/timeline/merge/2026-10-22T18:35:00Z",
+              "value": 60,
+              "text": "Merge (landing): 1 min",
+              "tone": "work-landing-b"
+            }
+          ]
+        },
+        {
+          "kind": "Text",
+          "key": "about/example-owner/example-repo#7/kinds",
+          "text": "planning 2 h 10 min (23 %), building 2 h 30 min (27 %), checking 30 min (5 %), landing 4 h 6 min (44 %)"
+        },
+        {
+          "kind": "Row",
+          "key": "about/example-owner/example-repo#7/visits/research/2026-10-22T08:00:00Z",
+          "tone": "work-planning-b",
+          "text": "Research",
+          "children": [
+            {
+              "kind": "Cell",
+              "key": "about/example-owner/example-repo#7/visits/research/2026-10-22T08:00:00Z/from",
+              "text": "From",
+              "children": [
+                {
+                  "kind": "Text",
+                  "key": "about/example-owner/example-repo#7/visits/research/2026-10-22T08:00:00Z/from/at",
+                  "time": "2026-10-22T08:00:00Z"
+                }
+              ]
+            },
+            {
+              "kind": "Cell",
+              "key": "about/example-owner/example-repo#7/visits/research/2026-10-22T08:00:00Z/to",
+              "text": "To",
+              "children": [
+                {
+                  "kind": "Text",
+                  "key": "about/example-owner/example-repo#7/visits/research/2026-10-22T08:00:00Z/to/at",
+                  "time": "2026-10-22T09:10:00Z"
+                }
+              ]
+            },
+            {
+              "kind": "Cell",
+              "key": "about/example-owner/example-repo#7/visits/research/2026-10-22T08:00:00Z/time",
+              "text": "Time",
+              "children": [
+                {
+                  "kind": "Text",
+                  "key": "about/example-owner/example-repo#7/visits/research/2026-10-22T08:00:00Z/time/at",
+                  "text": "1 h 10 min"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "Row",
+          "key": "about/example-owner/example-repo#7/visits/plan/2026-10-22T09:10:00Z",
+          "tone": "work-planning-b",
+          "text": "Plan · visit 1",
+          "children": [
+            {
+              "kind": "Cell",
+              "key": "about/example-owner/example-repo#7/visits/plan/2026-10-22T09:10:00Z/from",
+              "text": "From",
+              "children": [
+                {
+                  "kind": "Text",
+                  "key": "about/example-owner/example-repo#7/visits/plan/2026-10-22T09:10:00Z/from/at",
+                  "time": "2026-10-22T09:10:00Z"
+                }
+              ]
+            },
+            {
+              "kind": "Cell",
+              "key": "about/example-owner/example-repo#7/visits/plan/2026-10-22T09:10:00Z/to",
+              "text": "To",
+              "children": [
+                {
+                  "kind": "Text",
+                  "key": "about/example-owner/example-repo#7/visits/plan/2026-10-22T09:10:00Z/to/at",
+                  "time": "2026-10-22T09:40:00Z"
+                }
+              ]
+            },
+            {
+              "kind": "Cell",
+              "key": "about/example-owner/example-repo#7/visits/plan/2026-10-22T09:10:00Z/time",
+              "text": "Time",
+              "children": [
+                {
+                  "kind": "Text",
+                  "key": "about/example-owner/example-repo#7/visits/plan/2026-10-22T09:10:00Z/time/at",
+                  "text": "30 min"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "Row",
+          "key": "about/example-owner/example-repo#7/visits/plan/2026-10-22T11:00:00Z",
+          "tone": "work-planning-b",
+          "text": "Plan · visit 2",
+          "children": [
+            {
+              "kind": "Cell",
+              "key": "about/example-owner/example-repo#7/visits/plan/2026-10-22T11:00:00Z/from",
+              "text": "From",
+              "children": [
+                {
+                  "kind": "Text",
+                  "key": "about/example-owner/example-repo#7/visits/plan/2026-10-22T11:00:00Z/from/at",
+                  "time": "2026-10-22T11:00:00Z"
+                }
+              ]
+            },
+            {
+              "kind": "Cell",
+              "key": "about/example-owner/example-repo#7/visits/plan/2026-10-22T11:00:00Z/to",
+              "text": "To",
+              "children": [
+                {
+                  "kind": "Text",
+                  "key": "about/example-owner/example-repo#7/visits/plan/2026-10-22T11:00:00Z/to/at",
+                  "time": "2026-10-22T11:30:00Z"
+                }
+              ]
+            },
+            {
+              "kind": "Cell",
+              "key": "about/example-owner/example-repo#7/visits/plan/2026-10-22T11:00:00Z/time",
+              "text": "Time",
+              "children": [
+                {
+                  "kind": "Text",
+                  "key": "about/example-owner/example-repo#7/visits/plan/2026-10-22T11:00:00Z/time/at",
+                  "text": "30 min"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "Row",
+          "key": "about/example-owner/example-repo#7/visits/branch/2026-10-22T11:30:00Z",
+          "tone": "work-build-a",
+          "text": "Branch",
+          "children": [
+            {
+              "kind": "Cell",
+              "key": "about/example-owner/example-repo#7/visits/branch/2026-10-22T11:30:00Z/from",
+              "text": "From",
+              "children": [
+                {
+                  "kind": "Text",
+                  "key": "about/example-owner/example-repo#7/visits/branch/2026-10-22T11:30:00Z/from/at",
+                  "time": "2026-10-22T11:30:00Z"
+                }
+              ]
+            },
+            {
+              "kind": "Cell",
+              "key": "about/example-owner/example-repo#7/visits/branch/2026-10-22T11:30:00Z/to",
+              "text": "To",
+              "children": [
+                {
+                  "kind": "Text",
+                  "key": "about/example-owner/example-repo#7/visits/branch/2026-10-22T11:30:00Z/to/at",
+                  "time": "2026-10-22T11:30:00Z"
+                }
+              ]
+            },
+            {
+              "kind": "Cell",
+              "key": "about/example-owner/example-repo#7/visits/branch/2026-10-22T11:30:00Z/time",
+              "text": "Time",
+              "children": [
+                {
+                  "kind": "Text",
+                  "key": "about/example-owner/example-repo#7/visits/branch/2026-10-22T11:30:00Z/time/at",
+                  "text": "under 1 min"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "Row",
+          "key": "about/example-owner/example-repo#7/visits/implementation/2026-10-22T11:30:00Z",
+          "tone": "work-build-b",
+          "text": "Implementation",
+          "children": [
+            {
+              "kind": "Cell",
+              "key": "about/example-owner/example-repo#7/visits/implementation/2026-10-22T11:30:00Z/from",
+              "text": "From",
+              "children": [
+                {
+                  "kind": "Text",
+                  "key": "about/example-owner/example-repo#7/visits/implementation/2026-10-22T11:30:00Z/from/at",
+                  "time": "2026-10-22T11:30:00Z"
+                }
+              ]
+            },
+            {
+              "kind": "Cell",
+              "key": "about/example-owner/example-repo#7/visits/implementation/2026-10-22T11:30:00Z/to",
+              "text": "To",
+              "children": [
+                {
+                  "kind": "Text",
+                  "key": "about/example-owner/example-repo#7/visits/implementation/2026-10-22T11:30:00Z/to/at",
+                  "time": "2026-10-22T14:00:00Z"
+                }
+              ]
+            },
+            {
+              "kind": "Cell",
+              "key": "about/example-owner/example-repo#7/visits/implementation/2026-10-22T11:30:00Z/time",
+              "text": "Time",
+              "children": [
+                {
+                  "kind": "Text",
+                  "key": "about/example-owner/example-repo#7/visits/implementation/2026-10-22T11:30:00Z/time/at",
+                  "text": "2 h 30 min"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "Row",
+          "key": "about/example-owner/example-repo#7/visits/qa/2026-10-22T14:00:00Z",
+          "tone": "work-checking-b",
+          "text": "Quality Review 1",
+          "children": [
+            {
+              "kind": "Cell",
+              "key": "about/example-owner/example-repo#7/visits/qa/2026-10-22T14:00:00Z/from",
+              "text": "From",
+              "children": [
+                {
+                  "kind": "Text",
+                  "key": "about/example-owner/example-repo#7/visits/qa/2026-10-22T14:00:00Z/from/at",
+                  "time": "2026-10-22T14:00:00Z"
+                }
+              ]
+            },
+            {
+              "kind": "Cell",
+              "key": "about/example-owner/example-repo#7/visits/qa/2026-10-22T14:00:00Z/to",
+              "text": "To",
+              "children": [
+                {
+                  "kind": "Text",
+                  "key": "about/example-owner/example-repo#7/visits/qa/2026-10-22T14:00:00Z/to/at",
+                  "time": "2026-10-22T14:30:00Z"
+                }
+              ]
+            },
+            {
+              "kind": "Cell",
+              "key": "about/example-owner/example-repo#7/visits/qa/2026-10-22T14:00:00Z/time",
+              "text": "Time",
+              "children": [
+                {
+                  "kind": "Text",
+                  "key": "about/example-owner/example-repo#7/visits/qa/2026-10-22T14:00:00Z/time/at",
+                  "text": "30 min"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "Row",
+          "key": "about/example-owner/example-repo#7/visits/document/2026-10-22T14:30:00Z",
+          "tone": "work-landing-a",
+          "text": "Document",
+          "children": [
+            {
+              "kind": "Cell",
+              "key": "about/example-owner/example-repo#7/visits/document/2026-10-22T14:30:00Z/from",
+              "text": "From",
+              "children": [
+                {
+                  "kind": "Text",
+                  "key": "about/example-owner/example-repo#7/visits/document/2026-10-22T14:30:00Z/from/at",
+                  "time": "2026-10-22T14:30:00Z"
+                }
+              ]
+            },
+            {
+              "kind": "Cell",
+              "key": "about/example-owner/example-repo#7/visits/document/2026-10-22T14:30:00Z/to",
+              "text": "To",
+              "children": [
+                {
+                  "kind": "Text",
+                  "key": "about/example-owner/example-repo#7/visits/document/2026-10-22T14:30:00Z/to/at",
+                  "time": "2026-10-22T18:30:00Z"
+                }
+              ]
+            },
+            {
+              "kind": "Cell",
+              "key": "about/example-owner/example-repo#7/visits/document/2026-10-22T14:30:00Z/time",
+              "text": "Time",
+              "children": [
+                {
+                  "kind": "Text",
+                  "key": "about/example-owner/example-repo#7/visits/document/2026-10-22T14:30:00Z/time/at",
+                  "text": "4 h"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "Row",
+          "key": "about/example-owner/example-repo#7/visits/landing/2026-10-22T18:30:00Z",
+          "tone": "work-landing-b",
+          "text": "Landing",
+          "children": [
+            {
+              "kind": "Cell",
+              "key": "about/example-owner/example-repo#7/visits/landing/2026-10-22T18:30:00Z/from",
+              "text": "From",
+              "children": [
+                {
+                  "kind": "Text",
+                  "key": "about/example-owner/example-repo#7/visits/landing/2026-10-22T18:30:00Z/from/at",
+                  "time": "2026-10-22T18:30:00Z"
+                }
+              ]
+            },
+            {
+              "kind": "Cell",
+              "key": "about/example-owner/example-repo#7/visits/landing/2026-10-22T18:30:00Z/to",
+              "text": "To",
+              "children": [
+                {
+                  "kind": "Text",
+                  "key": "about/example-owner/example-repo#7/visits/landing/2026-10-22T18:30:00Z/to/at",
+                  "time": "2026-10-22T18:35:00Z"
+                }
+              ]
+            },
+            {
+              "kind": "Cell",
+              "key": "about/example-owner/example-repo#7/visits/landing/2026-10-22T18:30:00Z/time",
+              "text": "Time",
+              "children": [
+                {
+                  "kind": "Text",
+                  "key": "about/example-owner/example-repo#7/visits/landing/2026-10-22T18:30:00Z/time/at",
+                  "text": "5 min"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "Row",
+          "key": "about/example-owner/example-repo#7/visits/merge/2026-10-22T18:35:00Z",
+          "tone": "work-landing-b",
+          "text": "Merge",
+          "children": [
+            {
+              "kind": "Cell",
+              "key": "about/example-owner/example-repo#7/visits/merge/2026-10-22T18:35:00Z/from",
+              "text": "From",
+              "children": [
+                {
+                  "kind": "Text",
+                  "key": "about/example-owner/example-repo#7/visits/merge/2026-10-22T18:35:00Z/from/at",
+                  "time": "2026-10-22T18:35:00Z"
+                }
+              ]
+            },
+            {
+              "kind": "Cell",
+              "key": "about/example-owner/example-repo#7/visits/merge/2026-10-22T18:35:00Z/to",
+              "text": "To",
+              "children": [
+                {
+                  "kind": "Text",
+                  "key": "about/example-owner/example-repo#7/visits/merge/2026-10-22T18:35:00Z/to/at",
+                  "time": "2026-10-22T18:36:00Z"
+                }
+              ]
+            },
+            {
+              "kind": "Cell",
+              "key": "about/example-owner/example-repo#7/visits/merge/2026-10-22T18:35:00Z/time",
+              "text": "Time",
+              "children": [
+                {
+                  "kind": "Text",
+                  "key": "about/example-owner/example-repo#7/visits/merge/2026-10-22T18:35:00Z/time/at",
+                  "text": "1 min"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "ShareBar",
+          "key": "about/example-owner/example-repo#7/as-built",
+          "parts": [
+            {
+              "key": "about/example-owner/example-repo#7/as-built/bar/as-planned",
+              "value": 5,
+              "text": "5 as planned",
+              "tone": "good"
+            },
+            {
+              "key": "about/example-owner/example-repo#7/as-built/bar/amended",
+              "value": 6,
+              "text": "6 amended",
+              "tone": "warning"
+            }
+          ]
+        },
+        {
+          "kind": "Text",
+          "key": "about/example-owner/example-repo#7/as-built/counts",
+          "text": "5 as planned · 6 amended"
+        },
+        {
+          "kind": "SlotBar",
+          "key": "about/example-owner/example-repo#7/reviews",
+          "max": 1,
+          "slots": [
+            {
+              "key": "about/example-owner/example-repo#7/reviews/bar/1",
+              "text": "Quality Review 1: approved",
+              "tone": "good"
+            }
+          ]
+        },
+        {
+          "kind": "Text",
+          "key": "about/example-owner/example-repo#7/reviews/1",
+          "text": "Quality Review 1: approved · findings not recorded"
+        },
+        {
+          "kind": "Text",
+          "key": "about/example-owner/example-repo#7/waiting",
+          "text": "Waiting on it: 1 issue, directly or through others; the longest chain 1 wait"
+        }
+      ]
+    },
+    {
+      "subject": "example-owner/example-repo#8",
+      "text": "example-repo#8 Answers kept for a while",
+      "children": [
+        {
+          "kind": "Group",
+          "key": "about/example-owner/example-repo#8/title",
+          "place": {
+            "kind": "wrap"
+          },
+          "children": [
+            {
+              "kind": "Chip",
+              "key": "about/example-owner/example-repo#8/title/number",
+              "action": {
+                "kind": "openLink",
+                "href": "https://github.com/example-owner/example-repo/issues/8"
+              },
+              "text": "example-repo#8"
+            },
+            {
+              "kind": "Text",
+              "key": "about/example-owner/example-repo#8/title/title",
+              "action": {
+                "kind": "openBoard",
+                "board": "example-owner/example-repo/docs/plans/8-kept-answers/plan.json"
+              },
+              "text": "Answers kept for a while"
+            }
+          ]
+        },
+        {
+          "kind": "Group",
+          "key": "about/example-owner/example-repo#8/state",
+          "place": {
+            "kind": "wrap"
+          },
+          "children": [
+            {
+              "kind": "Pill",
+              "key": "about/example-owner/example-repo#8/state/pill",
+              "text": "building",
+              "glyph": "●"
+            },
+            {
+              "kind": "Label",
+              "key": "about/example-owner/example-repo#8/state/system",
+              "tone": "system-2",
+              "text": "example-cli"
+            }
+          ]
+        },
+        {
+          "kind": "Text",
+          "key": "about/example-owner/example-repo#8/active",
+          "text": "2 h 15 min active so far over 6 timed visits."
+        },
+        {
+          "kind": "Timeline",
+          "key": "about/example-owner/example-repo#8/timeline",
+          "parts": [
+            {
+              "key": "about/example-owner/example-repo#8/timeline/sizing/2026-10-23T07:55:00Z",
+              "value": 300,
+              "text": "Sizing (planning): 5 min",
+              "tone": "work-planning-a"
+            },
+            {
+              "key": "about/example-owner/example-repo#8/timeline/research/2026-10-23T08:00:00Z",
+              "value": 1800,
+              "text": "Research (planning): 30 min",
+              "tone": "work-planning-b"
+            },
+            {
+              "key": "about/example-owner/example-repo#8/timeline/plan/2026-10-23T08:30:00Z",
+              "value": 1800,
+              "text": "Plan (planning): 30 min",
+              "tone": "work-planning-b"
+            },
+            {
+              "key": "about/example-owner/example-repo#8/timeline/branch/2026-10-23T09:00:00Z",
+              "value": 60,
+              "text": "Branch (build): 1 min",
+              "tone": "work-build-a"
+            },
+            {
+              "key": "about/example-owner/example-repo#8/timeline/implementation/2026-10-23T09:01:00Z",
+              "value": 3540,
+              "text": "Implementation (build): 59 min",
+              "tone": "work-build-b"
+            },
+            {
+              "key": "about/example-owner/example-repo#8/timeline/qa/2026-10-23T10:00:00Z",
+              "value": 600,
+              "text": "Quality Review 1 (checking): 10 min",
+              "tone": "work-checking-b"
+            }
+          ]
+        },
+        {
+          "kind": "Text",
+          "key": "about/example-owner/example-repo#8/kinds",
+          "text": "planning 1 h 5 min (48 %), building 1 h (44 %), checking 10 min (7 %)"
+        },
+        {
+          "kind": "Row",
+          "key": "about/example-owner/example-repo#8/visits/sizing/2026-10-23T07:55:00Z",
+          "tone": "work-planning-a",
+          "text": "Sizing",
+          "children": [
+            {
+              "kind": "Cell",
+              "key": "about/example-owner/example-repo#8/visits/sizing/2026-10-23T07:55:00Z/from",
+              "text": "From",
+              "children": [
+                {
+                  "kind": "Text",
+                  "key": "about/example-owner/example-repo#8/visits/sizing/2026-10-23T07:55:00Z/from/at",
+                  "time": "2026-10-23T07:55:00Z"
+                }
+              ]
+            },
+            {
+              "kind": "Cell",
+              "key": "about/example-owner/example-repo#8/visits/sizing/2026-10-23T07:55:00Z/to",
+              "text": "To",
+              "children": [
+                {
+                  "kind": "Text",
+                  "key": "about/example-owner/example-repo#8/visits/sizing/2026-10-23T07:55:00Z/to/at",
+                  "time": "2026-10-23T08:00:00Z"
+                }
+              ]
+            },
+            {
+              "kind": "Cell",
+              "key": "about/example-owner/example-repo#8/visits/sizing/2026-10-23T07:55:00Z/time",
+              "text": "Time",
+              "children": [
+                {
+                  "kind": "Text",
+                  "key": "about/example-owner/example-repo#8/visits/sizing/2026-10-23T07:55:00Z/time/at",
+                  "text": "5 min"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "Row",
+          "key": "about/example-owner/example-repo#8/visits/research/2026-10-23T08:00:00Z",
+          "tone": "work-planning-b",
+          "text": "Research",
+          "children": [
+            {
+              "kind": "Cell",
+              "key": "about/example-owner/example-repo#8/visits/research/2026-10-23T08:00:00Z/from",
+              "text": "From",
+              "children": [
+                {
+                  "kind": "Text",
+                  "key": "about/example-owner/example-repo#8/visits/research/2026-10-23T08:00:00Z/from/at",
+                  "time": "2026-10-23T08:00:00Z"
+                }
+              ]
+            },
+            {
+              "kind": "Cell",
+              "key": "about/example-owner/example-repo#8/visits/research/2026-10-23T08:00:00Z/to",
+              "text": "To",
+              "children": [
+                {
+                  "kind": "Text",
+                  "key": "about/example-owner/example-repo#8/visits/research/2026-10-23T08:00:00Z/to/at",
+                  "time": "2026-10-23T08:30:00Z"
+                }
+              ]
+            },
+            {
+              "kind": "Cell",
+              "key": "about/example-owner/example-repo#8/visits/research/2026-10-23T08:00:00Z/time",
+              "text": "Time",
+              "children": [
+                {
+                  "kind": "Text",
+                  "key": "about/example-owner/example-repo#8/visits/research/2026-10-23T08:00:00Z/time/at",
+                  "text": "30 min"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "Row",
+          "key": "about/example-owner/example-repo#8/visits/plan/2026-10-23T08:30:00Z",
+          "tone": "work-planning-b",
+          "text": "Plan",
+          "children": [
+            {
+              "kind": "Cell",
+              "key": "about/example-owner/example-repo#8/visits/plan/2026-10-23T08:30:00Z/from",
+              "text": "From",
+              "children": [
+                {
+                  "kind": "Text",
+                  "key": "about/example-owner/example-repo#8/visits/plan/2026-10-23T08:30:00Z/from/at",
+                  "time": "2026-10-23T08:30:00Z"
+                }
+              ]
+            },
+            {
+              "kind": "Cell",
+              "key": "about/example-owner/example-repo#8/visits/plan/2026-10-23T08:30:00Z/to",
+              "text": "To",
+              "children": [
+                {
+                  "kind": "Text",
+                  "key": "about/example-owner/example-repo#8/visits/plan/2026-10-23T08:30:00Z/to/at",
+                  "time": "2026-10-23T09:00:00Z"
+                }
+              ]
+            },
+            {
+              "kind": "Cell",
+              "key": "about/example-owner/example-repo#8/visits/plan/2026-10-23T08:30:00Z/time",
+              "text": "Time",
+              "children": [
+                {
+                  "kind": "Text",
+                  "key": "about/example-owner/example-repo#8/visits/plan/2026-10-23T08:30:00Z/time/at",
+                  "text": "30 min"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "Row",
+          "key": "about/example-owner/example-repo#8/visits/branch/2026-10-23T09:00:00Z",
+          "tone": "work-build-a",
+          "text": "Branch",
+          "children": [
+            {
+              "kind": "Cell",
+              "key": "about/example-owner/example-repo#8/visits/branch/2026-10-23T09:00:00Z/from",
+              "text": "From",
+              "children": [
+                {
+                  "kind": "Text",
+                  "key": "about/example-owner/example-repo#8/visits/branch/2026-10-23T09:00:00Z/from/at",
+                  "time": "2026-10-23T09:00:00Z"
+                }
+              ]
+            },
+            {
+              "kind": "Cell",
+              "key": "about/example-owner/example-repo#8/visits/branch/2026-10-23T09:00:00Z/to",
+              "text": "To",
+              "children": [
+                {
+                  "kind": "Text",
+                  "key": "about/example-owner/example-repo#8/visits/branch/2026-10-23T09:00:00Z/to/at",
+                  "time": "2026-10-23T09:01:00Z"
+                }
+              ]
+            },
+            {
+              "kind": "Cell",
+              "key": "about/example-owner/example-repo#8/visits/branch/2026-10-23T09:00:00Z/time",
+              "text": "Time",
+              "children": [
+                {
+                  "kind": "Text",
+                  "key": "about/example-owner/example-repo#8/visits/branch/2026-10-23T09:00:00Z/time/at",
+                  "text": "1 min"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "Row",
+          "key": "about/example-owner/example-repo#8/visits/implementation/2026-10-23T09:01:00Z",
+          "tone": "work-build-b",
+          "text": "Implementation",
+          "children": [
+            {
+              "kind": "Cell",
+              "key": "about/example-owner/example-repo#8/visits/implementation/2026-10-23T09:01:00Z/from",
+              "text": "From",
+              "children": [
+                {
+                  "kind": "Text",
+                  "key": "about/example-owner/example-repo#8/visits/implementation/2026-10-23T09:01:00Z/from/at",
+                  "time": "2026-10-23T09:01:00Z"
+                }
+              ]
+            },
+            {
+              "kind": "Cell",
+              "key": "about/example-owner/example-repo#8/visits/implementation/2026-10-23T09:01:00Z/to",
+              "text": "To",
+              "children": [
+                {
+                  "kind": "Text",
+                  "key": "about/example-owner/example-repo#8/visits/implementation/2026-10-23T09:01:00Z/to/at",
+                  "time": "2026-10-23T10:00:00Z"
+                }
+              ]
+            },
+            {
+              "kind": "Cell",
+              "key": "about/example-owner/example-repo#8/visits/implementation/2026-10-23T09:01:00Z/time",
+              "text": "Time",
+              "children": [
+                {
+                  "kind": "Text",
+                  "key": "about/example-owner/example-repo#8/visits/implementation/2026-10-23T09:01:00Z/time/at",
+                  "text": "59 min"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "Row",
+          "key": "about/example-owner/example-repo#8/visits/qa/2026-10-23T10:00:00Z",
+          "tone": "work-checking-b",
+          "text": "Quality Review 1",
+          "children": [
+            {
+              "kind": "Cell",
+              "key": "about/example-owner/example-repo#8/visits/qa/2026-10-23T10:00:00Z/from",
+              "text": "From",
+              "children": [
+                {
+                  "kind": "Text",
+                  "key": "about/example-owner/example-repo#8/visits/qa/2026-10-23T10:00:00Z/from/at",
+                  "time": "2026-10-23T10:00:00Z"
+                }
+              ]
+            },
+            {
+              "kind": "Cell",
+              "key": "about/example-owner/example-repo#8/visits/qa/2026-10-23T10:00:00Z/to",
+              "text": "To",
+              "children": [
+                {
+                  "kind": "Text",
+                  "key": "about/example-owner/example-repo#8/visits/qa/2026-10-23T10:00:00Z/to/at",
+                  "time": "2026-10-23T10:10:00Z"
+                }
+              ]
+            },
+            {
+              "kind": "Cell",
+              "key": "about/example-owner/example-repo#8/visits/qa/2026-10-23T10:00:00Z/time",
+              "text": "Time",
+              "children": [
+                {
+                  "kind": "Text",
+                  "key": "about/example-owner/example-repo#8/visits/qa/2026-10-23T10:00:00Z/time/at",
+                  "text": "10 min"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "ShareBar",
+          "key": "about/example-owner/example-repo#8/as-built",
+          "parts": [
+            {
+              "key": "about/example-owner/example-repo#8/as-built/bar/as-planned",
+              "value": 5,
+              "text": "5 as planned",
+              "tone": "good"
+            },
+            {
+              "key": "about/example-owner/example-repo#8/as-built/bar/amended",
+              "value": 1,
+              "text": "1 amended",
+              "tone": "warning"
+            },
+            {
+              "key": "about/example-owner/example-repo#8/as-built/bar/pending",
+              "value": 5,
+              "text": "5 pending"
+            }
+          ]
+        },
+        {
+          "kind": "Text",
+          "key": "about/example-owner/example-repo#8/as-built/counts",
+          "text": "5 as planned · 1 amended · 5 pending"
+        }
+      ]
+    },
+    {
+      "subject": "example-owner/example-repo#9",
+      "text": "example-repo#9 Long answers sent in pieces",
+      "children": [
+        {
+          "kind": "Group",
+          "key": "about/example-owner/example-repo#9/title",
+          "place": {
+            "kind": "wrap"
+          },
+          "children": [
+            {
+              "kind": "Chip",
+              "key": "about/example-owner/example-repo#9/title/number",
+              "action": {
+                "kind": "openLink",
+                "href": "https://github.com/example-owner/example-repo/issues/9"
+              },
+              "text": "example-repo#9"
+            },
+            {
+              "kind": "Text",
+              "key": "about/example-owner/example-repo#9/title/title",
+              "action": {
+                "kind": "openBoard",
+                "board": "example-owner/example-repo/docs/plans/9-long-answers/plan.json"
+              },
+              "text": "Long answers sent in pieces"
+            }
+          ]
+        },
+        {
+          "kind": "Group",
+          "key": "about/example-owner/example-repo#9/state",
+          "place": {
+            "kind": "wrap"
+          },
+          "children": [
+            {
+              "kind": "Pill",
+              "key": "about/example-owner/example-repo#9/state/pill",
+              "tone": "warning",
+              "text": "waiting on you",
+              "glyph": "⏸"
+            },
+            {
+              "kind": "Label",
+              "key": "about/example-owner/example-repo#9/state/system",
+              "tone": "system-1",
+              "text": "example-core"
+            }
+          ]
+        },
+        {
+          "kind": "Text",
+          "key": "about/example-owner/example-repo#9/no-times",
+          "text": "no step times recorded"
+        },
+        {
+          "kind": "ShareBar",
+          "key": "about/example-owner/example-repo#9/as-built",
+          "parts": [
+            {
+              "key": "about/example-owner/example-repo#9/as-built/bar/as-planned",
+              "value": 5,
+              "text": "5 as planned",
+              "tone": "good"
+            },
+            {
+              "key": "about/example-owner/example-repo#9/as-built/bar/amended",
+              "value": 6,
+              "text": "6 amended",
+              "tone": "warning"
+            }
+          ]
+        },
+        {
+          "kind": "Text",
+          "key": "about/example-owner/example-repo#9/as-built/counts",
+          "text": "5 as planned · 6 amended"
+        },
+        {
+          "kind": "SlotBar",
+          "key": "about/example-owner/example-repo#9/reviews",
+          "max": 2,
+          "slots": [
+            {
+              "key": "about/example-owner/example-repo#9/reviews/bar/1",
+              "text": "Quality Review 1: changes requested",
+              "tone": "critical"
+            },
+            {
+              "key": "about/example-owner/example-repo#9/reviews/bar/2",
+              "text": "Quality Review 2: changes requested",
+              "tone": "critical"
+            }
+          ]
+        },
+        {
+          "kind": "Text",
+          "key": "about/example-owner/example-repo#9/reviews/1",
+          "text": "Quality Review 1: changes requested · 18 findings (10 documentation, 8 test)"
+        },
+        {
+          "kind": "Text",
+          "key": "about/example-owner/example-repo#9/reviews/2",
+          "text": "Quality Review 2: changes requested · 5 findings (4 documentation, 1 test)"
+        },
+        {
+          "kind": "Text",
+          "key": "about/example-owner/example-repo#9/waiting",
+          "text": "Waiting on it: nothing on this board"
+        },
+        {
+          "kind": "Group",
+          "key": "about/example-owner/example-repo#9/waits-on",
+          "children": [
+            {
+              "kind": "Text",
+              "key": "about/example-owner/example-repo#9/waits-on/words",
+              "text": "It waits on"
+            },
+            {
+              "kind": "Group",
+              "key": "about/example-owner/example-repo#9/waits-on/example-owner/example-repo#7",
+              "place": {
+                "kind": "wrap"
+              },
+              "children": [
+                {
+                  "kind": "Chip",
+                  "key": "about/example-owner/example-repo#9/waits-on/example-owner/example-repo#7/number",
+                  "action": {
+                    "kind": "openLink",
+                    "href": "https://github.com/example-owner/example-repo/issues/7"
+                  },
+                  "text": "example-repo#7"
+                },
+                {
+                  "kind": "Text",
+                  "key": "about/example-owner/example-repo#9/waits-on/example-owner/example-repo#7/title",
+                  "action": {
+                    "kind": "openBoard",
+                    "board": "example-owner/example-repo/docs/plans/7-empty-header/plan.json"
+                  },
+                  "text": "Header: an empty one is refused"
+                },
+                {
+                  "kind": "Text",
+                  "key": "about/example-owner/example-repo#9/waits-on/example-owner/example-repo#7/state",
+                  "text": "landed",
+                  "role": "caption"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "subject": "day:example-owner/example-repo:2026-10-01",
+      "text": "1 Oct 2026",
+      "children": [
+        {
+          "kind": "Text",
+          "key": "about/example-owner/example-repo/2026-10-01/kicker",
+          "text": "example-repo · issues on its work board · one day",
+          "role": "caption"
+        },
+        {
+          "kind": "Text",
+          "key": "about/example-owner/example-repo/2026-10-01/counts",
+          "text": "1 filed; open on this board at the day's end: 1 of 1 filed by then."
+        },
+        {
+          "kind": "Text",
+          "key": "about/example-owner/example-repo/2026-10-01/filed",
+          "text": "Filed that day"
+        },
+        {
+          "kind": "Group",
+          "key": "about/example-owner/example-repo/2026-10-01/filed/#7",
+          "place": {
+            "kind": "wrap"
+          },
+          "children": [
+            {
+              "kind": "Chip",
+              "key": "about/example-owner/example-repo/2026-10-01/filed/#7/number",
+              "action": {
+                "kind": "openLink",
+                "href": "https://github.com/example-owner/example-repo/issues/7"
+              },
+              "text": "#7"
+            },
+            {
+              "kind": "Text",
+              "key": "about/example-owner/example-repo/2026-10-01/filed/#7/title",
+              "action": {
+                "kind": "openBoard",
+                "board": "example-owner/example-repo/docs/plans/7-empty-header/plan.json"
+              },
+              "text": "Header: an empty one is refused"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "subject": "day:example-owner/example-repo:2026-10-10",
+      "text": "10 Oct 2026",
+      "children": [
+        {
+          "kind": "Text",
+          "key": "about/example-owner/example-repo/2026-10-10/kicker",
+          "text": "example-repo · issues on its work board · one day",
+          "role": "caption"
+        },
+        {
+          "kind": "Text",
+          "key": "about/example-owner/example-repo/2026-10-10/counts",
+          "text": "1 filed; open on this board at the day's end: 2 of 2 filed by then."
+        },
+        {
+          "kind": "Text",
+          "key": "about/example-owner/example-repo/2026-10-10/filed",
+          "text": "Filed that day"
+        },
+        {
+          "kind": "Group",
+          "key": "about/example-owner/example-repo/2026-10-10/filed/#8",
+          "place": {
+            "kind": "wrap"
+          },
+          "children": [
+            {
+              "kind": "Chip",
+              "key": "about/example-owner/example-repo/2026-10-10/filed/#8/number",
+              "action": {
+                "kind": "openLink",
+                "href": "https://github.com/example-owner/example-repo/issues/8"
+              },
+              "text": "#8"
+            },
+            {
+              "kind": "Text",
+              "key": "about/example-owner/example-repo/2026-10-10/filed/#8/title",
+              "action": {
+                "kind": "openBoard",
+                "board": "example-owner/example-repo/docs/plans/8-kept-answers/plan.json"
+              },
+              "text": "Answers kept for a while"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "subject": "day:example-owner/example-repo:2026-10-12",
+      "text": "12 Oct 2026",
+      "children": [
+        {
+          "kind": "Text",
+          "key": "about/example-owner/example-repo/2026-10-12/kicker",
+          "text": "example-repo · issues on its work board · one day",
+          "role": "caption"
+        },
+        {
+          "kind": "Text",
+          "key": "about/example-owner/example-repo/2026-10-12/counts",
+          "text": "1 filed; open on this board at the day's end: 3 of 3 filed by then."
+        },
+        {
+          "kind": "Text",
+          "key": "about/example-owner/example-repo/2026-10-12/filed",
+          "text": "Filed that day"
+        },
+        {
+          "kind": "Group",
+          "key": "about/example-owner/example-repo/2026-10-12/filed/#9",
+          "place": {
+            "kind": "wrap"
+          },
+          "children": [
+            {
+              "kind": "Chip",
+              "key": "about/example-owner/example-repo/2026-10-12/filed/#9/number",
+              "action": {
+                "kind": "openLink",
+                "href": "https://github.com/example-owner/example-repo/issues/9"
+              },
+              "text": "#9"
+            },
+            {
+              "kind": "Text",
+              "key": "about/example-owner/example-repo/2026-10-12/filed/#9/title",
+              "action": {
+                "kind": "openBoard",
+                "board": "example-owner/example-repo/docs/plans/9-long-answers/plan.json"
+              },
+              "text": "Long answers sent in pieces"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "subject": "day:example-owner/example-repo:2026-10-20",
+      "text": "20 Oct 2026",
+      "children": [
+        {
+          "kind": "Text",
+          "key": "about/example-owner/example-repo/2026-10-20/kicker",
+          "text": "example-repo · issues on its work board · one day",
+          "role": "caption"
+        },
+        {
+          "kind": "Text",
+          "key": "about/example-owner/example-repo/2026-10-20/counts",
+          "text": "1 landed; open on this board at the day's end: 2 of 3 filed by then."
+        },
+        {
+          "kind": "Text",
+          "key": "about/example-owner/example-repo/2026-10-20/landed",
+          "text": "Landed that day"
+        },
+        {
+          "kind": "Group",
+          "key": "about/example-owner/example-repo/2026-10-20/landed/#7",
+          "place": {
+            "kind": "wrap"
+          },
+          "children": [
+            {
+              "kind": "Chip",
+              "key": "about/example-owner/example-repo/2026-10-20/landed/#7/number",
+              "action": {
+                "kind": "openLink",
+                "href": "https://github.com/example-owner/example-repo/issues/7"
+              },
+              "text": "#7"
+            },
+            {
+              "kind": "Text",
+              "key": "about/example-owner/example-repo/2026-10-20/landed/#7/title",
+              "action": {
+                "kind": "openBoard",
+                "board": "example-owner/example-repo/docs/plans/7-empty-header/plan.json"
+              },
+              "text": "Header: an empty one is refused"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "subject": "week:example-owner/example-repo:2026-W43",
+      "text": "example-repo · week 43 of 2026",
+      "children": [
+        {
+          "kind": "Text",
+          "key": "about/example-owner/example-repo/2026-W43/span",
+          "text": "19 Oct to 25 Oct 2026 · 1 run landed"
+        },
+        {
+          "kind": "Group",
+          "key": "about/example-owner/example-repo/2026-W43/example-owner/example-repo#7",
+          "place": {
+            "kind": "wrap"
+          },
+          "children": [
+            {
+              "kind": "Chip",
+              "key": "about/example-owner/example-repo/2026-W43/example-owner/example-repo#7/number",
+              "action": {
+                "kind": "openLink",
+                "href": "https://github.com/example-owner/example-repo/issues/7"
+              },
+              "text": "example-repo#7"
+            },
+            {
+              "kind": "Text",
+              "key": "about/example-owner/example-repo/2026-W43/example-owner/example-repo#7/title",
+              "action": {
+                "kind": "openBoard",
+                "board": "example-owner/example-repo/docs/plans/7-empty-header/plan.json"
+              },
+              "text": "Header: an empty one is refused"
+            },
+            {
+              "kind": "Text",
+              "key": "about/example-owner/example-repo/2026-W43/example-owner/example-repo#7/landed",
+              "text": "landed 20 Oct 2026",
+              "role": "caption"
+            },
+            {
+              "kind": "Chip",
+              "key": "about/example-owner/example-repo/2026-W43/example-owner/example-repo#7/pull",
+              "action": {
+                "kind": "openLink",
+                "href": "https://github.com/example-owner/example-repo/pull/11"
+              },
+              "text": "PR #11"
+            },
+            {
+              "kind": "Text",
+              "key": "about/example-owner/example-repo/2026-W43/example-owner/example-repo#7/version",
+              "text": "1.2.0",
+              "role": "caption"
+            }
+          ]
+        },
+        {
+          "kind": "Text",
+          "key": "about/example-owner/example-repo/2026-W43/marked",
+          "text": "Marked wherever this board draws them.",
+          "role": "caption"
+        }
+      ]
+    }
+  ],
+  "legends": [],
+  "footer": [
+    {
+      "kind": "Panel",
+      "key": "context",
+      "text": "Context",
+      "children": [
+        {
+          "kind": "Group",
+          "key": "context/cards",
+          "place": {
+            "kind": "grid",
+            "columns": 4
+          },
+          "children": [
+            {
+              "kind": "Card",
+              "key": "context/roadmap",
+              "text": "Roadmap",
+              "children": [
+                {
+                  "kind": "Group",
+                  "key": "context/roadmap/count",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Text",
+                      "key": "context/roadmap/count/words",
+                      "text": "0 tracking issues"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Text",
+                  "key": "context/roadmap/none",
+                  "text": "No tracking issue is open."
+                }
+              ]
+            },
+            {
+              "kind": "Card",
+              "key": "context/unscheduled",
+              "text": "Unscheduled issues",
+              "children": [
+                {
+                  "kind": "Group",
+                  "key": "context/unscheduled/count",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Text",
+                      "key": "context/unscheduled/count/words",
+                      "text": "0 open"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Text",
+                  "key": "context/unscheduled/none",
+                  "text": "Every open issue sits on a roadmap item."
+                }
+              ]
+            },
+            {
+              "kind": "Card",
+              "key": "context/documents",
+              "text": "Boards and documents",
+              "children": [
+                {
+                  "kind": "Group",
+                  "key": "context/documents/repository/example-owner/example-repo",
+                  "children": [
+                    {
+                      "kind": "Text",
+                      "key": "context/documents/repository/example-owner/example-repo/name",
+                      "text": "example-repo",
+                      "role": "label"
+                    },
+                    {
+                      "kind": "Group",
+                      "key": "context/documents/repository/example-owner/example-repo/work-board",
+                      "place": {
+                        "kind": "wrap"
+                      },
+                      "children": [
+                        {
+                          "kind": "Text",
+                          "key": "context/documents/repository/example-owner/example-repo/work-board/name",
+                          "action": {
+                            "kind": "openBoard",
+                            "board": "example-owner/example-repo/docs/plans/board.json"
+                          },
+                          "text": "Repository work board"
+                        },
+                        {
+                          "kind": "Text",
+                          "key": "context/documents/repository/example-owner/example-repo/work-board/what",
+                          "text": "every run in the repository"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Group",
+                      "key": "context/documents/repository/example-owner/example-repo/state-board",
+                      "place": {
+                        "kind": "wrap"
+                      },
+                      "children": [
+                        {
+                          "kind": "Text",
+                          "key": "context/documents/repository/example-owner/example-repo/state-board/name",
+                          "action": {
+                            "kind": "openLink",
+                            "href": "https://github.com/example-owner/example-repo/blob/main/docs/dashboards/index.html"
+                          },
+                          "text": "Repository state board"
+                        },
+                        {
+                          "kind": "Text",
+                          "key": "context/documents/repository/example-owner/example-repo/state-board/what",
+                          "text": "the repository as built"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Group",
+                      "key": "context/documents/repository/example-owner/example-repo/#7",
+                      "subject": "example-owner/example-repo#7",
+                      "place": {
+                        "kind": "wrap"
+                      },
+                      "children": [
+                        {
+                          "kind": "Chip",
+                          "key": "context/documents/repository/example-owner/example-repo/#7/number",
+                          "action": {
+                            "kind": "openLink",
+                            "href": "https://github.com/example-owner/example-repo/issues/7"
+                          },
+                          "text": "#7"
+                        },
+                        {
+                          "kind": "Text",
+                          "key": "context/documents/repository/example-owner/example-repo/#7/title",
+                          "action": {
+                            "kind": "openBoard",
+                            "board": "example-owner/example-repo/docs/plans/7-empty-header/plan.json"
+                          },
+                          "text": "Header: an empty one is refused"
+                        },
+                        {
+                          "kind": "Text",
+                          "key": "context/documents/repository/example-owner/example-repo/#7/what",
+                          "text": "issue board"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Group",
+                      "key": "context/documents/repository/example-owner/example-repo/#8",
+                      "subject": "example-owner/example-repo#8",
+                      "place": {
+                        "kind": "wrap"
+                      },
+                      "children": [
+                        {
+                          "kind": "Chip",
+                          "key": "context/documents/repository/example-owner/example-repo/#8/number",
+                          "action": {
+                            "kind": "openLink",
+                            "href": "https://github.com/example-owner/example-repo/issues/8"
+                          },
+                          "text": "#8"
+                        },
+                        {
+                          "kind": "Text",
+                          "key": "context/documents/repository/example-owner/example-repo/#8/title",
+                          "action": {
+                            "kind": "openBoard",
+                            "board": "example-owner/example-repo/docs/plans/8-kept-answers/plan.json"
+                          },
+                          "text": "Answers kept for a while"
+                        },
+                        {
+                          "kind": "Text",
+                          "key": "context/documents/repository/example-owner/example-repo/#8/what",
+                          "text": "issue board"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Group",
+                      "key": "context/documents/repository/example-owner/example-repo/#9",
+                      "subject": "example-owner/example-repo#9",
+                      "place": {
+                        "kind": "wrap"
+                      },
+                      "children": [
+                        {
+                          "kind": "Chip",
+                          "key": "context/documents/repository/example-owner/example-repo/#9/number",
+                          "action": {
+                            "kind": "openLink",
+                            "href": "https://github.com/example-owner/example-repo/issues/9"
+                          },
+                          "text": "#9"
+                        },
+                        {
+                          "kind": "Text",
+                          "key": "context/documents/repository/example-owner/example-repo/#9/title",
+                          "action": {
+                            "kind": "openBoard",
+                            "board": "example-owner/example-repo/docs/plans/9-long-answers/plan.json"
+                          },
+                          "text": "Long answers sent in pieces"
+                        },
+                        {
+                          "kind": "Text",
+                          "key": "context/documents/repository/example-owner/example-repo/#9/what",
+                          "text": "issue board"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "Card",
+              "key": "context/not-shown",
+              "text": "Not shown",
+              "children": [
+                {
+                  "kind": "Group",
+                  "key": "context/not-shown/count",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Text",
+                      "key": "context/not-shown/count/words",
+                      "text": "1 entry"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Group",
+                  "key": "context/not-shown/repository/example-owner/.github",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Text",
+                      "key": "context/not-shown/repository/example-owner/.github/name",
+                      "action": {
+                        "kind": "openLink",
+                        "href": "https://github.com/example-owner/.github"
+                      },
+                      "text": "example-owner/.github"
+                    },
+                    {
+                      "kind": "Text",
+                      "key": "context/not-shown/repository/example-owner/.github/why",
+                      "text": "the organization's .github repository",
+                      "role": "caption"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "Group",
+      "key": "footer/line",
+      "place": {
+        "kind": "wrap"
+      },
+      "children": [
+        {
+          "kind": "Text",
+          "key": "footer/line/words",
+          "text": "Corresponds to"
+        },
+        {
+          "kind": "CodeLabel",
+          "key": "footer/line/file",
+          "action": {
+            "kind": "openFile",
+            "path": "docs/plans/org-work-board/board.json"
+          },
+          "text": "docs/plans/org-work-board/board.json"
+        }
+      ]
+    },
+    {
+      "kind": "Text",
+      "key": "footer/authority",
+      "text": "Code and the Markdown beside this board are authoritative on any conflict."
+    }
+  ]
+}

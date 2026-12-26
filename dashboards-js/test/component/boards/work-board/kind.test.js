@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { placeOf, workBoard } from "../../../../src/boards/work-board/kind.js";
 import { validate } from "../../../../src/elements/validate.js";
-import { modelOf } from "./models.js";
+import { keys, lines, modelOf } from "../runs/models.js";
 
 /** @param {object} [fields] */
 const dataOf = (fields) => ({ schema: "work-board/1", repo: "o/r", rows: [{ issue: 1 }], ...fields });
@@ -92,5 +92,20 @@ describe("src/boards/work-board/kind.js", () => {
 
   it("reads the first document alone", () => {
     assert.deepEqual(treeOf([dataOf(), dataOf({ rows: 5 })]), treeOf([dataOf()]));
+  });
+
+  it("gives the board's Legend the systems of its unarchived Rows, then of its unscheduled issues", () => {
+    const systems = [
+      { slug: "a", name: "A", slot: 3 },
+      { slug: "b", name: "B", slot: 2 },
+      { slug: "c", name: "C", slot: 3 },
+    ];
+    const rows = [
+      { issue: 1, system: "a" },
+      { issue: 2, system: "b", systemArchived: true },
+    ];
+    const [legend] = treeOf([dataOf({ systems, rows, unscheduled: [{ issue: 3, system: "c" }] })]).legends ?? [];
+    assert.deepEqual(keys(legend), ["legend/systems/system-3", "legend/systems/archived"]);
+    assert.equal(lines(legend)[0], "A, C");
   });
 });

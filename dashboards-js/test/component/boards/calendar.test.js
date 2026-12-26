@@ -1,4 +1,4 @@
-// Holds src/boards/calendar.js: days counted from 1970, stamps read and written, and days in words.
+// Holds src/boards/calendar.js: days counted from 1970, stamps read and written, days in words, and ISO weeks.
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import {
@@ -10,9 +10,11 @@ import {
   dayWords,
   formatDay,
   formatStamp,
+  formatWeek,
   parseDay,
   parseStamp,
   shortDayWords,
+  weekOfDay,
   weekdayOfDay,
 } from "../../../src/boards/calendar.js";
 
@@ -114,5 +116,49 @@ describe("src/boards/calendar.js", () => {
     assert.equal(dayWords(days), "5 Oct 2026");
     assert.equal(shortDayWords(days), "5 Oct");
     assert.equal(dayWords(dayNumber(0, 1, 9)), "9 Jan 0");
+  });
+
+  it("numbers a week by its Thursday's year", () => {
+    const last = { year: 2026, week: 53, monday: dayNumber(2026, 12, 28) };
+    assert.deepEqual(weekOfDay(dayNumber(2026, 12, 28)), last);
+    assert.deepEqual(weekOfDay(dayNumber(2027, 1, 3)), last);
+    assert.deepEqual(weekOfDay(dayNumber(2027, 1, 4)), { year: 2027, week: 1, monday: dayNumber(2027, 1, 4) });
+    assert.ok(Object.isFrozen(weekOfDay(0)));
+  });
+
+  it("reads a week across a year's end and across 1970", () => {
+    /** @param {number} year @param {number} month @param {number} day */
+    const written = (year, month, day) => formatWeek(weekOfDay(dayNumber(year, month, day)));
+    assert.equal(written(2020, 12, 31), "2020-W53");
+    assert.equal(written(2021, 1, 3), "2020-W53");
+    assert.equal(written(2024, 12, 30), "2025-W01");
+    assert.equal(written(1970, 1, 1), "1970-W01");
+    assert.equal(weekOfDay(0).monday, -3);
+  });
+
+  it("takes the first and the last day a stamp writes", () => {
+    assert.equal(formatWeek(weekOfDay(dayNumber(9999, 12, 31))), "9999-W52");
+    const first = weekOfDay(dayNumber(0, 1, 1));
+    assert.deepEqual([first.year, first.week], [-1, 52]);
+    assert.equal(formatWeek(first), "-0001-W52");
+  });
+
+  it("moves to a new week on each Monday alone", () => {
+    for (const [year, weeks] of /** @type {const} */ ([[2026, 53], [2027, 52]])) {
+      /** @type {Map<string, number>} */
+      const days = new Map();
+      for (let day = dayNumber(year, 1, 1); day < dayNumber(year + 1, 1, 1); day += 1) {
+        const week = weekOfDay(day);
+        const moved = formatWeek(week) !== formatWeek(weekOfDay(day - 1));
+        assert.equal(moved, weekdayOfDay(day) === 1, formatDay(day));
+        assert.ok(week.monday <= day && day < week.monday + 7, formatDay(day));
+        if (week.year === year) {
+          days.set(formatWeek(week), (days.get(formatWeek(week)) ?? 0) + 1);
+        }
+      }
+      assert.equal(days.size, weeks);
+      // The first and the last week of a year can stand partly in the year beside it.
+      assert.ok([...days.values()].slice(1, -1).every((count) => count === 7), String(year));
+    }
   });
 });

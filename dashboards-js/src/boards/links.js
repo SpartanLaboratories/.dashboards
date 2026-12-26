@@ -1,8 +1,9 @@
 // What a board calls an issue, and where its links lead: an issue's identity, its label, its selection key and its
-// address on GitHub; a pull request's address; and the action that opens the board or the file an address of the data
-// leads to. An address is resolved to a path of the board's own repository, and one that leads nowhere in it opens
-// nothing. Every function here is pure, and none throws for a string.
-import { openBoard, openFile } from "../elements/actions.js";
+// address on GitHub; a pull request's address, and that of an owner, of a repository and of a file at a branch; a
+// document's key; and the actions that open the board or the file an address of the data leads to, and the board of any
+// repository by its page. An address is resolved to a path of the board's own repository, and one that leads nowhere in
+// it opens nothing. Every function here is pure, and none throws for a string.
+import { openBoard, openFile, openLink } from "../elements/actions.js";
 import { DOCUMENT_KEY_MAX_LENGTH, matches } from "../elements/patterns.js";
 
 /** @typedef {import("../elements/types.js").Action} Action */
@@ -70,6 +71,43 @@ export function issueUrl(repo, number) {
  */
 export function pullUrl(repo, number) {
   return `https://github.com/${repo}/pull/${number}`;
+}
+//endregion
+
+//region Files and repositories on GitHub
+/**
+ * The page of an owner or of a repository on GitHub.
+ * @param {string} name  an owner, or <owner>/<name>
+ * @returns {string}
+ */
+export function githubUrl(name) {
+  return `https://github.com/${name}`;
+}
+
+/**
+ * A path or a branch as an address writes it: each segment escaped, the '/' between two kept.
+ * @param {string} path  well-formed text
+ * @returns {string}
+ */
+function escaped(path) {
+  return path.split("/").map(encodeURIComponent).join("/");
+}
+
+/**
+ * The page GitHub shows of a file at a branch or commit.
+ * @param {string} repo  its repository
+ * @param {string | undefined} ref  the branch or the commit
+ * @param {string | undefined} path  the file's path in the repository
+ * @returns {string | undefined}  undefined where ref or path is not given, is no path of the contract's form or holds
+ *   half of a surrogate pair
+ */
+export function fileUrl(repo, ref, path) {
+  if (ref === undefined || path === undefined) {
+    return undefined;
+  }
+  // encodeURIComponent throws for text that is not well-formed.
+  const isWritten = [ref, path].every((text) => matches("path", text) && text.isWellFormed());
+  return isWritten ? `${githubUrl(repo)}/blob/${escaped(ref)}/${escaped(path)}` : undefined;
 }
 //endregion
 
@@ -155,6 +193,27 @@ export function repositoryPath(address, live) {
 }
 
 /**
+ * The document key of a file.
+ * @param {string} repo  its repository
+ * @param {string} path  its path in the repository
+ * @returns {string | undefined}  undefined where the two make no key of the contract's form
+ */
+export function documentKey(repo, path) {
+  const key = `${keyPrefix(repo)}/${path}`;
+  // A key that matches is ASCII, so its length is its count of characters.
+  return key.length <= DOCUMENT_KEY_MAX_LENGTH && matches("documentKey", key) ? key : undefined;
+}
+
+/**
+ * The folder of a file, with its '/' at the end.
+ * @param {string} path
+ * @returns {string}  empty for a file at the root
+ */
+function folderOf(path) {
+  return path.slice(0, path.lastIndexOf("/") + 1);
+}
+
+/**
  * The action that opens a file of the repository.
  * @param {string} path
  * @returns {Action | undefined}  undefined for a path an openFile action does not take
@@ -177,12 +236,29 @@ export function boardAction(address, repo, live) {
   if (path === undefined) {
     return undefined;
   }
-  const key = `${keyPrefix(repo)}/${path.slice(0, path.lastIndexOf("/") + 1)}plan.json`;
-  // A key that matches is ASCII, so its length is its count of characters.
-  if (key.length <= DOCUMENT_KEY_MAX_LENGTH && matches("documentKey", key)) {
+  const key = documentKey(repo, `${folderOf(path)}plan.json`);
+  return key === undefined ? openPath(path) : openBoard({ board: key });
+}
+
+/**
+ * The action that opens a board of any repository by its page: the board, by the key of the data file beside the page,
+ * or the page on GitHub where that file makes no key of the contract's form.
+ * @param {string} repo  the board's repository
+ * @param {Readonly<{ path?: string, ref?: string }>} page  the page's path in the repository, and the branch or the
+ *   commit GitHub holds it at
+ * @param {string} [data]  the name of the data file beside the page, plan.json when left out
+ * @returns {Action | undefined}  undefined where there is no path, and where the two make neither a key nor an address
+ */
+export function boardLink(repo, { path, ref }, data = "plan.json") {
+  if (path === undefined) {
+    return undefined;
+  }
+  const key = documentKey(repo, `${folderOf(path)}${data}`);
+  if (key !== undefined) {
     return openBoard({ board: key });
   }
-  return openPath(path);
+  const href = fileUrl(repo, ref, path);
+  return href === undefined ? undefined : openLink({ href });
 }
 
 /**

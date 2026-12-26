@@ -46,6 +46,12 @@ organization's [versioning rule](https://github.com/SpartanLaboratories/.github/
   The contract gains three fixture boards, their index's entries and their expected documents: the dashboards skill's
   two, copied with every name and sentence made up, and a third for what those never show. The tests that list the
   expected documents now find them in their folders.
+- The second kind of board in `dashboards-js`, the org work board, registered in `boardKinds`: it reads
+  `org-work-board/2`, and `/1` alike, checks it, and makes its `board-elements/1` document: a Panel for each
+  repository with its runs drawn as the repository work board draws them, every run on one clock, the runs landed week
+  by week, and what waits on what across the repositories. The contract gains two fixture boards, their index's
+  entries and their expected documents: the dashboards skill's one, copied with every name and sentence made up, and a
+  second for what that one never shows. It names two more forms of selection key, a repository's day and its week.
 
 ### Changed
 

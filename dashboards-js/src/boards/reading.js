@@ -1,12 +1,19 @@
-// The checked reading of a data document's fields: readers that take a value as JSON.parse gives it and return it in
-// the form a model holds, or gather what is wrong with it. A reader never throws and never stops at the first fault:
-// it gathers each fault with the path of its value, and problemsOf gives them as rule problems in the order of the
-// document. null, undefined and a string of white space alone each stand for a value left out. What a reader returns
-// is frozen and shares no object with the document. The one thing a reader changes is the list it gathers into.
+// The checked reading of any board's data document: readers that take a value as JSON.parse gives it and return it in
+// the form a model holds, or gather what is wrong with it, and the reading of a whole document by the schema it names.
+// A reader never throws and never stops at the first fault: it gathers each fault with the path of its value, and
+// problemsOf gives them as rule problems in the order of the document. null, undefined and a string of white space
+// alone each stand for a value left out. What a reader returns is frozen and shares no object with the document. The
+// one thing a reader changes is the list it gathers into.
 import { inDocumentOrder } from "../elements/order.js";
 import { pointerTo, ruleProblem } from "../elements/problem.js";
 import { describeReceived } from "../elements/refusal.js";
+import { failure, success } from "../kinds/outcome.js";
+import { dayOfMoment, formatStamp, parseStamp } from "./calendar.js";
 
+/**
+ * @template T
+ * @typedef {import("../kinds/types.js").Outcome<T>} Outcome
+ */
 /**
  * The place of a value in its document: the names and indexes that lead to it, unescaped.
  * @typedef {readonly (string | number)[]} Path
@@ -25,6 +32,16 @@ import { describeReceived } from "../elements/refusal.js";
  * What a reader reads.
  * @template R
  * @typedef {R extends Reader<infer T> ? T : never} Read
+ */
+/**
+ * A moment as the data writes it: written, the string itself; for a stamp, stamp, its whole-second UTC form, and
+ * seconds, its whole seconds from 1970; and day, the number of the day its first ten characters write, where they do.
+ * @typedef {{
+ *   readonly written: string;
+ *   readonly stamp?: string;
+ *   readonly seconds?: number;
+ *   readonly day?: number;
+ * }} Moment
  */
 
 //region Values
@@ -105,6 +122,76 @@ export function countFrom(least) {
     // -0, which JSON can write, is read as 0.
     return value + 0;
   };
+}
+//endregion
+
+//region Strings of a form
+// A character no name in an element's key holds: white space, '/' or '#'.
+//language=RegExp
+const NO_NAME_CHARACTER = /[\s/#]/u;
+
+/**
+ * Whether a string may stand in an element's key as a name.
+ * @param {string} text
+ * @returns {boolean}
+ */
+export function isName(text) {
+  return text !== "" && !NO_NAME_CHARACTER.test(text);
+}
+
+/**
+ * Reads a repository: <owner>/<name>, neither part empty nor holding white space, '/' or '#'.
+ * @type {Reader<string>}
+ */
+export function readRepository(value, path, found) {
+  const text = readText(value, path, found);
+  if (text === undefined) {
+    return undefined;
+  }
+  const parts = text.split("/");
+  return parts.length === 2 && parts.every(isName) ? text : wrongForm("<owner>/<name>", value, path, found);
+}
+
+/**
+ * Reads a name that enters an element's key: it holds no white space, '/' or '#'.
+ * @type {Reader<string>}
+ */
+export function readName(value, path, found) {
+  const text = readText(value, path, found);
+  if (text === undefined) {
+    return undefined;
+  }
+  return isName(text) ? text : wrongForm("a name without white space, '/' or '#'", value, path, found);
+}
+
+/**
+ * Reads a stamp as whole seconds from 1970.
+ * @type {Reader<number>}
+ */
+export function readStamp(value, path, found) {
+  const text = readText(value, path, found);
+  if (text === undefined) {
+    return undefined;
+  }
+  return parseStamp(text) ?? wrongForm("a stamp that names an instant, with its zone", value, path, found);
+}
+
+/**
+ * Reads a moment: any string, with what it says where it is a stamp or begins with a day.
+ * @type {Reader<Moment>}
+ */
+export function readMoment(value, path, found) {
+  const written = readText(value, path, found);
+  if (written === undefined) {
+    return undefined;
+  }
+  const seconds = parseStamp(written);
+  const day = dayOfMoment(written);
+  return Object.freeze({
+    written,
+    ...(seconds === undefined ? {} : { stamp: formatStamp(seconds), seconds }),
+    ...(day === undefined ? {} : { day }),
+  });
 }
 //endregion
 
@@ -191,6 +278,72 @@ export function objectOf(fields, required = []) {
 }
 //endregion
 
+//region Readers built from others
+/**
+ * A reader with what it reads made into another value.
+ * @template T, U
+ * @param {Reader<T>} reader
+ * @param {(read: T, path: Path, found: Gathered[]) => U} make
+ * @returns {Reader<U>}
+ */
+export function made(reader, make) {
+  return (value, path, found) => {
+    const read = reader(value, path, found);
+    return read === undefined ? undefined : make(read, path, found);
+  };
+}
+
+/**
+ * A reader of an object that must hold one of some fields, the ones an identity is read from.
+ * @template T
+ * @param {Reader<T>} reader
+ * @param {readonly string[]} names
+ * @returns {Reader<T>}
+ */
+export function withOneOf(reader, names) {
+  return (value, path, found) => {
+    if (isObject(value) && !names.some((name) => holds(value, name))) {
+      const words = names.map((name) => JSON.stringify(name)).join(" or ");
+      found.push({ rule: "field-required", path, message: `must hold the field ${words}` });
+    }
+    return reader(value, path, found);
+  };
+}
+
+/**
+ * The reader of a list whose entries each stand once, by their identity.
+ * @template T
+ * @param {Reader<T>} entry
+ * @param {(entry: T) => readonly [string, string] | undefined} identity  an entry's identity and the name of the field
+ *   it is read from; undefined for an entry whose identity could not be read
+ * @returns {Reader<readonly T[]>}
+ */
+export function onceBy(entry, identity) {
+  // Each entry is read with its path, since one that reads as undefined is left out and moves those after it.
+  const readEntries = listOf(made(entry, (read, path) => ({ read, path })));
+  return made(readEntries, (entries, _, found) => {
+    checkOnce(
+      entries,
+      ({ read }) => identity(read)?.[0],
+      ({ read, path }) => [...path, identity(read)?.[1] ?? ""],
+      found,
+    );
+    return Object.freeze(entries.map(({ read }) => read));
+  });
+}
+
+/**
+ * A read object as the model has it. A field the model requires and the object lacks was gathered as a problem, and a
+ * model with a problem is never handed out, so the object is typed as the model's.
+ * @template T
+ * @param {object} fields
+ * @returns {T}
+ */
+export function modelled(fields) {
+  return /** @type {T} */ (/** @type {unknown} */ (Object.freeze(fields)));
+}
+//endregion
+
 //region Open maps
 /**
  * The order of two strings by their UTF-16 code units, the same wherever it is worked out.
@@ -242,6 +395,43 @@ export function countsOf(known) {
     return Object.freeze(counts.toSorted(([first], [second]) => order(first, second)));
   };
 }
+
+// An issue's number as an object's name writes it: a digit from 1 to 9, then any digits.
+//language=RegExp
+const ISSUE_NUMBER = /^[1-9][0-9]*$/u;
+
+/**
+ * The reader of an object whose names are issue numbers, as pairs in the order of the numbers. An entry that reads as
+ * undefined is left out. A value that is no object is a field-type; a name that is no whole number of 1 or more that a
+ * JavaScript number holds exactly is a field-form at it, and what stands under it is not read.
+ * @template T
+ * @param {Reader<T>} entry
+ * @returns {Reader<readonly (readonly [number, T])[]>}
+ */
+export function numberedOf(entry) {
+  return (value, path, found) => {
+    if (!present(value)) {
+      return undefined;
+    }
+    if (!isObject(value)) {
+      return wrongType("an object", value, path, found);
+    }
+    /** @type {(readonly [number, T])[]} */
+    const pairs = [];
+    for (const name of Object.keys(value)) {
+      const number = ISSUE_NUMBER.test(name) ? Number(name) : NaN;
+      if (!Number.isSafeInteger(number)) {
+        wrongForm("under an issue's number, a whole number of 1 or more", name, [...path, name], found);
+        continue;
+      }
+      const read = entry(value[name], [...path, name], found);
+      if (read !== undefined) {
+        pairs.push(Object.freeze(/** @type {const} */ ([number, read])));
+      }
+    }
+    return Object.freeze(pairs.sort(([first], [second]) => first - second));
+  };
+}
 //endregion
 
 //region Problems
@@ -252,8 +442,9 @@ export function countsOf(known) {
  * @param {(entry: T) => string | undefined} identity  an entry's identity; an entry with none is passed over
  * @param {(entry: T, index: number) => Path} identityPath  the place of an entry's identity
  * @param {Gathered[]} found
+ * @param {string} [where]  the list the entry stands in, as the message names it
  */
-export function checkOnce(entries, identity, identityPath, found) {
+export function checkOnce(entries, identity, identityPath, found, where = "in its list") {
   /** @type {Set<string>} */
   const seen = new Set();
   entries.forEach((entry, index) => {
@@ -265,7 +456,7 @@ export function checkOnce(entries, identity, identityPath, found) {
       found.push({
         rule: "entry-once",
         path: identityPath(entry, index),
-        message: `must stand once in its list. ${describeReceived(name)} stands before it`,
+        message: `must stand once ${where}. ${describeReceived(name)} stands before it`,
       });
     }
     seen.add(name);
@@ -282,5 +473,49 @@ export function checkOnce(entries, identity, identityPath, found) {
 export function problemsOf(document, found) {
   const problems = found.map(({ rule, path, message }) => ruleProblem(rule, pointerTo("", ...path), message));
   return /** @type {readonly import("../elements/types.js").RuleProblem[]} */ (inDocumentOrder(document, problems));
+}
+//endregion
+
+//region Documents
+/**
+ * What a reading makes of the first of a board's documents, the one that names the board; the others are not read.
+ * @template T
+ * @param {readonly unknown[]} documents  the board's documents, parsed
+ * @param {(document: unknown) => Outcome<T>} read
+ * @returns {Outcome<T>}  the reading's own, or a failure with a data-document at the root for a value that is no list
+ *   and for an empty one
+ */
+export function readFirst(documents, read) {
+  if (!Array.isArray(documents) || documents.length === 0) {
+    const message = `must be a list that holds the board's data. Received ${describeReceived(documents)}`;
+    return failure([ruleProblem("data-document", "", message)]);
+  }
+  return read(documents[0]);
+}
+
+/**
+ * The model of a data document of a known schema, or every problem of it.
+ * @template T
+ * @param {unknown} document  the data, parsed
+ * @param {readonly string[]} schemas  the schema names it may carry, in the order the messages name them
+ * @param {(document: Readonly<Record<string, unknown>>) => Reader<T>} readerOf  the reader of a document that carries
+ *   one of them
+ * @returns {Outcome<T>}  a success with what the reader reads, or a failure with the problems in the order of the
+ *   document: data-document alone for a value that is no object, names no schema or names another
+ */
+export function readDocument(document, schemas, readerOf) {
+  if (!isObject(document) || !holds(document, "schema")) {
+    const form = `an object that names its schema, ${schemas.join(" or ")}`;
+    return failure([ruleProblem("data-document", "", `must be ${form}. Received ${describeReceived(document)}`)]);
+  }
+  const { schema } = document;
+  if (!schemas.some((name) => name === schema)) {
+    const names = schemas.map((name) => JSON.stringify(name)).join(" or ");
+    return failure([ruleProblem("data-document", "/schema", `must be ${names}. Received ${describeReceived(schema)}`)]);
+  }
+  /** @type {Gathered[]} */
+  const found = [];
+  const read = readerOf(document)(document, [], found);
+  return read === undefined || found.length > 0 ? failure(problemsOf(document, found)) : success(read);
 }
 //endregion

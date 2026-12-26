@@ -1,0 +1,432 @@
+{
+  "schema": "org-work-board/2",
+  "organization": "example-owner",
+  "url": "https://github.com/example-owner",
+  "generated": "2026-11-08T12:00:00Z",
+  "repositories": [
+    {
+      "owner": "example-owner",
+      "name": "example-repo",
+      "url": "https://github.com/example-owner/example-repo",
+      "defaultBranch": "main",
+      "head": "0a1b2c3d4e5f60718293a4b5c6d7e8f901234567",
+      "source": {
+        "file": "docs/plans/.live/board.json",
+        "view": "live",
+        "generated": "2026-11-08T11:58:00Z",
+        "asOf": "2026-11-08"
+      },
+      "links": {
+        "workBoard": "docs/plans/index.html",
+        "repoBoard": "docs/dashboards/index.html"
+      },
+      "boards": {
+        "7": {
+          "path": "docs/plans/7-empty-header/dashboard.html",
+          "ref": "main"
+        },
+        "8": {
+          "path": "docs/plans/8-kept-answers/dashboard.html",
+          "ref": "feat/8-kept-answers"
+        }
+      },
+      "unlinked": [
+        {
+          "issue": 9,
+          "path": "docs/plans/9-long-answers/dashboard.html",
+          "branch": "feat/9-long-answers",
+          "why": "on feat/9-long-answers, not on GitHub yet"
+        }
+      ],
+      "board": {
+        "schema": "work-board/1",
+        "repo": "example-owner/example-repo",
+        "generated": "2026-11-08T11:58:00Z",
+        "asOf": "2026-11-08",
+        "base": "../",
+        "systems": [
+          {
+            "slug": "example-core",
+            "name": "example-core",
+            "slot": 1,
+            "top": "example-core",
+            "status": "built"
+          },
+          {
+            "slug": "example-cli",
+            "name": "example-cli",
+            "slot": 2,
+            "top": "example-cli",
+            "status": "built"
+          }
+        ],
+        "groups": [
+          {
+            "key": "all",
+            "title": "Runs",
+            "issue": null
+          }
+        ],
+        "rows": [
+          {
+            "issue": 7,
+            "title": "Header: an empty one is refused",
+            "state": "CLOSED",
+            "stateReason": "COMPLETED",
+            "created": "2026-10-01",
+            "parent": null,
+            "waitsOn": [],
+            "blocks": [],
+            "board": "../7-empty-header/dashboard.html",
+            "folder": "../7-empty-header/",
+            "branch": null,
+            "system": "example-core",
+            "systemName": "example-core",
+            "step": "landed",
+            "detail": "Merged through PR #11.",
+            "qa": [
+              {
+                "pass": 1,
+                "verdict": "approved",
+                "note": "two findings fixed"
+              }
+            ],
+            "qaMax": 3,
+            "status": "landed",
+            "active": false,
+            "group": "all",
+            "order": 1,
+            "landed": {
+              "pr": 11,
+              "merge": "0a1b2c3",
+              "version": "1.2.0",
+              "date": "2026-10-20"
+            },
+            "reconciliation": null,
+            "run": {
+              "visits": [
+                {
+                  "step": "research",
+                  "label": "Research",
+                  "family": "planning",
+                  "shade": 50,
+                  "from": "2026-10-22T08:00:00Z",
+                  "to": "2026-10-22T09:10:00Z",
+                  "ms": 4200000
+                },
+                {
+                  "step": "plan",
+                  "label": "Plan · visit 1",
+                  "family": "planning",
+                  "shade": 100,
+                  "from": "2026-10-22T09:10:00Z",
+                  "to": "2026-10-22T09:40:00Z",
+                  "ms": 1800000
+                },
+                {
+                  "step": "plan",
+                  "label": "Plan · visit 2",
+                  "family": "planning",
+                  "shade": 100,
+                  "from": "2026-10-22T11:00:00Z",
+                  "to": "2026-10-22T11:30:00Z",
+                  "ms": 1800000
+                },
+                {
+                  "step": "branch",
+                  "label": "Branch",
+                  "family": "build",
+                  "shade": 0,
+                  "from": "2026-10-22T11:30:00Z",
+                  "to": "2026-10-22T11:30:00Z",
+                  "ms": 0
+                },
+                {
+                  "step": "implementation",
+                  "label": "Implementation",
+                  "family": "build",
+                  "shade": 100,
+                  "from": "2026-10-22T11:30:00Z",
+                  "to": "2026-10-22T14:00:00Z",
+                  "ms": 9000000
+                },
+                {
+                  "step": "qa",
+                  "label": "Quality Review 1",
+                  "family": "checking",
+                  "shade": 50,
+                  "from": "2026-10-22T14:00:00Z",
+                  "to": "2026-10-22T14:30:00Z",
+                  "ms": 1800000
+                },
+                {
+                  "step": "document",
+                  "label": "Document",
+                  "family": "landing",
+                  "shade": 0,
+                  "from": "2026-10-22T14:30:00Z",
+                  "to": "2026-10-22T18:30:00Z",
+                  "ms": 14400000
+                },
+                {
+                  "step": "landing",
+                  "label": "Landing",
+                  "family": "landing",
+                  "shade": 50,
+                  "from": "2026-10-22T18:30:00Z",
+                  "to": "2026-10-22T18:35:00Z",
+                  "ms": 300000
+                },
+                {
+                  "step": "merge",
+                  "label": "Merge",
+                  "family": "landing",
+                  "shade": 100,
+                  "from": "2026-10-22T18:35:00Z",
+                  "to": "2026-10-22T18:36:00Z",
+                  "ms": 60000
+                }
+              ],
+              "activeMs": 33360000,
+              "untimed": 1,
+              "rows": 11,
+              "asBuilt": {
+                "amended": 6,
+                "as-planned": 5
+              },
+              "qa": [
+                {
+                  "pass": 1,
+                  "verdict": "approved",
+                  "at": "2026-10-22T14:30:00Z",
+                  "findings": null,
+                  "route": null
+                }
+              ],
+              "sized": "2026-10-22T08:00:00Z",
+              "merged": "2026-10-22T18:36:00Z"
+            }
+          },
+          {
+            "issue": 8,
+            "title": "Answers kept for a while",
+            "state": "OPEN",
+            "created": "2026-10-10",
+            "parent": null,
+            "waitsOn": [],
+            "blocks": [],
+            "board": "../8-kept-answers/dashboard.html",
+            "folder": "../8-kept-answers/",
+            "branch": "feat/8-kept-answers",
+            "system": "example-cli",
+            "systemName": "example-cli",
+            "step": "implementation",
+            "detail": "Stage 2 of 4.",
+            "qa": [],
+            "qaMax": 3,
+            "status": "building",
+            "active": true,
+            "group": "all",
+            "order": 2,
+            "reconciliation": null,
+            "run": {
+              "visits": [
+                {
+                  "step": "sizing",
+                  "label": "Sizing",
+                  "family": "planning",
+                  "shade": 0,
+                  "from": "2026-10-23T07:55:00Z",
+                  "to": "2026-10-23T08:00:00Z",
+                  "ms": 300000
+                },
+                {
+                  "step": "research",
+                  "label": "Research",
+                  "family": "planning",
+                  "shade": 50,
+                  "from": "2026-10-23T08:00:00Z",
+                  "to": "2026-10-23T08:30:00Z",
+                  "ms": 1800000
+                },
+                {
+                  "step": "plan",
+                  "label": "Plan",
+                  "family": "planning",
+                  "shade": 100,
+                  "from": "2026-10-23T08:30:00Z",
+                  "to": "2026-10-23T09:00:00Z",
+                  "ms": 1800000
+                },
+                {
+                  "step": "branch",
+                  "label": "Branch",
+                  "family": "build",
+                  "shade": 0,
+                  "from": "2026-10-23T09:00:00Z",
+                  "to": "2026-10-23T09:01:00Z",
+                  "ms": 60000
+                },
+                {
+                  "step": "implementation",
+                  "label": "Implementation",
+                  "family": "build",
+                  "shade": 100,
+                  "from": "2026-10-23T09:01:00Z",
+                  "to": "2026-10-23T10:00:00Z",
+                  "ms": 3540000
+                },
+                {
+                  "step": "qa",
+                  "label": "Quality Review 1",
+                  "family": "checking",
+                  "shade": 50,
+                  "from": "2026-10-23T10:00:00Z",
+                  "to": "2026-10-23T10:10:00Z",
+                  "ms": 600000
+                }
+              ],
+              "activeMs": 8100000,
+              "untimed": 0,
+              "rows": 11,
+              "asBuilt": {
+                "as-planned": 5,
+                "amended": 1,
+                "pending": 5
+              },
+              "qa": [],
+              "sized": "2026-10-23T08:00:00Z",
+              "merged": null
+            }
+          },
+          {
+            "issue": 9,
+            "title": "Long answers sent in pieces",
+            "state": "OPEN",
+            "created": "2026-10-12",
+            "parent": null,
+            "waitsOn": [
+              {
+                "issue": 7,
+                "state": "CLOSED",
+                "build": "clear",
+                "locality": "local-repository"
+              }
+            ],
+            "blocks": [],
+            "board": "../9-long-answers/dashboard.html",
+            "folder": "../9-long-answers/",
+            "branch": "feat/9-long-answers",
+            "system": "example-core",
+            "systemName": "example-core",
+            "step": "halted",
+            "detail": "Waiting on you: how long a piece is to be.",
+            "qa": [],
+            "qaMax": 3,
+            "status": "halted",
+            "active": false,
+            "group": "all",
+            "order": 3,
+            "reconciliation": null,
+            "run": {
+              "visits": [],
+              "activeMs": null,
+              "untimed": 8,
+              "rows": 11,
+              "asBuilt": {
+                "amended": 6,
+                "as-planned": 5
+              },
+              "qa": [
+                {
+                  "pass": 1,
+                  "verdict": "changes-requested",
+                  "at": null,
+                  "findings": {
+                    "documentation": 10,
+                    "test": 8
+                  },
+                  "route": null
+                },
+                {
+                  "pass": 2,
+                  "verdict": "changes-requested",
+                  "at": null,
+                  "findings": {
+                    "documentation": 4,
+                    "test": 1
+                  },
+                  "route": null
+                }
+              ],
+              "sized": null,
+              "merged": null
+            }
+          }
+        ],
+        "roadmap": [],
+        "unscheduled": []
+      }
+    },
+    {
+      "owner": "example-owner",
+      "name": "example-empty",
+      "url": "https://github.com/example-owner/example-empty",
+      "defaultBranch": "main",
+      "head": "abcdef0123456789abcdef0123456789abcdef01",
+      "source": null,
+      "links": {},
+      "boards": {},
+      "unlinked": [],
+      "board": null
+    }
+  ],
+  "organizations": [
+    {
+      "owner": "example-games",
+      "parent": "example-owner",
+      "url": "https://github.com/example-games",
+      "repositories": [
+        {
+          "owner": "example-games",
+          "name": "example-engine",
+          "url": "https://github.com/example-games/example-engine",
+          "defaultBranch": "master",
+          "head": "0123456789abcdef0123456789abcdef01234567",
+          "source": null,
+          "links": {},
+          "boards": {},
+          "unlinked": [],
+          "board": null
+        }
+      ]
+    }
+  ],
+  "notShown": [
+    {
+      "repository": "example-owner/.github",
+      "url": "https://github.com/example-owner/.github",
+      "why": "the organization's .github repository"
+    }
+  ],
+  "ideas": [
+    {
+      "id": 1,
+      "kind": "improvement",
+      "text": "One list of release steps for every library.",
+      "concerns": [
+        "example-owner/example-repo",
+        "example-games/example-engine"
+      ]
+    },
+    {
+      "id": 2,
+      "kind": "exploration",
+      "text": "Check the form of every changelog in one way.",
+      "concerns": [
+        "example-owner/example-repo:header"
+      ],
+      "issue": "example-owner/example-repo#12"
+    }
+  ]
+}

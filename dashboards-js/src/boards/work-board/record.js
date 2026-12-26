@@ -17,9 +17,9 @@ import {
   titleLine,
 } from "../parts.js";
 import { counted, spanWords } from "../words.js";
-import { clockOf } from "./clock.js";
-import { byNumber, roadmapParents } from "./forest.js";
-import { asIssue, issueWords, referenceLine } from "./row.js";
+import { clockOf } from "../runs/clock.js";
+import { byNumber, parentsOf } from "../runs/forest.js";
+import { asIssue, issueWords, referenceLine } from "../runs/row.js";
 import {
   activeSeconds,
   asBuiltBar,
@@ -28,13 +28,13 @@ import {
   timeOf,
   visitParts,
   visitsOf,
-} from "./run.js";
-import { VERDICTS, asBuiltParts, namesOf, rowStatus, verdictOf } from "./states.js";
+} from "../runs/run.js";
+import { VERDICTS, asBuiltParts, namesOf, rowStatus, verdictOf } from "../runs/states.js";
 
 /** @import { BoardElement, TabElement } from "../../elements/types.js" */
 /** @import { Place } from "../parts.js" */
-/** @import { Verdict } from "./states.js" */
-/** @import * as Model from "./types.js" */
+/** @import { Verdict } from "../runs/states.js" */
+/** @import * as Model from "../runs/types.js" */
 
 //region The entries
 /**
@@ -47,17 +47,6 @@ import { VERDICTS, asBuiltParts, namesOf, rowStatus, verdictOf } from "./states.
  * above, the number of another issue that one is part of itself.
  * @typedef {{ readonly parent?: number; readonly above?: number; readonly entries: readonly Entry[] }} RunGroup
  */
-
-/**
- * The issue each issue of the board is part of: its Row's parent, else the roadmap entry that lists it.
- * @param {Model.WorkBoard} model
- * @returns {(number: number) => number | undefined}
- */
-export function parentsOf(model) {
-  const rows = new Map(model.rows.map(({ issue, parent }) => [issue, parent]));
-  const listed = roadmapParents(model);
-  return (number) => rows.get(number) ?? listed.get(`#${number}`)?.issue;
-}
 
 /**
  * The landed runs of a board, grouped by the issue each is part of, and those with no record.
@@ -343,6 +332,15 @@ function recordOf(model, place) {
   ]);
 }
 
+// What this board says of its clock.
+const CLOCK_WORDS = Object.freeze({
+  lede:
+    "Every run on one clock, a bar each, a segment per visit; where no run was active the clock is cut for every bar " +
+    "alike.",
+  none: "No run on this board has a step time or a landing date recorded: there is nothing to put on the clock yet.",
+  opensOnMost: false,
+});
+
 /**
  * The Tab Run record.
  * @param {Model.WorkBoard} model
@@ -357,6 +355,10 @@ export function recordTab(model, place) {
       (rowStatus(row) === "landed" || (row.chain === undefined && row.run.visits.length > 0)),
   );
   return stands
-    ? Tab({ key: "tab/record", text: "Run record", children: [...recordOf(model, place), clockOf(model, place)] })
+    ? Tab({
+        key: "tab/record",
+        text: "Run record",
+        children: [...recordOf(model, place), clockOf([model], place, CLOCK_WORDS)],
+      })
     : undefined;
 }

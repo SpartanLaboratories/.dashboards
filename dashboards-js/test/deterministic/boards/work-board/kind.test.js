@@ -5,6 +5,7 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { workBoard } from "../../../../src/boards/work-board/kind.js";
 import { expectedForm, fixtureBoards } from "../../../gating/boards/support.js";
+import { frozen, keysOf, reversed } from "../support.js";
 
 const BOARDS = fixtureBoards("work-board");
 
@@ -13,34 +14,6 @@ function textOf(documents) {
   const made = workBoard.makeTree(documents);
   assert.ok(made.success);
   return expectedForm(made.value);
-}
-
-/** @param {unknown} value @returns {unknown} */
-function frozen(value) {
-  if (typeof value === "object" && value !== null) {
-    Object.values(value).forEach(frozen);
-    Object.freeze(value);
-  }
-  return value;
-}
-
-/** @param {unknown} value @returns {unknown} */
-function reversed(value) {
-  if (Array.isArray(value)) {
-    return value.map(reversed);
-  }
-  return typeof value === "object" && value !== null
-    ? Object.fromEntries(Object.entries(value).toReversed().map(([name, held]) => [name, reversed(held)]))
-    : value;
-}
-
-/** @param {unknown} value @returns {readonly string[]} */
-function keysOf(value) {
-  if (typeof value !== "object" || value === null) {
-    return [];
-  }
-  const own = "kind" in value && "key" in value ? [String(value.key)] : [];
-  return [...own, ...Object.values(value).flatMap(keysOf)];
 }
 
 describe("src/boards/work-board/kind.js", () => {

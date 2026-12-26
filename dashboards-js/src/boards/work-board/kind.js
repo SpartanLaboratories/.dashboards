@@ -3,23 +3,31 @@
 // wherever the code runs, and it changes nothing of its argument and throws for no JSON value.
 import { boardElements } from "../../elements/board.js";
 import { ruleProblem } from "../../elements/problem.js";
-import { describeReceived } from "../../elements/refusal.js";
 import { failure, success } from "../../kinds/outcome.js";
 import { boardAction, repoName } from "../links.js";
-import { kept } from "../parts.js";
-import { contextPanel, footerLine, systemsLegend } from "./context.js";
-import { MAX_LEVELS, forestOf } from "./forest.js";
+import { footerLines, kept } from "../parts.js";
+import { readFirst } from "../reading.js";
+import { flowModel } from "../runs/flow.js";
+import { MAX_LEVELS, forestOf } from "../runs/forest.js";
+import { inspectorOf } from "../runs/inspector.js";
+import { readWorkBoard } from "../runs/read.js";
+import { systemsLegend } from "../runs/systems.js";
+import { blockingTab, waitsGraph } from "../runs/waits.js";
+import { contextPanel } from "./context.js";
 import { headerOf } from "./header.js";
-import { inspectorOf } from "./inspector.js";
-import { readWorkBoard } from "./read.js";
 import { recordTab } from "./record.js";
-import { runsTab } from "./runs.js";
-import { blockingTab, waitsGraph } from "./waits.js";
+import { FLOW, runsTab } from "./runs.js";
 
 /** @import { BoardKind, Outcome } from "../../kinds/types.js" */
 /** @import { Tree } from "../../elements/types.js" */
 /** @import { Place } from "../parts.js" */
-/** @import { WorkBoard } from "./types.js" */
+/** @import { WorkBoard } from "../runs/types.js" */
+
+// What this board says of its waits.
+const WAITS_WORDS = Object.freeze({
+  lede: "The open issues something waits on, ranked by how many wait on each, directly or through others.",
+  none: "Nothing open on this board has anything waiting on it.",
+});
 
 /**
  * The place of a board's own Rows: their keys begin with runs/, their numbers stand in the board's repository, and an
@@ -48,11 +56,7 @@ export function placeOf(model) {
  *   tree-depth for issues nested deeper than 32 levels
  */
 function makeTree(documents) {
-  if (!Array.isArray(documents) || documents.length === 0) {
-    const message = `must be a list that holds the board's data. Received ${describeReceived(documents)}`;
-    return failure([ruleProblem("data-document", "", message)]);
-  }
-  const read = readWorkBoard(documents[0]);
+  const read = readFirst(documents, readWorkBoard);
   if (!read.success) {
     return read;
   }
@@ -62,15 +66,24 @@ function makeTree(documents) {
     return failure([ruleProblem("tree-depth", "/rows", `must nest no deeper than ${MAX_LEVELS} levels`)]);
   }
   const place = placeOf(model);
+  const flow = flowModel(model.rows, model.generated?.day ?? model.asOf?.day);
+  const graph = waitsGraph([model], place);
+  const path = model.live === undefined ? "docs/plans/board.json" : "docs/plans/.live/board.json";
+  // The systems the Rows and the Context are drawn in the colours of.
+  const slugs = [...model.rows.filter((row) => !row.systemArchived), ...model.unscheduled].map(({ system }) => system);
   return success(
     boardElements({
       kind: "work-board",
       title: `${repoName(model.repo)} · repository work board`,
       header: headerOf(model, place),
-      tabs: kept([runsTab(model, forest, place), recordTab(model, place), blockingTab(model, place)]),
-      inspector: inspectorOf(model, forest, waitsGraph(model), place),
-      legends: kept([systemsLegend(model)]),
-      footer: [contextPanel(model, place), ...footerLine(model)],
+      tabs: kept([
+        runsTab(model, forest, flow, place),
+        recordTab(model, place),
+        blockingTab([model], graph, place, WAITS_WORDS),
+      ]),
+      inspector: inspectorOf([{ model, forest, place, flow, setting: FLOW }], graph, place),
+      legends: kept([systemsLegend("legend/systems", model, slugs)]),
+      footer: [contextPanel(model, place), ...footerLines(path)],
     }),
   );
 }

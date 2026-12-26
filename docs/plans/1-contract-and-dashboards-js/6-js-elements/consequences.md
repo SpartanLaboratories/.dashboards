@@ -112,7 +112,7 @@ pinned to the architecture's slice. The values fixed at each seam are given in f
   place from its segments, and no throw for any JSON value; `src/boards/` added to the list of `src.test.js`.
 - **[#9][i9] to [#11][i11]**, the other kinds: the same; the org work board's kind names `org-work-board/1` and
   `org-work-board/2`, a schema name belonging to one kind; a kind's code returns a failure for an empty list of
-  documents.
+  documents. **Noted 2026-12-26 ([issue 9][i9]):** it does.
 - **[#12][i12] `js-tooling`:** `boardKindOfDocument` finds a data file's kind by the schema it names; `JSON.stringify`
   of a tree the constructors build writes a document in the writer's form, which the command writes as UTF-8 with no
   byte order mark and a final line feed; `validate` checks what it writes, and its problems (`keyword` or `rule`, `at`,

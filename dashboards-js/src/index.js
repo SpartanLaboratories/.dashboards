@@ -4,9 +4,9 @@
 // and the 4 placements, and boardElements for the top level of a board-elements/1 document, each returning a frozen
 // plain value in the form a writer of the contract writes; and validate, which reads a board-elements/1 document as a
 // reader of the contract reads it and returns its problems. It exports the Board kinds system: the registry of board
-// kinds, an immutable value the package ships with one kind, the repository work board, the functions that add a kind
-// to a registry and find one in it, and the builders of the outcome a kind's code returns and of a rule problem it
-// reports.
+// kinds, an immutable value the package ships with two kinds, the repository work board and the org work board, the
+// functions that add a kind to a registry and find one in it, and the builders of the outcome a kind's code returns and
+// of a rule problem it reports.
 //
 // Every export is pure: none reads a file, the clock or the network, and none keeps state between calls. The
 // constructors, validate and the forms of a tree and of a problem are closed: plain immutable values in and out. The

@@ -11,9 +11,12 @@ import {
   isObject,
   knownFirst,
   listOf,
+  numberedOf,
   objectOf,
   present,
   problemsOf,
+  readDocument,
+  readFirst,
   readFlag,
   readText,
 } from "../../../src/boards/reading.js";
@@ -147,5 +150,45 @@ describe("src/boards/reading.js", () => {
     ];
     assert.deepStrictEqual(told(), expected);
     assert.deepStrictEqual(told(), expected);
+  });
+
+  it("reads entries under issue numbers alike each time and in any order, and changes nothing in them", () => {
+    const readNumbered = numberedOf(readText);
+    const given = () => ({ 10: "b", 2: "a", x: "c", 9007199254740991: "d" });
+    /** @param {unknown} value */
+    const gives = (value) => {
+      /** @type {Gathered[]} */
+      const found = [];
+      return { read: readNumbered(value, ["at"], found), faults: found.map(({ rule, path }) => [rule, path]) };
+    };
+    const value = given();
+    const first = gives(value);
+    assert.deepStrictEqual(first, {
+      read: [[2, "a"], [10, "b"], [9007199254740991, "d"]],
+      faults: [["field-form", ["at", "x"]]],
+    });
+    gives({ 7: "e" });
+    assert.deepStrictEqual(gives(value), first);
+    assert.deepStrictEqual(gives(frozen(Object.fromEntries(Object.entries(given()).toReversed()))), first);
+    assert.deepStrictEqual(value, given());
+  });
+
+  it("reads a list's first document and a document of a schema alike each time, and changes nothing in them", () => {
+    /** @param {unknown} one */
+    const readOne = (one) => readDocument(one, ["a/1", "a/2"], () => read);
+    const good = () => ({ schema: "a/2", name: "x", open: true });
+    const bad = () => ({ schema: "a/1", open: "yes", counts: 5 });
+    const documents = [good(), bad()];
+    const first = readFirst(documents, readOne);
+    assert.deepStrictEqual(first, { success: true, value: { name: "x", open: true } });
+    const faulty = readFirst([bad()], readOne);
+    assert.deepStrictEqual(faulty.success ? [] : faulty.problems.map(({ at, rule }) => `${rule} at ${at}`), [
+      "field-required at ",
+      "field-type at /open",
+      "field-type at /counts",
+    ]);
+    assert.deepStrictEqual(readFirst(documents, readOne), first);
+    assert.deepStrictEqual(readOne(frozen(bad())), faulty);
+    assert.deepStrictEqual(documents, [good(), bad()]);
   });
 });
