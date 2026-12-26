@@ -2,11 +2,10 @@
 // the outcome's two builders and ruleProblem; the package's own name resolves to it and to no deeper path; and every
 // valid document of board-elements/1, rebuilt through the constructors, is the document itself, in the writer's form.
 import assert from "node:assert/strict";
-import { existsSync } from "node:fs";
 import { describe, it } from "node:test";
 import * as Entry from "@spartanlaboratories/dashboards";
 import { ACTION_KINDS, ELEMENT_KINDS, MARK_KINDS, PLACEMENT_KINDS } from "../../src/elements/names.js";
-import { contractUrl, listJson, readContractJson, readRecord } from "./contract/support.js";
+import { listJsonBelow, readContractJson, readRecord } from "./contract/support.js";
 
 /** @typedef {import("./contract/support.js").Json} Json */
 /** @typedef {{ readonly [key: string]: Json }} JsonObject */
@@ -131,12 +130,10 @@ function documents() {
     name: `valid/${entry.file}`,
     document: readContractJson(`fixtures/board-elements/valid/${entry.file}`),
   }));
-  const expected = existsSync(contractUrl(`${EXPECTED}/`))
-    ? listJson(EXPECTED).map((file) => ({
-        name: `expected/${file}`,
-        document: readContractJson(`${EXPECTED}/${file}`),
-      }))
-    : [];
+  const expected = listJsonBelow(EXPECTED).map((file) => ({
+    name: `expected/${file}`,
+    document: readContractJson(`${EXPECTED}/${file}`),
+  }));
   return [...valid, ...expected];
 }
 
@@ -156,6 +153,10 @@ describe("src/index.js", () => {
     await assert.rejects(import(deep), {
       code: "ERR_PACKAGE_PATH_NOT_EXPORTED",
     });
+  });
+
+  it("finds the expected documents below their folders", () => {
+    assert.ok(documents().some(({ name }) => name.startsWith("expected/")));
   });
 
   it("rebuilds every valid document as the document, frozen, kind first, valid, and again from its own text", () => {

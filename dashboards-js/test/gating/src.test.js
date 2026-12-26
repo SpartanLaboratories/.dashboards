@@ -11,7 +11,7 @@ import { describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
 
 // The folders of src/ whose code is pure.
-const PURE_FOLDERS = ["elements", "kinds", "preview"];
+const PURE_FOLDERS = ["boards", "elements", "kinds", "preview"];
 const SRC = new URL("../../src/", import.meta.url);
 const BIN = new URL("../../bin/", import.meta.url);
 
@@ -257,6 +257,7 @@ describe("src/", () => {
         assert.ok(specifiersOf(code).fixed.includes(imports), `${file} imports ${imports}`);
       }
       if (names !== undefined) {
+        //language=RegExp
         assert.ok(new RegExp(`\\b${names}\\b`, "u").test(code), `${file} names ${names}`);
       }
     }

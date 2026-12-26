@@ -1,4 +1,61 @@
 {
   "schema": "board-index/1",
-  "repositories": []
+  "repositories": [
+    {
+      "owner": "example-owner",
+      "name": "example-repo",
+      "boards": [
+        {
+          "kind": "work-board",
+          "title": "example-repo · repository work board",
+          "documents": [
+            {
+              "key": "example-owner/example-repo/docs/plans/board.json",
+              "revision": "5d1235ebdb19768430c7263acbc83191456de47dfb2481bb51cc63efcb205c23",
+              "file": "file:///home/example/example-repo/docs/plans/board.json"
+            }
+          ],
+          "html": "file:///home/example/example-repo/docs/plans/index.html"
+        }
+      ]
+    },
+    {
+      "owner": "example-owner",
+      "name": "example-app",
+      "boards": [
+        {
+          "kind": "work-board",
+          "title": "example-app · repository work board",
+          "documents": [
+            {
+              "key": "example-owner/example-app/docs/plans/board.json",
+              "revision": "2db7c6cb0bf8053b488fbd30dc8980f8d79fe6d32a0365ad9b676d349f3215d0",
+              "file": "file:///home/example/example-app/docs/plans/.live/board.json"
+            }
+          ],
+          "html": "file:///home/example/example-app/docs/plans/.live/index.html",
+          "live": true
+        }
+      ]
+    },
+    {
+      "owner": "other-owner",
+      "name": ".example-boards",
+      "boards": [
+        {
+          "kind": "work-board",
+          "title": ".example-boards · repository work board",
+          "documents": [
+            {
+              "key": "other-owner/!.example-boards/docs/plans/board.json",
+              "revision": "a6695a0aef15da9ba65563ed0ede491008ba88879065181920d530cf9825823e",
+              "file": "file:///home/example/.example-boards/docs/plans/.live/board.json"
+            }
+          ],
+          "html": "file:///home/example/.example-boards/docs/plans/.live/index.html",
+          "live": true
+        }
+      ]
+    }
+  ]
 }

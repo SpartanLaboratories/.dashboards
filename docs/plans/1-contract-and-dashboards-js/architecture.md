@@ -858,7 +858,7 @@ changes.
 
 | Existing file | What it is | Verdict |
 |---|---|---|
-| `templates/work/board.html` | the repository work board: its renderer and its styles | In scope now as a port of the renderer, in both languages: unit 5 writes its JavaScript definition from it, and unit 15 its Kotlin definition, to unit 5's golden trees. Its styles are ported nowhere (above). The template: F3, then F4 |
+| `templates/work/board.html` | the repository work board: its renderer and its styles | **Noted 2026-12-25 ([issue 8](https://github.com/SpartanLaboratories/.dashboards/issues/8)):** this board's Source Tab, its data file as text, is left out; its form as elements is part of F7. In scope now as a port of the renderer, in both languages: unit 5 writes its JavaScript definition from it, and unit 15 its Kotlin definition, to unit 5's golden trees. Its styles are ported nowhere (above). The template: F3, then F4 |
 | `templates/work/org-board.html` | the org work board: its renderer and its styles | In scope now as a port of the renderer (units 6 and 16). The template: F3, then F4 |
 | `templates/work/dashboard.html` | the issue and tracking board: its renderer and its styles | In scope now as a port of the renderer (units 7 and 8, then 17 and 18; its Source Tab is left out, F7). The template: F3, then F4 |
 | `templates/state/system.html`, `templates/state/supersystem.html` | the state boards: their renderers and their styles | Follow-up F1, then F3 and F4 |
@@ -1350,7 +1350,7 @@ landed, module 4 publishes nothing, and no unit changes anything in another repo
 | F4 | The templates draw from the element tree: an HTML renderer of trees replaces each template's own renderer, display by display, so that an HTML board is made by the JavaScript definition every other renderer's tree is held equal to | `.dashboards` | F3 |
 | F5 | The writers and generators: what is the board's own (an event's effect on its data) moves into the JavaScript library, and what handles a request stays in the skill | `.dashboards` and the skill's repository | F3 |
 | F6 | The finders plug into the library's checks from outside it | the skill's repository | F2 |
-| F7 | In the applications: sound, the progress notes, and the Source Tab's plan forms as elements | `.dashboards` | units 25 and 26 |
+| F7 | **Noted 2026-12-25 ([issue 8](https://github.com/SpartanLaboratories/.dashboards/issues/8)):** it covers the repository work board's Source Tab too. In the applications: sound, the progress notes, and the Source Tab's plan forms as elements | `.dashboards` | units 25 and 26 |
 | F9 | Kotlin code that writes a board's data, and with it the definitions' models of the data as a surface of the library | `.dashboards` | a consumer that needs one |
 | F10 | A library that draws boards with SpartanUI, for another application or device family; and SpartanUI's own layout containers in place of the application's Layout, if SpartanUI gains them | `.dashboards`; `SpartanUI` | unit 31 |
 | F11 | The Board renderer and the Theme as a published library, `dashboards-compose`; the store behind a web address as `dashboards-web`; a Kotlin/JS target on `dashboards-core` | `.dashboards` | a second Compose application, or a second reader in a browser, such as OrganizationPage's Kotlin/JS front end, that wants to show a board |

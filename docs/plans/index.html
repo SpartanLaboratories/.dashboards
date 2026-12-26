@@ -631,11 +631,11 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
 {
   "schema": "work-board/1",
   "repo": "SpartanLaboratories/.dashboards",
-  "generated": "2026-12-25T17:13:56Z",
-  "asOf": "2026-12-25",
+  "generated": "2026-12-26T00:51:34Z",
+  "asOf": "2026-12-26",
   "tree": {
-    "ref": "feat/issue-7-js-preview",
-    "sha": "7aa0eee"
+    "ref": "main",
+    "sha": "3cf0a64"
   },
   "links": {
     "repoBoard": "../dashboards/index.html"
@@ -696,9 +696,9 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "branch": null,
       "system": null,
       "step": "implementation",
-      "detail": "3 of 10 units landed; #7 in progress; #8 up next.",
+      "detail": "4 of 10 units landed; #8 in progress; #9 up next.",
       "since": "2026-12-20T01:34:57Z",
-      "updated": "2026-12-24T00:23:11Z",
+      "updated": "2026-12-25T18:49:35Z",
       "qa": [],
       "qaMax": 3,
       "status": "building",
@@ -706,13 +706,13 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "landed": null,
       "reconciliation": {
         "state": "partial",
-        "landed": 3,
+        "landed": 4,
         "total": 10
       },
       "active": false,
       "chain": {
         "total": 10,
-        "landed": 3,
+        "landed": 4,
         "dropped": 0,
         "deferred": 0,
         "left": 0,
@@ -720,15 +720,19 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         "done": false,
         "current": [
           {
-            "issue": 7,
-            "slug": "js-preview",
+            "issue": 8,
+            "slug": "js-work-board",
             "step": "document"
           }
         ],
         "next": {
-          "issue": 8,
-          "slug": "js-work-board",
-          "blockedBy": []
+          "issue": 9,
+          "slug": "js-org-work-board",
+          "blockedBy": [
+            {
+              "issue": 8
+            }
+          ]
         },
         "units": [
           {
@@ -753,13 +757,13 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
             "n": 4,
             "issue": 7,
             "name": "The plain HTML preview",
-            "state": "current"
+            "state": "done"
           },
           {
             "n": 5,
             "issue": 8,
             "name": "The repository work board's JavaScript definition",
-            "state": "todo"
+            "state": "current"
           },
           {
             "n": 6,
@@ -1383,7 +1387,9 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         },
         {
           "issue": 7,
-          "state": "OPEN",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-25T17:20:33Z",
           "hold": "enables"
         }
       ],
@@ -1671,7 +1677,8 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
     {
       "issue": 7,
       "title": "The plain HTML preview",
-      "state": "OPEN",
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
       "created": "2026-12-20",
       "parent": 1,
       "waitsOn": [
@@ -1688,17 +1695,17 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         {
           "issue": 13,
           "state": "OPEN",
-          "hold": "blocks"
+          "hold": "enables"
         }
       ],
       "board": "1-contract-and-dashboards-js/7-js-preview/dashboard.html",
       "folder": "1-contract-and-dashboards-js/7-js-preview/",
-      "branch": "feat/issue-7-js-preview",
+      "branch": null,
       "system": "dashboards-js",
-      "step": "document",
-      "detail": "Document: 5 of 6 stages done; Document commit current.",
-      "since": "2026-12-25T16:40:10Z",
-      "updated": "2026-12-25T17:13:45Z",
+      "step": "landed",
+      "detail": "Landed in PR #46.",
+      "since": "2026-12-25T17:24:50Z",
+      "updated": "2026-12-25T17:24:50Z",
       "qa": [
         {
           "pass": 1,
@@ -1799,15 +1806,20 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         }
       ],
       "qaMax": 3,
-      "status": "building",
+      "status": "landed",
       "fixOf": null,
-      "landed": null,
+      "landed": {
+        "pr": 46,
+        "merge": "796226ece61977ac61f6c3957d8bdf084e619cf6",
+        "version": null,
+        "date": "2026-12-25"
+      },
       "reconciliation": {
-        "state": "partial",
+        "state": "as-built",
         "landed": null,
         "total": null
       },
-      "active": true,
+      "active": false,
       "systemName": "dashboards-js",
       "run": {
         "visits": [
@@ -1986,13 +1998,40 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
             "step": "document",
             "label": "Document · visit 1",
             "family": "landing",
-            "shade": 50,
+            "shade": 0,
             "from": "2026-12-25T09:07:50Z",
             "to": "2026-12-25T09:27:13Z",
             "ms": 1163000
+          },
+          {
+            "step": "document",
+            "label": "Document · visit 2",
+            "family": "landing",
+            "shade": 0,
+            "from": "2026-12-25T16:40:10Z",
+            "to": "2026-12-25T17:18:36Z",
+            "ms": 2306000
+          },
+          {
+            "step": "landing",
+            "label": "Landing",
+            "family": "landing",
+            "shade": 50,
+            "from": "2026-12-25T17:18:36Z",
+            "to": "2026-12-25T17:19:20Z",
+            "ms": 44000
+          },
+          {
+            "step": "merge",
+            "label": "Merge",
+            "family": "landing",
+            "shade": 100,
+            "from": "2026-12-25T17:19:20Z",
+            "to": "2026-12-25T17:20:32Z",
+            "ms": 72000
           }
         ],
-        "activeMs": 71226000,
+        "activeMs": 73648000,
         "untimed": 1,
         "rows": 8,
         "asBuilt": {
@@ -2062,7 +2101,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
           }
         ],
         "sized": "2026-12-24T00:23:11Z",
-        "merged": null
+        "merged": "2026-12-25T17:20:32Z"
       },
       "group": "1",
       "order": 4
@@ -2110,22 +2149,238 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
           "hold": "blocks"
         }
       ],
-      "board": null,
-      "folder": null,
-      "branch": null,
+      "board": "1-contract-and-dashboards-js/8-js-work-board/dashboard.html",
+      "folder": "1-contract-and-dashboards-js/8-js-work-board/",
+      "branch": "feat/issue-8-js-work-board",
       "system": "dashboards-js",
-      "step": null,
-      "detail": "Filed as #8; its run has not started.",
-      "qa": [],
-      "qaMax": null,
-      "status": "next",
+      "step": "document",
+      "detail": "Document: 4 of 6 stages done; State boards current.",
+      "since": "2026-12-25T23:38:07Z",
+      "updated": "2026-12-26T00:39:50Z",
+      "qa": [
+        {
+          "pass": 1,
+          "verdict": "changes-requested",
+          "date": "2026-12-25",
+          "at": "2026-12-25T22:27:09Z",
+          "findings": {
+            "test": 12,
+            "code": 3
+          },
+          "severity": {
+            "minor": 0,
+            "other": 15
+          },
+          "route": "remediation",
+          "note": "Changes requested, with twelve findings in the tests and three in the code. All were fixed; the package then had 728 tests, up from 703, and every one passed."
+        },
+        {
+          "pass": 2,
+          "verdict": "changes-requested",
+          "date": "2026-12-25",
+          "at": "2026-12-25T22:50:40Z",
+          "findings": {
+            "test": 4,
+            "code": 1
+          },
+          "severity": {
+            "minor": 1,
+            "other": 4
+          },
+          "route": "remediation",
+          "note": "Changes requested, with four findings in the tests and one in the code, one of the five minor. All were fixed; the package then had 739 tests, up from 728, and every one passed."
+        },
+        {
+          "pass": 3,
+          "verdict": "changes-requested",
+          "date": "2026-12-25",
+          "at": "2026-12-25T23:29:25Z",
+          "findings": {
+            "test": 5,
+            "code": 2
+          },
+          "severity": {
+            "minor": 0,
+            "other": 7
+          },
+          "route": "on-the-spot",
+          "note": "Changes requested, with five findings in the tests and two in the code, small faults in the text of a title. All seven were fixed, with one more gap of the same kind, and each fix in the code had a test seen failing before it. The package then had 745 tests, and every one passed. No review has read the build since these fixes.",
+          "inPlace": "fixed"
+        }
+      ],
+      "qaMax": 3,
+      "status": "building",
+      "fixOf": null,
       "landed": null,
-      "reconciliation": null,
-      "active": false,
-      "next": true,
-      "blockedBy": [],
+      "reconciliation": {
+        "state": "partial",
+        "landed": null,
+        "total": null
+      },
+      "active": true,
       "systemName": "dashboards-js",
-      "run": null,
+      "run": {
+        "visits": [
+          {
+            "step": "interview",
+            "label": "Interview · visit 1",
+            "family": "planning",
+            "shade": 33,
+            "from": "2026-12-25T18:49:35Z",
+            "to": "2026-12-25T19:05:49Z",
+            "ms": 974000
+          },
+          {
+            "step": "interview",
+            "label": "Interview · visit 2",
+            "family": "planning",
+            "shade": 33,
+            "from": "2026-12-25T19:08:08Z",
+            "to": "2026-12-25T19:08:45Z",
+            "ms": 37000
+          },
+          {
+            "step": "research",
+            "label": "Research",
+            "family": "planning",
+            "shade": 67,
+            "from": "2026-12-25T19:08:45Z",
+            "to": "2026-12-25T19:08:45Z",
+            "ms": 0
+          },
+          {
+            "step": "plan",
+            "label": "Plan",
+            "family": "planning",
+            "shade": 100,
+            "from": "2026-12-25T19:08:45Z",
+            "to": "2026-12-25T21:26:58Z",
+            "ms": 8293000
+          },
+          {
+            "step": "branch",
+            "label": "Branch",
+            "family": "build",
+            "shade": 0,
+            "from": "2026-12-25T21:26:58Z",
+            "to": "2026-12-25T21:29:04Z",
+            "ms": 126000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-12-25T21:29:04Z",
+            "to": "2026-12-25T22:12:00Z",
+            "ms": 2576000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 1",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-25T22:12:00Z",
+            "to": "2026-12-25T22:27:09Z",
+            "ms": 909000
+          },
+          {
+            "step": "remediation",
+            "label": "Correction",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-25T22:27:09Z",
+            "to": "2026-12-25T22:38:10Z",
+            "ms": 661000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 2",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-25T22:38:10Z",
+            "to": "2026-12-25T22:50:40Z",
+            "ms": 750000
+          },
+          {
+            "step": "remediation",
+            "label": "Correction of Quality Review 2",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-25T22:50:40Z",
+            "to": "2026-12-25T22:57:46Z",
+            "ms": 426000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 3",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-25T22:57:46Z",
+            "to": "2026-12-25T23:29:25Z",
+            "ms": 1899000
+          },
+          {
+            "step": "remediation",
+            "label": "Correction of Quality Review 3 · visit 1",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-25T23:29:25Z",
+            "to": "2026-12-25T23:29:56Z",
+            "ms": 31000
+          },
+          {
+            "step": "remediation",
+            "label": "Correction of Quality Review 3 · visit 2",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-25T23:32:10Z",
+            "to": "2026-12-25T23:38:07Z",
+            "ms": 357000
+          }
+        ],
+        "activeMs": 17039000,
+        "untimed": 1,
+        "rows": 10,
+        "asBuilt": {
+          "as-planned": 8,
+          "amended": 2
+        },
+        "qa": [
+          {
+            "pass": 1,
+            "verdict": "changes-requested",
+            "at": "2026-12-25T22:27:09Z",
+            "findings": {
+              "test": 12,
+              "code": 3
+            },
+            "route": "remediation"
+          },
+          {
+            "pass": 2,
+            "verdict": "changes-requested",
+            "at": "2026-12-25T22:50:40Z",
+            "findings": {
+              "test": 4,
+              "code": 1
+            },
+            "route": "remediation"
+          },
+          {
+            "pass": 3,
+            "verdict": "changes-requested",
+            "at": "2026-12-25T23:29:25Z",
+            "findings": {
+              "test": 5,
+              "code": 2
+            },
+            "route": "on-the-spot"
+          }
+        ],
+        "sized": "2026-12-25T18:49:35Z",
+        "merged": null
+      },
       "group": "1",
       "order": 5
     },
@@ -2163,10 +2418,16 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "detail": "Filed as #9; its run has not started.",
       "qa": [],
       "qaMax": null,
-      "status": "not-started",
+      "status": "next",
       "landed": null,
       "reconciliation": null,
       "active": false,
+      "next": true,
+      "blockedBy": [
+        {
+          "issue": 8
+        }
+      ],
       "systemName": "dashboards-js",
       "run": null,
       "group": "1",
@@ -2340,8 +2601,10 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         },
         {
           "issue": 7,
-          "state": "OPEN",
-          "build": "blocking",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-25T17:20:33Z",
+          "build": "clear",
           "locality": "local-repository"
         },
         {
@@ -2400,7 +2663,8 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         {
           "issue": 7,
           "title": "The plain HTML preview",
-          "state": "OPEN"
+          "state": "CLOSED",
+          "stateReason": "COMPLETED"
         },
         {
           "issue": 8,
@@ -2637,6 +2901,9 @@ const plural=(n,one,many)=>`${n} ${Number(n)===1?one:(many||one+"s")}`;
 /* every title pair() shows is the issue's own, quoted verbatim and marked data-issue-title (GUIDANCE.md §4, "An issue's title is quoted
    verbatim"): a sizing named in it is a defect in the issue, which the checks flag rather than fail the board */
 const pair=(n,title,repo)=>{ const b=boardOf(n,repo), t=codeOnly(title), m=` data-issue-title="${esc(n)}"`; return `${ext(ghUrl(n,repo),ilabel(n,repo))} ${b?`<a href="${esc(b)}" title="#${esc(n)}: its issue board"${m}>${t}</a>`:`<span${m}>${t}</span>`}`; };
+/* the issues that landed together with one (plan/RULES.md §5, "Landed together"): the other issues its pull request closed, in words, each linked;
+   never a chain's StepBar nor a nested line, as they are no sub-issues of it */
+const landedWithText=(list,repo)=>{ const L=(Array.isArray(list)?list:[]).filter(n=>Number.isInteger(n)&&n>0).map(n=>ilink(n,repo)); return L.length?`landed together with ${L.length>1?`${L.slice(0,-1).join(", ")} and `:""}${L[L.length-1]}`:""; };
 /* #n and owner/repo#n are linked in one pass; "PR #n" is a pull request, never an issue's board */
 const rich=s=>String(s==null?"":s).split("`").map((p,i)=>i%2?`<code>${esc(p)}</code>`:esc(p).replace(/(^|[\s(>;,])(?:PR #(\d+)|([\w.-]+\/[\w.-]+)#(\d+)|#(\d+))\b/g,(m,a,pr,r,rn,n)=>a+(pr?ext(`https://github.com/${B.repo}/pull/${pr}`,`PR #${esc(pr)}`):r?ilink(rn,r):ilink(n)))).join("");
 const sysOf=sl=>SYS.find(s=>s.slug===sl);
@@ -2742,8 +3009,8 @@ const unitRunWord=u=>u.step==="halted"?"waiting on you":u.step==="escalated"?"es
 function chainText(c){ const extra=[c.dropped?`${c.dropped} dropped`:"",c.deferred?`${c.deferred} deferred`:"",c.left?`${c.left} left for later`:""].filter(Boolean);
   if(c.done) return [`<b>${c.closed?"closed":"landed"}</b> · ${c.landed} of ${c.total}`,...extra].join(" · ");
   if(c.planned) return [`<b>planned</b> · ${c.total?`${c.total} unit${c.total===1?"":"s"}`:"no units yet"}`,...extra].join(" · ");
-  return [`<b>${c.landed} of ${c.total} landed</b>`,...(c.current||[]).map(u=>`${u.issue?ilink(u.issue):esc(u.slug)} ${unitRunWord(u)}`),
-    c.next?`${c.next.issue?ilink(c.next.issue):esc(c.next.slug)} up next${(c.next.blockedBy||[]).length?`, blocked by ${c.next.blockedBy.map(blockerRef).join(", ")}`:""}`:"",...extra].filter(Boolean).join(" · "); }
+  return [`<b>${c.landed} of ${c.total} landed</b>`,...(c.current||[]).map(u=>`${u.issue?ilink(u.issue,u.repo):esc(u.slug)} ${unitRunWord(u)}`),
+    c.next?`${c.next.issue?ilink(c.next.issue,c.next.repo):esc(c.next.slug)} up next${(c.next.blockedBy||[]).length?`, blocked by ${c.next.blockedBy.map(blockerRef).join(", ")}`:""}`:"",...extra].filter(Boolean).join(" · "); }
 /* a run that waits on you, halted or escalated, on a row with a run board (its own, or its tracking board's unit row): its mark
    stopped to the Ring alone, still (GUIDANCE.md §1), never pulsing and never only the yellow Pill */
 const heldRow=r=>["halted","escalated"].includes(stOf(r))&&!!(r.board||r.parent);
@@ -2801,11 +3068,13 @@ const treeSave=()=>{ try{ localStorage.setItem(TREE_KEY,JSON.stringify(Object.fr
 /* the issue a folder's chain names as the folder's parent: its next-to-last numbered segment */
 const treeFolderParent=f=>{ const m=String(f||"").replace(/\\/g,"/").split("/").filter(s=>/^\d+-/.test(s)); return m.length>1?Number(m[m.length-2].split("-")[0]):null; };
 function issueForest(rows,groups,road){
-  const N=new Map(), of=n=>{ let x=N.get(n); if(!x){ x={issue:n,row:null,title:null,parent:null,byFolder:false,state:null,stateReason:null,at:null,kids:[],up:null,head:null}; N.set(n,x); } return x; };
+  const N=new Map(), of=(n,repo)=>{ const k=repo?`${repo}#${n}`:n; let x=N.get(k); if(!x){ x={key:k,issue:n,repo:repo||null,row:null,title:null,parent:null,byFolder:false,state:null,stateReason:null,at:null,kids:[],up:null,head:null}; N.set(k,x); } return x; };
   rows.forEach(r=>{ const x=of(r.issue); x.row=r; x.title=r.title; if(r.parent) x.parent=r.parent; });
   groups.forEach(g=>{ if(g.issue==null) return; const x=of(g.issue); if(!x.title) x.title=g.title; });
   road.forEach(m=>{ const x=of(m.issue); if(!x.title) x.title=m.title; x.state=m.state||x.state; x.stateReason=m.stateReason||x.stateReason;
-    (m.items||[]).forEach((i,k)=>{ const c=of(i.issue); c.at=k+1; if(!c.title) c.title=i.title||null; if(!c.state){ c.state=i.state||null; c.stateReason=i.stateReason||null; } if(c.parent==null) c.parent=m.issue; }); });
+    /* a roadmap's units keep their own parents: it nests none of them; a sub-issue in another repository is a line of its own */
+    if(m.spans) return;
+    (m.items||[]).forEach((i,k)=>{ const c=of(i.issue,i.repo); c.at=k+1; if(!c.title) c.title=i.title||null; if(!c.state){ c.state=i.state||null; c.stateReason=i.stateReason||null; } if(c.parent==null) c.parent=m.issue; }); });
   rows.forEach(r=>{ const x=N.get(r.issue); if(x.parent==null&&!r.fixOf){ const p=treeFolderParent(r.folder); if(p!=null&&p!==x.issue&&N.has(p)){ x.parent=p; x.byFolder=true; } } });
   const nodes=[...N.values()];
   /* a link that would close a loop is not drawn */
@@ -2828,17 +3097,17 @@ const treeUnitState=x=>{ const s=x.row?stOf(x.row):null;
   if(TREE_AT_WORK.has(s)) return "cur";
   const below=treeChain(x); if(below.some(u=>u.st!=="todo")) return "cur";
   return x.row||x.state==="OPEN"||below.length?"todo":null; };
-const treeChain=x=>x.kids.filter(k=>!k.byFolder).map(k=>({name:k.title||`#${k.issue}`,st:treeUnitState(k)})).filter(u=>u.st);
+const treeChain=x=>x.kids.filter(k=>!k.byFolder).map(k=>({name:k.title||`${k.repo?k.repo.split("/").pop():""}#${k.issue}`,st:treeUnitState(k)})).filter(u=>u.st);
 const treeBusy=x=>!!((x.row&&(x.row.active||TREE_BUSY.has(stOf(x.row))))||x.kids.some(treeBusy));
 const treeOpen=(k,x)=>treePref.has(k)?treePref.get(k):treeBusy(x);
 /* the tree, depth first, as the table's flat Rows; a heading entry ({head}) where the rest begin */
 function treeFlat(f,scope){ const out=[]; let last=null;
-  const walk=(x,depth,rails,isLast,up,vis)=>{ const k=scope+x.issue, open=x.kids.length?treeOpen(k,x):false; out.push({x,k,depth,rails,last:isLast,up,open,hidden:!vis});
-    x.kids.forEach((c,i)=>walk(c,depth+1,depth?[...rails,!isLast]:[],i===x.kids.length-1,String(x.issue),vis&&open)); };
+  const walk=(x,depth,rails,isLast,up,vis)=>{ const k=scope+x.key, open=x.kids.length?treeOpen(k,x):false; out.push({x,k,depth,rails,last:isLast,up,open,hidden:!vis});
+    x.kids.forEach((c,i)=>walk(c,depth+1,depth?[...rails,!isLast]:[],i===x.kids.length-1,String(x.key),vis&&open)); };
   f.roots.forEach(x=>{ if(x.head&&x.head!==last){ out.push({head:x.head}); last=x.head; } walk(x,0,[],true,"",true); });
   return out; }
 /* a Row's tree attributes; its depth goes on the Row's style (--d) */
-const treeAttrs=e=>` data-node="${esc(e.x.issue)}" data-up="${esc(e.up)}"${e.x.kids.length?" data-kids":""}${e.hidden?" hidden":""}`;
+const treeAttrs=e=>` data-node="${esc(e.x.key)}" data-up="${esc(e.up)}"${e.x.kids.length?" data-kids":""}${e.hidden?" hidden":""}`;
 const treeWord=n=>plural(n,"sub-issue");
 const treeBtn=e=>{ const x=e.x, n=x.kids.length; return n?`<button type="button" class="tw" data-tw="${esc(e.k)}" data-of="#${esc(x.issue)}, ${esc(treeWord(n))}" aria-expanded="${e.open}" aria-label="${e.open?"Collapse":"Expand"} #${esc(x.issue)}, ${esc(treeWord(n))}" title="${e.open?"Collapse":"Expand"} #${esc(x.issue)}, ${esc(treeWord(n))}"></button>`:""; };
 /* the guide lines, drawn after the cell's content and placed by CSS: a rail for each open ancestor column, then this Row's own tee or elbow */
@@ -2850,7 +3119,7 @@ const treeBelow=x=>{ let w=0; x.kids.forEach(c=>{ w+=treeCount(c,r=>!!r.active);
 /* a line with no Row of its own: the tracker's state, and "not started" (dashed) for an open sub-issue with no run; a closing reason as the status Legend names it */
 const treeBareStatus=x=>x.state==="CLOSED"?(x.stateReason==="NOT_PLANNED"?"not-planned":x.stateReason==="DUPLICATE"?"duplicate":null):(!x.kids.length&&x.state==="OPEN"?"not-started":null);
 function treeBare(e){ const x=e.x, st=treeBareStatus(x), word=closedWord(x)||String(x.state||"").toLowerCase();
-  return `<tr class="run${st==="not-started"?" nob":""}" style="--d:${e.depth}"${treeAttrs(e)}><td>${treeBtn(e)}<span class="t">${x.title?pair(x.issue,x.title):ilink(x.issue)}</span>${x.kids.length?treeBelow(x):""}${treeGuides(e)}</td><td>${st?pill(STATUS[st]):word?`<small>${esc(word)}</small>`:""}</td><td></td><td></td><td></td><td></td></tr>${chainRow(x,e)}`; }
+  return `<tr class="run${st==="not-started"?" nob":""}" style="--d:${e.depth}"${treeAttrs(e)}><td>${treeBtn(e)}<span class="t">${x.title?pair(x.issue,x.title,x.repo||undefined):ilink(x.issue,x.repo||undefined)}</span>${x.kids.length?treeBelow(x):""}${treeGuides(e)}</td><td>${st?pill(STATUS[st]):word?`<small>${esc(word)}</small>`:""}</td><td></td><td></td><td></td><td></td></tr>${chainRow(x,e)}`; }
 const treeUsed=f=>f.nodes.filter(x=>!x.row).map(treeBareStatus).filter(Boolean);
 const treeLegend=f=>f.nodes.some(x=>x.kids.length)?`<span><span class="twk" aria-hidden="true">▾ ▸</span> an issue that owns sub-issues, indented under it: its Button hides or shows them, each kept in this browser</span>`:"";
 function treeSync(tbl){ const on=new Map(); tbl.querySelectorAll("tr.run[data-node]").forEach(tr=>{ const up=tr.dataset.up, show=!up||on.get(up)===true; tr.hidden=!show; const b=tr.querySelector(":scope>td>button.tw"); on.set(tr.dataset.node,show&&!!b&&b.getAttribute("aria-expanded")==="true"); const nx=tr.nextElementSibling; if(nx&&nx.classList.contains("chainrow")) nx.hidden=!show; }); }
@@ -2882,13 +3151,13 @@ function render(){
     const st=stOf(r), qa=qaShown(r);
       /* "closed" beside a clear dependency says nothing its pill does not: only a closing reason is kept there */
       const iss=(x,bub,dep)=>{ const cw=closedWord(x), say=cw&&!(dep&&x.build==="clear"&&cw==="closed"); return `<span class="dep-item">${ilink(x.issue,x.repo)} ${bub}${say?`<small>${esc(cw)}</small>`:""}</span>`; };
-      h+=`<tr class="run${st==="no-board"||st==="not-started"||st==="next"?" nob":""}" data-sys="${esc(r.system||"")}" style="--d:${e.depth}"${treeAttrs(e)}><td>${treeBtn(e)}<span class="t">${pair(r.issue,r.title)}</span>${e.x.kids.length?treeBelow(e.x):""}<div class="sub"><span class="${r.systemArchived?"sysarch":""}"><span class="sw" data-sys="${esc(r.system||"")}"></span>${esc(r.systemName||"no system recorded")}</span>${r.systemArchived?` <span class="archtag">⊟ archived</span>`:""}${r.parent&&!e.x.up?` · part of ${ilink(r.parent)}`:""}${r.fixOf?` · fix to ${ilink(r.fixOf)}`:""}</div>${treeGuides(e)}</td><td>${r.chain?chainCell(r,st):pill(STATUS[stShown(r)],landedInto(r)?`landed into ${landedInto(r)}`:"",r.active?" fullpulse":st==="next"?" upnext-ring":heldRow(r)?" held":"")}${st==="next"?`<div class="tags">${TAG_NEXT}${blockedPill(r)}</div>`:""}${reconTag(r)}${r.tracker&&r.tracker.pr?`<div class="sub">${ext(`https://github.com/${B.repo}/pull/${r.tracker.pr.number}`,`PR #${esc(r.tracker.pr.number)}`)} ${r.tracker.pr.state==="MERGED"?"merged":"open"}</div>`:""}${r.step?`<div class="sub">step ${esc(stepLabel(r.step,rowCtx(r)))}</div>`:""}${r.branch?`<div class="sub">branch <code>${esc(r.branch)}</code></div>`:""}</td><td>${rich(r.detail||"")}${r.landed?`<div class="sub">${[r.landed.pr?`PR #${esc(r.landed.pr)}`:"",r.landed.version?esc(r.landed.version):"",r.landed.date?when(r.landed.date):""].filter(Boolean).join(" · ")}</div>`:""}</td><td>${qa.length?`<div class="qas">${qa.map(p=>{ const d=QA[qaKey(r,p)]; return `<span class="qa1">${pill(d,`${passName(p.pass)} · ${d.l}`)}${inPlaceMark(p)}${(typeof hook==="function"?hook("review-cell",r,p):"")}</span>`; }).join("")}</div>`:""}${qa.length&&r.qaMax?`<div class="sub">of at most ${esc(r.qaMax)}</div>`:""}</td><td>${(r.waitsOn||[]).length?`<div class="deps">${r.waitsOn.map(x=>iss(x,depPill(x),1)).join("")}</div>`:""}</td><td>${(r.blocks||[]).length?`<div class="deps">${r.blocks.map(x=>iss(x,pill(HOLD[holdOf(x,r)]))).join("")}</div>`:""}</td></tr>${chainRow(r,e)}`; });
+      h+=`<tr class="run${st==="no-board"||st==="not-started"||st==="next"?" nob":""}" data-sys="${esc(r.system||"")}" style="--d:${e.depth}"${treeAttrs(e)}><td>${treeBtn(e)}<span class="t">${pair(r.issue,r.title)}</span>${e.x.kids.length?treeBelow(e.x):""}<div class="sub"><span class="${r.systemArchived?"sysarch":""}"><span class="sw" data-sys="${esc(r.system||"")}"></span>${esc(r.systemName||"no system recorded")}</span>${r.systemArchived?` <span class="archtag">⊟ archived</span>`:""}${r.parent&&!e.x.up?` · part of ${ilink(r.parent)}`:""}${r.fixOf?` · fix to ${ilink(r.fixOf)}`:""}</div>${treeGuides(e)}</td><td>${r.chain?chainCell(r,st):pill(STATUS[stShown(r)],landedInto(r)?`landed into ${landedInto(r)}`:"",r.active?" fullpulse":st==="next"?" upnext-ring":heldRow(r)?" held":"")}${st==="next"?`<div class="tags">${TAG_NEXT}${blockedPill(r)}</div>`:""}${reconTag(r)}${r.tracker&&r.tracker.pr?`<div class="sub">${ext(`https://github.com/${B.repo}/pull/${r.tracker.pr.number}`,`PR #${esc(r.tracker.pr.number)}`)} ${r.tracker.pr.state==="MERGED"?"merged":"open"}</div>`:""}${r.landedWith?`<div class="sub">${landedWithText(r.landedWith.issues)} in ${ext(`https://github.com/${B.repo}/pull/${r.landedWith.pr}`,`PR #${esc(r.landedWith.pr)}`)}</div>`:""}${r.step?`<div class="sub">step ${esc(stepLabel(r.step,rowCtx(r)))}</div>`:""}${r.branch?`<div class="sub">branch <code>${esc(r.branch)}</code></div>`:""}</td><td>${rich(r.detail||"")}${r.landed?`<div class="sub">${[r.landed.pr?`PR #${esc(r.landed.pr)}`:"",r.landed.version?esc(r.landed.version):"",r.landed.date?when(r.landed.date):""].filter(Boolean).join(" · ")}</div>`:""}</td><td>${qa.length?`<div class="qas">${qa.map(p=>{ const d=QA[qaKey(r,p)]; return `<span class="qa1">${pill(d,`${passName(p.pass)} · ${d.l}`)}${inPlaceMark(p)}${(typeof hook==="function"?hook("review-cell",r,p):"")}</span>`; }).join("")}</div>`:""}${qa.length&&r.qaMax?`<div class="sub">of at most ${esc(r.qaMax)}</div>`:""}</td><td>${(r.waitsOn||[]).length?`<div class="deps">${r.waitsOn.map(x=>iss(x,depPill(x),1)).join("")}</div>`:""}</td><td>${(r.blocks||[]).length?`<div class="deps">${r.blocks.map(x=>iss(x,pill(HOLD[holdOf(x,r)]))).join("")}</div>`:""}</td></tr>${chainRow(r,e)}`; });
   $("#runs").innerHTML=h+"</tbody>"; paint($("#runs")); treeRefocus(treeFocused);
   const tops=new Map(); ROWS.filter(r=>!r.systemArchived).forEach(r=>{ const s=sysOf(r.system), k=sysLit(s)?sysK(s):0; if(!tops.has(k)) tops.set(k,{c:sysColour(r.system),n:new Set()}); tops.get(k).n.add(k?(s.top||s.name):"no system colour"); });
   const used=new Set([...ROWS.filter(r=>!r.chain||["halted","escalated","abandoned"].includes(stOf(r))).map(stShown),...treeUsed(forest)]), qv=new Set(ROWS.flatMap(r=>qaShown(r).map(p=>qaKey(r,p)))), dv=new Set(ROWS.flatMap(r=>(r.waitsOn||[]).map(x=>x.build).filter(k=>DEP[k]))), lv=new Set(ROWS.flatMap(r=>(r.waitsOn||[]).map(locOf).filter(Boolean).map(L=>L.k))), dn=ROWS.some(r=>(r.waitsOn||[]).some(x=>x.why)), hv=new Set(ROWS.flatMap(r=>(r.blocks||[]).map(x=>holdOf(x,r))));
   $("#runs-key").innerHTML=treeLegend(forest)+[...tops.values()].map(v=>`<span><i class="sbar" style="--c:${v.c}"></i>${esc([...v.n].join(", "))}</span>`).join("")+(ROWS.some(r=>r.systemArchived)?`<span><i class="sbar arch" style="--c:var(--muted)"></i><span class="archtag">⊟ archived</span>its system is archived: no longer developed, no colour of its own</span>`:"")+(()=>{ const sts=new Set(forest.nodes.flatMap(x=>chainUnits(x.row||x,x).map(u=>u.st))); return (sts.has("done")?`<span><i class="sbk"></i>a tracking issue's unit, in landing order: landed</span>`:"")+(sts.has("cur")?`<span><i class="sbk cur"></i>bold: a unit in progress, or complete and not merged</span>`:"")+(sts.has("todo")?`<span><i class="sbk todo"></i>dashed: a unit to come</span>`:""); })()+Object.keys(STATUS).filter(k=>used.has(k)).map(k=>`<span>${pill(STATUS[k])}${STATUS[k].desc?` ${esc(STATUS[k].desc)}`:""}</span>`).join("")+LANDED_INTO_KEY()+[...qv].filter(v=>QA[v]).map(v=>`<span>${pill(QA[v])} ${v==="running"?`the ${REVIEW} running now`:v==="none"?`a ${REVIEW} recorded as running on a board that has landed or was cancelled: no verdict on record`:`a ${REVIEW} verdict`}, by its ${PASS_NAME} number</span>`).join("")+["fixed","fixing"].map(k=>ROWS.flatMap(r=>qaShown(r)).find(p=>p.inPlace===k)).filter(Boolean).map(p=>`<span>${inPlaceMark(p)} ${esc(INPLACE.desc[p.inPlace])}</span>`).join("")+Object.keys(DEP).filter(k=>dv.has(k)).map(k=>`<span>${pill(DEP[k])} a dependency's build state: ${esc(DEP[k].desc)}</span>`).join("")+Object.keys(LOC).filter(k=>lv.has(k)).map(k=>`<span>${locChip({k},k==="external"?"external · name":"")} a dependency's locality: ${esc(LOC[k].desc)}</span>`).join("")+(dn?`<span>a dependency with no build state or locality drawn: no rule fits (its reason on hover)</span>`:"")+Object.keys(HOLD).filter(k=>hv.has(k)).map(k=>`<span>${pill(HOLD[k])} ${esc(HOLD[k].desc)}</span>`).join("")+(ROWS.some(r=>r.active)?`<span><i class="gl"></i>FullPulse, breathing: being worked on now</span>`:"")+(ROWS.some(heldRow)?`<span><i class="hold"></i>Ring alone, still: being worked on, paused while the run waits on you</span>`:"")+(used.has("next")?`<span><i class="nx"></i>${TAG_NEXT} still outer Ring: the next unit, not started</span>`:"")+(ROWS.some(r=>stOf(r)==="next"&&(r.blockedBy||[]).length)?`<span>${pill(BLOCKED,"blocked by #n")} a blocker of the next unit has not landed</span>`:"")+(used.has("no-board")||used.has("not-started")||used.has("next")?`<span><i class="pln"></i>dashed: not started</span>`:"")+Object.keys(RECON).filter(k=>ROWS.some(r=>(reconOf(r)||{}).state===k)).map(k=>`<span>${pill(RECON[k])} ${esc(RECON[k].desc)}</span>`).join("")+(ROWS.length?"":`<span><i class="pln"></i>no runs recorded yet</span>`)+(typeof hook==="function"?hook("runs-legend"):"");
   const cards=[];
-  cards.push(`<div class="card"><h3>Roadmap <small>${(B.roadmap||[]).length} item${(B.roadmap||[]).length===1?"":"s"} · ${day(B.asOf||"")}</small></h3>${(B.roadmap||[]).length?`<ul class="issues">${B.roadmap.map(m=>`<li><span class="nm">${pair(m.issue,m.title)}</span><ul class="issues">${(m.items||[]).map(i=>`<li><span class="nm">${i.title?pair(i.issue,i.title):ilink(i.issue)} <small>${esc(closedWord(i)||(i.state||"").toLowerCase())}</small></span></li>`).join("")}</ul></li>`).join("")}</ul>`:`<p class="lede">No tracking issue is open.</p>`}</div>`);
+  cards.push(`<div class="card"><h3>Roadmap <small>${(B.roadmap||[]).length} item${(B.roadmap||[]).length===1?"":"s"} · ${day(B.asOf||"")}</small></h3>${(B.roadmap||[]).length?`<ul class="issues">${B.roadmap.map(m=>`<li><span class="nm">${pair(m.issue,m.title)}</span><ul class="issues">${(m.items||[]).map(i=>`<li><span class="nm">${i.title?pair(i.issue,i.title,i.repo):ilink(i.issue,i.repo)} <small>${esc(closedWord(i)||(i.state||"").toLowerCase())}</small></span></li>`).join("")}</ul></li>`).join("")}</ul>`:`<p class="lede">No tracking issue is open.</p>`}</div>`);
   const un=B.unscheduled||[];
   cards.push(`<div class="card"><h3>Unscheduled issues <small>${un.length} open · ${day(B.asOf||"")}</small></h3>${un.length?`<ul class="issues">${un.map(i=>`<li><span class="nm"><span class="sw" data-sys="${esc(i.system||"")}"></span>${pair(i.issue,i.title)}${i.labels&&i.labels.length?` <small>${esc(i.labels.join(" · "))}</small>`:""}</span></li>`).join("")}</ul>`:`<p class="lede">Every open issue sits on a roadmap item.</p>`}</div>`);
   cards.push(`<div class="card"><h3>Plans and documents</h3><ul class="docs">${!B.live&&LIVE_WB?`<li><a href="${esc(LIVE_WB)}">The live repository work board</a> — every run as it is now, on this machine</li>`:""}<li>${linkOr(sharedLink("repoBoard"),"Repository state board")} — the repository as built</li><li>${linkOr(docHref(sharedLink("readme")),"docs/plans/README.md")} — how to read an issue board</li>${ROWS.filter(r=>r.board).map(r=>`<li>${pair(r.issue,r.title)} — issue board</li>`).join("")}</ul></div>`);
@@ -3481,7 +3750,7 @@ const keyOf=(n,repo)=>issueKey(repo||own(),n);
 /* every issue the board names: its Rows, and every issue a Row waits on */
 function model(){ const N=new Map(), rows=Array.isArray(ROWS)?ROWS:[];
   rows.forEach(r=>{ if(!r||!Number.isInteger(r.issue)) return; const k=keyOf(r.issue); if(!N.has(k)) N.set(k,{key:k,issue:r.issue,repo:null,row:r,dep:null,order:r.issue,deps:[]}); });
-  rows.forEach(r=>{ const me=r&&N.get(keyOf(r.issue)); if(!me||me.row!==r) return; (Array.isArray(r.waitsOn)?r.waitsOn:[]).forEach(x=>{ if(!x||!Number.isInteger(x.issue)) return;
+  rows.forEach(r=>{ const me=r&&N.get(keyOf(r.issue)); if(!me||me.row!==r||r.spans) return; (Array.isArray(r.waitsOn)?r.waitsOn:[]).forEach(x=>{ if(!x||!Number.isInteger(x.issue)) return;
     const rp=x.repo&&x.repo!==own()?String(x.repo):null, k=keyOf(x.issue,rp); if(!N.has(k)) N.set(k,{key:k,issue:x.issue,repo:rp,row:null,dep:x,order:(rp?1e6:0)+x.issue,deps:[]}); if(!me.deps.includes(k)) me.deps.push(k); }); });
   return N; }
 /* open: its code not merged (a Row not landed, merged or closed; another issue still open and not clear) */
@@ -3493,6 +3762,8 @@ function kit(N){ const label=k=>{ const n=N.get(k); return !n?String(k):n.repo?`
   const name=k=>{ const n=N.get(k); if(!n) return esc(k); return n.row?pair(n.issue,n.row.title):ilink(n.issue,n.repo); };
   const word=k=>{ const n=N.get(k); return !n?String(k):n.repo?`${n.repo}#${n.issue}`:`#${n.issue}`; };
   return {label,cls,state,name,word}; }
+/* a roadmap waits on every one of its units, so it is no more an issue waiting: its own waits are left out of the ranking and the drawing */
+const roadmapSaid=()=>(Array.isArray(ROWS)?ROWS:[]).some(r=>r&&r.spans)?`<span>a roadmap waits on all its units, and is not counted as waiting on them</span>`:"";
 function ranked(N,G){ return [...N.values()].filter(isOpen).map(n=>({n,R:W.reach(G,n.key)})).filter(x=>x.R.n>0).sort((a,b)=>b.R.n-a.R.n||b.R.K-a.R.K||G.cmp(a.n.key,b.n.key)); }
 const sel=()=>typeof SELECTION!=="undefined"&&SELECTION?SELECTION:null;
 /* the element focused inside the Tab, found again after a redraw */
@@ -3509,7 +3780,7 @@ function draw(el){ const N=model(), G=W.graph([...N.values()]), rank=ranked(N,G)
   const o={label:T.label,cls:T.cls,state:T.state,name:T.name,centre:c,pick,sel:k=>k,title:`What waits on ${T.word(CENTRE)}, by its longest chain of waits`,aria:(x,k)=>`${T.word(x)}: ${T.state(x)}, ${plural(k,"wait")} from ${T.word(CENTRE)}`};
   const item=x=>{ const k=x.n.key, t=x.n.row?`<span data-issue-title="${esc(x.n.issue)}">${codeOnly(x.n.row.title)}</span>`:esc(T.word(k));
     return `<li><button type="button" class="wait-rank-button" data-centre="${esc(k)}" data-sel-key="${esc(k)}" aria-current="${k===CENTRE}"><span class="n">${esc(T.label(k))}</span><span class="t">${t} <small>${esc(T.state(k))}</small></span><span class="c">${x.R.n}</span><span class="s">${plural(x.R.n,"issue")} waiting · the longest chain ${plural(x.R.K,"wait")}</span></button></li>`; };
-  el.innerHTML=`<p class="lede">The open issues something waits on, ranked by how many wait on each, directly or through others.</p><div class="wait-reach"><ol class="wait-rank" aria-label="Open issues by how many wait on each">${rank.map(item).join("")}</ol><div class="wait-main"><h3>What waits on ${T.name(CENTRE)} <small>${plural(R.n,"issue")} · the longest chain ${plural(R.K,"wait")}</small></h3>${many}<div class="wait-orbits">${W.svg(G,R,L,o)}</div>${W.list(G,R,o)}<div class="legend">${W.legend(G,R,L,o,WSTATE)}</div></div></div>`;
+  el.innerHTML=`<p class="lede">The open issues something waits on, ranked by how many wait on each, directly or through others.</p><div class="wait-reach"><ol class="wait-rank" aria-label="Open issues by how many wait on each">${rank.map(item).join("")}</ol><div class="wait-main"><h3>What waits on ${T.name(CENTRE)} <small>${plural(R.n,"issue")} · the longest chain ${plural(R.K,"wait")}</small></h3>${many}<div class="wait-orbits">${W.svg(G,R,L,o)}</div>${W.list(G,R,o)}<div class="legend">${W.legend(G,R,L,o,WSTATE)}${roadmapSaid()}</div></div></div>`;
   bind(el); restore(el,F); }
 function redraw(){ const d=DISPLAYS.find(x=>x.id===ID); if(d){ d.stale=true; drawDisplays(); } }
 function choose(k){ const S=sel(); if(S&&!S.many&&S.key===k&&S.from===ID){ selectKey(null); inspectClear(); } else selectKey(k,ID); redraw(); }
@@ -3643,9 +3914,9 @@ function rrWire(el){ if(el.__rrWired) return; el.__rrWired=true;
    named under the Rows; a tracking issue's Row never (its units' runs are its record), nor an issue with no board (it has no run record) */
 function rrWorkEntries(){ const rows=Array.isArray(ROWS)?ROWS:[], road=Array.isArray(B.roadmap)?B.roadmap:[], grps=Array.isArray(B.groups)?B.groups:[], repo=B.repo||"";
   const byN=new Map(rows.map(r=>[r.issue,r]));
-  const roadParent=n=>{ const m=road.find(x=>(x.items||[]).some(i=>i&&i.issue===n)); return m?m.issue:null; };
+  const roadParent=n=>{ const m=road.find(x=>!x.spans&&(x.items||[]).some(i=>i&&i.issue===n&&!i.repo)); return m?m.issue:null; };
   const parentOf=n=>{ const r=byN.get(n); return r&&r.parent!=null?r.parent:roadParent(n); };
-  const issueTitle=n=>{ const r=byN.get(n); if(r&&r.title) return r.title; const m=road.find(x=>x.issue===n); if(m&&m.title) return m.title; for(const x of road){ const i=(x.items||[]).find(y=>y&&y.issue===n); if(i&&i.title) return i.title; } return null; };
+  const issueTitle=n=>{ const r=byN.get(n); if(r&&r.title) return r.title; const m=road.find(x=>x.issue===n); if(m&&m.title) return m.title; for(const x of road){ const i=(x.items||[]).find(y=>y&&y.issue===n&&!y.repo); if(i&&i.title) return i.title; } return null; };
   const head=n=>{ const t=issueTitle(n); if(t) return pair(n,t); const g=grps.find(x=>x.issue===n); return `${ilink(n)}${g&&g.title?` ${codeOnly(g.title)}`:""}`; };
   const groups=new Map(), groupOf=n=>{ const k=n==null?"none":String(n); if(!groups.has(k)){ const gp=n==null?null:parentOf(n); groups.set(k,n==null?{key:k,head:"Not part of a tracking issue",sub:""}:{key:k,head:head(n),sub:gp!=null&&gp!==n?`part of ${ilink(gp)}`:""}); } return groups.get(k); };
   const result=r=>p=>{ const k=qaKey(r,p), d=QA[k]||QA.none; return {c:d.c+(d.d?" dashed":""),g:d.g,l:d.l,desc:k==="none"?`a ${REVIEW} recorded as running on a landed run: no verdict on record`:k==="running"?`the ${REVIEW} running now`:`a ${REVIEW}'s verdict, by its ${PASS_NAME} number`}; };

@@ -41,12 +41,15 @@ their first unit on. Neither starts the other.
   what `npm ci` installs, only the JSON Schema validator, as `import { Ajv2020 } from "ajv/dist/2020.js";` (the default
   import and the path without `.js` fail the type check). So the test sets run after `npm ci`. Code under `src/` and
   `bin/` imports no package; `test/gating/src.test.js` holds that.
-- Code under `src/elements/`, `src/kinds/` and `src/preview/`, and the kinds' code that follows them, is pure: it
-  imports no package and no Node module, only files of `src/`, reads no file and no clock, and reaches nothing under
-  `contract/`; `test/gating/src.test.js` holds it, with two allowances: `src/preview/script.js` imports `node:crypto`,
-  for the hash in the page's policy, and `src/preview/page-script.js` names `Date`, which runs in the page. Only
-  `src/cli/` and `bin/` read and write files. What the package needs from the contract it holds as its own copies, which
-  gating tests hold to the contract's files. `package.json`'s `exports` names `./src/index.js` alone.
+- Code under `src/boards/`, `src/elements/`, `src/kinds/` and `src/preview/` is pure: it imports no package and no Node
+  module, only files of `src/`, reads no file and no clock, and reaches nothing under `contract/`;
+  `test/gating/src.test.js` holds it, with two allowances: `src/preview/script.js` imports `node:crypto`, for the hash
+  in the page's policy, and `src/preview/page-script.js` names `Date`, which runs in the page. Only `src/cli/` and
+  `bin/` read and write files. What the package needs from the contract it holds as its own copies, which gating tests
+  hold to the contract's files. `package.json`'s `exports` names `./src/index.js` alone.
+- A kind of board stands in `src/boards/<kind>/` and is added to the registry in `src/kinds/shipped.js`; what two kinds
+  share stands in `src/boards/`. A kind checks every value of its data before a constructor sees it, returns a data
+  fault as a rule problem and throws for none.
 - `src/preview/page-script.js` holds one function, which the preview's file carries as its own source text. The module
   imports nothing and holds nothing beside the function and its types; the function names nothing outside itself but the
   language's globals and the page it is given; and its text holds no `<!--`, `<script` or `</script`.
@@ -58,11 +61,16 @@ their first unit on. Neither starts the other.
   (`test/gating/contract/schema.test.js` for `contract/schema/`), and reaches the contract by
   `new URL("../../../../contract/…", import.meta.url)` from its own place. What the contract's tests share sits in
   `test/gating/contract/support.js`, beside the gating tests, a module whose name does not end in `.test.js`, which no
-  set runs; a test of another set imports it from there. What the preview's tests share sits beside its gating tests in
-  the same way, in `test/gating/preview/support.js`, with `browser-check.json`, a document that shows what only a
-  browser can check. A test that reads another repository's checkout, such as SpartanUI's beside this one, is an
-  integration test: it is skipped, with its reason, where that checkout is not there and no variable names one, and it
-  fails where a variable names a folder that does not hold the file it reads.
+  set runs; a test of another set imports it from there. Its `listJson` lists the documents that stand directly in a
+  folder of the contract, and its `listJsonBelow` those that stand in folders below it, as the expected documents do.
+  What the preview's tests share sits beside its gating tests in the same way, in `test/gating/preview/support.js`, with
+  `browser-check.json`, a document that shows what only a browser can check. A test that reads another repository's
+  checkout, such as SpartanUI's beside this one, is an integration test: it is skipped, with its reason, where that
+  checkout is not there and no variable names one, and it fails where a variable names a folder that does not hold the
+  file it reads.
+- The tests of the fixture boards read them once, in `test/gating/boards/support.js`. An expected document is written by
+  `node test/gating/boards/write-expected.js`, run from `dashboards-js/`, then drawn with the preview and read through
+  in a browser before it is committed.
 - The test sets are `gating`, `component`, `integration`, `deterministic`, `e2e` and `nonfunctional`. uat is an
   assessment, not a test the runner runs, and has no folder.
 - `test/` holds the six set folders and no other folder, and no test file outside them. Each set runs through its own

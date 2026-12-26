@@ -1,0 +1,116 @@
+// dashboards-js-board-definitions — C4 model as code (Structurizr DSL). Source of truth for the structure shown on the board beside it.
+// As-is at .dashboards feat/issue-8-js-work-board 3cf0a64 (2026-12-25), Board definitions inside dashboards-js 0.1.0-SNAPSHOT (private, unreleased). Code is authoritative on any conflict.
+workspace ".dashboards" "One repository for dashboards, apart from any one way of drawing them; Board definitions is part of its JavaScript package, dashboards-js." {
+
+    !identifiers hierarchical
+
+    model {
+        caller = person "JavaScript caller" "Code that makes a board's data into its tree, with the kind it finds in the shipped registry."
+        repo = softwareSystem ".dashboards" "One repository for dashboards, apart from any one way of drawing them." {
+            boards = container "Board definitions" "Turns one kind of board's data into the tree of elements a renderer draws, one definition for each kind: the repository work board's is built." "dashboards-js · src/boards/ · JavaScript" "Internal" {
+                kind = component "Work board" "workBoard: the kind work-board, the one schema it reads, work-board/1, and makeTree, from the parsed data to a tree or every problem of the data." "frozen value" "Internal"
+                read = component "Reading" "readWorkBoard: every field held to its form, and a frozen model or the problems; the model's types." "2 modules" "Internal"
+                reckoning = component "Reckoning" "The tree of issues, a run's visits and times, and the states an issue shows with their glyphs, words and tones." "3 modules" "Internal"
+                surround = component "Header and Context" "What stands over and under the Tabs: the facts and six Tiles, the Context's three Cards, the footer line and the systems' Legend." "2 modules" "Internal"
+                runs = component "Tab Runs" "The cumulative flow, the tree of the runs with a Row for each issue, and its Legends." "3 modules" "Internal"
+                record = component "Tab Run record" "The landed runs side by side, and the runs on one clock in three windows." "2 modules" "Internal"
+                waits = component "Tab Blocking" "What waits on each open issue, ranked, and round each one as an Orbit and a list." "module" "Internal"
+                inspector = component "Inspector" "One entry for each issue and each day a reader can select." "module" "Internal"
+                // ---- shared by every kind of board ----
+                reading = component "Checked readers" "The readers a definition checks its data with; each gathers a fault with its place and none throws." "module" "Internal"
+                parts = component "Shared parts" "Days and moments, words, the names of steps and reviews, issue links, a sentence taken apart, and the groups of elements definitions make alike." "6 modules" "Internal"
+                // ---- planned, not built ----
+                orgboard = component "Org work board" "The org work board's definition." "planned" "Internal,Planned"
+                planboard = component "Issue and tracking boards" "The definition of the issue and tracking boards." "planned" "Internal,Planned"
+            }
+            kinds = container "Board kinds" "The registry a kind of board is added to, and the outcome a kind's code returns; the registry the package ships holds the work board." "dashboards-js · src/kinds/ · JavaScript" "Public"
+            elements = container "Elements" "Builds a board's elements as frozen plain values and checks a document of them against the contract." "dashboards-js · src/elements/ · JavaScript" "Public"
+            contract = container "The contract" "The form of the documents, as data, with three fixture boards and the tree expected of each." "JSON Schema 2020-12 · data only" "Public"
+        }
+        caller -> repo.kinds "Finds the kind that reads its data with"
+        caller -> repo.boards.kind "Makes a tree with, as a kind the registry gave it"
+        repo.kinds -> repo.boards.kind "Holds, in the registry the package ships"
+        repo.boards.kind -> repo.kinds "Returns success or failure of"
+        repo.boards.kind -> repo.boards.read "Reads the data with"
+        repo.boards.kind -> repo.boards.reckoning "Makes the tree of issues with"
+        repo.boards.kind -> repo.boards.surround "Makes the header, the footer and the Legend with"
+        repo.boards.kind -> repo.boards.runs "Makes the Tab with"
+        repo.boards.kind -> repo.boards.record "Makes the Tab, where there is one, with"
+        repo.boards.kind -> repo.boards.waits "Makes the Tab, where there is one, with"
+        repo.boards.kind -> repo.boards.inspector "Makes the entries with"
+        repo.boards.kind -> repo.elements "Puts the tree together with"
+        repo.boards.read -> repo.boards.reading "Reads every field with"
+        repo.boards.read -> repo.kinds "Returns success or failure of"
+        repo.boards.read -> repo.boards.parts "Reads days and moments, steps and repositories with"
+        repo.boards.read -> repo.boards.reckoning "Knows the states a board shows from"
+        repo.boards.reading -> repo.elements "Orders and words the problems with"
+        repo.boards.parts -> repo.boards.reading "Orders the findings of a review with"
+        repo.boards.reckoning -> repo.boards.reading "Orders the states of a run's Rows with"
+        repo.boards.reckoning -> repo.elements "Builds a run's bars with"
+        repo.boards.reckoning -> repo.boards.parts "Words and identifies with"
+        repo.boards.surround -> repo.boards.reckoning "Takes an issue's state from"
+        repo.boards.surround -> repo.boards.parts "Makes lines and Legends with"
+        repo.boards.runs -> repo.boards.reckoning "Takes the tree of issues and the states from"
+        repo.boards.runs -> repo.boards.parts "Makes Cells, lines and Legends with"
+        repo.boards.record -> repo.boards.reckoning "Takes a run's visits and times from"
+        repo.boards.record -> repo.boards.parts "Makes Cells, lines and Legends with"
+        repo.boards.waits -> repo.boards.reckoning "Takes an issue's state from"
+        repo.boards.waits -> repo.boards.parts "Makes Cells, lines and Legends with"
+        repo.boards.inspector -> repo.boards.runs "Takes a day's issues and an issue's state from"
+        repo.boards.inspector -> repo.boards.record "Takes the issue one is part of from"
+        repo.boards.inspector -> repo.boards.waits "Takes what waits on an issue from"
+        repo.boards.inspector -> repo.boards.reckoning "Takes a run's visits, times and reviews from"
+        repo.boards.inspector -> repo.boards.parts "Makes lines with"
+        repo.boards.surround -> repo.boards.runs "Names an issue and its system as its Row does with"
+        repo.boards.record -> repo.boards.runs "Names an issue as its Row does with"
+        repo.boards.waits -> repo.boards.runs "Names an issue as its Row does with"
+        repo.boards.waits -> repo.boards.reading "Orders two issues with"
+        repo.boards.surround -> repo.elements "Builds elements with"
+        repo.boards.runs -> repo.elements "Builds elements with"
+        repo.boards.record -> repo.elements "Builds elements with"
+        repo.boards.waits -> repo.elements "Builds elements with"
+        repo.boards.inspector -> repo.elements "Builds elements with"
+        repo.boards.parts -> repo.elements "Builds elements with"
+        repo.boards.kind -> repo.contract "Is held by tests to the tree expected of each fixture board; reads no file of it"
+        // ---- planned: every relationship below has a planned end ----
+        repo.boards.orgboard -> repo.boards.reading "Will read its data with"
+        repo.boards.planboard -> repo.boards.reading "Will read its data with"
+    }
+
+    views {
+        systemContext repo "Context" ".dashboards and the code that makes a board's data into its tree." {
+            include *
+            autoLayout lr
+        }
+        container repo "Containers" "Board definitions, the registry that holds its kind, the elements it builds and the contract its trees are held to." {
+            include *
+            autoLayout lr
+        }
+        component repo.boards "Components" "The repository work board's definition and what every definition shares, as built; the two other definitions are drawn dashed." {
+            include *
+            autoLayout tb
+        }
+        dynamic repo.boards "MakeTree" "A board's data made into its tree, as built." {
+            caller -> repo.kinds "boardKindOfDocument(boardKinds, data)"
+            repo.kinds -> caller "the kind work-board"
+            caller -> repo.boards.kind "makeTree([data])"
+            repo.boards.kind -> repo.boards.read "readWorkBoard(data)"
+            repo.boards.read -> repo.boards.kind "a model, or the problems"
+            repo.boards.kind -> repo.boards.reckoning "the tree of issues"
+            repo.boards.kind -> repo.boards.runs "the Tab Runs, then the other displays"
+            repo.boards.kind -> repo.elements "boardElements, the whole tree"
+            repo.boards.kind -> caller "success(tree), or failure(problems)"
+            autoLayout lr
+        }
+        styles {
+            element "Person"          { shape person  background #08427b color #ffffff }
+            element "Software System" { background #1168bd color #ffffff }
+            element "External"        { background #999999 color #ffffff }
+            element "Container"       { background #438dd5 color #ffffff }
+            element "Component"       { background #85bbf0 color #000000 }
+            element "Internal"        { background #c6dcf5 color #000000 }
+            element "Standalone"      { background #eeeeee color #000000 border dotted }
+            element "Planned"         { background #ffffff color #666666 border dashed opacity 60 }
+        }
+    }
+}

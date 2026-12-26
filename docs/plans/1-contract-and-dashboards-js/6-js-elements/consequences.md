@@ -165,7 +165,7 @@ pinned to the architecture's slice. The values fixed at each seam are given in f
 |---|---|---|
 | **Closed** ([pull request 39][pr39]; section 8). Both runs of continuous integration on the change's pull request: every test set at Node 22.12.0 and on Windows, and the Windows run's type check over `src/` | The change's pull request, before it merges | The package shown on its floor and on Windows ([`plan.md`, Assumptions](plan.md#assumptions), A7) |
 | The repository's state boards, which say that `dashboards-js` holds no source | The landing, which refreshes them | The state boards show module 1's two systems |
-| The first kind of board registered: `work-board/1`'s code, its fixture board and its expected document under `contract/fixtures/expected/`, and `src/boards/` in the list of `src.test.js` | [#8][i8], then [#9][i9] to [#11][i11] | The shipped registry holds a kind |
+| **Closed** ([issue 8][i8]). The first kind of board registered: `work-board/1`'s code, its fixture board and its expected document under `contract/fixtures/expected/`, and `src/boards/` in the list of `src.test.js` | [#8][i8], then [#9][i9] to [#11][i11] | The shipped registry holds a kind |
 | **Closed** ([issue 7][i7]). The plain HTML preview, which draws any tree | [#7][i7] | A tree seen |
 | The `elements` command and the built file | [#12][i12] | A data file's tree written |
 | The first release of module 1 | [#13][i13] | The exports a released surface |

@@ -1770,7 +1770,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
   "title": "The plain HTML preview",
   "issueTitle": "The plain HTML preview",
   "function": "The preview draws any valid `board-elements/1` document as one plain, self-contained HTML file to look at, with one generic drawing for each kind of element, and the `preview` command runs it. It carries none of the boards' own look: it is not a board and replaces no template. It is unit 4 of #1 and lands after #6.",
-  "status": "building",
+  "status": "built",
   "sized": "2026-12-24T00:23:11Z",
   "parent": {
     "issue": 1,
@@ -1783,7 +1783,841 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
     "sha": "58e74a68e06e345a8272b4b0446dcf01cae05737",
     "date": "2026-12-22"
   },
-  "asBuilt": null,
+  "asBuilt": {
+    "sha": "796226ece61977ac61f6c3957d8bdf084e619cf6",
+    "merge": "796226ece61977ac61f6c3957d8bdf084e619cf6",
+    "pr": 46,
+    "date": "2026-12-25",
+    "at": "2026-12-25T17:20:32Z",
+    "commits": [
+      {
+        "sha": "460b96c",
+        "at": "2026-12-24T01:08:52Z",
+        "step": "research"
+      },
+      {
+        "sha": "d079986",
+        "at": "2026-12-24T01:22:16Z",
+        "step": "research"
+      },
+      {
+        "sha": "d23fceb",
+        "at": "2026-12-24T01:54:08Z",
+        "step": "research"
+      },
+      {
+        "sha": "6cacce6",
+        "at": "2026-12-24T02:20:04Z",
+        "step": "research"
+      }
+    ],
+    "footprint": {
+      "computed": {
+        "base": "d0a3bd7",
+        "merge": "796226e",
+        "from": "git diff --numstat --no-renames"
+      },
+      "totals": {
+        "files": 107,
+        "add": 70685,
+        "del": 8507,
+        "byKind": {
+          "code": {
+            "files": 58,
+            "add": 8170,
+            "del": 8
+          },
+          "build": {
+            "files": 1,
+            "add": 6,
+            "del": 0
+          },
+          "documents": {
+            "files": 18,
+            "add": 17155,
+            "del": 32
+          },
+          "boards": {
+            "files": 30,
+            "add": 45354,
+            "del": 8467
+          }
+        }
+      },
+      "tree": [
+        {
+          "path": "docs/",
+          "files": 45,
+          "add": 62407,
+          "del": 8475,
+          "kinds": {
+            "documents": 17061,
+            "boards": 53821
+          },
+          "system": null,
+          "children": [
+            {
+              "path": "docs/plans/",
+              "files": 30,
+              "add": 52477,
+              "del": 8279,
+              "kinds": {
+                "documents": 17061,
+                "boards": 43695
+              },
+              "system": null,
+              "children": [
+                {
+                  "path": "docs/plans/1-contract-and-dashboards-js/",
+                  "files": 27,
+                  "add": 50930,
+                  "del": 8071,
+                  "kinds": {
+                    "documents": 17061,
+                    "boards": 41940
+                  },
+                  "system": null,
+                  "children": [
+                    {
+                      "path": "docs/plans/1-contract-and-dashboards-js/7-js-preview/",
+                      "files": 15,
+                      "add": 35526,
+                      "del": 0,
+                      "kinds": {
+                        "documents": 17029,
+                        "boards": 18497
+                      },
+                      "system": null
+                    },
+                    {
+                      "path": "docs/plans/1-contract-and-dashboards-js/6-js-elements/",
+                      "files": 4,
+                      "add": 4808,
+                      "del": 1215,
+                      "kinds": {
+                        "documents": 21,
+                        "boards": 6002
+                      },
+                      "system": null
+                    },
+                    {
+                      "path": "docs/plans/1-contract-and-dashboards-js/4-repository-foundation/",
+                      "files": 3,
+                      "add": 31,
+                      "del": 10,
+                      "kinds": {
+                        "boards": 41
+                      },
+                      "system": null
+                    },
+                    {
+                      "path": "docs/plans/1-contract-and-dashboards-js/5-contract/",
+                      "files": 1,
+                      "add": 2,
+                      "del": 2,
+                      "kinds": {
+                        "documents": 4
+                      },
+                      "system": null
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "path": "docs/dashboards/",
+              "files": 15,
+              "add": 9930,
+              "del": 196,
+              "kinds": {
+                "boards": 10126
+              },
+              "system": null,
+              "children": [
+                {
+                  "path": "docs/dashboards/dashboards-js-preview/",
+                  "files": 4,
+                  "add": 4763,
+                  "del": 0,
+                  "kinds": {
+                    "boards": 4763
+                  },
+                  "system": null
+                },
+                {
+                  "path": "docs/dashboards/dashboards-js-tooling/",
+                  "files": 4,
+                  "add": 4471,
+                  "del": 0,
+                  "kinds": {
+                    "boards": 4471
+                  },
+                  "system": null
+                },
+                {
+                  "path": "docs/dashboards/dashboards-js-board-kinds/",
+                  "files": 1,
+                  "add": 18,
+                  "del": 18,
+                  "kinds": {
+                    "boards": 36
+                  },
+                  "system": null
+                },
+                {
+                  "path": "docs/dashboards/dashboards-js-elements/",
+                  "files": 1,
+                  "add": 18,
+                  "del": 18,
+                  "kinds": {
+                    "boards": 36
+                  },
+                  "system": null
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "path": "dashboards-js/",
+          "files": 58,
+          "add": 8170,
+          "del": 8,
+          "kinds": {
+            "code": 8178
+          },
+          "system": null,
+          "systems": 3,
+          "children": [
+            {
+              "path": "dashboards-js/test/",
+              "files": 36,
+              "add": 5429,
+              "del": 8,
+              "kinds": {
+                "code": 5437
+              },
+              "system": "dashboards-js",
+              "children": [
+                {
+                  "path": "dashboards-js/test/component/",
+                  "files": 16,
+                  "add": 2849,
+                  "del": 0,
+                  "kinds": {
+                    "code": 2849
+                  },
+                  "system": "dashboards-js",
+                  "children": [
+                    {
+                      "path": "dashboards-js/test/component/preview/",
+                      "files": 11,
+                      "add": 2575,
+                      "del": 0,
+                      "kinds": {
+                        "code": 2575
+                      },
+                      "system": "dashboards-js"
+                    },
+                    {
+                      "path": "dashboards-js/test/component/cli/",
+                      "files": 5,
+                      "add": 274,
+                      "del": 0,
+                      "kinds": {
+                        "code": 274
+                      },
+                      "system": "dashboards-js"
+                    }
+                  ]
+                },
+                {
+                  "path": "dashboards-js/test/gating/",
+                  "files": 10,
+                  "add": 1710,
+                  "del": 8,
+                  "kinds": {
+                    "code": 1718
+                  },
+                  "system": "dashboards-js",
+                  "children": [
+                    {
+                      "path": "dashboards-js/test/gating/preview/",
+                      "files": 7,
+                      "add": 1545,
+                      "del": 0,
+                      "kinds": {
+                        "code": 1545
+                      },
+                      "system": "dashboards-js"
+                    },
+                    {
+                      "path": "dashboards-js/test/gating/cli/",
+                      "files": 2,
+                      "add": 63,
+                      "del": 0,
+                      "kinds": {
+                        "code": 63
+                      },
+                      "system": "dashboards-js"
+                    }
+                  ]
+                },
+                {
+                  "path": "dashboards-js/test/nonfunctional/",
+                  "files": 2,
+                  "add": 404,
+                  "del": 0,
+                  "kinds": {
+                    "code": 404
+                  },
+                  "system": "dashboards-js",
+                  "children": [
+                    {
+                      "path": "dashboards-js/test/nonfunctional/preview/",
+                      "files": 2,
+                      "add": 404,
+                      "del": 0,
+                      "kinds": {
+                        "code": 404
+                      },
+                      "system": "dashboards-js"
+                    }
+                  ]
+                },
+                {
+                  "path": "dashboards-js/test/integration/",
+                  "files": 2,
+                  "add": 255,
+                  "del": 0,
+                  "kinds": {
+                    "code": 255
+                  },
+                  "system": "dashboards-js",
+                  "children": [
+                    {
+                      "path": "dashboards-js/test/integration/cli/",
+                      "files": 2,
+                      "add": 255,
+                      "del": 0,
+                      "kinds": {
+                        "code": 255
+                      },
+                      "system": "dashboards-js"
+                    }
+                  ]
+                },
+                {
+                  "path": "dashboards-js/test/deterministic/",
+                  "files": 4,
+                  "add": 125,
+                  "del": 0,
+                  "kinds": {
+                    "code": 125
+                  },
+                  "system": "dashboards-js",
+                  "children": [
+                    {
+                      "path": "dashboards-js/test/deterministic/preview/",
+                      "files": 2,
+                      "add": 87,
+                      "del": 0,
+                      "kinds": {
+                        "code": 87
+                      },
+                      "system": "dashboards-js"
+                    },
+                    {
+                      "path": "dashboards-js/test/deterministic/cli/",
+                      "files": 2,
+                      "add": 38,
+                      "del": 0,
+                      "kinds": {
+                        "code": 38
+                      },
+                      "system": "dashboards-js"
+                    }
+                  ]
+                },
+                {
+                  "path": "dashboards-js/test/e2e/",
+                  "files": 2,
+                  "add": 86,
+                  "del": 0,
+                  "kinds": {
+                    "code": 86
+                  },
+                  "system": "dashboards-js",
+                  "children": [
+                    {
+                      "path": "dashboards-js/test/e2e/bin/",
+                      "files": 1,
+                      "add": 86,
+                      "del": 0,
+                      "kinds": {
+                        "code": 86
+                      },
+                      "system": "dashboards-js"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "path": "dashboards-js/src/",
+              "files": 21,
+              "add": 2732,
+              "del": 0,
+              "kinds": {
+                "code": 2732
+              },
+              "system": null,
+              "systems": 2,
+              "children": [
+                {
+                  "path": "dashboards-js/src/preview/",
+                  "files": 15,
+                  "add": 2343,
+                  "del": 0,
+                  "kinds": {
+                    "code": 2343
+                  },
+                  "system": "dashboards-js-preview"
+                },
+                {
+                  "path": "dashboards-js/src/cli/",
+                  "files": 6,
+                  "add": 389,
+                  "del": 0,
+                  "kinds": {
+                    "code": 389
+                  },
+                  "system": "dashboards-js-tooling"
+                }
+              ]
+            },
+            {
+              "path": "dashboards-js/bin/",
+              "files": 1,
+              "add": 9,
+              "del": 0,
+              "kinds": {
+                "code": 9
+              },
+              "system": "dashboards-js-tooling"
+            }
+          ]
+        }
+      ],
+      "largest": [
+        {
+          "path": "docs/plans/1-contract-and-dashboards-js/7-js-preview/dashboard.html",
+          "add": 9966,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-contract-and-dashboards-js/dashboard.html",
+          "add": 3629,
+          "del": 2355,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-contract-and-dashboards-js/plan.js",
+          "add": 3464,
+          "del": 2244,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-contract-and-dashboards-js/plan.json",
+          "add": 3464,
+          "del": 2244,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-contract-and-dashboards-js/7-js-preview/plan.js",
+          "add": 4267,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-contract-and-dashboards-js/7-js-preview/plan.json",
+          "add": 4264,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/dashboards-js-preview/index.html",
+          "add": 3568,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/dashboards-js-tooling/index.html",
+          "add": 3422,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-contract-and-dashboards-js/7-js-preview/plan.md",
+          "add": 2958,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-contract-and-dashboards-js/7-js-preview/superseded/plan-2026-12-24-3.md",
+          "add": 2750,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-contract-and-dashboards-js/7-js-preview/superseded/plan-2026-12-24-2.md",
+          "add": 2584,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-contract-and-dashboards-js/7-js-preview/superseded/plan-2026-12-24.md",
+          "add": 2329,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-contract-and-dashboards-js/7-js-preview/superseded/plan-2026-12-23-2.md",
+          "add": 2270,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-contract-and-dashboards-js/7-js-preview/superseded/plan-2026-12-23.md",
+          "add": 2092,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-contract-and-dashboards-js/6-js-elements/dashboard.html",
+          "add": 1598,
+          "del": 404,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-contract-and-dashboards-js/6-js-elements/plan.js",
+          "add": 1597,
+          "del": 403,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-contract-and-dashboards-js/6-js-elements/plan.json",
+          "add": 1597,
+          "del": 403,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/dashboards-js-preview/content.json",
+          "add": 1105,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/dashboards-js-tooling/content.json",
+          "add": 962,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "dashboards-js/test/component/preview/script.test.js",
+          "add": 613,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "dashboards-js"
+        },
+        {
+          "path": "docs/plans/index.html",
+          "add": 527,
+          "del": 78,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/board.js",
+          "add": 510,
+          "del": 65,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/board.json",
+          "add": 510,
+          "del": 65,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-contract-and-dashboards-js/7-js-preview/research/script-from-modules.md",
+          "add": 556,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "dashboards-js/test/gating/preview/browser-check.json",
+          "add": 526,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "dashboards-js"
+        },
+        {
+          "path": "dashboards-js/src/preview/page-script.js",
+          "add": 517,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "dashboards-js-preview"
+        },
+        {
+          "path": "docs/dashboards/index.html",
+          "add": 339,
+          "del": 89,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "dashboards-js/test/component/preview/page-script.test.js",
+          "add": 416,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "dashboards-js"
+        },
+        {
+          "path": "docs/plans/1-contract-and-dashboards-js/7-js-preview/research/page-limits.md",
+          "add": 404,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-contract-and-dashboards-js/7-js-preview/research/connectors-in-place.md",
+          "add": 394,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-contract-and-dashboards-js/7-js-preview/research/README.md",
+          "add": 356,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "dashboards-js/test/gating/preview/support.js",
+          "add": 343,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "dashboards-js"
+        },
+        {
+          "path": "dashboards-js/test/nonfunctional/preview/page.test.js",
+          "add": 342,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "dashboards-js"
+        },
+        {
+          "path": "dashboards-js/test/component/preview/kinds.test.js",
+          "add": 320,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "dashboards-js"
+        },
+        {
+          "path": "dashboards-js/src/preview/boxes.js",
+          "add": 308,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "dashboards-js-preview"
+        },
+        {
+          "path": "docs/dashboards/content.json",
+          "add": 243,
+          "del": 50,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "dashboards-js/test/gating/preview/page.test.js",
+          "add": 277,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "dashboards-js"
+        },
+        {
+          "path": "dashboards-js/test/component/preview/boxes.test.js",
+          "add": 264,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "dashboards-js"
+        },
+        {
+          "path": "dashboards-js/test/gating/preview/style.test.js",
+          "add": 264,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "dashboards-js"
+        },
+        {
+          "path": "dashboards-js/test/component/preview/places.test.js",
+          "add": 236,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "dashboards-js"
+        },
+        {
+          "path": "dashboards-js/src/preview/style.js",
+          "add": 228,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "dashboards-js-preview"
+        },
+        {
+          "path": "docs/plans/1-contract-and-dashboards-js/7-js-preview/consequences.md",
+          "add": 213,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "dashboards-js/src/preview/kinds.js",
+          "add": 196,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "dashboards-js-preview"
+        },
+        {
+          "path": "dashboards-js/src/preview/places.js",
+          "add": 192,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "dashboards-js-preview"
+        },
+        {
+          "path": "dashboards-js/test/component/preview/bars.test.js",
+          "add": 190,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "dashboards-js"
+        },
+        {
+          "path": "dashboards-js/src/preview/bars.js",
+          "add": 186,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "dashboards-js-preview"
+        },
+        {
+          "path": "dashboards-js/test/component/preview/draw.test.js",
+          "add": 140,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "dashboards-js"
+        },
+        {
+          "path": "dashboards-js/test/integration/cli/files.test.js",
+          "add": 138,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "dashboards-js"
+        },
+        {
+          "path": "dashboards-js/src/cli/files.js",
+          "add": 137,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "dashboards-js-tooling"
+        },
+        {
+          "path": "dashboards-js/test/component/cli/files.test.js",
+          "add": 135,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "dashboards-js"
+        }
+      ],
+      "rest": {
+        "files": 57,
+        "add": 2779,
+        "del": 107
+      }
+    }
+  },
   "systems": [
     {
       "slug": "dashboards-js",
@@ -1817,10 +2651,10 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
     }
   ],
   "wip": {
-    "step": "document",
-    "since": "2026-12-25T16:40:10Z",
-    "updated": "2026-12-25T17:15:35Z",
-    "detail": "Document: 6 of 6 stages done; every stage done.",
+    "step": "landed",
+    "since": "2026-12-25T17:24:50Z",
+    "updated": "2026-12-25T17:24:50Z",
+    "detail": "Landed in PR #46.",
     "steps": [
       "sizing",
       "interview",
@@ -1835,9 +2669,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "merge",
       "landed"
     ],
-    "current": [
-      "built"
-    ],
+    "current": [],
     "questions": [],
     "research": null,
     "interview": [
@@ -2172,9 +3004,8 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
     },
     "open": [],
     "event": {
-      "name": "document",
-      "at": "2026-12-25T17:15:35Z",
-      "note": "6 of 6 stages done"
+      "name": "landed",
+      "at": "2026-12-25T17:24:50Z"
     },
     "history": {
       "sizing": [
@@ -3218,6 +4049,95 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
             ]
           },
           "outage": "The app restarted while the documentation was being reviewed."
+        },
+        {
+          "since": "2026-12-25T16:40:10Z",
+          "ended": "2026-12-25T17:18:36Z",
+          "endedBy": "landing",
+          "to": "landing",
+          "event": {
+            "name": "document",
+            "at": "2026-12-25T17:15:35Z",
+            "note": "6 of 6 stages done"
+          },
+          "detail": "Document: 6 of 6 stages done; every stage done.",
+          "document": {
+            "tasks": [
+              {
+                "id": "documentation-review",
+                "name": "Documentation review",
+                "state": "done",
+                "started": "2026-12-25T09:07:50Z",
+                "finished": "2026-12-25T09:22:23Z",
+                "report": "The review of the comments and JSDoc gives 35 findings, all on wording or missing comments. They are being applied, with no change to what the code does."
+              },
+              {
+                "id": "reconcile-documentation",
+                "name": "Reconcile documentation",
+                "state": "done",
+                "started": "2026-12-25T09:22:23Z",
+                "finished": "2026-12-25T16:55:40Z",
+                "report": "The comments and JSDoc are corrected, with no change to what the code does; all 520 tests and the type check pass. The plan's records are being brought in line with what was built."
+              },
+              {
+                "id": "reconcile-plan",
+                "name": "Reconcile plan",
+                "state": "done",
+                "started": "2026-12-25T16:55:40Z",
+                "finished": "2026-12-25T17:02:38Z",
+                "report": "The plan's records match what was built: two deviations, eight known gaps, no open point. The README and the CHANGELOG describe the preview and its command as built and needed no further change."
+              },
+              {
+                "id": "readme-changelog",
+                "name": "README and CHANGELOG",
+                "state": "done",
+                "finished": "2026-12-25T17:02:38Z",
+                "report": "The plan's records match what was built: two deviations, eight known gaps, no open point. The README and the CHANGELOG describe the preview and its command as built and needed no further change."
+              },
+              {
+                "id": "state-boards",
+                "name": "State boards",
+                "state": "done",
+                "started": "2026-12-25T17:04:02Z",
+                "finished": "2026-12-25T17:13:45Z"
+              },
+              {
+                "id": "document-landing",
+                "name": "Document commit",
+                "state": "done",
+                "started": "2026-12-25T17:13:45Z",
+                "finished": "2026-12-25T17:15:35Z"
+              }
+            ]
+          }
+        }
+      ],
+      "landing": [
+        {
+          "since": "2026-12-25T17:18:36Z",
+          "ended": "2026-12-25T17:19:20Z",
+          "endedBy": "merge",
+          "to": "merge",
+          "event": {
+            "name": "landing",
+            "at": "2026-12-25T17:18:36Z",
+            "note": "land accepted"
+          },
+          "detail": "Landing: the land accepted; the branch carries the code, the version bump, the reconciled documents and the state boards."
+        }
+      ],
+      "merge": [
+        {
+          "since": "2026-12-25T17:19:20Z",
+          "ended": "2026-12-25T17:24:50Z",
+          "endedBy": "landed",
+          "to": "landed",
+          "event": {
+            "name": "merge",
+            "at": "2026-12-25T17:19:20Z",
+            "note": "merging"
+          },
+          "detail": "Merge: merging it."
         }
       ]
     },
@@ -3491,6 +4411,13 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "date": "2026-12-24",
       "ref": "research/README.md#summary",
       "note": "the alternatives the interview, the research and the plan weighed: how much is drawn, how the lines are placed, how deep the page nests, how its script is kept, and what the command may replace"
+    },
+    {
+      "column": "built",
+      "label": "Merged",
+      "date": "2026-12-25",
+      "ref": "PR #46",
+      "note": "merged as 796226e"
     }
   ],
   "trail": [
@@ -3748,6 +4675,22 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "date": "2026-12-25",
       "column": "built",
       "label": "Document: every stage done"
+    },
+    {
+      "date": "2026-12-25",
+      "column": "built",
+      "label": "Landing: the land accepted"
+    },
+    {
+      "date": "2026-12-25",
+      "column": "built",
+      "label": "Merge: merging it"
+    },
+    {
+      "date": "2026-12-25",
+      "column": "built",
+      "label": "Landed in PR #46, merge 796226e",
+      "ref": "PR #46"
     }
   ],
   "rows": [
@@ -3799,48 +4742,6 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
           "link": "research/page-limits.md#3-the-policy"
         }
       ],
-      "asBuilt": {
-        "state": "amended",
-        "summary": null,
-        "statements": [
-          {
-            "state": "as-planned",
-            "text": "`previewPage`, in `src/preview/page.js`, wrote any valid document as one HTML file with its styles and its script inside it, the same text for the same document; 100,000 elements, as many one in another, and lists of 200,000 were each written in seconds."
-          },
-          {
-            "state": "as-planned",
-            "text": "The page's policy let its one script run, by the hash of its text, and its own styles, and nothing else; the tests found no address on a page but the document's own links."
-          },
-          {
-            "state": "amended",
-            "text": "The header, every Tab, the inspector, the legends and the footer were written one after another, and the gating test found every string of each valid document on its page. A line whose end stands past its canvas's edge is shown whole, and the page scrolls to it."
-          },
-          {
-            "state": "as-planned",
-            "text": "A Button, a Switch and a Disclosure were drawn as boxes, with what they do or how they start said in words; only the links and the page's own checkbox work."
-          },
-          {
-            "state": "as-planned",
-            "text": "Every string passed through `src/preview/text.js`, which escapes it and marks each character that cannot be seen; one document of every kind, mark and action, filled with hostile strings, gave the same tags and attributes as without them."
-          },
-          {
-            "state": "as-planned",
-            "text": "What stands deeper than 64 levels was drawn apart, with a link each way, so that no tag stands more than 512 deep; a canvas too large, a grid too wide and an Orbit of too many items were listed or cut, with words that say so."
-          },
-          {
-            "state": "as-planned",
-            "text": "Each Arrow and Tracer was also written in words at its element and each Orbit as a list, which is what stands with the script off and on paper; paper takes the light theme's colours."
-          }
-        ],
-        "changes": [
-          {
-            "what": "The page grows to hold a line whose end stands past its canvas's edge, and scrolls to it.",
-            "why": "The first review found such a line cut off at the edge of the sheet the page is drawn on.",
-            "link": "plan.md#the-connectors-and-the-pages-script",
-            "when": "Resolution of Quality Review 1"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -3959,6 +4860,48 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         ],
         "source": "plan.md, The page, What bounds the page and S4",
         "link": "plan.md#the-page"
+      },
+      "asBuilt": {
+        "state": "amended",
+        "summary": null,
+        "statements": [
+          {
+            "state": "as-planned",
+            "text": "`previewPage`, in `src/preview/page.js`, wrote any valid document as one HTML file with its styles and its script inside it, the same text for the same document; 100,000 elements, as many one in another, and lists of 200,000 were each written in seconds."
+          },
+          {
+            "state": "as-planned",
+            "text": "The page's policy let its one script run, by the hash of its text, and its own styles, and nothing else; the tests found no address on a page but the document's own links."
+          },
+          {
+            "state": "amended",
+            "text": "The header, every Tab, the inspector, the legends and the footer were written one after another, and the gating test found every string of each valid document on its page. A line whose end stands past its canvas's edge is shown whole, and the page scrolls to it."
+          },
+          {
+            "state": "as-planned",
+            "text": "A Button, a Switch and a Disclosure were drawn as boxes, with what they do or how they start said in words; only the links and the page's own checkbox work."
+          },
+          {
+            "state": "as-planned",
+            "text": "Every string passed through `src/preview/text.js`, which escapes it and marks each character that cannot be seen; one document of every kind, mark and action, filled with hostile strings, gave the same tags and attributes as without them."
+          },
+          {
+            "state": "as-planned",
+            "text": "What stands deeper than 64 levels was drawn apart, with a link each way, so that no tag stands more than 512 deep; a canvas too large, a grid too wide and an Orbit of too many items were listed or cut, with words that say so."
+          },
+          {
+            "state": "as-planned",
+            "text": "Each Arrow and Tracer was also written in words at its element and each Orbit as a list, which is what stands with the script off and on paper; paper takes the light theme's colours."
+          }
+        ],
+        "changes": [
+          {
+            "what": "The page grows to hold a line whose end stands past its canvas's edge, and scrolls to it.",
+            "why": "The first review found such a line cut off at the edge of the sheet the page is drawn on.",
+            "link": "plan.md#the-connectors-and-the-pages-script",
+            "when": "Resolution of Quality Review 1"
+          }
+        ]
       }
     },
     {
@@ -4030,104 +4973,6 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
           "link": "plan.md#requirements"
         }
       ],
-      "asBuilt": {
-        "state": "amended",
-        "summary": null,
-        "changes": [
-          {
-            "what": "An Orbit with no item has no words, whatever its number of tracks.",
-            "why": "Two rows of the plan's table meet there: more than 100 tracks are listed with words that say why, and an Orbit with no item has none. The words would say that items are listed where there is none.",
-            "when": "S2",
-            "link": "final-implementation.md#d2-an-orbit-of-more-than-100-tracks-and-no-item"
-          },
-          {
-            "what": "The overlay grows past the sheet where a canvas puts an end outside it, so that no line is cut off.",
-            "why": "The first review found a line to an element outside its canvas cut off at the sheet's edge.",
-            "link": "plan.md#the-connectors-and-the-pages-script",
-            "when": "Resolution of Quality Review 1"
-          },
-          {
-            "what": "Several lines between the same two boxes stand on both sides of the middle, closer together on a low box; of several Tracers' texts at one end, three stand over its middle and the others under it.",
-            "why": "The first review found crowded ends: on a low box the outer lines ended off the box.",
-            "link": "plan.md#the-connectors-and-the-pages-script",
-            "when": "Resolution of Quality Review 1"
-          },
-          {
-            "what": "An Image's text stands under its box, and a stated size comes before a kind's own least size.",
-            "why": "The first review found that a small stated size did not hold for an Image.",
-            "link": "plan.md#how-each-kind-is-drawn",
-            "when": "Resolution of Quality Review 1"
-          },
-          {
-            "what": "An arc between two boxes close together keeps both ends on their boxes: each end follows the curve only as far as a whole head is still beside its box, and the upper end is on the box whose middle is higher.",
-            "why": "The second review found that an Arrow between two low boxes very close together on a canvas could end just off its box.",
-            "link": "plan.md#the-connectors-and-the-pages-script",
-            "when": "Resolution of Quality Review 2"
-          },
-          {
-            "what": "A line ends on the drawn edge of what it joins, not at the side of its box: on the curve of a round Box, a Pill or an Orbit's circle, in a step's notch or at its point, and on a point of a Line.",
-            "why": "The third review found an Arrow's end up to 20 px off a wide oval box, and the answer to it was that lines follow the outline.",
-            "link": "plan.md#the-connectors-and-the-pages-script",
-            "when": "Correction of Quality Review 3"
-          },
-          {
-            "what": "A Group on a canvas has an edge drawn round its box, and is as wide as its canvas unless it is planned or has a background; a circle that is listed has an edge all round too. An Arrow to either ends on that edge.",
-            "why": "The fourth review found that an Arrow to a canvas narrower than the page ended past the canvas's drawn edge.",
-            "link": "plan.md#how-each-kind-is-drawn",
-            "when": "Resolution of Quality Review 4"
-          },
-          {
-            "what": "A Group, a Text or a Tag with no edge of its own is given a faint one where a line joins it, and such a Group is then only as wide as what it holds.",
-            "why": "An Arrow to a Group that draws no edge ended at the right side of the page, where nothing is drawn, and the answer to it was to correct that before the preview lands.",
-            "link": "plan.md#the-connectors-and-the-pages-script",
-            "when": "Correction of Quality Review 5"
-          }
-        ],
-        "statements": [
-          {
-            "state": "amended",
-            "text": "The table `DRAWERS`, in `src/preview/kinds.js`, held one drawer for each of the 31 kinds of element, chosen by the kind alone; a kind without one fails the type check and a gating test. An Image is an empty box with its text under it, and a size the document states comes before a kind's own least size."
-          },
-          {
-            "state": "as-planned",
-            "text": "The 43 tones stood in `src/preview/palette.js` with their two colours, held equal to the contract's, and the stylesheet let the browser pick by the viewer's theme."
-          },
-          {
-            "state": "amended",
-            "text": "`src/preview/connectors.js` wrote an overlay with one line for each Arrow and Tracer, from the ids of its two ends, an Arrow with a head and a Tracer with its text. The overlay is as large as the sheet, and larger where an end stands outside it."
-          },
-          {
-            "state": "amended",
-            "text": "The page's script measured the page and placed the lines, once at the start and again after a change of size, of the window or of the checkbox, and after printing; a pass that moves nothing writes nothing. Each end of a line stands on the edge of what is drawn there: the curve of a round Box, a Pill or an Orbit's circle, the notch or the point of a step, a point of a Line, the side of any other box. On the pages checked in Edge and Chrome no end was more than 0.07 px off that edge, or 0.14 px with a larger text. A Group on a canvas and a circle that is listed have an edge drawn round their box, and a line ends on it. A Group, a Text or a Tag with no edge of its own is given a faint dotted one where a line joins it, and such a Group is then only as wide as what it holds; on paper and with the script off there is neither.",
-            "ref": "final-implementation.md#the-browser-checks",
-            "excerpt": {
-              "ref": "final-implementation.md#the-browser-checks",
-              "heading": "The browser checks",
-              "paragraph": "The eight steps of `CONTRIBUTING.md`, on 2026-12-25, with the pages of its five documents, of the one step 8 makes, and of one more made for these checks, opened from disk: Edge 159.0.4402.78 and Chrome 159.0.8154.113, on Windows 11, each without a window and with a new profile. That one more has what the five do not: Arrows to a DualStatePill, a Badge, a CodeLabel, a large round Box, an Orbit's tracks and the right end of a curved Line, and Tracers into a step's notch and to its point, several to one end; and Arrows to a planned Text and a Tag in a tone, and to a wrap of a stated size. A …",
-              "hash": "b26b89b2f31d"
-            }
-          },
-          {
-            "state": "amended",
-            "text": "The script stood an Orbit's items on circles round its centre, the innermost Orbits first; one of more than 100 items or tracks, or inside three others, stayed a list with words that say why, and one with no item has no words, whatever its number of tracks.",
-            "ref": "final-implementation.md#d2-an-orbit-of-more-than-100-tracks-and-no-item",
-            "excerpt": {
-              "ref": "final-implementation.md#d2-an-orbit-of-more-than-100-tracks-and-no-item",
-              "heading": "D2. An Orbit of more than 100 tracks and no item",
-              "paragraph": "Plan: the same section, the table of an Orbit: more than 100 tracks are listed with words that say why, and an Orbit with no item has no words. · Built: `orbit` of `src/preview/places.js` gives an Orbit with no item no words, whatever its number of tracks. A case of `test/component/preview/places.test.js` holds it, with 101 empty Groups. · Why: the two rows meet there, and the words would say that items are listed where there is none. · The plan's basis: the bound of 100 on the items and on the tracks of an Orbit, past which it stays a list (what one page can hold, \"Bounds\").",
-              "hash": "0638567147e5"
-            }
-          },
-          {
-            "state": "as-planned",
-            "text": "The stylesheet moved a Pulse only under the query for a viewer who asks for no reduced motion; for the others it stands still, half seen."
-          },
-          {
-            "state": "as-planned",
-            "text": "The checkbox at the head of the page showed every element's kind, key, tone, state and subject, hidden until it is ticked, with styles alone."
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -4284,6 +5129,104 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         ],
         "source": "plan.md, How each kind is drawn, The connectors and the page's script, S1 to S3",
         "link": "plan.md#how-each-kind-is-drawn"
+      },
+      "asBuilt": {
+        "state": "amended",
+        "summary": null,
+        "changes": [
+          {
+            "what": "An Orbit with no item has no words, whatever its number of tracks.",
+            "why": "Two rows of the plan's table meet there: more than 100 tracks are listed with words that say why, and an Orbit with no item has none. The words would say that items are listed where there is none.",
+            "when": "S2",
+            "link": "final-implementation.md#d2-an-orbit-of-more-than-100-tracks-and-no-item"
+          },
+          {
+            "what": "The overlay grows past the sheet where a canvas puts an end outside it, so that no line is cut off.",
+            "why": "The first review found a line to an element outside its canvas cut off at the sheet's edge.",
+            "link": "plan.md#the-connectors-and-the-pages-script",
+            "when": "Resolution of Quality Review 1"
+          },
+          {
+            "what": "Several lines between the same two boxes stand on both sides of the middle, closer together on a low box; of several Tracers' texts at one end, three stand over its middle and the others under it.",
+            "why": "The first review found crowded ends: on a low box the outer lines ended off the box.",
+            "link": "plan.md#the-connectors-and-the-pages-script",
+            "when": "Resolution of Quality Review 1"
+          },
+          {
+            "what": "An Image's text stands under its box, and a stated size comes before a kind's own least size.",
+            "why": "The first review found that a small stated size did not hold for an Image.",
+            "link": "plan.md#how-each-kind-is-drawn",
+            "when": "Resolution of Quality Review 1"
+          },
+          {
+            "what": "An arc between two boxes close together keeps both ends on their boxes: each end follows the curve only as far as a whole head is still beside its box, and the upper end is on the box whose middle is higher.",
+            "why": "The second review found that an Arrow between two low boxes very close together on a canvas could end just off its box.",
+            "link": "plan.md#the-connectors-and-the-pages-script",
+            "when": "Resolution of Quality Review 2"
+          },
+          {
+            "what": "A line ends on the drawn edge of what it joins, not at the side of its box: on the curve of a round Box, a Pill or an Orbit's circle, in a step's notch or at its point, and on a point of a Line.",
+            "why": "The third review found an Arrow's end up to 20 px off a wide oval box, and the answer to it was that lines follow the outline.",
+            "link": "plan.md#the-connectors-and-the-pages-script",
+            "when": "Correction of Quality Review 3"
+          },
+          {
+            "what": "A Group on a canvas has an edge drawn round its box, and is as wide as its canvas unless it is planned or has a background; a circle that is listed has an edge all round too. An Arrow to either ends on that edge.",
+            "why": "The fourth review found that an Arrow to a canvas narrower than the page ended past the canvas's drawn edge.",
+            "link": "plan.md#how-each-kind-is-drawn",
+            "when": "Resolution of Quality Review 4"
+          },
+          {
+            "what": "A Group, a Text or a Tag with no edge of its own is given a faint one where a line joins it, and such a Group is then only as wide as what it holds.",
+            "why": "An Arrow to a Group that draws no edge ended at the right side of the page, where nothing is drawn, and the answer to it was to correct that before the preview lands.",
+            "link": "plan.md#the-connectors-and-the-pages-script",
+            "when": "Correction of Quality Review 5"
+          }
+        ],
+        "statements": [
+          {
+            "state": "amended",
+            "text": "The table `DRAWERS`, in `src/preview/kinds.js`, held one drawer for each of the 31 kinds of element, chosen by the kind alone; a kind without one fails the type check and a gating test. An Image is an empty box with its text under it, and a size the document states comes before a kind's own least size."
+          },
+          {
+            "state": "as-planned",
+            "text": "The 43 tones stood in `src/preview/palette.js` with their two colours, held equal to the contract's, and the stylesheet let the browser pick by the viewer's theme."
+          },
+          {
+            "state": "amended",
+            "text": "`src/preview/connectors.js` wrote an overlay with one line for each Arrow and Tracer, from the ids of its two ends, an Arrow with a head and a Tracer with its text. The overlay is as large as the sheet, and larger where an end stands outside it."
+          },
+          {
+            "state": "amended",
+            "text": "The page's script measured the page and placed the lines, once at the start and again after a change of size, of the window or of the checkbox, and after printing; a pass that moves nothing writes nothing. Each end of a line stands on the edge of what is drawn there: the curve of a round Box, a Pill or an Orbit's circle, the notch or the point of a step, a point of a Line, the side of any other box. On the pages checked in Edge and Chrome no end was more than 0.07 px off that edge, or 0.14 px with a larger text. A Group on a canvas and a circle that is listed have an edge drawn round their box, and a line ends on it. A Group, a Text or a Tag with no edge of its own is given a faint dotted one where a line joins it, and such a Group is then only as wide as what it holds; on paper and with the script off there is neither.",
+            "ref": "final-implementation.md#the-browser-checks",
+            "excerpt": {
+              "ref": "final-implementation.md#the-browser-checks",
+              "heading": "The browser checks",
+              "paragraph": "The eight steps of `CONTRIBUTING.md`, on 2026-12-25, with the pages of its five documents, of the one step 8 makes, and of one more made for these checks, opened from disk: Edge 159.0.4402.78 and Chrome 159.0.8154.113, on Windows 11, each without a window and with a new profile. That one more has what the five do not: Arrows to a DualStatePill, a Badge, a CodeLabel, a large round Box, an Orbit's tracks and the right end of a curved Line, and Tracers into a step's notch and to its point, several to one end; and Arrows to a planned Text and a Tag in a tone, and to a wrap of a stated size. A …",
+              "hash": "b26b89b2f31d"
+            }
+          },
+          {
+            "state": "amended",
+            "text": "The script stood an Orbit's items on circles round its centre, the innermost Orbits first; one of more than 100 items or tracks, or inside three others, stayed a list with words that say why, and one with no item has no words, whatever its number of tracks.",
+            "ref": "final-implementation.md#d2-an-orbit-of-more-than-100-tracks-and-no-item",
+            "excerpt": {
+              "ref": "final-implementation.md#d2-an-orbit-of-more-than-100-tracks-and-no-item",
+              "heading": "D2. An Orbit of more than 100 tracks and no item",
+              "paragraph": "Plan: the same section, the table of an Orbit: more than 100 tracks are listed with words that say why, and an Orbit with no item has no words. · Built: `orbit` of `src/preview/places.js` gives an Orbit with no item no words, whatever its number of tracks. A case of `test/component/preview/places.test.js` holds it, with 101 empty Groups. · Why: the two rows meet there, and the words would say that items are listed where there is none. · The plan's basis: the bound of 100 on the items and on the tracks of an Orbit, past which it stays a list (what one page can hold, \"Bounds\").",
+              "hash": "0638567147e5"
+            }
+          },
+          {
+            "state": "as-planned",
+            "text": "The stylesheet moved a Pulse only under the query for a viewer who asks for no reduced motion; for the others it stands still, half seen."
+          },
+          {
+            "state": "as-planned",
+            "text": "The checkbox at the head of the page showed every element's kind, key, tone, state and subject, hidden until it is ticked, with styles alone."
+          }
+        ]
       }
     },
     {
@@ -4313,39 +5256,6 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
           "link": "../architecture.md#61-the-contract-contract"
         }
       ],
-      "asBuilt": {
-        "state": "amended",
-        "summary": null,
-        "changes": [
-          {
-            "what": "A child of a canvas whose kind the page does not know has no place of its own: its one line stands at the canvas's top left, and no words give its place on a canvas too large to draw.",
-            "why": "The plan places every child of a canvas, and reads nothing but the kind and the key of an unknown one. The contract decides between them: nothing else of it is read, and its place may be any string, where the page writes numbers alone in a style.",
-            "when": "S2",
-            "link": "final-implementation.md#d1-a-child-of-a-canvas-of-a-kind-the-page-does-not-know"
-          }
-        ],
-        "statements": [
-          {
-            "state": "amended",
-            "text": "An element of an unknown kind was drawn as the boards' one line, with its kind and its key and nothing else of it read; as a child of a canvas it has no place of its own and stands at the canvas's top left.",
-            "ref": "final-implementation.md#d1-a-child-of-a-canvas-of-a-kind-the-page-does-not-know",
-            "excerpt": {
-              "ref": "final-implementation.md#d1-a-child-of-a-canvas-of-a-kind-the-page-does-not-know",
-              "heading": "D1. A child of a canvas of a kind the page does not know",
-              "paragraph": "Plan: How each kind is drawn, a Group's placements: each child of a canvas stands in a `<div class=\"at\" style=\"left:…;top:…\">`; and, of an element of an unknown kind, nothing but its kind and its key is read. · Built: `canvasBody` and `spotOf` of `src/preview/places.js` read no `at` and no `size` of such a child. Its one line stands in the canvas's body with no place of its own, at the top left, and on a canvas too large to draw it has no words on its place. A case of `test/component/preview/places.test.js` holds both. · Why: the two statements of the plan meet there, and the contract decides …",
-              "hash": "895b6d9162f5"
-            }
-          },
-          {
-            "state": "as-planned",
-            "text": "An unknown tone, state, role, corner or head took its default, and the element's facts said the name given and what was drawn for it."
-          },
-          {
-            "state": "as-planned",
-            "text": "An unknown field, mark, action or placement was left out, a Group of an unknown placement drawn as a column; the gating test held the page of each of the contract's eleven newer documents to what the plan says of it."
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -4420,6 +5330,39 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         ],
         "source": "plan.md, How each kind is drawn and Cases",
         "link": "plan.md#how-each-kind-is-drawn"
+      },
+      "asBuilt": {
+        "state": "amended",
+        "summary": null,
+        "changes": [
+          {
+            "what": "A child of a canvas whose kind the page does not know has no place of its own: its one line stands at the canvas's top left, and no words give its place on a canvas too large to draw.",
+            "why": "The plan places every child of a canvas, and reads nothing but the kind and the key of an unknown one. The contract decides between them: nothing else of it is read, and its place may be any string, where the page writes numbers alone in a style.",
+            "when": "S2",
+            "link": "final-implementation.md#d1-a-child-of-a-canvas-of-a-kind-the-page-does-not-know"
+          }
+        ],
+        "statements": [
+          {
+            "state": "amended",
+            "text": "An element of an unknown kind was drawn as the boards' one line, with its kind and its key and nothing else of it read; as a child of a canvas it has no place of its own and stands at the canvas's top left.",
+            "ref": "final-implementation.md#d1-a-child-of-a-canvas-of-a-kind-the-page-does-not-know",
+            "excerpt": {
+              "ref": "final-implementation.md#d1-a-child-of-a-canvas-of-a-kind-the-page-does-not-know",
+              "heading": "D1. A child of a canvas of a kind the page does not know",
+              "paragraph": "Plan: How each kind is drawn, a Group's placements: each child of a canvas stands in a `<div class=\"at\" style=\"left:…;top:…\">`; and, of an element of an unknown kind, nothing but its kind and its key is read. · Built: `canvasBody` and `spotOf` of `src/preview/places.js` read no `at` and no `size` of such a child. Its one line stands in the canvas's body with no place of its own, at the top left, and on a canvas too large to draw it has no words on its place. A case of `test/component/preview/places.test.js` holds both. · Why: the two statements of the plan meet there, and the contract decides …",
+              "hash": "895b6d9162f5"
+            }
+          },
+          {
+            "state": "as-planned",
+            "text": "An unknown tone, state, role, corner or head took its default, and the element's facts said the name given and what was drawn for it."
+          },
+          {
+            "state": "as-planned",
+            "text": "An unknown field, mark, action or placement was left out, a Group of an unknown placement drawn as a column; the gating test held the page of each of the contract's eleven newer documents to what the plan says of it."
+          }
+        ]
       }
     },
     {
@@ -4473,40 +5416,6 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
           "link": "plan.md#interfaces-with-sibling-units"
         }
       ],
-      "asBuilt": {
-        "state": "amended",
-        "summary": null,
-        "statements": [
-          {
-            "state": "as-planned",
-            "text": "`node dashboards-js/bin/dashboards.js preview <document> --out <page>` wrote the page, with Node alone; the program printed what the command returned and set its exit code, 0 for a page written, 1 for a file and 2 for the command line."
-          },
-          {
-            "state": "as-planned",
-            "text": "A line without `--out`, with no value for it, or with it given twice was refused in words, with the usage, before any file was read."
-          },
-          {
-            "state": "amended",
-            "text": "`replaceFile`, in `src/cli/files.js`, wrote a new file, or replaced a plain file that begins with the page's own first lines, read through the handle it writes by; any other file, the document itself among them, was left as it was, byte for byte. On Windows it refused a name that stands for a stream inside a file."
-          },
-          {
-            "state": "as-planned",
-            "text": "`readArguments`, in `src/cli/arguments.js`, refused an unknown option through Node's own strict parser, with exit code 2."
-          },
-          {
-            "state": "as-planned",
-            "text": "A document with problems gave one line for each, with its rule and its place, on standard error with exit code 1, and no file was written; the tests held this for every invalid document of the contract."
-          }
-        ],
-        "changes": [
-          {
-            "what": "On Windows the command refuses a page's name with a colon after its drive, which names a stream inside a file.",
-            "why": "The first review found that the page would have been written into a stream of another file, which no listing shows.",
-            "link": "plan.md#the-command",
-            "when": "Resolution of Quality Review 1"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -4615,6 +5524,40 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         ],
         "source": "plan.md, The command and S5",
         "link": "plan.md#the-command"
+      },
+      "asBuilt": {
+        "state": "amended",
+        "summary": null,
+        "statements": [
+          {
+            "state": "as-planned",
+            "text": "`node dashboards-js/bin/dashboards.js preview <document> --out <page>` wrote the page, with Node alone; the program printed what the command returned and set its exit code, 0 for a page written, 1 for a file and 2 for the command line."
+          },
+          {
+            "state": "as-planned",
+            "text": "A line without `--out`, with no value for it, or with it given twice was refused in words, with the usage, before any file was read."
+          },
+          {
+            "state": "amended",
+            "text": "`replaceFile`, in `src/cli/files.js`, wrote a new file, or replaced a plain file that begins with the page's own first lines, read through the handle it writes by; any other file, the document itself among them, was left as it was, byte for byte. On Windows it refused a name that stands for a stream inside a file."
+          },
+          {
+            "state": "as-planned",
+            "text": "`readArguments`, in `src/cli/arguments.js`, refused an unknown option through Node's own strict parser, with exit code 2."
+          },
+          {
+            "state": "as-planned",
+            "text": "A document with problems gave one line for each, with its rule and its place, on standard error with exit code 1, and no file was written; the tests held this for every invalid document of the contract."
+          }
+        ],
+        "changes": [
+          {
+            "what": "On Windows the command refuses a page's name with a colon after its drive, which names a stream inside a file.",
+            "why": "The first review found that the page would have been written into a stream of another file, which no listing shows.",
+            "link": "plan.md#the-command",
+            "when": "Resolution of Quality Review 1"
+          }
+        ]
       }
     },
     {
@@ -4663,76 +5606,6 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
           "link": "research/README.md#the-pages-script-written-once-and-tested-without-a-browser"
         }
       ],
-      "asBuilt": {
-        "state": "amended",
-        "summary": null,
-        "statements": [
-          {
-            "state": "amended",
-            "text": "The tests drew every valid and every newer document of the contract, and the document written for the check in a browser. From a clean copy they passed on Windows at Node 24.19.0, and each of the plan's 104 rows of planted changes failed in every test file it names.",
-            "ref": "final-implementation.md#measurements",
-            "excerpt": {
-              "ref": "final-implementation.md#measurements",
-              "heading": "Measurements",
-              "paragraph": "",
-              "hash": "4fa231385809"
-            }
-          },
-          {
-            "state": "as-planned",
-            "text": "The page's script was run in Node on a stand-in of a browser, which the tests' shared `support.js` holds: its geometry, its order of work, and a pass with nothing moved that writes nothing."
-          },
-          {
-            "state": "amended",
-            "text": "The check has eight steps, made on Windows in Edge 159 and Chrome 159, driven by a script, with the same outcome in both. Three parts were not seen: a reload that keeps the checkbox ticked, the print preview's own window, and a contrast theme of the system itself. Firefox and Safari were not at hand.",
-            "ref": "final-implementation.md#the-browser-checks",
-            "excerpt": {
-              "ref": "final-implementation.md#the-browser-checks",
-              "heading": "The browser checks",
-              "paragraph": "The eight steps of `CONTRIBUTING.md`, on 2026-12-25, with the pages of its five documents, of the one step 8 makes, and of one more made for these checks, opened from disk: Edge 159.0.4402.78 and Chrome 159.0.8154.113, on Windows 11, each without a window and with a new profile. That one more has what the five do not: Arrows to a DualStatePill, a Badge, a CodeLabel, a large round Box, an Orbit's tracks and the right end of a curved Line, and Tracers into a step's notch and to its point, several to one end; and Arrows to a planned Text and a Tag in a tone, and to a wrap of a stated size. A …",
-              "hash": "b26b89b2f31d"
-            }
-          }
-        ],
-        "changes": [
-          {
-            "what": "Six test files were added and others extended, which took the package from 425 tests to 452, and the plan's planted changes went from 24 to 45.",
-            "why": "The first review found ten tests missing or weak.",
-            "link": "plan.md#each-case-seen-failing-once",
-            "when": "Resolution of Quality Review 1"
-          },
-          {
-            "what": "One test file was added, on the work of a pass of the page's script, and others were extended, which took the package from 452 tests to 470, and the plan's planted changes went from 45 to 64.",
-            "why": "The second review found eight tests missing or weak.",
-            "link": "plan.md#each-case-seen-failing-once",
-            "when": "Resolution of Quality Review 2"
-          },
-          {
-            "what": "The check by hand has eight steps, not seven: the eighth follows the links in the words of an Arrow or a Tracer, and those to and from what is drawn apart.",
-            "why": "No step followed those links, and only a browser shows where they lead.",
-            "link": "plan.md#what-cannot-be-automated",
-            "when": "Resolution of Quality Review 2"
-          },
-          {
-            "what": "Ten test files were extended, which took the package from 470 tests to 508, and the plan's rows of planted changes went from 64 to 84.",
-            "why": "The third review found six tests worth adding, and the ends of the lines on the drawn outlines needed tests of their own.",
-            "link": "plan.md#each-case-seen-failing-once",
-            "when": "Correction of Quality Review 3"
-          },
-          {
-            "what": "Six test files were extended, which took the package from 508 tests to 516, and the plan's rows of planted changes went from 84 to 98.",
-            "why": "The fourth review found eleven tests worth adding, and the edges drawn round a canvas and a listed circle needed tests of their own.",
-            "link": "plan.md#each-case-seen-failing-once",
-            "when": "Resolution of Quality Review 4"
-          },
-          {
-            "what": "Two test files gained two cases each, which took the package from 516 tests to 520, and the plan's rows of planted changes went from 98 to 103.",
-            "why": "The edge a line gives a Group, a Text or a Tag needed tests of its own, and the fifth review found two tests worth adding.",
-            "link": "plan.md#each-case-seen-failing-once",
-            "when": "Correction of Quality Review 5"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -4820,6 +5693,76 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         ],
         "source": "plan.md, Test plan, S4 and S7",
         "link": "plan.md#test-plan"
+      },
+      "asBuilt": {
+        "state": "amended",
+        "summary": null,
+        "statements": [
+          {
+            "state": "amended",
+            "text": "The tests drew every valid and every newer document of the contract, and the document written for the check in a browser. From a clean copy they passed on Windows at Node 24.19.0, and each of the plan's 104 rows of planted changes failed in every test file it names.",
+            "ref": "final-implementation.md#measurements",
+            "excerpt": {
+              "ref": "final-implementation.md#measurements",
+              "heading": "Measurements",
+              "paragraph": "",
+              "hash": "4fa231385809"
+            }
+          },
+          {
+            "state": "as-planned",
+            "text": "The page's script was run in Node on a stand-in of a browser, which the tests' shared `support.js` holds: its geometry, its order of work, and a pass with nothing moved that writes nothing."
+          },
+          {
+            "state": "amended",
+            "text": "The check has eight steps, made on Windows in Edge 159 and Chrome 159, driven by a script, with the same outcome in both. Three parts were not seen: a reload that keeps the checkbox ticked, the print preview's own window, and a contrast theme of the system itself. Firefox and Safari were not at hand.",
+            "ref": "final-implementation.md#the-browser-checks",
+            "excerpt": {
+              "ref": "final-implementation.md#the-browser-checks",
+              "heading": "The browser checks",
+              "paragraph": "The eight steps of `CONTRIBUTING.md`, on 2026-12-25, with the pages of its five documents, of the one step 8 makes, and of one more made for these checks, opened from disk: Edge 159.0.4402.78 and Chrome 159.0.8154.113, on Windows 11, each without a window and with a new profile. That one more has what the five do not: Arrows to a DualStatePill, a Badge, a CodeLabel, a large round Box, an Orbit's tracks and the right end of a curved Line, and Tracers into a step's notch and to its point, several to one end; and Arrows to a planned Text and a Tag in a tone, and to a wrap of a stated size. A …",
+              "hash": "b26b89b2f31d"
+            }
+          }
+        ],
+        "changes": [
+          {
+            "what": "Six test files were added and others extended, which took the package from 425 tests to 452, and the plan's planted changes went from 24 to 45.",
+            "why": "The first review found ten tests missing or weak.",
+            "link": "plan.md#each-case-seen-failing-once",
+            "when": "Resolution of Quality Review 1"
+          },
+          {
+            "what": "One test file was added, on the work of a pass of the page's script, and others were extended, which took the package from 452 tests to 470, and the plan's planted changes went from 45 to 64.",
+            "why": "The second review found eight tests missing or weak.",
+            "link": "plan.md#each-case-seen-failing-once",
+            "when": "Resolution of Quality Review 2"
+          },
+          {
+            "what": "The check by hand has eight steps, not seven: the eighth follows the links in the words of an Arrow or a Tracer, and those to and from what is drawn apart.",
+            "why": "No step followed those links, and only a browser shows where they lead.",
+            "link": "plan.md#what-cannot-be-automated",
+            "when": "Resolution of Quality Review 2"
+          },
+          {
+            "what": "Ten test files were extended, which took the package from 470 tests to 508, and the plan's rows of planted changes went from 64 to 84.",
+            "why": "The third review found six tests worth adding, and the ends of the lines on the drawn outlines needed tests of their own.",
+            "link": "plan.md#each-case-seen-failing-once",
+            "when": "Correction of Quality Review 3"
+          },
+          {
+            "what": "Six test files were extended, which took the package from 508 tests to 516, and the plan's rows of planted changes went from 84 to 98.",
+            "why": "The fourth review found eleven tests worth adding, and the edges drawn round a canvas and a listed circle needed tests of their own.",
+            "link": "plan.md#each-case-seen-failing-once",
+            "when": "Resolution of Quality Review 4"
+          },
+          {
+            "what": "Two test files gained two cases each, which took the package from 516 tests to 520, and the plan's rows of planted changes went from 98 to 103.",
+            "why": "The edge a line gives a Group, a Text or a Tag needed tests of its own, and the fifth review found two tests worth adding.",
+            "link": "plan.md#each-case-seen-failing-once",
+            "when": "Correction of Quality Review 5"
+          }
+        ]
       }
     },
     {
@@ -4848,28 +5791,6 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
           "link": "../architecture.md#11-decomposition"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "summary": null,
-        "statements": [
-          {
-            "state": "as-planned",
-            "text": "The README gained the section \"Looking at a document\", with the command, what the file shows, what `--out` may replace and the exit codes; its status, its table of the modules and its account of `dashboards-js` name the Preview system."
-          },
-          {
-            "state": "as-planned",
-            "text": "The CHANGELOG gained one entry under Unreleased, Added, which names the preview, what it draws and its command."
-          },
-          {
-            "state": "as-planned",
-            "text": "`CONTRIBUTING.md` gained the preview among its rules on pure code, with the two allowances, a rule on the page's script, and a section with the eight steps of the check in a browser."
-          },
-          {
-            "state": "as-planned",
-            "text": "The design's row on the strict option parser took a dated note that no port is made, since the command reads its line with Node's own parser; the records of #5 and #6 took their dated notes and closed marks too."
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -4910,7 +5831,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
               "ref": "plan.md#documentation-impact",
               "heading": "Documentation impact",
               "paragraph": "Levels. Level 1, in the code. Level 2: nothing generated. Level 3: the README, `CONTRIBUTING.md` and the CHANGELOG. Level 4: this plan, `consequences.md` and `final-implementation.md`. The architecture's section 11 has the unit as it is built; its section 6.2 and one row of its section 8.1 each take a dated note, below.",
-              "hash": "f36bc8ae10cc"
+              "hash": "0ed12cfc5595"
             }
           }
         ],
@@ -4959,6 +5880,28 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         "risks": [],
         "source": "plan.md, The README, the CHANGELOG and CONTRIBUTING.md, Documentation impact and S6",
         "link": "plan.md#the-readme-the-changelog-and-contributingmd"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "summary": null,
+        "statements": [
+          {
+            "state": "as-planned",
+            "text": "The README gained the section \"Looking at a document\", with the command, what the file shows, what `--out` may replace and the exit codes; its status, its table of the modules and its account of `dashboards-js` name the Preview system."
+          },
+          {
+            "state": "as-planned",
+            "text": "The CHANGELOG gained one entry under Unreleased, Added, which names the preview, what it draws and its command."
+          },
+          {
+            "state": "as-planned",
+            "text": "`CONTRIBUTING.md` gained the preview among its rules on pure code, with the two allowances, a rule on the page's script, and a section with the eight steps of the check in a browser."
+          },
+          {
+            "state": "as-planned",
+            "text": "The design's row on the strict option parser took a dated note that no port is made, since the command reads its line with Node's own parser; the records of #5 and #6 took their dated notes and closed marks too."
+          }
+        ]
       }
     },
     {
@@ -4994,16 +5937,6 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
           "link": "../architecture.md#11-decomposition"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "summary": null,
-        "statements": [
-          {
-            "state": "as-planned",
-            "text": "No template was changed or replaced: the HTML boards keep drawing from their own, and the preview stands beside them."
-          }
-        ]
-      },
       "verdict": {
         "kind": "leave",
         "statements": [
@@ -5024,6 +5957,16 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         "risks": [],
         "source": "plan.md, Non-goals",
         "link": "plan.md#non-goals"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "summary": null,
+        "statements": [
+          {
+            "state": "as-planned",
+            "text": "No template was changed or replaced: the HTML boards keep drawing from their own, and the preview stands beside them."
+          }
+        ]
       }
     },
     {
@@ -5051,16 +5994,6 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
           "link": "../architecture.md#11-decomposition"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "summary": null,
-        "statements": [
-          {
-            "state": "as-planned",
-            "text": "`preview` is the one command built, on the parts of `src/cli/` that `elements` can build on; no built file was made, and `package.json` has no `bin` field."
-          }
-        ]
-      },
       "verdict": {
         "kind": "leave",
         "statements": [
@@ -5083,11 +6016,21 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         ],
         "source": "plan.md, Non-goals and Interfaces with sibling units",
         "link": "plan.md#interfaces-with-sibling-units"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "summary": null,
+        "statements": [
+          {
+            "state": "as-planned",
+            "text": "`preview` is the one command built, on the parts of `src/cli/` that `elements` can build on; no built file was made, and `package.json` has no `bin` field."
+          }
+        ]
       }
     }
   ],
   "impact": {
-    "basis": "plan",
+    "basis": "as-built",
     "summary": "The preview and its command are added to `dashboards-js`: `src/preview/`, `src/cli/` and the package's first program in `bin/`, with their tests in all six sets. Nothing is published, no version moves, and the contract, the package's exports and its dependencies do not change.",
     "none": null,
     "release": {
@@ -5204,8 +6147,34 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         "why": "A Group, a Text and a Tag now take an edge where a line joins them, so every kind gives a line something to end at.",
         "when": "Correction of Quality Review 5",
         "link": "consequences.md#4-sibling-units"
+      },
+      {
+        "what": "Known gaps recorded for the page as built: Firefox and Safari were not run, no test set runs a browser, and lines, heads or texts can crowd or mislead at a part with a share of 0, between nested Groups, round an almost empty grid, at a very large text size and in forced colours.",
+        "why": "The first two are held by no test; the others are what the check in Edge and Chrome showed, left as they are and written down for whoever changes the preview next.",
+        "when": "Document step: reconciling the consequences",
+        "link": "consequences.md#7-known-gaps"
+      },
+      {
+        "what": "The follow-up on continuous integration is met: both runs on the change's pull request passed at Node 22.12.0, on Linux and on Windows, before the merge.",
+        "why": "The package had run only on Windows and on a later Node when the consequences were reconciled, so its floor, Linux and the command on both systems were still to be shown.",
+        "when": "#7 landing",
+        "link": "consequences.md#6-follow-ups-this-unit-leaves"
+      },
+      {
+        "what": "The follow-up on the state boards is met: they show the Preview system and the Tooling system with its first command.",
+        "why": "They showed `dashboards-js` with two systems and no command until this landing brought them up to the build.",
+        "when": "#7 landing",
+        "link": "consequences.md#6-follow-ups-this-unit-leaves"
       }
-    ]
+    ],
+    "dump": {
+      "computed": {
+        "base": "d0a3bd7",
+        "merge": "796226e",
+        "from": "git"
+      },
+      "dumps": []
+    }
   },
   "tests": {
     "updated": "2026-12-25T08:52:04Z",
@@ -5911,14 +6880,6 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
   },
   "followUps": [
     {
-      "name": "Both runs of continuous integration on the change's pull request",
-      "note": "Before it merges: the package on Node 22.12.0 and the command on Linux and on Windows."
-    },
-    {
-      "name": "The state boards with the Preview system and the first command",
-      "note": "At the landing, which refreshes them."
-    },
-    {
       "name": "The first expected document read through in the preview",
       "note": "#8."
     },
@@ -5931,8 +6892,8 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "note": "At the first change to the preview on a machine that has them; at the first release, #13, at the latest."
     },
     {
-      "name": "Two parts of the check in a browser not seen in Edge or Chrome",
-      "note": "At the next check of the preview by hand: a reload that keeps the checkbox ticked, and a contrast theme of the system itself. Forced colours were seen by the browsers' own switch."
+      "name": "Three parts of the check in a browser not seen in Edge or Chrome",
+      "note": "At the next check of the preview by hand: a reload that keeps the checkbox ticked, the print preview's own window, the page having been printed to PDF, and a contrast theme of the system itself, forced colours having been seen by the browsers' own switch."
     }
   ],
   "documents": [

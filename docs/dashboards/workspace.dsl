@@ -1,6 +1,6 @@
 // .dashboards — C4 model as code (Structurizr DSL): the systems and how they interact. Source of truth for the board beside it.
-// As-is at .dashboards feat/issue-7-js-preview 7aa0eee (2026-12-25). dashboards-js is built as a package with four of its code systems, Elements, Board kinds, the Preview and the Tooling with its first command, its test sets, its type check and its job in continuous integration; the contract is built as data; the kinds of board are planned. Code is authoritative on any conflict.
-workspace ".dashboards" "One repository for dashboards, apart from any one way of drawing them: the contract and four code systems of the JavaScript package are built, the kinds of board and the other modules' code planned." {
+// As-is at .dashboards feat/issue-8-js-work-board 3cf0a64 (2026-12-25). dashboards-js is built as a package with its five code systems, Elements, Board kinds, Board definitions with the repository work board's, the Preview and the Tooling with its first command, its test sets, its type check and its job in continuous integration; the contract is built as data; the other kinds of board are planned. Code is authoritative on any conflict.
+workspace ".dashboards" "One repository for dashboards, apart from any one way of drawing them: the contract and the five code systems of the JavaScript package are built, with one kind of board; the other kinds and the other modules' code are planned." {
 
     !identifiers hierarchical
 
@@ -11,18 +11,18 @@ workspace ".dashboards" "One repository for dashboards, apart from any one way o
         gha = softwareSystem "GitHub Actions" "Runs the repository's workflow on a fresh Linux runner and a fresh Windows runner." "External"
         spartanui = softwareSystem "SpartanUI" "The organization's repository whose docs/nomenclature/ui.md names the elements of the boards." "External"
         repo = softwareSystem ".dashboards" "One repository for dashboards, apart from any one way of drawing them." {
-            js = container "dashboards-js" "Module 1: the abstractions of dashboards in JavaScript. Built so far: Elements and Board kinds behind one entry point, and the Preview, reached by the Tooling's preview command, in a private package with six test sets, a type check over JSDoc and a job in continuous integration." "JavaScript (ES modules) · Node 22.12.0 or later · 0.1.0-SNAPSHOT" {
+            js = container "dashboards-js" "Module 1: the abstractions of dashboards in JavaScript. Built so far: Elements and Board kinds behind one entry point, the repository work board's definition in the registry it exports, and the Preview, reached by the Tooling's preview command, in a private package with six test sets, a type check over JSDoc and a job in continuous integration." "JavaScript (ES modules) · Node 22.12.0 or later · 0.1.0-SNAPSHOT" {
                 manifest = component "Package manifest" "package.json and its lock file: the package @spartanlaboratories/dashboards, private, ES modules, one export path, src/index.js, no dependency at run time, the test scripts and the typecheck script; three development dependencies pinned exactly, TypeScript 7.1.2, @types/node 22.20.8 and Ajv 8.20.0, nine packages in all once installed." "npm package · lockfileVersion 3" "Internal"
-                sets = component "Test sets" "Six folders under test/, each run by its own script and all six by npm test, after npm ci: 82 test files, 520 cases. gating holds 28 files, component 32, integration three, one of which reads a SpartanUI checkout where one stands, deterministic 14, e2e one, which runs the program, and nonfunctional four." "node --test · Ajv 8.20.0" "Internal"
+                sets = component "Test sets" "Six folders under test/, each run by its own script and all six by npm test, after npm ci: 114 test files, 745 cases. gating holds 29 files, component 53, integration three, one of which reads a SpartanUI checkout where one stands, deterministic 22, e2e two, which run the program, and nonfunctional five." "node --test · Ajv 8.20.0" "Internal"
                 typecheck = component "Type check" "tsconfig.json: TypeScript checks the JSDoc of src/, bin/ and test/ strictly and emits nothing; run by npm run typecheck after npm ci." "TypeScript 7.1.2 · tsc -p ." "Internal"
                 ci = component "Continuous integration job" ".github/workflows/ci.yml: the job dashboards-js in two runs, Linux and Windows, at Node 22.12.0, on every push and pull request to main; the install and the test sets in both, the type check on Windows once the install has passed." "GitHub Actions workflow" "Internal"
                 elements = component "Elements" "Builds a board's elements as frozen plain values and checks a parsed document of them against the contract. The constructors, validate and ruleProblem are public; the forms and the builder are not." "src/elements/ · 16 files" "Public"
-                kinds = component "Board kinds" "The registry a kind of board is added to, with the documents each reads, and the outcome a kind's code returns. It ships no kind yet." "src/kinds/ · 5 files" "Public"
-                boards = component "Board definitions" "Each turns one kind of board's data into its elements." "JavaScript" "Planned"
+                kinds = component "Board kinds" "The registry a kind of board is added to, with the documents each reads, and the outcome a kind's code returns. The registry it ships holds the repository work board." "src/kinds/ · 5 files" "Public"
+                boards = component "Board definitions" "Each turns one kind of board's data into its elements, or gives every problem of the data. The repository work board's is built; the org work board's and the issue and tracking boards' are planned." "src/boards/ · 22 files" "Internal"
                 preview = component "Preview" "Draws any valid document of a board's elements as one plain, self-contained HTML file to look at, each element by its kind alone. It reads no file." "src/preview/ · 15 files" "Internal"
                 tooling = component "Tooling" "Runs the module's systems from the command line. Its preview command is built; its elements command and the one built file that carries all of module 1 are planned." "src/cli/, bin/ · 7 files" "Public"
             }
-            contract = container "The contract" "The form of the documents the modules exchange or are held to, as data: the JSON Schemas board-elements/1, board-index/1 and board-tokens/1, the token document, the documents to test against with their records, and a pinned copy of SpartanUI's vocabulary. No code and no version line: a schema's major is its version." "JSON Schema 2020-12 · data only"
+            contract = container "The contract" "The form of the documents the modules exchange or are held to, as data: the JSON Schemas board-elements/1, board-index/1 and board-tokens/1, the token document, the documents to test against with their records, three fixture boards with the tree expected of each, and a pinned copy of SpartanUI's vocabulary. No code and no version line: a schema's major is its version." "JSON Schema 2020-12 · data only"
         }
         dev -> repo.js "Pushes changes to, and opens pull requests on"
         gha -> repo.js.ci "Runs, for every push and pull request to main"
@@ -40,12 +40,14 @@ workspace ".dashboards" "One repository for dashboards, apart from any one way o
         repo.js.kinds -> repo.contract "Holds a copy of its three board kind ids, which a gating test holds equal"
         repo.js.elements -> repo.js.kinds "Takes the board kind ids from"
         repo.js.kinds -> repo.js.elements "Takes the check of a problem's place, the refusals' words and the types from"
-        repo.js.sets -> repo.js.elements "Tests, 141 cases"
+        repo.js.sets -> repo.js.elements "Tests, 142 cases"
         repo.js.sets -> repo.js.kinds "Tests, 28 cases"
+        repo.js.sets -> repo.js.boards "Tests, 223 cases"
         repo.js.sets -> repo.js.preview "Tests, 235 cases"
         repo.js.sets -> repo.js.tooling "Tests, 44 cases"
         repo.js.typecheck -> repo.js.elements "Checks the JSDoc of"
         repo.js.typecheck -> repo.js.kinds "Checks the JSDoc of"
+        repo.js.typecheck -> repo.js.boards "Checks the JSDoc of"
         repo.js.typecheck -> repo.js.preview "Checks the JSDoc of"
         repo.js.typecheck -> repo.js.tooling "Checks the JSDoc of"
         viewer -> repo.js.tooling "Runs the preview command of"
@@ -53,9 +55,9 @@ workspace ".dashboards" "One repository for dashboards, apart from any one way o
         repo.js.tooling -> repo.js.preview "Draws the page with, and prints through"
         repo.js.preview -> repo.js.elements "Reads the elements of a document and the forms of their kinds with"
         repo.js.preview -> repo.contract "Holds a copy of the 43 tones' colours, which a gating test holds equal"
-        repo.js.boards -> repo.js.elements "Builds elements with (planned)"
-        repo.js.boards -> repo.js.kinds "Registers with (planned)"
-        repo.js.tooling -> repo.js.boards "Runs (planned)"
+        repo.js.boards -> repo.js.elements "Builds elements with, and words its problems through"
+        repo.js.boards -> repo.js.kinds "Returns a tree or its problems through"
+        repo.js.kinds -> repo.js.boards "Holds the work board's kind of, in the registry it ships"
     }
 
     views {
@@ -63,11 +65,11 @@ workspace ".dashboards" "One repository for dashboards, apart from any one way o
             include *
             autoLayout lr
         }
-        container repo "Containers" "The systems in the repository: dashboards-js, built with four of its code systems, and the contract, built as data." {
+        container repo "Containers" "The systems in the repository: dashboards-js, built with its five code systems, and the contract, built as data." {
             include *
             autoLayout lr
         }
-        component repo.js "Module1" "dashboards-js: Elements, Board kinds, the Preview, the Tooling, the manifest, the test sets, the type check and the job in continuous integration built, the board definitions planned." {
+        component repo.js "Module1" "dashboards-js as built: Elements, Board kinds, the Board definitions, the Preview, the Tooling, the manifest, the test sets, the type check and the job in continuous integration." {
             include *
             autoLayout lr
         }

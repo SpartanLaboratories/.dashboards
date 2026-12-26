@@ -1,0 +1,999 @@
+{
+  "$comment": "A made-up board that holds the cases the other fixture boards do not.",
+  "schema": "work-board/1",
+  "repo": "other-owner/.example-boards",
+  "generated": "2027-03-12T10:30:00+02:00",
+  "asOf": "2027-03-12T08:15:00Z",
+  "tree": {
+    "ref": "main",
+    "sha": "0a1b2c3"
+  },
+  "live": {
+    "worktrees": 1
+  },
+  "links": {
+    "repoPage": "../../dashboards/index.html",
+    "readme": "../README.md"
+  },
+  "systems": [
+    {
+      "slug": "vault",
+      "name": "Vault",
+      "top": "Vault",
+      "slot": 1,
+      "status": "built"
+    },
+    {
+      "slug": "vault-index",
+      "name": "index",
+      "top": "Vault",
+      "slot": 1,
+      "status": "built"
+    },
+    {
+      "slug": "reader",
+      "name": "Reader",
+      "top": "Reader",
+      "slot": 2,
+      "status": "built"
+    },
+    {
+      "slug": "old-importer",
+      "name": "Old importer",
+      "top": "Old importer",
+      "slot": 3,
+      "status": "archived"
+    },
+    {
+      "slug": "tools",
+      "name": "Internal Tooling",
+      "top": "Internal Tooling",
+      "slot": 0,
+      "status": "built"
+    },
+    {
+      "slug": "site",
+      "name": "Site",
+      "top": "Site",
+      "slot": 14,
+      "status": "built"
+    }
+  ],
+  "groups": [
+    {
+      "key": "10",
+      "issue": 10,
+      "title": "Vault: keep every record once"
+    },
+    {
+      "key": "other",
+      "title": "Everything else, by age"
+    }
+  ],
+  "roadmap": [
+    {
+      "issue": 10,
+      "title": "Vault: keep every record once",
+      "state": "OPEN",
+      "stateReason": null,
+      "items": [
+        {
+          "issue": 11,
+          "title": "Vault: the record's form",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED"
+        },
+        {
+          "issue": 12,
+          "title": "Vault: the index",
+          "state": "OPEN"
+        },
+        {
+          "issue": 13,
+          "title": "Vault: writing",
+          "state": "OPEN"
+        },
+        {
+          "issue": 14,
+          "title": "Vault: compaction",
+          "state": "OPEN"
+        },
+        {
+          "issue": 15,
+          "title": "Vault: export",
+          "state": "OPEN"
+        },
+        {
+          "issue": 16,
+          "title": "Vault: the old importer's format",
+          "state": "CLOSED",
+          "stateReason": "NOT_PLANNED"
+        },
+        {
+          "issue": 32,
+          "title": "Document the vault",
+          "state": "OPEN"
+        },
+        {
+          "issue": 33,
+          "title": "A second index",
+          "state": "CLOSED",
+          "stateReason": "NOT_PLANNED"
+        },
+        {
+          "issue": 34,
+          "title": "Name the record's parts",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED"
+        },
+        {
+          "issue": 5,
+          "repo": "other-owner/example-lib",
+          "title": "Give the record a checksum",
+          "state": "OPEN"
+        }
+      ]
+    },
+    {
+      "issue": 20,
+      "title": "Reader: read from two places",
+      "state": "OPEN",
+      "spans": "repositories",
+      "items": [
+        {
+          "issue": 12,
+          "title": "Vault: the index",
+          "state": "OPEN"
+        },
+        {
+          "issue": 7,
+          "repo": "other-owner/example-app",
+          "title": "Read a second source",
+          "state": "OPEN"
+        }
+      ]
+    }
+  ],
+  "unscheduled": [
+    {
+      "issue": 40,
+      "title": "Reader: an empty page for a missing record",
+      "labels": [
+        "bug",
+        "good first issue"
+      ],
+      "system": "reader"
+    },
+    {
+      "issue": 41,
+      "title": "Site: a page of examples"
+    }
+  ],
+  "rows": [
+    {
+      "issue": 10,
+      "title": "Vault: keep every record once",
+      "status": "building",
+      "state": "OPEN",
+      "group": "10",
+      "order": 1,
+      "system": "vault",
+      "systemName": "Vault",
+      "created": "2027-01-20",
+      "board": "../10-vault/dashboard.html",
+      "folder": "10-vault",
+      "branch": "feat/issue-10-vault",
+      "chain": {
+        "total": 6,
+        "landed": 1,
+        "dropped": 1,
+        "deferred": 1,
+        "left": 1,
+        "units": [
+          {
+            "n": 1,
+            "issue": 11,
+            "name": "The record's form",
+            "state": "done"
+          },
+          {
+            "n": 2,
+            "issue": 12,
+            "name": "The index",
+            "state": "current"
+          },
+          {
+            "n": 3,
+            "issue": 13,
+            "name": "Writing",
+            "state": "current"
+          },
+          {
+            "n": 4,
+            "issue": 14,
+            "name": "Compaction",
+            "state": "todo"
+          },
+          {
+            "n": 5,
+            "name": "Export",
+            "slug": "export",
+            "state": "todo"
+          },
+          {
+            "n": 6,
+            "slug": "import-again",
+            "state": "todo"
+          }
+        ],
+        "current": [
+          {
+            "issue": 12,
+            "repo": null,
+            "slug": "index",
+            "step": "remediation",
+            "route": "re-plan-then-remediation"
+          },
+          {
+            "issue": 13,
+            "slug": "writing",
+            "step": "halted"
+          }
+        ],
+        "next": {
+          "issue": 14,
+          "repo": null,
+          "slug": "compaction",
+          "blockedBy": [
+            {
+              "issue": 12,
+              "repo": null
+            },
+            {
+              "unit": 5,
+              "slug": "export"
+            }
+          ]
+        }
+      },
+      "reconciliation": {
+        "state": "partial",
+        "landed": 1,
+        "total": 6
+      },
+      "blocks": [
+        {
+          "issue": 20,
+          "state": "OPEN",
+          "hold": "blocks"
+        }
+      ]
+    },
+    {
+      "issue": 11,
+      "title": "Vault: the record's form",
+      "status": "landed",
+      "state": "CLOSED",
+      "group": "10",
+      "order": 2,
+      "system": "vault-index",
+      "systemName": "index",
+      "created": "2027-01-22",
+      "parent": 10,
+      "board": "../10-vault/11-record-form/dashboard.html",
+      "folder": "10-vault/11-record-form",
+      "landed": {
+        "pr": 51,
+        "version": "0.2.0",
+        "date": "2027-02-26T15:40:00Z",
+        "into": "feat/issue-10-vault"
+      },
+      "reconciliation": {
+        "state": "as-built"
+      },
+      "blocks": [
+        {
+          "issue": 12,
+          "state": "OPEN"
+        },
+        {
+          "issue": 6,
+          "repo": "other-owner/example-app",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED"
+        }
+      ],
+      "qa": [
+        {
+          "pass": 1,
+          "verdict": "changes-requested",
+          "route": "on-the-spot",
+          "inPlace": "fixed",
+          "findings": {
+            "documentation": 1,
+            "code": 2,
+            "build script": 1
+          },
+          "severity": {
+            "minor": 3,
+            "other": 1,
+            "security": 0
+          }
+        },
+        {
+          "pass": 2,
+          "verdict": "approved",
+          "findings": {
+            "code": 0
+          }
+        }
+      ],
+      "qaMax": 3,
+      "run": {
+        "rows": 14,
+        "untimed": 0,
+        "merged": "2027-02-26T15:40:00Z",
+        "qa": [
+          {
+            "pass": 1,
+            "verdict": "changes-requested",
+            "route": "on-the-spot",
+            "inPlace": null,
+            "findings": {
+              "documentation": 1,
+              "code": 2,
+              "build script": 1
+            },
+            "severity": {
+              "minor": 3,
+              "other": 1,
+              "security": 0
+            }
+          },
+          {
+            "pass": 2,
+            "verdict": "approved",
+            "findings": {
+              "code": 0
+            }
+          }
+        ],
+        "asBuilt": {
+          "as-planned": 3,
+          "amended": 1,
+          "deviated": 1,
+          "dropped": 1,
+          "landed": 1,
+          "complete": 1,
+          "partially-built": 1,
+          "in-progress": 1,
+          "deferred": 1,
+          "pending": 1,
+          "reworked": 2
+        },
+        "visits": [
+          {
+            "step": "plan",
+            "label": "Plan",
+            "family": "planning",
+            "shade": 0,
+            "from": "2027-02-24T22:10:00Z",
+            "to": "2027-02-25T00:20:00Z"
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation",
+            "family": "build",
+            "shade": 50,
+            "from": "2027-02-26T09:00:00Z",
+            "to": "2027-02-26T12:00:00Z"
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 1",
+            "family": "checking",
+            "shade": 0,
+            "from": "2027-02-26T12:00:00Z",
+            "to": "2027-02-26T13:00:00Z"
+          },
+          {
+            "step": "landing",
+            "label": "Landing",
+            "family": "landing",
+            "shade": 100,
+            "from": "2027-02-26T15:00:00Z",
+            "to": "2027-02-26T15:00:00Z"
+          },
+          {
+            "step": "tidy",
+            "label": "Tidying",
+            "family": "housekeeping",
+            "from": "2027-02-26T15:00:00Z",
+            "to": "2027-02-26T15:40:00Z"
+          }
+        ]
+      }
+    },
+    {
+      "issue": 12,
+      "title": "Vault: the index",
+      "status": "building",
+      "state": "OPEN",
+      "group": "10",
+      "order": 3,
+      "system": "vault-index",
+      "systemName": "index",
+      "created": "2027-01-25",
+      "parent": 10,
+      "active": true,
+      "step": "remediation",
+      "board": "view/10-vault/12-index/dashboard.html",
+      "folder": "10-vault/12-index",
+      "branch": "feat/issue-12-index",
+      "tracker": {
+        "pr": {
+          "number": 52,
+          "state": "OPEN"
+        }
+      },
+      "detail": "Resolution of the findings in `index.rebuild()`, after PR #52; the key form follows #11 and other-owner/example-lib#5.",
+      "qa": [
+        {
+          "pass": 1,
+          "verdict": "changes-requested",
+          "route": "re-plan-then-remediation"
+        }
+      ],
+      "qaMax": 3,
+      "waitsOn": [
+        {
+          "issue": 11,
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "build": "clear",
+          "locality": "local-repository"
+        },
+        {
+          "issue": 5,
+          "repo": "other-owner/example-lib",
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-organization"
+        },
+        {
+          "issue": 3,
+          "repo": "parent-owner/example-base",
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-parent-org"
+        }
+      ],
+      "blocks": [
+        {
+          "issue": 14,
+          "state": "OPEN"
+        }
+      ],
+      "run": {
+        "rows": 5,
+        "untimed": 1,
+        "asBuilt": {
+          "in-progress": 2,
+          "pending": 3
+        },
+        "qa": [
+          {
+            "pass": 1,
+            "verdict": "changes-requested",
+            "route": "re-plan-then-remediation"
+          }
+        ],
+        "visits": [
+          {
+            "step": "plan",
+            "label": "Plan",
+            "family": "planning",
+            "shade": 0,
+            "from": "2027-02-25T09:00:00Z",
+            "to": "2027-02-25T11:00:00Z"
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation",
+            "family": "build",
+            "shade": 50,
+            "from": "2027-02-26T09:30:00Z",
+            "to": "2027-02-26T11:00:00Z"
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 1",
+            "family": "checking",
+            "shade": 0,
+            "from": "2027-03-12T07:00:00Z",
+            "to": "2027-03-12T07:40:00Z"
+          },
+          {
+            "step": "remediation",
+            "label": "Resolution",
+            "family": "build",
+            "shade": 100,
+            "from": "2027-03-12T07:40:00Z",
+            "to": "2027-03-12T08:00:00Z"
+          }
+        ]
+      }
+    },
+    {
+      "issue": 13,
+      "title": "Vault: writing",
+      "status": "halted",
+      "state": "OPEN",
+      "group": "10",
+      "order": 4,
+      "system": "vault",
+      "systemName": "Vault",
+      "created": "2027-01-25",
+      "parent": 10,
+      "step": "halted",
+      "board": "../10-vault/13-writing/dashboard.html",
+      "folder": "10-vault/13-writing",
+      "detail": "Waiting on you: which of two record orders to keep.",
+      "qa": [
+        {
+          "pass": 1,
+          "verdict": "changes-requested",
+          "route": "on-the-spot",
+          "inPlace": "fixing"
+        }
+      ],
+      "waitsOn": [
+        {
+          "issue": 12,
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-repository"
+        }
+      ],
+      "run": {
+        "rows": 4,
+        "untimed": 0,
+        "asBuilt": {
+          "in-progress": 4
+        },
+        "qa": [
+          {
+            "pass": 1,
+            "verdict": "changes-requested",
+            "route": "on-the-spot"
+          }
+        ],
+        "visits": [
+          {
+            "step": "implementation",
+            "label": "Implementation",
+            "family": "build",
+            "shade": 50,
+            "from": "2027-02-26T10:00:00Z",
+            "to": "2027-02-26T10:30:00Z"
+          }
+        ]
+      }
+    },
+    {
+      "issue": 14,
+      "title": "Vault: compaction",
+      "status": "next",
+      "state": "OPEN",
+      "group": "10",
+      "order": 5,
+      "system": "old-importer",
+      "systemName": "Old importer",
+      "created": "2027-01-25",
+      "parent": 10,
+      "systemArchived": true,
+      "blockedBy": [
+        {
+          "issue": 12,
+          "repo": null
+        },
+        {
+          "unit": 5,
+          "slug": null
+        }
+      ],
+      "waitsOn": [
+        {
+          "issue": 12,
+          "state": "OPEN",
+          "build": "blocking"
+        }
+      ]
+    },
+    {
+      "issue": 15,
+      "title": "Vault: export",
+      "status": "escalated",
+      "state": "OPEN",
+      "group": "10",
+      "order": 6,
+      "system": "site",
+      "systemName": "Site",
+      "created": "2027-01-28",
+      "parent": 10,
+      "step": "escalated",
+      "board": "file:///home/example/.example-boards/docs/plans/10-vault/15-export/dashboard.html",
+      "folder": "10-vault/15-export"
+    },
+    {
+      "issue": 16,
+      "title": "Vault: the old importer's format",
+      "status": "abandoned",
+      "state": "CLOSED",
+      "group": "10",
+      "order": 7,
+      "system": "old-importer",
+      "systemName": "Old importer",
+      "created": "2027-01-28",
+      "parent": 10,
+      "systemArchived": true,
+      "step": "cancelled",
+      "board": "../10-vault/16-old-format/dashboard.html",
+      "qa": [
+        {
+          "pass": 1,
+          "verdict": "running"
+        }
+      ],
+      "run": {
+        "rows": 2,
+        "asBuilt": {
+          "dropped": 2
+        },
+        "qa": [
+          {
+            "pass": 1,
+            "verdict": "running"
+          }
+        ],
+        "visits": [
+          {
+            "step": "implementation",
+            "label": "Implementation",
+            "family": "build",
+            "shade": 50,
+            "from": "2027-01-29T10:00:00Z",
+            "to": "2027-01-29T11:00:00Z"
+          }
+        ]
+      }
+    },
+    {
+      "issue": 30,
+      "title": "Vault: a checksum for the record",
+      "status": "landed",
+      "state": "CLOSED",
+      "group": "10",
+      "order": 8,
+      "system": "vault",
+      "systemName": "Vault",
+      "created": "2027-02-04",
+      "folder": "10-vault/11-record-form/30-record-checksum",
+      "board": "../10-vault/11-record-form/30-record-checksum/dashboard.html",
+      "landed": {
+        "pr": 60,
+        "date": "2027-02-18T09:00:00Z"
+      }
+    },
+    {
+      "issue": 17,
+      "title": "Fix: a record read twice",
+      "status": "planning",
+      "state": "OPEN",
+      "group": "other",
+      "order": 9,
+      "created": "2027-03-01",
+      "active": true,
+      "step": "plan",
+      "fixOf": 11,
+      "folder": "10-vault/11-record-form/17-read-twice",
+      "board": "../17-read-twice/dashboard.html"
+    },
+    {
+      "issue": 18,
+      "title": "Reader: a first cache, replaced",
+      "status": "landed",
+      "state": "CLOSED",
+      "group": "other",
+      "order": 10,
+      "system": "reader",
+      "systemName": "Reader",
+      "created": "2027-01-19",
+      "closed": true,
+      "landed": {
+        "date": "2027-02-05"
+      },
+      "reconciliation": {
+        "state": "as-built"
+      },
+      "chain": {
+        "total": 2,
+        "landed": 2,
+        "done": true,
+        "closed": true,
+        "units": [
+          {
+            "n": 1,
+            "issue": 35,
+            "name": "The cache",
+            "state": "done"
+          },
+          {
+            "n": 2,
+            "issue": 36,
+            "repo": "other-owner/example-lib",
+            "name": "Its limits",
+            "state": "done"
+          }
+        ]
+      }
+    },
+    {
+      "issue": 19,
+      "title": "Reader: paging",
+      "status": "paused",
+      "state": "OPEN",
+      "group": "other",
+      "order": 11,
+      "system": "reader",
+      "systemName": "Reader",
+      "created": "2027-02-01",
+      "tracker": {
+        "branch": null,
+        "pr": null
+      }
+    },
+    {
+      "issue": 20,
+      "title": "Reader: read from two places",
+      "status": "planning",
+      "state": "OPEN",
+      "group": "other",
+      "order": 12,
+      "system": "reader",
+      "systemName": "Reader",
+      "created": "2027-02-01",
+      "spans": "repositories",
+      "chain": {
+        "total": 0,
+        "landed": 0,
+        "planned": true
+      },
+      "reconciliation": {
+        "state": "planned"
+      },
+      "waitsOn": [
+        {
+          "issue": 12,
+          "state": "OPEN",
+          "build": "blocking"
+        },
+        {
+          "issue": 7,
+          "repo": "other-owner/example-app",
+          "state": "OPEN",
+          "build": "blocking"
+        }
+      ]
+    },
+    {
+      "issue": 21,
+      "title": "Reader: a queue of requests",
+      "status": "building",
+      "state": "OPEN",
+      "group": "other",
+      "order": 13,
+      "system": "reader",
+      "systemName": "Reader",
+      "created": "2027-02-02",
+      "step": "qa",
+      "qaMax": 2,
+      "waitsOn": [
+        {
+          "issue": 22,
+          "state": "OPEN",
+          "build": "blocking"
+        },
+        {
+          "issue": 42,
+          "state": "OPEN",
+          "build": "blocking"
+        }
+      ]
+    },
+    {
+      "issue": 22,
+      "title": "Reader: retries",
+      "status": "in-progress",
+      "state": "OPEN",
+      "group": "other",
+      "order": 14,
+      "system": "reader",
+      "systemName": "Reader",
+      "created": "2027-02-02",
+      "tracker": {
+        "branch": "feat/issue-22-retries"
+      },
+      "waitsOn": [
+        {
+          "issue": 23,
+          "state": "OPEN",
+          "build": "blocking"
+        }
+      ],
+      "run": {
+        "untimed": 1
+      }
+    },
+    {
+      "issue": 23,
+      "title": "Reader: a time limit",
+      "status": "not-started",
+      "state": "OPEN",
+      "group": "other",
+      "order": 15,
+      "system": "reader",
+      "systemName": "Reader",
+      "created": "2027-02-02",
+      "waitsOn": [
+        {
+          "issue": 21,
+          "state": "OPEN",
+          "build": "blocking"
+        }
+      ]
+    },
+    {
+      "issue": 24,
+      "title": "Reader: its error words",
+      "status": "merged",
+      "state": "OPEN",
+      "group": "other",
+      "order": 16,
+      "system": "reader",
+      "systemName": "Reader",
+      "tracker": {
+        "pr": {
+          "number": 57,
+          "state": "MERGED"
+        }
+      },
+      "waitsOn": [
+        {
+          "issue": 21,
+          "state": "OPEN",
+          "build": "blocking"
+        }
+      ]
+    },
+    {
+      "issue": 25,
+      "title": "Reader: one record per page",
+      "status": "landed",
+      "state": "CLOSED",
+      "group": "other",
+      "order": 17,
+      "system": "reader",
+      "systemName": "Reader",
+      "created": "2027-02-03",
+      "landed": {
+        "pr": 55
+      }
+    },
+    {
+      "issue": 26,
+      "title": "Tools: a check of the vault's files",
+      "status": "landed",
+      "state": "CLOSED",
+      "group": "other",
+      "order": 18,
+      "system": "tools",
+      "systemName": "Internal Tooling",
+      "created": "2027-02-20",
+      "landed": {
+        "date": "2027-02-10"
+      }
+    },
+    {
+      "issue": 27,
+      "title": "Site: the first page",
+      "status": "landed",
+      "state": "CLOSED",
+      "group": "other",
+      "order": 19,
+      "system": "site",
+      "systemName": "Site",
+      "created": "2027-01-21",
+      "board": "https://example.com/27/dashboard.html",
+      "run": {
+        "untimed": 3,
+        "merged": "2027-02-01T10:00:00Z"
+      }
+    },
+    {
+      "issue": 28,
+      "title": "Reader: a page for a record",
+      "status": "landed",
+      "state": "CLOSED",
+      "group": "other",
+      "order": 20,
+      "system": "reader",
+      "systemName": "Reader",
+      "created": "2027-01-21",
+      "board": "../28-Reader-page/dashboard.html",
+      "folder": "28-Reader-page",
+      "landed": {
+        "pr": 58,
+        "date": "2027-02-12"
+      }
+    },
+    {
+      "issue": 29,
+      "title": "Reader: the second source",
+      "status": "complete",
+      "state": "OPEN",
+      "group": "other",
+      "order": 21,
+      "system": "reader",
+      "systemName": "Reader",
+      "created": "2027-02-08",
+      "waitsOn": [
+        {
+          "issue": 8,
+          "repo": "outside-owner/example-tool",
+          "state": "CLOSED",
+          "stateReason": "NOT_PLANNED",
+          "build": "dropped",
+          "locality": "external-outside-owner",
+          "why": "the tool's authors closed the request: the reader works without it"
+        },
+        {
+          "issue": 9,
+          "state": "CLOSED",
+          "stateReason": "DUPLICATE",
+          "build": "clear",
+          "locality": "local-repository",
+          "via": "#11"
+        },
+        {
+          "issue": 2,
+          "repo": "other-owner/example-lib",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "build": "pre-built",
+          "locality": "local-organization"
+        },
+        {
+          "issue": 4,
+          "repo": "other-owner/example-game",
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": null
+        },
+        {
+          "issue": 6,
+          "repo": "parent-owner/example-base",
+          "state": "OPEN",
+          "locality": "local-parent-org"
+        }
+      ],
+      "blocks": [
+        {
+          "issue": 20,
+          "state": "OPEN",
+          "hold": "enables"
+        }
+      ]
+    }
+  ]
+}

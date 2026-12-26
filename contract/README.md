@@ -14,7 +14,7 @@ graduates, an incompatible change may be made under the same major ([The rule fo
 |---|---|
 | [`schema/`](schema/) | the JSON Schemas, one folder per schema and one file per major: [`board-elements/1.schema.json`](schema/board-elements/1.schema.json), [`board-index/1.schema.json`](schema/board-index/1.schema.json) and [`board-tokens/1.schema.json`](schema/board-tokens/1.schema.json) |
 | [`tokens/`](tokens/) | the token sets and the palette, as one document, [`tokens.json`](tokens/tokens.json) |
-| [`fixtures/`](fixtures/) | the documents every module is tested against: valid, invalid and newer documents for each schema, and the fixture boards, in `boards/` and, once the first fixture board arrives, `expected/` |
+| [`fixtures/`](fixtures/) | the documents every module is tested against: valid, invalid and newer documents for each schema, and the fixture boards, in `boards/`, with each one's expected document, in `expected/` |
 | [`vocabulary/`](vocabulary/) | a pinned copy of SpartanUI's vocabulary, [`ui.md`](vocabulary/ui.md), and the record of where it was copied from, [`source.json`](vocabulary/source.json) |
 
 ## The schemas
@@ -129,9 +129,10 @@ the fields its own kind adds:
 | `children` | a list of elements | none | the kinds whose definition names it |
 
 - **The key.** Every element carries one: used once in its document, and the same in every document written while the
-  element is the same element, so that what is open on a board survives a rewrite. A writer makes a key from the
-  data's own identities, never from a position. The parts of a bar (its parts, slots and steps) carry keys of the same
-  form, counted with the elements' keys.
+  element is the same element, so that what is open on a board survives a rewrite. A writer makes a key from the data's
+  own identities, never from a position. The parts of a bar (its parts, slots and steps) carry keys of the same form,
+  counted with the elements' keys. The pieces of one sentence that have no identity of their own, such as those of a
+  text with code and references in it, are numbered from 1 under the sentence's key.
 - **The defaults that depend on the element** are stated in words alone, and the field is left out to take them: a
   `size` is the element's own measure; a Line with no `points` is a short horizontal Line; and the tone of a mark, a
   part, a slot or a side of a DualStatePill is the tone of the element that holds it.
@@ -341,11 +342,10 @@ entry per document of the folder.
   SHA-256 a changed file has.
 - The kinds a newer document invents, and the kind an invalid document holds beside its break, are no term of the
   vocabulary, and are left out of the vocabulary check.
-- The fixture boards' index, [`fixtures/boards/index.json`](fixtures/boards/index.json), lists no board until the
-  first fixture board arrives. That board brings its data documents under their keys beside the index, its entry in
-  the index with their revisions, and its one expected `board-elements/1` document under `fixtures/expected/`, at the
-  key of its first data document, the one that names the board; `fixtures/expected/` is created then. An expected
-  document is held as a valid document is.
+- The fixture boards' index, [`fixtures/boards/index.json`](fixtures/boards/index.json), names each fixture board's data
+  documents, which stand under their keys beside it with their revisions. Each board has one expected `board-elements/1`
+  document under `fixtures/expected/`, at the key of its first data document, the one that names the board, held as a
+  valid document is.
 - No name under `fixtures/` begins with a dot, and keys resolve under `fixtures/boards/` alone.
 - The documents' owners, repositories, keys and `file:` URLs are made up.
 
