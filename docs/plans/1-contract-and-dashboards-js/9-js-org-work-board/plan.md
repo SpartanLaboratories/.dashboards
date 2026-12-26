@@ -2140,7 +2140,7 @@ definitions at its end: `[i9]: https://github.com/SpartanLaboratories/.dashboard
 
 | Where | Edit |
 |---|---|
-| [`../5-contract/consequences.md`, section 6](../5-contract/consequences.md#6-follow-ups-this-unit-leaves), the row "**Closed** ([issue 8]): three fixture boards, … The first fixture board: …" | "**Noted `<date>` ([issue 9][i9]):** the org work board's two are added." at the head of its first cell |
+| [`../5-contract/consequences.md`, section 6](../5-contract/consequences.md#6-follow-ups-this-unit-leaves), the row "**Closed** ([issue 8][i8]): three fixture boards, … The first fixture board: …" | "**Noted `<date>` ([issue 9][i9]):** the org work board's two are added." at the head of its first cell |
 | [the same file, section 7](../5-contract/consequences.md#7-known-gaps), the row that names "keys made from the data's own identities are the kinds' code's" | "**Noted `<date>` ([issue 9][i9]):** the org work board's keys are held in the same way." at the head of its first cell |
 | [`../6-js-elements/consequences.md`, section 4](../6-js-elements/consequences.md#4-sibling-units), the bullet "**#9 to #11**, the other kinds: the same; …" | "**Noted `<date>` ([issue 9][i9]):** it does." at the end of the bullet |
 | [`../8-js-work-board/consequences.md`, section 4](../8-js-work-board/consequences.md#4-sibling-units), the bullet "**#9 `js-org-work-board`:** …" | "**Noted `<date>` ([issue 9][i9]):** built so. What the two boards of runs share stands in `src/boards/runs/`; what any board uses stays in `src/boards/`." at the end of the bullet |
@@ -2587,3 +2587,6 @@ copies of the words (F2 to F4); the other kinds of board (#10, #11).
 ## Considerations
 
 None.
+
+[i8]: https://github.com/SpartanLaboratories/.dashboards/issues/8
+[i9]: https://github.com/SpartanLaboratories/.dashboards/issues/9

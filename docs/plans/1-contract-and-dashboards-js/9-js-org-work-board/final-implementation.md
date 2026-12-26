@@ -18,16 +18,17 @@ gives, save what [Deviations](#deviations) names.
 - **`dashboards-js/src/boards/runs/`**: what the boards of runs share, ten modules moved from `work-board/` and four new
   ones, the tree, the Tiles, the systems' Legend and the Context's lines.
 - **`dashboards-js/src/boards/org-work-board/`**, nine modules: the types, the reading of the data, the repositories'
-  places and names, the header, the three Tabs' own parts, the Context and the kind, registered in
-  `src/kinds/shipped.js`.
+  places and names, the header, the Tab `Repositories`, the weeks, the Tab `Run record`, the Context and the kind,
+  registered in `src/kinds/shipped.js`. The Tab `Blocking` is made by `runs/waits.js`, with this board's words.
 - **`dashboards-js/src/boards/`**: more in `reading.js`, `calendar.js`, `links.js` and `parts.js`.
 - **`contract/fixtures/`**: two fixture boards under `boards/`, their index's entries, and an expected document of each
   under `expected/`, at the same key.
 - **Tests:** a component test file for each new module that holds more than types, and cases in every set but the
-  integration set.
+  integration set; [`consequences.md`](consequences.md#2-blast-radius-in-this-repository) gives the files by set.
 - **Documents:** the README, the CHANGELOG, `CONTRIBUTING.md` and `contract/README.md` hold the plan's words; the
-  records of [#5](../5-contract/consequences.md), [#6](../6-js-elements/consequences.md) and
-  [#8](../8-js-work-board/consequences.md) hold the notes of [Documentation impact](plan.md#documentation-impact).
+  [design](../architecture.md) and the records of [#5](../5-contract/consequences.md),
+  [#6](../6-js-elements/consequences.md) and [#8](../8-js-work-board/consequences.md) hold the notes of
+  [Documentation impact](plan.md#documentation-impact).
 
 ## Acceptance
 
@@ -43,7 +44,8 @@ The eleven items of [Acceptance](plan.md#acceptance):
 7. **A document's `ideas` change nothing.** Met.
 8. **Board 1 differs from the skill's fixture only in the mapped strings.** Met.
 9. **From a clean copy, after `npm ci`, every set and the type check pass; each new case seen failing.** Met on Linux at
-   Node 22.24.0. The two runs of continuous integration are left to the change's pull request.
+   Node 22.24.0. Node 22.12.0, the package's floor, and Windows are left to the two runs of continuous integration on
+   the change's pull request.
 10. **Sizes, times and what was read.** Recorded below.
 11. **The documents, the links and the names.** Met.
 
@@ -65,7 +67,7 @@ The eleven items of [Acceptance](plan.md#acceptance):
 | The preview's gating tests of a page, before and with the two documents | 532 ms and 775 ms in all; `shows every string of a valid document` 472 ms and 697 ms |
 | What must not change | `git diff --stat` is empty for every path of [Not changed, and why](plan.md#not-changed-and-why), and no file is added there |
 | The README's example | prints `[ 'Repositories', 'Run record', 'Blocking' ]` |
-| The wording scan, lists `internal-names`, `vocabulary`, `boards` and `ui`, over the files the change writes, the generated ones left out | one name found, the type `Page` of `src/boards/org-work-board/types.js`, which [the plan names](plan.md#typesjs) and which means a page on GitHub, not a board. One other find, a region's name in `links.js`, was reworded |
+| The wording scan, lists `internal-names`, `vocabulary`, `boards` and `ui`, over the files the change writes, the generated ones left out | one name found, the type `Page` of `src/boards/org-work-board/types.js`, which [the plan names](plan.md#typesjs) and which means a page on GitHub, not a board |
 | A word search of the same files for the names that the design's section 6 gives its concepts | none in what the change adds |
 | Relative links and anchors of the Markdown files among them | each to a file that is there and a heading it holds |
 
@@ -90,7 +92,7 @@ Each was also read as text, every element of it in order.
   [the plan leaves out](plan.md#what-is-left-to-a-renderer-and-what-is-left-out) or words otherwise: a duration reads
   `9 h 16 min` where the HTML board has `9.3 h`, as on the repository work board, and a repository with no default
   branch shows its name alone.
-- **What the reading corrected:** nothing. No file changed for it.
+- **What the reading corrected:** nothing.
 - **The preview's own drawing**, which is not the document's: a page of board 2 is wider than a window of 1,500 pixels
   (1,719), as the page of the repository work board's third fixture is (1,630), and the ranked list of `Blocking` is a
   narrow column.
@@ -457,8 +459,9 @@ holds the three expected documents of the repository work board:
 
 ## Deviations
 
-Each states the plan section the build departs from, what was built and why. Both are the place of a test; what is held
-is what the plan has held.
+Each states the plan section the build departs from, what was built, why, and what that part of the plan rests on. D1
+and D2 are the places of two tests, and D4 is what the tests hold beyond the plan's tables; D3 is the words of one
+caption; D5 is what one function is given.
 
 ### D1. No figure for a board with no Row
 
@@ -469,11 +472,59 @@ is what the plan has held.
   no Row` in `test/component/boards/work-board/runs.test.js`, which the plan gives too.
 - **Why:** `runsTab` stands in `src/boards/work-board/runs.js` and leaves the figure out itself, so its own test file
   holds it, once.
+- **The plan's basis:** one component test file for each module, at its path ([The tests](plan.md#the-tests)), within
+  the design's one folder for each named test set ([§5](../architecture.md#5-the-repositorys-layout)).
 
 ### D2. The file a board is made from
 
 - **Plan:** [The repository work board's own modules](plan.md#the-repository-work-boards-own-modules), the entry for
   `work-board/context.test.js`: the case on the file the board is made from stands there.
 - **Built:** the case, `names the file the board is made from, and what is right where the two differ`, stands in
-  `test/component/boards/work-board/kind.test.js`, unchanged.
+  `test/component/boards/work-board/kind.test.js`. It takes the footer from the document of `workBoard.makeTree`, and
+  the words and the address it expects are those it held before.
 - **Why:** `makeTree` of `src/boards/work-board/kind.js` makes the footer now, and `context.js` no longer does.
+- **The plan's basis:** as D1's ([The tests](plan.md#the-tests), [§5](../architecture.md#5-the-repositorys-layout)).
+
+### D3. The words for one week left out
+
+- **Plan:** [The Tab Run record](plan.md#the-tab-run-record), the caption `weeks/left-out`: "`<n>` weeks with no landing
+  are left out between the first and the last", for any number over 0.
+- **Built:** `weeksOf` of `src/boards/org-work-board/weeks.js` writes `1 week with no landing is left out between the
+  first and the last` for one, and the plan's words for more. The case `says that one week is left out` of
+  `test/component/boards/org-work-board/weeks.test.js` holds it; no expected document has the caption.
+- **Why:** 521 weeks with a landing in all but one of them leave one week out, and the plan's words name more than one.
+- **The plan's basis:** the port of the template
+  ([§8.1](../architecture.md#81-the-dashboards-skill-skillsdashboards)), which draws every week from the first landing
+  to the last and so has no words for one left out. The bound of 520 weeks and its caption are the plan's own
+  ([Risks & edge cases](plan.md#risks--edge-cases)).
+
+### D4. Tests beyond the plan's tables
+
+- **Plan:** [component](plan.md#component) and [nonfunctional](plan.md#nonfunctional), whose tables give the cases and
+  their titles; and [Test files](plan.md#test-files), by which `component/boards/org-work-board/models.js` takes the
+  finders of `../runs/models.js`.
+- **Built:** every case of the tables, and three more in the component set:
+
+  | Case | What it holds |
+  |---|---|
+  | `requires a nameless entry's name alone, whatever its data and however many there are`, in `org-work-board/read.test.js` | An entry with an owner and no name gives `field-required` at the entry and no other problem, whatever repository its data names; two such entries are not taken for one repository listed twice |
+  | `says that one week is left out`, in `org-work-board/weeks.test.js` | [D3](#d3-the-words-for-one-week-left-out) |
+  | `ends the flow on the tracker's day where the data was generated on none`, in `work-board/kind.test.js` | The cumulative flow ends on the day of `asOf` where `generated` is missing or names no day |
+
+  Some of the tables' cases hold more than their row gives: a key that would pass 160 characters, a commit whose
+  seventh character is two code units, data with no `source`, and a closed landing with no date. Five have other
+  titles, each for what its row gives; those five are in [Each new case seen failing](#each-new-case-seen-failing).
+  A test file that needs the finders imports them from `../runs/models.js` itself.
+- **Why:** where the code is wrong in what one of the three holds, no other case fails.
+- **The plan's basis:** a board's definition is pure and makes its document from the data alone
+  ([§6.2](../architecture.md#62-module-1-dashboards-js)), so made-up data reaches all three in the component set.
+
+### D5. What the inspector's order is made from
+
+- **Plan:** [`src/boards/runs/inspector.js`](plan.md#srcboardsrunsinspectorjs), the table of its functions:
+  `subjectsOf(boards, graph)`.
+- **Built:** `subjectsOf(boards, graph, place)`, which that module alone calls.
+- **Why:** each subject carries the identity that its entry's keys are made of, `#<n>` on a repository's own board and
+  `<owner>/<name>#<n>` on this one, and the place says which.
+- **The plan's basis:** the functions behind the package's entry point are none of the surfaces that
+  [§9](../architecture.md#9-extension-and-stability) promises.

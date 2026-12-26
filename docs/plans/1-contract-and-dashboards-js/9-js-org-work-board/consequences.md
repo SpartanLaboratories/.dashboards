@@ -10,8 +10,7 @@
   taken from and given to each unit, [What cannot be tested automatically](plan.md#what-cannot-be-tested-automatically)
   for what a person reads, [Documentation impact](plan.md#documentation-impact) for the edits to the design and to the
   landed records, and [Sequencing & follow-ups](plan.md#sequencing--follow-ups) for the order). The build as made, its
-  measurements and where it departs from the plan stand in `final-implementation.md`, which the build adds beside this
-  file.
+  measurements and where it departs from the plan stand in [`final-implementation.md`](final-implementation.md).
 
 ## 1. Published artifacts
 
@@ -46,8 +45,9 @@ is.
   `component/boards/runs/`. Sixteen test files are new: twelve in the component set, and one each in the gating, the
   deterministic, the nonfunctional and the end-to-end set. Three new files are run by no set:
   `component/boards/org-work-board/models.js`, and a `support.js` in `deterministic/boards/` and in
-  `nonfunctional/boards/`, which hold the helpers that both kinds' files use. The component and the deterministic files
-  of the four changed modules gain cases, `component/kinds/shipped.test.js` lists two kinds, and
+  `nonfunctional/boards/`, which hold the helpers that both kinds' files use. The five files left in
+  `component/boards/work-board/` keep the cases of what stays there, and three of them gain some. The component and the
+  deterministic files of the four changed modules gain cases, `component/kinds/shipped.test.js` lists two kinds, and
   `gating/boards/work-board/kind.test.js` changes one import path ([`plan.md`, Test files](plan.md#test-files)).
 - **Changed elsewhere:** `contract/fixtures/boards/index.json` (two repositories at its end) and `contract/README.md`;
   `README.md`, `CHANGELOG.md` and `CONTRIBUTING.md`; and [`../architecture.md`](../architecture.md), with four dated
@@ -67,7 +67,8 @@ is.
 - **The commands** do not change: `npm ci`, then `npm test` or `npm run test:<set>`, and `npm run typecheck`.
 - **Time.** The nonfunctional set damages a second board's data at each of its places and makes three large boards more,
   and the preview's tests draw two documents more ([`plan.md`, Risks & edge cases](plan.md#risks--edge-cases)).
-- **Continuous integration:** the workflow does not change; both runs keep their check names and run the new tests.
+- **Continuous integration:** the workflow does not change; both runs keep their check names and take in the new tests.
+  What they have still to show is in section 6.
 - **What goes stale:** the state boards under `docs/dashboards/`, which say that one kind is shipped, draw the org work
   board as planned, and name the ten moved modules at their old places, until they are refreshed at the landing
   (section 6). The boards' files under `docs/plans/1-contract-and-dashboards-js/` are generated, and committed with the
@@ -200,19 +201,45 @@ boards too, which are measured in the same way.
 | An issue board that GitHub does not hold yet and whose folder makes no key, such as one with a capital letter: it has neither a key nor a page, so its title opens nothing | The issue's number, which opens the issue on GitHub; the same Chip, which counts the board; the form of a plan folder's name, a number and words in lower case joined by hyphens, which makes a key | An issue in progress whose title cannot be pressed, until its folder is on GitHub |
 | One repository's faulty data refuses the whole board ([assumption A1](plan.md#assumptions)) | A problem names the repository's place, the field and the rule; the generator refuses to write a nested document of another schema or repository | One repository's file is written with a number as text, and no repository is shown |
 | The data's forms against the generator that writes them: no schema states the shape of `board.json`, and no `board.json` of the organization itself was read ([assumption A9](plan.md#assumptions)) | A problem names the field, its rule and its place; a field the kind does not read is passed over, whatever it holds; the forms come from the generator, from the skill's own check and from its made-up files | The generator writes a field in another form, and the board makes no document, though its HTML still draws |
+| A wait or a roadmap's item that names a repository in another letter case than the board has it, `o/lib` where the board has `o/Lib`, is taken for an issue of another repository, here and on the repository work board: names are compared as they are written, as on the HTML boards, though GitHub takes the two for one | Where the generators read the tracker, they write the repository of a wait and of a roadmap's item as GitHub gives it; the org work board's refuses a repository, and a data file, named otherwise; this kind refuses a repository listed twice, whatever its case, and data that does not write its repository as its entry does | One issue stands twice: with its title and its state, and by its number alone, as `lib#1`. What waits on it under that name, in `Blocking` too, and the tracking issue that names it so are shown with the second alone |
 | The skill's template and this kind say the same words, and nothing ties the two: the words and rules are ported from the template at one commit | The read-through beside the HTML board of the same data ([`plan.md`, The expected documents](plan.md#the-expected-documents)); and the clause in the skill's guidance, once it is written (section 5) | A word changes in the template, and the HTML board and the document name one thing differently |
-| What neither fixture board shows, such as more than 520 weeks, a board where nothing has landed and one on which no repository has data: the two languages may draw it differently | Each kind's own component tests ([`plan.md`, component](plan.md#component)) | One real board is drawn differently in the two languages, while both equal every expected document |
+| What neither fixture board shows, such as more than 520 weeks, [one week left out](final-implementation.md#d3-the-words-for-one-week-left-out), a board where nothing has landed and one on which no repository has data: the two languages may draw it differently | Each kind's own component tests ([`plan.md`, component](plan.md#component)) | One real board is drawn differently in the two languages, while both equal every expected document |
 | Faulty data: no document of the contract holds what a kind gives for it, its rule ids and places among it | The component tests of this kind and its case that damages the data at every place, in JavaScript alone | The Kotlin kind draws a board that this one refuses, and every test of both passes |
 | An expected document is the code's own output, so a wrong word in it is held as right | Its read-through before it is committed, against the plan's tables; the component tests, whose values are written by hand; for a repository's tree, the case that holds it equal on both boards | A wrong caption stands in the document the code makes and in the expected one alike, and every test passes |
-| The copy of the skill's fixture board against its own: held once, by a comparison whose result `final-implementation.md` gives, since the skill's repository is not beside a checkout in continuous integration | The comparison, run again when the skill's fixture changes | The skill's fixture gains a case that the copy lacks |
+| The copy of the skill's fixture board against its own: held once, by a comparison whose result [`final-implementation.md`](final-implementation.md#measurements) gives, since the skill's repository is not beside a checkout in continuous integration | The comparison, run again when the skill's fixture changes | The skill's fixture gains a case that the copy lacks |
 | On the clock a day is UTC's, where the HTML board takes the reader's: the day that `Most at once` names, with the window about it, and the day given for a run with no step times | Each visit in the inspector and each end of the clock's pieces stands as a time, which a renderer shows in the reader's zone | The busiest moment falls near midnight, and the two boards name neighbouring days for it |
 | A landing whose time is written with an offset counts in its repository's figure on the day its date begins with, and in the weeks on its day in UTC, as on the HTML board | The generator writes a landing's day alone, and for a day alone the two are one; the second fixture board holds the case, `example-lib#7` | A landing stands on a Sunday in a figure, and in the Cell of the week that begins the day after |
+| The caption under a figure of issues filed and landed calls the last day drawn the board's date. Where the data records a day later than the one it was generated on, the lines run on to the later day, and the caption gives that one, here and on the repository work board, as on the HTML boards; here one repository's later day moves the end of every figure | The header, which gives the moment the data was generated; the figure's list of days, which gives each day with its issues | A figure ends after the day in the header, and its caption says that this is the board's date |
 | The README's example, which no test reads | Its run once as written before the change lands | A name is changed, the example still gives the old one, and every test passes |
 
 ## 8. The plan's assumptions and follow-ups, as built
 
-The outcome of each assumption of [`plan.md`](plan.md#assumptions), A1 to A9, is recorded here with the build. Its
-[follow-ups](plan.md#sequencing--follow-ups) stand in section 6, each open.
+No assumption of [`plan.md`](plan.md#assumptions) has failed. One, A9, is not confirmed.
+
+- **A1, one repository's faulty data refuses the board: held.** A fault gives its rule and its place in the
+  repository's entry, such as `/repositories/0/board/rows/0/issue`, and no document. What that costs is in section 7.
+- **A2, two fixture boards are enough: held.** No third was needed; what neither shows is in section 7.
+- **A3, a repository's name opens its page on GitHub, and the words `repository work board` open that board by its key:
+  held**, in both expected documents. Where the key would pass 160 characters, the words open the board's page on
+  GitHub.
+- **A4, the template's words about its own page are left out: held.** Neither expected document says how a page follows
+  its data, or how a choice clears.
+- **A5, an issue of a repository that is not on the board is shown by its label and opens its page on GitHub: held**, by
+  the cases of `parts.test.js` and `waits.test.js` on such an issue.
+- **A6, a repository listed twice, or data of another repository than its entry's, is a fault: held.** The first gives
+  `entry-once` at the second's `name`, the other `field-form` at the data's `repo`. Where no repository holds data, the
+  Tab `Repositories` stands alone under six Tiles of 0. A landing with no date is counted and said, and stands in no
+  week.
+- **A7, a repository's day and a repository's week each have a form of selection key: held.** The second expected
+  document has both, `contract/README.md` names them, and no schema changed.
+- **A8, the repository work board's displays do not change: held.** Its three expected documents are the same to the
+  byte.
+- **A9, the shapes read stand for the organization's own file: not confirmed**, and this repository cannot confirm it.
+  It holds no `board.json` of the organization and none was read, so nothing here says whether one has these shapes. A
+  value of another form is refused by its rule and its place. The run of the kind on that file, a follow-up of
+  section 6, is what can tell.
+
+The follow-ups of [`plan.md`](plan.md#sequencing--follow-ups) stand in section 6, each still open. The build adds none.
 
 [i1]: https://github.com/SpartanLaboratories/.dashboards/issues/1
 [i4]: https://github.com/SpartanLaboratories/.dashboards/issues/4
