@@ -932,7 +932,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
   "header": {
     "trail": ".dashboards",
     "name": ".dashboards",
-    "function": "One repository for dashboards, apart from any one way of drawing them. Built: the contract, the form of the documents the modules exchange, as data; and five code systems of the private package dashboards-js: Elements, which builds a board's elements and checks a document of them; Board kinds, the registry a kind of board is added to; Board definitions, which make a board's data into its elements, the repository work board's so far; the Preview, which draws such a document as one HTML file to look at; and the Tooling, whose first command writes that file. Six test sets and a type check hold them, on Linux and Windows. Planned: the definitions of the other kinds of board, the tooling's other command and its one built file.",
+    "function": "One repository for dashboards, apart from any one way of drawing them. Built: the contract, the form of the documents the modules exchange, as data; and five code systems of the private package dashboards-js: Elements, which builds a board's elements and checks a document of them; Board kinds, the registry a kind of board is added to; Board definitions, which make a board's data into its elements, the two boards of runs so far, a repository's work board and an organization's; the Preview, which draws such a document as one HTML file to look at; and the Tooling, whose first command writes that file. Six test sets and a type check hold them, on Linux and Windows. Planned: the definition of the issue and tracking boards, the tooling's other command and its one built file.",
     "chips": [{"from": "systems"}, {"from": "asis"}, {"from": "written"}, {"from": "model"}]
   },
   "sides": {"consumer": "a contributor's push or pull request", "external": "GitHub Actions, outside the repository"},
@@ -958,7 +958,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             "at": {"x": 40, "y": 470},
             "lines": [
               "Elements takes the ids of the board kinds from Board kinds, which takes the words of its refusals and the check of a problem's place from Elements.",
-              "The registry Board kinds ships holds the work board's definition, which returns its tree or its problems through Board kinds.",
+              "The registry Board kinds ships holds the definitions of the two boards of runs, which return a tree or the data's problems through Board kinds.",
               "The code of Elements, Board kinds and the Preview holds copies of what it needs of the contract, which the gating tests hold equal to it;",
               "only the tests read the contract's files."
             ]
@@ -974,9 +974,9 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             "h": 386,
             "container": true,
             "t": "dashboards-js",
-            "s": "built · 66 source files · 0.1.0-SNAPSHOT",
+            "s": "built · 79 source files · 0.1.0-SNAPSHOT",
             "d": {
-              "role": "Module 1, the abstractions of dashboards in JavaScript. Built: a private package with one entry point, src/index.js, that exports 59 values and 74 types; Elements and Board kinds behind it, with the work board's definition in the registry it exports; the Preview, which the Tooling's preview command reaches; 745 test cases in 114 test files; a type check of its JSDoc with TypeScript 7.1.2; and a job in continuous integration on Linux and Windows at Node 22.12.0."
+              "role": "Module 1, the abstractions of dashboards in JavaScript. Built: a private package with one entry point, src/index.js, that exports 59 values and 74 types; Elements and Board kinds behind it, with the definitions of the two boards of runs in the registry it exports; the Preview, which the Tooling's preview command reaches; 896 test cases in 130 test files; a type check of its JSDoc with TypeScript 7.1.2; and a job in continuous integration on Linux and Windows at Node 22.12.0."
             }
           },
           {
@@ -1000,9 +1000,9 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             "w": 200,
             "h": 60,
             "t": "Board kinds",
-            "s": ["built · the registry of kinds;", "one shipped, the work board"],
+            "s": ["built · the registry of kinds;", "the two boards of runs shipped"],
             "d": {
-              "role": "The registry a kind of board is added to: its id, the schema names of the data it reads and its code. Adding a kind gives a new frozen registry; two lookups find a kind by id or by a document's schema. The registry the package ships, boardKinds, holds the repository work board. It takes the check of a problem's place and the words of its refusals from Elements."
+              "role": "The registry a kind of board is added to: its id, the schema names of the data it reads and its code. Adding a kind gives a new frozen registry; two lookups find a kind by id or by a document's schema. The registry the package ships, boardKinds, holds the repository work board and the org work board. It takes the check of a problem's place and the words of its refusals from Elements."
             }
           },
           {
@@ -1013,9 +1013,9 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             "w": 200,
             "h": 60,
             "t": "Board definitions",
-            "s": ["built · the repository work", "board; two kinds planned"],
+            "s": ["built · the two boards of runs;", "plan-board planned"],
             "d": {
-              "role": "Turns one kind of board's data into its tree of elements, or gives every problem of the data. The repository work board's definition is built, from board.json to the board's Tabs, inspector and Context; the org work board's and the issue and tracking boards' are planned. It is reached as a kind of the registry the package ships."
+              "role": "Turns one kind of board's data into its tree of elements, or gives every problem of the data. The repository work board's definition and the org work board's are built, each from board.json to the board's Tabs, inspector and Context; the issue and tracking boards' is planned. Each is reached as a kind of the registry the package ships."
             }
           },
           {
@@ -1054,7 +1054,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             "t": "the contract",
             "s": "built · data only · no version line",
             "d": {
-              "role": "The form of the documents the modules exchange or are held to, as data: the JSON Schemas board-elements/1, board-index/1 and board-tokens/1; the token document; 109 documents to test against, with their records; three fixture boards under one index, each with the tree expected of it; and a pinned copy of SpartanUI's vocabulary. It has no code and no version line: a schema's major is its version."
+              "role": "The form of the documents the modules exchange or are held to, as data: the JSON Schemas board-elements/1, board-index/1 and board-tokens/1; the token document; 109 documents to test against, with their records; five fixture boards under one index, each with the tree expected of it; and a pinned copy of SpartanUI's vocabulary. It has no code and no version line: a schema's major is its version."
             }
           }
         ],
@@ -1106,8 +1106,8 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
           "sys": "dashboards-js",
           "kind": "process",
           "created": "by node --test, once per test file a test script matches: npm test for all six sets, npm run test:<set> for one, after npm ci",
-          "runs": "one test file's cases, with Node's own modules, the package's own files and, in the contract's tests, Ajv 8.20.0: the gating set's 29 files hold 160 cases, the component set's 53 hold 484, the integration set's three hold 17, the deterministic set's 22 hold 46, the e2e set's two hold six and the nonfunctional set's five hold 32.",
-          "note": "The contract's tests, the Preview's and the Board definitions' each share a helper module, support.js in their gating folder, which no set runs as a test, as none runs write-expected.js, which writes the trees expected of the fixture boards. The e2e cases start the program as a process of its own. One integration case reads a SpartanUI checkout where one stands beside this one, or where SPARTAN_CHECKOUT_SPARTANUI names one, and is skipped with its reason otherwise.",
+          "runs": "one test file's cases, with Node's own modules, the package's own files and, in the contract's tests, Ajv 8.20.0: the gating set's 30 files hold 166 cases, the component set's 65 hold 616, the integration set's three hold 17, the deterministic set's 23 hold 54, the e2e set's three hold seven and the nonfunctional set's six hold 36.",
+          "note": "The contract's tests, the Preview's and the Board definitions' each share helper modules, support.js or models.js in the folders of their tests, which no set runs as a test, as none runs write-expected.js, which writes the trees expected of the fixture boards. The e2e cases start the program as a process of its own. One integration case reads a SpartanUI checkout where one stands beside this one, or where SPARTAN_CHECKOUT_SPARTANUI names one, and is skipped with its reason otherwise.",
           "short": "one per test file a test script matches: node --test runs each file in a process of its own, after npm ci",
           "shown": "test files {kind|process}"
         },
@@ -1117,7 +1117,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
           "kind": "process",
           "created": "by GitHub Actions for every push and pull request to main, and by hand; a newer push to a pull request cancels the run before it",
           "runs": "the job dashboards-js on a fresh ubuntu-latest and a fresh windows-latest runner at Node 22.12.0: in both runs the install from the lock file, then the test sets; on Windows the type check once the install has passed. Both runs always finish, and the job stops after 15 minutes.",
-          "note": "The workflow has run fourteen times, on seven pull requests and on main after each merge, all passing; it has not run on the code of the Board definitions yet.",
+          "note": "The workflow has run sixteen times, on eight pull requests and on main after each merge, all passing; it has not run on the code of the org work board's definition yet.",
           "short": "the job dashboards-js on a fresh Linux and a fresh Windows runner, for every push and pull request to main: the install, then the test sets",
           "shown": "two runs {kind|process}"
         },
@@ -1166,7 +1166,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
               "id": "tests",
               "when": {"check": "tests"},
               "path": ["IN", "I", "Q", "T"],
-              "outcome": "Both runs, Linux and Windows, install from the lock file with npm ci, then run npm test: the six test sets, 745 cases, one of the integration set's among them, which is skipped there with its reason, since no SpartanUI checkout stands beside the repository.",
+              "outcome": "Both runs, Linux and Windows, install from the lock file with npm ci, then run npm test: the six test sets, 896 cases, one of the integration set's among them, which is skipped there with its reason, since no SpartanUI checkout stands beside the repository.",
               "irrelevant": ["run"]
             },
             {
@@ -1180,7 +1180,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
               "id": "types-windows",
               "when": {"check": "types", "run": "windows"},
               "path": ["IN", "I", "Q", "R", "TC"],
-              "outcome": "The Windows run runs npm run typecheck once the install has passed, whatever the tests' outcome: TypeScript 7.1.2 over the package's JSDoc, 65 files of source, the program and 119 files of tests.",
+              "outcome": "The Windows run runs npm run typecheck once the install has passed, whatever the tests' outcome: TypeScript 7.1.2 over the package's JSDoc, 78 files of source, the program and 138 files of tests.",
               "irrelevant": []
             }
           ]
@@ -1292,7 +1292,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             "to": "dashboards-js",
             "label": "npm test",
             "self": true,
-            "n": "Both runs run the six test sets: 142 cases of Elements, 28 of Board kinds, 223 of Board definitions, 235 of the Preview, 44 of the Tooling, 44 of the contract, 28 of the package and its entry point, and the comparison with a SpartanUI checkout, skipped with its reason."
+            "n": "Both runs run the six test sets: 142 cases of Elements, 28 of Board kinds, 374 of Board definitions, 235 of the Preview, 44 of the Tooling, 44 of the contract, 28 of the package and its entry point, and the comparison with a SpartanUI checkout, skipped with its reason."
           },
           {
             "id": "reads-schemas-tokens-documents-copy",
@@ -1315,7 +1315,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             "to": "github-actions",
             "label": "two checks",
             "ret": true,
-            "n": "Each run reports its own check, dashboards-js (Linux) and dashboards-js (Windows); both passed on each of the workflow's fourteen runs so far, none of them on the code of the Board definitions."
+            "n": "Each run reports its own check, dashboards-js (Linux) and dashboards-js (Windows); both passed on each of the workflow's sixteen runs so far, none of them on the code of the org work board's definition."
           }
         ],
         "phases": [
@@ -1527,7 +1527,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
     {
       "id": "test-sets",
       "title": "Test sets",
-      "sub": "114 test files · 745 cases",
+      "sub": "130 test files · 896 cases",
       "body": [
         {
           "id": "table",
@@ -1550,12 +1550,12 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
               "system": "dashboards-js",
               "cells": [
                 {"text": "dashboards-js", "head": true},
-                {"text": "29", "number": true},
-                {"text": "53", "number": true},
+                {"text": "30", "number": true},
+                {"text": "65", "number": true},
                 {"text": "3", "number": true},
-                {"text": "22", "number": true},
-                {"text": "2", "number": true},
-                {"text": "5", "number": true},
+                {"text": "23", "number": true},
+                {"text": "3", "number": true},
+                {"text": "6", "number": true},
                 {"text": "—", "number": true}
               ]
             },
@@ -1592,12 +1592,12 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
               "system": "dashboards-js-board-definitions",
               "cells": [
                 {"text": "dashboards-js-board-definitions", "head": true},
-                {"text": "1", "number": true},
-                {"text": "21", "number": true},
+                {"text": "2", "number": true},
+                {"text": "33", "number": true},
                 {"text": "0", "number": true},
-                {"text": "8", "number": true},
-                {"text": "1", "number": true},
-                {"text": "1", "number": true},
+                {"text": "9", "number": true},
+                {"text": "2", "number": true},
+                {"text": "2", "number": true},
                 {"text": "—", "number": true}
               ]
             },
@@ -1683,7 +1683,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
               "system": "dashboards-js-board-definitions",
               "cells": [
                 {"text": "dashboards-js-board-definitions", "head": true},
-                "the package's version · the work board's definition reads `work-board/1` and writes `board-elements/1`; the deterministic set holds its trees to the contract's three"
+                "the package's version · the repository work board's definition reads `work-board/1`, the org work board's reads `org-work-board/1` and `/2` alike, and both write `board-elements/1`; the deterministic set holds their trees to the contract's five"
               ]
             },
             {
@@ -1869,17 +1869,17 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
               "id": "dashboards-1",
               "issue": 1,
               "repo": "SpartanLaboratories/.dashboards",
-              "title": "[The contract and dashboards-js: the repository, the contract and module 1 up to its first release](board:1) {small|tracking issue · 10 units, #4 to #13 · 4 landed}",
+              "title": "[The contract and dashboards-js: the repository, the contract and module 1 up to its first release](board:1) {small|tracking issue · 10 units, #4 to #13 · 5 landed}",
               "chain": {
-                "landed": 4,
+                "landed": 5,
                 "total": 10,
                 "units": [
                   {"name": "The repository and the JavaScript package", "state": "done"},
                   {"name": "The contract", "state": "done"},
                   {"name": "Elements and the board-kind registry, in JavaScript", "state": "done"},
                   {"name": "The plain HTML preview", "state": "done"},
-                  {"name": "The repository work board's JavaScript definition", "state": "current"},
-                  {"name": "The org work board's JavaScript definition", "state": "todo"},
+                  {"name": "The repository work board's JavaScript definition", "state": "done"},
+                  {"name": "The org work board's JavaScript definition", "state": "current"},
                   {"name": "The issue and tracking boards in JavaScript: the board itself", "state": "todo"},
                   {"name": "The issue and tracking boards in JavaScript: the remaining Tabs", "state": "todo"},
                   {"name": "The tooling and the built file", "state": "todo"},
@@ -1942,7 +1942,11 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
                       "repo": "SpartanLaboratories/.dashboards",
                       "title": "The repository work board's JavaScript definition",
                       "board": true,
-                      "badges": [{"id": "dashboards-js", "text": "dashboards-js", "system": "dashboards-js"}, {"id": "open", "text": "open"}]
+                      "badges": [
+                        {"id": "dashboards-js", "text": "dashboards-js", "system": "dashboards-js"},
+                        {"id": "contract", "text": "the contract", "system": "contract"},
+                        {"id": "closed", "text": "closed"}
+                      ]
                     },
                     {
                       "id": "dashboards-9",
@@ -1950,7 +1954,11 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
                       "repo": "SpartanLaboratories/.dashboards",
                       "title": "The org work board's JavaScript definition",
                       "board": true,
-                      "badges": [{"id": "dashboards-js", "text": "dashboards-js", "system": "dashboards-js"}, {"id": "open", "text": "open"}]
+                      "badges": [
+                        {"id": "dashboards-js", "text": "dashboards-js", "system": "dashboards-js"},
+                        {"id": "contract", "text": "the contract", "system": "contract"},
+                        {"id": "open", "text": "open"}
+                      ]
                     },
                     {
                       "id": "dashboards-10",
@@ -2205,12 +2213,34 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
     {
       "id": "unscheduled-issues",
       "title": "Unscheduled issues",
-      "sub": "4 open · 2026-12-26",
+      "sub": "6 open · 2026-12-26",
       "body": [
         {
           "id": "issues",
           "kind": "issues",
           "rows": [
+            {
+              "id": "dashboards-50",
+              "issue": 50,
+              "repo": "SpartanLaboratories/.dashboards",
+              "title": "The figure of issues filed and landed can give a later day as the board's date",
+              "board": true,
+              "badges": [
+                {"id": "dashboards-js-board-definitions", "text": "Board definitions", "system": "dashboards-js-board-definitions"},
+                {"id": "open", "text": "open"}
+              ]
+            },
+            {
+              "id": "dashboards-49",
+              "issue": 49,
+              "repo": "SpartanLaboratories/.dashboards",
+              "title": "A repository named in another letter case counts as another repository on a work board",
+              "board": true,
+              "badges": [
+                {"id": "dashboards-js-board-definitions", "text": "Board definitions", "system": "dashboards-js-board-definitions"},
+                {"id": "open", "text": "open"}
+              ]
+            },
             {
               "id": "dashboards-43",
               "issue": 43,
@@ -2282,6 +2312,10 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
               "text": "[#8](https://github.com/SpartanLaboratories/.dashboards/issues/8) [The repository work board's JavaScript definition](board:8) — the issue board that built the first of the Board definitions, its place in the shipped registry and the contract's three fixture boards; [as built](file:docs/plans/1-contract-and-dashboards-js/8-js-work-board/final-implementation.md), [its consequences and known gaps](file:docs/plans/1-contract-and-dashboards-js/8-js-work-board/consequences.md)"
             },
             {
+              "id": "9-org-work-board-definition",
+              "text": "[#9](https://github.com/SpartanLaboratories/.dashboards/issues/9) [The org work board's JavaScript definition](board:9) — the issue board that built the second of the Board definitions, its place in the shipped registry and two more fixture boards of the contract; [as built](file:docs/plans/1-contract-and-dashboards-js/9-js-org-work-board/final-implementation.md), [its consequences and known gaps](file:docs/plans/1-contract-and-dashboards-js/9-js-org-work-board/consequences.md)"
+            },
+            {
               "id": "system-boards-dashboards-js-elements",
               "text": "System boards: [dashboards-js-elements](at:docs/dashboards/dashboards-js-elements), [dashboards-js-board-kinds](at:docs/dashboards/dashboards-js-board-kinds), [dashboards-js-board-definitions](at:docs/dashboards/dashboards-js-board-definitions), [dashboards-js-preview](at:docs/dashboards/dashboards-js-preview), [dashboards-js-tooling](at:docs/dashboards/dashboards-js-tooling)"
             },
@@ -2303,7 +2337,8 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
       "5": "at:docs/plans/1-contract-and-dashboards-js/5-contract",
       "6": "at:docs/plans/1-contract-and-dashboards-js/6-js-elements",
       "7": "at:docs/plans/1-contract-and-dashboards-js/7-js-preview",
-      "8": "at:docs/plans/1-contract-and-dashboards-js/8-js-work-board"
+      "8": "at:docs/plans/1-contract-and-dashboards-js/8-js-work-board",
+      "9": "at:docs/plans/1-contract-and-dashboards-js/9-js-org-work-board"
     }
   }
 }
@@ -2313,7 +2348,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
 <script type="application/json" id="systems">
 {
   "repo": "SpartanLaboratories/.dashboards",
-  "updated": "2026-12-25",
+  "updated": "2026-12-26",
   "systems": [
     {
       "slug": "dashboards",
@@ -2321,13 +2356,13 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
       "kind": "repo",
       "parent": null,
       "status": "built",
-      "function": "One repository for dashboards, apart from any one way of drawing them: the contract as data and, of dashboards-js, Elements, Board kinds, the Preview, the Tooling with its first command and the first of the Board definitions, the repository work board's, are built; the other kinds of board and the other modules' code are planned.",
+      "function": "One repository for dashboards, apart from any one way of drawing them: the contract as data and, of dashboards-js, Elements, Board kinds, the Preview, the Tooling with its first command and the Board definitions of the two boards of runs, a repository's work board and an organization's, are built; the issue and tracking boards' definition and the other modules' code are planned.",
       "paths": [
         "."
       ],
       "version": null,
-      "asIs": {"ref": "feat/issue-8-js-work-board", "sha": "3cf0a64", "date": "2026-12-25T23:40:28Z"},
-      "lastAmended": {"issue": 8, "sha": "3cf0a64"},
+      "asIs": {"ref": "feat/issue-9-js-org-work-board", "sha": "f68a562", "date": "2026-12-26T05:29:20Z"},
+      "lastAmended": {"issue": 9, "sha": "f68a562"},
       "board": "index.html",
       "dsl": "workspace.dsl",
       "partPaths": {
@@ -2368,7 +2403,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
       "kind": "system",
       "parent": null,
       "status": "built",
-      "function": "Module 1: the abstractions of dashboards in JavaScript; built so far are Elements and Board kinds behind one entry point, the repository work board's definition, which its registry holds, and the Preview, reached by the Tooling's preview command, in a private package whose six test sets hold the contract too.",
+      "function": "Module 1: the abstractions of dashboards in JavaScript; built so far are Elements and Board kinds behind one entry point, the definitions of the two boards of runs, which its registry holds, and the Preview, reached by the Tooling's preview command, in a private package whose six test sets hold the contract too.",
       "paths": [
         "dashboards-js/"
       ],
@@ -2380,8 +2415,8 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
       "c4": {
         "workspace.dsl": "repo.js"
       },
-      "asIs": {"ref": "feat/issue-8-js-work-board", "sha": "3cf0a64", "date": "2026-12-25T23:40:28Z"},
-      "lastAmended": {"issue": 8, "sha": "3cf0a64"}
+      "asIs": {"ref": "feat/issue-9-js-org-work-board", "sha": "f68a562", "date": "2026-12-26T05:29:20Z"},
+      "lastAmended": {"issue": 9, "sha": "f68a562"}
     },
     {
       "slug": "contract",
@@ -2389,7 +2424,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
       "kind": "system",
       "parent": null,
       "status": "built",
-      "function": "The form of the documents the modules exchange or are held to, as data: the JSON Schemas board-elements/1, board-index/1 and board-tokens/1, the token document, the documents to test against with their records, three fixture boards with the tree expected of each, and a pinned copy of SpartanUI's vocabulary.",
+      "function": "The form of the documents the modules exchange or are held to, as data: the JSON Schemas board-elements/1, board-index/1 and board-tokens/1, the token document, the documents to test against with their records, five fixture boards with the tree expected of each, and a pinned copy of SpartanUI's vocabulary.",
       "paths": [
         "contract/schema/",
         "contract/tokens/",
@@ -2403,7 +2438,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
       },
       "c4": {
         "workspace.dsl": "repo.contract"
-      }, "asIs": {"ref": "feat/issue-8-js-work-board", "sha": "3cf0a64", "date": "2026-12-25T23:40:28Z"}, "lastAmended": {"issue": 8, "sha": "3cf0a64"}
+      }, "asIs": {"ref": "feat/issue-9-js-org-work-board", "sha": "f68a562", "date": "2026-12-26T05:29:20Z"}, "lastAmended": {"issue": 9, "sha": "f68a562"}
     },
     {
       "slug": "dashboards-js-elements",
@@ -2435,7 +2470,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
       "kind": "system",
       "parent": "dashboards-js",
       "status": "built",
-      "function": "The registry a kind of board is added to, the lookups that find the kind that reads a data document, and the outcome a kind's code returns; the registry it ships holds one kind, the repository work board.",
+      "function": "The registry a kind of board is added to, the lookups that find the kind that reads a data document, and the outcome a kind's code returns; the registry it ships holds two kinds, the repository work board and the org work board.",
       "paths": [
         "dashboards-js/src/kinds/"
       ],
@@ -2450,8 +2485,8 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
         "dashboards-js-board-kinds/workspace.dsl": "repo.kinds",
         "workspace.dsl": "repo.js.kinds"
       },
-      "asIs": {"ref": "feat/issue-8-js-work-board", "sha": "3cf0a64", "date": "2026-12-25T23:40:28Z"},
-      "lastAmended": {"issue": 8, "sha": "3cf0a64"}
+      "asIs": {"ref": "feat/issue-9-js-org-work-board", "sha": "f68a562", "date": "2026-12-26T05:29:20Z"},
+      "lastAmended": {"issue": 9, "sha": "f68a562"}
     },
     {
       "slug": "dashboards-js-preview",
@@ -2508,7 +2543,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
       "kind": "system",
       "parent": "dashboards-js",
       "status": "built",
-      "function": "Turns one kind of board's data into the tree of elements a renderer draws, one definition for each kind; the repository work board's is built, the org work board's and the issue and tracking boards' are planned.",
+      "function": "Turns one kind of board's data into the tree of elements a renderer draws, one definition for each kind; the repository work board's and the org work board's are built, the issue and tracking boards' is planned.",
       "paths": [
         "dashboards-js/src/boards/"
       ],
@@ -2523,8 +2558,8 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
         "dashboards-js-board-definitions/workspace.dsl": "repo.boards",
         "workspace.dsl": "repo.js.boards"
       },
-      "asIs": {"ref": "feat/issue-8-js-work-board", "sha": "3cf0a64", "date": "2026-12-25T23:40:28Z"},
-      "lastAmended": {"issue": 8, "sha": "3cf0a64"}
+      "asIs": {"ref": "feat/issue-9-js-org-work-board", "sha": "f68a562", "date": "2026-12-26T05:29:20Z"},
+      "lastAmended": {"issue": 9, "sha": "f68a562"}
     }
   ]
 }
@@ -2536,18 +2571,18 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
 {
   "slug": "dashboards",
   "version": null,
-  "asIs": {"ref": "feat/issue-8-js-work-board", "sha": "3cf0a64", "date": "2026-12-25T23:40:28Z"},
-  "lastAmended": {"issue": 8, "title": "The repository work board's JavaScript definition", "sha": "3cf0a64"},
-  "written": {"sha": "3cf0a6497d03f9c8c96c346a94e4de12acb87209"},
-  "consumers": {"computed": {"sha": "3cf0a64", "from": "git and the sibling checkouts"}, "checkedAt": "2026-12-26T00:50:48Z", "scanned": {"read": 12, "noCheckout": 1, "noCheckoutPublic": [".scripts"]}, "systems": []}
+  "asIs": {"ref": "feat/issue-9-js-org-work-board", "sha": "f68a562", "date": "2026-12-26T05:29:20Z"},
+  "lastAmended": {"issue": 9, "title": "The org work board's JavaScript definition", "sha": "f68a562"},
+  "written": {"sha": "f68a5629b7ab0b749f9d6b4fbff0dffad3f2cd39"},
+  "consumers": {"computed": {"sha": "f68a562", "from": "git"}, "checkedAt": "2026-12-26T06:48:13Z", "scanned": {"read": 0, "noCheckout": 13, "noCheckoutPublic": ["WebTools", "KotlinBottools", "SpartanGraphics", "SpartanUI", "GeneralTools", "SpartanLabsBuildFramework", "MagicBot", "OrganizationPage", ".scripts", "MyGameTools", "MyGameServer", "MyGameClient", "RivenFell"]}, "systems": []}
 }
 </script>
 
 <!-- A verbatim copy of workspace.dsl (scripts/embed.js … dsl). -->
 <script type="text/plain" id="dsl">
 // .dashboards — C4 model as code (Structurizr DSL): the systems and how they interact. Source of truth for the board beside it.
-// As-is at .dashboards feat/issue-8-js-work-board 3cf0a64 (2026-12-25). dashboards-js is built as a package with its five code systems, Elements, Board kinds, Board definitions with the repository work board's, the Preview and the Tooling with its first command, its test sets, its type check and its job in continuous integration; the contract is built as data; the other kinds of board are planned. Code is authoritative on any conflict.
-workspace ".dashboards" "One repository for dashboards, apart from any one way of drawing them: the contract and the five code systems of the JavaScript package are built, with one kind of board; the other kinds and the other modules' code are planned." {
+// As-is at .dashboards feat/issue-9-js-org-work-board f68a562 (2026-12-26). dashboards-js is built as a package with its five code systems, Elements, Board kinds, Board definitions with those of the two boards of runs, the Preview and the Tooling with its first command, its test sets, its type check and its job in continuous integration; the contract is built as data; the third kind of board is planned. Code is authoritative on any conflict.
+workspace ".dashboards" "One repository for dashboards, apart from any one way of drawing them: the contract and the five code systems of the JavaScript package are built, with two kinds of board, a repository's work board and an organization's; the third kind and the other modules' code are planned." {
 
     !identifiers hierarchical
 
@@ -2558,18 +2593,18 @@ workspace ".dashboards" "One repository for dashboards, apart from any one way o
         gha = softwareSystem "GitHub Actions" "Runs the repository's workflow on a fresh Linux runner and a fresh Windows runner." "External"
         spartanui = softwareSystem "SpartanUI" "The organization's repository whose docs/nomenclature/ui.md names the elements of the boards." "External"
         repo = softwareSystem ".dashboards" "One repository for dashboards, apart from any one way of drawing them." {
-            js = container "dashboards-js" "Module 1: the abstractions of dashboards in JavaScript. Built so far: Elements and Board kinds behind one entry point, the repository work board's definition in the registry it exports, and the Preview, reached by the Tooling's preview command, in a private package with six test sets, a type check over JSDoc and a job in continuous integration." "JavaScript (ES modules) · Node 22.12.0 or later · 0.1.0-SNAPSHOT" {
+            js = container "dashboards-js" "Module 1: the abstractions of dashboards in JavaScript. Built so far: Elements and Board kinds behind one entry point, the definitions of the two boards of runs in the registry it exports, and the Preview, reached by the Tooling's preview command, in a private package with six test sets, a type check over JSDoc and a job in continuous integration." "JavaScript (ES modules) · Node 22.12.0 or later · 0.1.0-SNAPSHOT" {
                 manifest = component "Package manifest" "package.json and its lock file: the package @spartanlaboratories/dashboards, private, ES modules, one export path, src/index.js, no dependency at run time, the test scripts and the typecheck script; three development dependencies pinned exactly, TypeScript 7.1.2, @types/node 22.20.8 and Ajv 8.20.0, nine packages in all once installed." "npm package · lockfileVersion 3" "Internal"
-                sets = component "Test sets" "Six folders under test/, each run by its own script and all six by npm test, after npm ci: 114 test files, 745 cases. gating holds 29 files, component 53, integration three, one of which reads a SpartanUI checkout where one stands, deterministic 22, e2e two, which run the program, and nonfunctional five." "node --test · Ajv 8.20.0" "Internal"
+                sets = component "Test sets" "Six folders under test/, each run by its own script and all six by npm test, after npm ci: 130 test files, 896 cases. gating holds 30 files, component 65, integration three, one of which reads a SpartanUI checkout where one stands, deterministic 23, e2e three, which run the program, and nonfunctional six." "node --test · Ajv 8.20.0" "Internal"
                 typecheck = component "Type check" "tsconfig.json: TypeScript checks the JSDoc of src/, bin/ and test/ strictly and emits nothing; run by npm run typecheck after npm ci." "TypeScript 7.1.2 · tsc -p ." "Internal"
                 ci = component "Continuous integration job" ".github/workflows/ci.yml: the job dashboards-js in two runs, Linux and Windows, at Node 22.12.0, on every push and pull request to main; the install and the test sets in both, the type check on Windows once the install has passed." "GitHub Actions workflow" "Internal"
                 elements = component "Elements" "Builds a board's elements as frozen plain values and checks a parsed document of them against the contract. The constructors, validate and ruleProblem are public; the forms and the builder are not." "src/elements/ · 16 files" "Public"
-                kinds = component "Board kinds" "The registry a kind of board is added to, with the documents each reads, and the outcome a kind's code returns. The registry it ships holds the repository work board." "src/kinds/ · 5 files" "Public"
-                boards = component "Board definitions" "Each turns one kind of board's data into its elements, or gives every problem of the data. The repository work board's is built; the org work board's and the issue and tracking boards' are planned." "src/boards/ · 22 files" "Internal"
+                kinds = component "Board kinds" "The registry a kind of board is added to, with the documents each reads, and the outcome a kind's code returns. The registry it ships holds the repository work board and the org work board." "src/kinds/ · 5 files" "Public"
+                boards = component "Board definitions" "Each turns one kind of board's data into its elements, or gives every problem of the data. The repository work board's and the org work board's are built; the issue and tracking boards' is planned." "src/boards/ · 35 files" "Internal"
                 preview = component "Preview" "Draws any valid document of a board's elements as one plain, self-contained HTML file to look at, each element by its kind alone. It reads no file." "src/preview/ · 15 files" "Internal"
                 tooling = component "Tooling" "Runs the module's systems from the command line. Its preview command is built; its elements command and the one built file that carries all of module 1 are planned." "src/cli/, bin/ · 7 files" "Public"
             }
-            contract = container "The contract" "The form of the documents the modules exchange or are held to, as data: the JSON Schemas board-elements/1, board-index/1 and board-tokens/1, the token document, the documents to test against with their records, three fixture boards with the tree expected of each, and a pinned copy of SpartanUI's vocabulary. No code and no version line: a schema's major is its version." "JSON Schema 2020-12 · data only"
+            contract = container "The contract" "The form of the documents the modules exchange or are held to, as data: the JSON Schemas board-elements/1, board-index/1 and board-tokens/1, the token document, the documents to test against with their records, five fixture boards with the tree expected of each, and a pinned copy of SpartanUI's vocabulary. No code and no version line: a schema's major is its version." "JSON Schema 2020-12 · data only"
         }
         dev -> repo.js "Pushes changes to, and opens pull requests on"
         gha -> repo.js.ci "Runs, for every push and pull request to main"
@@ -2589,7 +2624,7 @@ workspace ".dashboards" "One repository for dashboards, apart from any one way o
         repo.js.kinds -> repo.js.elements "Takes the check of a problem's place, the refusals' words and the types from"
         repo.js.sets -> repo.js.elements "Tests, 142 cases"
         repo.js.sets -> repo.js.kinds "Tests, 28 cases"
-        repo.js.sets -> repo.js.boards "Tests, 223 cases"
+        repo.js.sets -> repo.js.boards "Tests, 374 cases"
         repo.js.sets -> repo.js.preview "Tests, 235 cases"
         repo.js.sets -> repo.js.tooling "Tests, 44 cases"
         repo.js.typecheck -> repo.js.elements "Checks the JSDoc of"
@@ -2604,7 +2639,7 @@ workspace ".dashboards" "One repository for dashboards, apart from any one way o
         repo.js.preview -> repo.contract "Holds a copy of the 43 tones' colours, which a gating test holds equal"
         repo.js.boards -> repo.js.elements "Builds elements with, and words its problems through"
         repo.js.boards -> repo.js.kinds "Returns a tree or its problems through"
-        repo.js.kinds -> repo.js.boards "Holds the work board's kind of, in the registry it ships"
+        repo.js.kinds -> repo.js.boards "Holds two kinds of board of, in the registry it ships"
     }
 
     views {

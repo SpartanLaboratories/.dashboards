@@ -82,8 +82,8 @@ window.dashboardLive&&window.dashboardLive("plan",
   "wip": {
     "step": "implementation",
     "since": "2026-12-20T01:34:57Z",
-    "updated": "2026-12-25T18:49:35Z",
-    "detail": "4 of 10 units landed; #8 in progress; #9 up next.",
+    "updated": "2026-12-26T04:30:55Z",
+    "detail": "5 of 10 units landed; #9 in progress; #10 up next.",
     "steps": [
       "sizing",
       "interview",
@@ -97,7 +97,7 @@ window.dashboardLive&&window.dashboardLive("plan",
       "landed"
     ],
     "current": [
-      "js-work-board.built"
+      "js-org-work-board.built"
     ],
     "questions": [],
     "research": null,
@@ -108,7 +108,7 @@ window.dashboardLive&&window.dashboardLive("plan",
     "open": [],
     "event": null,
     "history": {},
-    "next": "js-org-work-board",
+    "next": "js-plan-board-core",
     "qa": [],
     "qaMax": 3,
     "waitingOn": null,
@@ -204,6 +204,16 @@ window.dashboardLive&&window.dashboardLive("plan",
       "date": "2026-12-25",
       "column": "built",
       "label": "#8 started"
+    },
+    {
+      "date": "2026-12-26",
+      "column": "built",
+      "label": "#9 started"
+    },
+    {
+      "date": "2026-12-26",
+      "column": "built",
+      "label": "#8 landed"
     }
   ],
   "rows": [
@@ -563,7 +573,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#11-decomposition",
               "heading": "11. Decomposition",
               "paragraph": "Each unit is a sub-issue of one of the three tracking issues of section 8.8 (units 1 to 10, units 11 to 29 and units 30 to 32), lands on its own, and leaves the repository building with its tests passing. Each adds its part to the README and its entry to the CHANGELOG (R-135). Where the last column names something outside this repository, the unit starts only once that has landed there and, for the build framework, been released.",
-              "hash": "5c694483019f"
+              "hash": "05bb964dcfbe"
             }
           },
           {
@@ -603,7 +613,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#11-decomposition",
               "heading": "11. Decomposition",
               "paragraph": "Each unit is a sub-issue of one of the three tracking issues of section 8.8 (units 1 to 10, units 11 to 29 and units 30 to 32), lands on its own, and leaves the repository building with its tests passing. Each adds its part to the README and its entry to the CHANGELOG (R-135). Where the last column names something outside this repository, the unit starts only once that has landed there and, for the build framework, been released.",
-              "hash": "5c694483019f"
+              "hash": "05bb964dcfbe"
             }
           }
         ]
@@ -1119,7 +1129,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#11-decomposition",
               "heading": "11. Decomposition",
               "paragraph": "Each unit is a sub-issue of one of the three tracking issues of section 8.8 (units 1 to 10, units 11 to 29 and units 30 to 32), lands on its own, and leaves the repository building with its tests passing. Each adds its part to the README and its entry to the CHANGELOG (R-135). Where the last column names something outside this repository, the unit starts only once that has landed there and, for the build framework, been released.",
-              "hash": "5c694483019f"
+              "hash": "05bb964dcfbe"
             }
           }
         ]
@@ -2409,7 +2419,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#11-decomposition",
               "heading": "11. Decomposition",
               "paragraph": "Each unit is a sub-issue of one of the three tracking issues of section 8.8 (units 1 to 10, units 11 to 29 and units 30 to 32), lands on its own, and leaves the repository building with its tests passing. Each adds its part to the README and its entry to the CHANGELOG (R-135). Where the last column names something outside this repository, the unit starts only once that has landed there and, for the build framework, been released.",
-              "hash": "5c694483019f"
+              "hash": "05bb964dcfbe"
             }
           }
         ]
@@ -3439,7 +3449,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#11-decomposition",
               "heading": "11. Decomposition",
               "paragraph": "Each unit is a sub-issue of one of the three tracking issues of section 8.8 (units 1 to 10, units 11 to 29 and units 30 to 32), lands on its own, and leaves the repository building with its tests passing. Each adds its part to the README and its entry to the CHANGELOG (R-135). Where the last column names something outside this repository, the unit starts only once that has landed there and, for the build framework, been released.",
-              "hash": "5c694483019f"
+              "hash": "05bb964dcfbe"
             }
           }
         ]
@@ -3467,1325 +3477,7 @@ window.dashboardLive&&window.dashboardLive("plan",
         "board": "8-js-work-board/dashboard.html",
         "dates": {
           "created": "2026-12-20",
-          "landed": null
-        },
-        "live": {
-          "step": "document",
-          "since": "2026-12-25T23:38:07Z",
-          "updated": "2026-12-26T00:55:19Z",
-          "detail": "Document: 6 of 6 stages done; every stage done.",
-          "steps": [
-            "sizing",
-            "interview",
-            "research",
-            "plan",
-            "branch",
-            "implementation",
-            "qa",
-            "remediation",
-            "document",
-            "landing",
-            "merge",
-            "landed"
-          ],
-          "waitingOn": null,
-          "resume": null,
-          "qa": [
-            {
-              "pass": 1,
-              "verdict": "changes-requested",
-              "date": "2026-12-25",
-              "at": "2026-12-25T22:27:09Z",
-              "findings": {
-                "test": 12,
-                "code": 3
-              },
-              "severity": {
-                "minor": 0,
-                "other": 15
-              },
-              "route": "remediation",
-              "note": "Changes requested, with twelve findings in the tests and three in the code. All were fixed; the package then had 728 tests, up from 703, and every one passed."
-            },
-            {
-              "pass": 2,
-              "verdict": "changes-requested",
-              "date": "2026-12-25",
-              "at": "2026-12-25T22:50:40Z",
-              "findings": {
-                "test": 4,
-                "code": 1
-              },
-              "severity": {
-                "minor": 1,
-                "other": 4
-              },
-              "route": "remediation",
-              "note": "Changes requested, with four findings in the tests and one in the code, one of the five minor. All were fixed; the package then had 739 tests, up from 728, and every one passed."
-            },
-            {
-              "pass": 3,
-              "verdict": "changes-requested",
-              "date": "2026-12-25",
-              "at": "2026-12-25T23:29:25Z",
-              "findings": {
-                "test": 5,
-                "code": 2
-              },
-              "severity": {
-                "minor": 0,
-                "other": 7
-              },
-              "route": "on-the-spot",
-              "note": "Changes requested, with five findings in the tests and two in the code, small faults in the text of a title. All seven were fixed, with one more gap of the same kind, and each fix in the code had a test seen failing before it. The package then had 745 tests, and every one passed. No review has read the build since these fixes."
-            }
-          ],
-          "qaMax": 3,
-          "status": "building",
-          "branch": "feat/issue-8-js-work-board",
-          "event": {
-            "name": "document",
-            "at": "2026-12-26T00:55:19Z",
-            "note": "6 of 6 stages done"
-          },
-          "interview": [
-            {
-              "text": "Should this unit also add a third, made-up fixture board for the cases the two copied fixtures never show?",
-              "options": [
-                "Add one small made-up fixture board with its expected document",
-                "Only the two copies, the other cases tested inside the JavaScript tests",
-                "Put those cases into the two copies"
-              ],
-              "answer": "Yes: one small made-up fixture board is added with its expected document, for the cases the two copied fixtures never show.",
-              "asked": "2026-12-25T19:05:49Z",
-              "answered": "2026-12-25T19:08:08Z"
-            }
-          ],
-          "asked": [
-            {
-              "step": "remediation",
-              "text": "What should happen after the third quality review asked for changes?",
-              "options": [
-                "One more round of fixes and one more review",
-                "Land it as it stands and file the findings",
-                "Leave the branch for now"
-              ],
-              "answer": "Fix the findings and move on.",
-              "asked": "2026-12-25T23:29:56Z",
-              "answered": "2026-12-25T23:32:10Z"
-            }
-          ],
-          "stages": [
-            {
-              "id": "S1",
-              "name": "Shared parts",
-              "state": "done",
-              "rows": [
-                "names-ported",
-                "board-made"
-              ],
-              "brief": "What every board's code shares: the reading of data, days, words, names, links, prose and the elements every display repeats",
-              "kind": "work",
-              "steps": [
-                {
-                  "id": "reading",
-                  "name": "Checked reading",
-                  "state": "done",
-                  "finished": "2026-12-25T21:37:57Z"
-                },
-                {
-                  "id": "calendar",
-                  "name": "Days and times",
-                  "state": "done",
-                  "finished": "2026-12-25T21:37:57Z"
-                },
-                {
-                  "id": "words",
-                  "name": "Words and names",
-                  "state": "done",
-                  "finished": "2026-12-25T21:37:57Z"
-                },
-                {
-                  "id": "links",
-                  "name": "Links and prose",
-                  "state": "done",
-                  "finished": "2026-12-25T21:37:57Z"
-                },
-                {
-                  "id": "parts",
-                  "name": "Shared elements",
-                  "state": "done",
-                  "finished": "2026-12-25T21:37:57Z"
-                }
-              ],
-              "ref": "plan.md#s1--shared-parts",
-              "started": "2026-12-25T21:29:04Z",
-              "finished": "2026-12-25T21:38:14Z",
-              "report": "The reading of a data document's fields, days and times by whole-number arithmetic, the words and names, the links and sentences, and the elements every display repeats stand in src/boards/, each with its component tests; the calendar is also held over every day of 400 years. 42 cases pass, and the type check passes."
-            },
-            {
-              "id": "S2",
-              "name": "The data read",
-              "state": "done",
-              "rows": [
-                "data-read",
-                "names-ported"
-              ],
-              "brief": "A repository work board's data checked into a model, and the state words and the issue tree derived from it",
-              "kind": "work",
-              "steps": [
-                {
-                  "id": "read",
-                  "name": "The data read",
-                  "state": "done",
-                  "finished": "2026-12-25T21:43:26Z"
-                },
-                {
-                  "id": "states",
-                  "name": "The states",
-                  "state": "done",
-                  "finished": "2026-12-25T21:43:26Z"
-                },
-                {
-                  "id": "forest",
-                  "name": "The issue tree",
-                  "state": "done",
-                  "finished": "2026-12-25T21:43:26Z"
-                }
-              ],
-              "ref": "plan.md#s2--the-data-read",
-              "started": "2026-12-25T21:38:14Z",
-              "finished": "2026-12-25T21:43:39Z",
-              "report": "A repository work board's data is read and checked into a model, every fault gathered in the order of the document; the state words, glyphs and tones and the issue tree are derived from it. 31 component cases pass, and the type check passes."
-            },
-            {
-              "id": "S3",
-              "name": "The first Tab",
-              "state": "done",
-              "rows": [
-                "board-made"
-              ],
-              "brief": "The header, the Tiles, the tree of runs with its Rows, and the cumulative flow",
-              "kind": "work",
-              "steps": [
-                {
-                  "id": "header",
-                  "name": "Header and Tiles",
-                  "state": "done",
-                  "finished": "2026-12-25T21:48:25Z"
-                },
-                {
-                  "id": "rows",
-                  "name": "Rows",
-                  "state": "done",
-                  "finished": "2026-12-25T21:48:25Z"
-                },
-                {
-                  "id": "runs",
-                  "name": "The tree and its Legends",
-                  "state": "done",
-                  "finished": "2026-12-25T21:49:58Z"
-                },
-                {
-                  "id": "flow",
-                  "name": "The flow",
-                  "state": "done",
-                  "finished": "2026-12-25T21:49:58Z"
-                }
-              ],
-              "ref": "plan.md#s3--the-first-tab",
-              "started": "2026-12-25T21:43:39Z",
-              "finished": "2026-12-25T21:49:58Z",
-              "report": "The first Tab stands: the header with its facts and six Tiles, the tree of runs with each issue's Row and its six Cells, its Legends, and the cumulative flow drawn in whole numbers. 36 component cases pass, and the type check passes."
-            },
-            {
-              "id": "S4",
-              "name": "The other displays",
-              "state": "done",
-              "rows": [
-                "board-made"
-              ],
-              "brief": "The landed runs, the runs on one clock, what waits on an issue, the Context and the inspector",
-              "kind": "work",
-              "steps": [
-                {
-                  "id": "record",
-                  "name": "The landed runs",
-                  "state": "done",
-                  "finished": "2026-12-25T21:58:11Z"
-                },
-                {
-                  "id": "clock",
-                  "name": "The clock",
-                  "state": "done",
-                  "finished": "2026-12-25T21:58:11Z"
-                },
-                {
-                  "id": "waits",
-                  "name": "Blocking",
-                  "state": "done",
-                  "finished": "2026-12-25T21:58:11Z"
-                },
-                {
-                  "id": "context",
-                  "name": "Context and footer",
-                  "state": "done",
-                  "finished": "2026-12-25T21:58:11Z"
-                },
-                {
-                  "id": "inspector",
-                  "name": "The inspector",
-                  "state": "done",
-                  "finished": "2026-12-25T21:58:11Z"
-                }
-              ],
-              "ref": "plan.md#s4--the-other-displays",
-              "started": "2026-12-25T21:49:58Z",
-              "finished": "2026-12-25T21:58:28Z",
-              "report": "The landed runs side by side on both scales, the runs on one clock in its windows, what waits on an issue with its tracks and loops, the Context with its three Cards, the footer and the systems' Legend, and the inspector's entries stand, each held by its component tests. 50 component cases pass, and the type check passes."
-            },
-            {
-              "id": "S5",
-              "name": "The kind",
-              "state": "done",
-              "rows": [
-                "kind-registered"
-              ],
-              "brief": "The kind of board made from the parts, registered, and held pure",
-              "kind": "work",
-              "steps": [
-                {
-                  "id": "kind",
-                  "name": "The kind",
-                  "state": "done",
-                  "finished": "2026-12-25T21:59:17Z"
-                },
-                {
-                  "id": "registry",
-                  "name": "Registered",
-                  "state": "done",
-                  "finished": "2026-12-25T21:59:17Z"
-                },
-                {
-                  "id": "guard",
-                  "name": "The pure folder",
-                  "state": "done",
-                  "finished": "2026-12-25T21:59:17Z"
-                }
-              ],
-              "ref": "plan.md#s5--the-kind",
-              "started": "2026-12-25T21:58:28Z",
-              "finished": "2026-12-25T21:59:17Z",
-              "report": "The kind makes the tree of a board's data with its header, up to three Tabs, its inspector, its Legend and its footer, or gives the data's faults; the registry the package ships holds it, and the guard on pure code covers its folder. The component and gating sets and the type check pass."
-            },
-            {
-              "id": "S6",
-              "name": "The fixture boards",
-              "state": "done",
-              "rows": [
-                "fixture-boards",
-                "tests"
-              ],
-              "brief": "Three fixture boards, their index and their expected documents, read through in the preview",
-              "kind": "work",
-              "steps": [
-                {
-                  "id": "boards",
-                  "name": "The data",
-                  "state": "done",
-                  "finished": "2026-12-25T22:02:12Z"
-                },
-                {
-                  "id": "expected",
-                  "name": "The expected documents",
-                  "state": "done",
-                  "finished": "2026-12-25T22:02:12Z"
-                },
-                {
-                  "id": "reading",
-                  "name": "Read through",
-                  "state": "done",
-                  "finished": "2026-12-25T22:18:45Z"
-                },
-                {
-                  "id": "held",
-                  "name": "Held by the tests",
-                  "state": "done",
-                  "finished": "2026-12-25T22:03:48Z"
-                },
-                {
-                  "id": "preview",
-                  "name": "Drawn by the preview's tests",
-                  "state": "done",
-                  "finished": "2026-12-25T22:03:48Z"
-                }
-              ],
-              "ref": "plan.md#s6--the-fixture-boards",
-              "started": "2026-12-25T21:59:17Z",
-              "finished": "2026-12-25T22:03:48Z",
-              "report": "Three fixture boards stand in the contract with their index and their expected documents, written twice with the same bytes, and the contract's, the entry point's and the preview's tests read them. The expected documents were read through as text against their data and the plan's list of what they must show; reading them drawn, in a browser and beside the HTML boards, is still to be done. The whole test run and the type check pass."
-            },
-            {
-              "id": "S7",
-              "name": "The documents",
-              "state": "done",
-              "rows": [
-                "documents"
-              ],
-              "brief": "What the unit adds, said where a reader looks for it",
-              "kind": "work",
-              "steps": [
-                {
-                  "id": "readme",
-                  "name": "The README",
-                  "state": "done",
-                  "finished": "2026-12-25T22:04:48Z"
-                },
-                {
-                  "id": "changelog",
-                  "name": "The CHANGELOG",
-                  "state": "done",
-                  "finished": "2026-12-25T22:04:48Z"
-                },
-                {
-                  "id": "contributing",
-                  "name": "CONTRIBUTING.md",
-                  "state": "done",
-                  "finished": "2026-12-25T22:04:48Z"
-                },
-                {
-                  "id": "contract",
-                  "name": "The contract's README",
-                  "state": "done",
-                  "finished": "2026-12-25T22:04:48Z"
-                },
-                {
-                  "id": "notes",
-                  "name": "Notes in the earlier documents",
-                  "state": "done",
-                  "finished": "2026-12-25T22:05:12Z"
-                }
-              ],
-              "ref": "plan.md#s7--the-documents",
-              "started": "2026-12-25T22:03:48Z",
-              "finished": "2026-12-25T22:05:12Z",
-              "report": "The README, the changelog, the contributing guide and the contract's README describe the first kind of board and its fixture boards, and the README's example runs as written. The design and three earlier records carry their dated notes. One closing mark, on the first expected document read through in the preview, waits for that reading in a browser. The record of the build is begun, with its departures from the plan."
-            },
-            {
-              "id": "S8",
-              "name": "The checks",
-              "state": "done",
-              "rows": [],
-              "brief": "The whole change shown to hold",
-              "kind": "check",
-              "steps": [
-                {
-                  "id": "clean",
-                  "name": "A clean copy",
-                  "state": "done",
-                  "finished": "2026-12-25T22:14:41Z"
-                },
-                {
-                  "id": "planted",
-                  "name": "Each case seen failing once",
-                  "state": "done",
-                  "finished": "2026-12-25T22:14:41Z"
-                },
-                {
-                  "id": "copies",
-                  "name": "The copies compared",
-                  "state": "done",
-                  "finished": "2026-12-25T22:14:41Z"
-                },
-                {
-                  "id": "boards",
-                  "name": "The boards at hand",
-                  "state": "done",
-                  "finished": "2026-12-25T22:14:41Z"
-                },
-                {
-                  "id": "measures",
-                  "name": "Sizes and times",
-                  "state": "done",
-                  "finished": "2026-12-25T22:14:41Z"
-                },
-                {
-                  "id": "diff",
-                  "name": "What must not change",
-                  "state": "done",
-                  "finished": "2026-12-25T22:14:41Z"
-                },
-                {
-                  "id": "links",
-                  "name": "Scans and links",
-                  "state": "done",
-                  "finished": "2026-12-25T22:14:41Z"
-                }
-              ],
-              "ref": "plan.md#s8--the-checks",
-              "started": "2026-12-25T22:05:12Z",
-              "finished": "2026-12-25T22:15:12Z",
-              "report": "From a clean copy every test set and the type check pass: 703 tests, one skipped for want of a checkout beside the copy. Each new or changed case was seen failing on a planted fault. The two copied boards differ from their originals in the mapped strings alone. All 16 work boards at hand make valid trees. Nothing that was to stay unchanged changed, and the wording scan, the links and the anchors are clean. The drawn pages of the three expected documents are still to be read in a browser.",
-              "result": "passed"
-            }
-          ],
-          "remediation": {
-            "pass": 3,
-            "route": "on-the-spot",
-            "steps": [
-              {
-                "id": "fixes",
-                "name": "Fixes for Quality Review 3's findings",
-                "state": "done",
-                "finished": "2026-12-25T23:37:47Z"
-              }
-            ]
-          },
-          "document": {
-            "tasks": [
-              {
-                "id": "documentation-review",
-                "name": "Documentation review",
-                "state": "done",
-                "started": "2026-12-25T23:38:07Z",
-                "finished": "2026-12-25T23:51:47Z"
-              },
-              {
-                "id": "reconcile-documentation",
-                "name": "Reconcile documentation",
-                "state": "done",
-                "started": "2026-12-25T23:51:47Z",
-                "finished": "2026-12-26T00:14:03Z"
-              },
-              {
-                "id": "reconcile-plan",
-                "name": "Reconcile plan",
-                "state": "done",
-                "started": "2026-12-26T00:14:03Z",
-                "finished": "2026-12-26T00:37:49Z"
-              },
-              {
-                "id": "readme-changelog",
-                "name": "README and CHANGELOG",
-                "state": "done",
-                "finished": "2026-12-26T00:37:49Z"
-              },
-              {
-                "id": "state-boards",
-                "name": "State boards",
-                "state": "done",
-                "started": "2026-12-26T00:39:50Z",
-                "finished": "2026-12-26T00:53:13Z"
-              },
-              {
-                "id": "document-landing",
-                "name": "Document commit",
-                "state": "done",
-                "started": "2026-12-26T00:53:13Z",
-                "finished": "2026-12-26T00:55:19Z"
-              }
-            ]
-          },
-          "history": {
-            "sizing": [
-              {
-                "since": null,
-                "ended": "2026-12-25T18:49:35Z",
-                "endedBy": "sized",
-                "to": "interview"
-              }
-            ],
-            "interview": [
-              {
-                "since": "2026-12-25T18:49:35Z",
-                "ended": "2026-12-25T19:05:49Z",
-                "endedBy": "halted",
-                "to": "interview",
-                "event": {
-                  "name": "sized",
-                  "at": "2026-12-25T18:49:35Z"
-                },
-                "detail": "Sized; the interview starts.",
-                "interview": [
-                  {
-                    "text": "Should this unit also add a third, made-up fixture board for the cases the two copied fixtures never show?",
-                    "options": [
-                      "Add one small made-up fixture board with its expected document",
-                      "Only the two copies, the other cases tested inside the JavaScript tests",
-                      "Put those cases into the two copies"
-                    ],
-                    "answer": "Yes: one small made-up fixture board is added with its expected document, for the cases the two copied fixtures never show.",
-                    "asked": "2026-12-25T19:05:49Z",
-                    "answered": "2026-12-25T19:08:08Z"
-                  }
-                ],
-                "held": true
-              },
-              {
-                "since": "2026-12-25T19:08:08Z",
-                "ended": "2026-12-25T19:08:45Z",
-                "endedBy": "researched",
-                "to": "plan",
-                "event": {
-                  "name": "resumed",
-                  "at": "2026-12-25T19:08:08Z"
-                },
-                "detail": "A third, made-up fixture board is added for the cases the two copied fixtures never show.",
-                "interview": [
-                  {
-                    "text": "Should this unit also add a third, made-up fixture board for the cases the two copied fixtures never show?",
-                    "options": [
-                      "Add one small made-up fixture board with its expected document",
-                      "Only the two copies, the other cases tested inside the JavaScript tests",
-                      "Put those cases into the two copies"
-                    ],
-                    "answer": "Yes: one small made-up fixture board is added with its expected document, for the cases the two copied fixtures never show.",
-                    "asked": "2026-12-25T19:05:49Z",
-                    "answered": "2026-12-25T19:08:08Z"
-                  }
-                ]
-              }
-            ],
-            "plan": [
-              {
-                "since": "2026-12-25T19:08:45Z",
-                "ended": "2026-12-25T21:26:58Z",
-                "endedBy": "plan-accepted",
-                "to": "branch",
-                "event": {
-                  "name": "plan-stage",
-                  "at": "2026-12-25T21:25:55Z"
-                },
-                "detail": "consequences.md records what the change does around it: nothing published, two landed tests corrected, what each later unit takes from it, eight follow-ups, among them the processor of the measuring machine, which now and then gives wrong values, and nine known gaps.",
-                "plan": {
-                  "state": "re-pass",
-                  "from": "parent",
-                  "since": "2026-12-25T19:08:45Z",
-                  "stages": [
-                    {
-                      "id": "re-pass",
-                      "state": "done",
-                      "started": "2026-12-25T19:08:45Z",
-                      "finished": "2026-12-25T19:54:49Z",
-                      "report": "The unit's part of the design holds against the code as it stands: no scope, seam or tier changes, and two landed tests that would pass over the expected documents are to be fixed with it."
-                    },
-                    {
-                      "id": "write",
-                      "state": "done",
-                      "started": "2026-12-25T19:54:49Z",
-                      "finished": "2026-12-25T20:18:40Z",
-                      "report": "The plan is drafted in full: how board.json is read and checked, every display of the board as elements with its keys and words, three fixture boards with their expected documents, the tests by set, the documents and eight stages."
-                    },
-                    {
-                      "id": "check",
-                      "state": "done",
-                      "started": "2026-12-25T20:18:40Z",
-                      "finished": "2026-12-25T21:02:47Z",
-                      "report": "The check left nothing to fix and the plan is accepted: its citations, the third fixture board's figures, the reading of odd data, the test cases and the seams are corrected against the code, and a made-up tree of every shape it uses is drawn by the preview as it stands.",
-                      "result": "accepted"
-                    },
-                    {
-                      "id": "consequences",
-                      "state": "done",
-                      "started": "2026-12-25T21:02:47Z",
-                      "finished": "2026-12-25T21:25:55Z",
-                      "report": "consequences.md records what the change does around it: nothing published, two landed tests corrected, what each later unit takes from it, eight follow-ups, among them the processor of the measuring machine, which now and then gives wrong values, and nine known gaps."
-                    },
-                    {
-                      "id": "report",
-                      "state": "done",
-                      "started": "2026-12-25T21:25:55Z",
-                      "finished": "2026-12-25T21:26:58Z",
-                      "report": "The plan for the repository work board's JavaScript definition is written, checked and accepted, with no question left open."
-                    }
-                  ]
-                }
-              }
-            ],
-            "branch": [
-              {
-                "since": "2026-12-25T21:26:58Z",
-                "ended": "2026-12-25T21:29:04Z",
-                "endedBy": "branch-cut",
-                "to": "implementation",
-                "event": {
-                  "name": "plan-accepted",
-                  "at": "2026-12-25T21:26:58Z"
-                },
-                "detail": "The plan for the repository work board's JavaScript definition is written, checked and accepted, with no question left open.",
-                "branch": "feat/issue-8-js-work-board"
-              }
-            ],
-            "implementation": [
-              {
-                "since": "2026-12-25T21:29:04Z",
-                "ended": "2026-12-25T22:12:00Z",
-                "endedBy": "qa-pass",
-                "to": "qa",
-                "event": {
-                  "name": "implementation-stage",
-                  "at": "2026-12-25T22:15:12Z",
-                  "note": "S8 reported done; Quality Review next"
-                },
-                "detail": "From a clean copy every test set and the type check pass: 703 tests, one skipped for want of a checkout beside the copy. Each new or changed case was seen failing on a planted fault. The two copied boards differ from their originals in the mapped strings alone. All 16 work boards at hand make valid trees. Nothing that was to stay unchanged changed, and the wording scan, the links and the anchors are clean. The drawn pages of the three expected documents are still to be read in a browser.",
-                "stages": [
-                  {
-                    "id": "S1",
-                    "name": "Shared parts",
-                    "state": "done",
-                    "rows": [
-                      "names-ported",
-                      "board-made"
-                    ],
-                    "brief": "What every board's code shares: the reading of data, days, words, names, links, prose and the elements every display repeats",
-                    "kind": "work",
-                    "steps": [
-                      {
-                        "id": "reading",
-                        "name": "Checked reading",
-                        "state": "done",
-                        "finished": "2026-12-25T21:37:57Z"
-                      },
-                      {
-                        "id": "calendar",
-                        "name": "Days and times",
-                        "state": "done",
-                        "finished": "2026-12-25T21:37:57Z"
-                      },
-                      {
-                        "id": "words",
-                        "name": "Words and names",
-                        "state": "done",
-                        "finished": "2026-12-25T21:37:57Z"
-                      },
-                      {
-                        "id": "links",
-                        "name": "Links and prose",
-                        "state": "done",
-                        "finished": "2026-12-25T21:37:57Z"
-                      },
-                      {
-                        "id": "parts",
-                        "name": "Shared elements",
-                        "state": "done",
-                        "finished": "2026-12-25T21:37:57Z"
-                      }
-                    ],
-                    "ref": "plan.md#s1--shared-parts",
-                    "started": "2026-12-25T21:29:04Z",
-                    "finished": "2026-12-25T21:38:14Z",
-                    "report": "The reading of a data document's fields, days and times by whole-number arithmetic, the words and names, the links and sentences, and the elements every display repeats stand in src/boards/, each with its component tests; the calendar is also held over every day of 400 years. 42 cases pass, and the type check passes."
-                  },
-                  {
-                    "id": "S2",
-                    "name": "The data read",
-                    "state": "done",
-                    "rows": [
-                      "data-read",
-                      "names-ported"
-                    ],
-                    "brief": "A repository work board's data checked into a model, and the state words and the issue tree derived from it",
-                    "kind": "work",
-                    "steps": [
-                      {
-                        "id": "read",
-                        "name": "The data read",
-                        "state": "done",
-                        "finished": "2026-12-25T21:43:26Z"
-                      },
-                      {
-                        "id": "states",
-                        "name": "The states",
-                        "state": "done",
-                        "finished": "2026-12-25T21:43:26Z"
-                      },
-                      {
-                        "id": "forest",
-                        "name": "The issue tree",
-                        "state": "done",
-                        "finished": "2026-12-25T21:43:26Z"
-                      }
-                    ],
-                    "ref": "plan.md#s2--the-data-read",
-                    "started": "2026-12-25T21:38:14Z",
-                    "finished": "2026-12-25T21:43:39Z",
-                    "report": "A repository work board's data is read and checked into a model, every fault gathered in the order of the document; the state words, glyphs and tones and the issue tree are derived from it. 31 component cases pass, and the type check passes."
-                  },
-                  {
-                    "id": "S3",
-                    "name": "The first Tab",
-                    "state": "done",
-                    "rows": [
-                      "board-made"
-                    ],
-                    "brief": "The header, the Tiles, the tree of runs with its Rows, and the cumulative flow",
-                    "kind": "work",
-                    "steps": [
-                      {
-                        "id": "header",
-                        "name": "Header and Tiles",
-                        "state": "done",
-                        "finished": "2026-12-25T21:48:25Z"
-                      },
-                      {
-                        "id": "rows",
-                        "name": "Rows",
-                        "state": "done",
-                        "finished": "2026-12-25T21:48:25Z"
-                      },
-                      {
-                        "id": "runs",
-                        "name": "The tree and its Legends",
-                        "state": "done",
-                        "finished": "2026-12-25T21:49:58Z"
-                      },
-                      {
-                        "id": "flow",
-                        "name": "The flow",
-                        "state": "done",
-                        "finished": "2026-12-25T21:49:58Z"
-                      }
-                    ],
-                    "ref": "plan.md#s3--the-first-tab",
-                    "started": "2026-12-25T21:43:39Z",
-                    "finished": "2026-12-25T21:49:58Z",
-                    "report": "The first Tab stands: the header with its facts and six Tiles, the tree of runs with each issue's Row and its six Cells, its Legends, and the cumulative flow drawn in whole numbers. 36 component cases pass, and the type check passes."
-                  },
-                  {
-                    "id": "S4",
-                    "name": "The other displays",
-                    "state": "done",
-                    "rows": [
-                      "board-made"
-                    ],
-                    "brief": "The landed runs, the runs on one clock, what waits on an issue, the Context and the inspector",
-                    "kind": "work",
-                    "steps": [
-                      {
-                        "id": "record",
-                        "name": "The landed runs",
-                        "state": "done",
-                        "finished": "2026-12-25T21:58:11Z"
-                      },
-                      {
-                        "id": "clock",
-                        "name": "The clock",
-                        "state": "done",
-                        "finished": "2026-12-25T21:58:11Z"
-                      },
-                      {
-                        "id": "waits",
-                        "name": "Blocking",
-                        "state": "done",
-                        "finished": "2026-12-25T21:58:11Z"
-                      },
-                      {
-                        "id": "context",
-                        "name": "Context and footer",
-                        "state": "done",
-                        "finished": "2026-12-25T21:58:11Z"
-                      },
-                      {
-                        "id": "inspector",
-                        "name": "The inspector",
-                        "state": "done",
-                        "finished": "2026-12-25T21:58:11Z"
-                      }
-                    ],
-                    "ref": "plan.md#s4--the-other-displays",
-                    "started": "2026-12-25T21:49:58Z",
-                    "finished": "2026-12-25T21:58:28Z",
-                    "report": "The landed runs side by side on both scales, the runs on one clock in its windows, what waits on an issue with its tracks and loops, the Context with its three Cards, the footer and the systems' Legend, and the inspector's entries stand, each held by its component tests. 50 component cases pass, and the type check passes."
-                  },
-                  {
-                    "id": "S5",
-                    "name": "The kind",
-                    "state": "done",
-                    "rows": [
-                      "kind-registered"
-                    ],
-                    "brief": "The kind of board made from the parts, registered, and held pure",
-                    "kind": "work",
-                    "steps": [
-                      {
-                        "id": "kind",
-                        "name": "The kind",
-                        "state": "done",
-                        "finished": "2026-12-25T21:59:17Z"
-                      },
-                      {
-                        "id": "registry",
-                        "name": "Registered",
-                        "state": "done",
-                        "finished": "2026-12-25T21:59:17Z"
-                      },
-                      {
-                        "id": "guard",
-                        "name": "The pure folder",
-                        "state": "done",
-                        "finished": "2026-12-25T21:59:17Z"
-                      }
-                    ],
-                    "ref": "plan.md#s5--the-kind",
-                    "started": "2026-12-25T21:58:28Z",
-                    "finished": "2026-12-25T21:59:17Z",
-                    "report": "The kind makes the tree of a board's data with its header, up to three Tabs, its inspector, its Legend and its footer, or gives the data's faults; the registry the package ships holds it, and the guard on pure code covers its folder. The component and gating sets and the type check pass."
-                  },
-                  {
-                    "id": "S6",
-                    "name": "The fixture boards",
-                    "state": "done",
-                    "rows": [
-                      "fixture-boards",
-                      "tests"
-                    ],
-                    "brief": "Three fixture boards, their index and their expected documents, read through in the preview",
-                    "kind": "work",
-                    "steps": [
-                      {
-                        "id": "boards",
-                        "name": "The data",
-                        "state": "done",
-                        "finished": "2026-12-25T22:02:12Z"
-                      },
-                      {
-                        "id": "expected",
-                        "name": "The expected documents",
-                        "state": "done",
-                        "finished": "2026-12-25T22:02:12Z"
-                      },
-                      {
-                        "id": "reading",
-                        "name": "Read through"
-                      },
-                      {
-                        "id": "held",
-                        "name": "Held by the tests",
-                        "state": "done",
-                        "finished": "2026-12-25T22:03:48Z"
-                      },
-                      {
-                        "id": "preview",
-                        "name": "Drawn by the preview's tests",
-                        "state": "done",
-                        "finished": "2026-12-25T22:03:48Z"
-                      }
-                    ],
-                    "ref": "plan.md#s6--the-fixture-boards",
-                    "started": "2026-12-25T21:59:17Z",
-                    "finished": "2026-12-25T22:03:48Z",
-                    "report": "Three fixture boards stand in the contract with their index and their expected documents, written twice with the same bytes, and the contract's, the entry point's and the preview's tests read them. The expected documents were read through as text against their data and the plan's list of what they must show; reading them drawn, in a browser and beside the HTML boards, is still to be done. The whole test run and the type check pass."
-                  },
-                  {
-                    "id": "S7",
-                    "name": "The documents",
-                    "state": "done",
-                    "rows": [
-                      "documents"
-                    ],
-                    "brief": "What the unit adds, said where a reader looks for it",
-                    "kind": "work",
-                    "steps": [
-                      {
-                        "id": "readme",
-                        "name": "The README",
-                        "state": "done",
-                        "finished": "2026-12-25T22:04:48Z"
-                      },
-                      {
-                        "id": "changelog",
-                        "name": "The CHANGELOG",
-                        "state": "done",
-                        "finished": "2026-12-25T22:04:48Z"
-                      },
-                      {
-                        "id": "contributing",
-                        "name": "CONTRIBUTING.md",
-                        "state": "done",
-                        "finished": "2026-12-25T22:04:48Z"
-                      },
-                      {
-                        "id": "contract",
-                        "name": "The contract's README",
-                        "state": "done",
-                        "finished": "2026-12-25T22:04:48Z"
-                      },
-                      {
-                        "id": "notes",
-                        "name": "Notes in the earlier documents"
-                      }
-                    ],
-                    "ref": "plan.md#s7--the-documents",
-                    "started": "2026-12-25T22:03:48Z",
-                    "finished": "2026-12-25T22:05:12Z",
-                    "report": "The README, the changelog, the contributing guide and the contract's README describe the first kind of board and its fixture boards, and the README's example runs as written. The design and three earlier records carry their dated notes. One closing mark, on the first expected document read through in the preview, waits for that reading in a browser. The record of the build is begun, with its departures from the plan."
-                  },
-                  {
-                    "id": "S8",
-                    "name": "The checks",
-                    "state": "done",
-                    "rows": [],
-                    "brief": "The whole change shown to hold",
-                    "kind": "check",
-                    "steps": [
-                      {
-                        "id": "clean",
-                        "name": "A clean copy",
-                        "state": "done",
-                        "finished": "2026-12-25T22:14:41Z"
-                      },
-                      {
-                        "id": "planted",
-                        "name": "Each case seen failing once",
-                        "state": "done",
-                        "finished": "2026-12-25T22:14:41Z"
-                      },
-                      {
-                        "id": "copies",
-                        "name": "The copies compared",
-                        "state": "done",
-                        "finished": "2026-12-25T22:14:41Z"
-                      },
-                      {
-                        "id": "boards",
-                        "name": "The boards at hand",
-                        "state": "done",
-                        "finished": "2026-12-25T22:14:41Z"
-                      },
-                      {
-                        "id": "measures",
-                        "name": "Sizes and times",
-                        "state": "done",
-                        "finished": "2026-12-25T22:14:41Z"
-                      },
-                      {
-                        "id": "diff",
-                        "name": "What must not change",
-                        "state": "done",
-                        "finished": "2026-12-25T22:14:41Z"
-                      },
-                      {
-                        "id": "links",
-                        "name": "Scans and links",
-                        "state": "done",
-                        "finished": "2026-12-25T22:14:41Z"
-                      }
-                    ],
-                    "ref": "plan.md#s8--the-checks",
-                    "started": "2026-12-25T22:05:12Z",
-                    "finished": "2026-12-25T22:15:12Z",
-                    "report": "From a clean copy every test set and the type check pass: 703 tests, one skipped for want of a checkout beside the copy. Each new or changed case was seen failing on a planted fault. The two copied boards differ from their originals in the mapped strings alone. All 16 work boards at hand make valid trees. Nothing that was to stay unchanged changed, and the wording scan, the links and the anchors are clean. The drawn pages of the three expected documents are still to be read in a browser.",
-                    "result": "passed"
-                  }
-                ]
-              }
-            ],
-            "qa": [
-              {
-                "since": "2026-12-25T22:12:00Z",
-                "ended": "2026-12-25T22:27:09Z",
-                "endedBy": "qa-pass",
-                "to": "remediation",
-                "event": {
-                  "name": "step-complete",
-                  "at": "2026-12-25T22:18:45Z"
-                },
-                "detail": "Quality Review 1 running.",
-                "qa": [
-                  {
-                    "pass": 1,
-                    "verdict": "changes-requested",
-                    "date": "2026-12-25",
-                    "at": "2026-12-25T22:27:09Z",
-                    "findings": {
-                      "test": 12,
-                      "code": 3
-                    },
-                    "severity": {
-                      "minor": 0,
-                      "other": 15
-                    },
-                    "route": "remediation",
-                    "note": "Changes requested, with twelve findings in the tests and three in the code. All were fixed; the package then had 728 tests, up from 703, and every one passed."
-                  }
-                ]
-              },
-              {
-                "since": "2026-12-25T22:38:10Z",
-                "ended": "2026-12-25T22:50:40Z",
-                "endedBy": "qa-pass",
-                "to": "remediation",
-                "event": {
-                  "name": "qa-pass",
-                  "at": "2026-12-25T22:38:10Z",
-                  "note": "Quality Review 2: running"
-                },
-                "detail": "Quality Review 2 running.",
-                "qa": [
-                  {
-                    "pass": 2,
-                    "verdict": "changes-requested",
-                    "date": "2026-12-25",
-                    "at": "2026-12-25T22:50:40Z",
-                    "findings": {
-                      "test": 4,
-                      "code": 1
-                    },
-                    "severity": {
-                      "minor": 1,
-                      "other": 4
-                    },
-                    "route": "remediation",
-                    "note": "Changes requested, with four findings in the tests and one in the code, one of the five minor. All were fixed; the package then had 739 tests, up from 728, and every one passed."
-                  }
-                ]
-              },
-              {
-                "since": "2026-12-25T22:57:46Z",
-                "ended": "2026-12-25T23:29:25Z",
-                "endedBy": "qa-pass",
-                "to": "remediation",
-                "event": {
-                  "name": "qa-pass",
-                  "at": "2026-12-25T22:57:46Z",
-                  "note": "Quality Review 3: running"
-                },
-                "detail": "Quality Review 3 running.",
-                "qa": [
-                  {
-                    "pass": 3,
-                    "verdict": "changes-requested",
-                    "date": "2026-12-25",
-                    "at": "2026-12-25T23:29:25Z",
-                    "findings": {
-                      "test": 5,
-                      "code": 2
-                    },
-                    "severity": {
-                      "minor": 0,
-                      "other": 7
-                    },
-                    "note": "Changes requested, with five findings in the tests and two in the code, small faults in the text of a title. All seven were fixed, with one more gap of the same kind, and each fix in the code had a test seen failing before it. The package then had 745 tests, and every one passed. No review has read the build since these fixes."
-                  }
-                ]
-              }
-            ],
-            "remediation": [
-              {
-                "since": "2026-12-25T22:27:09Z",
-                "ended": "2026-12-25T22:38:10Z",
-                "endedBy": "qa-pass",
-                "to": "qa",
-                "event": {
-                  "name": "implementation-stage",
-                  "at": "2026-12-25T22:37:51Z",
-                  "note": "1 of 2 stages done; the next current"
-                },
-                "detail": "Correction: Quality Review 2.",
-                "remediation": {
-                  "pass": 1,
-                  "route": "remediation",
-                  "steps": [
-                    {
-                      "id": "fixes",
-                      "name": "Fixes for Quality Review 1's findings",
-                      "state": "done",
-                      "finished": "2026-12-25T22:37:51Z"
-                    },
-                    {
-                      "id": "review",
-                      "name": "Quality Review 2",
-                      "state": "current",
-                      "started": "2026-12-25T22:37:51Z"
-                    }
-                  ]
-                },
-                "qa": [
-                  {
-                    "pass": 1,
-                    "verdict": "changes-requested",
-                    "date": "2026-12-25",
-                    "at": "2026-12-25T22:27:09Z",
-                    "findings": {
-                      "test": 12,
-                      "code": 3
-                    },
-                    "severity": {
-                      "minor": 0,
-                      "other": 15
-                    },
-                    "route": "remediation",
-                    "note": "Changes requested, with twelve findings in the tests and three in the code. All were fixed; the package then had 728 tests, up from 703, and every one passed."
-                  }
-                ]
-              },
-              {
-                "since": "2026-12-25T22:50:40Z",
-                "ended": "2026-12-25T22:57:46Z",
-                "endedBy": "qa-pass",
-                "to": "qa",
-                "event": {
-                  "name": "implementation-stage",
-                  "at": "2026-12-25T22:57:34Z",
-                  "note": "1 of 2 stages done; the next current"
-                },
-                "detail": "Correction of Quality Review 2: Quality Review 3.",
-                "remediation": {
-                  "pass": 2,
-                  "route": "remediation",
-                  "steps": [
-                    {
-                      "id": "fixes",
-                      "name": "Fixes for Quality Review 2's findings",
-                      "state": "done",
-                      "finished": "2026-12-25T22:57:34Z"
-                    },
-                    {
-                      "id": "review",
-                      "name": "Quality Review 3",
-                      "state": "current",
-                      "started": "2026-12-25T22:57:34Z"
-                    }
-                  ]
-                },
-                "qa": [
-                  {
-                    "pass": 2,
-                    "verdict": "changes-requested",
-                    "date": "2026-12-25",
-                    "at": "2026-12-25T22:50:40Z",
-                    "findings": {
-                      "test": 4,
-                      "code": 1
-                    },
-                    "severity": {
-                      "minor": 1,
-                      "other": 4
-                    },
-                    "route": "remediation",
-                    "note": "Changes requested, with four findings in the tests and one in the code, one of the five minor. All were fixed; the package then had 739 tests, up from 728, and every one passed."
-                  }
-                ]
-              },
-              {
-                "since": "2026-12-25T23:29:25Z",
-                "ended": "2026-12-25T23:29:56Z",
-                "endedBy": "halted",
-                "to": "remediation",
-                "event": {
-                  "name": "qa-pass",
-                  "at": "2026-12-25T23:29:25Z",
-                  "note": "Quality Review 3: changes-requested"
-                },
-                "detail": "Quality Review 3: changes requested, 7 findings (7 other; 5 test, 2 code).",
-                "remediation": {
-                  "pass": 3
-                },
-                "qa": [
-                  {
-                    "pass": 3,
-                    "verdict": "changes-requested",
-                    "date": "2026-12-25",
-                    "at": "2026-12-25T23:29:25Z",
-                    "findings": {
-                      "test": 5,
-                      "code": 2
-                    },
-                    "severity": {
-                      "minor": 0,
-                      "other": 7
-                    },
-                    "note": "Changes requested, with five findings in the tests and two in the code, small faults in the text of a title. All seven were fixed, with one more gap of the same kind, and each fix in the code had a test seen failing before it. The package then had 745 tests, and every one passed. No review has read the build since these fixes."
-                  }
-                ],
-                "held": true,
-                "asked": [
-                  {
-                    "text": "What should happen after the third quality review asked for changes?",
-                    "options": [
-                      "One more round of fixes and one more review",
-                      "Land it as it stands and file the findings",
-                      "Leave the branch for now"
-                    ],
-                    "answer": "Fix the findings and move on.",
-                    "asked": "2026-12-25T23:29:56Z",
-                    "answered": "2026-12-25T23:32:10Z"
-                  }
-                ]
-              },
-              {
-                "since": "2026-12-25T23:32:10Z",
-                "ended": "2026-12-25T23:38:07Z",
-                "endedBy": "document",
-                "to": "document",
-                "event": {
-                  "name": "implementation-stage",
-                  "at": "2026-12-25T23:37:47Z",
-                  "note": "1 of 1 stage done"
-                },
-                "detail": "Correction of Quality Review 3: 1 stage done; every stage done.",
-                "remediation": {
-                  "pass": 3,
-                  "route": "on-the-spot",
-                  "steps": [
-                    {
-                      "id": "fixes",
-                      "name": "Fixes for Quality Review 3's findings",
-                      "state": "done",
-                      "finished": "2026-12-25T23:37:47Z"
-                    }
-                  ]
-                },
-                "qa": [
-                  {
-                    "pass": 3,
-                    "verdict": "changes-requested",
-                    "date": "2026-12-25",
-                    "at": "2026-12-25T23:29:25Z",
-                    "findings": {
-                      "test": 5,
-                      "code": 2
-                    },
-                    "severity": {
-                      "minor": 0,
-                      "other": 7
-                    },
-                    "route": "on-the-spot",
-                    "note": "Changes requested, with five findings in the tests and two in the code, small faults in the text of a title. All seven were fixed, with one more gap of the same kind, and each fix in the code had a test seen failing before it. The package then had 745 tests, and every one passed. No review has read the build since these fixes."
-                  }
-                ]
-              }
-            ]
-          },
-          "rowNames": {
-            "data-read": "`board.json` read and checked",
-            "board-made": "The board made as elements",
-            "names-ported": "The names of the steps and reviews",
-            "kind-registered": "The first kind in the registry",
-            "fixture-boards": "The first fixture boards and their expected documents",
-            "tests": "The tests of the kind",
-            "documents": "The README and the CHANGELOG"
-          },
-          "recon": {
-            "research": {
-              "reconstructed": true,
-              "ended": "2026-12-25",
-              "trail": [
-                {
-                  "date": "2026-12-25",
-                  "label": "Nothing to research; the plan next"
-                }
-              ],
-              "milestones": [
-                {
-                  "date": "2026-12-25",
-                  "label": "Gap from the design",
-                  "ref": "../architecture.md#62-module-1-dashboards-js",
-                  "note": "unit 5's gaps, from the design's module 1, its account of the skill and its decomposition, and what the landings of #5, #6 and #7 leave this unit"
-                }
-              ]
-            }
-          }
+          "landed": "2026-12-26"
         },
         "tests": {
           "updated": "2026-12-25T23:37:47Z",
@@ -5596,6 +4288,35 @@ window.dashboardLive&&window.dashboardLive("plan",
             "tests": "The tests of the kind"
           }
         },
+        "landing": {
+          "pr": 48,
+          "merge": "093237188bb73cf4c6864a5298682afb150df94f"
+        },
+        "dump": {
+          "merge": "0932371",
+          "dumps": 0,
+          "changed": false,
+          "lines": [
+            0,
+            0
+          ],
+          "classes": [
+            0,
+            0
+          ],
+          "members": [
+            0,
+            0
+          ],
+          "added": {
+            "classes": 0,
+            "members": 0
+          },
+          "removed": {
+            "classes": 0,
+            "members": 0
+          }
+        },
         "run": {
           "visits": [
             {
@@ -5714,9 +4435,36 @@ window.dashboardLive&&window.dashboardLive("plan",
               "from": "2026-12-25T23:32:10Z",
               "to": "2026-12-25T23:38:07Z",
               "ms": 357000
+            },
+            {
+              "step": "document",
+              "label": "Document",
+              "family": "landing",
+              "shade": 0,
+              "from": "2026-12-25T23:38:07Z",
+              "to": "2026-12-26T00:56:47Z",
+              "ms": 4720000
+            },
+            {
+              "step": "landing",
+              "label": "Landing",
+              "family": "landing",
+              "shade": 50,
+              "from": "2026-12-26T00:56:47Z",
+              "to": "2026-12-26T00:59:53Z",
+              "ms": 186000
+            },
+            {
+              "step": "merge",
+              "label": "Merge",
+              "family": "landing",
+              "shade": 100,
+              "from": "2026-12-26T00:59:53Z",
+              "to": "2026-12-26T00:59:53Z",
+              "ms": 0
             }
           ],
-          "activeMs": 17039000,
+          "activeMs": 21945000,
           "untimed": 1,
           "rows": 10,
           "asBuilt": {
@@ -5756,7 +4504,7 @@ window.dashboardLive&&window.dashboardLive("plan",
             }
           ],
           "sized": "2026-12-25T18:49:35Z",
-          "merged": null
+          "merged": "2026-12-26T00:59:53Z"
         }
       },
       "gap": {
@@ -5824,7 +4572,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#11-decomposition",
               "heading": "11. Decomposition",
               "paragraph": "Each unit is a sub-issue of one of the three tracking issues of section 8.8 (units 1 to 10, units 11 to 29 and units 30 to 32), lands on its own, and leaves the repository building with its tests passing. Each adds its part to the README and its entry to the CHANGELOG (R-135). Where the last column names something outside this repository, the unit starts only once that has landed there and, for the build framework, been released.",
-              "hash": "5c694483019f"
+              "hash": "05bb964dcfbe"
             }
           },
           {
@@ -5834,7 +4582,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#11-decomposition",
               "heading": "11. Decomposition",
               "paragraph": "Each unit is a sub-issue of one of the three tracking issues of section 8.8 (units 1 to 10, units 11 to 29 and units 30 to 32), lands on its own, and leaves the repository building with its tests passing. Each adds its part to the README and its entry to the CHANGELOG (R-135). Where the last column names something outside this repository, the unit starts only once that has landed there and, for the build framework, been released.",
-              "hash": "5c694483019f"
+              "hash": "05bb964dcfbe"
             }
           },
           {
@@ -5844,14 +4592,14 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#11-decomposition",
               "heading": "11. Decomposition",
               "paragraph": "Each unit is a sub-issue of one of the three tracking issues of section 8.8 (units 1 to 10, units 11 to 29 and units 30 to 32), lands on its own, and leaves the repository building with its tests passing. Each adds its part to the README and its entry to the CHANGELOG (R-135). Where the last column names something outside this repository, the unit starts only once that has landed there and, for the build framework, been released.",
-              "hash": "5c694483019f"
+              "hash": "05bb964dcfbe"
             }
           }
         ]
       },
       "asBuilt": {
-        "state": "pending",
-        "summary": "#8's run has started; it is not merged yet."
+        "state": "landed",
+        "summary": "#8 landed through PR #48 as 0932371: in `dashboards-js`, the first kind of board, the repository work board, whose data is read, checked and turned into its elements under `src/boards/`, and in the contract three fixture boards with their expected documents. Nothing is published and no version moves."
       }
     },
     {
@@ -5868,11 +4616,1993 @@ window.dashboardLive&&window.dashboardLive("plan",
           8
         ],
         "branch": null,
-        "folder": null,
-        "board": null,
+        "folder": "9-js-org-work-board/",
+        "board": "9-js-org-work-board/dashboard.html",
         "dates": {
           "created": "2026-12-20",
           "landed": null
+        },
+        "live": {
+          "step": "document",
+          "since": "2026-12-26T05:31:01Z",
+          "updated": "2026-12-26T06:54:38Z",
+          "detail": "Document: 6 of 6 stages done; every stage done.",
+          "steps": [
+            "sizing",
+            "interview",
+            "research",
+            "plan",
+            "branch",
+            "implementation",
+            "qa",
+            "remediation",
+            "document",
+            "landing",
+            "merge",
+            "landed"
+          ],
+          "waitingOn": null,
+          "resume": null,
+          "qa": [
+            {
+              "pass": 1,
+              "verdict": "changes-requested",
+              "date": "2026-12-26",
+              "at": "2026-12-26T05:24:59Z",
+              "findings": {
+                "test": 8,
+                "code": 0
+              },
+              "severity": {
+                "minor": 8,
+                "other": 0
+              },
+              "route": "on-the-spot",
+              "note": "Of 893 tests 892 pass, and one is skipped, which only Windows runs. Changes requested, with eight minor findings, all in the tests and none in the code: six fallbacks are reached by no component case, one of them covered before the shared parts moved, and two cases stand at the path of a module they no longer test. They are put right on the spot, with no further review."
+            }
+          ],
+          "qaMax": 3,
+          "status": "building",
+          "branch": "feat/issue-9-js-org-work-board",
+          "event": {
+            "name": "document",
+            "at": "2026-12-26T06:54:38Z",
+            "note": "6 of 6 stages done"
+          },
+          "interview": [
+            {
+              "text": "Should an application's org work board follow runs between landings?",
+              "options": [
+                "No: it is as fresh as its file",
+                "Yes, built in this unit",
+                "Not in this unit: an open point settled with unit 14"
+              ],
+              "answer": "Not in this unit: how it follows them is an open point settled with unit 14.",
+              "asked": "2026-12-26T02:00:41Z",
+              "answered": "2026-12-26T02:02:54Z"
+            },
+            {
+              "text": "Should an issue's title open its board when that board is not on GitHub yet?",
+              "options": [
+                "Never",
+                "Only in the live copy",
+                "In both copies"
+              ],
+              "answer": "In both copies, also when that board is not on GitHub yet.",
+              "asked": "2026-12-26T02:00:41Z",
+              "answered": "2026-12-26T02:02:54Z"
+            }
+          ],
+          "stages": [
+            {
+              "id": "S1",
+              "name": "Shared parts",
+              "state": "done",
+              "rows": [
+                "repository-rows"
+              ],
+              "brief": "The parts that draw a repository's runs moved out of the repository work board's folder and made to serve several repositories, that board's documents staying the same",
+              "kind": "work",
+              "steps": [
+                {
+                  "id": "moves",
+                  "name": "Moved as they are",
+                  "state": "done",
+                  "finished": "2026-12-26T04:23:42Z"
+                },
+                {
+                  "id": "base",
+                  "name": "Readers, weeks and links",
+                  "state": "done",
+                  "finished": "2026-12-26T04:26:48Z"
+                },
+                {
+                  "id": "tree",
+                  "name": "The tree, the Tiles and the lines",
+                  "state": "done",
+                  "finished": "2026-12-26T04:30:54Z"
+                },
+                {
+                  "id": "flow",
+                  "name": "The figure of issues filed and landed",
+                  "state": "done",
+                  "finished": "2026-12-26T04:32:40Z"
+                },
+                {
+                  "id": "clock",
+                  "name": "The clock",
+                  "state": "done",
+                  "finished": "2026-12-26T04:34:21Z"
+                },
+                {
+                  "id": "waits",
+                  "name": "What waits on an issue",
+                  "state": "done",
+                  "finished": "2026-12-26T04:35:54Z"
+                },
+                {
+                  "id": "inspector",
+                  "name": "The inspector",
+                  "state": "done",
+                  "finished": "2026-12-26T04:37:26Z"
+                }
+              ],
+              "ref": "plan.md#s1--shared-parts",
+              "started": "2026-12-26T04:21:15Z",
+              "finished": "2026-12-26T04:37:59Z",
+              "report": "The displays that the boards of runs share stand in src/boards/runs/: ten modules moved from src/boards/work-board/, and four made from what the repository work board's own modules held (the tree with its Legends, the six Tiles, the systems' colours, the Context's lines). Each display now takes several repositories' models and a place, and the flow, the clock and the Tab Blocking take each board's own words and settings. The modules any board uses gained the readers of a whole document, the ISO week, a file's address on GitHub and the footer's lines. The repository work board is made through these parts, and its three expected documents are the same to the byte. The whole suite and the type check pass: 804 tests, 803 passing and one skipped, which only Windows runs."
+            },
+            {
+              "id": "S2",
+              "name": "The data read",
+              "state": "done",
+              "rows": [
+                "data-read"
+              ],
+              "brief": "An organization's work board data checked into a model, each repository's own data by the repository work board's reader, and what each issue's title opens",
+              "kind": "work",
+              "steps": [
+                {
+                  "id": "read",
+                  "name": "The data read",
+                  "state": "done",
+                  "finished": "2026-12-26T04:40:29Z"
+                },
+                {
+                  "id": "places",
+                  "name": "Repositories and places",
+                  "state": "done",
+                  "finished": "2026-12-26T04:41:11Z"
+                }
+              ],
+              "ref": "plan.md#s2--the-data-read",
+              "started": "2026-12-26T04:37:59Z",
+              "finished": "2026-12-26T04:41:11Z",
+              "report": "The data of an org work board is read and checked under either of its schema names: types.js and read.js in src/boards/org-work-board/ hold the model and its reading, each repository's own work-board data read at its place by the reader the repository work board uses, with every problem given in the document's order. places.js holds the repositories' order and names, what opens an issue's board in any repository, and each repository's own place, flow and figure setting, with the dates every figure shares."
+            },
+            {
+              "id": "S3",
+              "name": "The first Tab",
+              "state": "done",
+              "rows": [
+                "board-made",
+                "repository-rows"
+              ],
+              "brief": "The header and its Tiles, and a Panel for each repository with its runs",
+              "kind": "work",
+              "steps": [
+                {
+                  "id": "header",
+                  "name": "Header and Tiles",
+                  "state": "done",
+                  "finished": "2026-12-26T04:42:50Z"
+                },
+                {
+                  "id": "repositories",
+                  "name": "The Panels",
+                  "state": "done",
+                  "finished": "2026-12-26T04:43:32Z"
+                }
+              ],
+              "ref": "plan.md#s3--the-first-tab",
+              "started": "2026-12-26T04:41:11Z",
+              "finished": "2026-12-26T04:43:32Z",
+              "report": "The header and the first Tab of the org work board are made: header.js says what the board is, when it was made, how many of its repositories were read live and which organizations it reads, over the six Tiles counted across every repository. repositories.js draws a Panel for each repository, those of a sub-organization in a Panel of its own, each with its branch and commit, where its data was read from, the boards it opens, its figures, its flow over the dates every figure shares, and its runs as the repository work board draws them."
+            },
+            {
+              "id": "S4",
+              "name": "The other displays",
+              "state": "done",
+              "rows": [
+                "board-made"
+              ],
+              "brief": "Every run on one clock, the runs landed week by week, and the Context",
+              "kind": "work",
+              "steps": [
+                {
+                  "id": "weeks",
+                  "name": "The weeks",
+                  "state": "done",
+                  "finished": "2026-12-26T04:47:23Z"
+                },
+                {
+                  "id": "record",
+                  "name": "The Tab Run record",
+                  "state": "done",
+                  "finished": "2026-12-26T04:47:39Z"
+                },
+                {
+                  "id": "context",
+                  "name": "The Context",
+                  "state": "done",
+                  "finished": "2026-12-26T04:48:07Z"
+                }
+              ],
+              "ref": "plan.md#s4--the-other-displays",
+              "started": "2026-12-26T04:43:32Z",
+              "finished": "2026-12-26T04:48:53Z",
+              "report": "The other displays of the org work board are made: weeks.js counts what landed in each repository by ISO week, a Cell for each week with its runs to select, says what is left out, and gives the inspector an entry for each such week; record.js puts every run of every repository on one clock, opening on the time most were active, above those weeks; context.js draws the roadmaps, the open issues on no roadmap, the boards and documents, and the repositories not shown, each under its repository's name with its colours explained."
+            },
+            {
+              "id": "S5",
+              "name": "The kind",
+              "state": "done",
+              "rows": [
+                "kind-registered"
+              ],
+              "brief": "The kind of board made from the parts and registered",
+              "kind": "work",
+              "steps": [
+                {
+                  "id": "kind",
+                  "name": "The kind",
+                  "state": "done",
+                  "finished": "2026-12-26T04:49:26Z"
+                },
+                {
+                  "id": "registry",
+                  "name": "Registered",
+                  "state": "done",
+                  "finished": "2026-12-26T04:50:07Z"
+                }
+              ],
+              "ref": "plan.md#s5--the-kind",
+              "started": "2026-12-26T04:48:53Z",
+              "finished": "2026-12-26T04:50:07Z",
+              "report": "The org work board is a kind of its own: kind.js reads the data of the schema org-work-board/1 or org-work-board/2 and makes the title, the header, the Tabs Repositories, Run record and Blocking, the inspector with its weeks, the Context and the footer, or gives what is wrong with the data. The registry the package ships holds it after the repository work board, so whoever draws a board by its registry draws this one too."
+            },
+            {
+              "id": "S6",
+              "name": "The fixture boards",
+              "state": "done",
+              "rows": [
+                "fixture-board",
+                "tests"
+              ],
+              "brief": "Two fixture boards, their index's entries and their expected documents, read through in the preview",
+              "kind": "work",
+              "steps": [
+                {
+                  "id": "boards",
+                  "name": "The data",
+                  "state": "done",
+                  "finished": "2026-12-26T04:50:34Z"
+                },
+                {
+                  "id": "expected",
+                  "name": "The expected documents",
+                  "state": "done",
+                  "finished": "2026-12-26T04:50:35Z"
+                },
+                {
+                  "id": "reading",
+                  "name": "Read through",
+                  "state": "done",
+                  "finished": "2026-12-26T04:52:21Z"
+                },
+                {
+                  "id": "held",
+                  "name": "Held by the tests",
+                  "state": "done",
+                  "finished": "2026-12-26T04:55:06Z"
+                }
+              ],
+              "ref": "plan.md#s6--the-fixture-boards",
+              "started": "2026-12-26T04:50:07Z",
+              "finished": "2026-12-26T04:58:19Z",
+              "report": "Two fixture org work boards stand beside the three repository work boards, with their expected documents: one of a small organization whose data has the form every org work board has today, and one made up to hold what the first never shows, such as a run that spans repositories, landings in the last week of one year and the first of the next, a repository with no data and an organization with no parent. Both documents were read through in a browser beside the HTML board of the same data. The tests hold the kind to both, byte for byte, hold it to draw a repository's tree as the repository's own board does, damage its data at every place, and draw one board through the package's name and its command."
+            },
+            {
+              "id": "S7",
+              "name": "The documents",
+              "state": "done",
+              "rows": [
+                "documents"
+              ],
+              "brief": "What the change adds, said where a reader looks for it",
+              "kind": "work",
+              "steps": [
+                {
+                  "id": "readme",
+                  "name": "The README",
+                  "state": "done",
+                  "finished": "2026-12-26T04:57:54Z"
+                },
+                {
+                  "id": "changelog",
+                  "name": "The CHANGELOG",
+                  "state": "done",
+                  "finished": "2026-12-26T04:58:13Z"
+                },
+                {
+                  "id": "contributing",
+                  "name": "CONTRIBUTING.md",
+                  "state": "done",
+                  "finished": "2026-12-26T04:58:13Z"
+                },
+                {
+                  "id": "contract",
+                  "name": "The contract's README",
+                  "state": "done",
+                  "finished": "2026-12-26T04:58:13Z"
+                },
+                {
+                  "id": "notes",
+                  "name": "Notes in the earlier documents",
+                  "state": "done",
+                  "finished": "2026-12-26T04:58:13Z"
+                }
+              ],
+              "ref": "plan.md#s7--the-documents",
+              "started": "2026-12-26T04:58:19Z",
+              "finished": "2026-12-26T04:59:13Z",
+              "report": "The README says that the package ships two kinds of board and describes the org work board with an example that runs as written; the changelog names the new kind, its two fixture boards and the two new forms of selection key; the contributing guide says where the code shared by the boards of runs stands; and the contract's page lists the two new forms of key. The records of three earlier units carry dated notes of what this change settles. Every test set and the type check pass, and the five expected documents are unchanged."
+            },
+            {
+              "id": "S8",
+              "name": "The checks",
+              "state": "done",
+              "rows": [],
+              "brief": "The whole change shown to hold",
+              "kind": "check",
+              "steps": [
+                {
+                  "id": "clean",
+                  "name": "A clean copy",
+                  "state": "done",
+                  "finished": "2026-12-26T05:00:00Z"
+                },
+                {
+                  "id": "planted",
+                  "name": "Each case seen failing once",
+                  "state": "done",
+                  "finished": "2026-12-26T05:07:06Z"
+                },
+                {
+                  "id": "copy",
+                  "name": "The copy compared",
+                  "state": "done",
+                  "finished": "2026-12-26T05:07:07Z"
+                },
+                {
+                  "id": "measures",
+                  "name": "Sizes and times",
+                  "state": "done",
+                  "finished": "2026-12-26T05:08:52Z"
+                },
+                {
+                  "id": "diff",
+                  "name": "What must not change",
+                  "state": "done",
+                  "finished": "2026-12-26T05:08:52Z"
+                },
+                {
+                  "id": "links",
+                  "name": "Scans and links",
+                  "state": "done",
+                  "finished": "2026-12-26T05:10:31Z"
+                }
+              ],
+              "ref": "plan.md#s8--the-checks",
+              "started": "2026-12-26T04:59:13Z",
+              "finished": "2026-12-26T05:10:31Z",
+              "report": "A clean copy passes every test set and the type check: 893 tests, 892 passing and one skipped, which only Windows runs. Each new case failed on a planted fault, and one fault in each moved display failed the repository work board's own case. The first fixture differs from the one it is copied from only where the plan's mapping says. The kind makes the two fixture boards in 7 and 20 milliseconds and the large boards in under 2 seconds. The repository work board's three expected documents are unchanged by a byte, nothing changed that was to stay, and every link and anchor in the changed documents resolves. The runs of continuous integration on Linux and Windows are still to come.",
+              "result": "passed"
+            }
+          ],
+          "remediation": {
+            "pass": 1,
+            "route": "on-the-spot",
+            "steps": [
+              {
+                "id": "fixes",
+                "name": "Fixes for Quality Review 1's findings",
+                "state": "done",
+                "started": "2026-12-26T05:24:59Z",
+                "finished": "2026-12-26T05:29:21Z",
+                "report": "Six fallbacks now have a case or an assertion, each seen failing on a planted fault, and two cases moved to the test files of the modules they hold. No source file changed. The whole package passes: 896 tests, 895 passing and one skipped, which only Windows runs, and the type check is clean."
+              }
+            ]
+          },
+          "document": {
+            "tasks": [
+              {
+                "id": "documentation-review",
+                "name": "Documentation review",
+                "state": "done",
+                "started": "2026-12-26T05:31:01Z",
+                "finished": "2026-12-26T05:42:07Z"
+              },
+              {
+                "id": "reconcile-documentation",
+                "name": "Reconcile documentation",
+                "state": "done",
+                "started": "2026-12-26T05:42:07Z",
+                "finished": "2026-12-26T06:02:21Z"
+              },
+              {
+                "id": "reconcile-plan",
+                "name": "Reconcile plan",
+                "state": "done",
+                "started": "2026-12-26T06:02:21Z",
+                "finished": "2026-12-26T06:35:21Z"
+              },
+              {
+                "id": "readme-changelog",
+                "name": "README and CHANGELOG",
+                "state": "done",
+                "started": "2026-12-26T06:35:21Z",
+                "finished": "2026-12-26T06:35:59Z"
+              },
+              {
+                "id": "state-boards",
+                "name": "State boards",
+                "state": "done",
+                "started": "2026-12-26T06:35:59Z",
+                "finished": "2026-12-26T06:49:31Z"
+              },
+              {
+                "id": "document-landing",
+                "name": "Document commit",
+                "state": "done",
+                "started": "2026-12-26T06:49:31Z",
+                "finished": "2026-12-26T06:54:38Z"
+              }
+            ]
+          },
+          "open": [
+            {
+              "text": "How the org work board follows the runs between two landings is open: its kind reads its own board.json alone, and it is settled with unit 14, the registry and the Workspace source (#17).",
+              "raised": "plan-stage",
+              "ref": "../architecture.md#86-the-org-work-board-and-organizationpage",
+              "shownOpen": "2026-12-26T03:53:29Z"
+            }
+          ],
+          "history": {
+            "sizing": [
+              {
+                "since": null,
+                "ended": "2026-12-26T01:24:52Z",
+                "endedBy": "sized",
+                "to": "interview"
+              }
+            ],
+            "interview": [
+              {
+                "since": "2026-12-26T01:24:52Z",
+                "ended": "2026-12-26T02:00:41Z",
+                "endedBy": "halted",
+                "to": "interview",
+                "event": {
+                  "name": "sized",
+                  "at": "2026-12-26T01:24:52Z"
+                },
+                "detail": "Sized; the interview starts.",
+                "held": true
+              },
+              {
+                "since": "2026-12-26T02:02:54Z",
+                "ended": "2026-12-26T02:06:33Z",
+                "endedBy": "researched",
+                "to": "plan",
+                "event": {
+                  "name": "resumed",
+                  "at": "2026-12-26T02:02:54Z"
+                },
+                "detail": "The org work board does not follow runs between landings in this unit: how it does is an open point settled with unit 14. An issue's title opens its board in both copies, also when that board is not on GitHub yet.",
+                "interview": [
+                  {
+                    "text": "Should an application's org work board follow runs between landings?",
+                    "options": [
+                      "No: it is as fresh as its file",
+                      "Yes, built in this unit",
+                      "Not in this unit: an open point settled with unit 14"
+                    ],
+                    "answer": "Not in this unit: how it follows them is an open point settled with unit 14.",
+                    "asked": "2026-12-26T02:00:41Z",
+                    "answered": "2026-12-26T02:02:54Z"
+                  },
+                  {
+                    "text": "Should an issue's title open its board when that board is not on GitHub yet?",
+                    "options": [
+                      "Never",
+                      "Only in the live copy",
+                      "In both copies"
+                    ],
+                    "answer": "In both copies, also when that board is not on GitHub yet.",
+                    "asked": "2026-12-26T02:00:41Z",
+                    "answered": "2026-12-26T02:02:54Z"
+                  }
+                ]
+              }
+            ],
+            "plan": [
+              {
+                "since": "2026-12-26T02:06:33Z",
+                "ended": "2026-12-26T04:19:47Z",
+                "endedBy": "plan-accepted",
+                "to": "branch",
+                "event": {
+                  "name": "plan-stage",
+                  "at": "2026-12-26T04:18:41Z"
+                },
+                "detail": "The record of what the change leaves is written: nothing is published, nine follow-ups are named, the first of them how the board follows the runs between two landings, and twelve known gaps each say what holds them.",
+                "open": [
+                  {
+                    "text": "How the org work board follows the runs between two landings is open: its kind reads its own board.json alone, and it is settled with unit 14, the registry and the Workspace source (#17).",
+                    "raised": "plan-stage",
+                    "ref": "../architecture.md#86-the-org-work-board-and-organizationpage",
+                    "shownOpen": "2026-12-26T03:53:29Z"
+                  }
+                ],
+                "plan": {
+                  "state": "re-pass",
+                  "from": "parent",
+                  "since": "2026-12-26T02:06:33Z",
+                  "stages": [
+                    {
+                      "id": "re-pass",
+                      "state": "done",
+                      "started": "2026-12-26T02:06:33Z",
+                      "finished": "2026-12-26T03:39:21Z",
+                      "report": "The unit fits the code as built, and its part of the design stands with four dated notes: no Ideas Panel is drawn, the Tabs Run record and Blocking and each repository's figure are part of it, the Source Tab is left for later, and how the board follows the runs is settled with the registry and the Workspace source."
+                    },
+                    {
+                      "id": "write",
+                      "state": "done",
+                      "started": "2026-12-26T03:39:21Z",
+                      "finished": "2026-12-26T03:53:29Z",
+                      "report": "The plan is drafted: the parts that draw a repository's runs move into a folder both boards share, the org work board's kind is built on them in eight stages, and two fixture boards with their expected documents hold it."
+                    },
+                    {
+                      "id": "check",
+                      "state": "done",
+                      "started": "2026-12-26T03:53:29Z",
+                      "finished": "2026-12-26T04:08:11Z",
+                      "report": "The plan agrees with the design, the code and the units around it: its wording was put right in fourteen places, and the Card for boards and documents gained its line for a board on which no repository has data.",
+                      "result": "accepted"
+                    },
+                    {
+                      "id": "consequences",
+                      "state": "done",
+                      "started": "2026-12-26T04:08:11Z",
+                      "finished": "2026-12-26T04:18:41Z",
+                      "report": "The record of what the change leaves is written: nothing is published, nine follow-ups are named, the first of them how the board follows the runs between two landings, and twelve known gaps each say what holds them."
+                    },
+                    {
+                      "id": "report",
+                      "state": "done",
+                      "started": "2026-12-26T04:18:41Z",
+                      "finished": "2026-12-26T04:19:47Z",
+                      "report": "The plan stands with eight stages, and what it leaves to later units is written down."
+                    }
+                  ]
+                }
+              }
+            ],
+            "branch": [
+              {
+                "since": "2026-12-26T04:19:47Z",
+                "ended": "2026-12-26T04:21:15Z",
+                "endedBy": "branch-cut",
+                "to": "implementation",
+                "event": {
+                  "name": "plan-accepted",
+                  "at": "2026-12-26T04:19:47Z"
+                },
+                "detail": "The plan stands with eight stages, and what it leaves to later units is written down.",
+                "open": [
+                  {
+                    "text": "How the org work board follows the runs between two landings is open: its kind reads its own board.json alone, and it is settled with unit 14, the registry and the Workspace source (#17).",
+                    "raised": "plan-stage",
+                    "ref": "../architecture.md#86-the-org-work-board-and-organizationpage",
+                    "shownOpen": "2026-12-26T03:53:29Z"
+                  }
+                ],
+                "branch": "feat/issue-9-js-org-work-board"
+              }
+            ],
+            "implementation": [
+              {
+                "since": "2026-12-26T04:21:15Z",
+                "ended": "2026-12-26T05:12:11Z",
+                "endedBy": "qa-pass",
+                "to": "qa",
+                "event": {
+                  "name": "implementation-stage",
+                  "at": "2026-12-26T05:10:31Z",
+                  "note": "S8 reported done; Quality Review next"
+                },
+                "detail": "A clean copy passes every test set and the type check: 893 tests, 892 passing and one skipped, which only Windows runs. Each new case failed on a planted fault, and one fault in each moved display failed the repository work board's own case. The first fixture differs from the one it is copied from only where the plan's mapping says. The kind makes the two fixture boards in 7 and 20 milliseconds and the large boards in under 2 seconds. The repository work board's three expected documents are unchanged by a byte, nothing changed that was to stay, and every link and anchor in the changed documents resolves. The runs of continuous integration on Linux and Windows are still to come.",
+                "open": [
+                  {
+                    "text": "How the org work board follows the runs between two landings is open: its kind reads its own board.json alone, and it is settled with unit 14, the registry and the Workspace source (#17).",
+                    "raised": "plan-stage",
+                    "ref": "../architecture.md#86-the-org-work-board-and-organizationpage",
+                    "shownOpen": "2026-12-26T03:53:29Z"
+                  }
+                ],
+                "stages": [
+                  {
+                    "id": "S1",
+                    "name": "Shared parts",
+                    "state": "done",
+                    "rows": [
+                      "repository-rows"
+                    ],
+                    "brief": "The parts that draw a repository's runs moved out of the repository work board's folder and made to serve several repositories, that board's documents staying the same",
+                    "kind": "work",
+                    "steps": [
+                      {
+                        "id": "moves",
+                        "name": "Moved as they are",
+                        "state": "done",
+                        "finished": "2026-12-26T04:23:42Z"
+                      },
+                      {
+                        "id": "base",
+                        "name": "Readers, weeks and links",
+                        "state": "done",
+                        "finished": "2026-12-26T04:26:48Z"
+                      },
+                      {
+                        "id": "tree",
+                        "name": "The tree, the Tiles and the lines",
+                        "state": "done",
+                        "finished": "2026-12-26T04:30:54Z"
+                      },
+                      {
+                        "id": "flow",
+                        "name": "The figure of issues filed and landed",
+                        "state": "done",
+                        "finished": "2026-12-26T04:32:40Z"
+                      },
+                      {
+                        "id": "clock",
+                        "name": "The clock",
+                        "state": "done",
+                        "finished": "2026-12-26T04:34:21Z"
+                      },
+                      {
+                        "id": "waits",
+                        "name": "What waits on an issue",
+                        "state": "done",
+                        "finished": "2026-12-26T04:35:54Z"
+                      },
+                      {
+                        "id": "inspector",
+                        "name": "The inspector",
+                        "state": "done",
+                        "finished": "2026-12-26T04:37:26Z"
+                      }
+                    ],
+                    "ref": "plan.md#s1--shared-parts",
+                    "started": "2026-12-26T04:21:15Z",
+                    "finished": "2026-12-26T04:37:59Z",
+                    "report": "The displays that the boards of runs share stand in src/boards/runs/: ten modules moved from src/boards/work-board/, and four made from what the repository work board's own modules held (the tree with its Legends, the six Tiles, the systems' colours, the Context's lines). Each display now takes several repositories' models and a place, and the flow, the clock and the Tab Blocking take each board's own words and settings. The modules any board uses gained the readers of a whole document, the ISO week, a file's address on GitHub and the footer's lines. The repository work board is made through these parts, and its three expected documents are the same to the byte. The whole suite and the type check pass: 804 tests, 803 passing and one skipped, which only Windows runs."
+                  },
+                  {
+                    "id": "S2",
+                    "name": "The data read",
+                    "state": "done",
+                    "rows": [
+                      "data-read"
+                    ],
+                    "brief": "An organization's work board data checked into a model, each repository's own data by the repository work board's reader, and what each issue's title opens",
+                    "kind": "work",
+                    "steps": [
+                      {
+                        "id": "read",
+                        "name": "The data read",
+                        "state": "done",
+                        "finished": "2026-12-26T04:40:29Z"
+                      },
+                      {
+                        "id": "places",
+                        "name": "Repositories and places",
+                        "state": "done",
+                        "finished": "2026-12-26T04:41:11Z"
+                      }
+                    ],
+                    "ref": "plan.md#s2--the-data-read",
+                    "started": "2026-12-26T04:37:59Z",
+                    "finished": "2026-12-26T04:41:11Z",
+                    "report": "The data of an org work board is read and checked under either of its schema names: types.js and read.js in src/boards/org-work-board/ hold the model and its reading, each repository's own work-board data read at its place by the reader the repository work board uses, with every problem given in the document's order. places.js holds the repositories' order and names, what opens an issue's board in any repository, and each repository's own place, flow and figure setting, with the dates every figure shares."
+                  },
+                  {
+                    "id": "S3",
+                    "name": "The first Tab",
+                    "state": "done",
+                    "rows": [
+                      "board-made",
+                      "repository-rows"
+                    ],
+                    "brief": "The header and its Tiles, and a Panel for each repository with its runs",
+                    "kind": "work",
+                    "steps": [
+                      {
+                        "id": "header",
+                        "name": "Header and Tiles",
+                        "state": "done",
+                        "finished": "2026-12-26T04:42:50Z"
+                      },
+                      {
+                        "id": "repositories",
+                        "name": "The Panels",
+                        "state": "done",
+                        "finished": "2026-12-26T04:43:32Z"
+                      }
+                    ],
+                    "ref": "plan.md#s3--the-first-tab",
+                    "started": "2026-12-26T04:41:11Z",
+                    "finished": "2026-12-26T04:43:32Z",
+                    "report": "The header and the first Tab of the org work board are made: header.js says what the board is, when it was made, how many of its repositories were read live and which organizations it reads, over the six Tiles counted across every repository. repositories.js draws a Panel for each repository, those of a sub-organization in a Panel of its own, each with its branch and commit, where its data was read from, the boards it opens, its figures, its flow over the dates every figure shares, and its runs as the repository work board draws them."
+                  },
+                  {
+                    "id": "S4",
+                    "name": "The other displays",
+                    "state": "done",
+                    "rows": [
+                      "board-made"
+                    ],
+                    "brief": "Every run on one clock, the runs landed week by week, and the Context",
+                    "kind": "work",
+                    "steps": [
+                      {
+                        "id": "weeks",
+                        "name": "The weeks",
+                        "state": "done",
+                        "finished": "2026-12-26T04:47:23Z"
+                      },
+                      {
+                        "id": "record",
+                        "name": "The Tab Run record",
+                        "state": "done",
+                        "finished": "2026-12-26T04:47:39Z"
+                      },
+                      {
+                        "id": "context",
+                        "name": "The Context",
+                        "state": "done",
+                        "finished": "2026-12-26T04:48:07Z"
+                      }
+                    ],
+                    "ref": "plan.md#s4--the-other-displays",
+                    "started": "2026-12-26T04:43:32Z",
+                    "finished": "2026-12-26T04:48:53Z",
+                    "report": "The other displays of the org work board are made: weeks.js counts what landed in each repository by ISO week, a Cell for each week with its runs to select, says what is left out, and gives the inspector an entry for each such week; record.js puts every run of every repository on one clock, opening on the time most were active, above those weeks; context.js draws the roadmaps, the open issues on no roadmap, the boards and documents, and the repositories not shown, each under its repository's name with its colours explained."
+                  },
+                  {
+                    "id": "S5",
+                    "name": "The kind",
+                    "state": "done",
+                    "rows": [
+                      "kind-registered"
+                    ],
+                    "brief": "The kind of board made from the parts and registered",
+                    "kind": "work",
+                    "steps": [
+                      {
+                        "id": "kind",
+                        "name": "The kind",
+                        "state": "done",
+                        "finished": "2026-12-26T04:49:26Z"
+                      },
+                      {
+                        "id": "registry",
+                        "name": "Registered",
+                        "state": "done",
+                        "finished": "2026-12-26T04:50:07Z"
+                      }
+                    ],
+                    "ref": "plan.md#s5--the-kind",
+                    "started": "2026-12-26T04:48:53Z",
+                    "finished": "2026-12-26T04:50:07Z",
+                    "report": "The org work board is a kind of its own: kind.js reads the data of the schema org-work-board/1 or org-work-board/2 and makes the title, the header, the Tabs Repositories, Run record and Blocking, the inspector with its weeks, the Context and the footer, or gives what is wrong with the data. The registry the package ships holds it after the repository work board, so whoever draws a board by its registry draws this one too."
+                  },
+                  {
+                    "id": "S6",
+                    "name": "The fixture boards",
+                    "state": "done",
+                    "rows": [
+                      "fixture-board",
+                      "tests"
+                    ],
+                    "brief": "Two fixture boards, their index's entries and their expected documents, read through in the preview",
+                    "kind": "work",
+                    "steps": [
+                      {
+                        "id": "boards",
+                        "name": "The data",
+                        "state": "done",
+                        "finished": "2026-12-26T04:50:34Z"
+                      },
+                      {
+                        "id": "expected",
+                        "name": "The expected documents",
+                        "state": "done",
+                        "finished": "2026-12-26T04:50:35Z"
+                      },
+                      {
+                        "id": "reading",
+                        "name": "Read through",
+                        "state": "done",
+                        "finished": "2026-12-26T04:52:21Z"
+                      },
+                      {
+                        "id": "held",
+                        "name": "Held by the tests",
+                        "state": "done",
+                        "finished": "2026-12-26T04:55:06Z"
+                      }
+                    ],
+                    "ref": "plan.md#s6--the-fixture-boards",
+                    "started": "2026-12-26T04:50:07Z",
+                    "finished": "2026-12-26T04:58:19Z",
+                    "report": "Two fixture org work boards stand beside the three repository work boards, with their expected documents: one of a small organization whose data has the form every org work board has today, and one made up to hold what the first never shows, such as a run that spans repositories, landings in the last week of one year and the first of the next, a repository with no data and an organization with no parent. Both documents were read through in a browser beside the HTML board of the same data. The tests hold the kind to both, byte for byte, hold it to draw a repository's tree as the repository's own board does, damage its data at every place, and draw one board through the package's name and its command."
+                  },
+                  {
+                    "id": "S7",
+                    "name": "The documents",
+                    "state": "done",
+                    "rows": [
+                      "documents"
+                    ],
+                    "brief": "What the change adds, said where a reader looks for it",
+                    "kind": "work",
+                    "steps": [
+                      {
+                        "id": "readme",
+                        "name": "The README",
+                        "state": "done",
+                        "finished": "2026-12-26T04:57:54Z"
+                      },
+                      {
+                        "id": "changelog",
+                        "name": "The CHANGELOG",
+                        "state": "done",
+                        "finished": "2026-12-26T04:58:13Z"
+                      },
+                      {
+                        "id": "contributing",
+                        "name": "CONTRIBUTING.md",
+                        "state": "done",
+                        "finished": "2026-12-26T04:58:13Z"
+                      },
+                      {
+                        "id": "contract",
+                        "name": "The contract's README",
+                        "state": "done",
+                        "finished": "2026-12-26T04:58:13Z"
+                      },
+                      {
+                        "id": "notes",
+                        "name": "Notes in the earlier documents",
+                        "state": "done",
+                        "finished": "2026-12-26T04:58:13Z"
+                      }
+                    ],
+                    "ref": "plan.md#s7--the-documents",
+                    "started": "2026-12-26T04:58:19Z",
+                    "finished": "2026-12-26T04:59:13Z",
+                    "report": "The README says that the package ships two kinds of board and describes the org work board with an example that runs as written; the changelog names the new kind, its two fixture boards and the two new forms of selection key; the contributing guide says where the code shared by the boards of runs stands; and the contract's page lists the two new forms of key. The records of three earlier units carry dated notes of what this change settles. Every test set and the type check pass, and the five expected documents are unchanged."
+                  },
+                  {
+                    "id": "S8",
+                    "name": "The checks",
+                    "state": "done",
+                    "rows": [],
+                    "brief": "The whole change shown to hold",
+                    "kind": "check",
+                    "steps": [
+                      {
+                        "id": "clean",
+                        "name": "A clean copy",
+                        "state": "done",
+                        "finished": "2026-12-26T05:00:00Z"
+                      },
+                      {
+                        "id": "planted",
+                        "name": "Each case seen failing once",
+                        "state": "done",
+                        "finished": "2026-12-26T05:07:06Z"
+                      },
+                      {
+                        "id": "copy",
+                        "name": "The copy compared",
+                        "state": "done",
+                        "finished": "2026-12-26T05:07:07Z"
+                      },
+                      {
+                        "id": "measures",
+                        "name": "Sizes and times",
+                        "state": "done",
+                        "finished": "2026-12-26T05:08:52Z"
+                      },
+                      {
+                        "id": "diff",
+                        "name": "What must not change",
+                        "state": "done",
+                        "finished": "2026-12-26T05:08:52Z"
+                      },
+                      {
+                        "id": "links",
+                        "name": "Scans and links",
+                        "state": "done",
+                        "finished": "2026-12-26T05:10:31Z"
+                      }
+                    ],
+                    "ref": "plan.md#s8--the-checks",
+                    "started": "2026-12-26T04:59:13Z",
+                    "finished": "2026-12-26T05:10:31Z",
+                    "report": "A clean copy passes every test set and the type check: 893 tests, 892 passing and one skipped, which only Windows runs. Each new case failed on a planted fault, and one fault in each moved display failed the repository work board's own case. The first fixture differs from the one it is copied from only where the plan's mapping says. The kind makes the two fixture boards in 7 and 20 milliseconds and the large boards in under 2 seconds. The repository work board's three expected documents are unchanged by a byte, nothing changed that was to stay, and every link and anchor in the changed documents resolves. The runs of continuous integration on Linux and Windows are still to come.",
+                    "result": "passed"
+                  }
+                ]
+              }
+            ],
+            "qa": [
+              {
+                "since": "2026-12-26T05:12:11Z",
+                "ended": "2026-12-26T05:24:59Z",
+                "endedBy": "qa-pass",
+                "to": "remediation",
+                "event": {
+                  "name": "qa-pass",
+                  "at": "2026-12-26T05:12:11Z",
+                  "note": "Quality Review 1: running"
+                },
+                "detail": "Quality Review 1 running.",
+                "open": [
+                  {
+                    "text": "How the org work board follows the runs between two landings is open: its kind reads its own board.json alone, and it is settled with unit 14, the registry and the Workspace source (#17).",
+                    "raised": "plan-stage",
+                    "ref": "../architecture.md#86-the-org-work-board-and-organizationpage",
+                    "shownOpen": "2026-12-26T03:53:29Z"
+                  }
+                ],
+                "qa": [
+                  {
+                    "pass": 1,
+                    "verdict": "changes-requested",
+                    "date": "2026-12-26",
+                    "at": "2026-12-26T05:24:59Z",
+                    "findings": {
+                      "test": 8,
+                      "code": 0
+                    },
+                    "severity": {
+                      "minor": 8,
+                      "other": 0
+                    },
+                    "route": "on-the-spot",
+                    "note": "Of 893 tests 892 pass, and one is skipped, which only Windows runs. Changes requested, with eight minor findings, all in the tests and none in the code: six fallbacks are reached by no component case, one of them covered before the shared parts moved, and two cases stand at the path of a module they no longer test. They are put right on the spot, with no further review."
+                  }
+                ]
+              }
+            ],
+            "remediation": [
+              {
+                "since": "2026-12-26T05:24:59Z",
+                "ended": "2026-12-26T05:31:01Z",
+                "endedBy": "document",
+                "to": "document",
+                "event": {
+                  "name": "implementation-stage",
+                  "at": "2026-12-26T05:29:21Z",
+                  "note": "1 of 1 stage done"
+                },
+                "detail": "Six fallbacks now have a case or an assertion, each seen failing on a planted fault, and two cases moved to the test files of the modules they hold. No source file changed. The whole package passes: 896 tests, 895 passing and one skipped, which only Windows runs, and the type check is clean.",
+                "open": [
+                  {
+                    "text": "How the org work board follows the runs between two landings is open: its kind reads its own board.json alone, and it is settled with unit 14, the registry and the Workspace source (#17).",
+                    "raised": "plan-stage",
+                    "ref": "../architecture.md#86-the-org-work-board-and-organizationpage",
+                    "shownOpen": "2026-12-26T03:53:29Z"
+                  }
+                ],
+                "remediation": {
+                  "pass": 1,
+                  "route": "on-the-spot",
+                  "steps": [
+                    {
+                      "id": "fixes",
+                      "name": "Fixes for Quality Review 1's findings",
+                      "state": "done",
+                      "started": "2026-12-26T05:24:59Z",
+                      "finished": "2026-12-26T05:29:21Z",
+                      "report": "Six fallbacks now have a case or an assertion, each seen failing on a planted fault, and two cases moved to the test files of the modules they hold. No source file changed. The whole package passes: 896 tests, 895 passing and one skipped, which only Windows runs, and the type check is clean."
+                    }
+                  ]
+                },
+                "qa": [
+                  {
+                    "pass": 1,
+                    "verdict": "changes-requested",
+                    "date": "2026-12-26",
+                    "at": "2026-12-26T05:24:59Z",
+                    "findings": {
+                      "test": 8,
+                      "code": 0
+                    },
+                    "severity": {
+                      "minor": 8,
+                      "other": 0
+                    },
+                    "route": "on-the-spot",
+                    "note": "Of 893 tests 892 pass, and one is skipped, which only Windows runs. Changes requested, with eight minor findings, all in the tests and none in the code: six fallbacks are reached by no component case, one of them covered before the shared parts moved, and two cases stand at the path of a module they no longer test. They are put right on the spot, with no further review."
+                  }
+                ]
+              }
+            ]
+          },
+          "rowNames": {
+            "data-read": "The org work board's `board.json` read and checked",
+            "board-made": "The board made as elements",
+            "repository-rows": "Each repository's Rows through the work board's parts",
+            "kind-registered": "The second kind in the registry",
+            "fixture-board": "The org work board's fixture board and its expected document",
+            "tests": "The tests of the kind",
+            "documents": "The README and the CHANGELOG"
+          },
+          "recon": {
+            "research": {
+              "reconstructed": true,
+              "ended": "2026-12-26",
+              "trail": [
+                {
+                  "date": "2026-12-26",
+                  "label": "Nothing to research; the plan next"
+                }
+              ],
+              "milestones": [
+                {
+                  "date": "2026-12-26",
+                  "label": "Gap from the design",
+                  "ref": "../architecture.md#21-the-dashboards-today",
+                  "note": "unit 6's gaps, from the design's current state, its account of the skill and its decomposition, and what the landings of #5, #6 and #8 leave this unit"
+                }
+              ]
+            }
+          }
+        },
+        "tests": {
+          "base": "main",
+          "updated": "2026-12-26T05:29:21Z",
+          "added": [
+            {
+              "class": "component/boards/runs/context.test.js",
+              "module": "dashboards-js",
+              "testSet": "component",
+              "path": "dashboards-js/test/component/boards/runs/context.test.js",
+              "tests": 6,
+              "rows": [
+                "repository-rows"
+              ],
+              "stage": "S1",
+              "result": {
+                "state": "passed",
+                "passed": 6,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-26T05:24:59Z"
+              }
+            },
+            {
+              "class": "systems.test.js",
+              "module": "dashboards-js",
+              "testSet": "component",
+              "path": "dashboards-js/test/component/boards/runs/systems.test.js",
+              "tests": 4,
+              "rows": [
+                "repository-rows"
+              ],
+              "stage": "S1",
+              "result": {
+                "state": "passed",
+                "passed": 4,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-26T05:24:59Z"
+              }
+            },
+            {
+              "class": "tiles.test.js",
+              "module": "dashboards-js",
+              "testSet": "component",
+              "path": "dashboards-js/test/component/boards/runs/tiles.test.js",
+              "tests": 7,
+              "rows": [
+                "repository-rows"
+              ],
+              "stage": "S1",
+              "result": {
+                "state": "passed",
+                "passed": 7,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-26T05:24:59Z"
+              }
+            },
+            {
+              "class": "tree.test.js",
+              "module": "dashboards-js",
+              "testSet": "component",
+              "path": "dashboards-js/test/component/boards/runs/tree.test.js",
+              "tests": 8,
+              "rows": [
+                "repository-rows"
+              ],
+              "stage": "S1",
+              "result": {
+                "state": "passed",
+                "passed": 8,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-26T05:24:59Z"
+              }
+            },
+            {
+              "class": "component/boards/org-work-board/places.test.js",
+              "module": "dashboards-js",
+              "testSet": "component",
+              "path": "dashboards-js/test/component/boards/org-work-board/places.test.js",
+              "tests": 10,
+              "rows": [
+                "data-read",
+                "board-made",
+                "repository-rows"
+              ],
+              "stage": "S4",
+              "result": {
+                "state": "passed",
+                "passed": 10,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-26T05:24:59Z"
+              }
+            },
+            {
+              "class": "component/boards/org-work-board/read.test.js",
+              "module": "dashboards-js",
+              "testSet": "component",
+              "path": "dashboards-js/test/component/boards/org-work-board/read.test.js",
+              "tests": 16,
+              "rows": [
+                "data-read",
+                "board-made"
+              ],
+              "stage": "S4",
+              "result": {
+                "state": "passed",
+                "passed": 16,
+                "failed": 0,
+                "skipped": 0,
+                "at": "2026-12-26T05:29:21Z"
+              }
+            },
+            {
+              "class": "component/boards/org-work-board/header.test.js",
+              "module": "dashboards-js",
+              "testSet": "component",
+              "path": "dashboards-js/test/component/boards/org-work-board/header.test.js",
+              "tests": 6,
+              "rows": [
+                "board-made",
+                "repository-rows"
+              ],
+              "stage": "S4",
+              "result": {
+                "state": "passed",
+                "passed": 6,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-26T05:24:59Z"
+              }
+            },
+            {
+              "class": "repositories.test.js",
+              "module": "dashboards-js",
+              "testSet": "component",
+              "path": "dashboards-js/test/component/boards/org-work-board/repositories.test.js",
+              "tests": 12,
+              "rows": [
+                "board-made",
+                "repository-rows"
+              ],
+              "stage": "S4",
+              "result": {
+                "state": "passed",
+                "passed": 12,
+                "failed": 0,
+                "skipped": 0,
+                "at": "2026-12-26T05:29:21Z"
+              }
+            },
+            {
+              "class": "component/boards/org-work-board/context.test.js",
+              "module": "dashboards-js",
+              "testSet": "component",
+              "path": "dashboards-js/test/component/boards/org-work-board/context.test.js",
+              "tests": 6,
+              "rows": [
+                "board-made"
+              ],
+              "stage": "S4",
+              "result": {
+                "state": "passed",
+                "passed": 6,
+                "failed": 0,
+                "skipped": 0,
+                "at": "2026-12-26T05:29:21Z"
+              }
+            },
+            {
+              "class": "component/boards/org-work-board/record.test.js",
+              "module": "dashboards-js",
+              "testSet": "component",
+              "path": "dashboards-js/test/component/boards/org-work-board/record.test.js",
+              "tests": 3,
+              "rows": [
+                "board-made"
+              ],
+              "stage": "S4",
+              "result": {
+                "state": "passed",
+                "passed": 3,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-26T05:24:59Z"
+              }
+            },
+            {
+              "class": "weeks.test.js",
+              "module": "dashboards-js",
+              "testSet": "component",
+              "path": "dashboards-js/test/component/boards/org-work-board/weeks.test.js",
+              "tests": 13,
+              "rows": [
+                "board-made"
+              ],
+              "stage": "S4",
+              "result": {
+                "state": "passed",
+                "passed": 13,
+                "failed": 0,
+                "skipped": 0,
+                "at": "2026-12-26T05:29:21Z"
+              }
+            },
+            {
+              "class": "component/boards/org-work-board/kind.test.js",
+              "module": "dashboards-js",
+              "testSet": "component",
+              "path": "dashboards-js/test/component/boards/org-work-board/kind.test.js",
+              "tests": 9,
+              "rows": [
+                "kind-registered"
+              ],
+              "stage": "S5",
+              "result": {
+                "state": "passed",
+                "passed": 9,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-26T05:24:59Z"
+              }
+            },
+            {
+              "class": "deterministic/boards/org-work-board/kind.test.js",
+              "module": "dashboards-js",
+              "testSet": "deterministic",
+              "path": "dashboards-js/test/deterministic/boards/org-work-board/kind.test.js",
+              "tests": 5,
+              "rows": [
+                "fixture-board",
+                "tests"
+              ],
+              "stage": "S6",
+              "result": {
+                "state": "passed",
+                "passed": 5,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-26T05:24:59Z"
+              }
+            },
+            {
+              "class": "e2e/boards/org-work-board/kind.test.js",
+              "module": "dashboards-js",
+              "testSet": "e2e",
+              "path": "dashboards-js/test/e2e/boards/org-work-board/kind.test.js",
+              "tests": 1,
+              "rows": [
+                "fixture-board",
+                "tests"
+              ],
+              "stage": "S6",
+              "result": {
+                "state": "passed",
+                "passed": 1,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-26T05:24:59Z"
+              }
+            },
+            {
+              "class": "gating/boards/org-work-board/kind.test.js",
+              "module": "dashboards-js",
+              "testSet": "gating",
+              "path": "dashboards-js/test/gating/boards/org-work-board/kind.test.js",
+              "tests": 6,
+              "rows": [
+                "fixture-board",
+                "tests"
+              ],
+              "stage": "S6",
+              "result": {
+                "state": "passed",
+                "passed": 6,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-26T05:24:59Z"
+              }
+            },
+            {
+              "class": "nonfunctional/boards/org-work-board/kind.test.js",
+              "module": "dashboards-js",
+              "testSet": "nonfunctional",
+              "path": "dashboards-js/test/nonfunctional/boards/org-work-board/kind.test.js",
+              "tests": 4,
+              "rows": [
+                "fixture-board",
+                "tests"
+              ],
+              "stage": "S6",
+              "result": {
+                "state": "passed",
+                "passed": 4,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-26T05:24:59Z"
+              }
+            }
+          ],
+          "amended": [
+            {
+              "class": "component/boards/calendar.test.js",
+              "module": "dashboards-js",
+              "testSet": "component",
+              "path": "dashboards-js/test/component/boards/calendar.test.js",
+              "tests": 14,
+              "rows": [
+                "repository-rows"
+              ],
+              "stage": "S1",
+              "result": {
+                "state": "passed",
+                "passed": 14,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-26T05:24:59Z"
+              }
+            },
+            {
+              "class": "component/boards/links.test.js",
+              "module": "dashboards-js",
+              "testSet": "component",
+              "path": "dashboards-js/test/component/boards/links.test.js",
+              "tests": 15,
+              "rows": [
+                "repository-rows"
+              ],
+              "stage": "S1",
+              "result": {
+                "state": "passed",
+                "passed": 15,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-26T05:24:59Z"
+              }
+            },
+            {
+              "class": "component/boards/parts.test.js",
+              "module": "dashboards-js",
+              "testSet": "component",
+              "path": "dashboards-js/test/component/boards/parts.test.js",
+              "tests": 9,
+              "rows": [
+                "repository-rows"
+              ],
+              "stage": "S1",
+              "result": {
+                "state": "passed",
+                "passed": 9,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-26T05:24:59Z"
+              }
+            },
+            {
+              "class": "component/boards/reading.test.js",
+              "module": "dashboards-js",
+              "testSet": "component",
+              "path": "dashboards-js/test/component/boards/reading.test.js",
+              "tests": 21,
+              "rows": [
+                "repository-rows"
+              ],
+              "stage": "S1",
+              "result": {
+                "state": "passed",
+                "passed": 21,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-26T05:24:59Z"
+              }
+            },
+            {
+              "class": "clock.test.js",
+              "module": "dashboards-js",
+              "testSet": "component",
+              "path": "dashboards-js/test/component/boards/runs/clock.test.js",
+              "tests": 12,
+              "rows": [
+                "repository-rows"
+              ],
+              "stage": "S1",
+              "result": {
+                "state": "passed",
+                "passed": 12,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-26T05:24:59Z"
+              }
+            },
+            {
+              "class": "flow.test.js",
+              "module": "dashboards-js",
+              "testSet": "component",
+              "path": "dashboards-js/test/component/boards/runs/flow.test.js",
+              "tests": 14,
+              "rows": [
+                "repository-rows"
+              ],
+              "stage": "S1",
+              "result": {
+                "state": "passed",
+                "passed": 14,
+                "failed": 0,
+                "skipped": 0,
+                "at": "2026-12-26T05:29:21Z"
+              }
+            },
+            {
+              "class": "forest.test.js",
+              "module": "dashboards-js",
+              "testSet": "component",
+              "path": "dashboards-js/test/component/boards/runs/forest.test.js",
+              "tests": 14,
+              "rows": [
+                "repository-rows"
+              ],
+              "stage": "S1",
+              "result": {
+                "state": "passed",
+                "passed": 14,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-26T05:24:59Z"
+              }
+            },
+            {
+              "class": "inspector.test.js",
+              "module": "dashboards-js",
+              "testSet": "component",
+              "path": "dashboards-js/test/component/boards/runs/inspector.test.js",
+              "tests": 24,
+              "rows": [
+                "repository-rows"
+              ],
+              "stage": "S1",
+              "result": {
+                "state": "passed",
+                "passed": 24,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-26T05:24:59Z"
+              }
+            },
+            {
+              "class": "read.test.js",
+              "module": "dashboards-js",
+              "testSet": "component",
+              "path": "dashboards-js/test/component/boards/runs/read.test.js",
+              "tests": 16,
+              "rows": [
+                "repository-rows"
+              ],
+              "stage": "S1",
+              "result": {
+                "state": "passed",
+                "passed": 16,
+                "failed": 0,
+                "skipped": 0,
+                "at": "2026-12-26T05:29:21Z"
+              }
+            },
+            {
+              "class": "row.test.js",
+              "module": "dashboards-js",
+              "testSet": "component",
+              "path": "dashboards-js/test/component/boards/runs/row.test.js",
+              "tests": 13,
+              "rows": [
+                "repository-rows"
+              ],
+              "stage": "S1",
+              "result": {
+                "state": "passed",
+                "passed": 13,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-26T05:24:59Z"
+              }
+            },
+            {
+              "class": "component/boards/runs/run.test.js",
+              "module": "dashboards-js",
+              "testSet": "component",
+              "path": "dashboards-js/test/component/boards/runs/run.test.js",
+              "tests": 6,
+              "rows": [
+                "repository-rows"
+              ],
+              "stage": "S1",
+              "result": {
+                "state": "passed",
+                "passed": 6,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-26T05:24:59Z"
+              }
+            },
+            {
+              "class": "states.test.js",
+              "module": "dashboards-js",
+              "testSet": "component",
+              "path": "dashboards-js/test/component/boards/runs/states.test.js",
+              "tests": 11,
+              "rows": [
+                "repository-rows"
+              ],
+              "stage": "S1",
+              "result": {
+                "state": "passed",
+                "passed": 11,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-26T05:24:59Z"
+              }
+            },
+            {
+              "class": "waits.test.js",
+              "module": "dashboards-js",
+              "testSet": "component",
+              "path": "dashboards-js/test/component/boards/runs/waits.test.js",
+              "tests": 14,
+              "rows": [
+                "repository-rows"
+              ],
+              "stage": "S1",
+              "result": {
+                "state": "passed",
+                "passed": 14,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-26T05:24:59Z"
+              }
+            },
+            {
+              "class": "component/boards/work-board/context.test.js",
+              "module": "dashboards-js",
+              "testSet": "component",
+              "path": "dashboards-js/test/component/boards/work-board/context.test.js",
+              "tests": 3,
+              "rows": [
+                "repository-rows",
+                "board-made"
+              ],
+              "stage": "S4",
+              "result": {
+                "state": "passed",
+                "passed": 3,
+                "failed": 0,
+                "skipped": 0,
+                "at": "2026-12-26T05:29:21Z"
+              }
+            },
+            {
+              "class": "header.test.js",
+              "module": "dashboards-js",
+              "testSet": "component",
+              "path": "dashboards-js/test/component/boards/work-board/header.test.js",
+              "tests": 2,
+              "rows": [
+                "repository-rows",
+                "board-made"
+              ],
+              "stage": "S4",
+              "result": {
+                "state": "passed",
+                "passed": 2,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-26T05:24:59Z"
+              }
+            },
+            {
+              "class": "component/boards/work-board/kind.test.js",
+              "module": "dashboards-js",
+              "testSet": "component",
+              "path": "dashboards-js/test/component/boards/work-board/kind.test.js",
+              "tests": 11,
+              "rows": [
+                "repository-rows"
+              ],
+              "stage": "S1",
+              "result": {
+                "state": "passed",
+                "passed": 11,
+                "failed": 0,
+                "skipped": 0,
+                "at": "2026-12-26T05:29:21Z"
+              }
+            },
+            {
+              "class": "record.test.js",
+              "module": "dashboards-js",
+              "testSet": "component",
+              "path": "dashboards-js/test/component/boards/work-board/record.test.js",
+              "tests": 8,
+              "rows": [
+                "repository-rows"
+              ],
+              "stage": "S1",
+              "result": {
+                "state": "passed",
+                "passed": 8,
+                "failed": 0,
+                "skipped": 0,
+                "at": "2026-12-26T05:29:21Z"
+              }
+            },
+            {
+              "class": "runs.test.js",
+              "module": "dashboards-js",
+              "testSet": "component",
+              "path": "dashboards-js/test/component/boards/work-board/runs.test.js",
+              "tests": 4,
+              "rows": [
+                "repository-rows",
+                "board-made"
+              ],
+              "stage": "S4",
+              "result": {
+                "state": "passed",
+                "passed": 4,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-26T05:24:59Z"
+              }
+            },
+            {
+              "class": "deterministic/boards/calendar.test.js",
+              "module": "dashboards-js",
+              "testSet": "deterministic",
+              "path": "dashboards-js/test/deterministic/boards/calendar.test.js",
+              "tests": 2,
+              "rows": [
+                "repository-rows"
+              ],
+              "stage": "S1",
+              "result": {
+                "state": "passed",
+                "passed": 2,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-26T05:24:59Z"
+              }
+            },
+            {
+              "class": "deterministic/boards/links.test.js",
+              "module": "dashboards-js",
+              "testSet": "deterministic",
+              "path": "dashboards-js/test/deterministic/boards/links.test.js",
+              "tests": 1,
+              "rows": [
+                "repository-rows"
+              ],
+              "stage": "S1",
+              "result": {
+                "state": "passed",
+                "passed": 1,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-26T05:24:59Z"
+              }
+            },
+            {
+              "class": "deterministic/boards/parts.test.js",
+              "module": "dashboards-js",
+              "testSet": "deterministic",
+              "path": "dashboards-js/test/deterministic/boards/parts.test.js",
+              "tests": 1,
+              "rows": [
+                "repository-rows"
+              ],
+              "stage": "S1",
+              "result": {
+                "state": "passed",
+                "passed": 1,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-26T05:24:59Z"
+              }
+            },
+            {
+              "class": "deterministic/boards/reading.test.js",
+              "module": "dashboards-js",
+              "testSet": "deterministic",
+              "path": "dashboards-js/test/deterministic/boards/reading.test.js",
+              "tests": 7,
+              "rows": [
+                "repository-rows"
+              ],
+              "stage": "S1",
+              "result": {
+                "state": "passed",
+                "passed": 7,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-26T05:24:59Z"
+              }
+            },
+            {
+              "class": "gating/boards/work-board/kind.test.js",
+              "module": "dashboards-js",
+              "testSet": "gating",
+              "path": "dashboards-js/test/gating/boards/work-board/kind.test.js",
+              "tests": 6,
+              "rows": [
+                "repository-rows"
+              ],
+              "stage": "S1",
+              "result": {
+                "state": "passed",
+                "passed": 6,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-26T05:24:59Z"
+              }
+            },
+            {
+              "class": "component/kinds/shipped.test.js",
+              "module": "dashboards-js",
+              "testSet": "component",
+              "path": "dashboards-js/test/component/kinds/shipped.test.js",
+              "tests": 1,
+              "rows": [
+                "kind-registered"
+              ],
+              "stage": "S5",
+              "result": {
+                "state": "passed",
+                "passed": 1,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-26T05:24:59Z"
+              }
+            },
+            {
+              "class": "deterministic/boards/work-board/kind.test.js",
+              "module": "dashboards-js",
+              "testSet": "deterministic",
+              "path": "dashboards-js/test/deterministic/boards/work-board/kind.test.js",
+              "tests": 7,
+              "rows": [
+                "fixture-board",
+                "tests"
+              ],
+              "stage": "S6",
+              "result": {
+                "state": "passed",
+                "passed": 7,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-26T05:24:59Z"
+              }
+            },
+            {
+              "class": "nonfunctional/boards/work-board/kind.test.js",
+              "module": "dashboards-js",
+              "testSet": "nonfunctional",
+              "path": "dashboards-js/test/nonfunctional/boards/work-board/kind.test.js",
+              "tests": 6,
+              "rows": [
+                "fixture-board",
+                "tests"
+              ],
+              "stage": "S6",
+              "result": {
+                "state": "passed",
+                "passed": 6,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-26T05:24:59Z"
+              }
+            }
+          ],
+          "relevant": [],
+          "rowNames": {
+            "data-read": "The org work board's `board.json` read and checked",
+            "board-made": "The board made as elements",
+            "repository-rows": "Each repository's Rows through the work board's parts",
+            "kind-registered": "The second kind in the registry",
+            "fixture-board": "The org work board's fixture board and its expected document",
+            "tests": "The tests of the kind"
+          }
+        },
+        "run": {
+          "visits": [
+            {
+              "step": "interview",
+              "label": "Interview · visit 1",
+              "family": "planning",
+              "shade": 33,
+              "from": "2026-12-26T01:24:52Z",
+              "to": "2026-12-26T02:00:41Z",
+              "ms": 2149000
+            },
+            {
+              "step": "interview",
+              "label": "Interview · visit 2",
+              "family": "planning",
+              "shade": 33,
+              "from": "2026-12-26T02:02:54Z",
+              "to": "2026-12-26T02:06:33Z",
+              "ms": 219000
+            },
+            {
+              "step": "research",
+              "label": "Research",
+              "family": "planning",
+              "shade": 67,
+              "from": "2026-12-26T02:06:33Z",
+              "to": "2026-12-26T02:06:33Z",
+              "ms": 0
+            },
+            {
+              "step": "plan",
+              "label": "Plan",
+              "family": "planning",
+              "shade": 100,
+              "from": "2026-12-26T02:06:33Z",
+              "to": "2026-12-26T04:19:47Z",
+              "ms": 7994000
+            },
+            {
+              "step": "branch",
+              "label": "Branch",
+              "family": "build",
+              "shade": 0,
+              "from": "2026-12-26T04:19:47Z",
+              "to": "2026-12-26T04:21:15Z",
+              "ms": 88000
+            },
+            {
+              "step": "implementation",
+              "label": "Implementation",
+              "family": "build",
+              "shade": 100,
+              "from": "2026-12-26T04:21:15Z",
+              "to": "2026-12-26T05:12:11Z",
+              "ms": 3056000
+            },
+            {
+              "step": "qa",
+              "label": "Quality Review 1",
+              "family": "checking",
+              "shade": 0,
+              "from": "2026-12-26T05:12:11Z",
+              "to": "2026-12-26T05:24:59Z",
+              "ms": 768000
+            },
+            {
+              "step": "remediation",
+              "label": "Correction",
+              "family": "checking",
+              "shade": 100,
+              "from": "2026-12-26T05:24:59Z",
+              "to": "2026-12-26T05:31:01Z",
+              "ms": 362000
+            }
+          ],
+          "activeMs": 14636000,
+          "untimed": 1,
+          "rows": 9,
+          "asBuilt": {
+            "as-planned": 6,
+            "amended": 1,
+            "pending": 2
+          },
+          "qa": [
+            {
+              "pass": 1,
+              "verdict": "changes-requested",
+              "at": "2026-12-26T05:24:59Z",
+              "findings": {
+                "test": 8,
+                "code": 0
+              },
+              "route": "on-the-spot"
+            }
+          ],
+          "sized": "2026-12-26T01:24:52Z",
+          "merged": null
         }
       },
       "gap": {
@@ -5899,13 +6629,13 @@ window.dashboardLive&&window.dashboardLive("plan",
         "kind": "build",
         "statements": [
           {
-            "text": "Define `org-work-board/2`, reading `/1` alike: the organization and repository Panels, each repository's Rows through unit 5's parts, and the Ideas Panel.",
+            "text": "Define `org-work-board/2`, reading `/1` alike: the organization and repository Panels, each repository's Rows through unit 5's parts, each repository's figure of issues filed and landed, and the Tabs `Run record` and `Blocking`. No Ideas Panel is drawn.",
             "ref": "architecture.md#11-decomposition",
             "excerpt": {
               "ref": "architecture.md#11-decomposition",
               "heading": "11. Decomposition",
               "paragraph": "Each unit is a sub-issue of one of the three tracking issues of section 8.8 (units 1 to 10, units 11 to 29 and units 30 to 32), lands on its own, and leaves the repository building with its tests passing. Each adds its part to the README and its entry to the CHANGELOG (R-135). Where the last column names something outside this repository, the unit starts only once that has landed there and, for the build framework, been released.",
-              "hash": "5c694483019f"
+              "hash": "05bb964dcfbe"
             }
           },
           {
@@ -5915,14 +6645,14 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#11-decomposition",
               "heading": "11. Decomposition",
               "paragraph": "Each unit is a sub-issue of one of the three tracking issues of section 8.8 (units 1 to 10, units 11 to 29 and units 30 to 32), lands on its own, and leaves the repository building with its tests passing. Each adds its part to the README and its entry to the CHANGELOG (R-135). Where the last column names something outside this repository, the unit starts only once that has landed there and, for the build framework, been released.",
-              "hash": "5c694483019f"
+              "hash": "05bb964dcfbe"
             }
           }
         ]
       },
       "asBuilt": {
         "state": "pending",
-        "summary": "Filed as #9; its run has not started."
+        "summary": "#9's run has started; it is not merged yet."
       }
     },
     {
@@ -5976,7 +6706,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#11-decomposition",
               "heading": "11. Decomposition",
               "paragraph": "Each unit is a sub-issue of one of the three tracking issues of section 8.8 (units 1 to 10, units 11 to 29 and units 30 to 32), lands on its own, and leaves the repository building with its tests passing. Each adds its part to the README and its entry to the CHANGELOG (R-135). Where the last column names something outside this repository, the unit starts only once that has landed there and, for the build framework, been released.",
-              "hash": "5c694483019f"
+              "hash": "05bb964dcfbe"
             }
           },
           {
@@ -5986,7 +6716,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#11-decomposition",
               "heading": "11. Decomposition",
               "paragraph": "Each unit is a sub-issue of one of the three tracking issues of section 8.8 (units 1 to 10, units 11 to 29 and units 30 to 32), lands on its own, and leaves the repository building with its tests passing. Each adds its part to the README and its entry to the CHANGELOG (R-135). Where the last column names something outside this repository, the unit starts only once that has landed there and, for the build framework, been released.",
-              "hash": "5c694483019f"
+              "hash": "05bb964dcfbe"
             }
           },
           {
@@ -5996,7 +6726,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#11-decomposition",
               "heading": "11. Decomposition",
               "paragraph": "Each unit is a sub-issue of one of the three tracking issues of section 8.8 (units 1 to 10, units 11 to 29 and units 30 to 32), lands on its own, and leaves the repository building with its tests passing. Each adds its part to the README and its entry to the CHANGELOG (R-135). Where the last column names something outside this repository, the unit starts only once that has landed there and, for the build framework, been released.",
-              "hash": "5c694483019f"
+              "hash": "05bb964dcfbe"
             }
           }
         ]
@@ -6056,7 +6786,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#11-decomposition",
               "heading": "11. Decomposition",
               "paragraph": "Each unit is a sub-issue of one of the three tracking issues of section 8.8 (units 1 to 10, units 11 to 29 and units 30 to 32), lands on its own, and leaves the repository building with its tests passing. Each adds its part to the README and its entry to the CHANGELOG (R-135). Where the last column names something outside this repository, the unit starts only once that has landed there and, for the build framework, been released.",
-              "hash": "5c694483019f"
+              "hash": "05bb964dcfbe"
             }
           },
           {
@@ -6066,7 +6796,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#11-decomposition",
               "heading": "11. Decomposition",
               "paragraph": "Each unit is a sub-issue of one of the three tracking issues of section 8.8 (units 1 to 10, units 11 to 29 and units 30 to 32), lands on its own, and leaves the repository building with its tests passing. Each adds its part to the README and its entry to the CHANGELOG (R-135). Where the last column names something outside this repository, the unit starts only once that has landed there and, for the build framework, been released.",
-              "hash": "5c694483019f"
+              "hash": "05bb964dcfbe"
             }
           },
           {
@@ -6076,7 +6806,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#11-decomposition",
               "heading": "11. Decomposition",
               "paragraph": "Each unit is a sub-issue of one of the three tracking issues of section 8.8 (units 1 to 10, units 11 to 29 and units 30 to 32), lands on its own, and leaves the repository building with its tests passing. Each adds its part to the README and its entry to the CHANGELOG (R-135). Where the last column names something outside this repository, the unit starts only once that has landed there and, for the build framework, been released.",
-              "hash": "5c694483019f"
+              "hash": "05bb964dcfbe"
             }
           },
           {
@@ -6086,7 +6816,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#11-decomposition",
               "heading": "11. Decomposition",
               "paragraph": "Each unit is a sub-issue of one of the three tracking issues of section 8.8 (units 1 to 10, units 11 to 29 and units 30 to 32), lands on its own, and leaves the repository building with its tests passing. Each adds its part to the README and its entry to the CHANGELOG (R-135). Where the last column names something outside this repository, the unit starts only once that has landed there and, for the build framework, been released.",
-              "hash": "5c694483019f"
+              "hash": "05bb964dcfbe"
             }
           }
         ]
@@ -6272,7 +7002,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#11-decomposition",
               "heading": "11. Decomposition",
               "paragraph": "Each unit is a sub-issue of one of the three tracking issues of section 8.8 (units 1 to 10, units 11 to 29 and units 30 to 32), lands on its own, and leaves the repository building with its tests passing. Each adds its part to the README and its entry to the CHANGELOG (R-135). Where the last column names something outside this repository, the unit starts only once that has landed there and, for the build framework, been released.",
-              "hash": "5c694483019f"
+              "hash": "05bb964dcfbe"
             }
           },
           {
@@ -6456,15 +7186,46 @@ window.dashboardLive&&window.dashboardLive("plan",
         ]
       },
       {
-        "unit": "js-work-board",
+        "unit": "js-org-work-board",
         "basis": "plan",
-        "summary": "The first kind of board: a repository work board's data read, checked and turned into its elements, registered in `boardKinds`, with three fixture boards and their expected documents in the contract. The later kinds take its shared parts, and #18's Kotlin code is held to the same three documents. Nothing is published and no version moves.",
+        "summary": "The second kind of board: an org work board's data read, checked and turned into its elements, registered in `boardKinds` after the repository work board, with two fixture boards and their expected documents in the contract. What both kinds draw of a repository's runs moves to a folder they share, the first kind's documents keeping every byte. #19's Kotlin code is held to the two new documents, and how the board follows the runs between landings is settled with #17. Nothing is published and no version moves.",
+        "release": {
+          "bump": "none",
+          "nothingPublished": true
+        },
+        "source": "9-js-org-work-board/consequences.md",
+        "link": "9-js-org-work-board/consequences.md#1-published-artifacts"
+      },
+      {
+        "unit": "js-work-board",
+        "basis": "as-built",
+        "summary": "The first kind of board as built: a repository work board's data read, checked and turned into its elements, registered in `boardKinds`, with three fixture boards and their expected documents in the contract. The later kinds take its shared parts, and #18's Kotlin code is held to the same three documents and to the build where it departs from the plan. Nothing is published and no version moves.",
         "release": {
           "bump": "none",
           "nothingPublished": true
         },
         "source": "8-js-work-board/consequences.md",
-        "link": "8-js-work-board/consequences.md#1-published-artifacts"
+        "link": "8-js-work-board/consequences.md#1-published-artifacts",
+        "changes": [
+          {
+            "what": "#18 is held to the build where it departs from the plan's tables, three times where no expected document shows it: an odd backtick, the Legend's entry for a review not used, and the line of a run with no recorded times.",
+            "why": "The build took the template's rule in each place, and a rule no document of the contract exercises could be read differently in the two languages.",
+            "when": "Document step: reconciling the consequences",
+            "ref": "8-js-work-board/consequences.md#4-sibling-units"
+          },
+          {
+            "what": "The desktop's Opener (#22) and the web application (#29) take the path of an `openFile` as the file's name and decode nothing in it.",
+            "why": "An address whose dots are written percent-encoded names a file inside the repository; a renderer that decoded it could follow the dots out of it.",
+            "when": "Document step: reconciling the consequences",
+            "ref": "8-js-work-board/consequences.md#6-follow-ups-this-unit-leaves"
+          },
+          {
+            "what": "Two follow-ups are met: both runs of continuous integration passed on Linux and on Windows before the merge, and the state boards show the first kind and the code under `src/boards/`.",
+            "why": "Both were still to come when the consequences were reconciled.",
+            "when": "#8 landing",
+            "ref": "8-js-work-board/consequences.md#6-follow-ups-this-unit-leaves"
+          }
+        ]
       }
     ],
     "changes": [
@@ -6495,6 +7256,13 @@ window.dashboardLive&&window.dashboardLive("plan",
         "none": true,
         "why": "#7 publishes nothing and moves no version, and the initiative's own consequences are not recorded yet; what it leaves for the later units is in its entry under Units.",
         "ref": "7-js-preview/consequences.md#4-sibling-units"
+      },
+      {
+        "unit": "js-work-board",
+        "when": "#8 landing",
+        "none": true,
+        "why": "#8 publishes nothing and moves no version, and the initiative's own consequences are not recorded yet; what it leaves for the later units is in its entry under Units.",
+        "ref": "8-js-work-board/consequences.md#4-sibling-units"
       }
     ]
   },
@@ -6530,6 +7298,10 @@ window.dashboardLive&&window.dashboardLive("plan",
           "unit": 4,
           "at": "2026-12-20T01:34:57Z"
         }
+      },
+      {
+        "what": "The verdict of unit 6 (#9) named an Ideas Panel among what the org work board draws. The template the unit ports draws none, as the design's note of 2026-12-26 in section 11 says, so the statement now says none is drawn, and names what that note adds to the unit: each repository's figure of issues filed and landed, and the Tabs `Run record` and `Blocking`.",
+        "when": "2026-12-26"
       }
     ]
   },

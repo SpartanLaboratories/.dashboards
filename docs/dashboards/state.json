@@ -1,8 +1,8 @@
 {
   "slug": "dashboards",
   "version": null,
-  "asIs": {"ref": "feat/issue-8-js-work-board", "sha": "3cf0a64", "date": "2026-12-25T23:40:28Z"},
-  "lastAmended": {"issue": 8, "title": "The repository work board's JavaScript definition", "sha": "3cf0a64"},
-  "written": {"sha": "3cf0a6497d03f9c8c96c346a94e4de12acb87209"},
-  "consumers": {"computed": {"sha": "3cf0a64", "from": "git and the sibling checkouts"}, "checkedAt": "2026-12-26T00:50:48Z", "scanned": {"read": 12, "noCheckout": 1, "noCheckoutPublic": [".scripts"]}, "systems": []}
+  "asIs": {"ref": "feat/issue-9-js-org-work-board", "sha": "f68a562", "date": "2026-12-26T05:29:20Z"},
+  "lastAmended": {"issue": 9, "title": "The org work board's JavaScript definition", "sha": "f68a562"},
+  "written": {"sha": "f68a5629b7ab0b749f9d6b4fbff0dffad3f2cd39"},
+  "consumers": {"computed": {"sha": "f68a562", "from": "git"}, "checkedAt": "2026-12-26T06:48:13Z", "scanned": {"read": 0, "noCheckout": 13, "noCheckoutPublic": ["WebTools", "KotlinBottools", "SpartanGraphics", "SpartanUI", "GeneralTools", "SpartanLabsBuildFramework", "MagicBot", "OrganizationPage", ".scripts", "MyGameTools", "MyGameServer", "MyGameClient", "RivenFell"]}, "systems": []}
 }

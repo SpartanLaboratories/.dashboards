@@ -631,11 +631,11 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
 {
   "schema": "work-board/1",
   "repo": "SpartanLaboratories/.dashboards",
-  "generated": "2026-12-26T00:51:34Z",
+  "generated": "2026-12-26T06:49:44Z",
   "asOf": "2026-12-26",
   "tree": {
     "ref": "main",
-    "sha": "3cf0a64"
+    "sha": "cd65fc8"
   },
   "links": {
     "repoBoard": "../dashboards/index.html"
@@ -664,6 +664,14 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "top": "dashboards-js",
       "status": "built",
       "board": null
+    },
+    {
+      "slug": "dashboards-js-board-definitions",
+      "name": "Board definitions",
+      "slot": 1,
+      "top": "dashboards-js",
+      "status": "built",
+      "board": "docs/dashboards/dashboards-js-board-definitions/index.html"
     },
     {
       "slug": "dashboards-js-elements",
@@ -696,9 +704,9 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "branch": null,
       "system": null,
       "step": "implementation",
-      "detail": "4 of 10 units landed; #8 in progress; #9 up next.",
+      "detail": "5 of 10 units landed; #9 in progress; #10 up next.",
       "since": "2026-12-20T01:34:57Z",
-      "updated": "2026-12-25T18:49:35Z",
+      "updated": "2026-12-26T04:30:55Z",
       "qa": [],
       "qaMax": 3,
       "status": "building",
@@ -706,13 +714,13 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "landed": null,
       "reconciliation": {
         "state": "partial",
-        "landed": 4,
+        "landed": 5,
         "total": 10
       },
       "active": false,
       "chain": {
         "total": 10,
-        "landed": 4,
+        "landed": 5,
         "dropped": 0,
         "deferred": 0,
         "left": 0,
@@ -720,19 +728,15 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         "done": false,
         "current": [
           {
-            "issue": 8,
-            "slug": "js-work-board",
+            "issue": 9,
+            "slug": "js-org-work-board",
             "step": "document"
           }
         ],
         "next": {
-          "issue": 9,
-          "slug": "js-org-work-board",
-          "blockedBy": [
-            {
-              "issue": 8
-            }
-          ]
+          "issue": 10,
+          "slug": "js-plan-board-core",
+          "blockedBy": []
         },
         "units": [
           {
@@ -763,13 +767,13 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
             "n": 5,
             "issue": 8,
             "name": "The repository work board's JavaScript definition",
-            "state": "current"
+            "state": "done"
           },
           {
             "n": 6,
             "issue": 9,
             "name": "The org work board's JavaScript definition",
-            "state": "todo"
+            "state": "current"
           },
           {
             "n": 7,
@@ -1382,7 +1386,9 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         },
         {
           "issue": 8,
-          "state": "OPEN",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-26T00:59:54Z",
           "hold": "enables"
         },
         {
@@ -2109,7 +2115,8 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
     {
       "issue": 8,
       "title": "The repository work board's JavaScript definition",
-      "state": "OPEN",
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
       "created": "2026-12-20",
       "parent": 1,
       "waitsOn": [
@@ -2126,37 +2133,37 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         {
           "issue": 18,
           "state": "OPEN",
-          "hold": "blocks"
+          "hold": "enables"
         },
         {
           "issue": 13,
           "state": "OPEN",
-          "hold": "blocks"
+          "hold": "enables"
         },
         {
           "issue": 12,
           "state": "OPEN",
-          "hold": "blocks"
+          "hold": "enables"
         },
         {
           "issue": 10,
           "state": "OPEN",
-          "hold": "blocks"
+          "hold": "enables"
         },
         {
           "issue": 9,
           "state": "OPEN",
-          "hold": "blocks"
+          "hold": "enables"
         }
       ],
       "board": "1-contract-and-dashboards-js/8-js-work-board/dashboard.html",
       "folder": "1-contract-and-dashboards-js/8-js-work-board/",
-      "branch": "feat/issue-8-js-work-board",
+      "branch": null,
       "system": "dashboards-js",
-      "step": "document",
-      "detail": "Document: 4 of 6 stages done; State boards current.",
-      "since": "2026-12-25T23:38:07Z",
-      "updated": "2026-12-26T00:39:50Z",
+      "step": "landed",
+      "detail": "Landed in PR #48.",
+      "since": "2026-12-26T00:59:54Z",
+      "updated": "2026-12-26T00:59:54Z",
       "qa": [
         {
           "pass": 1,
@@ -2209,15 +2216,20 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         }
       ],
       "qaMax": 3,
-      "status": "building",
+      "status": "landed",
       "fixOf": null,
-      "landed": null,
+      "landed": {
+        "pr": 48,
+        "merge": "093237188bb73cf4c6864a5298682afb150df94f",
+        "version": null,
+        "date": "2026-12-26"
+      },
       "reconciliation": {
-        "state": "partial",
+        "state": "as-built",
         "landed": null,
         "total": null
       },
-      "active": true,
+      "active": false,
       "systemName": "dashboards-js",
       "run": {
         "visits": [
@@ -2337,9 +2349,36 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
             "from": "2026-12-25T23:32:10Z",
             "to": "2026-12-25T23:38:07Z",
             "ms": 357000
+          },
+          {
+            "step": "document",
+            "label": "Document",
+            "family": "landing",
+            "shade": 0,
+            "from": "2026-12-25T23:38:07Z",
+            "to": "2026-12-26T00:56:47Z",
+            "ms": 4720000
+          },
+          {
+            "step": "landing",
+            "label": "Landing",
+            "family": "landing",
+            "shade": 50,
+            "from": "2026-12-26T00:56:47Z",
+            "to": "2026-12-26T00:59:53Z",
+            "ms": 186000
+          },
+          {
+            "step": "merge",
+            "label": "Merge",
+            "family": "landing",
+            "shade": 100,
+            "from": "2026-12-26T00:59:53Z",
+            "to": "2026-12-26T00:59:53Z",
+            "ms": 0
           }
         ],
-        "activeMs": 17039000,
+        "activeMs": 21945000,
         "untimed": 1,
         "rows": 10,
         "asBuilt": {
@@ -2379,7 +2418,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
           }
         ],
         "sized": "2026-12-25T18:49:35Z",
-        "merged": null
+        "merged": "2026-12-26T00:59:53Z"
       },
       "group": "1",
       "order": 5
@@ -2393,8 +2432,10 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "waitsOn": [
         {
           "issue": 8,
-          "state": "OPEN",
-          "build": "blocking",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-26T00:59:54Z",
+          "build": "clear",
           "locality": "local-repository"
         }
       ],
@@ -2410,26 +2451,142 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
           "hold": "blocks"
         }
       ],
-      "board": null,
-      "folder": null,
-      "branch": null,
-      "system": "dashboards-js",
-      "step": null,
-      "detail": "Filed as #9; its run has not started.",
-      "qa": [],
-      "qaMax": null,
-      "status": "next",
-      "landed": null,
-      "reconciliation": null,
-      "active": false,
-      "next": true,
-      "blockedBy": [
+      "board": "1-contract-and-dashboards-js/9-js-org-work-board/dashboard.html",
+      "folder": "1-contract-and-dashboards-js/9-js-org-work-board/",
+      "branch": "feat/issue-9-js-org-work-board",
+      "system": "dashboards-js-board-definitions",
+      "step": "document",
+      "detail": "Document: 5 of 6 stages done; Document commit current.",
+      "since": "2026-12-26T05:31:01Z",
+      "updated": "2026-12-26T06:49:31Z",
+      "qa": [
         {
-          "issue": 8
+          "pass": 1,
+          "verdict": "changes-requested",
+          "date": "2026-12-26",
+          "at": "2026-12-26T05:24:59Z",
+          "findings": {
+            "test": 8,
+            "code": 0
+          },
+          "severity": {
+            "minor": 8,
+            "other": 0
+          },
+          "route": "on-the-spot",
+          "note": "Of 893 tests 892 pass, and one is skipped, which only Windows runs. Changes requested, with eight minor findings, all in the tests and none in the code: six fallbacks are reached by no component case, one of them covered before the shared parts moved, and two cases stand at the path of a module they no longer test. They are put right on the spot, with no further review.",
+          "inPlace": "fixed"
         }
       ],
-      "systemName": "dashboards-js",
-      "run": null,
+      "qaMax": 3,
+      "status": "building",
+      "fixOf": null,
+      "landed": null,
+      "reconciliation": {
+        "state": "planned",
+        "landed": null,
+        "total": null
+      },
+      "active": true,
+      "systemName": "Board definitions",
+      "run": {
+        "visits": [
+          {
+            "step": "interview",
+            "label": "Interview · visit 1",
+            "family": "planning",
+            "shade": 33,
+            "from": "2026-12-26T01:24:52Z",
+            "to": "2026-12-26T02:00:41Z",
+            "ms": 2149000
+          },
+          {
+            "step": "interview",
+            "label": "Interview · visit 2",
+            "family": "planning",
+            "shade": 33,
+            "from": "2026-12-26T02:02:54Z",
+            "to": "2026-12-26T02:06:33Z",
+            "ms": 219000
+          },
+          {
+            "step": "research",
+            "label": "Research",
+            "family": "planning",
+            "shade": 67,
+            "from": "2026-12-26T02:06:33Z",
+            "to": "2026-12-26T02:06:33Z",
+            "ms": 0
+          },
+          {
+            "step": "plan",
+            "label": "Plan",
+            "family": "planning",
+            "shade": 100,
+            "from": "2026-12-26T02:06:33Z",
+            "to": "2026-12-26T04:19:47Z",
+            "ms": 7994000
+          },
+          {
+            "step": "branch",
+            "label": "Branch",
+            "family": "build",
+            "shade": 0,
+            "from": "2026-12-26T04:19:47Z",
+            "to": "2026-12-26T04:21:15Z",
+            "ms": 88000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-12-26T04:21:15Z",
+            "to": "2026-12-26T05:12:11Z",
+            "ms": 3056000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 1",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-26T05:12:11Z",
+            "to": "2026-12-26T05:24:59Z",
+            "ms": 768000
+          },
+          {
+            "step": "remediation",
+            "label": "Correction",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-26T05:24:59Z",
+            "to": "2026-12-26T05:31:01Z",
+            "ms": 362000
+          }
+        ],
+        "activeMs": 14636000,
+        "untimed": 1,
+        "rows": 9,
+        "asBuilt": {
+          "as-planned": 6,
+          "amended": 1,
+          "pending": 2
+        },
+        "qa": [
+          {
+            "pass": 1,
+            "verdict": "changes-requested",
+            "at": "2026-12-26T05:24:59Z",
+            "findings": {
+              "test": 8,
+              "code": 0
+            },
+            "route": "on-the-spot"
+          }
+        ],
+        "sized": "2026-12-26T01:24:52Z",
+        "merged": null
+      },
       "group": "1",
       "order": 6
     },
@@ -2442,8 +2599,10 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "waitsOn": [
         {
           "issue": 8,
-          "state": "OPEN",
-          "build": "blocking",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-26T00:59:54Z",
+          "build": "clear",
           "locality": "local-repository"
         }
       ],
@@ -2472,10 +2631,12 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "detail": "Filed as #10; its run has not started.",
       "qa": [],
       "qaMax": null,
-      "status": "not-started",
+      "status": "next",
       "landed": null,
       "reconciliation": null,
       "active": false,
+      "next": true,
+      "blockedBy": [],
       "systemName": "dashboards-js",
       "run": null,
       "group": "1",
@@ -2533,8 +2694,10 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "waitsOn": [
         {
           "issue": 8,
-          "state": "OPEN",
-          "build": "blocking",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-26T00:59:54Z",
+          "build": "clear",
           "locality": "local-repository"
         }
       ],
@@ -2595,8 +2758,10 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         },
         {
           "issue": 8,
-          "state": "OPEN",
-          "build": "blocking",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-26T00:59:54Z",
+          "build": "clear",
           "locality": "local-repository"
         },
         {
@@ -2669,7 +2834,8 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         {
           "issue": 8,
           "title": "The repository work board's JavaScript definition",
-          "state": "OPEN"
+          "state": "CLOSED",
+          "stateReason": "COMPLETED"
         },
         {
           "issue": 9,
@@ -2826,6 +2992,20 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
     }
   ],
   "unscheduled": [
+    {
+      "issue": 50,
+      "title": "The figure of issues filed and landed can give a later day as the board's date",
+      "labels": [],
+      "created": "2026-12-26",
+      "system": "dashboards-js-board-definitions"
+    },
+    {
+      "issue": 49,
+      "title": "A repository named in another letter case counts as another repository on a work board",
+      "labels": [],
+      "created": "2026-12-26",
+      "system": "dashboards-js-board-definitions"
+    },
     {
       "issue": 43,
       "title": "Add to the design: repositories keep their boards' data, not the drawn boards",

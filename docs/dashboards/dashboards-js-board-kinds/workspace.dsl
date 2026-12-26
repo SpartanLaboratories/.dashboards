@@ -1,5 +1,5 @@
 // dashboards-js-board-kinds — C4 model as code (Structurizr DSL). Source of truth for the structure shown on the board beside it.
-// As-is at .dashboards feat/issue-8-js-work-board 3cf0a64 (2026-12-25), Board kinds inside dashboards-js 0.1.0-SNAPSHOT (private, unreleased). Code is authoritative on any conflict.
+// As-is at .dashboards feat/issue-9-js-org-work-board f68a562 (2026-12-26), Board kinds inside dashboards-js 0.1.0-SNAPSHOT (private, unreleased). Code is authoritative on any conflict.
 workspace ".dashboards" "One repository for dashboards, apart from any one way of drawing them; Board kinds is part of its JavaScript package, dashboards-js." {
 
     !identifiers hierarchical
@@ -12,28 +12,28 @@ workspace ".dashboards" "One repository for dashboards, apart from any one way o
                 // ---- public surface ----
                 registry = component "Registry" "emptyBoardKinds and addBoardKind: a new frozen registry with one kind more; a TypeError for a wrong kind." "function and value" "Public"
                 lookups = component "Lookups" "boardKindById and boardKindOfDocument: the kind with an id, or the one that reads a document's schema, or undefined." "2 functions" "Public"
-                shipped = component "Shipped kinds" "boardKinds: the registry the package ships. It holds one kind, the repository work board." "value" "Public"
+                shipped = component "Shipped kinds" "boardKinds: the registry the package ships. It holds two kinds, the repository work board and the org work board." "value" "Public"
                 outcome = component "Outcome" "success and failure: what a kind's code returns, as a frozen value in one of two forms." "2 functions" "Public"
                 types = component "Types" "4 JSDoc types: BoardKindId, BoardKind, BoardKinds and Outcome." "JSDoc types" "Public"
                 // ---- internals ----
                 ids = component "Board kind ids" "plan-board, work-board and org-work-board: the package's copy of the contract's list." "list" "Internal"
             }
             contract = container "The contract" "The form of the documents, as data: board-elements/1 and board-index/1 name the kinds of board." "JSON Schema 2020-12 · data only" "Public"
-            boards = container "Board definitions" "The code of each kind of board the package ships: the repository work board's is built." "dashboards-js · src/boards/ · JavaScript" "Internal"
+            boards = container "Board definitions" "The code of each kind of board the package ships: the two boards of runs, a repository's work board and an organization's, are built." "dashboards-js · src/boards/ · JavaScript" "Internal"
         }
         caller -> repo.kinds.registry "Adds a kind with"
         caller -> repo.kinds.lookups "Finds a kind with"
         caller -> repo.kinds.shipped "Reads the shipped kinds from"
         caller -> repo.kinds.outcome "Returns from a kind's code with"
         caller -> repo.kinds.types "Types its kind with"
-        repo.kinds.shipped -> repo.kinds.registry "Adds its kind to the empty one with"
+        repo.kinds.shipped -> repo.kinds.registry "Adds its kinds to the empty one with"
         repo.kinds.registry -> repo.kinds.ids "Checks a kind's id against"
         repo.kinds.registry -> repo.elements "Words its TypeErrors with"
         repo.kinds.outcome -> repo.elements "Checks a problem's place and words its TypeErrors with"
         repo.kinds.types -> repo.elements "Takes the tree's and a problem's types from"
         repo.elements -> repo.kinds.ids "Checks a document's kind against"
         repo.kinds.ids -> repo.contract "Copies the list of; a gating test holds it equal"
-        repo.kinds.shipped -> repo.boards "Holds the kind of"
+        repo.kinds.shipped -> repo.boards "Holds the two kinds of"
         repo.boards -> repo.kinds.outcome "Returns its tree or its problems with"
     }
 
@@ -42,7 +42,7 @@ workspace ".dashboards" "One repository for dashboards, apart from any one way o
             include *
             autoLayout lr
         }
-        container repo "Containers" "Board kinds, the definitions whose kind it ships, Elements and the contract whose ids it copies." {
+        container repo "Containers" "Board kinds, the definitions whose kinds it ships, Elements and the contract whose ids it copies." {
             include *
             autoLayout lr
         }

@@ -1,6 +1,6 @@
 {
   "repo": "SpartanLaboratories/.dashboards",
-  "updated": "2026-12-25",
+  "updated": "2026-12-26",
   "systems": [
     {
       "slug": "dashboards",
@@ -8,13 +8,13 @@
       "kind": "repo",
       "parent": null,
       "status": "built",
-      "function": "One repository for dashboards, apart from any one way of drawing them: the contract as data and, of dashboards-js, Elements, Board kinds, the Preview, the Tooling with its first command and the first of the Board definitions, the repository work board's, are built; the other kinds of board and the other modules' code are planned.",
+      "function": "One repository for dashboards, apart from any one way of drawing them: the contract as data and, of dashboards-js, Elements, Board kinds, the Preview, the Tooling with its first command and the Board definitions of the two boards of runs, a repository's work board and an organization's, are built; the issue and tracking boards' definition and the other modules' code are planned.",
       "paths": [
         "."
       ],
       "version": null,
-      "asIs": {"ref": "feat/issue-8-js-work-board", "sha": "3cf0a64", "date": "2026-12-25T23:40:28Z"},
-      "lastAmended": {"issue": 8, "sha": "3cf0a64"},
+      "asIs": {"ref": "feat/issue-9-js-org-work-board", "sha": "f68a562", "date": "2026-12-26T05:29:20Z"},
+      "lastAmended": {"issue": 9, "sha": "f68a562"},
       "board": "index.html",
       "dsl": "workspace.dsl",
       "partPaths": {
@@ -55,7 +55,7 @@
       "kind": "system",
       "parent": null,
       "status": "built",
-      "function": "Module 1: the abstractions of dashboards in JavaScript; built so far are Elements and Board kinds behind one entry point, the repository work board's definition, which its registry holds, and the Preview, reached by the Tooling's preview command, in a private package whose six test sets hold the contract too.",
+      "function": "Module 1: the abstractions of dashboards in JavaScript; built so far are Elements and Board kinds behind one entry point, the definitions of the two boards of runs, which its registry holds, and the Preview, reached by the Tooling's preview command, in a private package whose six test sets hold the contract too.",
       "paths": [
         "dashboards-js/"
       ],
@@ -67,8 +67,8 @@
       "c4": {
         "workspace.dsl": "repo.js"
       },
-      "asIs": {"ref": "feat/issue-8-js-work-board", "sha": "3cf0a64", "date": "2026-12-25T23:40:28Z"},
-      "lastAmended": {"issue": 8, "sha": "3cf0a64"}
+      "asIs": {"ref": "feat/issue-9-js-org-work-board", "sha": "f68a562", "date": "2026-12-26T05:29:20Z"},
+      "lastAmended": {"issue": 9, "sha": "f68a562"}
     },
     {
       "slug": "contract",
@@ -76,7 +76,7 @@
       "kind": "system",
       "parent": null,
       "status": "built",
-      "function": "The form of the documents the modules exchange or are held to, as data: the JSON Schemas board-elements/1, board-index/1 and board-tokens/1, the token document, the documents to test against with their records, three fixture boards with the tree expected of each, and a pinned copy of SpartanUI's vocabulary.",
+      "function": "The form of the documents the modules exchange or are held to, as data: the JSON Schemas board-elements/1, board-index/1 and board-tokens/1, the token document, the documents to test against with their records, five fixture boards with the tree expected of each, and a pinned copy of SpartanUI's vocabulary.",
       "paths": [
         "contract/schema/",
         "contract/tokens/",
@@ -90,7 +90,7 @@
       },
       "c4": {
         "workspace.dsl": "repo.contract"
-      }, "asIs": {"ref": "feat/issue-8-js-work-board", "sha": "3cf0a64", "date": "2026-12-25T23:40:28Z"}, "lastAmended": {"issue": 8, "sha": "3cf0a64"}
+      }, "asIs": {"ref": "feat/issue-9-js-org-work-board", "sha": "f68a562", "date": "2026-12-26T05:29:20Z"}, "lastAmended": {"issue": 9, "sha": "f68a562"}
     },
     {
       "slug": "dashboards-js-elements",
@@ -122,7 +122,7 @@
       "kind": "system",
       "parent": "dashboards-js",
       "status": "built",
-      "function": "The registry a kind of board is added to, the lookups that find the kind that reads a data document, and the outcome a kind's code returns; the registry it ships holds one kind, the repository work board.",
+      "function": "The registry a kind of board is added to, the lookups that find the kind that reads a data document, and the outcome a kind's code returns; the registry it ships holds two kinds, the repository work board and the org work board.",
       "paths": [
         "dashboards-js/src/kinds/"
       ],
@@ -137,8 +137,8 @@
         "dashboards-js-board-kinds/workspace.dsl": "repo.kinds",
         "workspace.dsl": "repo.js.kinds"
       },
-      "asIs": {"ref": "feat/issue-8-js-work-board", "sha": "3cf0a64", "date": "2026-12-25T23:40:28Z"},
-      "lastAmended": {"issue": 8, "sha": "3cf0a64"}
+      "asIs": {"ref": "feat/issue-9-js-org-work-board", "sha": "f68a562", "date": "2026-12-26T05:29:20Z"},
+      "lastAmended": {"issue": 9, "sha": "f68a562"}
     },
     {
       "slug": "dashboards-js-preview",
@@ -195,7 +195,7 @@
       "kind": "system",
       "parent": "dashboards-js",
       "status": "built",
-      "function": "Turns one kind of board's data into the tree of elements a renderer draws, one definition for each kind; the repository work board's is built, the org work board's and the issue and tracking boards' are planned.",
+      "function": "Turns one kind of board's data into the tree of elements a renderer draws, one definition for each kind; the repository work board's and the org work board's are built, the issue and tracking boards' is planned.",
       "paths": [
         "dashboards-js/src/boards/"
       ],
@@ -210,8 +210,8 @@
         "dashboards-js-board-definitions/workspace.dsl": "repo.boards",
         "workspace.dsl": "repo.js.boards"
       },
-      "asIs": {"ref": "feat/issue-8-js-work-board", "sha": "3cf0a64", "date": "2026-12-25T23:40:28Z"},
-      "lastAmended": {"issue": 8, "sha": "3cf0a64"}
+      "asIs": {"ref": "feat/issue-9-js-org-work-board", "sha": "f68a562", "date": "2026-12-26T05:29:20Z"},
+      "lastAmended": {"issue": 9, "sha": "f68a562"}
     }
   ]
 }
