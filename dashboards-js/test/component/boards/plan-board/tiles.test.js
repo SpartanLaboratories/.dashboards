@@ -100,7 +100,7 @@ describe("src/boards/plan-board/tiles.js", () => {
         option("7", "deferred"),
         option("8", "deferred"),
       ],
-      asBuilt: { changes: [settles("6"), settles("7", "partial"), settles("8", "declined")] },
+      asBuilt: { changes: [settles("1", "declined"), settles("6"), settles("7", "partial"), settles("8", "declined")] },
     };
     assert.deepEqual(said("options", { rows: [row] }), [
       "Options weighed",
@@ -157,6 +157,14 @@ describe("src/boards/plan-board/tiles.js", () => {
         "1 left for later · 7 changes",
     ]);
     assert.deepEqual(barOf(tileIn("built", { rows })).at(-1), ["left", 1, "left for later", undefined]);
+    /** @param {string} state */
+    const sample = (state) => partOf(tileIn("built", { rows }), `legend/${state}/sample`)?.state;
+    assert.deepEqual([sample("pending"), sample("amended")], ["planned", undefined]);
+    assert.deepEqual(said("built", { rows: [{ id: "a", asBuilt: { state: "landed" } }] }), [
+      "As built",
+      "0 / 1",
+      "Rows built · 1 landed",
+    ]);
     const units = [
       { id: "a", unit: { n: 1 }, asBuilt: { state: "landed", changes: [{ what: "x" }] } },
       { id: "b", unit: { n: 2 }, asBuilt: { state: "complete" } },
@@ -176,35 +184,54 @@ describe("src/boards/plan-board/tiles.js", () => {
       "0",
       "of at most 2 · no Quality Review yet",
     ]);
-    const none = partOf(tileIn("reviews"), "bar");
-    assert.ok(none?.kind === "SlotBar");
-    assert.equal(none.max, 3);
+    /** @param {object} [wip] */
+    const slots = (wip) => {
+      const bar = partOf(tileIn("reviews", wip && { wip }), "bar");
+      return bar?.kind === "SlotBar" ? bar.max : undefined;
+    };
+    assert.deepEqual([slots(), slots({ qaMax: 2 })], [3, 2]);
     assert.deepEqual(lines(partOf(tileIn("reviews"), "legend")), ["a review not used"]);
     const qa = [
       { pass: 1, verdict: "changes-requested", severity: { minor: 1, other: 2 } },
       { pass: 2, verdict: "changes-requested", severity: { minor: 5 } },
       { pass: 3, verdict: "changes-requested", route: "on-the-spot" },
       { pass: 4, verdict: "approved", findings: { code: 0 } },
+      { pass: 5, verdict: "changes-requested" },
+      { pass: 6, verdict: "changes-requested", severity: { minor: 1, other: 0 } },
+      { pass: 7, verdict: "running", findings: { code: 1 } },
     ];
-    const tile = tileIn("reviews", { wip: { step: "document", qa } });
-    assert.equal(tile.figure, "4");
+    const tile = tileIn("reviews", { wip: { step: "qa", qa } });
+    assert.equal(tile.figure, "7");
     const bar = partOf(tile, "bar");
     assert.ok(bar?.kind === "SlotBar");
-    assert.equal(bar.max, 4);
+    assert.equal(bar.max, 7);
     assert.deepEqual(bar.slots, [
       { key: "tile/reviews/bar/1", text: "Quality Review 1: other findings", tone: "critical" },
       { key: "tile/reviews/bar/2", text: "Quality Review 2: minor findings only", tone: "warning" },
       { key: "tile/reviews/bar/3", text: "Quality Review 3: minor findings only", tone: "warning" },
       { key: "tile/reviews/bar/4", text: "Quality Review 4: passed", tone: "good" },
+      { key: "tile/reviews/bar/5", text: "Quality Review 5: other findings", tone: "critical" },
+      { key: "tile/reviews/bar/6", text: "Quality Review 6: minor findings only", tone: "warning" },
+      { key: "tile/reviews/bar/7", text: "Quality Review 7: running", tone: "accent" },
     ]);
-    assert.deepEqual(lines(partOf(tile, "legend")), ["✓ passed", "~ minor findings only", "✕ other findings"]);
-    assert.deepEqual(lines(tile).slice(2, 7), [
+    assert.deepEqual(lines(partOf(tile, "legend")), [
+      "✓ passed",
+      "~ minor findings only",
+      "✕ other findings",
+      "… running",
+    ]);
+    assert.deepEqual(lines(tile).slice(2, 10), [
       "Quality Review 1: changes requested · 3 findings (1 minor, 2 other)",
       "Quality Review 2: changes requested · 5 findings (5 minor)",
       "Quality Review 3: changes requested · findings not recorded",
       "Quality Review 4: approved · 0 findings",
-      "findings, pass by pass: 3 → 5 → ? → 0",
+      "Quality Review 5: changes requested · findings not recorded",
+      "Quality Review 6: changes requested · 1 finding (1 minor)",
+      "Quality Review 7: in progress",
+      "findings, pass by pass: 3 → 5 → ? → 0 → ? → 1",
     ]);
+    const one = tileIn("reviews", { wip: { step: "document", qa: qa.slice(2, 4) } });
+    assert.equal(wordsOf(at("tile/reviews", one)).includes("pass by pass"), false);
   });
 
   it("shows a review that runs, that has no verdict and that is fixed in place", () => {
@@ -226,6 +253,9 @@ describe("src/boards/plan-board/tiles.js", () => {
       ["Quality Review 1: no verdict recorded"],
       "Quality Review 1: no verdict recorded",
     ]);
+    assert.deepEqual(shown({ status: "abandoned", wip: { step: "qa", qa: running } })[0], [
+      "Quality Review 1: no verdict recorded",
+    ]);
     const fixed = [{ pass: 1, verdict: "changes-requested", route: "on-the-spot", findings: { code: 2 } }];
     assert.deepEqual(shown({ wip: { step: "landed", qa: fixed } }), [
       ["Quality Review 1: minor findings only"],
@@ -243,6 +273,7 @@ describe("src/boards/plan-board/tiles.js", () => {
     const [mark] = rows.marks ?? [];
     assert.ok(mark?.kind === "Tracer");
     assert.equal(mark.text, "Sizing · 30 min");
+    assert.equal(mark.tone, "work-planning-b");
     assert.equal(mark.to, "tile/timeline/bar/sizing/2026-10-01T10:00:00Z");
     assert.equal(partOf(rows, "tracer"), undefined);
     const verdicts = tileIn("verdicts", fields).marks?.[0];

@@ -292,6 +292,7 @@ describe("src/boards/plan-board/read-run.js", () => {
       });
     }
     assert.deepEqual(runOf({ units: { done: 1 }, verdicts: { total: 1 } }), noRun);
+    assert.deepEqual(runOf({ units: { total: 1 }, verdicts: { written: 1 } }), noRun);
   });
 
   it("refuses a value of another type or form", () => {
@@ -363,11 +364,12 @@ describe("src/boards/plan-board/read-run.js", () => {
   });
 
   it("reads substages to 32 levels", () => {
-    /** @param {number} levels @returns {{ steps?: readonly object[] }} */
-    const nested = (levels) => (levels === 0 ? {} : { steps: [nested(levels - 1)] });
+    /** @param {number} levels @param {object} [last] @returns {{ steps?: readonly object[] }} */
+    const nested = (levels, last = {}) => (levels === 0 ? last : { steps: [nested(levels - 1, last)] });
     /** @param {readonly import("../../../../src/boards/plan-board/types.js").Substage[]} steps @returns {number} */
     const depthOf = (steps) => (steps[0] === undefined ? 0 : 1 + depthOf(steps[0].steps));
     assert.equal(depthOf(runOf({ stages: [nested(32)] }).stages[0]?.steps ?? []), 32);
+    assert.equal(depthOf(runOf({ stages: [nested(32, { steps: [] })] }).stages[0]?.steps ?? []), 32);
     assert.deepEqual(runFaults({ stages: [nested(33)] }), [`tree-depth at 'stages/0${"/steps/0".repeat(32)}/steps'`]);
   });
 
@@ -379,14 +381,19 @@ describe("src/boards/plan-board/read-run.js", () => {
       const named = namedReader(REPO, units)(value, ["x"], found);
       return found.length === 0 ? named : found.map(({ rule, message }) => `${rule}: ${message}`);
     };
+    assert.deepEqual(read(1), { issue: 1 });
     assert.deepEqual(read(5), { issue: 5 });
     assert.deepEqual(read("o/lib#5"), { issue: 5, repo: "o/lib" });
     assert.deepEqual(read("o/r#5"), { issue: 5 });
     assert.deepEqual(read({ unit: 3 }), { unit: 3 });
+    assert.deepEqual(read({ unit: 0 }), { unit: 0 });
     assert.equal(read(null), undefined);
     const form = `field-form: must be an issue's number or "<owner>/<name>#<n>"`;
     assert.deepEqual(read("#5"), [`${form} or { "unit": <n> }. Received type string ("#5")`]);
     assert.deepEqual(read(0), [`${form} or { "unit": <n> }. Received type number (0)`]);
     assert.deepEqual(read({ unit: 3 }, false), [`${form}. Received an instance of Object`]);
+    assert.deepEqual(read({ unit: "x" }), [`${form} or { "unit": <n> }. Received an instance of Object`]);
+    const inexact = "o/lib#9007199254740993";
+    assert.deepEqual(read(inexact), [`${form} or { "unit": <n> }. Received type string ("${inexact}")`]);
   });
 });

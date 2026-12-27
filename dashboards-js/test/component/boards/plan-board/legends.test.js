@@ -100,6 +100,10 @@ describe("src/boards/plan-board/legends.js", () => {
         "a run that was cancelled",
       ],
     );
+    const loose = [Text({ key: "t", text: "Now" }), Chip({ key: "c", text: "x", tone: "accent" })];
+    assert.deepEqual(entries("run", [pill("●", "Work in progress", "accent"), ...loose]), [
+      "● Work in progress, the run is under way",
+    ]);
     assert.deepEqual(entries("points", [pill("?", "waiting on you", "warning"), pill("!", "open", "warning")]), [
       "! open, raised during the run, not resolved yet",
       "? waiting on you, a question put to you, not answered yet",
@@ -116,6 +120,13 @@ describe("src/boards/plan-board/legends.js", () => {
     ]);
     assert.deepEqual(at("k/research/verifying/sample", research).marks, [{ kind: "Ring" }]);
     assert.equal(at("k/research/complete/sample", research).marks, undefined);
+    /** @param {readonly BoardElement[]} elements */
+    const marks = (elements) => at("k/research/verifying/sample", ...legends(elements, ["research"])).marks;
+    const held = [Text({ key: "t", text: "x" }), pill("◇", "verifying", "warning")];
+    const ring = { marks: [Ring({ tone: "warning" })] };
+    assert.deepEqual(marks([Cell({ key: "r/considered", ...ring, children: held })]), [{ kind: "Ring" }]);
+    assert.equal(marks([Cell({ key: "r/considered", children: held })]), undefined);
+    assert.equal(marks([Cell({ key: "r/gap", ...ring }), Group({ key: "g", children: held })]), undefined);
   });
 
   it("writes the entries of the stages, the options and the states", () => {
@@ -188,6 +199,8 @@ describe("src/boards/plan-board/legends.js", () => {
       ],
     );
     assert.deepEqual(entries("reviews", [Text({ key: "x/findings", text: "findings not recorded" })]), []);
+    const counted = [Text({ key: "x/count", text: "2 options" }), Tag({ key: "y/findings", text: "2" })];
+    assert.deepEqual(entries("reviews", counted), []);
     const waitsOn = [{ issue: 5, build: "blocking", locality: "local-repository" }];
     assert.deepEqual(
       entries("dependencies", [pill("⊘", "blocked by", "warning")], {}, { waitsOn, holds: ["blocks"] }),
@@ -210,6 +223,9 @@ describe("src/boards/plan-board/legends.js", () => {
     });
     assert.deepEqual(entries("marks", [next]), ["UP NEXT still outer Ring: the next unit, not started"]);
     const head = Cell({ key: "design/head/gap", marks: [FullPulse(accent)] });
+    assert.deepEqual(entries("marks", [head]), [
+      "FullPulse on a column's head: that column at work, no single Row named",
+    ]);
     const heldHead = Cell({ key: "design/head/verdict", marks: [Ring(accent)] });
     const arrow = Cell({ key: "x", marks: [Arrow({ to: "y", tone: "accent" })] });
     assert.deepEqual(

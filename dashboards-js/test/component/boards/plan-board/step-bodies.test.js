@@ -17,18 +17,21 @@ function running(step, wip = {}, fields = {}) {
 const says = (step, wip, fields) => running(step, wip, fields).map(wordsOf);
 
 /**
- * The words of a finished visit to a step.
+ * The body of a finished visit to a step.
  * @param {string} step
  * @param {object} [visit]
  * @param {object} [wip]
  * @param {object} [fields]
  */
-function said(step, visit = {}, wip = {}, fields = {}) {
+function finished(step, visit = {}, wip = {}, fields = {}) {
   const scope = scopeOf({ wip: { step: "landed", history: { [step]: [visit] }, ...wip }, ...fields });
   const past = scope.run.history[0]?.[1][0];
   assert.ok(past !== undefined);
-  return finishedBody("k", step, past, scope).map(wordsOf);
+  return finishedBody("k", step, past, scope);
 }
+
+/** @param {string} step @param {object} [visit] @param {object} [wip] @param {object} [fields] */
+const said = (step, visit, wip, fields) => finished(step, visit, wip, fields).map(wordsOf);
 
 /** @param {readonly import("../../../../src/elements/types.js").BoardElement[]} body @param {string} key */
 function statuses(body, key) {
@@ -36,6 +39,14 @@ function statuses(body, key) {
   assert.ok(bar.kind === "StepBar");
   return bar.steps.map(({ text, status = "todo" }) => `${text}: ${status}`);
 }
+
+/** @param {object} live  the mirror of the one unit at work */
+const unitRun = (live) =>
+  unitScopeOf({
+    kind: "tracking",
+    wip: { step: "implementation", current: ["a.asBuilt"] },
+    rows: [{ id: "a", unit: { n: 1, live } }],
+  });
 
 describe("src/boards/plan-board/step-bodies.js", () => {
   it("draws the body of the running steps before the plan", () => {
@@ -90,11 +101,25 @@ describe("src/boards/plan-board/step-bodies.js", () => {
         "consequences are written.",
     ]);
     assert.equal(drafted.length, 3);
+    const whole = [
+      { id: "a", unit: { n: 1 } },
+      { id: "b", options: [{ id: "x" }] },
+    ];
+    assert.equal(says("architecture", {}, { kind: "tracking", rows: whole }).length, 1);
     const names = ["`a`", "b", "c", "d", "e", "f", "g"];
     const rows = [{ id: "w", verdict: { summary: "Yes" } }, ...names.map((name, index) => ({ id: `r${index}`, name }))];
     assert.deepEqual(says("plan", {}, { rows }).slice(1), [
       "1 of 8 verdicts written",
       "Still to write: a, b, c, d, e, f, and 1 more.",
+    ]);
+    assert.deepEqual(says("plan", {}, { rows: [{ id: "a" }] }).slice(1), [
+      "0 of 1 verdict written",
+      "Still to write: a.",
+    ]);
+    const stages = [{ id: "write", state: "done" }, { id: "check", state: "current" }, { id: "report" }];
+    assert.deepEqual(says("plan", { plan: { stages } }).slice(0, 2), [
+      "Plan stage 2 of 3: check/accept · 1 done",
+      "The plan is drafted in full, checked and accepted, its consequences written, and reported to you.",
     ]);
     const plan = { state: "re-pass", stages: [{ id: "write", state: "done" }] };
     assert.deepEqual(says("plan", { plan }).slice(0, 2), [
@@ -132,15 +157,11 @@ describe("src/boards/plan-board/step-bodies.js", () => {
     ]);
     assert.deepEqual(passed({}), ["re-pass: current", verified]);
     const live = { step: "plan", plan: { state: "re-pass", from: "parent" }, verdicts: { written: 1, total: 3 } };
-    const unit = unitScopeOf({
-      kind: "tracking",
-      wip: { step: "implementation", current: ["a.asBuilt"] },
-      rows: [{ id: "a", unit: { n: 1, live } }],
-    });
-    const body = runningBody("k", "plan", unit);
+    const body = runningBody("k", "plan", unitRun(live));
     assert.equal(statuses(body, "k/bar")[0], "re-pass from #1's plan: current");
     assert.equal(wordsOf(at("k/verdicts", ...body)), "1 of 3 verdicts written");
     assert.equal(body.length, 3);
+    assert.equal(runningBody("k", "plan", unitRun({ step: "plan" })).length, 1);
   });
 
   it("draws the body of the running build and reviews", () => {
@@ -149,6 +170,8 @@ describe("src/boards/plan-board/step-bodies.js", () => {
     const stages = [{ id: "S1", state: "done" }, { id: "S2", state: "current" }, { id: "S3" }];
     assert.equal(says("implementation", { stages })[0], "Stage S2 of 3 · 1 done");
     assert.equal(says("implementation", { stages: stages.slice(0, 1) })[0], "1 of 1 stage done");
+    const own = runningBody("k", "implementation", unitRun({ step: "implementation", stages }));
+    assert.equal(own[0] && wordsOf(own[0]), "Stage S2 of 3 · 1 done");
     const units = {
       kind: "tracking",
       rows: [
@@ -169,6 +192,11 @@ describe("src/boards/plan-board/step-bodies.js", () => {
       "✕ Quality Review 1 · changes requested 2 findings (2 code) route: a Correction, then the next review",
       "… Quality Review 2 · in progress",
     ]);
+    const halted = { step: "halted", resume: "qa" };
+    assert.deepEqual(says("qa", halted), ["Quality Review 1 running"]);
+    assert.equal(says("qa", { ...halted, qa: [review] })[0], "Quality Review 2 running");
+    const reviewing = [review, { ...review, pass: 2 }, { pass: 3, verdict: "running" }];
+    assert.equal(says("qa", { qa: reviewing })[0], "Quality Review 3 running");
     const history = {
       remediation: [
         { remediation: { pass: 1, route: "remediation" }, since: AT, ended: AT },
@@ -185,6 +213,8 @@ describe("src/boards/plan-board/step-bodies.js", () => {
       "Before this one Correction: answering Quality Review 1 · a Correction, then the next review " + `ended ${AT}`,
     ]);
     assert.equal(at(`k/before/${AT}`, ...fix).kind, "Group");
+    assert.deepEqual(lines(at("k/stages", ...fix)), ["Fixes · in progress ▶ in progress"]);
+    assert.equal(says("remediation", { qa: [review] })[0], "Answering Quality Review 1 · changes requested");
   });
 
   it("draws the body of the running landing", () => {
@@ -209,6 +239,7 @@ describe("src/boards/plan-board/step-bodies.js", () => {
       "The test report of Quality Review 1: build/r.html (a build output, not committed)",
       "1 of 3 stages done · 2 in parallel",
     ]);
+    assert.equal(says("document", { document: { tasks: tasks.slice(1) } })[1], "1 of 2 stages done");
     const event = { name: "landing", note: "accepted, PR #7" };
     assert.deepEqual(says("landing", { steps: ["document", "landing"], event }), [
       "The documents and the state boards are on the branch; the land is accepted ( PR #7 ): the branch carries the " +
@@ -309,7 +340,26 @@ describe("src/boards/plan-board/step-bodies.js", () => {
       said("plan", { plan: written, endedBy: "plan-accepted" })[0],
       "1 of 2 plan stages done · plan accepted",
     );
+    assert.equal(
+      said("plan", { plan: written, endedBy: "halted" })[0],
+      "1 of 2 plan stages done · not accepted in this visit",
+    );
     assert.deepEqual(said("plan", { endedBy: "halted" }).slice(1), ["The plan was not accepted in this visit."]);
+    assert.deepEqual(
+      ["halted", "plan-accepted"].map((endedBy) => statuses(finished("plan", { endedBy }), "k/bar")),
+      [
+        ["plan writing: done", "plan accepted: todo"],
+        ["plan writing: done", "plan accepted: done"],
+      ],
+    );
+    assert.deepEqual(said("interview", { interview: [{ text: "Which?", answer: "This" }] }), [
+      "1 of 1 question answered ✓ answered Which? answer This",
+    ]);
+    const steps = [{ name: "Fixes", state: "done" }];
+    assert.deepEqual(said("remediation", { remediation: { pass: 1, steps } }), [
+      "Answering Quality Review 1",
+      "Fixes · done ✓ done",
+    ]);
     assert.equal(said("plan", { endedBy: "plan-accepted" }).length, 1);
     assert.deepEqual(said("branch"), ["No branch is recorded for this step."]);
     assert.deepEqual(said("branch", { branch: "feat/x" }), ["The branch: feat/x ."]);
@@ -336,6 +386,7 @@ describe("src/boards/plan-board/step-bodies.js", () => {
     assert.deepEqual(said("sub-issues", units), ["1 of 2 units filed as sub-issues"]);
     assert.deepEqual(said("sub-issues", units, {}, { spans: "repos" }), ["1 of 2 units filed"]);
     assert.deepEqual(said("boards", units), ["1 of 2 units with a board"]);
+    assert.deepEqual(said("boards"), []);
     assert.deepEqual(said("other"), []);
   });
 
@@ -353,6 +404,20 @@ describe("src/boards/plan-board/step-bodies.js", () => {
       "The review had approved; the land was accepted and merged in PR #7 .",
     ]);
     assert.deepEqual(said("landing"), ["The review had approved; the merge followed."]);
+  });
+
+  it("counts the questions that are back, and says when nothing was to be researched", () => {
+    /** @param {readonly string[]} states */
+    const count = (states) => {
+      const questions = states.map((state, index) => ({ question: `q${index}`, state }));
+      return wordsOf(at("k/count", ...running("research", { questions })));
+    };
+    assert.equal(count(["complete", "complete"]), "2 of 2 questions returned · research complete");
+    assert.equal(count(["complete", "returned"]), "2 of 2 questions returned");
+    assert.equal(count(["complete", "verifying", "planning"]), "2 of 3 questions returned · 1 verifying");
+    assert.deepEqual(says("research", { research: { nothing: true } }), [
+      "Nothing to research: no question needed research, so the next step followed.",
+    ]);
   });
 
   it("reads the research phase from the questions where none is named", () => {
@@ -379,9 +444,9 @@ describe("src/boards/plan-board/step-bodies.js", () => {
   });
 
   it("says the stages a fix takes while none is recorded", () => {
-    /** @param {string} [route] */
-    const expected = (route) => {
-      const body = running("remediation", { qaMax: 3, remediation: { pass: 1, ...(route && { route }) } });
+    /** @param {string} [route] @param {object} [wip] */
+    const expected = (route, wip = { qaMax: 3 }) => {
+      const body = running("remediation", { remediation: { pass: 1, ...(route && { route }) }, ...wip });
       assert.equal(
         wordsOf(at("k/note", ...body)),
         "Correction or Resolution after a Quality Review; each stage is recorded as it runs.",
@@ -400,6 +465,10 @@ describe("src/boards/plan-board/step-bodies.js", () => {
       next,
     ]);
     assert.deepEqual(expected("remediation"), ["Fixes for Quality Review 1's findings · in progress", next]);
+    assert.deepEqual(expected("remediation", { remediation: { route: "remediation" } }), [
+      "Fixes for Quality Review ?'s findings · in progress",
+      "Quality Review ? · to come",
+    ]);
     assert.deepEqual(expected(), [
       "Fixes for the findings of Quality Review 1, with a plan re-pass first where the plan itself is wrong · in progress",
       next,
@@ -411,6 +480,7 @@ describe("src/boards/plan-board/step-bodies.js", () => {
       { id: "a", name: "The one", unit: { n: 1, issue: 5, board: "5-a/dashboard.html" } },
       { id: "b", name: "The two", unit: { n: 2, issue: 6 } },
       { id: "c", unit: { n: 3 } },
+      { id: "d" },
     ];
     /** @param {string} step @param {object} [wip] @param {object} [fields] */
     const units = (step, wip = {}, fields = {}) => {
@@ -437,6 +507,16 @@ describe("src/boards/plan-board/step-bodies.js", () => {
       ["k/units/unit/b", "k/units/unit/c"],
     ]);
     assert.equal(units("boards", {}, { spans: "repos" })[3], "… to come 3. c its issue first");
+    const unnumbered = [
+      { id: "a", name: "The one", unit: {} },
+      { id: "b", unit: { slug: "two" } },
+      { id: "c", unit: { n: 7 } },
+    ];
+    assert.deepEqual(units("sub-issues", {}, { rows: unnumbered }).slice(1, 4), [
+      "▶ in progress 1. The one to file",
+      "… to come 2. two to file",
+      "… to come 7. c to file",
+    ]);
     const waiting = runningBody("k", "sub-issues", scopeOf({ kind: "tracking", rows, wip: { step: "halted" } }));
     assert.equal(lines(at("k/units", ...waiting))[3], "… to come 3. c to file");
     assert.deepEqual(says("boards"), [
@@ -444,8 +524,18 @@ describe("src/boards/plan-board/step-bodies.js", () => {
         "not started.",
       "The units come from the architecture; none is on the board yet.",
     ]);
+    const filed =
+      "The plan has landed: each unit of its architecture is filed as a sub-issue of this one. A unit's board " +
+      "appears when its run starts.";
+    const spanning =
+      "The plan has landed: each unit of its architecture is filed in its own repository, as an issue this one waits " +
+      "on.";
     const line = { line: { name: "one-branch" }, document: { tasks: [{ id: "readme", state: "done" }] } };
-    assert.deepEqual(says("sub-issues", line, { kind: "tracking" }).slice(0, 2), [
+    const tracking = { kind: "tracking" };
+    assert.equal(says("sub-issues", {}, tracking)[0], filed);
+    assert.equal(says("sub-issues", {}, { ...tracking, spans: "repos" })[0], spanning);
+    assert.equal(says("sub-issues", line, { ...tracking, spans: "repos" })[0], spanning);
+    assert.deepEqual(says("sub-issues", line, tracking).slice(0, 2), [
       "The plan's documents are on its branch: each unit of its architecture is filed as a sub-issue of this one; each " +
         "unit lands into that branch, and the tracking issue's own landing, after the last of them, merges the branch " +
         "into the default branch. A unit's board appears when its run starts.",

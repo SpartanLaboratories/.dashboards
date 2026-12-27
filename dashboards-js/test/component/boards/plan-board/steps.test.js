@@ -159,6 +159,8 @@ describe("src/boards/plan-board/steps.js", () => {
     assert.equal(next("landing"), "Landed");
     assert.equal(next("landing", { steps: ["landing"] }), "Landed");
     assert.equal(next("landing", { steps: ["landing", "merge"] }), "Merge");
+    const orFixes = "or a Correction or Resolution if the review requests changes";
+    assert.equal(next("qa", { steps: ["qa", "document"] }), `Document, ${orFixes}`);
     assert.equal(next("qa"), "Document, or a Correction or Resolution if the review requests changes");
     assert.equal(next("remediation"), "Quality Review: the next review");
     assert.equal(next("document"), "Landing");
@@ -257,6 +259,7 @@ describe("src/boards/plan-board/steps.js", () => {
   it("moves a step a board does not have", () => {
     assert.equal(stepAt({ label: "Findings returned" }, { steps: ["sizing", "plan"] }), "plan");
     assert.equal(stepAt({ label: "Findings returned" }, { steps: ["sizing", "research"] }), "research");
+    assert.equal(stepAt({ label: "Halted at the branch" }, { steps: ["sizing", "plan"] }), "branch");
     assert.equal(stepAt({ label: "Plan accepted" }, { tracking: true }), "landing");
     assert.equal(stepAt({ label: "Findings returned" }, { tracking: true, steps: ["plan"] }), "landing");
   });

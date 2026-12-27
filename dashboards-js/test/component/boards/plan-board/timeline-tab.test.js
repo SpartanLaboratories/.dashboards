@@ -41,6 +41,8 @@ describe("src/boards/plan-board/timeline-tab.js", () => {
       "tile/timeline/words",
       "tile/timeline/bar",
     ]);
+    assert.equal(wordsOf(at("tile/timeline/note", tab)), "so far · 1 Oct 2026");
+    assert.equal(wordsOf(at("tile/timeline/words", tab)), "as of: the step running, to the board's last update");
     assert.deepEqual(lines(at("tile/timeline/legend", tab)), ["planning: Sizing · Plan"]);
     const bar = at("tile/timeline/bar", tab);
     assert.ok(bar.kind === "Timeline");
@@ -68,6 +70,29 @@ describe("src/boards/plan-board/timeline-tab.js", () => {
     assert.ok(tile.kind === "Tile");
     assert.equal(tile.figure, "—");
     assert.deepEqual(keys(tile), ["tile/timeline/note"]);
+    assert.equal(wordsOf(at("tile/timeline/note", tab)), "no step recorded");
+  });
+
+  it("sums each kind of work, a fix by its route", () => {
+    const history = {
+      plan: [{ since: on("09:00"), ended: on("10:00") }],
+      remediation: [
+        { since: on("10:00"), ended: on("11:00") },
+        { since: on("11:00"), ended: on("12:00"), remediation: { pass: 2, route: "re-plan-then-remediation" } },
+      ],
+      landing: [{ ended: on("13:00") }],
+    };
+    const tab = tabOf(
+      { step: "landed", steps: ["plan", "remediation", "x", "landing"], history },
+      { asBuilt: { approx: [{ step: "landing", since: on("12:30"), source: "arrival" }] } },
+    );
+    const tile = at("tile/timeline", tab);
+    assert.equal("figure" in tile && tile.figure, "≈ 3 h 30 min");
+    assert.deepEqual(lines(at("tile/timeline/legend", tab)), [
+      "planning: Plan",
+      "checking: Resolution",
+      "landing: Landing",
+    ]);
   });
 
   it("notes what is not summed and what is approximate", () => {
@@ -81,6 +106,16 @@ describe("src/boards/plan-board/timeline-tab.js", () => {
       noteOf({ step: "landed", steps, history }),
       "1 Oct 2026 – 3 Oct 2026 · not summed: Plan (a bound not recorded) · " +
         "not summed: Sizing (bounds out of order) · no record of: Interview, Branch, Quality Review, Landing",
+    );
+    const nextDay = "2026-10-02T09:00:00Z";
+    const planned = { step: "plan", steps: ["sizing", "plan"], since: on("10:00"), updated: nextDay };
+    assert.equal(
+      noteOf({ ...planned, history: { sizing: [{ since: on("09:00"), ended: on("10:00") }] } }),
+      "so far · 1 Oct 2026",
+    );
+    assert.equal(
+      noteOf({ ...planned, since: "2026-10-01" }),
+      "so far · 1 Oct 2026 · not summed: Plan (a bound not recorded) · no record of: Sizing",
     );
     const approx = [
       { step: "plan", since: on("08:00"), source: "arrival" },
@@ -134,6 +169,9 @@ describe("src/boards/plan-board/timeline-tab.js", () => {
       "— not recorded · ≈ the time the update arrived · by: the step under way at its first commit · " +
         "merged: the run's end, the merge",
     );
+    const disordered = { sizing: [{ since: on("09:00"), ended: on("08:00") }] };
+    const unsummed = tabOf({ step: "landed", history: disordered });
+    assert.equal(wordsOf(at("tile/timeline/words", unsummed)), "— not recorded");
     const running = tabOf({ step: "plan", updated: on("10:30") });
     assert.equal(
       wordsOf(at("tile/timeline/words", running)),

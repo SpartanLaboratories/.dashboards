@@ -135,6 +135,14 @@ describe("src/boards/dependencies.js", () => {
     );
     assert.deepEqual(lines(closed), ["#5", "✕ dropped", "no rule", "closed · not planned"]);
     assert.deepEqual(keys(closed), ["k/#5/number", "k/#5/state", "k/#5/why", "k/#5/closed"]);
+    assert.deepEqual(keys(unit), ["k/unit-3/number", "k/unit-3/state"]);
+    /** @param {Partial<import("../../../src/boards/types.js").Dependency>} fields */
+    const said = (fields) =>
+      lines(waitsOnLines("k", [{ issue: 5, state: "CLOSED", locality: null, ...fields }], PLACE)[0]);
+    assert.deepEqual(said({ build: "clear" }), ["#5", "✓ clear"]);
+    assert.deepEqual(said({ build: "clear", stateReason: "NOT_PLANNED" }), ["#5", "✓ clear", "closed · not planned"]);
+    assert.deepEqual(said({ build: "blocking" }), ["#5", "⊘ blocking", "closed"]);
+    assert.deepEqual(said({ via: "#7" }), ["#5", "a duplicate: the state of #7", "closed"]);
     assert.deepEqual(at("k/unit-3/number", unit), { kind: "Text", key: "k/unit-3/number", text: "a" });
   });
 
@@ -155,6 +163,13 @@ describe("src/boards/dependencies.js", () => {
       "✓ clear, a dependency's build state: its code is merged",
       "⌂ repo, a dependency's locality: this repository",
     ]);
+    const [external] = entries({ waitsOn: [{ issue: 2, locality: "external-p" }] });
+    assert.equal(
+      external && wordsOf(external),
+      "↗ external · name, a dependency's locality: outside both organizations, named by its owner",
+    );
+    const [unruled] = entries({ waitsOn: [{ issue: 2, locality: null, why: "x" }] });
+    assert.equal(unruled && wordsOf(unruled), "a dependency with no build state or locality drawn: no rule fits");
     const holds = entries({ holds: new Set(["blocks"]) });
     assert.deepEqual(holds.map((entry) => [entry.key, wordsOf(entry)]), [
       ["k/hold-blocks", "⊘ blocks, this issue is still open: it holds these issues up"],

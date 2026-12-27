@@ -4,6 +4,8 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import {
   landedTogether,
+  momentFact,
+  nameOfRow,
   pointList,
   questionList,
   reviewBlock,
@@ -12,7 +14,7 @@ import {
   waitLine,
   waitingQuestions,
 } from "../../../../src/boards/plan-board/run-parts.js";
-import { at, lines, wordsOf } from "../trees.js";
+import { at, keys, lines, wordsOf } from "../trees.js";
 import { boardOf, modelOf, rowIn, scopeOf, unitScopeOf } from "./models.js";
 
 const STAMP = "2026-10-01T10:00:00Z";
@@ -33,6 +35,7 @@ describe("src/boards/plan-board/run-parts.js", () => {
       [scope.base, scope.run.step, scope.standing.step, scope.standing.kind, scope.refs.folder, scope.unit?.id],
       ["wip/unit/a", "halted", "plan", "halted", "docs/plans/1-a/5-a", "a"],
     );
+    assert.equal(scopeOf({ wip: { step: "halted", resume: "plan" } }).standing.step, "plan");
     const board = boardOf({ kind: "tracking", rows: [{ id: "a", unit: { n: 1, live: { step: "plan" } } }] });
     assert.equal(unitScope(rowIn(board), "k", board), undefined);
   });
@@ -43,14 +46,18 @@ describe("src/boards/plan-board/run-parts.js", () => {
         asked: [
           { text: "Which `one`?", answer: "The first", answered: STAMP },
           { text: "And then?", options: ["go", "stop"], asked: STAMP },
+          { text: "Now?", asked: "2026-10-01", answered: STAMP },
+          { text: "Why?", answer: "So" },
         ],
       },
     });
     const list = questionList("k", run.asked, place, "Asked at the halt");
     assert.deepEqual(lines(list), [
-      "Asked at the halt: 1 of 2 questions answered · 1 waiting",
+      "Asked at the halt: 3 of 4 questions answered · 1 waiting",
       `✓ answered Which one ? answer The first ${STAMP}`,
       `? waiting on you And then? options go stop asked ${STAMP}`,
+      `✓ answered Now? answered ${STAMP}`,
+      "✓ answered Why? answer So",
     ]);
     assert.equal(at("k/2/options/1", list).kind, "Group");
     const one = questionList("k", run.asked.slice(0, 1), place);
@@ -71,12 +78,13 @@ describe("src/boards/plan-board/run-parts.js", () => {
             note: "One fault",
             report: "build/report.html",
           },
-          { pass: 2, verdict: "approved" },
+          { pass: 2, verdict: "approved", at: STAMP, date: "2026-10-02" },
+          { pass: 3, verdict: "approved" },
         ],
       },
     });
-    const [first, second] = run.qa;
-    assert.ok(first !== undefined && second !== undefined);
+    const [first, second, third] = run.qa;
+    assert.ok(first !== undefined && second !== undefined && third !== undefined);
     assert.deepEqual(lines(reviewBlock("k", first, false, place)), [
       "✕ Quality Review 1 · changes requested 1 finding (1 code)",
       "2026-10-01",
@@ -86,6 +94,10 @@ describe("src/boards/plan-board/run-parts.js", () => {
     ]);
     assert.deepEqual(lines(reviewBlock("k", second, false, place)), [
       "✓ Quality Review 2 · approved findings not recorded",
+      STAMP,
+    ]);
+    assert.deepEqual(lines(reviewBlock("k", third, false, place)), [
+      "✓ Quality Review 3 · approved findings not recorded",
     ]);
   });
 
@@ -95,13 +107,18 @@ describe("src/boards/plan-board/run-parts.js", () => {
         open: [
           { text: "A fault", raised: "qa pass 1", ref: "notes.md" },
           { text: "Another", raised: "plan" },
+          { text: "A third" },
         ],
       },
     });
-    assert.deepEqual(lines(pointList("k", run.open, refs, " when it ended")), [
-      "2 open points when it ended",
+    const list = pointList("k", run.open, refs, " when it ended");
+    assert.deepEqual(keys(list), ["k/count", "k/1", "k/2", "k/3"]);
+    assert.deepEqual(keys(at("k/3", list)), ["k/3/state", "k/3/text"]);
+    assert.deepEqual(lines(list), [
+      "3 open points when it ended",
       "! open A fault raised during Quality Review 1 notes.md",
       "! open Another raised at Plan",
+      "! open A third",
     ]);
     assert.equal(wordsOf(at("k/count", pointList("k", run.open.slice(0, 1), refs))), "1 open point");
     assert.equal(pointList("k", [], refs), undefined);
@@ -179,8 +196,23 @@ describe("src/boards/plan-board/run-parts.js", () => {
       "⇧ escalated at Correction of Quality Review 2",
       ["Ring"],
     ]);
+    assert.deepEqual(said({ step: "halted" }), ["⏸ waiting on you", ["Ring"]]);
     assert.deepEqual(said({ step: "cancelled" }), ["✕ run cancelled", undefined]);
     assert.deepEqual(said({ step: "qa" }, { step: "halted" }), ["▶ run at Quality Review", ["Ring"]]);
     assert.equal(at("k/state", runState("k", unitRun({ step: "qa" }), false)).marks, undefined);
+  });
+
+  it("names a Row, and dates a fact, where the data does", () => {
+    const own = scopeOf({ rows: [{ id: "x", name: "The first" }, { id: "a", name: "The one" }, { id: "b" }] });
+    assert.deepEqual(
+      ["a", "b"].map((id) => nameOfRow(id, own)),
+      ["The one", "b"],
+    );
+    const unit = unitRun({ step: "plan", rowNames: { x: "The first", b: "Its own" } });
+    assert.deepEqual(
+      ["a", "b"].map((id) => nameOfRow(id, unit)),
+      ["a", "Its own"],
+    );
+    assert.equal(momentFact("k", "since", undefined), undefined);
   });
 });

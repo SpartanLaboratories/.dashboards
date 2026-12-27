@@ -96,6 +96,38 @@ describe("src/boards/plan-board/stages.js", () => {
     assert.equal(at("k/stage/S1/rows/head/state", late).kind, "Pill");
   });
 
+  it("says of a stage what its state allows", () => {
+    /** @param {string} state @param {boolean} [finished] */
+    const words = (state, finished) => {
+      const stage = { id: "S1", state, report: "Half", rows: ["a"], started: START, finished: END };
+      return lines(drawn([{ ...stage, steps: [{ id: "one" }] }], finished)[0]);
+    };
+    const inside = "Inside the stage ▶ 1-1 One";
+    assert.deepEqual(words("current"), [`▶ in progress 1 Row started ${START}`, inside, "Touches 1 Row a"]);
+    assert.deepEqual(words("todo"), [
+      `… to come 1 Row started ${START}`,
+      "Its substages 1-1 One",
+      "Will touch 1 Row a",
+    ]);
+    assert.deepEqual(words("current", true).slice(1), ["Touched 1 Row a"]);
+    assert.deepEqual(words("done", true).slice(1), ["At its end Half", "Its substages ✓ 1-1 One", "Touched 1 Row a"]);
+  });
+
+  it("says a stage's Rows' state once where they share it, whatever Row the board lacks", () => {
+    const rows = [
+      { id: "a", asBuilt: { state: "amended" } },
+      { id: "b", asBuilt: { state: "deviated" } },
+    ];
+    /** @param {readonly string[]} ids */
+    const touched = (ids) => {
+      const [stage] = drawn([{ id: "S1", state: "done", rows: ids }], false, { rows });
+      const group = at("k/stage/S1/rows", stage);
+      return [keys(at("k/stage/S1/rows/head", group)).length, ...lines(group)];
+    };
+    assert.deepEqual(touched(["a", "zz"]), [2, "Touched 2 Rows + amended", "a", "zz"]);
+    assert.deepEqual(touched(["a", "b"]), [1, "Touched 2 Rows", "+ amended a", "≠ deviated b"]);
+  });
+
   it("draws a stage's substages by where they stand", () => {
     const steps = [
       { id: "done-one", state: "done" },
@@ -134,6 +166,13 @@ describe("src/boards/plan-board/stages.js", () => {
     assert.deepEqual(at("k/stage/S1/steps/step/b/step/y", stage).marks, [{ kind: "FullPulse" }]);
     assert.equal(at("k/stage/S1/steps/step/b/step/z", stage).state, "planned");
     assert.equal(at("k/stage/S1/steps/step-at/3", stage).state, "planned");
+    /** @param {import("../../../../src/elements/types.js").BoardElement} step */
+    const look = (step) => [step.tone, step.state, step.marks, "open" in step];
+    assert.deepEqual(look(at("k/stage/S1/steps/step/done-one", stage)), [undefined, undefined, undefined, false]);
+    assert.deepEqual(look(at("k/stage/S1/steps/step-at/3", stage)), [undefined, "planned", undefined, false]);
+    const [begun] = drawn([{ id: "S1", state: "current", steps: steps.slice(2) }]);
+    const last = at("k/stage/S1/steps/step-at/1", begun);
+    assert.equal("text" in last && last.text, "▶ 1-1 Last · 0 of 1 done · at 1-1-1");
     const [ended] = drawn([{ id: "S1", state: "current", steps }], true);
     assert.deepEqual(keys(ended), ["k/stage/S1/line"]);
   });
@@ -206,7 +245,30 @@ describe("src/boards/plan-board/stages.js", () => {
     const scope = scopeOf({ wip: { step: "plan", plan: { stages } } });
     const [check] = planStageList("k", scope.run.plan?.stages ?? [], scope, { plan: "plan" });
     assert.equal(check?.text, "1 · check/accept, round 2 · in progress · after round 1, accepted");
-    assert.equal(wordsOf(at("k/stage/check/round/1/head", check)), "Round 1 ✓ accepted");
+    assert.equal(
+      wordsOf(at("k/stage/check/round/1", check)),
+      "Round 1 ✓ accepted Yes started not recorded ended not recorded",
+    );
+  });
+
+  it("says of a plan's stage what its record allows", () => {
+    /** @param {readonly object[]} stages */
+    const plan = (stages) => {
+      const scope = scopeOf({ wip: { step: "plan", plan: { stages } } });
+      return planStageList("k", scope.run.plan?.stages ?? [], scope, { plan: "plan" });
+    };
+    /** @param {readonly object[]} stages */
+    const texts = (stages) => plan(stages).map(({ text }) => text);
+    const passed = "1 · write · not recorded";
+    assert.equal(texts([{ id: "write" }, { id: "check", state: "done" }])[0], passed);
+    assert.equal(texts([{ id: "write" }, { id: "check", state: "current" }])[0], passed);
+    assert.equal(texts([{ id: "write" }, { id: "check" }])[0], "1 · write · to come");
+    assert.deepEqual(texts([{ id: "write", rounds: [{ result: "odd" }] }]), ["1 · write · to come · after round 1"]);
+    const timed = { id: "write", state: "done", started: START, finished: END };
+    /** @param {object} stage */
+    const line = (stage) => wordsOf(at("k/stage/write/line", ...plan([stage])));
+    assert.equal(line(timed), `✓ done started ${START} ended ${END}`);
+    assert.equal(line({ ...timed, late: true }), "✓ done · time not recorded started not recorded ended not recorded");
   });
 
   it("draws the stages of a fix and of the Document step", () => {
@@ -219,6 +281,10 @@ describe("src/boards/plan-board/stages.js", () => {
     assert.deepEqual(
       list.map(({ text }) => text),
       ["The fixes, round 2 · done", "The next review · to come"],
+    );
+    assert.deepEqual(
+      list.map(({ key }) => key),
+      ["k/stage-at/1", "k/stage-at/2"],
     );
     assert.deepEqual(list.map(lines), [
       ["✓ done", "Reopened Again", "At its end Fixed", "Round 1 Once"],

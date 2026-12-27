@@ -49,7 +49,7 @@ describe("src/boards/plan-board/design.js", () => {
       "Verdict The decision and its defence, or why the gap stays",
       "As built What exists now, and every change from the verdict Built",
     ]);
-    assert.deepEqual(keys(at("design/head/name", tab)), []);
+    assert.deepEqual(at("design/head/name", tab), { kind: "Cell", key: "design/head/name", text: "Row" });
     assert.deepEqual(keys(at("design/head/gap", tab)), ["design/head/gap/question", "design/head/gap/milestone"]);
     assert.deepEqual(keys(at("design/head/gap/milestone", tab)), [
       "design/head/gap/milestone/label",
@@ -70,7 +70,11 @@ describe("src/boards/plan-board/design.js", () => {
     assert.deepEqual(said({ foundation }, "verdict"), []);
     assert.deepEqual(said({ foundation: {} }, "considered"), []);
     assert.deepEqual(said({ foundation, status: "built" }, "gap"), []);
-    assert.equal(lines(at("design/head", tabOf({ kind: "tracking" })))[0], "Unit");
+    const heads = lines(at("design/head", tabOf({ kind: "tracking" })));
+    assert.deepEqual(
+      heads.map((words) => words.split(" ")[0]),
+      ["Unit", "Gap", "Considered", "Verdict", "As"],
+    );
   });
 
   it("marks a column at work on its head", () => {
@@ -215,7 +219,11 @@ describe("src/boards/plan-board/design.js", () => {
     assert.deepEqual(cell("considered"), ["0 options", "Not yet written."]);
     assert.deepEqual(cell("verdict"), ["0 steps · 0 tests · 0 risks", "Not yet written."]);
     assert.deepEqual(cell("built"), ["… pending", "Not built yet.", "0 changes · 0 commits"]);
-    assert.equal(at("design/row/a/built", tab).state, "planned");
+    assert.deepEqual(
+      elementsOf(at("design/row/a", tab)).flatMap(({ key, state }) => (state === undefined ? [] : [key])),
+      ["design/row/a/built", "design/row/a/built/state/pill"],
+    );
+    assert.deepEqual(keys(tab), ["design/lede", "design/rows", "design/legend/states"]);
     assert.deepEqual(markedKeys(tab), []);
   });
 
@@ -233,7 +241,11 @@ describe("src/boards/plan-board/design.js", () => {
       kind: "tracking",
       rows: [
         { id: "a", unit: { n: 1, issue: 5, slug: "one", dump, folder: "docs/a" }, asBuilt: { state: "landed", pr: 9 } },
-        { id: "b", unit: { n: 2, issue: 6 }, asBuilt: { state: "landed" } },
+        {
+          id: "b",
+          unit: { n: 2, issue: 6, folder: "docs/b", board: "docs/b/dashboard.html" },
+          asBuilt: { state: "landed" },
+        },
         { id: "c", unit: { n: 3, issue: 7, blockedBy: [5, 8] } },
       ],
       wip: { step: "implementation", next: "c" },
@@ -259,8 +271,12 @@ describe("src/boards/plan-board/design.js", () => {
       "ABI dump · not recorded",
       "0 changes · 0 commits",
     ]);
-    assert.equal(wordsOf(at("design/row/c/built/next", tab)).startsWith("UP NEXT"), true);
-    assert.equal(wordsOf(at("design/row/c/built/next", tab)).endsWith("#8"), true);
+    assert.deepEqual(lines(at("design/row/c/built", tab)), [
+      "… pending",
+      "UP NEXT ⊘ blocked by #8",
+      "Not built yet.",
+      "0 changes · 0 commits",
+    ]);
     assert.deepEqual(marksAt(tab, "design/row/c/built"), [{ kind: "Ring", tone: "accent" }]);
     assert.deepEqual(markedKeys(tab), ["design/row/c/built"]);
   });
@@ -310,5 +326,21 @@ describe("src/boards/plan-board/design.js", () => {
       "design/legend/kinds",
     ]);
     assert.deepEqual(legends({}), []);
+  });
+
+  it("draws a Row that is left as it is, and one with two options taken", () => {
+    const options = [
+      { id: "o1", name: "One", verdict: "accepted", link: "plan.md#1" },
+      { id: "o2", name: "Two", verdict: "partial", chosen: true, link: "plan.md#2" },
+    ];
+    const tab = tabOf({ rows: [{ id: "a", options, verdict: { kind: "leave", summary: "It stands." } }] });
+    assert.deepEqual(lines(at("design/row/a/verdict", tab)), ["leave as is 0 steps · 0 tests · 0 risks", "It stands."]);
+    assert.equal(wordsOf(at("design/row/a/considered/link", tab)), "alternatives plan.md#1");
+  });
+
+  it("draws an issue board's Row as no unit", () => {
+    const tab = tabOf({ rows: [{ id: "a", unit: { n: 1, issue: 5 }, asBuilt: { state: "landed" } }] });
+    assert.deepEqual(lines(at("design/row/a/name", tab)), ["no system recorded"]);
+    assert.deepEqual(lines(at("design/row/a/built", tab)), ["✓ landed", "0 changes · 0 commits"]);
   });
 });

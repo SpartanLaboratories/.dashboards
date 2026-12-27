@@ -3,6 +3,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import {
+  builtWords,
   dumpWords,
   landingChips,
   optionLine,
@@ -83,6 +84,18 @@ describe("src/boards/plan-board/row-parts.js", () => {
     assert.equal(statementList("k", [], board.refs, { numbered: false, marked: false }), undefined);
   });
 
+  it("says a built Row in its statements, else in its summary", () => {
+    /** @param {object} asBuilt */
+    const words = (asBuilt) => {
+      const { board, row } = drawn({ asBuilt: { summary: "In short", ...asBuilt } });
+      return builtWords("k", row, board).map(wordsOf);
+    };
+    const statements = [{ text: "One" }];
+    assert.deepEqual(words({ state: "landed", statements }), ["One"]);
+    assert.deepEqual(words({ state: "partially-built", statements }), ["In short", "One"]);
+    assert.deepEqual(words({ state: "landed" }), ["In short"]);
+  });
+
   it("shows a unit's landing", () => {
     const merge = "abcdef1234";
     /** @param {object} unit */
@@ -127,6 +140,10 @@ describe("src/boards/plan-board/row-parts.js", () => {
     const reading = { status: "building", step: "plan", chain: { landed: 1, total: 2, started: true }, asOf: STAMP };
     assert.deepEqual(said([{ id: "a", unit: { n: 1, issue: "o/lib#5", reading } }]), [
       `in o/lib: in progress (Plan) · 1 of 2 units of its own landed as of ${STAMP}`,
+    ]);
+    const none = { ...reading, chain: { landed: 0, total: 0 } };
+    assert.deepEqual(said([{ id: "a", unit: { n: 1, issue: "o/lib#5", reading: none } }]), [
+      `in o/lib: in progress (Plan) as of ${STAMP}`,
     ]);
     assert.deepEqual(said([{ id: "a", unit: { n: 1, issue: "o/lib#5", reading: { unread: true } } }]), [
       "its progress is not read on this board: o/lib's own work board has it",

@@ -31,9 +31,9 @@ gives, save what [Deviations](#deviations) names.
 | Check | Result |
 |---|---|
 | `npm ci`, in a copy of the working tree with no `node_modules` | exit 0 |
-| `npm test`, in the same copy | 1,219 tests: 1,218 passing and one skipped, `writes to a path in Windows' long form, whose drive has a colon` of `test/integration/cli/files.test.js`, which only Windows runs |
-| `npm run typecheck`, in the same copy | exit 0 |
-| `node test/gating/boards/write-expected.js`, twice, in the same copy | all 21 expected documents unchanged both times, the five that stood before among them |
+| `npm test` | 1,234 tests: 1,233 passing and one skipped, `writes to a path in Windows' long form, whose drive has a colon` of `test/integration/cli/files.test.js`, which only Windows runs |
+| `npm run typecheck` | exit 0 |
+| `node test/gating/boards/write-expected.js`, twice | all 21 expected documents unchanged both times, the five that stood before among them |
 | The whole suite | 56 s; the plan gives 47 s for the 896 tests before the change |
 | What must not change | `git diff --stat` is empty for every path of [Not changed, and why](plan.md#not-changed-and-why), the five standing expected documents first |
 | The README's example | prints `[ 'Design', 'Timeline' ]` |
@@ -44,12 +44,12 @@ Each set by itself, before and after:
 
 | Set | Tests before | Tests after | Time before | Time after |
 |---|---|---|---|---|
-| gating | 166 | 174 | 11.1 s | 19.8 s |
-| component | 616 | 884 | 5.3 s | 5.8 s |
+| gating | 166 | 174 | 11.1 s | 20.6 s |
+| component | 616 | 899 | 5.3 s | 6.0 s |
 | integration | 17 | 17 | 0.3 s | 0.1 s |
-| deterministic | 54 | 95 | 1.5 s | 2.7 s |
-| nonfunctional | 36 | 41 | 35.4 s | 31.5 s |
-| e2e | 7 | 8 | 0.8 s | 0.6 s |
+| deterministic | 54 | 95 | 1.5 s | 2.8 s |
+| nonfunctional | 36 | 41 | 35.4 s | 33.2 s |
+| e2e | 7 | 8 | 0.8 s | 0.7 s |
 
 The large boards, each made and validated, against a limit of 30 s: 200 Rows 0.7 s; 100 units 0.3 s; 1,000 visits 0.5 s;
 the wide and the deep substages 0.1 s.
@@ -265,11 +265,13 @@ in, or `src/kinds/shipped.js`, or what else is named.
 | says why there is no Row | `plan-board/design.js`, `noneWords` | `tracking` | `!(tracking)` |
 | draws each Cell with everything | `plan-board/design.js`, `verdictParts` | `` factGroup(`${key}/link`, "plan", referenceOf(`${key}/link/ref`, row.v… `` | left out |
 | draws each Cell with nothing | `plan-board/design.js`, `gapParts` | `` ?? Text({ key: `${key}/text`, text: "Not yet written." }) `` | left out |
-| draws a tracking board's Row that is no unit | `plan-board/design.js`, `dumpCaption` | `!model.tracking \|\| row.unit === undefined` | `!model.tracking` |
 | draws a unit's Cells | `plan-board/design.js`, `nameParts` | `` issue === undefined ? undefined : issueChip(`${key}/issue`, issue, re… `` | left out |
+| draws a tracking board's Row that is no unit | `plan-board/design.js`, `dumpCaption` | `!model.tracking \|\| row.unit === undefined` | `!model.tracking` |
 | marks what each Cell shows | `plan-board/design.js`, `cellMarks` | `tone: RESEARCH_STATES[research].tone` | left out |
 | marks a unit by its own run, and one that is being filed | `plan-board/design.js`, `cellMarks` | `"name"` | `"namex"` |
 | explains what the Rows drew | `plan-board/design.js`, `LEGENDS` | `"options"` | `"optionsx"` |
+| draws a Row that is left as it is, and one with two options taken | `plan-board/design.js`, `verdictParts` | `kind === "leave" ? "leave as is" : "build"` | `"build"` |
+| draws an issue board's Row as no unit | `plan-board/design.js`, `dumpCaption` | `!model.tracking \|\| row.unit === undefined` | `row.unit === undefined` |
 
 **`component/boards/plan-board/header.test.js`**
 
@@ -291,6 +293,7 @@ in, or `src/kinds/shipped.js`, or what else is named.
 | reads the stages the trail tells | `plan-board/history.js`, `againStage` | `"todo"` | `"todox"` |
 | reads the questions the trail names | `plan-board/history.js`, `questionsInTrail` | `"returned"` | `"returnedx"` |
 | names and sums up each visit | `plan-board/history.js`, `visitName` | `+` | `-` |
+| gives each visit its identity and its verdict | `plan-board/history.js`, `visitedOf` | `...(verdict === undefined ? {} : { verdict })` | left out |
 
 **`component/boards/plan-board/inspector.test.js`**
 
@@ -304,6 +307,8 @@ in, or `src/kinds/shipped.js`, or what else is named.
 | says what a section's entry does not know | `plan-board/inspector.js`, `notCopiedWords` | `!citations.some(({ statement }) => sectionLabel(statement).guessed)` | `citations.some(({ statement }) => sectionLabel(statement).guessed)` |
 | draws a unit's part | `plan-board/inspector.js`, `unitParts` | `` `${key}/dump` `` | `` `x${key}/dump` `` |
 | draws a file tree as a Group of its own | `plan-board/inspector.js`, `treeOf` | `` `${parent}/${level}/${keyPart(name)}` `` | `` `x${parent}/${level}/${keyPart(name)}` `` |
+| draws what a unit waits on, what it holds up and what it is known by | `plan-board/inspector.js`, `dependenciesOf` | `state === "dropped" ? "dropped" : "blocking"` | `"blocking"` |
+| says a unit's report once, and of its dump what is recorded | `plan-board/inspector.js`, `unitRun` | `standing.kind === "halted" && run.waitingOn === undefined` | `run.waitingOn === undefined` |
 
 **`component/boards/plan-board/kind.test.js`**
 
@@ -313,6 +318,7 @@ in, or `src/kinds/shipped.js`, or what else is named.
 | makes a valid document of the smallest board | `plan-board/kind.js`, `makeTree` | `"footer/columns"` | `"footer/columnsx"` |
 | makes a tracking board and a roadmap with no unit | `plan-board/kind.js`, `makeTree` | `designTab(board)` | left out |
 | explains the systems' colours | `plan-board/kind.js`, `makeTree` | `"archived"` | `"archivedx"` |
+| reads the first document alone | `reading.js`, `readFirst` | `documents[0]` | `documents.at(-1)` |
 | gives the problems and no tree | `plan-board/kind.js`, `makeTree` | `!read.success` | `!(!read.success)` |
 
 **`component/boards/plan-board/legends.test.js`**
@@ -354,9 +360,11 @@ in, or `src/kinds/shipped.js`, or what else is named.
 | reads the issues that landed together with one | `plan-board/read.js`, `readUnit` | `landedWith: landing.landedWith ?? NONE` | left out |
 | reads a change's settled option in both forms | `plan-board/read.js`, `readSettles` | `isObject(value)` | `!(isObject(value))` |
 | reads a dump with all its figures, else none | `plan-board/read.js`, `readDump` | `\|\|` | `&&` |
+| reads a chain's figures in both halves, else none | `plan-board/read.js`, `readReading` | `landed === undefined \|\| total === undefined` | `landed === undefined` |
 | reads past what it does not draw | `plan-board/read.js`, `readRow` | `"id"` | `"idx"` |
 | reads the older forms | `plan-board/read.js`, `readLinks` | `?? NONE` | left out |
 | refuses a fault in a unit's mirror at its place | `plan-board/read.js`, `readRow` | `"id"` | `"idx"` |
+| gives every problem in the document's order | `reading.js`, `problemsOf` | `inDocumentOrder(document, problems)` | `problems.toReversed()` |
 
 **`component/boards/plan-board/references.test.js`**
 
@@ -380,6 +388,7 @@ in, or `src/kinds/shipped.js`, or what else is named.
 | shows a Row's state, and where it moved | `plan-board/row-parts.js`, `stateElement` | `` Text({ key: `${key}/to`, text: "→" }) `` | left out |
 | labels a section by the first rule that holds | `plan-board/row-parts.js`, `headingLabel` | `""` | `"x"` |
 | lists statements with their § Chips | `plan-board/row-parts.js`, `statementList` | `` text: `${index + 1}.` `` | left out |
+| says a built Row in its statements, else in its summary | `plan-board/row-parts.js`, `builtWords` | `isUnderWay` | `true` |
 | shows a unit's landing | `plan-board/row-parts.js`, `landingChips` | `href: commitUrl(repo, merge)` | left out |
 | says what a unit's run or reading is | `plan-board/row-parts.js`, `needLine` | `", from"` | `", fromx"` |
 | writes a dump in words | `plan-board/row-parts.js`, `dumpWords` | `dumps === 0` | `!(dumps === 0)` |
@@ -400,6 +409,7 @@ in, or `src/kinds/shipped.js`, or what else is named.
 | says nothing of a wait on a board that has landed or was stopped | `plan-board/standing.js`, `runStandingOf` | `!over && (` | `(` |
 | says which issues landed together with one | `plan-board/run-parts.js`, `landedTogether` | `"landed together with"` | `"landed together withx"` |
 | says a unit's run in a word | `plan-board/run-parts.js`, `runState` | `isWaiting` | `!(isWaiting)` |
+| names a Row, and dates a fact, where the data does | `plan-board/run-parts.js`, `nameOfRow` | `unit === undefined ? row?.name : mirrored` | `row?.name` |
 
 **`component/boards/plan-board/stages.test.js`**
 
@@ -408,11 +418,14 @@ in, or `src/kinds/shipped.js`, or what else is named.
 | draws a stage as a Disclosure that names it whole | `plan-board/stages.js`, `stageDisclosure` | `true` | `false` |
 | closes every stage of a finished view | `plan-board/stages.js`, `stageDisclosure` | `state: "planned"` | left out |
 | holds a stage's parts | `plan-board/stages.js`, `statusLine` | `` `${key}/finished` `` | `` `x${key}/finished` `` |
+| says of a stage what its state allows | `plan-board/stages.js`, `touchWords` | `state === "current" ? "Touches" : "Will touch"` | `"Touches"` |
+| says a stage's Rows' state once where they share it, whatever Row the board lacks | `plan-board/stages.js`, `rowsOf` | `others.length === 0 ? first : undefined` | `first` |
 | draws a stage's substages by where they stand | `plan-board/stages.js`, `pathAtWork` | `...pathAtWork(first.steps)` | left out |
 | names a unit's Rows from its mirror | `plan-board/stages.js`, `touchWords` | `"Touches"` | `"Touchesx"` |
 | names a stage by its id where it has no name | `plan-board/stages.js`, `idWords` | `/[-_]+/gu` | `/(?!)/` |
 | draws the plan and architecture stages | `plan-board/stages.js`, `planStageList` | `rounds.length === 0` | `!(rounds.length === 0)` |
 | says that a round of a plan's stage was accepted | `plan-board/stages.js`, `resultLook` | `PLAN_STAGE_STATES.accepted` | `PLAN_STAGE_STATES["sent-back"]` |
+| says of a plan's stage what its record allows | `plan-board/stages.js`, `planStageList` | `later.state === "done" \|\| later.state === "current"` | `later.state === "done"` |
 | draws the stages of a fix and of the Document step | `plan-board/stages.js`, `roundsOf` | `ofPlan` | `!(ofPlan)` |
 | draws nothing of no stage | `plan-board/stages.js` | `return stages.map` | an empty list given one stage to come |
 
@@ -468,6 +481,7 @@ in, or `src/kinds/shipped.js`, or what else is named.
 | draws the body of a step the board does not know | `plan-board/step-bodies.js`, `runningBody` | `text: "Nothing recorded for this step."` | left out |
 | draws the body of each finished step | `plan-board/step-bodies.js`, `FINISHED` | `` said(`${key}/words`, isAccepted ? undefined : "The plan was not accep… `` | left out |
 | says how a landing went | `plan-board/step-bodies.js`, `landedWords` | `===` | `!==` |
+| counts the questions that are back, and says when nothing was to be researched | `plan-board/step-bodies.js`, `researchBody` | `isComplete ? " · research complete" : ""` | `""` |
 | reads the research phase from the questions where none is named | `plan-board/step-bodies.js`, `researchBody` | `status: statusOf(index)` | left out |
 | says the stages a fix takes while none is recorded | `plan-board/step-bodies.js`, `expectedStages` | `` `${reviewName(pass === undefined ? undefined : pass + 1)}${limit}` `` | `` `x${reviewName(pass === undefined ? undefined : pass + 1)}${limit}` `` |
 | counts the units filed and with a board | `plan-board/step-bodies.js`, `unitsProgress` | `"boards"` | `"boardsx"` |
@@ -487,6 +501,7 @@ in, or `src/kinds/shipped.js`, or what else is named.
 | draws the facts a step has of its own | `plan-board/step-panel.js`, `nowFacts` | `` branch === undefined ? undefined : CodeLabel({ key: `${key}/branch/co… `` | left out |
 | draws how the board landed | `plan-board/step-panel.js`, `landingFacts` | `standing.closed` | `!(standing.closed)` |
 | draws no Tabs for a cancelled or unstarted run | `plan-board/step-panel.js`, `stepTabs` | `===` | `!==` |
+| says what follows a step | `plan-board/step-panel.js`, `nowFacts` | `context.route === undefined ? {} : { route: context.route }` | `{}` |
 
 **`component/boards/plan-board/steps.test.js`**
 
@@ -521,6 +536,7 @@ in, or `src/kinds/shipped.js`, or what else is named.
 |---|---|---|---|
 | draws the Tab's parts | `plan-board/timeline-tab.js`, `stepsNamed` | `...new Set(visits.map(({ step }) => step))` | left out |
 | draws the Tab of a board with no step | `plan-board/timeline-tab.js`, `wordsUsed` | `""` | `"x"` |
+| sums each kind of work, a fix by its route | `plan-board/timeline-tab.js`, `timelineTile` | `spans.filter(({ family }) => family === kind)` | `spans` |
 | notes what is not summed and what is approximate | `plan-board/timeline-tab.js`, `noteOf` | `` end?.clamped === true ? `${label}'s end` : undefined `` | left out |
 | draws a line per visit and explains its words | `plan-board/timeline-tab.js`, `boundOf` | `"merged"` | `"mergedx"` |
 
@@ -559,6 +575,7 @@ in, or `src/kinds/shipped.js`, or what else is named.
 | names a fix step bare in the StepBar and Closed on a closed board | `plan-board/wip.js`, `headLine` | `` `${key}/step` `` | `` `x${key}/step` `` |
 | draws the facts of a run | `plan-board/wip.js`, `ownFacts` | `` reviewsFact(`${key}/reviews`, scope) `` | left out |
 | draws a tracking board's Cards in their order | `plan-board/wip.js`, `unitCard` | `stepTabs(scope)` | left out |
+| names a unit by what it has, and draws no Card of a Row that is none | `plan-board/wip.js`, `phaseCard` | `titleWords(row.name) ?? row.unit?.slug` | `titleWords(row.name)` |
 | draws the facts of a unit while it has not landed | `plan-board/wip.js`, `unitCard` | `` reviewsFact(`${facts}/reviews`, scope) `` | left out |
 | says how far the chain is | `plan-board/wip.js`, `phaseCard` | `"complete"` | `"completex"` |
 | draws the Card up next where no mirror is drawn | `plan-board/wip.js`, `nextCard` | `"Not started: it starts once its blockers have landed."` | `"Not started: it starts once its blockers have landed.x"` |
@@ -746,7 +763,8 @@ in, or `src/kinds/shipped.js`, or what else is named.
   The plan names the verdict `running` alone.
 - **`standing.js` exports `reviewsInOrder`** ([`standing.js`](plan.md#standingjs)): the reviews a run records in the
   order of their numbers, which the bodies of the Document step and of the landing take the last of.
-- **The component files of `design.js`, `run-parts.js`, `stages.js`, `standing.js`, `step-bodies.js`, `timeline.js` and
-  `wip.js` hold 19 cases more than the plan lists** ([The tests](plan.md#the-tests)): most hold a condition of the rules
-  of times and of standing, or the smallest record of a step. [Each new case seen
+- **The component files of `design.js`, `history.js`, `inspector.js`, `read.js`, `row-parts.js`, `run-parts.js`,
+  `stages.js`, `standing.js`, `step-bodies.js`, `step-panel.js`, `timeline.js`, `timeline-tab.js` and `wip.js` hold 34
+  cases more than the plan lists** ([The tests](plan.md#the-tests)): most hold a condition of the rules of times and of
+  standing, what a display leaves out where its data says nothing, or the smallest record of a step. [Each new case seen
   failing](#each-new-case-seen-failing) has them among the others.

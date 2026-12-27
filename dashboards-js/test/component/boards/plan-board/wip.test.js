@@ -45,6 +45,7 @@ describe("src/boards/plan-board/wip.js", () => {
     assert.deepEqual(parts(working), ["wip/head", "wip/strip", "wip/steps"]);
     assert.equal(wordsOf(at("wip/head", working)), `● Work in progress step Plan updated ${AT}`);
     assert.equal(at("wip/head/state", working).marks?.[0]?.kind, "FullPulse");
+    assert.equal(wordsOf(at("wip/head", panel({}, { asBuilt: { into: "feat/x" } }))), "● Work in progress");
     assert.deepEqual(steps(working, "wip/strip"), ["Plan: current", "Landed: todo"]);
 
     const waiting = panel({ step: "halted", resume: "plan", waitingOn: "a `word`" });
@@ -81,8 +82,8 @@ describe("src/boards/plan-board/wip.js", () => {
     const fixing = panel({ step: "remediation", steps: ["qa", "remediation"], remediation });
     assert.deepEqual(steps(fixing, "wip/strip"), ["Quality Review: done", "Resolution: current"]);
     assert.equal(wordsOf(at("wip/head/step", fixing)), "step Resolution of Quality Review 2");
-    const closed = panel({ step: "landed", steps: ["landed"] }, { kind: "tracking", closed: {} });
-    assert.deepEqual(steps(closed, "wip/phase/strip"), ["Closed: done"]);
+    const closed = panel({ step: "landed", steps: ["plan", "landed"] }, { kind: "tracking", closed: {} });
+    assert.deepEqual(steps(closed, "wip/phase/strip"), ["Plan: done", "Closed: done"]);
     assert.equal(wordsOf(at("wip/phase/head", closed)), "✓ Closed");
     assert.deepEqual(steps(panel({ step: "odd", steps: ["plan"] }), "wip/strip"), ["Plan: todo"]);
   });
@@ -115,6 +116,14 @@ describe("src/boards/plan-board/wip.js", () => {
     assert.deepEqual(facts({ step: "landed", questions, blockers: { blocks: [{ issue: 6 }] } }, { status: "built" }), [
       "blocks · enables #6 → enables",
     ]);
+    const under = [{ pass: 1, verdict: "running" }];
+    assert.deepEqual(facts({ step: "plan", qa: under }), ["Quality Reviews … Quality Review 1 · in progress"]);
+    assert.deepEqual(facts({ step: "plan", qa: under }, { status: "built" }), [
+      "Quality Reviews – Quality Review 1 · no verdict recorded",
+    ]);
+    assert.ok(!parts(panel({ step: "plan", qaMax: 3 })).includes("wip/facts"));
+    assert.ok(keys(drawn).includes("wip/legend/dependencies"));
+    assert.ok(lines(at("wip/legend/dependencies", drawn)).some((entry) => entry.startsWith("⊘ blocks,")));
   });
 
   it("draws a tracking board's Cards in their order", () => {
@@ -146,6 +155,24 @@ describe("src/boards/plan-board/wip.js", () => {
     const halted = at("wip/unit/b", drawn);
     assert.equal(halted.tone, "warning");
     assert.equal(wordsOf(at("wip/unit/b/wait", drawn)), "What it waits on is under “Waiting on you”.");
+    assert.ok(!keys(halted).includes("wip/unit/b/detail"));
+    assert.equal(wordsOf(at("wip/waiting/unit/b/text", drawn)), "Stopped");
+  });
+
+  it("names a unit by what it has, and draws no Card of a Row that is none", () => {
+    const rows = [{ id: "a", unit: { slug: "one" } }, { id: "b", unit: {} }, { id: "c" }];
+    const current = ["a.asBuilt", "c.asBuilt"];
+    const drawn = panel({ step: "implementation", current }, { kind: "tracking", rows });
+    assert.deepEqual(steps(drawn, "wip/phase/units"), ["one: current", "b: todo"]);
+    assert.deepEqual(parts(drawn), ["wip/phase", "wip/unit/a"]);
+    const card = at("wip/unit/a", drawn);
+    assert.equal("text" in card && card.text, "In progress");
+    const cancelled = panel({ step: "cancelled" }, { kind: "tracking", rows });
+    assert.equal(at("wip/phase", cancelled).tone, "critical");
+    assert.deepEqual(
+      keys(cancelled).filter((key) => key.startsWith("wip/note/")),
+      ["wip/note/units"],
+    );
   });
 
   it("draws the facts of a unit while it has not landed", () => {
@@ -222,6 +249,10 @@ describe("src/boards/plan-board/wip.js", () => {
       "(not stated)",
       "its run resumes at Correction",
     ]);
+    assert.equal(wordsOf(at("wip/waiting/phase/question/1", drawn)), "Which?");
+    const bare = tracking({ step: "halted", current: ["a.asBuilt"] }, { live: { step: "halted" } });
+    assert.deepEqual(lines(at("wip/waiting/phase", bare)), ["#1 the tracking issue", "(not stated)"]);
+    assert.deepEqual(lines(at("wip/waiting/unit/a", bare)), ["#5 one", "(not stated)"]);
     assert.equal(at("wip/phase", drawn).tone, "warning");
     assert.equal(at("wip/unit/a/run/state", drawn).marks?.[0]?.kind, "Ring");
   });

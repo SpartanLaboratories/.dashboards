@@ -24,6 +24,7 @@ const ROWS = [
   unit("d", 4, { verdict: { kind: "leave", summary: "later" } }),
   unit("e", 5, built("complete")),
   unit("f", 6),
+  { id: "x" },
 ];
 
 /** @param {object} fields */
@@ -50,6 +51,8 @@ describe("src/boards/plan-board/chain.js", () => {
     assert.deepEqual(flags({}), ["planned"]);
     assert.deepEqual(flags({ rows: ROWS }), []);
     assert.deepEqual(flags({ rows: [unit("a", 1, built("landed"))] }), ["done"]);
+    assert.deepEqual(flags({ rows: [unit("a", 1, built("landed"))], status: "abandoned" }), ["done"]);
+    assert.deepEqual(flags({ rows: pending, wip: { step: "implementation", current: ["a.asBuilt"] } }), []);
     assert.deepEqual(flags({ rows: pending, status: "built" }), ["done"]);
     assert.deepEqual(flags({ rows: pending, status: "built", closed: { at: "2026-10-01" } }), ["closed", "done"]);
     assert.deepEqual(flags({ rows: pending, status: "abandoned" }), ["stopped"]);
@@ -72,17 +75,21 @@ describe("src/boards/plan-board/chain.js", () => {
       read.current.map(({ words }) => words),
       ["waiting on you"],
     );
-    const prior = unit("a", 1, built("in-progress"), { prior: "in-progress" });
-    assert.deepEqual(
-      chain({ rows: [prior] }).current.map(({ words }) => words),
-      ["in progress"],
-    );
+    for (const more of [{}, { reading }]) {
+      const prior = unit("a", 1, built("in-progress"), { prior: "in-progress", ...more });
+      assert.deepEqual(
+        chain({ rows: [prior] }).current.map(({ words }) => words),
+        ["in progress"],
+      );
+    }
   });
 
   it("names the unit up next, with what blocks it", () => {
     const second = { id: "b", unit: { n: 2, slug: "second", blockedBy: [11, { unit: 1 }] } };
     const { next } = chain({ rows: [unit("a", 1), second], wip: { step: "implementation", next: "b" } });
     assert.deepEqual(next, { n: 2, slug: "b", blockedBy: [{ issue: 11 }], words: "in progress" });
+    const elsewhere = chain({ rows: [{ id: "a", unit: { issue: "o/lib#5" } }], wip: { next: "a" } });
+    assert.deepEqual(elsewhere.next, { issue: 5, repo: "o/lib", blockedBy: [], words: "in progress" });
   });
 
   it("draws a step per counted unit", () => {
@@ -98,6 +105,12 @@ describe("src/boards/plan-board/chain.js", () => {
       { key: "k/f", text: "unit f", status: "current" },
       { key: "k/g", text: "unit g" },
     ]);
+    const read = [unit("a", 1, {}, { reading: { status: "halted" } })];
+    /** @param {string} [status] */
+    const statusIn = (status) =>
+      chainSteps("k", boardOf({ kind: "tracking", rows: read, ...(status && { status }) }), () => "a")?.steps[0]
+        ?.status;
+    assert.deepEqual([statusIn(), statusIn("built"), statusIn("abandoned")], ["current", undefined, undefined]);
     assert.equal(
       chainSteps("k", boardOf({ kind: "tracking" }), () => ""),
       undefined,

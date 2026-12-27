@@ -393,9 +393,24 @@ describe("src/boards/plan-board/read.js", () => {
 
   it("reads a dump with all its figures, else none", () => {
     assert.deepEqual(rowOf({ unit: { dump } })?.unit?.dump, dump);
-    const { lines, ...rest } = dump;
-    assert.equal(lines.length, 2);
-    assert.equal(rowOf({ unit: { dump: rest } })?.unit?.dump, undefined);
+    /** @type {readonly object[]} */
+    const lacking = [
+      ...["dumps", "lines", "classes", "members", "added", "removed"].map((name) => ({ [name]: null })),
+      { lines: [420] },
+      { added: { classes: 4 } },
+      { removed: { members: 4 } },
+    ];
+    for (const fields of lacking) {
+      assert.equal(rowOf({ unit: { dump: { ...dump, ...fields } } })?.unit?.dump, undefined, JSON.stringify(fields));
+    }
+  });
+
+  it("reads a chain's figures in both halves, else none", () => {
+    /** @param {object} chain */
+    const read = (chain) => rowOf({ unit: { reading: { chain } } })?.unit?.reading;
+    assert.deepEqual(read({ landed: 1, total: 2 }), { unread: false, chain: { landed: 1, total: 2, started: false } });
+    assert.deepEqual(read({ landed: 1 }), { unread: false });
+    assert.deepEqual(read({ total: 2 }), { unread: false });
   });
 
   it("reads past what it does not draw", () => {

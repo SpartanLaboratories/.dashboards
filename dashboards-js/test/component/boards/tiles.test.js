@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { sharesOf, tileOf } from "../../../src/boards/tiles.js";
 import { Text } from "../../../src/elements/elements.js";
+import { Tracer } from "../../../src/elements/marks.js";
 import { at, keys, wordsOf } from "./trees.js";
 
 /** @param {string} key */
@@ -19,6 +20,8 @@ describe("src/boards/tiles.js", () => {
     });
     assert.deepEqual(keys(tileOf("x", "X", "3", text("note"), [undefined, text("more")])), ["note", "more"]);
     assert.deepEqual(keys(tileOf("x", "X", "3", undefined, [text("more")])), ["more"]);
+    const mark = Tracer({ to: "k", text: "Plan" });
+    assert.deepEqual(tileOf("x", "X", "3", undefined, [], [mark]).marks, [mark]);
   });
 
   it("makes a bar and its Legend of the shares over 0", () => {

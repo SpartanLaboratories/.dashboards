@@ -16,6 +16,7 @@ import {
   settlementOf,
   standingOf,
   unitNamed,
+  unitsNamed,
   verdictKind,
 } from "../../../../src/boards/plan-board/standing.js";
 import { boardOf, modelOf, rowIn } from "./models.js";
@@ -112,6 +113,8 @@ describe("src/boards/plan-board/standing.js", () => {
     assert.equal(branch(tracking({ status: "building", wip: { line } })), "feat/y");
     assert.equal(branch(tracking({ status: "building", wip: { line: { name: "one-branch" } } })), "feat/x");
     assert.equal(branch(tracking({ status: "built", wip: { line } })), undefined);
+    assert.equal(branch(tracking({ status: "built", rows: [{ id: "a", unit: {} }] })), undefined);
+    assert.equal(branch(tracking({ wip: { line: { name: "per-unit", into: "feat/y" } } })), "feat/x");
     assert.equal(standing(tracking({ wip: { line } })).oneBranch, true);
     assert.equal(standing({ wip: { line } }).oneBranch, false);
   });
@@ -370,6 +373,11 @@ describe("src/boards/plan-board/standing.js", () => {
     assert.deepEqual(found({ unit: 3 }), [{ unit: 3, slug: "c" }, "c"]);
     assert.deepEqual(found({ issue: 9 }), [{ issue: 9 }, undefined]);
     assert.deepEqual(found({ unit: 9 }), [{ unit: 9 }, undefined]);
+    const unknown = [{ issue: 3 }, { issue: 4 }, { issue: 3, repo: "o/lib" }, { unit: 7 }, { unit: 8 }];
+    assert.deepEqual(
+      unitsNamed([...unknown, ...unknown], board).map(({ named }) => named),
+      unknown,
+    );
   });
 
   it("keeps the blockers not landed, each once", () => {

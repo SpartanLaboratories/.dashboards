@@ -3,6 +3,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import {
+  FINDINGS_WORDS,
   VERDICTS,
   hasFindings,
   inPlaceOf,
@@ -80,6 +81,11 @@ describe("src/boards/reviews.js", () => {
   });
 
   it("explains the verdicts and the fixes in place drawn", () => {
+    assert.equal(
+      FINDINGS_WORDS,
+      "n findings (n severity; n kind) beside a review's Pill: the findings it returned, their count, then by " +
+        "severity (minor, other), then by kind (documentation, test, code)",
+    );
     assert.deepEqual(reviewEntries("k", new Set(), new Set([undefined])), []);
     const entries = reviewEntries("k", new Set(/** @type {const} */ (["running", "approved"])), new Set(["fixed"]));
     assert.deepEqual(entries.map((entry) => [entry.key, wordsOf(entry)]), [

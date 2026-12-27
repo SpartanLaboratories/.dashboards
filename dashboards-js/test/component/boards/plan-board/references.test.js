@@ -110,6 +110,8 @@ describe("src/boards/plan-board/references.js", () => {
         rows: [
           { id: "a", unit: { issue: 8, board: "8-a/dashboard.html" } },
           { id: "b", unit: { issue: 7, board: "7-c/dashboard.html" } },
+          { id: "c", unit: { issue: 9 } },
+          { id: "d" },
         ],
       }),
     );
@@ -137,6 +139,7 @@ describe("src/boards/plan-board/references.js", () => {
     assert.equal(opened(`${pages}/7-a/dashboard.html`), "board o/lib/docs/plans/7-a/plan.json");
     assert.equal(opened(`${pages}/7-A/dashboard.html`), `${pages}/7-A/dashboard.html`);
     assert.equal(opened("https://e.example/7"), "https://e.example/7");
+    assert.equal(opened("../7-a/dashboard.html"), undefined);
     assert.equal(opened(), undefined);
   });
 
