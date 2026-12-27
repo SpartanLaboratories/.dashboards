@@ -1,5 +1,5 @@
-// Holds that src/boards/links.js is pure: each of its functions gives the same name, key, address or action for the
-// same arguments, with calls for others between.
+// Holds that src/boards/links.js is pure: each of its functions gives the same result for the same arguments, with
+// calls for others between.
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import {

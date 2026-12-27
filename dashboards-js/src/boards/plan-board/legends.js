@@ -194,7 +194,8 @@ function researchEntries(key, { drawn }) {
 }
 
 /**
- * The entries for the stages of a step. One at work looks as a Row in progress does, and stands with the states.
+ * The entries for the stages of a step. One at work has none here: it looks as a Row in progress does, whose
+ * entry stands with the states.
  * @param {string} key
  * @param {Display} display
  * @returns {Entries}

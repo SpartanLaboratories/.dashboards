@@ -347,7 +347,7 @@ describe("src/boards/plan-board/kind.js, faults and size", () => {
   const LIMIT = 30_000;
 
   /**
-   * What a function gives, within the limit.
+   * What a function gives; past the limit the test fails.
    * @template T
    * @param {() => T} make
    * @returns {T}
@@ -480,6 +480,7 @@ describe("src/boards/plan-board/kind.js, faults and size", () => {
         }),
       ]),
     );
+    // The last visit, a remediation, is from hour 1003 to hour 1004.
     const wip = { step: "document", since: stamp(1004), updated: stamp(1005), history };
     const tree = timed(() => treeOf({ ...board, status: "building", wip }));
     const text = JSON.stringify(tree);

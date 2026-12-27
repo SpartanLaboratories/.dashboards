@@ -20,7 +20,7 @@ import { boxEntry, captionOf, kept, legendOf } from "./parts.js";
 /**
  * A Tile: its name, its figure and its caption, and what else it holds.
  * @param {string} name  its name in its key
- * @param {string} text  its name
+ * @param {string} text  the name it shows
  * @param {string} figure  the count or the words it shows large
  * @param {string | BoardElement | undefined} note  its caption, the caption's words or an element; undefined for none
  * @param {readonly (BoardElement | undefined)[]} [more]  undefined ones are left out

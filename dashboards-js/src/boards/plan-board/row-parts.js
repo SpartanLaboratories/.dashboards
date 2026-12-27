@@ -174,7 +174,7 @@ export function sectionLabel({ excerpt, label, ref = "", refNumber }) {
  * @param {readonly Model.Statement[]} statements
  * @param {Model.References} refs
  * @param {{ readonly numbered: boolean; readonly marked: boolean }} options  marked, whether each says how it stands to
- *   the plan
+ *   the plan; numbered, whether each has its number
  * @returns {Types.GroupElement | undefined}  undefined for none
  */
 export function statementList(key, statements, refs, { marked, numbered }) {

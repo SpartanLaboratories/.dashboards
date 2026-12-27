@@ -51,10 +51,10 @@ function objectsOf(value, skips = () => false) {
 }
 
 /**
- * A field of an object as text.
+ * A field of an object that is a text.
  * @param {Held} object
  * @param {string} name
- * @returns {string}  empty where it has none
+ * @returns {string}  empty where it is none
  */
 function textIn(object, name) {
   const held = object[name];
@@ -189,7 +189,8 @@ function looksOf(element) {
       } else if (text.startsWith("✎")) {
         looks.push(`${text}, ${tone}`);
       } else {
-        // The Legend of the systems, at the board's end, explains an archived one.
+        // UP NEXT is explained with the Ring it stands with; an archived one, by the Legend of the systems, at the
+        // board's end.
         assert.ok(["UP NEXT", "⊟ archived"].includes(text), `the Tag ${text}`);
       }
       break;
@@ -200,6 +201,7 @@ function looksOf(element) {
     case "Chip":
       looks.push(
         ...(text === "Now" ? ["now"] : []),
+        // A section number read from its link alone.
         ...(text.startsWith("§") && text.endsWith("?") ? ["guessed"] : []),
       );
       break;
@@ -223,6 +225,7 @@ function explainedBy(entry) {
   const [first = {}, ...others] = /** @type {readonly Held[]} */ (entry["children"]);
   const words = textIn(others.at(-1) ?? first, "text");
   const [head = ""] = words.split(", ");
+  // The other entries of dependencies explain what FROM_DATA leaves out.
   if (legend === "dependencies" && name !== "blocked") {
     return [];
   }

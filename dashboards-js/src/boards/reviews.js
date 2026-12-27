@@ -96,7 +96,7 @@ export function hasFindings(review) {
  * @param {string} key
  * @param {Review} review
  * @param {Verdict} verdict  the one its Pill shows
- * @returns {GroupElement | undefined}  never undefined: the Pill always stands
+ * @returns {GroupElement | undefined}  as lineOf gives it, with the Pill always in it
  */
 export function reviewLine(key, review, verdict) {
   const look = VERDICTS[verdict];

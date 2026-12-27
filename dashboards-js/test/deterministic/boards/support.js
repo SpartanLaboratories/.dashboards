@@ -44,14 +44,13 @@ export function keysOf(value) {
 }
 
 /**
- * A function of a module: call, a call of it whose arguments are frozen at every depth; expected, what the call gives,
- * by hand; and other, a call of it that gives something else.
+ * A function of a module: call, a call of it with the same arguments each time; expected, what the call gives, by
+ * hand; and other, a call of it that gives something else.
  * @typedef {{ readonly call: () => unknown; readonly expected: unknown; readonly other: () => unknown }} Calls
  */
 
 /**
- * Checks that each function gives what it should for the same frozen arguments each time, with a call for others
- * between.
+ * Checks that each function gives what it should for the same arguments each time, with a call for others between.
  * @param {Readonly<Record<string, Calls>>} functions  by their names
  * @throws {assert.AssertionError} for a function that does not
  */

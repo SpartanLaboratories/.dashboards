@@ -361,7 +361,7 @@ describe("src/boards/plan-board/read.js", () => {
     assert.deepEqual(units({ n: 1 }, { n: 1 }), ["entry-once at '/rows/1/unit/n'"]);
     const outcome = readPlanBoard(planData({ rows: [{ id: "a", unit: { n: 1 } }, null, { id: "b", unit: { n: 1 } }] }));
     assert.ok(!outcome.success);
-    // On the board, where a list's own entries must stand once in their list.
+    // An entry twice in one list is told that it must stand once in its list, not on the board.
     //language=RegExp
     assert.match(outcome.problems[0]?.message ?? "", /^must stand once on the board\. /u);
   });

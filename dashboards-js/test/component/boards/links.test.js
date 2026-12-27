@@ -91,7 +91,8 @@ describe("src/boards/links.js", () => {
       kind: "openFile",
       path: "docs/plans/55-Client/dashboard.html",
     });
-    // The key's length: 27 characters of the repository, 11 of docs/plans/, 10 of /plan.json, and the folder's.
+    // The key's length: 27 characters of the repository and its slash, 11 of docs/plans/, 10 of /plan.json, and the
+    // folder's.
     const longest = "a".repeat(160 - 27 - 11 - 10);
     assert.equal(boardAction(`${longest}/dashboard.html`, OWN, false)?.kind, "openBoard");
     assert.equal(boardAction(`${longest}a/dashboard.html`, OWN, false)?.kind, "openFile");

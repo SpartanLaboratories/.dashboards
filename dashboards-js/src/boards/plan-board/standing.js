@@ -258,6 +258,7 @@ export function reviewsShown(run, over) {
   }
   const pass = over ? undefined : runningPass(run, last?.pass);
   const most = run.qaMax ?? 0;
+  // A qaMax of 0 is no limit.
   if (pass !== undefined && (most === 0 || pass <= most) && pass > (last?.pass ?? 0)) {
     return Object.freeze([...recorded, Object.freeze({ pass, verdict: "running", findings: [], severity: [] })]);
   }

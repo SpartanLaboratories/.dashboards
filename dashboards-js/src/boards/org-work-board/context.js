@@ -51,8 +51,8 @@ function groupedCard(name, text, count, drawn, linesOf, none) {
 }
 
 /**
- * The lines of a repository's boards and documents: its own work board, its state board and its README of plans where
- * the data names them, and the issue boards this board can open.
+ * The lines of a repository's boards and documents: its own work board; its state board and its README of plans, where
+ * the data names them; and the issue boards this board can open.
  * @param {string} group  what the lines' keys begin with
  * @param {Drawn} args  the repository, which gives repository and board
  * @returns {readonly (BoardElement | undefined)[]}

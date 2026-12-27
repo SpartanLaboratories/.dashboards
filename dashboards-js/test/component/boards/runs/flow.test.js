@@ -107,7 +107,7 @@ describe("src/boards/runs/flow.js", () => {
 
   it("leaves out a day too near the last one named, and walks no further than its names", () => {
     assert.deepEqual(labels(dayNumber(2027, 1, 2), 80), [30, 58]);
-    // Two years: the first days of the months stand some 21 apart, so each third is named.
+    // Two years: the first days of the months stand some 21 px apart, so every third is named.
     assert.deepEqual(
       labels(dayNumber(2027, 1, 1), 730).slice(0, 4),
       [0, 90, 181, 273],

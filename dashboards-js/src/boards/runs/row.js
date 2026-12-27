@@ -79,7 +79,7 @@ export function issueWords({ issue, title }) {
 /**
  * What a Row's state Pill shows: its state, or landed-into for a unit merged into its tracking issue's branch; its look
  * and its words; and its mark: for a Row with no units, active while it is worked on and next for the one up next; else
- * held, for one that waits on a person and has a board or a parent.
+ * held, for one that is halted or escalated and has a board or a parent.
  * @typedef {{
  *   readonly state: RowState | "landed-into";
  *   readonly look: Look;
@@ -93,7 +93,7 @@ export function issueWords({ issue, title }) {
  * @param {Model.Row} row
  * @param {readonly Model.Row[]} rows  the board's Rows
  * @returns {RowPill | undefined}  undefined for a tracking issue, whose progress stands in its place, save one that
- *   waits on a person or was cancelled
+ *   is halted, escalated or cancelled
  */
 export function rowPill(row, rows) {
   const status = rowStatus(row);

@@ -19,7 +19,7 @@ import { rowStatus } from "./states.js";
 /** @import { Row as Issue, Visit, WorkBoard } from "./types.js" */
 
 const NOON = DAY_SECONDS / 2;
-// Visits no farther apart than this stand on one piece of the clock, and a piece reaches this far past them.
+// Visits no farther apart than JOIN_SECONDS stand on one piece of the clock, which reaches PAD_SECONDS past them.
 const JOIN_SECONDS = 90 * 60;
 const PAD_SECONDS = 15 * 60;
 

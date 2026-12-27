@@ -8,7 +8,7 @@ import { expectedForm, fixtureBoards } from "../../../gating/boards/support.js";
 import { frozen, keysOf, reversed } from "../support.js";
 
 /**
- * What the case of the keys that stay reads of a board's data.
+ * The fields of a board's data that the test of the kept keys reads.
  * @typedef {{
  *   readonly rows: readonly { readonly options?: readonly object[] }[];
  *   readonly wip: {

@@ -1,8 +1,8 @@
 // The elements every display of a board repeats: an issue's Chip, a line of an issue and its title, a labelled fact, a
 // Cell, a moment, a sentence with code and references, a Legend with its entries and their samples, and the lines of
-// the footer. Each function returns elements in the writer's form, frozen, or undefined where there is nothing to say.
-// Every function here is pure, and takes values a reader has checked: what a key is made of holds no white space, and
-// free text stands in a key as keyPart writes it.
+// the footer. A function that makes elements gives them in the writer's form, frozen, or undefined where there is
+// nothing to say. Every function here is pure, and takes values a reader has checked: what a key is made of holds no
+// white space, and free text stands in a key as keyPart writes it.
 import { openFile, openLink } from "../elements/actions.js";
 import { Box, Cell, Chip, CodeLabel, Group, Label, Legend, Text } from "../elements/elements.js";
 import { wrap } from "../elements/placements.js";

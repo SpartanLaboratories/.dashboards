@@ -1,5 +1,5 @@
 // Holds that src/boards/dependencies.js is pure: each of its functions gives what it should for the same arguments,
-// frozen at every depth, with a call for others between.
+// with a call for others between. The arguments that the calls share are frozen at every depth.
 import { describe, it } from "node:test";
 import {
   blockersOf,

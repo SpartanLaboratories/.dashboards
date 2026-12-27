@@ -85,7 +85,7 @@ describe("src/boards/runs/states.js", () => {
     assert.deepEqual(shown({ step: "qa", qa: [{ pass: 1, verdict: "approved" }] }), ["1 approved"]);
     assert.deepEqual(shown({ step: "qa" }), ["1 running"]);
     const passes = [{ pass: 4, verdict: "changes-requested" }, { pass: 2, verdict: "changes-requested" }];
-    // A qaMax of 0 sets no most.
+    // A qaMax of 0 is no limit.
     assert.deepEqual(shown({ step: "qa", qa: passes, qaMax: 0 }).at(-1), "5 running");
     assert.deepEqual(shown({ step: "qa", qa: passes, qaMax: 5 }).at(-1), "5 running");
     assert.deepEqual(shown({ step: "qa", qa: passes, qaMax: 4 }), ["4 changes-requested", "2 changes-requested"]);

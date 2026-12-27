@@ -253,6 +253,7 @@ function visitUnderWay({ model, openWait, outages, step }) {
 function endAtMerge({ isLive, model }, visits) {
   const last = visits.at(-1);
   const at = model.asBuilt?.at?.seconds;
+  // A merge before the last visit began is no end of it.
   if (isLive || last === undefined || at === undefined || (last.start !== undefined && at < last.start.at)) {
     return visits;
   }
@@ -368,6 +369,7 @@ function approximateBounds(context, visits) {
   const bounds = passed.flatMap(({ end, start }) => [start, end]);
   /** The visit each stretch of neighbours begins at. */
   const heads = passed.map((visit, index) => !areNeighbours(context.line, passed[index - 1], visit));
+  // The visit at n has its bounds at 2n and 2n + 1. An approximate one is held between those of its stretch.
   bounds.forEach((bound, index) => {
     if (bound?.how === "approx") {
       const own = Math.floor(index / 2);

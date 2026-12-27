@@ -2,7 +2,8 @@
 // address on GitHub; a pull request's address, and that of an owner, of a repository and of a file at a branch; a
 // document's key; and the actions that open the board or the file an address of the data leads to, and the board of any
 // repository by its page. An address is resolved to a path of the board's own repository, and one that leads nowhere in
-// it opens nothing. Every function here is pure, and none throws for a string.
+// it opens nothing. Every function here is pure. None throws for a string, save boardLink, which can for
+// a repository that holds white space.
 import { openBoard, openFile, openLink } from "../elements/actions.js";
 import { DOCUMENT_KEY_MAX_LENGTH, matches } from "../elements/patterns.js";
 
@@ -141,6 +142,7 @@ export function keyPrefix(repo) {
  */
 function schemeOf(address) {
   const colon = address.indexOf(":");
+  // With no colon the scheme is empty, which LETTER refuses.
   const scheme = address.slice(0, Math.max(colon, 0));
   return LETTER.test(scheme) && !NO_SCHEME_CHARACTER.test(scheme) ? scheme.toLowerCase() : undefined;
 }

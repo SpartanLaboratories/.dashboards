@@ -7,7 +7,7 @@ import { clockOf, clockRuns } from "../../../../src/boards/runs/clock.js";
 import { at, keys, lines, wordsOf } from "../trees.js";
 import { boardOf, modelOf } from "./models.js";
 
-// The repository work board's words.
+// The repository work board's words, but for lede.
 const WORDS = {
   lede: "the lede",
   none: "No run on this board has a step time or a landing date recorded: there is nothing to put on the clock yet.",
@@ -137,8 +137,8 @@ describe("src/boards/runs/clock.js", () => {
       "clock/days14/outside",
     ]);
     assert.equal(wordsOf(at("clock/days14/outside", clock)), "1 run outside this window");
-    // From midnight: 15 min on either side of the hour that is left, and of the visit of no length, so 1 h 30 min and
-    // 30 min, in seconds.
+    // In seconds, with 15 min on either side: the hour of run 2 that is left from midnight, and run 3, which has no
+    // length.
     assert.deepEqual(parts("clock/days14/axis/bar", clock).map((part) => part.split(" ")[1]), ["5400", "1800"]);
     const bar = at("clock/days14/#2/on-the-clock/bar", clock);
     assert.deepEqual("parts" in bar && bar.parts[1], {
