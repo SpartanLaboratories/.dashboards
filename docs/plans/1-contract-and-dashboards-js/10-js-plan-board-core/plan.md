@@ -26,7 +26,10 @@ boards the new kind is held to; and their expected documents. Of the board's Tab
 Status: planning only. No version moves: `dashboards-js` stays private at `0.1.0-SNAPSHOT`.
 
 The skill's files are cited by their path below the dashboards skill, as `templates/work/dashboard.html:3211`; a line
-number alone, as `:3347`, is of the file its sentence names. The lines are those of the skill's commit `278413e`.
+number alone, as `:3347`, is of the file its sentence names. The lines are those of the skill's commit `278413e`. The
+template has since come to say which issues landed together; as it says it at the commit `8fd3dc6`, that is ported with
+the rest and told here in full ([The Tabs under the StepBar](#the-tabs-under-the-stepbar), [The Tab
+Design](#the-tab-design)).
 
 ## Requirements
 
@@ -135,8 +138,9 @@ The plan rests on no fact from outside the repository and the dashboards skill.
 
 Each states what would change if it turned out false.
 
-- **A1. The template at the skill's commit `278413e` is the board that is ported.** If the template changes before the
-  skill makes its own boards from this package, the two differ until the kind follows it.
+- **A1. The board that is ported is the skill's template at its commit `278413e`, with the issues that landed together
+  as it says them at `8fd3dc6`.** If the template changes again before the skill makes its own boards from this package,
+  the two differ until the kind follows it.
 - **A2. The data's fields have the forms the skill's scripts write.** The forms of [The data read](#the-data-read) come
   from the template's readers, the skill's check, its four data files and the seven `plan.json` files of this
   repository. If a real file holds a value of another form, the kind refuses it by its rule and place, and the reading
@@ -166,6 +170,8 @@ Each states what would change if it turned out false.
 - **The HTML board's own renderer.** The skill's template goes on drawing the board from its data; nothing in the skill
   changes.
 - **The template's Tab `Source`**: the follow-up F7 of the architecture.
+- **Which issues landed together, on the two work boards.** Their templates say it too at the commit `8fd3dc6`; their
+  kinds do not, and their documents keep every byte here.
 - **An action on a StepBar's step, and an anchor on `openFile`.** Each needs a new field of the contract; this change
   uses the contract as it stands.
 - **Following a run while it goes**: live progress notes, the running clock, sound.
@@ -243,7 +249,7 @@ changes](#file-by-file-changes).
 | `stages.js` | `stageList(key, stages, scope, options)`, `planStageList(key, stages, scope, options)`, `fixStageList(key, stages, scope, options)` | the stages of an implementation; plan and architecture stages; the stages of a fix and of the Document step: each a list of Disclosures |
 | `step-bodies.js` | `runningBody(key, step, scope)`, `finishedBody(key, step, visit, scope)` | what a step's record holds, while the run is at it and after |
 | `step-panel.js` | `stepTabs(scope)` | the Tabs under the StepBar |
-| `run-parts.js` | `questionList(key, questions, place, lead?)`, `reviewBlock(key, review, over, place)`, `pointList(key, points, refs, words?)`, `unitScope(row, base, board)`, `waitingQuestions(run, step)`, `waitLine(key, run, standing, place)`, `runState(key, scope, marked)` | what the displays of a run draw alike: its questions, a review, its open points, what it waits on, and the word of a unit's run |
+| `run-parts.js` | `questionList(key, questions, place, lead?)`, `reviewBlock(key, review, over, place)`, `pointList(key, points, refs, words?)`, `unitScope(row, base, board)`, `waitingQuestions(run, step)`, `waitLine(key, run, standing, place)`, `landedTogether(key, numbers, repo, place)`, `runState(key, scope, marked)` | what the displays of a run draw alike: its questions, a review, its open points, what it waits on, the issues that landed together with one, and the word of a unit's run |
 | `row-parts.js` | `systemLabel(key, row, board)`, `stateElement(key, row, board)`, `sectionLabel(statement)`, `statementList(key, statements, refs, { numbered, marked })`, `landingChips(key, row, board)`, `runLine(key, row, board)`, `dumpWords(dump, whole)`, `optionPill(key, row, option)`, `optionLine(key, row, option)`, `unitLine(key, row, board)`, `stateMeaning(state, rows, standing)` | what the Tab Design, the Cards, the Legends and the inspector draw alike of a Row |
 | `legends.js` | `legendsOf(key, elements, names, { board, waitsOn, holds })`, `isDrawn(elements, look)`, `tracerLegend(key, tracings)` | the Legends of the WIP Panel, of the Tab Design and of the Tracers, each read from what its display drew |
 | `wip.js` | `wipPanel(board)` | the WIP Panel, of an issue board and of a tracking board |
@@ -286,7 +292,7 @@ and `npm run test:gating` passes, after each module that moves.
 | `src/boards/visits.js` (new) | `runs/run.js`: `visitIdentity`, `visitWords`, `visitParts`, `kindEntries` | the four; `visitParts(visits, key, { identity = visitIdentity, length } = {})`, `identity` what a visit's key ends with and `length` a visit's time in words, by default `spanWords(to - from)` |
 | `src/boards/tiles.js` (new) | `runs/tiles.js`: `tileOf` and its closure `barOf` | `tileOf(name, text, figure, note, more?)`, the figure a string, the note a caption's words, an element or `undefined`; `sharesOf(name, shares)`: the ShareBar `tile/<name>/bar` and its Legend `tile/<name>/legend` for shares `{ name, value, text, tone, planned? }`, one of value 0 left out, `[]` where none is left |
 | `src/boards/parts.js` | `runs/row.js`: `referenceLine` | gains `referenceLine(key, words, number, place)` and, new, `keyPart(text)`: free text as a key holds it, each character of white space, each `/`, `#` and `%` written as `%` and the four upper-case hexadecimal digits of its UTF-16 code unit, and any other character as it is; and, new, `headed(key, words, children)`: a Group, one below another, of the Label `<key>/label` and what stands under it, `undefined` where nothing does. `factGroup` stays for a label beside one short thing on a line |
-| `src/boards/reading.js` | `runs/read.js`: `readOther`, `byIssue`, `readLocality` and the two inline readers of `waitsOn` and `blocks`; `runs/forest.js`: `MAX_LEVELS` | gains `MAX_LEVELS`, `otherThan(own)`, `byIssue(own)`, `waitsOnReader(own)`, `blocksReader(own)` and, new, `namedOf(entry)` ([The data read](#the-data-read)) |
+| `src/boards/reading.js` | `runs/read.js`: `readOther`, `byIssue`, `readLocality` and the two inline readers of `waitsOn` and `blocks`; `runs/forest.js`: `MAX_LEVELS` | gains `MAX_LEVELS`, `otherThan(own)`, `byIssue(own)`, `waitsOnReader(own)`, `blocksReader(own)` and, new, `namedOf(entry)` and `onceOf(entry)` ([The data read](#the-data-read)) |
 | `src/boards/links.js` | | gains `pathFrom(folder, address)`, `boardFrom(folder, address, repo)`, `fileFrom(folder, address)`, `commitUrl(repo, sha)`, `githubFile(address)` |
 
 What changes inside each, beside its place:
@@ -374,7 +380,7 @@ PlanBoard    { repo: string, issue: number, folder: string, tracking: boolean, s
                foundation?: { considered: boolean }, rows: Row[], run: Run }
 Related      Named & { issue: number, title?, board?: string }     // the issue it is part of, or a fix to
 Commit       { ref?, sha?: string, date?: Moment }
-Landed       Commit & { at?: Moment, pr?: number, merge?, version?, into?: string,
+Landed       Commit & { at?: Moment, pr?: number, merge?, version?, into?: string, landedWith: number[],
                commits: { sha?: string, at?: Moment, step?: string }[],
                approx: { step?: string, visit?: number, since?: Moment, ended?: Moment, source?: string }[] }
 PlanSystem   System & { board?, page?: string }
@@ -428,8 +434,8 @@ Built        { state?: string, statements: Statement[], summary?: string, change
                merge?, link?: string }
 Change       { what?, why?, when?, ref?, link?: string, settles?: { option?, verdict?: string } }
 BoardUnit    { n?: number, slug?: string, named: Named, blockedBy: Named[], versions?, branch?, folder?,
-               board?: string, live?: Run, landing?: { pr?: number, merge?, into?: string }, prior?: string,
-               reading?: Reading, needs: { from?: Named, artifact?, version?: string, out: boolean }[],
+               board?: string, live?: Run, landing?: { pr?: number, merge?, into?: string, landedWith: number[] },
+               prior?: string, reading?: Reading, needs: { from?: Named, artifact?, version?: string, out: boolean }[],
                after: Named[], dump?: Dump }
 Reading      { unread: boolean, status?, step?, board?: string, asOf?: Moment,
                chain?: { landed: number, total: number, started: boolean } }
@@ -447,7 +453,9 @@ that holds nothing.
 
 New in `reading.js`, beside `numberedOf`: `namedOf(entry)`, the reader of an object whose names are names (`isName`) as
 pairs in the order of the names by their code units; a name that is none is `field-form` at it and what stands under it
-is not read; a value that is no object is `field-type`.
+is not read; a value that is no object is `field-type`. And `onceOf(entry)`, the reader of a list of plain values that
+each stand once, of `wip.steps[]` and the two `landedWith[]`: a value that repeats is `entry-once` at its own place in
+the list, where `onceBy` names a field of an entry.
 
 | At | Read as | When it is missing |
 |---|---|---|
@@ -462,7 +470,7 @@ is not read; a value that is no object is `field-type`.
 | `sized` | a moment | |
 | `parent`, `fixOf` | an object: `issue` an issue's reference (below), required; `title`, `board` text | not part of one, no fix |
 | `baseline` | an object: `ref`, `sha` text, `date` a moment | `—` in the header |
-| `asBuilt` | an object: `ref`, `sha`, `merge`, `version`, `into` text; `pr` from 1; `date`, `at` moments; `commits[]` `{ sha, at, step }`; `approx[]` `{ step, visit, since, ended, source }`, `visit` from 1 | |
+| `asBuilt` | an object: `ref`, `sha`, `merge`, `version`, `into` text; `pr` from 1; `landedWith[]` issue numbers of this repository, whole numbers from 1, each once (`entry-once` at `…/landedWith/<i>`); `date`, `at` moments; `commits[]` `{ sha, at, step }`; `approx[]` `{ step, visit, since, ended, source }`, `visit` from 1 | |
 | `closed` | an object with `at`, a moment; that it stands says the board was closed with no merge of its own | |
 | `systems[]` | each once by its `slug`, a name and required; `name`, `top`, `status`, `board`, `page` text; `slot` a count | none |
 | `links` | an object: `boards`, `pages`, each names → text; that it stands matters ([References and addresses](#references-and-addresses)) | read past, and `systems[].board` or `page` counts |
@@ -512,7 +520,7 @@ fields of the table above. A visit holds `since`, `ended` moments, `endedBy`, `t
 | `verdict` | `kind`, `summary`, `defense`, `source`, `link` text; `list`: `numbered` numbers the statements; `statements[]`; `steps[]` `{ id, what, files[], check, link }`, the `id` text; `tests[]`, `risks[]`, `leaves[]` texts |
 | a statement | `text`, `state`, `ref`, `label` text; `refNumber` `{ ref, label, from }`; `excerpt` `{ ref, heading, paragraph }`. One with no `text` is left out, and the others are numbered from 1 in their order |
 | `asBuilt` | `state`, `summary`, `tests`, `verified`, `into`, `merge`, `link` text; `statements[]`; `changes[]` `{ what, why, when, ref, link, settles }`, `settles` an option's id or `{ option, verdict }`, else `field-form`; `files[]`, `commits[]` texts; `issue` an issue's reference; `pr` from 1 |
-| `unit` | `n` a count; `slug`, `versions`, `branch`, `folder`, `board`, `prior` text; `issue` an issue's reference; `blockedBy[]`, `after[]` references, a unit's number among them; `live` a run; `landing` `{ pr, merge, into }`; `needs[]` `{ from, artifact, version, out }`; `reading` `{ unread, status, step, board, asOf, chain { landed, total, started } }`; `dump`, whole only with every figure |
+| `unit` | `n` a count; `slug`, `versions`, `branch`, `folder`, `board`, `prior` text; `issue` an issue's reference; `blockedBy[]`, `after[]` references, a unit's number among them; `live` a run; `landing` `{ pr, merge, into, landedWith[] }`, the last as in the board's `asBuilt`, of the unit's own repository; `needs[]` `{ from, artifact, version, out }`; `reading` `{ unread, status, step, board, asOf, chain { landed, total, started } }`; `dump`, whole only with every figure |
 
 - **An issue's reference** has two forms, and where a unit may be meant a third: a whole number from 1, an issue of this
   repository; `"<owner>/<name>#<n>"`, one of another; `{ "unit": <n> }`, a unit of this board by its number while it has
@@ -949,6 +957,10 @@ by the total where two figures stand: `1 of 1 stage done`, `1 of 1 question answ
   `referenceOf(…/ref)`.
 - `waitingQuestions(run, step)` → the questions a halt waits on: at `interview` those of the interview, at any other
   step the `asked` ones of that step; the unanswered alone.
+- `landedTogether(key, numbers, repo, place)` → the issues that landed together with one, the others its pull request
+  closed (the template's `landedWithText`, `:3430` at `8fd3dc6`): a `factGroup`, label `landed together with`, of their
+  Chips by `chipsOf`, in the order of the data; `repo` is the repository they are of, `undefined` for the board's own.
+  Words alone, with no Pill, no StepBar and no count, as none of them is a sub-issue of the one.
 
 **The first Tab**, `<base>/now`. Its text: `Now: <stepTitle>`; `Now: Waiting on you (<step>)`, the step named as a halt
 names it; `Now: Escalated (<step>)`; `Landed`; `Closed`. No bracket where the step is not known, and `Now` alone for a
@@ -966,9 +978,10 @@ run that names none. Its children, in this order:
 
 - **The landing's facts**, `…/landing/<name>`: `pull-request`, label `pull request`, the Chip `PR #n`; `merge`, `merge`,
   CodeLabel the sha, opening the commit; `version`, `ships as`; `date`, `landed`, the moment; `into`, `into`, CodeLabel
-  the branch. All from one record: `asBuilt` where it has a `pr` or a `merge`, else `run.landing`; never the pull
-  request of one beside the merge of the other. A closed board has the fact `closed`, the moment `closed.at`, and the
-  Text `every sub-issue closed, no merge of its own` (`every unit closed, …` on a roadmap).
+  the branch; `with`, `landedTogether` of `asBuilt.landedWith`. All from one record: `asBuilt` where it has a `pr` or a
+  `merge`, else `run.landing`, which names no such issue; never the pull request of one beside the merge of the other. A
+  closed board has the fact `closed`, the moment `closed.at`, and the Text `every sub-issue closed, no merge of its own`
+  (`every unit closed, …` on a roadmap).
 - **The facts**, `…/facts/<name>`: `event`, label `last event`: CodeLabel its name, and its moment; `since`, `since`, or
   `waiting since` while the run waits; `next`, `next`: `nextStepWords`; `branch`, `branch`, at the step `branch`:
   CodeLabel `standing.branch`, of a unit its run's `branch`; `plan`, `plan`, at `plan` and `implementation` and for the
@@ -1513,7 +1526,8 @@ Legend says so ([The Legends and the footer](#the-legends-and-the-footer)).
 - `landingChips(key, row, board)` → for a unit alone, a line: the Chip `<key>/pull-request`, `PR #<n>`, of
   `unit.landing.pr`, else `asBuilt.pr`, opening the pull request; the Chip `<key>/merge`,
   `merge <the first 7 characters>`, of `unit.landing.merge`, else `asBuilt.merge`, where it has the form of a sha,
-  opening the commit. Both in the repository of the unit's issue. `undefined` where neither stands.
+  opening the commit; then `<key>/with`, `landedTogether` of `unit.landing.landedWith`. All in the repository of the
+  unit's issue. `undefined` where neither of the two Chips stands.
 - `runLine(key, row, board)` → [A tracking board: its chain and its Cards](#a-tracking-board-its-chain-and-its-cards).
 - `dumpWords(dump, whole)` → what the merge of a unit did to its repository's ABI dumps (`:4293-4298`): with `dumps` 0
   `no ABI dump in this repository at its merge`; not `changed` `the ABI dump did not change: <n> classes, <n> members`
@@ -1925,6 +1939,8 @@ The lines are those of `templates/work/dashboard.html`.
   the step Panel takes no room from it here.
 - A unit's Quality Reviews carry their findings, as the board's own do.
 - One row of Legend entries is several Legends, each with its head, so that each entry stands with what it explains.
+- The issues that landed together with one are Chips after their words, with no `and` before the last, as every list of
+  issues is.
 
 **Left to a renderer:** the choice in each list of Tabs, which Disclosures stand open after the first drawing, what is
 selected, how wide the Panels stand, scrolling, and whether the Cells of the Rows stand in line.
@@ -1965,14 +1981,14 @@ revision is the same. What each file must be:
 | 2 | 127,028 | `6c21ca9f9cbfb9cf86e79202f1adcf906c652cb9ff5aef316a3c1b64ae699ec4` |
 | 3 | 126,271 | `16c503348e66d51b095d6335de5aeb51ffc0e79400d850fc06e4418fbe867475` |
 | 4 | 30,522 | `94b01ee596d303e02701b9df14ade3ed98a3152307a19233ed6a952f6585904d` |
-| 5 | 23,116 | `53c0a753ad43f42617d0cbe2603c101a737f7b1c1fc3341241588c3c39b8193e` |
+| 5 | 23,162 | `ca5ccc395d209cbc1c5331c9ce833cda180d27201159653c913dd1aad2e9f1a9` |
 | 6 | 8,635 | `3a5b3731ca06847e337a84d26ef7dfb7a4d129e8d7f86bc28e03963f4e5ba493` |
 | 7 | 5,973 | `6f9b68672910f14fd407ff7448742c2fe38fbc95879143e59fbd0613b35800d0` |
 | 8 | 3,029 | `a0372ca758e7fcee6bd59dd62ee9507eb606671bd9b93de9e4bf944597d4a7a3` |
 | 9 | 4,217 | `d2dc16564e2cf5c6e4bd2f2b0911aa866b71d93538544ddf96c7e8238b44dcca` |
 | 10 | 3,262 | `fa3f9eb3ab16ad6123e6ee9ba5c19e6649c85cc2f94f9a6f0e8acda9e54344d6` |
 | 11 | 10,499 | `4c73bea427e23a47a0d9d15e74d93b1c1c5054cfceabf687f34d5a906e497a19` |
-| 12 | 3,337 | `5d58341aee0725b0eccc2de493a1d0627906c03523f6e7228dc3e17477ea8fe2` |
+| 12 | 3,445 | `53b30eb4293f0c43724448c4cf21e5b2443b2b77e7dc5699578ead602aff97c9` |
 | 13 | 3,464 | `fce1db4d90e0ac91a83dcc4c791753536518912d4bd01ef7cc075a883b9fcc79` |
 | 14 | 18,898 | `409618e63170844273ffab9b75236d7070bb7cdcf4c899e4f0fd6990578995e6` |
 | 15 | 20,385 | `ab6f175865047a10146f8d1094e056263aca0a9c00799ab2f7cbf380c21d7328` |
@@ -1994,13 +2010,14 @@ The `file:` URLs are of the made-up machine the contract's documents use:
 `file:///home/example/.example-boards/docs/plans/.live/view/10-vault/12-index/`. A key holds no `.live` segment, so a
 live copy's key is its repository's committed path.
 
-**The boards agree with the fixture boards that stand.** The two work boards of boards 1 to 3's repositories open
-`55-client/plan.json`, and the work board of `other-owner/.example-boards` opens boards 5, 6, 7, 9, 10 and 11 by these
-very keys; the steps, titles, systems and states its Rows give of issues 11 to 18 and 20 are those of boards 5 to 13.
-They differ in two places. That work board gives issue 17 a folder below `10-vault/11-record-form/` and a board beside
-it at `17-read-twice/`, and board 11 stands where the work board's link leads. And the counts of Rows and changes it
-gives of issue 11 are not those of board 5. Issue 10, the tracking issue of boards 5 to 10, gets no fixture board. The
-issue numbers that boards 14 to 16 use are used by no other fixture document of those repositories.
+**The boards agree with the fixture boards that stand.** The work board of `example-owner/example-repo` opens board 1,
+and the work board of `other-owner/.example-boards` boards 5, 6, 7, 9, 10 and 11, by these very keys; the steps, titles,
+systems and states that the second's Rows give of issues 11 to 18 and 20 are those of boards 5 to 13. They differ in
+three places. The second work board gives issue 17 a folder below `10-vault/11-record-form/` and a board beside it at
+`17-read-twice/`, and board 11 stands where the work board's link leads. The counts of Rows and changes it gives of
+issue 11 are not those of board 5. And it does not say which issues landed together with issue 11, as no work board's
+kind reads that. Issue 10, the tracking issue of boards 5 to 10, gets no fixture board. The issue numbers that boards 14
+to 16 use are used by no other fixture document of those repositories.
 
 #### Boards 1 to 4: copies with every name made up
 
@@ -2044,7 +2061,7 @@ hold it, since the skill's repository is not beside a checkout in continuous int
   landed; ten systems, of which the two built ones open their state boards;
 - the chain: `1 of 11 landed`, `#47 waiting on you`, `#62 up next, blocked by #47`, `1 complete, not merged`;
 - the phase's Card at `Now: Implementation`: `1 unit at work: it has its own Card below.`;
-  `The chain · 1 of 11 units landed · 1 complete, not merged`; it blocks `example-owner/example-lib#9` and `#16`;
+  `The chain · 1 of 11 units landed · 1 complete, not merged`; it blocks `example-lib#9` and `example-lib#16`;
 - unit 2's Card in the tone warning, waiting at its Landing, with its Quality Review 1 approved and its branch
   `fix/issue-47-version-floor`; of its finished steps, Sizing and Research read back from the record its mirror carries,
   Plan, Branch, Implementation and Quality Review as recorded visits, and Correction with
@@ -2100,7 +2117,7 @@ unless it is said to stand for what is left out.
 **Board 5, `11-record-form`**: a sub-issue that landed into its tracking issue's branch, with every field a Row can hold
 and a time in each form the rule of times gives.
 
-Its data, as a value (the file is the same value as two-space JSON, 23,116 bytes with its final line feed):
+Its data, as a value (the file is the same value as two-space JSON, 23,162 bytes with its final line feed):
 
 <details><summary>Board 5, <code>other-owner/!.example-boards/docs/plans/10-vault/11-record-form/plan.json</code></summary>
 
@@ -2116,6 +2133,7 @@ Its data, as a value (the file is the same value as two-space JSON, 23,116 bytes
   "baseline": { "ref": "feat/issue-10-vault", "sha": "1a2b3c4", "date": "2027-02-24" },
   "asBuilt": {
     "into": "feat/issue-10-vault", "sha": "6f7a8b9", "pr": 51, "merge": "6f7a8b9", "version": "0.2.0", "date": "2027-02-26", "at": "2027-02-26T15:40:00Z",
+    "landedWith": [34, 43],
     "commits": [{ "sha": "5a6b7c8", "at": "2027-02-24T21:58:00Z", "step": "research" }],
     "approx": [
       { "step": "sizing", "since": "2027-02-24T21:50:00Z", "source": "arrival" },
@@ -2275,7 +2293,7 @@ Its data, as a value (the file is the same value as two-space JSON, 23,116 bytes
 
 | Part of it | The case |
 |---|---|
-| `asBuilt` | landed into another issue's branch, `into`; one sha for the landing and its merge; a version; a day and a time |
+| `asBuilt` | landed into another issue's branch, `into`; one sha for the landing and its merge; a version; a day and a time; two issues that landed together with it |
 | `asBuilt.commits` | a step whose start is not recorded, `research`, was under way by its first commit |
 | `asBuilt.approx` | an arrival later than the time recorded for the same bound, which the recorded time overrules (`sizing`); one that stands (`document`) |
 | `sized`, `trail`, `milestones` | what Sizing, Research and Document are read back from; the history holds nothing for Interview |
@@ -2301,9 +2319,9 @@ Its data, as a value (the file is the same value as two-space JSON, 23,116 bytes
   `1a2b3c4` and the day; `as built` `feat/issue-10-vault`, `6f7a8b9`, the day and `PR #51`; `ships as` `0.2.0`; no fact
   `branch`, and no `fix to`;
 - the Pill `Landed into feat/issue-10-vault`; twelve steps, each done, `tidy` by its id; `blocks · enables` with
-  `enables` twice, for `#12`, which opens its board, and for `other-owner/example-app#6`;
-- the first Tab `Landed`: the report, then `PR #51`, `6f7a8b9`, `0.2.0`, the moment and the branch it landed into; and a
-  Tab for each of the eleven steps before `landed`;
+  `enables` twice, for `#12`, which opens its board, and for `example-app#6`;
+- the first Tab `Landed`: the report, then `PR #51`, `6f7a8b9`, `0.2.0`, the moment, the branch it landed into, and
+  `landed together with` `#34` and `#43`, which open GitHub; and a Tab for each of the eleven steps before `landed`;
 - Quality Review 1 `changes requested`, `4 findings (3 minor, 1 other; 1 documentation, 2 code, 1 build script)`, with
   no word on a fix in place, since a second review followed; Quality Review 2 `approved`, `0 findings`; `of at most 3`;
 - Sizing, Research and Document read back from the history, Research with its question, its findings and the milestone
@@ -2319,8 +2337,8 @@ Its data, as a value (the file is the same value as two-space JSON, 23,116 bytes
   `Correction · visit 2 · 1 of 1 stage done`;
 - `tidy` with its report alone, `ended` `not recorded`, `by` `landed`;
 - the groups Code 4, Tests 1, Documents 1, Release 1, Left for later 2, in this order; the Cells in the states as
-  planned, amended, deviated, dropped, as planned, amended, as planned, deferred with `→` and
-  `other-owner/example-lib#5`, and pending, in the order of the Rows;
+  planned, amended, deviated, dropped, as planned, amended, as planned, deferred with `→` and `example-lib#5`, and
+  pending, in the order of the Rows;
 - the options `accepted`, `declined`, `partial · chosen`, `deferred → partial` and `deferred → declined`; a signature in
   the Considered Cell and in the option's entry;
 - § Chips `§2.1`, `§2`, `§ The form as built`, `§ What was found`, and, with no excerpt, `§ the-form-as-built` and
@@ -2438,13 +2456,13 @@ Its data, as a value (the file is the same value as two-space JSON, 8,635 bytes 
 - the header `building`, `part of` with `#10`, `branch` `feat/issue-12-index`, `as built` `— · not landed`; the system
   `index`, which opens its page through `links.pages`;
 - the Pill `Work in progress` with the FullPulse, `step Resolution`, and ten steps with `Resolution` current;
-- `depends on` with `#11` (`clear`, `repo`), which opens its board, `other-owner/example-lib#5` (`blocking`,
-  `organization`) and `parent-owner/example-base#3` (`blocking`, `parent organization`); `blocks · enables` with
-  `blocks` for `#14`, which opens its board;
+- `depends on` with `#11` (`clear`, `repo`), which opens its board, `example-lib#5` (`blocking`, `organization`) and
+  `example-base#3` (`blocking`, `parent organization`); `blocks · enables` with `blocks` for `#14`, which opens its
+  board;
 - Quality Review 1 `changes requested`, `3 findings (1 minor, 2 other; 1 documentation, 2 code)`, with no word on a fix
   in place; `of at most 3`;
 - the first Tab `Now: Resolution`: the Chip `Now` with the FullPulse beside the latest report, in which
-  `index.rebuild()` stands as code and `PR #52`, `#11` and `other-owner/example-lib#5` as references;
+  `index.rebuild()` stands as code and `PR #52`, `#11` and `example-lib#5` as references;
   `Answering Quality Review 1 · changes requested`;
   `Route: a Resolution: a plan re-pass, then the fixes, then the next review.`; the review's block with its test report;
   the stages `Plan re-pass for Quality Review 1's findings, round 2 · done`, with `Reopened` and `Round 1`,
@@ -2923,7 +2941,7 @@ Its data, as a value (the file is the same value as two-space JSON, 10,499 bytes
 
 **Board 12, `18-reader-cache`**: a tracking issue closed once every unit had landed, with no merge of its own.
 
-Its data, as a value (the file is the same value as two-space JSON, 3,337 bytes with its final line feed):
+Its data, as a value (the file is the same value as two-space JSON, 3,445 bytes with its final line feed):
 
 <details><summary>Board 12, <code>other-owner/!.example-boards/docs/plans/18-reader-cache/plan.json</code></summary>
 
@@ -2943,12 +2961,12 @@ Its data, as a value (the file is the same value as two-space JSON, 3,337 bytes 
       "options": [{ "id": "in-memory", "name": "A cache in memory", "verdict": "accepted", "why": "It needs no file." }],
       "verdict": { "kind": "build", "summary": "Keep the last hundred records." },
       "asBuilt": { "state": "landed", "summary": "The last hundred records are kept." },
-      "unit": { "n": 1, "slug": "cache", "issue": 35, "blockedBy": [], "landing": { "pr": 41, "merge": "3d4e5f6" } } },
+      "unit": { "n": 1, "slug": "cache", "issue": 35, "blockedBy": [], "landing": { "pr": 39, "merge": "3d4e5f6", "landedWith": [38] } } },
     { "id": "limits", "group": "Reader", "name": "Its limits", "system": null,
       "gap": { "kind": "missing", "summary": "Nothing bounds how much a cache keeps." },
       "options": [], "verdict": { "kind": "build", "summary": "A bound that every cache takes." },
       "asBuilt": { "state": "landed", "summary": "A cache takes its bound from its caller." },
-      "unit": { "n": 2, "slug": "limits", "issue": "other-owner/example-lib#36", "blockedBy": [35], "landing": { "pr": 37, "merge": "4e5f6a7" } } }
+      "unit": { "n": 2, "slug": "limits", "issue": "other-owner/example-lib#36", "blockedBy": [35], "landing": { "pr": 37, "merge": "4e5f6a7", "landedWith": [33] } } }
   ],
   "wip": {
     "step": "landed", "since": "2027-02-05T16:00:00Z", "updated": "2027-02-05T16:00:00Z", "detail": "Both units landed.",
@@ -2967,8 +2985,8 @@ Its data, as a value (the file is the same value as two-space JSON, 3,337 bytes 
 | Part of it | The case |
 |---|---|
 | `closed`, `status`, `asBuilt` | closed on a day and a time; built; nothing merged of its own |
-| `rows[0].unit` | a unit of this repository with its pull request and its merge |
-| `rows[1].unit` | one of another repository, blocked by the first, with no system |
+| `rows[0].unit` | a unit of this repository with its pull request, its merge and an issue that landed together with it |
+| `rows[1].unit` | one of another repository, and so its pull request, its merge and the issue that landed together with it; blocked by the first, with no system |
 | both units | no ABI dump recorded |
 | `history.sub-issues`, `history.implementation` | a visit with its count of units; one with no stage |
 | `history` | nothing for the seven steps before them |
@@ -2983,9 +3001,10 @@ Its data, as a value (the file is the same value as two-space JSON, 3,337 bytes 
   `every sub-issue closed, no merge of its own`; nine Tabs more, seven of them with
   `The history records nothing for this step.`, Sub-issues with `2 of 2 units filed as sub-issues`, Implementation with
   `No stage was recorded.`;
-- the group `Reader · 2 units`; both Units `landed`, `PR #41` and `merge 3d4e5f6`, then `PR #37` and `merge 4e5f6a7`,
-  which open in `other-owner/example-lib`, as the Unit's Chip `other-owner/example-lib#36` does;
-  `ABI dump · not recorded` on both, and in the inspector `Not recorded for this unit.`;
+- the group `Reader · 2 units`; both Units `landed`: the first with `PR #39`, `merge 3d4e5f6` and `landed together with`
+  `#38`; the second with `PR #37`, `merge 4e5f6a7` and `landed together with` `example-lib#33`, which open in
+  `other-owner/example-lib`, as the Unit's Chip `example-lib#36` does; `ABI dump · not recorded` on both, and in the
+  inspector `Not recorded for this unit.`;
 - in the inspector `depends on` with `#35`, `clear`, for the second, and `blocks · enables` with `enables` for the
   first;
 - the Timeline Tile `15 days 7 h`: Sub-issues `30 min`, Implementation `15 days 7 h`;
@@ -3054,8 +3073,7 @@ Its data, as a value (the file is the same value as two-space JSON, 3,464 bytes 
 - in the header the chain `planned · no units yet`, with no StepBar; `branch` `feat/issue-20-two-places`; the system
   `Reader`;
 - the phase's Card: the Pill `Work in progress` with the FullPulse, `step Architecture`; `The chain · no units yet`;
-  `depends on` with `#12` (`blocking`, `repo`), which opens GitHub, and `other-owner/example-app#7` (`blocking`,
-  `organization`);
+  `depends on` with `#12` (`blocking`, `repo`), which opens GitHub, and `example-app#7` (`blocking`, `organization`);
 - the first Tab `Now: Architecture`: the latest report; `Architecture stage 2 of 4: check/accept · 1 done`;
   `1 · write · done`, `2 · check/accept · in progress`, `3 · report · to come`, `4 · write consequences · to come`;
   `0 options weighed so far`; the facts `last event` `architecture-stage`, `since` and `next` `Document`;
@@ -3245,19 +3263,18 @@ Its data, as a value (the file is the same value as two-space JSON, 18,898 bytes
 
 **What board 14 must show:**
 
-- in the header the chain `1 of 11 landed`; at work, in this order, `other-owner/example-parts#5`
-  `merged, awaiting close`, `other-owner/example-parts#8` `in progress`, `other-owner/example-books#2` and `#4`
-  `in progress`, `other-owner/example-books#7` `waiting on you`, `other-owner/example-books#9` `escalated`;
-  `other-owner/example-books#12` `up next`, `blocked by` `other-owner/example-parts#10` alone, the landed `#3` left out;
-  the note `1 complete, not merged · 3 dropped`; a StepBar of eleven steps, one done, six at work and four to come, the
-  last by its number, `14`;
+- in the header the chain `1 of 11 landed`; at work, in this order, `example-parts#5` `merged, awaiting close`,
+  `example-parts#8` `in progress`, `example-books#2` and `example-books#4` `in progress`, `example-books#7`
+  `waiting on you`, `example-books#9` `escalated`; `example-books#12` `up next`, `blocked by` `example-parts#10` alone,
+  the landed `example-parts#3` left out; the note `1 complete, not merged · 3 dropped`; a StepBar of eleven steps, one
+  done, six at work and four to come, the last by its number, `14`;
 - no fact `status`, and no `branch`, as its plan has landed; `as built` `— · not landed`; `Reader · planned` among the
   four systems, none of which opens anything;
 - the phase's Card: `Work in progress` with the FullPulse, `step Sub-issues`;
   `The chain · 1 of 11 units landed · 1 complete, not merged · 3 dropped`; the units' StepBar, with
-  `The index of parts · ☑ complete` and `The one reader · UP NEXT`; `depends on` with `other-owner/example-lib#46`
-  (`pre-built`, `organization`), `other-owner/example-parts#9` (`dropped`, `organization`, `closed · not planned`) and
-  `outside-owner/example-tool#11` (`blocking`, `external`);
+  `The index of parts · ☑ complete` and `The one reader · UP NEXT`; `depends on` with `example-lib#46` (`pre-built`,
+  `organization`), `example-parts#9` (`dropped`, `organization`, `closed · not planned`) and `example-tool#11`
+  (`blocking`, `external`);
 - the first Tab `Now: Sub-issues`: the latest report, `Thirteen units are filed; the guide's is being filed.`;
   `The plan has landed: each unit of its architecture is filed in its own repository, as an issue this one waits on.`;
   `13 of 14 units filed`, thirteen lines `filed`, the last, `The guide to the reader`, `in progress` with the FullPulse
@@ -3280,18 +3297,17 @@ Its data, as a value (the file is the same value as two-space JSON, 18,898 bytes
   `in other-owner/example-books: planned, no unit of its own started · 0 of 4 units of its own landed`; unit 7
   `in other-owner/example-books: waiting on you`; unit 8 `in other-owner/example-books: escalated`; units 9 to 11
   `dropped`, read `cancelled`, `closed, not planned` and `closed as a duplicate`; each of these with `as of` and its
-  moment; unit 12 `UP NEXT` with the Ring, `blocked by` `other-owner/example-parts#10`; `held: waits for`
-  `com.example:parts:0.5.0` `to be published, from` `other-owner/example-parts#8`; `held: waits for the next version of`
-  `com.example:lists`, from `other-owner/example-parts#5`; `held: waits for a version to be published, from`
-  `outside-owner/example-tool#12`; the need already out left out; `comes after` `other-owner/example-books#2` and `#4`;
-  `in other-owner/example-books: not started`; unit 13
+  moment; unit 12 `UP NEXT` with the Ring, `blocked by` `example-parts#10`; `held: waits for` `com.example:parts:0.5.0`
+  `to be published, from` `example-parts#8`; `held: waits for the next version of` `com.example:lists`, from
+  `example-parts#5`; `held: waits for a version to be published, from` `example-tool#12`; the need already out left out;
+  `comes after` `example-books#2` and `example-books#4`; `in other-owner/example-books: not started`; unit 13
   `its progress is not read on this board: outside-owner/example-tool's own work board has it`; unit 14 its name Cell
   with the FullPulse, and no Chip;
-- a unit's Chip opens its board by its key; that of `other-owner/example-books#9` its page on GitHub, as its board's
-  folder makes no key; those of units 10, 11 and 13, which name no board, their issues on GitHub;
+- a unit's Chip opens its board by its key; that of `example-books#9` its page on GitHub, as its board's folder makes no
+  key; those of units 10, 11 and 13, which name no board, their issues on GitHub;
 - the § Chips `§ parts` and `§ the-reader`, their entries' text `A section of the architecture`; the milestones under
   `Considered` and `Verdict`, the second with `PR #63`;
-- in the inspector unit 12 with `depends on` `other-owner/example-parts#3`, `clear`, and `#10`, `dropped`; unit 1 with
+- in the inspector unit 12 with `depends on` `example-parts#3`, `clear`, and `example-parts#10`, `dropped`; unit 1 with
   `blocks · enables` and `enables`; unit 14, whose key is `row:reader-guide`, with `no plan folder yet`;
 - the Timeline Tile `1 day 23 h`, `so far`: Sizing `—`, Architecture `1 day 7 h`, Document `15 h 10 min`, Landing
   `30 min`, Merge `10 min`, Sub-issues `30 min so far`; `not summed: Sizing (a bound not recorded)`,
@@ -3473,9 +3489,9 @@ Its data, as a value (the file is the same value as two-space JSON, 20,385 bytes
 
 - in the header `building`; the systems `Lists · planned`, which opens its page, and `Books`, which opens its state
   board; `branch` `feat/issue-61-list-order`;
-- the Pill `Work in progress` with the FullPulse, `step Implementation`; `depends on` with `other-owner/example-lib#46`
-  (`pre-built`, `organization`), `#40` (`dropped`, `repo`, `closed · not planned`) and `outside-owner/example-tool#11`
-  (`blocking`, `external`);
+- the Pill `Work in progress` with the FullPulse, `step Implementation`; `depends on` with `example-lib#46`
+  (`pre-built`, `organization`), `#40` (`dropped`, `repo`, `closed · not planned`) and `example-tool#11` (`blocking`,
+  `external`);
 - the first Tab `Now: Implementation`: the latest report,
   `The second check found two entries of one number in no order.`; `Stage S5 of 7 · 4 done`; the stages
   `S1 · The number of an entry · done`, `S2 · The first check · passed`,
@@ -3877,7 +3893,7 @@ Its data, as a value (the file is the same value as two-space JSON, 46,027 bytes
 - in the Tab Design the groups `Lists · 9 units`, `Books · 8 units` and `Tools · 4 units`; unit 1 `landed`, `PR #101`,
   `merge 6a6b6c6`, `40 → 43 classes (+4 −1) · 210 → 231 members (+25 −4)`; the units at work `in progress`, each with
   its run's word, its last review and `updated`, and marked with the FullPulse, #73 and #84 with the Ring alone; #87
-  `complete`; #88 `UP NEXT` with the Ring; #89 `dropped`; #90 `deferred` `→` `other-owner/example-lib#5`; the last unit
+  `complete`; #88 `UP NEXT` with the Ring; #89 `dropped`; #90 `deferred` `→` `example-lib#5`; the last unit
   `leave as is`, `pending`, with no Chip; the milestones `The states named` under `Gap` and `The units filed` under
   `Verdict`; `0 options` and `Not yet written.` in every Considered Cell;
 - in the inspector unit 1 with `merged into the branch feat/issue-70-every-step`,
@@ -3938,7 +3954,7 @@ text and its status in words (`✓ done`, `▸ current`, `to do`).
 out](#what-is-left-to-a-renderer-and-what-is-left-out) leaves out or says otherwise. The reader has that table beside
 the two boards, and a difference that is not in it is a finding.
 
-**Their size is a risk to measure.** The sixteen data files hold 519,878 bytes. The five expected documents that stand
+**Their size is a risk to measure.** The sixteen data files hold 520,032 bytes. The five expected documents that stand
 are 13 to 26 times as large as their data (`example-repo` 351,718 of 26,222; `example-app` 254,105 of 19,799;
 `.example-boards` 590,642 of 23,075; `example-org` 185,656 of 13,066; `other-owner/example-org` 553,623 of 22,979), so
 the sixteen may come to some megabytes together: perhaps less for boards 1 to 3, whose data is mostly prose that is
@@ -4017,7 +4033,8 @@ display. The second is what keeps a Legend from promising what is not there.
 
 ### The documents
 
-The line numbers are those of the baseline.
+The repository's `README.md` and `CHANGELOG.md` say what the third kind of board is and holds, and `contract/README.md`
+the forms of key it adds. The line numbers are those of the baseline.
 
 **`README.md`**, three edits and a section:
 
@@ -4235,7 +4252,7 @@ Rows: none; it checks all.
 |---|---|
 | `clean` | none changed: a clean copy, `npm ci`, the runs |
 | `planted` | a scratch copy; `final-implementation.md` |
-| `copies` | a throwaway script over boards 1 to 4 and the skill's files; `final-implementation.md` |
+| `copies` | a throwaway script over boards 1 to 4 and the skill's files; the skill's template as it then stands beside the one at `8fd3dc6`, for what it has gained that these Tabs or the header draw; `final-implementation.md` |
 | `data` | the kind over each `plan.json` below `docs/plans/` of this repository, with the state each was in (a board with the status `building` at its Document step and a tracking issue being built among them), and over the skill's own four: a valid document each, or what was refused and why; `final-implementation.md` |
 | `measures` | each expected document's size and each set's time before and after; `final-implementation.md` |
 | `diff` | none changed: `git diff --stat` for the files that must not change, the five standing expected documents first |
@@ -4430,8 +4447,8 @@ and what stands under it.
 
 #### `src/boards/reading.js` (changed)
 
-Gains the readers of a dependency and of names, and the bound of a tree's levels. Its opening comment says so. It
-imports, new, `issueIdentity` of `links.js` and the typedefs of `types.js`.
+Gains the readers of a dependency, of names and of plain values that each stand once, and the bound of a tree's levels.
+Its opening comment says so. It imports, new, `issueIdentity` of `links.js` and the typedefs of `types.js`.
 
 ```js
 export const MAX_LEVELS = 32
@@ -4440,10 +4457,13 @@ export function byIssue(own: string): (entry: { issue?: number, repo?: string })
 export function waitsOnReader(own: string): Reader<readonly Dependency[]>
 export function blocksReader(own: string): Reader<readonly Blocked[]>
 export function namedOf<T>(entry: Reader<T>): Reader<readonly (readonly [string, T])[]>
+export function onceOf<T extends string | number>(entry: Reader<T>): Reader<readonly T[]>
 ```
 
 `waitsOnReader` and `blocksReader` read what `runs/read.js:206-228` reads today, each entry with its `issue` required
-and once by `byIssue(own)`; the reader of a locality moves with them as an internal function.
+and once by `byIssue(own)`; the reader of a locality moves with them as an internal function. `onceOf` reads each entry
+with its path, as `onceBy` does, since one that is not read is left out, and gives the entries to `checkOnce`, each by
+its own text at its own place.
 
 #### `src/boards/links.js` (changed)
 
@@ -4522,7 +4542,7 @@ Types alone, the seam between the other twenty-two. `Moment` is `reading.js`'s; 
 /** Related      Named & { issue: number, title?: string, board?: string } */
 /** Commit       { ref?: string, sha?: string, date?: Moment } */
 /** Landed       Commit & { at?: Moment, pr?: number, merge?: string, version?: string, into?: string,
- *                 commits: { sha?: string, at?: Moment, step?: string }[],
+ *                 landedWith: number[], commits: { sha?: string, at?: Moment, step?: string }[],
  *                 approx: { step?: string, visit?: number, since?: Moment, ended?: Moment, source?: string }[] } */
 /** PlanSystem   System & { board?: string, page?: string } */
 /** Milestone    { column?: string, label?: string, date?: Moment, ref?: string, note?: string } */
@@ -4583,8 +4603,8 @@ Types alone, the seam between the other twenty-two. `Moment` is `reading.js`'s; 
  *                 settles?: { option?: string, verdict?: string } } */
 /** BoardUnit    { n?: number, slug?: string, named: Named, blockedBy: Named[], versions?: string, branch?: string,
  *                 folder?: string, board?: string, live?: Run,
- *                 landing?: { pr?: number, merge?: string, into?: string }, prior?: string, reading?: Reading,
- *                 needs: Need[], after: Named[], dump?: Dump } */
+ *                 landing?: { pr?: number, merge?: string, into?: string, landedWith: number[] }, prior?: string,
+ *                 reading?: Reading, needs: Need[], after: Named[], dump?: Dump } */
 /** Need         { from?: Named, artifact?: string, version?: string, out: boolean } */
 /** Reading      { unread: boolean, status?: string, step?: string, board?: string, asOf?: Moment,
  *                 chain?: { landed: number, total: number, started: boolean } } */
@@ -4790,6 +4810,7 @@ export function reviewBlock(key: string, review: RunReview, over: boolean, place
 export function pointList(key: string, points: readonly Point[], refs: References, words?: string): Group?
 export function waitingQuestions(run: Run, step: string | undefined): readonly Question[]
 export function waitLine(key: string, run: Run, standing: RunStanding, place: Place): Element?
+export function landedTogether(key: string, numbers: readonly number[], repo: string | undefined, place: Place): Group?
 export function runState(key: string, scope: Scope, marked: boolean): Group
 ```
 
@@ -4990,6 +5011,7 @@ defined already in the records of #8 and #9 and is added to those of #5 and #6 w
 | [the same file, section 7](../5-contract/consequences.md#7-known-gaps), the row that begins "**Noted 2026-12-26 ([issue 9][i9]):** the org work board's keys are held in the same way." (`:196`) | "**Noted `<date>` ([issue 10][i10]):** the issue and tracking boards' keys are held in the same way." at the head of its first cell |
 | [`../6-js-elements/consequences.md`, section 4](../6-js-elements/consequences.md#4-sibling-units), the bullet "**[#9][i9] to [#11][i11]**, the other kinds: the same; …" (`:113-115`) | "**Noted `<date>` ([issue 10][i10]):** so does the issue board's." at its end |
 | [`../8-js-work-board/consequences.md`, section 4](../8-js-work-board/consequences.md#4-sibling-units), the bullet on `[#10][i10]` and `[#11][i11]` (`:105-108`) | "**Noted `<date>` ([issue 10][i10]):** built so; the issue boards' fixture boards stand at keys of that form." at its end |
+| [the same file, section 5](../8-js-work-board/consequences.md#5-neighbouring-issues), the bullet on `[#40][i40]` (`:147-149`), which says that no path begins with a drive | "**Noted `<date>` ([issue 10][i10]):** an address that climbs to the repository's root and goes on with a drive, such as `../../C:/x.html`, does give one." at its end |
 | [the same file, section 6](../8-js-work-board/consequences.md#6-follow-ups-this-unit-leaves), the row "The other kinds of board, each with its fixture board" (`:177`) | "**Noted `<date>` ([issue 10][i10]):** the issue and tracking boards' sixteen are added." at the head of its first cell |
 | [`../9-js-org-work-board/consequences.md`, section 4](../9-js-org-work-board/consequences.md#4-sibling-units), the bullet on `[#10][i10]` and `[#11][i11]` (`:102-108`) | "**Noted `<date>` ([issue 10][i10]):** built so. What the kind needed of `src/boards/runs/` moved up to `src/boards/`: the looks, the reviews, the dependencies, the systems, a tracking issue's progress, the visits and the Tiles." at its end |
 | the same file, section 4, the bullet on `[#29][i29]` (`:140-142`, "it lists no issue's board yet") | "**Noted `<date>` ([issue 10][i10]):** it lists sixteen." at its end |
@@ -5109,6 +5131,7 @@ beside the moved cases of the frozen `AS_BUILT` (each state now with its `meanin
 | identifies an entry by its issue | `{issue: 5}`, with `repo: "o/lib"`, `{}` | `["#5", "issue"]`, `["o/lib#5", "issue"]`, `undefined` |
 | reads what waits and what is held up, each once | an entry with no `issue`; one issue twice; `repo` the own | `field-required`; `entry-once`; the repository left out |
 | reads names as pairs in the order of their code units | `{b: "1", a: "2", B: "3"}`; `{"a b": "1"}`; `[]`; a number under a good name | `B`, `a`, `b`; `field-form` at the name, nothing under it; `field-type`; `field-type` at it |
+| reads plain values that each stand once | `onceOf(readName)` of `["a", "b"]`; `["a", 5, "a"]`; `5` | the two, frozen; `field-type` at 1 and `entry-once` at 2; `field-type` |
 
 ### component: the kind
 
@@ -5162,6 +5185,7 @@ Each file stands in `component/boards/plan-board/`.
 | reads the kind and the roadmap | `kind` `tracking`, `odd`; `spans` `x` | tracking; not; `spans` true |
 | requires repo, issue and each thing's name | each missing; a Row, an option, a system with no name | `field-required` at its place |
 | holds Rows, options, systems, a filed unit and a unit's number once | each twice | `entry-once` at the second's name, at `/rows/1/unit/issue`, at `/rows/1/unit/n` |
+| reads the issues that landed together with one | `landedWith` of `asBuilt` and of a unit's `landing`, each: `[34, 43]`; `[34, 34]`; `[0]`; none | the two; `entry-once` at `…/landedWith/1`; `field-form` at `…/landedWith/0`; `[]` |
 | reads a change's settled option in both forms | `"b"`, `{option, verdict}`, `5` | the two; `field-form` |
 | reads a dump with all its figures, else none | whole; one without `lines` | the dump; no dump, no fault |
 | reads past what it does not draw | every field of the list of those read past, each of a wrong type | the same model as without them |
@@ -5275,7 +5299,7 @@ Each file stands in `component/boards/plan-board/`.
 | draws one visit open with no head, more as Disclosures | one visit; two | a Group; `2 visits` and two Disclosures, the last open |
 | reads a step back | a step with no visit, with a stamp and without | `reconstructed from the history`, `finished`, then the parts |
 | says how a visit ended | by `plan-accepted`, on to `branch`; by a halt; by an outage; with no end; on to its own step | the fact `ended` with its moment, `by` and the event, and the fact `then` `Branch`; `ended, waiting on you`; `ended` with no `by`; `not recorded`; no `then` |
-| draws the parts of the first Tab | a detail, a halt, questions, open points, a landing from `asBuilt` and from `wip.landing` | each element of [The Tabs under the StepBar](#the-tabs-under-the-stepbar) in order |
+| draws the parts of the first Tab | a detail, a halt, questions, open points, a landing from `asBuilt`, others landed together with it, and from `wip.landing` | each element of [The Tabs under the StepBar](#the-tabs-under-the-stepbar) in order |
 | draws no Tabs for a cancelled or unstarted run | each | `undefined` |
 
 `run-parts.test.js`:
@@ -5288,6 +5312,7 @@ Each file stands in `component/boards/plan-board/`.
 | draws open points | two with `raised` and a `ref`, the words ` when it ended`; none | `2 open points when it ended`; `undefined` |
 | finds what a halt waits on | at `interview`; at `plan` with two asked there, one answered | the interview's; the one |
 | says what a run waits for | halted with `waitingOn`, with `detail` alone, with neither; escalated; running | the line, `(not stated)` in the third; the sentence; `undefined` |
+| says which issues landed together with one | `[34, 43]` of the place's own repository; `[33]` of `o/lib`; `[]` | the Label `landed together with` and the Chips `#34`, `#43`; the Label and the Chip `lib#33`, which opens it in `o/lib`; `undefined` |
 | says a unit's run in a word | at `qa`; halted at `remediation`; escalated; cancelled; marked and not | `run at Quality Review`; `waiting on you`, `at Correction`; `escalated`; `run cancelled`; the marks |
 
 `row-parts.test.js`:
@@ -5298,7 +5323,7 @@ Each file stands in `component/boards/plan-board/`.
 | shows a Row's state, and where it moved | `deferred` with an issue; `pending` | `→ deferred`, `→`, `#5`; the Pill alone |
 | labels a section by the first rule that holds | a `label`; heading `2.1 The size`; heading `R2. Name`; a heading with backticks; `What a list does when two of its entries have the same number`; a `refNumber` from headings, from an anchor; anchor `7-x`; `the-x`; none | `§3`, `§2.1`, `§R2`, the heading, `§ What a list does when two of…`, `§4.2`, `§42?` guessed, `§7?` guessed, `§ the-x`, `§` |
 | lists statements with their § Chips | numbered, marked, a `ref` to a section, a web `ref`, none | the lines and Chips of [The Tab Design](#the-tab-design); `undefined` |
-| shows a unit's landing | a pull request and a merge; a merge that is no sha; a plain Row | two Chips; the first alone; `undefined` |
+| shows a unit's landing | a pull request and a merge; these and two issues that landed together with it, in another repository; a merge that is no sha; such issues with neither pull request nor merge; a plain Row | two Chips; the two and `landed together with`, all of that repository; the first alone; `undefined` twice |
 | says what a unit's run or reading is | a mirror; a reading going with its chain; `unread`; needs and `after`; nothing | the lines of [A tracking board](#a-tracking-board-its-chain-and-its-cards); `[]` |
 | writes a dump in words | 0 dumps; unchanged, 1 and 3; changed, whole and not; none removed | `no ABI dump in this repository at its merge`; `the ABI dump did not change: 10 classes, 20 members`, `the 3 ABI dumps did not change: …`; `40 → 43 classes (+4 −1) · 210 → 231 members (+25 −4)`, with `420 → 455 lines · ` before; `−0` |
 | draws an option as one line | an open deferred one, a chosen partial one | the Pill, name, signature, `select` and `subject`; `planned` for the first |
@@ -5426,8 +5451,8 @@ modules need no file there: its expected documents hold them.
 
 ### nonfunctional
 
-`nonfunctional/boards/plan-board/kind.test.js`, with `ODD`, `RULES`, `placesOf`, `changed` and `leads` of
-`../support.js`:
+`nonfunctional/boards/plan-board/kind.test.js` damages a board's data at every place and makes large boards in a stated
+time, with `ODD`, `RULES`, `placesOf`, `changed` and `leads` of `../support.js`:
 
 | Case | Gives | Expects |
 |---|---|---|
@@ -5496,9 +5521,15 @@ module's suite to run.
   `src/boards/` is worded round them.
 - **An expected document is the code's own output**, so a wrong word would be held as right: the read-through and the
   component tests' hand-written values are what guard against it.
-- **The template moves on** after commit `278413e`; a later change to it does not reach the module.
+- **The template moves on** after the commit `8fd3dc6`; a later change to it does not reach the module. The last stage
+  reads what it has gained by then: what is no more than a field and its words is made here too, and anything larger is
+  named in `final-implementation.md` and in `consequences.md`, for a change of its own.
 - **#49**: repository names are compared by exact letter case. This kind compares none itself and names through
   `issueIdentity`, `issueLabel` and `otherThan`, so a repair in `links.js` and `reading.js` repairs this board too.
+- **A path with a drive** (#40). The contract's pattern for a path takes one, so an address of the data that climbs to
+  the repository's root and goes on with a drive, such as `../../../C:/x.html` for a board or for a system's page, gives
+  an `openFile` the path `C:/x.html`, as one does on the repository work board today. `links.js` gets no rule of its own
+  for it: the repair is the pattern's, which `boardFrom` and `fileFrom` ask, and it reaches this board with no edit.
 - **A board is only as fresh as its last writing**, and the running step's time reaches to its last update.
 - **A document opens boards that no index holds.** The key says which board is meant; what an application does with a
   key its index lacks is #16's to say.
@@ -5535,8 +5566,9 @@ and `js-org-work-board` (#9): the shared parts of `src/boards/`, and what moves 
   `notes`, `documents[].note`, `unit.run`, `unit.runs`, `unit.tests`, `unit.dates`, `unit.entry`, `asBuilt.footprint`).
 - `js-tooling` (#12): a third kind its `elements` command can make a document with.
 - `js-first-release` (#13): the third kind; `boardKinds`' order, the two work boards first.
-- `kotlin-elements` (#15): sixteen more `board-elements/1` documents that it reads and writes alike, the first with Tabs
-  inside a Panel of the header, Cards with Tabs of their own, Disclosures inside Disclosures, and Tracers.
+- `kotlin-elements` (#15): sixteen more `board-elements/1` documents that it reads and writes alike, the first of the
+  expected documents with a Panel and Tabs in the header, with Cards that hold Tabs and Disclosures, with a CodeBlock
+  and with Tracers.
 - `kotlin-view-state` (#16): two more forms of selection key; Tabs in several places of one board, each with a choice of
   its own; an `openBoard` whose key no index holds.
 - `kotlin-board-source` (#17): the kind reads its first document alone and passes over any other; a live copy's file
@@ -5557,8 +5589,9 @@ S1 to S5 in order; S6 once the parts stand; S7 after S6; S8 after S7, its notes 
 recorded; S9 last.
 
 Left for later: the board's other Tabs and its Context (#11); the same board in Kotlin (#20, #21); an action on a
-StepBar's step that opens its Tab, and an anchor on `openFile`, each a field the contract would gain; the template's Tab
-`Source` (F7); the skill's own boards made from the module's documents, ending the two copies of the words (F2 to F4).
+StepBar's step that opens its Tab, and an anchor on `openFile`, each a field the contract would gain; which issues
+landed together, on the two work boards; the template's Tab `Source` (F7); the skill's own boards made from the module's
+documents, ending the two copies of the words (F2 to F4).
 
 ## Considerations
 
