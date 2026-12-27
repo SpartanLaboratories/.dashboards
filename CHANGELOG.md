@@ -60,6 +60,8 @@ organization's [versioning rule](https://github.com/SpartanLaboratories/.github/
   fixture boards, their index's entries and their expected documents: the dashboards skill's four, copied with every
   name made up, and twelve for what those never show. It names two more forms of selection key, an option and a section
   of a document.
+- `.github/workflows/post-footer.yml`, through which the organization's shared workflow removes the Claude Code footer
+  from the descriptions of this repository's issues and pull requests.
 
 ### Changed
 
