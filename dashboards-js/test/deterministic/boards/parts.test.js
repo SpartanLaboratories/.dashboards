@@ -10,13 +10,16 @@ import {
   chipsOf,
   factGroup,
   footerLines,
+  headed,
   issueChip,
+  keyPart,
   kept,
   legendEntry,
   legendOf,
   lineOf,
   momentText,
   proseGroup,
+  referenceLine,
   sampleBox,
   titleLine,
   titleWords,
@@ -113,6 +116,12 @@ const CALLS = {
     () => legendOf("k", undefined, frozen([entry("a")])),
   ],
   footerLines: [() => footerLines("docs/a.json"), () => footerLines("docs/b.json")],
+  referenceLine: [() => referenceLine("k", "fix to", 47, PLACE), () => referenceLine("k", "fix to", 48, PLACE)],
+  keyPart: [() => keyPart("a b"), () => keyPart("a/b")],
+  headed: [
+    () => headed("k", "A", frozen([text("a"), undefined])),
+    () => headed("k", "B", frozen([text("a")])),
+  ],
 };
 
 const WRAP = { kind: "wrap" };
@@ -211,6 +220,17 @@ const EXPECTED = {
       text: "Code and the Markdown beside this board are authoritative on any conflict.",
     },
   ],
+  referenceLine: {
+    kind: "Group",
+    key: "k",
+    place: WRAP,
+    children: [
+      { kind: "Text", key: "k/words", text: "fix to" },
+      { kind: "Chip", key: "k/number", action: BOARD, text: "#47" },
+    ],
+  },
+  keyPart: "a%0020b",
+  headed: { kind: "Group", key: "k", children: [{ kind: "Label", key: "k/label", text: "A" }, A] },
 };
 
 describe("src/boards/parts.js", () => {

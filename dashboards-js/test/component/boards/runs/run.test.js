@@ -8,9 +8,9 @@ import {
   reviewSlots,
   timeByKind,
   timeOf,
-  visitParts,
   visitsOf,
 } from "../../../../src/boards/runs/run.js";
+import { visitParts } from "../../../../src/boards/visits.js";
 import { rowOf } from "./models.js";
 
 /** @param {object} fields @param {object} [row] */

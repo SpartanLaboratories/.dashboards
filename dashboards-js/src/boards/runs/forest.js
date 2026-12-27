@@ -4,6 +4,7 @@
 // refused, however deep it is. Every function here is pure.
 import { issueIdentity, issueLabel } from "../links.js";
 import { titleWords } from "../parts.js";
+import { MAX_LEVELS } from "../reading.js";
 import { counted, joined } from "../words.js";
 import { rowStatus, shownState } from "./states.js";
 
@@ -48,9 +49,6 @@ import { rowStatus, shownState } from "./states.js";
  *   parent?: number;
  * }} Draft
  */
-
-/** The most levels a tree has, an issue under none being the first. */
-export const MAX_LEVELS = 32;
 
 /**
  * The order of two numbers, one that is left out last.

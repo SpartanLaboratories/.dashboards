@@ -9,7 +9,8 @@ import {
   roadmapLines,
   unscheduledLines,
 } from "../../../../src/boards/runs/context.js";
-import { at, boardOf, keys, lines, modelOf, wordsOf } from "./models.js";
+import { at, keys, lines, wordsOf } from "../trees.js";
+import { boardOf, modelOf } from "./models.js";
 
 /** @typedef {import("../../../../src/elements/types.js").BoardElement} BoardElement */
 /** @typedef {import("../../../../src/boards/runs/types.js").WorkBoard} WorkBoard */

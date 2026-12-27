@@ -4,15 +4,20 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import {
   boardAction,
+  boardFrom,
   boardLink,
+  commitUrl,
   documentKey,
   fileAction,
+  fileFrom,
   fileUrl,
+  githubFile,
   githubUrl,
   issueIdentity,
   issueLabel,
   issueUrl,
   keyPrefix,
+  pathFrom,
   pullUrl,
   repoName,
   repositoryPath,
@@ -116,6 +121,41 @@ const CALLS = [
       () => boardLink(OTHER, CAPITALS),
       { kind: "openLink", href: "https://github.com/o/lib/blob/main/docs/plans/5-A/dashboard.html" },
     ],
+  ],
+  [
+    [() => pathFrom("docs/plans/5-a", "x.md#a"), "docs/plans/5-a/x.md"],
+    [() => pathFrom("docs/plans/5-a", "y.md#a"), "docs/plans/5-a/y.md"],
+    [() => pathFrom("", "x.md#a"), "x.md"],
+  ],
+  [
+    [() => boardFrom("docs/plans/5-a", "6-b/dashboard.html", OTHER), board("o/lib/docs/plans/5-a/6-b/plan.json")],
+    [() => boardFrom("docs/plans/5-a", "7-c/dashboard.html", OTHER), board("o/lib/docs/plans/5-a/7-c/plan.json")],
+    [() => boardFrom("docs/plans", "6-b/dashboard.html", OTHER), board("o/lib/docs/plans/6-b/plan.json")],
+    [
+      () => boardFrom("docs/plans/5-a", "6-b/dashboard.html", OWN),
+      board("example-owner/!.example/docs/plans/5-a/6-b/plan.json"),
+    ],
+  ],
+  [
+    [() => fileFrom("docs/plans/5-a", "x.md"), { kind: "openFile", path: "docs/plans/5-a/x.md" }],
+    [() => fileFrom("docs/plans/5-a", "y.md"), { kind: "openFile", path: "docs/plans/5-a/y.md" }],
+    [() => fileFrom("docs", "x.md"), { kind: "openFile", path: "docs/x.md" }],
+  ],
+  [
+    [() => commitUrl(OTHER, "abc1234"), "https://github.com/o/lib/commit/abc1234"],
+    [() => commitUrl(OTHER, "def5678"), "https://github.com/o/lib/commit/def5678"],
+    [() => commitUrl(OWN, "abc1234"), "https://github.com/example-owner/.example/commit/abc1234"],
+  ],
+  [
+    [
+      () => githubFile("https://github.com/o/lib/blob/main/docs/plans/x.md"),
+      { repo: OTHER, ref: "main", path: "docs/plans/x.md" },
+    ],
+    [
+      () => githubFile("https://github.com/o/lib/blob/feat/x/docs/plans/x.md"),
+      { repo: OTHER, ref: "feat/x", path: "docs/plans/x.md" },
+    ],
+    [() => githubFile("https://github.com/o/lib"), undefined],
   ],
 ];
 

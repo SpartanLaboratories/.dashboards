@@ -5,6 +5,7 @@
 // the reader of that data, at its place. The module is pure: it changes nothing of its argument and throws for no JSON
 // value.
 import {
+  MAX_LEVELS,
   checkOnce,
   countFrom,
   holds,
@@ -25,7 +26,7 @@ import {
   readText,
   wrongForm,
 } from "../reading.js";
-import { MAX_LEVELS, forestOf } from "../runs/forest.js";
+import { forestOf } from "../runs/forest.js";
 import { WORK_BOARD_SCHEMA, workBoardReader } from "../runs/read.js";
 
 /** @import { Path, Reader } from "../reading.js" */

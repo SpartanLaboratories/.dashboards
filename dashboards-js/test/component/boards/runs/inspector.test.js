@@ -6,7 +6,8 @@ import { flowModel } from "../../../../src/boards/runs/flow.js";
 import { inspectorOf } from "../../../../src/boards/runs/inspector.js";
 import { waitsGraph } from "../../../../src/boards/runs/waits.js";
 import { FLOW } from "../../../../src/boards/work-board/runs.js";
-import { at, boardOf, elementsOf, keys, wordsOf } from "./models.js";
+import { at, elementsOf, keys, wordsOf } from "../trees.js";
+import { boardOf } from "./models.js";
 
 /** @param {object} fields */
 function entriesOf(fields) {

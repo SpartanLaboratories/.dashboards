@@ -4,6 +4,7 @@
 import { select } from "../../elements/actions.js";
 import { Bar, Group, Row, Switch, Tab, Text, Timeline } from "../../elements/elements.js";
 import { selectionKey } from "../links.js";
+import { asBuiltParts, namesOf } from "../looks.js";
 import {
   boxEntry,
   captionOf,
@@ -14,26 +15,27 @@ import {
   legendOf,
   lineOf,
   momentText,
+  referenceLine,
   titleLine,
 } from "../parts.js";
+import { VERDICTS } from "../reviews.js";
+import { kindEntries, visitParts } from "../visits.js";
 import { counted, spanWords } from "../words.js";
 import { clockOf } from "../runs/clock.js";
 import { byNumber, parentsOf } from "../runs/forest.js";
-import { asIssue, issueWords, referenceLine } from "../runs/row.js";
+import { asIssue, issueWords } from "../runs/row.js";
 import {
   activeSeconds,
   asBuiltBar,
-  kindEntries,
   reviewSlots,
   timeOf,
-  visitParts,
   visitsOf,
 } from "../runs/run.js";
-import { VERDICTS, asBuiltParts, namesOf, rowStatus, verdictOf } from "../runs/states.js";
+import { rowStatus, verdictOf } from "../runs/states.js";
 
 /** @import { BoardElement, TabElement } from "../../elements/types.js" */
 /** @import { Place } from "../parts.js" */
-/** @import { Verdict } from "../runs/states.js" */
+/** @import { Verdict } from "../reviews.js" */
 /** @import * as Model from "../runs/types.js" */
 
 //region The entries

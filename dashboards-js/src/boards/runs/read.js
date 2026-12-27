@@ -4,9 +4,11 @@
 // locality, whose null says that none fits. A repository that is the data's own is left out of the model, so that an
 // issue has one identity. The module is pure: it changes nothing of its argument and throws for no JSON value.
 import { formatStamp } from "../calendar.js";
-import { issueIdentity } from "../links.js";
+import { AS_BUILT } from "../looks.js";
 import { FINDING_KINDS, FINDING_SEVERITIES } from "../names.js";
 import {
+  blocksReader,
+  byIssue,
   countFrom,
   countsOf,
   isName,
@@ -16,6 +18,7 @@ import {
   modelled,
   objectOf,
   onceBy,
+  otherThan,
   present,
   readDocument,
   readFlag,
@@ -24,10 +27,10 @@ import {
   readRepository,
   readStamp,
   readText,
+  waitsOnReader,
   withOneOf,
   wrongForm,
 } from "../reading.js";
-import { AS_BUILT } from "./states.js";
 
 /** @import { Reader } from "../reading.js" */
 /** @import * as Model from "./types.js" */
@@ -40,15 +43,6 @@ const readCount = countFrom(0);
 const readNumber = countFrom(1);
 
 //region Strings of a form
-/**
- * Reads a dependency's locality: null as null, which says that none fits, and any string as it is written, such as
- * local-repository, or external-<name> as in external-example.
- * @type {Reader<string | null>}
- */
-function readLocality(value, path, found) {
-  return value === null ? null : readText(value, path, found);
-}
-
 const readFindings = countsOf(FINDING_KINDS);
 const readSeverities = countsOf(FINDING_SEVERITIES);
 const readStates = countsOf(Object.keys(AS_BUILT));
@@ -70,27 +64,13 @@ function readAsBuilt(value, path, found) {
 
 //region The document
 /**
- * What gives an entry its identity by its issue: the issue's number, and its repository where it is another than the
- * board's.
- * @param {string} own  the board's own repository
- * @returns {(entry: { readonly issue?: number; readonly repo?: string }) => readonly [string, string] | undefined}
- */
-function byIssue(own) {
-  return ({ issue, repo }) => (issue === undefined ? undefined : [issueIdentity(issue, repo, own), "issue"]);
-}
-
-/**
  * The reader of a repository's data.
  * @param {string} own  the repository whose data it is, "" where it could not be read; the model leaves it out wherever
  *   the data names it
  * @returns {Reader<Model.WorkBoard>}
  */
 export function workBoardReader(own) {
-  /** @type {Reader<string>} */
-  const readOther = (value, path, found) => {
-    const repo = readRepository(value, path, found);
-    return repo === own ? undefined : repo;
-  };
+  const readOther = otherThan(own);
   // Any text says that the issue spans others; what it says is not kept.
   const readSpans = made(readText, () => true);
   const ofIssue = byIssue(own);
@@ -203,29 +183,8 @@ export function workBoardReader(own) {
         state: readText,
         created: readMoment,
         spans: readSpans,
-        waitsOn: onceBy(
-          objectOf(
-            {
-              issue: readNumber,
-              repo: readOther,
-              state: readText,
-              stateReason: readText,
-              build: readText,
-              locality: readLocality,
-              via: readText,
-              why: readText,
-            },
-            ["issue"],
-          ),
-          ofIssue,
-        ),
-        blocks: onceBy(
-          objectOf(
-            { issue: readNumber, repo: readOther, state: readText, stateReason: readText, hold: readText },
-            ["issue"],
-          ),
-          ofIssue,
-        ),
+        waitsOn: waitsOnReader(own),
+        blocks: blocksReader(own),
         board: readText,
         folder: readText,
         branch: readText,

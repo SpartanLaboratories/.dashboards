@@ -4,32 +4,29 @@
 import { Cell, Group, Label, Row, ShareBar, SlotBar, Text, Timeline } from "../../elements/elements.js";
 import { dayOfSecond, dayWords, formatDay, formatStamp, shortDayWords } from "../calendar.js";
 import { issueIdentity, issueLabel, selectionKey } from "../links.js";
+import { asBuiltParts, pillOf } from "../looks.js";
 import { passName, workLabel, workTone } from "../names.js";
 import { captionOf, issueChip, kept, lineOf, momentText, titleLine, titleWords } from "../parts.js";
+import { VERDICTS, reviewWords } from "../reviews.js";
+import { systemOf, systemTone } from "../systems.js";
+import { visitIdentity, visitParts, visitWords } from "../visits.js";
 import { counted, joined, percentOf, spanWords } from "../words.js";
 import { landedAt } from "./clock.js";
 import { depthFirst, parentsOf, roadmapParents } from "./forest.js";
-import { asIssue, bareStateElement, pillOf, systemLabel, systemOf } from "./row.js";
+import { asIssue, bareStateElement, systemLabel } from "./row.js";
 import {
   activeSeconds,
   activeWords,
   asBuiltShares,
   slotsOf,
   timeByKind,
-  visitIdentity,
-  visitParts,
-  visitWords,
   visitsOf,
 } from "./run.js";
 import {
   ROW_STATES,
-  VERDICTS,
-  asBuiltParts,
   landedInto,
-  reviewWords,
   rowStatus,
   shownState,
-  systemTone,
   verdictOf,
 } from "./states.js";
 import { rankedWaits, reach, stateWord, waitingWords } from "./waits.js";

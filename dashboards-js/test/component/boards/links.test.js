@@ -4,15 +4,20 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import {
   boardAction,
+  boardFrom,
   boardLink,
+  commitUrl,
   documentKey,
   fileAction,
+  fileFrom,
   fileUrl,
+  githubFile,
   githubUrl,
   issueIdentity,
   issueLabel,
   issueUrl,
   keyPrefix,
+  pathFrom,
   pullUrl,
   repoName,
   repositoryPath,
@@ -20,6 +25,7 @@ import {
 } from "../../../src/boards/links.js";
 
 const OWN = "example-owner/example-repo";
+const FOLDER = "docs/plans/1-a";
 
 describe("src/boards/links.js", () => {
   it("names an issue of the board's repository by its number, and one of another by its repository too", () => {
@@ -165,6 +171,72 @@ describe("src/boards/links.js", () => {
     assert.equal(boardLink("o/r", { ref: "main" }), undefined);
     for (const path of ["https://example.com/x.html", "../x/dashboard.html"]) {
       assert.equal(boardLink("o/r", { path, ref: "main" }), undefined, path);
+    }
+  });
+
+  it("reads a path from a folder, up to the address's anchor", () => {
+    /** @type {readonly (readonly [string, string])[]} */
+    const paths = [
+      ["x.md", "docs/plans/1-a/x.md"],
+      ["../x.md", "docs/plans/x.md"],
+      ["../../x/y.md", "docs/x/y.md"],
+      ["../../../x.md", "x.md"],
+      ["./x", "docs/plans/1-a/x"],
+      ["x.md#a", "docs/plans/1-a/x.md"],
+      ["../.live/view/2-b/plan.md", "docs/plans/2-b/plan.md"],
+    ];
+    for (const [address, path] of paths) {
+      assert.equal(pathFrom(FOLDER, address), path);
+    }
+    assert.equal(pathFrom("", "x.md"), "x.md");
+  });
+
+  it("gives no path for an address that leads nowhere in the repository", () => {
+    for (const address of ["../../../../x.md", "https://e.example/x", "/x", "\\x", "#a", ""]) {
+      assert.equal(pathFrom(FOLDER, address), undefined, address);
+    }
+  });
+
+  it("opens a board from a folder by the key beside its page, or its page where the folder makes no key", () => {
+    assert.deepEqual(boardFrom(FOLDER, "2-b/dashboard.html", "o/r"), {
+      kind: "openBoard",
+      board: "o/r/docs/plans/1-a/2-b/plan.json",
+    });
+    assert.deepEqual(boardFrom(FOLDER, "9-Page-Marks/dashboard.html", "o/r"), {
+      kind: "openFile",
+      path: "docs/plans/1-a/9-Page-Marks/dashboard.html",
+    });
+    assert.equal(boardFrom(FOLDER, "../../../../x.html", "o/r"), undefined);
+  });
+
+  it("opens a file from a folder, and gives a commit's address", () => {
+    assert.deepEqual(fileFrom(FOLDER, "plan.md#x"), { kind: "openFile", path: "docs/plans/1-a/plan.md" });
+    assert.equal(commitUrl("o/r", "abc1234"), "https://github.com/o/r/commit/abc1234");
+  });
+
+  it("reads a file's page on GitHub, its path from the first docs/plans/ on", () => {
+    assert.deepEqual(githubFile("https://github.com/o/r/blob/feat/x/docs/plans/1-a/dashboard.html"), {
+      repo: "o/r",
+      ref: "feat/x",
+      path: "docs/plans/1-a/dashboard.html",
+    });
+    assert.deepEqual(githubFile("https://github.com/o/r/blob/main/docs/plans/1-a/docs/plans/x.md"), {
+      repo: "o/r",
+      ref: "main",
+      path: "docs/plans/1-a/docs/plans/x.md",
+    });
+  });
+
+  it("reads no other address as a file's page", () => {
+    const page = "https://github.com/o/r/blob/main/docs/plans/1-a/x.md";
+    for (const address of [
+      "https://github.com/o/r/tree/main/docs/plans/1-a",
+      page.replace("github.com", "example.com"),
+      page.replace("x.md", "x%20y.md"),
+      `${page}?a`,
+      `${page}#a`,
+    ]) {
+      assert.equal(githubFile(address), undefined, address);
     }
   });
 });

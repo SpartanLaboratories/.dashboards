@@ -1,0 +1,188 @@
+{
+  "$comment": "A made-up board whose run was escalated while a review ran, and whose steps kept no record of their own.",
+  "schema": "plan-board/1",
+  "repo": "other-owner/.example-boards",
+  "issue": 15,
+  "slug": "15-export",
+  "folder": "docs/plans/10-vault/15-export",
+  "kind": "issue",
+  "status": "building",
+  "branch": "feat/issue-15-export",
+  "title": "Vault: export",
+  "issueTitle": "Write a vault out as plain text",
+  "function": "Writes every record of a vault to a text file.",
+  "parent": {
+    "issue": 10,
+    "board": "../dashboard.html"
+  },
+  "baseline": {
+    "ref": "feat/issue-10-vault",
+    "sha": "4d5e6f7",
+    "date": "2027-03-10T15:00:00Z"
+  },
+  "systems": [
+    {
+      "slug": "site",
+      "name": "Site",
+      "top": "Site",
+      "slot": 14,
+      "status": "built"
+    }
+  ],
+  "trail": [
+    {
+      "date": "2027-03-10T15:10:00Z",
+      "label": "Run started"
+    },
+    {
+      "date": "2027-03-10T17:30:00Z",
+      "label": "Plan accepted",
+      "ref": "plan.md"
+    },
+    {
+      "date": "2027-03-11T08:00:00Z",
+      "label": "Branch cut: `feat/issue-15-export`"
+    },
+    {
+      "date": "2027-03-11T14:00:00Z",
+      "label": "S1 done",
+      "ref": "5e6f7a8"
+    }
+  ],
+  "documents": [
+    {
+      "label": "The plan",
+      "path": "plan.md"
+    }
+  ],
+  "rows": [
+    {
+      "id": "export-file",
+      "group": "Code",
+      "name": "The exported file",
+      "system": "site",
+      "where": "`export/`",
+      "gap": {
+        "kind": "missing",
+        "summary": "No tool but this one can read a vault."
+      },
+      "options": [
+        {
+          "id": "plain-text",
+          "name": "Plain text, a line per record",
+          "verdict": "accepted",
+          "why": "Every tool reads it."
+        }
+      ],
+      "verdict": {
+        "kind": "build",
+        "summary": "Write a line per record, in the order they are read.",
+        "steps": [
+          {
+            "id": "1",
+            "what": "Write the file",
+            "files": [
+              "export/src/main/Export.txt"
+            ]
+          }
+        ],
+        "tests": [
+          "The file holds every record."
+        ],
+        "risks": [],
+        "link": "plan.md"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "summary": "The file is written as planned.",
+        "commits": [
+          "5e6f7a8"
+        ]
+      }
+    },
+    {
+      "id": "export-guide",
+      "group": "Documents",
+      "name": "A guide to the file",
+      "system": "site",
+      "gap": {
+        "kind": "missing",
+        "summary": "Nothing tells how to read the file."
+      },
+      "options": [
+        {
+          "id": "later",
+          "name": "Write it once the form is settled",
+          "verdict": "deferred",
+          "why": "The form may still change."
+        }
+      ],
+      "verdict": {
+        "kind": "leave",
+        "summary": "It waits for the form."
+      },
+      "asBuilt": {
+        "state": "pending"
+      }
+    }
+  ],
+  "wip": {
+    "step": "escalated",
+    "last": "qa",
+    "since": "2027-03-11T16:20:00Z",
+    "updated": "2027-03-11T16:20:00Z",
+    "detail": "Other tools need a form of their own, which no unit of the vault covers.",
+    "waitingOn": "Whether a second form belongs to this issue.",
+    "steps": [
+      "sizing",
+      "plan",
+      "branch",
+      "implementation",
+      "qa",
+      "remediation",
+      "document",
+      "landing",
+      "merge",
+      "landed"
+    ],
+    "current": [
+      "built"
+    ],
+    "qa": [
+      {
+        "pass": 1,
+        "verdict": "running"
+      }
+    ],
+    "qaMax": 3,
+    "stages": [
+      {
+        "id": "S1",
+        "name": "The file",
+        "state": "done",
+        "rows": [
+          "export-file"
+        ],
+        "started": "2027-03-11T09:00:00Z",
+        "finished": "2027-03-11T14:00:00Z",
+        "report": "The file is written and its test passes."
+      }
+    ],
+    "event": {
+      "name": "escalated",
+      "at": "2027-03-11T16:20:00Z"
+    },
+    "waits": [
+      {
+        "step": "qa",
+        "since": "2027-03-11T16:20:00Z",
+        "ended": null,
+        "by": "escalated"
+      }
+    ],
+    "blockers": {
+      "waitsOn": [],
+      "blocks": []
+    }
+  }
+}

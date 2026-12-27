@@ -4,16 +4,11 @@
 // show every state the kind's tables hold.
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
+import { BUILDS, HOLDS, LOCALITIES } from "../../../../src/boards/dependencies.js";
+import { AS_BUILT } from "../../../../src/boards/looks.js";
+import { VERDICTS } from "../../../../src/boards/reviews.js";
 import { workBoard } from "../../../../src/boards/work-board/kind.js";
-import {
-  AS_BUILT,
-  BUILDS,
-  HOLDS,
-  IMPACTS,
-  LOCALITIES,
-  ROW_STATES,
-  VERDICTS,
-} from "../../../../src/boards/runs/states.js";
+import { IMPACTS, ROW_STATES } from "../../../../src/boards/runs/states.js";
 import { PATTERNS } from "../../../../src/elements/patterns.js";
 import { validate } from "../../../../src/elements/validate.js";
 import { boardKindOfDocument } from "../../../../src/kinds/registry.js";

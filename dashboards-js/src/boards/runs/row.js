@@ -1,43 +1,36 @@
 // One issue's Row in the tree of a repository's runs, with its six Cells, Issue, State, Now, Quality Reviews, Depends
 // on and Blocks · enables, each left out where it has nothing to hold, and the Row of an issue the board has no Row
-// for; and the Pill of each, which the tree's Legends are read from. A Row takes its keys, its repository and its
+// for; and the state Pill of each, which the tree's Legends are read from. A Row takes its keys, its repository and its
 // boards from the place it is given, so that one board can hold the Rows of several repositories. Every function here
 // is pure.
 import { openLink } from "../../elements/actions.js";
-import { Chip, CodeLabel, DualStatePill, Group, Label, Pill, Row, Tag, Text } from "../../elements/elements.js";
-import { FullPulse, Ring } from "../../elements/marks.js";
-import { issueIdentity, issueLabel, pullUrl, selectionKey } from "../links.js";
-import { passName, stepName } from "../names.js";
-import { captionOf, cellOf, issueChip, kept, lineOf, momentText, proseGroup, titleWords } from "../parts.js";
-import { counted, joined } from "../words.js";
+import { Chip, CodeLabel, Label, Row, Tag, Text } from "../../elements/elements.js";
+import { blocksLines, closedWord, waitsOnLines } from "../dependencies.js";
+import { issueLabel, pullUrl, selectionKey } from "../links.js";
+import { marksOf, pillOf } from "../looks.js";
+import { stepName } from "../names.js";
+import { captionOf, cellOf, issueChip, kept, lineOf, momentText, proseGroup, referenceLine, titleWords } from "../parts.js";
+import { nextLine, progressOf } from "../progress.js";
+import { reviewLine } from "../reviews.js";
+import { systemOf, systemTone } from "../systems.js";
+import { joined } from "../words.js";
 import {
-  BLOCKED,
-  BUILDS,
-  HOLDS,
   IMPACTS,
-  IN_PLACE,
-  LOCALITIES,
   ROW_STATES,
-  VERDICTS,
-  buildOf,
-  closedWord,
   holdOf,
   impactOf,
-  inPlaceOf,
   landedInto,
-  localityOf,
-  reviewWords,
   reviewsShown,
   rowStatus,
   shownState,
-  systemTone,
   verdictOf,
 } from "./states.js";
 
 /** @import * as Types from "../../elements/types.js" */
+/** @import { Look } from "../looks.js" */
 /** @import { Place } from "../parts.js" */
 /** @import { Node } from "./forest.js" */
-/** @import { Look, RowState } from "./states.js" */
+/** @import { RowState } from "./states.js" */
 /** @import * as Model from "./types.js" */
 /** @import { WorkBoard } from "./types.js" */
 
@@ -84,25 +77,6 @@ export function issueWords({ issue, title }) {
 
 //region State Pills
 /**
- * A Pill in the look of a state.
- * @param {string} key
- * @param {Look} look
- * @param {string} [text]  its words, where they are more than the state's
- * @param {readonly Types.Mark[]} [marks]
- * @returns {Types.PillElement}
- */
-export function pillOf(key, look, text = look.word, marks = []) {
-  return Pill({
-    key,
-    tone: look.tone,
-    ...(look.planned === true ? { state: "planned" } : {}),
-    ...(marks.length > 0 ? { marks } : {}),
-    text,
-    glyph: look.glyph,
-  });
-}
-
-/**
  * What a Row's state Pill shows: its state, or landed-into for a unit merged into its tracking issue's branch; its look
  * and its words; and its mark, active for one being worked on, held for one that waits on a person and next for the one
  * up next.
@@ -134,18 +108,6 @@ export function rowPill(row, rows) {
   const state = into === undefined ? shownState(row) : "landed-into";
   const look = ROW_STATES[state === "landed-into" ? "landed" : state];
   return Object.freeze({ state, look, words: into ?? look.word, ...(mark === undefined ? {} : { mark }) });
-}
-
-/**
- * The mark of a state Pill.
- * @param {RowPill["mark"]} mark
- * @returns {readonly Types.Mark[]}
- */
-export function marksOf(mark) {
-  if (mark === undefined) {
-    return [];
-  }
-  return [mark === "active" ? FullPulse({ tone: "accent" }) : Ring({ tone: "accent" })];
 }
 
 /**
@@ -190,132 +152,9 @@ export function bareStateElement(key, node) {
 export function systemLabel(key, row, model) {
   return Label({ key, tone: systemTone(systemOf(model, row.system)), text: row.systemName ?? "no system recorded" });
 }
-
-/**
- * A system by its slug.
- * @param {WorkBoard} model
- * @param {string | undefined} slug
- * @returns {Model.System | undefined}
- */
-export function systemOf(model, slug) {
-  return slug === undefined ? undefined : model.systems.find((system) => system.slug === slug);
-}
-
-/**
- * Words before an issue's Chip, as one line.
- * @param {string} key
- * @param {string} words
- * @param {number | undefined} number  an issue of the place's repository
- * @param {Place} place
- * @returns {Types.GroupElement | undefined}  undefined for no issue
- */
-export function referenceLine(key, words, number, place) {
-  return number === undefined
-    ? undefined
-    : lineOf(key, [Text({ key: `${key}/words`, text: words }), issueChip(`${key}/number`, number, undefined, place)]);
-}
 //endregion
 
 //region The Cell State
-/**
- * What a unit or a blocker is called where it has an issue, its Chip, else its slug or its number among the units.
- * @param {string} key
- * @param {{ readonly issue?: number; readonly repo?: string; readonly slug?: string; readonly unit?: number }}
- *   args  the unit or the blocker, which gives issue, repo, slug and unit
- * @param {Place} place
- * @returns {Types.BoardElement}
- */
-function nameOf(key, { issue, repo, slug, unit }, place) {
-  return issue === undefined
-    ? Text({ key, text: slug ?? `unit ${unit}` })
-    : issueChip(key, issue, repo, place);
-}
-
-/**
- * What holds up the unit up next, each by its name.
- * @param {string} key  the key each one's identity follows
- * @param {readonly Model.Blocker[]} blockers
- * @param {Place} place
- * @returns {readonly Types.BoardElement[]}
- */
-function blockersOf(key, blockers, place) {
-  return blockers.map((blocker) => {
-    const { issue, repo, unit } = blocker;
-    const identity = issue === undefined ? `unit-${unit}` : issueIdentity(issue, repo, place.repo);
-    return nameOf(`${key}/${identity}`, blocker, place);
-  });
-}
-
-/**
- * What the run of a unit at work does, in words.
- * @param {Model.Unit} args  the unit, which gives step and route
- * @returns {string}
- */
-function unitWords({ step, route }) {
-  switch (step) {
-    case undefined:
-      return "in progress";
-    case "halted":
-      return "waiting on you";
-    case "escalated":
-      return "escalated";
-    case "cancelled":
-      return "run cancelled";
-    default:
-      return `in progress (${stepName(step, route)})`;
-  }
-}
-
-/**
- * A tracking issue's progress: its units landed of all, those at work, the one up next, and those out of the count.
- * @param {string} key
- * @param {Model.Chain} chain
- * @param {Place} place
- * @returns {Types.GroupElement}
- */
-function progressOf(key, chain, place) {
-  const { total, landed, done, planned, closed, current, next } = chain;
-  const units = total === 0 ? "no units yet" : counted(total, "unit");
-  const words = done
-    ? `${closed ? "closed" : "landed"} · ${landed} of ${total}`
-    : planned
-      ? `planned · ${units}`
-      : `${landed} of ${total} landed`;
-  const underWay = !done && !planned;
-  const atWork = (underWay ? current : []).map((unit) => {
-    const { issue, repo, slug } = unit;
-    const identity = issue === undefined ? `slug-${slug}` : issueIdentity(issue, repo, place.repo);
-    const line = `${key}/current/${identity}`;
-    return lineOf(line, [nameOf(`${line}/name`, unit, place), Text({ key: `${line}/words`, text: unitWords(unit) })]);
-  });
-  const line = `${key}/next`;
-  const upNext =
-    underWay && next !== undefined
-      ? lineOf(line, [
-          nameOf(`${line}/name`, next, place),
-          Text({ key: `${line}/words`, text: "up next" }),
-          next.blockedBy.length === 0 ? undefined : Text({ key: `${line}/blocked`, text: "blocked by" }),
-          ...blockersOf(`${line}/blocked`, next.blockedBy, place),
-        ])
-      : undefined;
-  /** @type {readonly (readonly [number, string])[]} */
-  const out = [
-    [chain.dropped, "dropped"],
-    [chain.deferred, "deferred"],
-    [chain.left, "left for later"],
-  ];
-  const note = joined(out.map(([count, what]) => (count > 0 ? `${count} ${what}` : undefined)));
-  return Group({
-    key,
-    children: kept([
-      Text({ key: `${key}/total`, text: words }),
-      ...atWork,
-      upNext,
-      captionOf(`${key}/note`, note === "" ? undefined : note),
-    ]),
-  });
-}
-
 /**
  * What the Cell State holds.
  * @param {string} key
@@ -335,13 +174,7 @@ function stateCell(key, row, model, place) {
   return [
     pill && pillOf(`${key}/pill`, pill.look, pill.words, marksOf(pill.mark)),
     chain && progressOf(`${key}/chain`, chain, place),
-    rowStatus(row) === "next"
-      ? lineOf(`${key}/next`, [
-          Tag({ key: `${key}/next/tag`, text: "UP NEXT" }),
-          blockedBy.length === 0 ? undefined : pillOf(`${key}/next/blocked`, BLOCKED),
-          ...blockersOf(`${key}/next/blocked`, blockedBy, place),
-        ])
-      : undefined,
+    rowStatus(row) === "next" ? nextLine(`${key}/next`, blockedBy, place) : undefined,
     impact &&
       pillOf(
         `${key}/impact`,
@@ -398,52 +231,8 @@ function nowCell(key, { detail, landed }, place) {
 function reviewsCell(key, row) {
   const { qaMax = 0 } = row;
   const reviews = reviewsShown(row);
-  const lines = reviews.map((review) => {
-    const line = `${key}/${review.pass}`;
-    const look = VERDICTS[verdictOf(row, review)];
-    const inPlace = inPlaceOf(review);
-    return lineOf(line, [
-      pillOf(`${line}/verdict`, look, `${passName(review.pass)} · ${look.word}`),
-      inPlace && Tag({ key: `${line}/in-place`, text: IN_PLACE[inPlace].words }),
-      captionOf(`${line}/findings`, reviewWords(review)),
-    ]);
-  });
+  const lines = reviews.map((review) => reviewLine(`${key}/${review.pass}`, review, verdictOf(row, review)));
   return [...lines, captionOf(`${key}/most`, lines.length > 0 && qaMax > 0 ? `of at most ${qaMax}` : undefined)];
-}
-
-/**
- * The words of a dependency's locality.
- * @param {NonNullable<ReturnType<typeof localityOf>>} args  the locality, which gives key and name
- * @returns {string}
- */
-function localityWord({ key, name }) {
-  return joined([LOCALITIES[key].word, name]);
-}
-
-/**
- * The state of a dependency: its build state, its locality, or both.
- * @param {string} key
- * @param {Model.Dependency} dependency
- * @param {string} repo  the board's own repository
- * @returns {Types.BoardElement | undefined}  undefined where neither is known
- */
-function dependencyState(key, dependency, repo) {
-  const build = buildOf(dependency);
-  const locality = localityOf(dependency, repo);
-  if (locality === undefined) {
-    return build && pillOf(key, BUILDS[build]);
-  }
-  const { glyph, tone } = LOCALITIES[locality.key];
-  const word = localityWord(locality);
-  if (build === undefined) {
-    return Tag({ key, tone, text: `${glyph} ${word}` });
-  }
-  const first = BUILDS[build];
-  return DualStatePill({
-    key,
-    first: { text: first.word, glyph: first.glyph, tone: first.tone },
-    second: { text: word, glyph, tone },
-  });
 }
 
 /**
@@ -454,19 +243,7 @@ function dependencyState(key, dependency, repo) {
  * @returns {readonly (Types.BoardElement | undefined)[]}
  */
 function waitsOnCell(key, { waitsOn }, place) {
-  return waitsOn.map((dependency) => {
-    const { issue, repo, state, stateReason, via, why } = dependency;
-    const line = `${key}/${issueIdentity(issue, repo, place.repo)}`;
-    const closed = closedWord(state, stateReason);
-    // The word closed beside a clear dependency says nothing its state does not.
-    const said = closed === "closed" && buildOf(dependency) === "clear" ? undefined : closed;
-    return lineOf(line, [
-      issueChip(`${line}/number`, issue, repo, place),
-      dependencyState(`${line}/state`, dependency, place.repo),
-      captionOf(`${line}/why`, why ?? (via === undefined ? undefined : `a duplicate: the state of ${via}`)),
-      captionOf(`${line}/closed`, said),
-    ]);
-  });
+  return waitsOnLines(key, waitsOn, place);
 }
 
 /**
@@ -477,15 +254,7 @@ function waitsOnCell(key, { waitsOn }, place) {
  * @returns {readonly (Types.BoardElement | undefined)[]}
  */
 function blocksCell(key, row, place) {
-  return row.blocks.map((blocked) => {
-    const { issue, repo, state, stateReason } = blocked;
-    const line = `${key}/${issueIdentity(issue, repo, place.repo)}`;
-    return lineOf(line, [
-      issueChip(`${line}/number`, issue, repo, place),
-      pillOf(`${line}/hold`, HOLDS[holdOf(blocked, row)]),
-      captionOf(`${line}/closed`, closedWord(state, stateReason)),
-    ]);
-  });
+  return blocksLines(key, row.blocks, (blocked) => holdOf(blocked, row), place);
 }
 //endregion
 

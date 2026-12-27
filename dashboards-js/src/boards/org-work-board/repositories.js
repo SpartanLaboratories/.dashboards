@@ -7,8 +7,8 @@ import { boardLink, fileUrl, githubUrl } from "../links.js";
 import { captionOf, factGroup, kept, lineOf, momentText } from "../parts.js";
 import { flowOf } from "../runs/flow.js";
 import { ROW_STATES, shownState } from "../runs/states.js";
-import { systemsLegend } from "../runs/systems.js";
 import { runsOf } from "../runs/tree.js";
+import { systemsLegend } from "../systems.js";
 import { counted, joined } from "../words.js";
 
 /** @import { Action, BoardElement, PanelElement, TabElement } from "../../elements/types.js" */
@@ -153,6 +153,7 @@ function figuresLine(key, rows, unlinked) {
  */
 function runsIn(key, { name }, { model, forest, place, flow, setting }) {
   const slugs = model.rows.filter(({ systemArchived }) => !systemArchived).map(({ system }) => system);
+  const archived = model.rows.some(({ systemArchived }) => systemArchived);
   return [
     model.rows.length === 0 ? undefined : flowOf(flow, setting, place),
     Disclosure({
@@ -161,7 +162,7 @@ function runsIn(key, { name }, { model, forest, place, flow, setting }) {
       open: true,
       children: kept([
         ...runsOf(model, forest, place),
-        systemsLegend(`${key}/runs/legend/systems`, model, slugs),
+        systemsLegend(`${key}/runs/legend/systems`, model, slugs, archived),
       ]),
     }),
   ];

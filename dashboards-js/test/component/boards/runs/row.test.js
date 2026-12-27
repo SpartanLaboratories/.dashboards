@@ -4,7 +4,8 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { bareRow, issueRow } from "../../../../src/boards/runs/row.js";
 import { ROW_STATES } from "../../../../src/boards/runs/states.js";
-import { at, boardOf, elementsOf, keys, lines, wordsOf } from "./models.js";
+import { at, elementsOf, keys, lines, wordsOf } from "../trees.js";
+import { boardOf } from "./models.js";
 
 /** @typedef {import("../../../../src/elements/types.js").BoardElement} BoardElement */
 

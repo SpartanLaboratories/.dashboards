@@ -1,0 +1,2910 @@
+{
+  "schema": "board-elements/1",
+  "kind": "plan-board",
+  "title": ".example-boards · #18 issue board",
+  "header": [
+    {
+      "kind": "Group",
+      "key": "header/title",
+      "place": {
+        "kind": "wrap"
+      },
+      "children": [
+        {
+          "kind": "Chip",
+          "key": "header/title/number",
+          "action": {
+            "kind": "openLink",
+            "href": "https://github.com/other-owner/.example-boards/issues/18"
+          },
+          "text": "#18"
+        },
+        {
+          "kind": "Text",
+          "key": "header/title/title",
+          "text": "Reader: a first cache, replaced",
+          "role": "title"
+        }
+      ]
+    },
+    {
+      "kind": "Group",
+      "key": "header/issue",
+      "place": {
+        "kind": "wrap"
+      },
+      "children": [
+        {
+          "kind": "Text",
+          "key": "header/issue/1",
+          "text": "Keep what the reader has read"
+        }
+      ]
+    },
+    {
+      "kind": "Group",
+      "key": "header/function",
+      "place": {
+        "kind": "wrap"
+      },
+      "children": [
+        {
+          "kind": "Text",
+          "key": "header/function/1",
+          "text": "Keeps the records a reader has read, so that a second read is fast."
+        }
+      ]
+    },
+    {
+      "kind": "Group",
+      "key": "header/chain",
+      "children": [
+        {
+          "kind": "Label",
+          "key": "header/chain/label",
+          "text": "tracking issue · chain"
+        },
+        {
+          "kind": "Group",
+          "key": "header/chain/progress",
+          "children": [
+            {
+              "kind": "Text",
+              "key": "header/chain/progress/total",
+              "text": "closed · 2 of 2"
+            }
+          ]
+        },
+        {
+          "kind": "StepBar",
+          "key": "header/chain/bar",
+          "steps": [
+            {
+              "key": "header/chain/bar/cache",
+              "text": "#35",
+              "status": "done"
+            },
+            {
+              "key": "header/chain/bar/limits",
+              "text": "example-lib#36",
+              "status": "done"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "Group",
+      "key": "header/facts",
+      "place": {
+        "kind": "wrap"
+      },
+      "children": [
+        {
+          "kind": "Group",
+          "key": "header/facts/systems",
+          "place": {
+            "kind": "wrap"
+          },
+          "children": [
+            {
+              "kind": "Label",
+              "key": "header/facts/systems/label",
+              "text": "system"
+            },
+            {
+              "kind": "Label",
+              "key": "header/facts/systems/system/reader",
+              "tone": "system-2",
+              "text": "Reader"
+            }
+          ]
+        },
+        {
+          "kind": "Group",
+          "key": "header/facts/baseline",
+          "place": {
+            "kind": "wrap"
+          },
+          "children": [
+            {
+              "kind": "Label",
+              "key": "header/facts/baseline/label",
+              "text": "baseline"
+            },
+            {
+              "kind": "Text",
+              "key": "header/facts/baseline/text",
+              "text": "main"
+            },
+            {
+              "kind": "CodeLabel",
+              "key": "header/facts/baseline/code",
+              "action": {
+                "kind": "openLink",
+                "href": "https://github.com/other-owner/.example-boards/commit/2c3d4e5"
+              },
+              "text": "2c3d4e5"
+            },
+            {
+              "kind": "Text",
+              "key": "header/facts/baseline/date",
+              "text": "2027-01-19"
+            }
+          ]
+        },
+        {
+          "kind": "Group",
+          "key": "header/facts/as-built",
+          "place": {
+            "kind": "wrap"
+          },
+          "children": [
+            {
+              "kind": "Label",
+              "key": "header/facts/as-built/label",
+              "text": "as built"
+            },
+            {
+              "kind": "Text",
+              "key": "header/facts/as-built/text",
+              "state": "planned",
+              "text": "— · closed, no merge of its own"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "Panel",
+      "key": "wip",
+      "children": [
+        {
+          "kind": "Card",
+          "key": "wip/phase",
+          "text": "#18 · the tracking issue's own phase",
+          "children": [
+            {
+              "kind": "Group",
+              "key": "wip/phase/head",
+              "place": {
+                "kind": "wrap"
+              },
+              "children": [
+                {
+                  "kind": "Pill",
+                  "key": "wip/phase/head/state",
+                  "tone": "good",
+                  "text": "Closed",
+                  "glyph": "✓"
+                },
+                {
+                  "kind": "Group",
+                  "key": "wip/phase/head/updated",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Text",
+                      "key": "wip/phase/head/updated/text",
+                      "text": "updated"
+                    },
+                    {
+                      "kind": "Text",
+                      "key": "wip/phase/head/updated/date",
+                      "time": "2027-02-05T16:00:00Z"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "StepBar",
+              "key": "wip/phase/strip",
+              "steps": [
+                {
+                  "key": "wip/phase/strip/sizing",
+                  "text": "Sizing",
+                  "status": "done"
+                },
+                {
+                  "key": "wip/phase/strip/interview",
+                  "text": "Interview",
+                  "status": "done"
+                },
+                {
+                  "key": "wip/phase/strip/research",
+                  "text": "Research",
+                  "status": "done"
+                },
+                {
+                  "key": "wip/phase/strip/architecture",
+                  "text": "Architecture",
+                  "status": "done"
+                },
+                {
+                  "key": "wip/phase/strip/document",
+                  "text": "Document",
+                  "status": "done"
+                },
+                {
+                  "key": "wip/phase/strip/landing",
+                  "text": "Landing",
+                  "status": "done"
+                },
+                {
+                  "key": "wip/phase/strip/merge",
+                  "text": "Merge",
+                  "status": "done"
+                },
+                {
+                  "key": "wip/phase/strip/sub-issues",
+                  "text": "Sub-issues",
+                  "status": "done"
+                },
+                {
+                  "key": "wip/phase/strip/implementation",
+                  "text": "Implementation",
+                  "status": "done"
+                },
+                {
+                  "key": "wip/phase/strip/landed",
+                  "text": "Closed",
+                  "status": "done"
+                }
+              ]
+            },
+            {
+              "kind": "Text",
+              "key": "wip/phase/chain",
+              "text": "The chain · 2 of 2 units landed"
+            },
+            {
+              "kind": "StepBar",
+              "key": "wip/phase/units",
+              "steps": [
+                {
+                  "key": "wip/phase/units/cache",
+                  "text": "The cache",
+                  "status": "done"
+                },
+                {
+                  "key": "wip/phase/units/limits",
+                  "text": "Its limits",
+                  "status": "done"
+                }
+              ]
+            },
+            {
+              "kind": "Group",
+              "key": "wip/phase/steps",
+              "children": [
+                {
+                  "kind": "Tab",
+                  "key": "wip/phase/now",
+                  "text": "Closed",
+                  "children": [
+                    {
+                      "kind": "Group",
+                      "key": "wip/phase/now/detail",
+                      "place": {
+                        "kind": "wrap"
+                      },
+                      "children": [
+                        {
+                          "kind": "Text",
+                          "key": "wip/phase/now/detail/1",
+                          "text": "Both units landed."
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Group",
+                      "key": "wip/phase/now/landing",
+                      "children": [
+                        {
+                          "kind": "Group",
+                          "key": "wip/phase/now/landing/closed",
+                          "place": {
+                            "kind": "wrap"
+                          },
+                          "children": [
+                            {
+                              "kind": "Label",
+                              "key": "wip/phase/now/landing/closed/label",
+                              "text": "closed"
+                            },
+                            {
+                              "kind": "Text",
+                              "key": "wip/phase/now/landing/closed/date",
+                              "time": "2027-02-05T16:00:00Z"
+                            },
+                            {
+                              "kind": "Text",
+                              "key": "wip/phase/now/landing/closed/text",
+                              "text": "every sub-issue closed, no merge of its own"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "Tab",
+                  "key": "wip/phase/steps/sizing",
+                  "text": "Sizing",
+                  "children": [
+                    {
+                      "kind": "Group",
+                      "key": "wip/phase/steps/sizing/line",
+                      "place": {
+                        "kind": "wrap"
+                      },
+                      "children": [
+                        {
+                          "kind": "Text",
+                          "key": "wip/phase/steps/sizing/line/text",
+                          "text": "reconstructed from the history"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Group",
+                      "key": "wip/phase/steps/sizing/recorded",
+                      "children": [
+                        {
+                          "kind": "Text",
+                          "key": "wip/phase/steps/sizing/recorded/none",
+                          "text": "The history records nothing for this step."
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "Tab",
+                  "key": "wip/phase/steps/interview",
+                  "text": "Interview",
+                  "children": [
+                    {
+                      "kind": "Group",
+                      "key": "wip/phase/steps/interview/line",
+                      "place": {
+                        "kind": "wrap"
+                      },
+                      "children": [
+                        {
+                          "kind": "Text",
+                          "key": "wip/phase/steps/interview/line/text",
+                          "text": "reconstructed from the history"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Group",
+                      "key": "wip/phase/steps/interview/recorded",
+                      "children": [
+                        {
+                          "kind": "Text",
+                          "key": "wip/phase/steps/interview/recorded/none",
+                          "text": "The history records nothing for this step."
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "Tab",
+                  "key": "wip/phase/steps/research",
+                  "text": "Research",
+                  "children": [
+                    {
+                      "kind": "Group",
+                      "key": "wip/phase/steps/research/line",
+                      "place": {
+                        "kind": "wrap"
+                      },
+                      "children": [
+                        {
+                          "kind": "Text",
+                          "key": "wip/phase/steps/research/line/text",
+                          "text": "reconstructed from the history"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Group",
+                      "key": "wip/phase/steps/research/recorded",
+                      "children": [
+                        {
+                          "kind": "Text",
+                          "key": "wip/phase/steps/research/recorded/none",
+                          "text": "The history records nothing for this step."
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "Tab",
+                  "key": "wip/phase/steps/architecture",
+                  "text": "Architecture",
+                  "children": [
+                    {
+                      "kind": "Group",
+                      "key": "wip/phase/steps/architecture/line",
+                      "place": {
+                        "kind": "wrap"
+                      },
+                      "children": [
+                        {
+                          "kind": "Text",
+                          "key": "wip/phase/steps/architecture/line/text",
+                          "text": "reconstructed from the history"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Group",
+                      "key": "wip/phase/steps/architecture/recorded",
+                      "children": [
+                        {
+                          "kind": "Text",
+                          "key": "wip/phase/steps/architecture/recorded/none",
+                          "text": "The history records nothing for this step."
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "Tab",
+                  "key": "wip/phase/steps/document",
+                  "text": "Document",
+                  "children": [
+                    {
+                      "kind": "Group",
+                      "key": "wip/phase/steps/document/line",
+                      "place": {
+                        "kind": "wrap"
+                      },
+                      "children": [
+                        {
+                          "kind": "Text",
+                          "key": "wip/phase/steps/document/line/text",
+                          "text": "reconstructed from the history"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Group",
+                      "key": "wip/phase/steps/document/recorded",
+                      "children": [
+                        {
+                          "kind": "Text",
+                          "key": "wip/phase/steps/document/recorded/none",
+                          "text": "The history records nothing for this step."
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "Tab",
+                  "key": "wip/phase/steps/landing",
+                  "text": "Landing",
+                  "children": [
+                    {
+                      "kind": "Group",
+                      "key": "wip/phase/steps/landing/line",
+                      "place": {
+                        "kind": "wrap"
+                      },
+                      "children": [
+                        {
+                          "kind": "Text",
+                          "key": "wip/phase/steps/landing/line/text",
+                          "text": "reconstructed from the history"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Group",
+                      "key": "wip/phase/steps/landing/recorded",
+                      "children": [
+                        {
+                          "kind": "Text",
+                          "key": "wip/phase/steps/landing/recorded/none",
+                          "text": "The history records nothing for this step."
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "Tab",
+                  "key": "wip/phase/steps/merge",
+                  "text": "Merge",
+                  "children": [
+                    {
+                      "kind": "Group",
+                      "key": "wip/phase/steps/merge/line",
+                      "place": {
+                        "kind": "wrap"
+                      },
+                      "children": [
+                        {
+                          "kind": "Text",
+                          "key": "wip/phase/steps/merge/line/text",
+                          "text": "reconstructed from the history"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Group",
+                      "key": "wip/phase/steps/merge/recorded",
+                      "children": [
+                        {
+                          "kind": "Text",
+                          "key": "wip/phase/steps/merge/recorded/none",
+                          "text": "The history records nothing for this step."
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "Tab",
+                  "key": "wip/phase/steps/sub-issues",
+                  "text": "Sub-issues",
+                  "children": [
+                    {
+                      "kind": "Group",
+                      "key": "wip/phase/steps/sub-issues/visit/2027-01-21T09:00:00Z",
+                      "children": [
+                        {
+                          "kind": "Group",
+                          "key": "wip/phase/steps/sub-issues/visit/2027-01-21T09:00:00Z/body",
+                          "children": [
+                            {
+                              "kind": "Text",
+                              "key": "wip/phase/steps/sub-issues/visit/2027-01-21T09:00:00Z/body/units",
+                              "text": "2 of 2 units filed as sub-issues"
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "Group",
+                          "key": "wip/phase/steps/sub-issues/visit/2027-01-21T09:00:00Z/facts",
+                          "children": [
+                            {
+                              "kind": "Group",
+                              "key": "wip/phase/steps/sub-issues/visit/2027-01-21T09:00:00Z/facts/since",
+                              "place": {
+                                "kind": "wrap"
+                              },
+                              "children": [
+                                {
+                                  "kind": "Label",
+                                  "key": "wip/phase/steps/sub-issues/visit/2027-01-21T09:00:00Z/facts/since/label",
+                                  "text": "since"
+                                },
+                                {
+                                  "kind": "Text",
+                                  "key": "wip/phase/steps/sub-issues/visit/2027-01-21T09:00:00Z/facts/since/date",
+                                  "time": "2027-01-21T09:00:00Z"
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "Group",
+                              "key": "wip/phase/steps/sub-issues/visit/2027-01-21T09:00:00Z/facts/ended",
+                              "place": {
+                                "kind": "wrap"
+                              },
+                              "children": [
+                                {
+                                  "kind": "Label",
+                                  "key": "wip/phase/steps/sub-issues/visit/2027-01-21T09:00:00Z/facts/ended/label",
+                                  "text": "ended"
+                                },
+                                {
+                                  "kind": "Text",
+                                  "key": "wip/phase/steps/sub-issues/visit/2027-01-21T09:00:00Z/facts/ended/date",
+                                  "time": "2027-01-21T09:30:00Z"
+                                },
+                                {
+                                  "kind": "Text",
+                                  "key": "wip/phase/steps/sub-issues/visit/2027-01-21T09:00:00Z/facts/ended/by",
+                                  "text": "by"
+                                },
+                                {
+                                  "kind": "CodeLabel",
+                                  "key": "wip/phase/steps/sub-issues/visit/2027-01-21T09:00:00Z/facts/ended/code",
+                                  "text": "sub-issues-filed"
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "Group",
+                              "key": "wip/phase/steps/sub-issues/visit/2027-01-21T09:00:00Z/facts/then",
+                              "place": {
+                                "kind": "wrap"
+                              },
+                              "children": [
+                                {
+                                  "kind": "Label",
+                                  "key": "wip/phase/steps/sub-issues/visit/2027-01-21T09:00:00Z/facts/then/label",
+                                  "text": "then"
+                                },
+                                {
+                                  "kind": "Text",
+                                  "key": "wip/phase/steps/sub-issues/visit/2027-01-21T09:00:00Z/facts/then/text",
+                                  "text": "Implementation"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "Tab",
+                  "key": "wip/phase/steps/implementation",
+                  "text": "Implementation",
+                  "children": [
+                    {
+                      "kind": "Group",
+                      "key": "wip/phase/steps/implementation/visit/2027-01-21T09:30:00Z",
+                      "children": [
+                        {
+                          "kind": "Group",
+                          "key": "wip/phase/steps/implementation/visit/2027-01-21T09:30:00Z/body",
+                          "children": [
+                            {
+                              "kind": "Text",
+                              "key": "wip/phase/steps/implementation/visit/2027-01-21T09:30:00Z/body/words",
+                              "text": "No stage was recorded."
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "Group",
+                          "key": "wip/phase/steps/implementation/visit/2027-01-21T09:30:00Z/facts",
+                          "children": [
+                            {
+                              "kind": "Group",
+                              "key": "wip/phase/steps/implementation/visit/2027-01-21T09:30:00Z/facts/since",
+                              "place": {
+                                "kind": "wrap"
+                              },
+                              "children": [
+                                {
+                                  "kind": "Label",
+                                  "key": "wip/phase/steps/implementation/visit/2027-01-21T09:30:00Z/facts/since/label",
+                                  "text": "since"
+                                },
+                                {
+                                  "kind": "Text",
+                                  "key": "wip/phase/steps/implementation/visit/2027-01-21T09:30:00Z/facts/since/date",
+                                  "time": "2027-01-21T09:30:00Z"
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "Group",
+                              "key": "wip/phase/steps/implementation/visit/2027-01-21T09:30:00Z/facts/ended",
+                              "place": {
+                                "kind": "wrap"
+                              },
+                              "children": [
+                                {
+                                  "kind": "Label",
+                                  "key": "wip/phase/steps/implementation/visit/2027-01-21T09:30:00Z/facts/ended/label",
+                                  "text": "ended"
+                                },
+                                {
+                                  "kind": "Text",
+                                  "key": "wip/phase/steps/implementation/visit/2027-01-21T09:30:00Z/facts/ended/date",
+                                  "time": "2027-02-05T16:00:00Z"
+                                },
+                                {
+                                  "kind": "Text",
+                                  "key": "wip/phase/steps/implementation/visit/2027-01-21T09:30:00Z/facts/ended/by",
+                                  "text": "by"
+                                },
+                                {
+                                  "kind": "CodeLabel",
+                                  "key": "wip/phase/steps/implementation/visit/2027-01-21T09:30:00Z/facts/ended/code",
+                                  "text": "closed"
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "Group",
+                              "key": "wip/phase/steps/implementation/visit/2027-01-21T09:30:00Z/facts/then",
+                              "place": {
+                                "kind": "wrap"
+                              },
+                              "children": [
+                                {
+                                  "kind": "Label",
+                                  "key": "wip/phase/steps/implementation/visit/2027-01-21T09:30:00Z/facts/then/label",
+                                  "text": "then"
+                                },
+                                {
+                                  "kind": "Text",
+                                  "key": "wip/phase/steps/implementation/visit/2027-01-21T09:30:00Z/facts/then/text",
+                                  "text": "Landed"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "Text",
+          "key": "wip/note/steps",
+          "text": "The steps of a run, and the stages of one, in their order: done; the one it is at; to come.",
+          "role": "caption"
+        },
+        {
+          "kind": "Text",
+          "key": "wip/note/units",
+          "text": "The tracking issue's units, in landing order: landed; in progress, or complete and not merged; to come.",
+          "role": "caption"
+        },
+        {
+          "kind": "Legend",
+          "key": "wip/legend/run",
+          "text": "The run",
+          "children": [
+            {
+              "kind": "Group",
+              "key": "wip/legend/run/closed",
+              "place": {
+                "kind": "wrap"
+              },
+              "children": [
+                {
+                  "kind": "Box",
+                  "key": "wip/legend/run/closed/sample",
+                  "tone": "good"
+                },
+                {
+                  "kind": "Text",
+                  "key": "wip/legend/run/closed/words",
+                  "text": "✓ Closed, every unit closed, no merge of its own; nothing is at work",
+                  "role": "label"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "tabs": [
+    {
+      "kind": "Tab",
+      "key": "tab/design",
+      "text": "Design",
+      "children": [
+        {
+          "kind": "Text",
+          "key": "design/lede",
+          "text": "One Row per unit, in landing order; each unit is planned and built on its own board. Choose a Row, an option or a statement's § reference for its detail and the section that holds the rest.",
+          "role": "caption"
+        },
+        {
+          "kind": "Group",
+          "key": "design/rows",
+          "children": [
+            {
+              "kind": "Row",
+              "key": "design/head",
+              "text": "Columns",
+              "children": [
+                {
+                  "kind": "Cell",
+                  "key": "design/head/name",
+                  "text": "Unit"
+                },
+                {
+                  "kind": "Cell",
+                  "key": "design/head/gap",
+                  "text": "Gap",
+                  "children": [
+                    {
+                      "kind": "Text",
+                      "key": "design/head/gap/question",
+                      "text": "What was missing or wrong at the baseline",
+                      "role": "caption"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Cell",
+                  "key": "design/head/considered",
+                  "text": "Considered",
+                  "children": [
+                    {
+                      "kind": "Text",
+                      "key": "design/head/considered/question",
+                      "text": "Every option weighed, each with its verdict",
+                      "role": "caption"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Cell",
+                  "key": "design/head/verdict",
+                  "text": "Verdict",
+                  "children": [
+                    {
+                      "kind": "Text",
+                      "key": "design/head/verdict/question",
+                      "text": "The decision and its defence, or why the gap stays",
+                      "role": "caption"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Cell",
+                  "key": "design/head/built",
+                  "text": "As built",
+                  "children": [
+                    {
+                      "kind": "Text",
+                      "key": "design/head/built/question",
+                      "text": "What exists now, and every change from the verdict",
+                      "role": "caption"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "Text",
+              "key": "design/group/Reader",
+              "text": "Reader · 2 units",
+              "role": "heading"
+            },
+            {
+              "kind": "Row",
+              "key": "design/row/cache",
+              "tone": "system-2",
+              "subject": "other-owner/.example-boards#35",
+              "action": {
+                "kind": "select",
+                "keys": [
+                  "other-owner/.example-boards#35"
+                ]
+              },
+              "text": "The cache",
+              "children": [
+                {
+                  "kind": "Cell",
+                  "key": "design/row/cache/name",
+                  "text": "Unit",
+                  "children": [
+                    {
+                      "kind": "Group",
+                      "key": "design/row/cache/name/line",
+                      "place": {
+                        "kind": "wrap"
+                      },
+                      "children": [
+                        {
+                          "kind": "Text",
+                          "key": "design/row/cache/name/number",
+                          "text": "1."
+                        },
+                        {
+                          "kind": "Chip",
+                          "key": "design/row/cache/name/issue",
+                          "action": {
+                            "kind": "openLink",
+                            "href": "https://github.com/other-owner/.example-boards/issues/35"
+                          },
+                          "text": "#35"
+                        },
+                        {
+                          "kind": "Label",
+                          "key": "design/row/cache/name/system",
+                          "tone": "system-2",
+                          "text": "Reader"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "Cell",
+                  "key": "design/row/cache/gap",
+                  "text": "Gap",
+                  "children": [
+                    {
+                      "kind": "Group",
+                      "key": "design/row/cache/gap/line",
+                      "place": {
+                        "kind": "wrap"
+                      },
+                      "children": [
+                        {
+                          "kind": "Tag",
+                          "key": "design/row/cache/gap/kind",
+                          "text": "missing"
+                        },
+                        {
+                          "kind": "Text",
+                          "key": "design/row/cache/gap/evidence",
+                          "text": "0 evidence",
+                          "role": "caption"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Group",
+                      "key": "design/row/cache/gap/text",
+                      "place": {
+                        "kind": "wrap"
+                      },
+                      "children": [
+                        {
+                          "kind": "Text",
+                          "key": "design/row/cache/gap/text/1",
+                          "text": "A second read reads the file again."
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "Cell",
+                  "key": "design/row/cache/considered",
+                  "text": "Considered",
+                  "children": [
+                    {
+                      "kind": "Group",
+                      "key": "design/row/cache/considered/line",
+                      "place": {
+                        "kind": "wrap"
+                      },
+                      "children": [
+                        {
+                          "kind": "Text",
+                          "key": "design/row/cache/considered/count",
+                          "text": "1 option",
+                          "role": "caption"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Group",
+                      "key": "design/row/cache/considered/option/in-memory",
+                      "subject": "option:cache/in-memory",
+                      "action": {
+                        "kind": "select",
+                        "keys": [
+                          "option:cache/in-memory"
+                        ]
+                      },
+                      "place": {
+                        "kind": "wrap"
+                      },
+                      "children": [
+                        {
+                          "kind": "Pill",
+                          "key": "design/row/cache/considered/option/in-memory/verdict",
+                          "tone": "good",
+                          "text": "accepted",
+                          "glyph": "✓"
+                        },
+                        {
+                          "kind": "Text",
+                          "key": "design/row/cache/considered/option/in-memory/name",
+                          "text": "A cache in memory"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "Cell",
+                  "key": "design/row/cache/verdict",
+                  "text": "Verdict",
+                  "children": [
+                    {
+                      "kind": "Group",
+                      "key": "design/row/cache/verdict/line",
+                      "place": {
+                        "kind": "wrap"
+                      },
+                      "children": [
+                        {
+                          "kind": "Tag",
+                          "key": "design/row/cache/verdict/kind",
+                          "text": "build"
+                        },
+                        {
+                          "kind": "Text",
+                          "key": "design/row/cache/verdict/counts",
+                          "text": "0 steps · 0 tests · 0 risks",
+                          "role": "caption"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Group",
+                      "key": "design/row/cache/verdict/text",
+                      "place": {
+                        "kind": "wrap"
+                      },
+                      "children": [
+                        {
+                          "kind": "Text",
+                          "key": "design/row/cache/verdict/text/1",
+                          "text": "Keep the last hundred records."
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "Cell",
+                  "key": "design/row/cache/built",
+                  "tone": "good",
+                  "text": "As built",
+                  "children": [
+                    {
+                      "kind": "Group",
+                      "key": "design/row/cache/built/state",
+                      "place": {
+                        "kind": "wrap"
+                      },
+                      "children": [
+                        {
+                          "kind": "Pill",
+                          "key": "design/row/cache/built/state/pill",
+                          "tone": "good",
+                          "text": "landed",
+                          "glyph": "✓"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Group",
+                      "key": "design/row/cache/built/landing",
+                      "place": {
+                        "kind": "wrap"
+                      },
+                      "children": [
+                        {
+                          "kind": "Chip",
+                          "key": "design/row/cache/built/landing/pull-request",
+                          "action": {
+                            "kind": "openLink",
+                            "href": "https://github.com/other-owner/.example-boards/pull/39"
+                          },
+                          "text": "PR #39"
+                        },
+                        {
+                          "kind": "Chip",
+                          "key": "design/row/cache/built/landing/merge",
+                          "action": {
+                            "kind": "openLink",
+                            "href": "https://github.com/other-owner/.example-boards/commit/3d4e5f6"
+                          },
+                          "text": "merge 3d4e5f6"
+                        },
+                        {
+                          "kind": "Group",
+                          "key": "design/row/cache/built/landing/with",
+                          "place": {
+                            "kind": "wrap"
+                          },
+                          "children": [
+                            {
+                              "kind": "Label",
+                              "key": "design/row/cache/built/landing/with/label",
+                              "text": "landed together with"
+                            },
+                            {
+                              "kind": "Chip",
+                              "key": "design/row/cache/built/landing/with/#38",
+                              "action": {
+                                "kind": "openLink",
+                                "href": "https://github.com/other-owner/.example-boards/issues/38"
+                              },
+                              "text": "#38"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Group",
+                      "key": "design/row/cache/built/text",
+                      "place": {
+                        "kind": "wrap"
+                      },
+                      "children": [
+                        {
+                          "kind": "Text",
+                          "key": "design/row/cache/built/text/1",
+                          "text": "The last hundred records are kept."
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Text",
+                      "key": "design/row/cache/built/dump",
+                      "text": "ABI dump · not recorded",
+                      "role": "caption"
+                    },
+                    {
+                      "kind": "Text",
+                      "key": "design/row/cache/built/counts",
+                      "text": "0 changes · 0 commits",
+                      "role": "caption"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "Row",
+              "key": "design/row/limits",
+              "subject": "other-owner/example-lib#36",
+              "action": {
+                "kind": "select",
+                "keys": [
+                  "other-owner/example-lib#36"
+                ]
+              },
+              "text": "Its limits",
+              "children": [
+                {
+                  "kind": "Cell",
+                  "key": "design/row/limits/name",
+                  "text": "Unit",
+                  "children": [
+                    {
+                      "kind": "Group",
+                      "key": "design/row/limits/name/line",
+                      "place": {
+                        "kind": "wrap"
+                      },
+                      "children": [
+                        {
+                          "kind": "Text",
+                          "key": "design/row/limits/name/number",
+                          "text": "2."
+                        },
+                        {
+                          "kind": "Chip",
+                          "key": "design/row/limits/name/issue",
+                          "action": {
+                            "kind": "openLink",
+                            "href": "https://github.com/other-owner/example-lib/issues/36"
+                          },
+                          "text": "example-lib#36"
+                        },
+                        {
+                          "kind": "Label",
+                          "key": "design/row/limits/name/system",
+                          "text": "no system recorded"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "Cell",
+                  "key": "design/row/limits/gap",
+                  "text": "Gap",
+                  "children": [
+                    {
+                      "kind": "Group",
+                      "key": "design/row/limits/gap/line",
+                      "place": {
+                        "kind": "wrap"
+                      },
+                      "children": [
+                        {
+                          "kind": "Tag",
+                          "key": "design/row/limits/gap/kind",
+                          "text": "missing"
+                        },
+                        {
+                          "kind": "Text",
+                          "key": "design/row/limits/gap/evidence",
+                          "text": "0 evidence",
+                          "role": "caption"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Group",
+                      "key": "design/row/limits/gap/text",
+                      "place": {
+                        "kind": "wrap"
+                      },
+                      "children": [
+                        {
+                          "kind": "Text",
+                          "key": "design/row/limits/gap/text/1",
+                          "text": "Nothing bounds how much a cache keeps."
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "Cell",
+                  "key": "design/row/limits/considered",
+                  "text": "Considered",
+                  "children": [
+                    {
+                      "kind": "Group",
+                      "key": "design/row/limits/considered/line",
+                      "place": {
+                        "kind": "wrap"
+                      },
+                      "children": [
+                        {
+                          "kind": "Text",
+                          "key": "design/row/limits/considered/count",
+                          "text": "0 options",
+                          "role": "caption"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Text",
+                      "key": "design/row/limits/considered/text",
+                      "text": "Not yet written."
+                    }
+                  ]
+                },
+                {
+                  "kind": "Cell",
+                  "key": "design/row/limits/verdict",
+                  "text": "Verdict",
+                  "children": [
+                    {
+                      "kind": "Group",
+                      "key": "design/row/limits/verdict/line",
+                      "place": {
+                        "kind": "wrap"
+                      },
+                      "children": [
+                        {
+                          "kind": "Tag",
+                          "key": "design/row/limits/verdict/kind",
+                          "text": "build"
+                        },
+                        {
+                          "kind": "Text",
+                          "key": "design/row/limits/verdict/counts",
+                          "text": "0 steps · 0 tests · 0 risks",
+                          "role": "caption"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Group",
+                      "key": "design/row/limits/verdict/text",
+                      "place": {
+                        "kind": "wrap"
+                      },
+                      "children": [
+                        {
+                          "kind": "Text",
+                          "key": "design/row/limits/verdict/text/1",
+                          "text": "A bound that every cache takes."
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "Cell",
+                  "key": "design/row/limits/built",
+                  "tone": "good",
+                  "text": "As built",
+                  "children": [
+                    {
+                      "kind": "Group",
+                      "key": "design/row/limits/built/state",
+                      "place": {
+                        "kind": "wrap"
+                      },
+                      "children": [
+                        {
+                          "kind": "Pill",
+                          "key": "design/row/limits/built/state/pill",
+                          "tone": "good",
+                          "text": "landed",
+                          "glyph": "✓"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Group",
+                      "key": "design/row/limits/built/landing",
+                      "place": {
+                        "kind": "wrap"
+                      },
+                      "children": [
+                        {
+                          "kind": "Chip",
+                          "key": "design/row/limits/built/landing/pull-request",
+                          "action": {
+                            "kind": "openLink",
+                            "href": "https://github.com/other-owner/example-lib/pull/37"
+                          },
+                          "text": "PR #37"
+                        },
+                        {
+                          "kind": "Chip",
+                          "key": "design/row/limits/built/landing/merge",
+                          "action": {
+                            "kind": "openLink",
+                            "href": "https://github.com/other-owner/example-lib/commit/4e5f6a7"
+                          },
+                          "text": "merge 4e5f6a7"
+                        },
+                        {
+                          "kind": "Group",
+                          "key": "design/row/limits/built/landing/with",
+                          "place": {
+                            "kind": "wrap"
+                          },
+                          "children": [
+                            {
+                              "kind": "Label",
+                              "key": "design/row/limits/built/landing/with/label",
+                              "text": "landed together with"
+                            },
+                            {
+                              "kind": "Chip",
+                              "key": "design/row/limits/built/landing/with/other-owner/example-lib#33",
+                              "action": {
+                                "kind": "openLink",
+                                "href": "https://github.com/other-owner/example-lib/issues/33"
+                              },
+                              "text": "example-lib#33"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Group",
+                      "key": "design/row/limits/built/text",
+                      "place": {
+                        "kind": "wrap"
+                      },
+                      "children": [
+                        {
+                          "kind": "Text",
+                          "key": "design/row/limits/built/text/1",
+                          "text": "A cache takes its bound from its caller."
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Text",
+                      "key": "design/row/limits/built/dump",
+                      "text": "ABI dump · not recorded",
+                      "role": "caption"
+                    },
+                    {
+                      "kind": "Text",
+                      "key": "design/row/limits/built/counts",
+                      "text": "0 changes · 0 commits",
+                      "role": "caption"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "Legend",
+          "key": "design/legend/options",
+          "text": "Options",
+          "children": [
+            {
+              "kind": "Group",
+              "key": "design/legend/options/accepted",
+              "place": {
+                "kind": "wrap"
+              },
+              "children": [
+                {
+                  "kind": "Box",
+                  "key": "design/legend/options/accepted/sample",
+                  "tone": "good"
+                },
+                {
+                  "kind": "Text",
+                  "key": "design/legend/options/accepted/words",
+                  "text": "✓ accepted, the option the verdict took",
+                  "role": "label"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "Legend",
+          "key": "design/legend/states",
+          "text": "States",
+          "children": [
+            {
+              "kind": "Group",
+              "key": "design/legend/states/landed",
+              "place": {
+                "kind": "wrap"
+              },
+              "children": [
+                {
+                  "kind": "Box",
+                  "key": "design/legend/states/landed/sample",
+                  "tone": "good"
+                },
+                {
+                  "kind": "Text",
+                  "key": "design/legend/states/landed/words",
+                  "text": "✓ landed, merged into the default branch",
+                  "role": "label"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "Legend",
+          "key": "design/legend/kinds",
+          "text": "Kinds",
+          "children": [
+            {
+              "kind": "Group",
+              "key": "design/legend/kinds/gap",
+              "place": {
+                "kind": "wrap"
+              },
+              "children": [
+                {
+                  "kind": "Text",
+                  "key": "design/legend/kinds/gap/words",
+                  "text": "missing: the gap's kind",
+                  "role": "label"
+                }
+              ]
+            },
+            {
+              "kind": "Group",
+              "key": "design/legend/kinds/verdict",
+              "place": {
+                "kind": "wrap"
+              },
+              "children": [
+                {
+                  "kind": "Text",
+                  "key": "design/legend/kinds/verdict/words",
+                  "text": "build: the verdict's kind",
+                  "role": "label"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "Tab",
+      "key": "tab/timeline",
+      "text": "Timeline",
+      "children": [
+        {
+          "kind": "Tile",
+          "key": "tile/timeline",
+          "text": "Timeline",
+          "figure": "15 days 7 h",
+          "children": [
+            {
+              "kind": "Text",
+              "key": "tile/timeline/note",
+              "text": "21 Jan 2027 – 5 Feb 2027 · no record of: Sizing, Interview, Research, Architecture, Document, Landing, Merge",
+              "role": "caption"
+            },
+            {
+              "kind": "Legend",
+              "key": "tile/timeline/legend",
+              "children": [
+                {
+                  "kind": "Group",
+                  "key": "tile/timeline/legend/kind-planning",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Box",
+                      "key": "tile/timeline/legend/kind-planning/b",
+                      "tone": "work-planning-b"
+                    },
+                    {
+                      "kind": "Text",
+                      "key": "tile/timeline/legend/kind-planning/words",
+                      "text": "planning: Sub-issues",
+                      "role": "label"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Group",
+                  "key": "tile/timeline/legend/kind-build",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Box",
+                      "key": "tile/timeline/legend/kind-build/b",
+                      "tone": "work-build-b"
+                    },
+                    {
+                      "kind": "Text",
+                      "key": "tile/timeline/legend/kind-build/words",
+                      "text": "build: Implementation",
+                      "role": "label"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "Group",
+              "key": "tile/timeline/visits",
+              "children": [
+                {
+                  "kind": "Group",
+                  "key": "tile/timeline/visit/sub-issues/2027-01-21T09:00:00Z",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Box",
+                      "key": "tile/timeline/visit/sub-issues/2027-01-21T09:00:00Z/sample",
+                      "tone": "work-planning-b"
+                    },
+                    {
+                      "kind": "Text",
+                      "key": "tile/timeline/visit/sub-issues/2027-01-21T09:00:00Z/label",
+                      "text": "Sub-issues",
+                      "role": "label"
+                    },
+                    {
+                      "kind": "Group",
+                      "key": "tile/timeline/visit/sub-issues/2027-01-21T09:00:00Z/start",
+                      "place": {
+                        "kind": "wrap"
+                      },
+                      "children": [
+                        {
+                          "kind": "Text",
+                          "key": "tile/timeline/visit/sub-issues/2027-01-21T09:00:00Z/start/at",
+                          "time": "2027-01-21T09:00:00Z"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Text",
+                      "key": "tile/timeline/visit/sub-issues/2027-01-21T09:00:00Z/to",
+                      "text": "→"
+                    },
+                    {
+                      "kind": "Group",
+                      "key": "tile/timeline/visit/sub-issues/2027-01-21T09:00:00Z/end",
+                      "place": {
+                        "kind": "wrap"
+                      },
+                      "children": [
+                        {
+                          "kind": "Text",
+                          "key": "tile/timeline/visit/sub-issues/2027-01-21T09:00:00Z/end/at",
+                          "time": "2027-01-21T09:30:00Z"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Text",
+                      "key": "tile/timeline/visit/sub-issues/2027-01-21T09:00:00Z/span",
+                      "text": "30 min"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Group",
+                  "key": "tile/timeline/visit/implementation/2027-01-21T09:30:00Z",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Box",
+                      "key": "tile/timeline/visit/implementation/2027-01-21T09:30:00Z/sample",
+                      "tone": "work-build-b"
+                    },
+                    {
+                      "kind": "Text",
+                      "key": "tile/timeline/visit/implementation/2027-01-21T09:30:00Z/label",
+                      "text": "Implementation",
+                      "role": "label"
+                    },
+                    {
+                      "kind": "Group",
+                      "key": "tile/timeline/visit/implementation/2027-01-21T09:30:00Z/start",
+                      "place": {
+                        "kind": "wrap"
+                      },
+                      "children": [
+                        {
+                          "kind": "Text",
+                          "key": "tile/timeline/visit/implementation/2027-01-21T09:30:00Z/start/at",
+                          "time": "2027-01-21T09:30:00Z"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Text",
+                      "key": "tile/timeline/visit/implementation/2027-01-21T09:30:00Z/to",
+                      "text": "→"
+                    },
+                    {
+                      "kind": "Group",
+                      "key": "tile/timeline/visit/implementation/2027-01-21T09:30:00Z/end",
+                      "place": {
+                        "kind": "wrap"
+                      },
+                      "children": [
+                        {
+                          "kind": "Text",
+                          "key": "tile/timeline/visit/implementation/2027-01-21T09:30:00Z/end/at",
+                          "time": "2027-02-05T16:00:00Z"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Text",
+                      "key": "tile/timeline/visit/implementation/2027-01-21T09:30:00Z/span",
+                      "text": "15 days 7 h"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "Timeline",
+              "key": "tile/timeline/bar",
+              "parts": [
+                {
+                  "key": "tile/timeline/bar/sub-issues/2027-01-21T09:00:00Z",
+                  "value": 1800,
+                  "text": "Sub-issues (planning): 30 min",
+                  "tone": "work-planning-b"
+                },
+                {
+                  "key": "tile/timeline/bar/implementation/2027-01-21T09:30:00Z",
+                  "value": 1319400,
+                  "text": "Implementation (build): 15 days 7 h",
+                  "tone": "work-build-b"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "Group",
+          "key": "timeline/tiles",
+          "place": {
+            "kind": "wrap"
+          },
+          "children": [
+            {
+              "kind": "Tile",
+              "key": "tile/rows",
+              "text": "Units",
+              "figure": "2",
+              "children": [
+                {
+                  "kind": "Text",
+                  "key": "tile/rows/note",
+                  "text": "1 group: Reader",
+                  "role": "caption"
+                },
+                {
+                  "kind": "ShareBar",
+                  "key": "tile/rows/bar",
+                  "parts": [
+                    {
+                      "key": "tile/rows/bar/group/Reader/system-2",
+                      "value": 1,
+                      "text": "Reader: 1 · Reader",
+                      "tone": "system-2"
+                    },
+                    {
+                      "key": "tile/rows/bar/group/Reader/neutral",
+                      "value": 1,
+                      "text": "Reader: 1 · no system colour"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Legend",
+                  "key": "tile/rows/legend",
+                  "children": [
+                    {
+                      "kind": "Group",
+                      "key": "tile/rows/legend/system-2",
+                      "place": {
+                        "kind": "wrap"
+                      },
+                      "children": [
+                        {
+                          "kind": "Box",
+                          "key": "tile/rows/legend/system-2/sample",
+                          "tone": "system-2"
+                        },
+                        {
+                          "kind": "Text",
+                          "key": "tile/rows/legend/system-2/words",
+                          "text": "Reader",
+                          "role": "label"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Group",
+                      "key": "tile/rows/legend/neutral",
+                      "place": {
+                        "kind": "wrap"
+                      },
+                      "children": [
+                        {
+                          "kind": "Box",
+                          "key": "tile/rows/legend/neutral/sample"
+                        },
+                        {
+                          "kind": "Text",
+                          "key": "tile/rows/legend/neutral/words",
+                          "text": "no system colour",
+                          "role": "label"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "Text",
+                  "key": "tile/rows/tracer",
+                  "text": "Sizing + Research · not yet",
+                  "role": "caption"
+                }
+              ]
+            },
+            {
+              "kind": "Tile",
+              "key": "tile/options",
+              "text": "Options weighed",
+              "figure": "1",
+              "children": [
+                {
+                  "kind": "Text",
+                  "key": "tile/options/note",
+                  "text": "1 accepted",
+                  "role": "caption"
+                },
+                {
+                  "kind": "ShareBar",
+                  "key": "tile/options/bar",
+                  "parts": [
+                    {
+                      "key": "tile/options/bar/accepted",
+                      "value": 1,
+                      "text": "✓ accepted",
+                      "tone": "good"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Legend",
+                  "key": "tile/options/legend",
+                  "children": [
+                    {
+                      "kind": "Group",
+                      "key": "tile/options/legend/accepted",
+                      "place": {
+                        "kind": "wrap"
+                      },
+                      "children": [
+                        {
+                          "kind": "Box",
+                          "key": "tile/options/legend/accepted/sample",
+                          "tone": "good"
+                        },
+                        {
+                          "kind": "Text",
+                          "key": "tile/options/legend/accepted/words",
+                          "text": "✓ accepted",
+                          "role": "label"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "Text",
+                  "key": "tile/options/tracer",
+                  "text": "Research + Architecture · not yet",
+                  "role": "caption"
+                }
+              ]
+            },
+            {
+              "kind": "Tile",
+              "key": "tile/verdicts",
+              "text": "Verdicts",
+              "figure": "2",
+              "children": [
+                {
+                  "kind": "Text",
+                  "key": "tile/verdicts/note",
+                  "text": "build · 0 left for later",
+                  "role": "caption"
+                },
+                {
+                  "kind": "ShareBar",
+                  "key": "tile/verdicts/bar",
+                  "parts": [
+                    {
+                      "key": "tile/verdicts/bar/build",
+                      "value": 2,
+                      "text": "build",
+                      "tone": "strong-neutral"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Legend",
+                  "key": "tile/verdicts/legend",
+                  "children": [
+                    {
+                      "kind": "Group",
+                      "key": "tile/verdicts/legend/build",
+                      "place": {
+                        "kind": "wrap"
+                      },
+                      "children": [
+                        {
+                          "kind": "Box",
+                          "key": "tile/verdicts/legend/build/sample",
+                          "tone": "strong-neutral"
+                        },
+                        {
+                          "kind": "Text",
+                          "key": "tile/verdicts/legend/build/words",
+                          "text": "build",
+                          "role": "label"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "Text",
+                  "key": "tile/verdicts/tracer",
+                  "text": "Architecture · not yet",
+                  "role": "caption"
+                }
+              ]
+            },
+            {
+              "kind": "Tile",
+              "key": "tile/built",
+              "marks": [
+                {
+                  "kind": "Tracer",
+                  "to": "tile/timeline/bar/implementation/2027-01-21T09:30:00Z",
+                  "text": "Implementation · 15 days 7 h",
+                  "tone": "work-build-b"
+                }
+              ],
+              "text": "As built",
+              "figure": "2 / 2",
+              "children": [
+                {
+                  "kind": "Text",
+                  "key": "tile/built/note",
+                  "text": "units landed · 2 landed",
+                  "role": "caption"
+                },
+                {
+                  "kind": "ShareBar",
+                  "key": "tile/built/bar",
+                  "parts": [
+                    {
+                      "key": "tile/built/bar/landed",
+                      "value": 2,
+                      "text": "✓ landed",
+                      "tone": "good"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Legend",
+                  "key": "tile/built/legend",
+                  "children": [
+                    {
+                      "kind": "Group",
+                      "key": "tile/built/legend/landed",
+                      "place": {
+                        "kind": "wrap"
+                      },
+                      "children": [
+                        {
+                          "kind": "Box",
+                          "key": "tile/built/legend/landed/sample",
+                          "tone": "good"
+                        },
+                        {
+                          "kind": "Text",
+                          "key": "tile/built/legend/landed/words",
+                          "text": "✓ landed",
+                          "role": "label"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "Tile",
+              "key": "tile/reviews",
+              "text": "Quality Reviews",
+              "figure": "0",
+              "children": [
+                {
+                  "kind": "Text",
+                  "key": "tile/reviews/note",
+                  "text": "no Quality Review yet",
+                  "role": "caption"
+                },
+                {
+                  "kind": "SlotBar",
+                  "key": "tile/reviews/bar",
+                  "max": 3,
+                  "slots": []
+                },
+                {
+                  "kind": "Legend",
+                  "key": "tile/reviews/legend",
+                  "children": [
+                    {
+                      "kind": "Group",
+                      "key": "tile/reviews/legend/unused",
+                      "place": {
+                        "kind": "wrap"
+                      },
+                      "children": [
+                        {
+                          "kind": "Box",
+                          "key": "tile/reviews/legend/unused/sample",
+                          "state": "planned"
+                        },
+                        {
+                          "kind": "Text",
+                          "key": "tile/reviews/legend/unused/words",
+                          "text": "a review not used",
+                          "role": "label"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "Text",
+                  "key": "tile/reviews/tracer",
+                  "text": "no step of its own: no tracer",
+                  "role": "caption"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "Legend",
+          "key": "timeline/legend",
+          "text": "Tracers",
+          "children": [
+            {
+              "kind": "Group",
+              "key": "timeline/legend/drawn",
+              "place": {
+                "kind": "wrap"
+              },
+              "children": [
+                {
+                  "kind": "Line",
+                  "key": "timeline/legend/drawn/sample"
+                },
+                {
+                  "kind": "Text",
+                  "key": "timeline/legend/drawn/words",
+                  "text": "a tracer: from a Tile up to the steps that made it, in the tone of their kind of work, its label their time",
+                  "role": "label"
+                }
+              ]
+            },
+            {
+              "kind": "Group",
+              "key": "timeline/legend/none",
+              "place": {
+                "kind": "wrap"
+              },
+              "children": [
+                {
+                  "kind": "Text",
+                  "key": "timeline/legend/none/words",
+                  "text": "no tracer: a Tile with no step of its own",
+                  "role": "label"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "inspector": [
+    {
+      "subject": "other-owner/.example-boards#35",
+      "text": "The cache",
+      "children": [
+        {
+          "kind": "Group",
+          "key": "about/row/cache/where",
+          "place": {
+            "kind": "wrap"
+          },
+          "children": [
+            {
+              "kind": "Label",
+              "key": "about/row/cache/where/system",
+              "tone": "system-2",
+              "text": "Reader"
+            }
+          ]
+        },
+        {
+          "kind": "Disclosure",
+          "key": "about/row/cache/gap",
+          "text": "1 · Gap · missing",
+          "open": true,
+          "children": [
+            {
+              "kind": "Group",
+              "key": "about/row/cache/gap/text",
+              "place": {
+                "kind": "wrap"
+              },
+              "children": [
+                {
+                  "kind": "Text",
+                  "key": "about/row/cache/gap/text/1",
+                  "text": "A second read reads the file again."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "Disclosure",
+          "key": "about/row/cache/considered",
+          "text": "2 · Considered · 1 option",
+          "open": true,
+          "children": [
+            {
+              "kind": "Group",
+              "key": "about/row/cache/considered/option/in-memory",
+              "subject": "option:cache/in-memory",
+              "action": {
+                "kind": "select",
+                "keys": [
+                  "option:cache/in-memory"
+                ]
+              },
+              "place": {
+                "kind": "wrap"
+              },
+              "children": [
+                {
+                  "kind": "Pill",
+                  "key": "about/row/cache/considered/option/in-memory/verdict",
+                  "tone": "good",
+                  "text": "accepted",
+                  "glyph": "✓"
+                },
+                {
+                  "kind": "Text",
+                  "key": "about/row/cache/considered/option/in-memory/name",
+                  "text": "A cache in memory"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "Disclosure",
+          "key": "about/row/cache/verdict",
+          "text": "3 · Verdict · build",
+          "open": true,
+          "children": [
+            {
+              "kind": "Group",
+              "key": "about/row/cache/verdict/text",
+              "place": {
+                "kind": "wrap"
+              },
+              "children": [
+                {
+                  "kind": "Text",
+                  "key": "about/row/cache/verdict/text/1",
+                  "text": "Keep the last hundred records."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "Disclosure",
+          "key": "about/row/cache/built",
+          "text": "4 · As built",
+          "open": true,
+          "children": [
+            {
+              "kind": "Group",
+              "key": "about/row/cache/built/state",
+              "place": {
+                "kind": "wrap"
+              },
+              "children": [
+                {
+                  "kind": "Pill",
+                  "key": "about/row/cache/built/state/pill",
+                  "tone": "good",
+                  "text": "landed",
+                  "glyph": "✓"
+                }
+              ]
+            },
+            {
+              "kind": "Text",
+              "key": "about/row/cache/built/meaning",
+              "text": "merged into the default branch",
+              "role": "caption"
+            },
+            {
+              "kind": "Group",
+              "key": "about/row/cache/built/landing",
+              "place": {
+                "kind": "wrap"
+              },
+              "children": [
+                {
+                  "kind": "Chip",
+                  "key": "about/row/cache/built/landing/pull-request",
+                  "action": {
+                    "kind": "openLink",
+                    "href": "https://github.com/other-owner/.example-boards/pull/39"
+                  },
+                  "text": "PR #39"
+                },
+                {
+                  "kind": "Chip",
+                  "key": "about/row/cache/built/landing/merge",
+                  "action": {
+                    "kind": "openLink",
+                    "href": "https://github.com/other-owner/.example-boards/commit/3d4e5f6"
+                  },
+                  "text": "merge 3d4e5f6"
+                },
+                {
+                  "kind": "Group",
+                  "key": "about/row/cache/built/landing/with",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Label",
+                      "key": "about/row/cache/built/landing/with/label",
+                      "text": "landed together with"
+                    },
+                    {
+                      "kind": "Chip",
+                      "key": "about/row/cache/built/landing/with/#38",
+                      "action": {
+                        "kind": "openLink",
+                        "href": "https://github.com/other-owner/.example-boards/issues/38"
+                      },
+                      "text": "#38"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "Group",
+              "key": "about/row/cache/built/text",
+              "place": {
+                "kind": "wrap"
+              },
+              "children": [
+                {
+                  "kind": "Text",
+                  "key": "about/row/cache/built/text/1",
+                  "text": "The last hundred records are kept."
+                }
+              ]
+            },
+            {
+              "kind": "Group",
+              "key": "about/row/cache/built/unit",
+              "children": [
+                {
+                  "kind": "Label",
+                  "key": "about/row/cache/built/unit/label",
+                  "text": "Unit"
+                },
+                {
+                  "kind": "Group",
+                  "key": "about/row/cache/built/unit/name",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Text",
+                      "key": "about/row/cache/built/unit/name/number",
+                      "text": "1."
+                    },
+                    {
+                      "kind": "Group",
+                      "key": "about/row/cache/built/unit/name/unit",
+                      "place": {
+                        "kind": "wrap"
+                      },
+                      "children": [
+                        {
+                          "kind": "Chip",
+                          "key": "about/row/cache/built/unit/name/unit/number",
+                          "action": {
+                            "kind": "openLink",
+                            "href": "https://github.com/other-owner/.example-boards/issues/35"
+                          },
+                          "text": "#35"
+                        },
+                        {
+                          "kind": "Text",
+                          "key": "about/row/cache/built/unit/name/unit/title",
+                          "text": "cache"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "Group",
+                  "key": "about/row/cache/built/unit/holds",
+                  "children": [
+                    {
+                      "kind": "Label",
+                      "key": "about/row/cache/built/unit/holds/label",
+                      "text": "blocks · enables"
+                    },
+                    {
+                      "kind": "Group",
+                      "key": "about/row/cache/built/unit/holds/other-owner/example-lib#36",
+                      "place": {
+                        "kind": "wrap"
+                      },
+                      "children": [
+                        {
+                          "kind": "Chip",
+                          "key": "about/row/cache/built/unit/holds/other-owner/example-lib#36/number",
+                          "action": {
+                            "kind": "openLink",
+                            "href": "https://github.com/other-owner/example-lib/issues/36"
+                          },
+                          "text": "example-lib#36"
+                        },
+                        {
+                          "kind": "Pill",
+                          "key": "about/row/cache/built/unit/holds/other-owner/example-lib#36/hold",
+                          "tone": "good",
+                          "text": "enables",
+                          "glyph": "→"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "Legend",
+                  "key": "about/row/cache/built/unit/legend",
+                  "text": "Dependencies",
+                  "children": [
+                    {
+                      "kind": "Group",
+                      "key": "about/row/cache/built/unit/legend/hold-enables",
+                      "place": {
+                        "kind": "wrap"
+                      },
+                      "children": [
+                        {
+                          "kind": "Box",
+                          "key": "about/row/cache/built/unit/legend/hold-enables/sample",
+                          "tone": "good"
+                        },
+                        {
+                          "kind": "Text",
+                          "key": "about/row/cache/built/unit/legend/hold-enables/words",
+                          "text": "→ enables, this issue is done: these issues can go ahead",
+                          "role": "label"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "Text",
+                  "key": "about/row/cache/built/unit/folder",
+                  "text": "no plan folder yet"
+                }
+              ]
+            },
+            {
+              "kind": "Group",
+              "key": "about/row/cache/built/dump",
+              "children": [
+                {
+                  "kind": "Label",
+                  "key": "about/row/cache/built/dump/label",
+                  "text": "ABI dump at its merge"
+                },
+                {
+                  "kind": "Text",
+                  "key": "about/row/cache/built/dump/words",
+                  "text": "Not recorded for this unit."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "subject": "other-owner/example-lib#36",
+      "text": "Its limits",
+      "children": [
+        {
+          "kind": "Group",
+          "key": "about/row/limits/where",
+          "place": {
+            "kind": "wrap"
+          },
+          "children": [
+            {
+              "kind": "Label",
+              "key": "about/row/limits/where/system",
+              "text": "no system recorded"
+            }
+          ]
+        },
+        {
+          "kind": "Disclosure",
+          "key": "about/row/limits/gap",
+          "text": "1 · Gap · missing",
+          "open": true,
+          "children": [
+            {
+              "kind": "Group",
+              "key": "about/row/limits/gap/text",
+              "place": {
+                "kind": "wrap"
+              },
+              "children": [
+                {
+                  "kind": "Text",
+                  "key": "about/row/limits/gap/text/1",
+                  "text": "Nothing bounds how much a cache keeps."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "Disclosure",
+          "key": "about/row/limits/considered",
+          "text": "2 · Considered",
+          "open": true,
+          "children": [
+            {
+              "kind": "Text",
+              "key": "about/row/limits/considered/none",
+              "text": "No options recorded yet."
+            }
+          ]
+        },
+        {
+          "kind": "Disclosure",
+          "key": "about/row/limits/verdict",
+          "text": "3 · Verdict · build",
+          "open": true,
+          "children": [
+            {
+              "kind": "Group",
+              "key": "about/row/limits/verdict/text",
+              "place": {
+                "kind": "wrap"
+              },
+              "children": [
+                {
+                  "kind": "Text",
+                  "key": "about/row/limits/verdict/text/1",
+                  "text": "A bound that every cache takes."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "Disclosure",
+          "key": "about/row/limits/built",
+          "text": "4 · As built",
+          "open": true,
+          "children": [
+            {
+              "kind": "Group",
+              "key": "about/row/limits/built/state",
+              "place": {
+                "kind": "wrap"
+              },
+              "children": [
+                {
+                  "kind": "Pill",
+                  "key": "about/row/limits/built/state/pill",
+                  "tone": "good",
+                  "text": "landed",
+                  "glyph": "✓"
+                }
+              ]
+            },
+            {
+              "kind": "Text",
+              "key": "about/row/limits/built/meaning",
+              "text": "merged into the default branch",
+              "role": "caption"
+            },
+            {
+              "kind": "Group",
+              "key": "about/row/limits/built/landing",
+              "place": {
+                "kind": "wrap"
+              },
+              "children": [
+                {
+                  "kind": "Chip",
+                  "key": "about/row/limits/built/landing/pull-request",
+                  "action": {
+                    "kind": "openLink",
+                    "href": "https://github.com/other-owner/example-lib/pull/37"
+                  },
+                  "text": "PR #37"
+                },
+                {
+                  "kind": "Chip",
+                  "key": "about/row/limits/built/landing/merge",
+                  "action": {
+                    "kind": "openLink",
+                    "href": "https://github.com/other-owner/example-lib/commit/4e5f6a7"
+                  },
+                  "text": "merge 4e5f6a7"
+                },
+                {
+                  "kind": "Group",
+                  "key": "about/row/limits/built/landing/with",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Label",
+                      "key": "about/row/limits/built/landing/with/label",
+                      "text": "landed together with"
+                    },
+                    {
+                      "kind": "Chip",
+                      "key": "about/row/limits/built/landing/with/other-owner/example-lib#33",
+                      "action": {
+                        "kind": "openLink",
+                        "href": "https://github.com/other-owner/example-lib/issues/33"
+                      },
+                      "text": "example-lib#33"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "Group",
+              "key": "about/row/limits/built/text",
+              "place": {
+                "kind": "wrap"
+              },
+              "children": [
+                {
+                  "kind": "Text",
+                  "key": "about/row/limits/built/text/1",
+                  "text": "A cache takes its bound from its caller."
+                }
+              ]
+            },
+            {
+              "kind": "Group",
+              "key": "about/row/limits/built/unit",
+              "children": [
+                {
+                  "kind": "Label",
+                  "key": "about/row/limits/built/unit/label",
+                  "text": "Unit"
+                },
+                {
+                  "kind": "Group",
+                  "key": "about/row/limits/built/unit/name",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Text",
+                      "key": "about/row/limits/built/unit/name/number",
+                      "text": "2."
+                    },
+                    {
+                      "kind": "Group",
+                      "key": "about/row/limits/built/unit/name/unit",
+                      "place": {
+                        "kind": "wrap"
+                      },
+                      "children": [
+                        {
+                          "kind": "Chip",
+                          "key": "about/row/limits/built/unit/name/unit/number",
+                          "action": {
+                            "kind": "openLink",
+                            "href": "https://github.com/other-owner/example-lib/issues/36"
+                          },
+                          "text": "example-lib#36"
+                        },
+                        {
+                          "kind": "Text",
+                          "key": "about/row/limits/built/unit/name/unit/title",
+                          "text": "limits"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "Group",
+                  "key": "about/row/limits/built/unit/depends",
+                  "children": [
+                    {
+                      "kind": "Label",
+                      "key": "about/row/limits/built/unit/depends/label",
+                      "text": "depends on"
+                    },
+                    {
+                      "kind": "Group",
+                      "key": "about/row/limits/built/unit/depends/#35",
+                      "place": {
+                        "kind": "wrap"
+                      },
+                      "children": [
+                        {
+                          "kind": "Chip",
+                          "key": "about/row/limits/built/unit/depends/#35/number",
+                          "action": {
+                            "kind": "openLink",
+                            "href": "https://github.com/other-owner/.example-boards/issues/35"
+                          },
+                          "text": "#35"
+                        },
+                        {
+                          "kind": "DualStatePill",
+                          "key": "about/row/limits/built/unit/depends/#35/state",
+                          "first": {
+                            "text": "clear",
+                            "glyph": "✓",
+                            "tone": "good"
+                          },
+                          "second": {
+                            "text": "repo",
+                            "glyph": "⌂",
+                            "tone": "locality-repository"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "Legend",
+                  "key": "about/row/limits/built/unit/legend",
+                  "text": "Dependencies",
+                  "children": [
+                    {
+                      "kind": "Group",
+                      "key": "about/row/limits/built/unit/legend/build-clear",
+                      "place": {
+                        "kind": "wrap"
+                      },
+                      "children": [
+                        {
+                          "kind": "Box",
+                          "key": "about/row/limits/built/unit/legend/build-clear/sample",
+                          "tone": "good"
+                        },
+                        {
+                          "kind": "Text",
+                          "key": "about/row/limits/built/unit/legend/build-clear/words",
+                          "text": "✓ clear, a dependency's build state: its code is merged",
+                          "role": "label"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Group",
+                      "key": "about/row/limits/built/unit/legend/locality-local-repository",
+                      "place": {
+                        "kind": "wrap"
+                      },
+                      "children": [
+                        {
+                          "kind": "Box",
+                          "key": "about/row/limits/built/unit/legend/locality-local-repository/sample",
+                          "tone": "locality-repository"
+                        },
+                        {
+                          "kind": "Text",
+                          "key": "about/row/limits/built/unit/legend/locality-local-repository/words",
+                          "text": "⌂ repo, a dependency's locality: this repository",
+                          "role": "label"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "Text",
+                  "key": "about/row/limits/built/unit/folder",
+                  "text": "no plan folder yet"
+                }
+              ]
+            },
+            {
+              "kind": "Group",
+              "key": "about/row/limits/built/dump",
+              "children": [
+                {
+                  "kind": "Label",
+                  "key": "about/row/limits/built/dump/label",
+                  "text": "ABI dump at its merge"
+                },
+                {
+                  "kind": "Text",
+                  "key": "about/row/limits/built/dump/words",
+                  "text": "Not recorded for this unit."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "subject": "option:cache/in-memory",
+      "text": "A cache in memory",
+      "children": [
+        {
+          "kind": "Group",
+          "key": "about/option/cache/in-memory/line",
+          "place": {
+            "kind": "wrap"
+          },
+          "children": [
+            {
+              "kind": "Pill",
+              "key": "about/option/cache/in-memory/line/verdict",
+              "tone": "good",
+              "text": "accepted",
+              "glyph": "✓"
+            },
+            {
+              "kind": "Text",
+              "key": "about/option/cache/in-memory/line/row",
+              "subject": "other-owner/.example-boards#35",
+              "action": {
+                "kind": "select",
+                "keys": [
+                  "other-owner/.example-boards#35"
+                ]
+              },
+              "text": "The cache"
+            }
+          ]
+        },
+        {
+          "kind": "Group",
+          "key": "about/option/cache/in-memory/why",
+          "children": [
+            {
+              "kind": "Label",
+              "key": "about/option/cache/in-memory/why/label",
+              "text": "Why it was taken"
+            },
+            {
+              "kind": "Group",
+              "key": "about/option/cache/in-memory/why/text",
+              "place": {
+                "kind": "wrap"
+              },
+              "children": [
+                {
+                  "kind": "Text",
+                  "key": "about/option/cache/in-memory/why/text/1",
+                  "text": "It needs no file."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "legends": [
+    {
+      "kind": "Legend",
+      "key": "legend/systems",
+      "text": "Systems",
+      "children": [
+        {
+          "kind": "Group",
+          "key": "legend/systems/system-2",
+          "place": {
+            "kind": "wrap"
+          },
+          "children": [
+            {
+              "kind": "Box",
+              "key": "legend/systems/system-2/sample",
+              "tone": "system-2"
+            },
+            {
+              "kind": "Text",
+              "key": "legend/systems/system-2/words",
+              "text": "Reader",
+              "role": "label"
+            }
+          ]
+        },
+        {
+          "kind": "Group",
+          "key": "legend/systems/neutral",
+          "place": {
+            "kind": "wrap"
+          },
+          "children": [
+            {
+              "kind": "Box",
+              "key": "legend/systems/neutral/sample"
+            },
+            {
+              "kind": "Text",
+              "key": "legend/systems/neutral/words",
+              "text": "no system colour",
+              "role": "label"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "footer": [
+    {
+      "kind": "Group",
+      "key": "footer/line",
+      "place": {
+        "kind": "wrap"
+      },
+      "children": [
+        {
+          "kind": "Text",
+          "key": "footer/line/words",
+          "text": "Corresponds to"
+        },
+        {
+          "kind": "CodeLabel",
+          "key": "footer/line/file",
+          "action": {
+            "kind": "openFile",
+            "path": "docs/plans/18-reader-cache/plan.json"
+          },
+          "text": "docs/plans/18-reader-cache/plan.json"
+        }
+      ]
+    },
+    {
+      "kind": "Text",
+      "key": "footer/authority",
+      "text": "Code and the Markdown beside this board are authoritative on any conflict."
+    },
+    {
+      "kind": "Text",
+      "key": "footer/columns",
+      "text": "Columns 1 to 3 are written once; column 4 records every difference.",
+      "role": "caption"
+    }
+  ]
+}

@@ -3,7 +3,8 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { blockingTab, rankedWaits, reach, waitsGraph } from "../../../../src/boards/runs/waits.js";
-import { at, boardOf, keys, lines, modelOf, wordsOf } from "./models.js";
+import { at, keys, lines, wordsOf } from "../trees.js";
+import { boardOf, modelOf } from "./models.js";
 
 // The repository work board's words.
 const WORDS = {

@@ -8,9 +8,10 @@ import { DAY_SECONDS, MAX_SECOND, MIN_SECOND, dayOfSecond, formatStamp, shortDay
 import { issueIdentity, selectionKey } from "../links.js";
 import { workLabel, workTone } from "../names.js";
 import { captionOf, cellOf, kept, legendEntry, legendOf } from "../parts.js";
+import { kindEntries, visitIdentity, visitWords } from "../visits.js";
 import { counted, spanWords } from "../words.js";
 import { issueWords } from "./row.js";
-import { activeWords, kindEntries, timeOf, visitIdentity, visitWords, visitsOf } from "./run.js";
+import { activeWords, timeOf, visitsOf } from "./run.js";
 import { rowStatus } from "./states.js";
 
 /** @import { BoardElement, Part, TabElement, Tone } from "../../elements/types.js" */

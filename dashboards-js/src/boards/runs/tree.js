@@ -3,35 +3,25 @@
 // begins with the prefix of the place the tree stands in, so that one board can hold the trees of several repositories.
 // Every function here is pure.
 import { Disclosure, Group, StepBar, Text } from "../../elements/elements.js";
-import { FullPulse, Ring } from "../../elements/marks.js";
-import { boxEntry, captionOf, kept, legendEntry, legendOf } from "../parts.js";
+import { dependencyEntries } from "../dependencies.js";
+import { markEntries, namesOf, stateEntry } from "../looks.js";
+import { boxEntry, captionOf, kept, legendOf } from "../parts.js";
+import { FINDINGS_WORDS, hasFindings, inPlaceOf, reviewEntries } from "../reviews.js";
 import { belowWords, inFlight, unitsOf } from "./forest.js";
 import { bareRow, bareState, isNotStarted, issueRow, rowPill } from "./row.js";
 import {
-  BLOCKED,
-  BUILDS,
-  HOLDS,
   IMPACTS,
-  IN_PLACE,
-  LOCALITIES,
   ROW_STATES,
-  VERDICTS,
-  buildOf,
   holdOf,
   impactOf,
-  inPlaceOf,
-  localityOf,
-  namesOf,
-  reviewWords,
   reviewsShown,
   rowStatus,
   verdictOf,
 } from "./states.js";
 
-/** @import { BoardElement, GroupElement, Mark } from "../../elements/types.js" */
+/** @import { BoardElement } from "../../elements/types.js" */
 /** @import { Place } from "../parts.js" */
 /** @import { Forest, Node } from "./forest.js" */
-/** @import { Look, Verdict } from "./states.js" */
 /** @import { WorkBoard } from "./types.js" */
 
 //region The tree
@@ -88,19 +78,6 @@ function treeOf({ roots }, model, place) {
 
 //region Legends
 /**
- * An entry of a Legend for a state: its look, and its glyph and its words, then what it means.
- * @param {string} key
- * @param {Look} look
- * @param {string} [meaning]  what follows the state's word and a comma
- * @param {string} [word]  the state's word where it is written otherwise than the table has it
- * @returns {GroupElement}
- */
-function stateEntry(key, look, meaning, word = look.word) {
-  const words = `${look.glyph} ${word}${meaning === undefined ? "" : `, ${meaning}`}`;
-  return boxEntry(key, { tone: look.tone, planned: look.planned === true }, words);
-}
-
-/**
  * The Legend of the states a Pill of the tree shows.
  * @param {string} prefix  what the tree's keys begin with
  * @param {ReadonlySet<string>} drawn
@@ -123,14 +100,6 @@ function statesLegend(prefix, drawn) {
   ]);
 }
 
-/** @type {Readonly<Record<Verdict, string>>} */
-const VERDICT_MEANINGS = Object.freeze({
-  approved: "a review verdict",
-  "changes-requested": "a review verdict",
-  running: "the review running now",
-  none: "a review recorded as running on a board that has landed or was cancelled: no verdict on record",
-});
-
 /**
  * The Legend of the Quality Reviews, and what its findings' figures are.
  * @param {string} prefix  what the tree's keys begin with
@@ -142,37 +111,13 @@ function reviewsLegend(prefix, { rows }) {
   const shown = rows.flatMap((row) => reviewsShown(row).map((review) => ({ row, review })));
   const verdicts = new Set(shown.map(({ row, review }) => verdictOf(row, review)));
   const inPlace = new Set(shown.map(({ review }) => inPlaceOf(review)));
-  const findings =
-    "n findings (n severity; n kind) beside a review's Pill: the findings it returned, their count, then by severity " +
-    "(minor, other), then by kind (documentation, test, code)";
   return [
-    legendOf(key, "Quality Reviews", [
-      ...namesOf(VERDICTS)
-        .filter((verdict) => verdicts.has(verdict))
-        .map((verdict) => {
-          const meaning = `${VERDICT_MEANINGS[verdict]}, by its Quality Review number`;
-          return stateEntry(`${key}/${verdict}`, VERDICTS[verdict], meaning);
-        }),
-      ...namesOf(IN_PLACE)
-        .filter((how) => inPlace.has(how))
-        .map((how) =>
-          boxEntry(`${key}/${how}`, { tone: "neutral" }, `${IN_PLACE[how].words}, ${IN_PLACE[how].meaning}`),
-        ),
-    ]),
+    legendOf(key, "Quality Reviews", reviewEntries(key, verdicts, inPlace)),
     captionOf(
       `${prefix}legend/findings`,
-      shown.some(({ review }) => hasFindings(review)) ? findings : undefined,
+      shown.some(({ review }) => hasFindings(review)) ? FINDINGS_WORDS : undefined,
     ),
   ];
-}
-
-/**
- * Whether the count of a review's findings is written beside it.
- * @param {import("./types.js").Review} review
- * @returns {boolean}
- */
-function hasFindings(review) {
-  return reviewWords(review) !== undefined && review.findings.length + review.severity.length > 0;
 }
 
 /**
@@ -183,34 +128,12 @@ function hasFindings(review) {
  */
 function dependenciesLegend(prefix, { rows, repo }) {
   const key = `${prefix}legend/dependencies`;
-  const dependencies = rows.flatMap(({ waitsOn }) => waitsOn);
-  const builds = new Set(dependencies.map(buildOf));
-  const localities = new Set(dependencies.map((dependency) => localityOf(dependency, repo)?.key));
-  const holds = new Set(rows.flatMap((row) => row.blocks.map((blocked) => holdOf(blocked, row))));
-  const blocked = rows.some((row) => rowStatus(row) === "next" && row.blockedBy.length > 0);
-  return legendOf(key, "Dependencies", [
-    ...namesOf(BUILDS)
-      .filter((build) => builds.has(build))
-      .map((build) =>
-        stateEntry(`${key}/build-${build}`, BUILDS[build], `a dependency's build state: ${BUILDS[build].meaning}`),
-      ),
-    ...namesOf(LOCALITIES)
-      .filter((locality) => localities.has(locality))
-      .map((locality) => {
-        const look = LOCALITIES[locality];
-        const word = locality === "external" ? "external · name" : look.word;
-        return stateEntry(`${key}/locality-${locality}`, look, `a dependency's locality: ${look.meaning}`, word);
-      }),
-    dependencies.some(({ why }) => why !== undefined)
-      ? legendEntry(`${key}/why`, [], "a dependency with no build state or locality drawn: no rule fits")
-      : undefined,
-    ...namesOf(HOLDS)
-      .filter((hold) => holds.has(hold))
-      .map((hold) => stateEntry(`${key}/hold-${hold}`, HOLDS[hold], HOLDS[hold].meaning)),
-    blocked
-      ? stateEntry(`${key}/blocked`, BLOCKED, "a blocker of the next unit has not landed", "blocked by #n")
-      : undefined,
-  ]);
+  const drawn = {
+    waitsOn: rows.flatMap(({ waitsOn }) => waitsOn),
+    holds: new Set(rows.flatMap((row) => row.blocks.map((blocked) => holdOf(blocked, row)))),
+    blocked: rows.some((row) => rowStatus(row) === "next" && row.blockedBy.length > 0),
+  };
+  return legendOf(key, "Dependencies", dependencyEntries(key, drawn, repo));
 }
 
 /**
@@ -221,19 +144,7 @@ function dependenciesLegend(prefix, { rows, repo }) {
  */
 function marksLegend(prefix, drawn) {
   const key = `${prefix}legend/marks`;
-  /** @type {readonly (readonly [string, Mark, string])[]} */
-  const marks = [
-    ["active", FullPulse({ tone: "accent" }), "FullPulse, breathing: being worked on now"],
-    ["held", Ring({ tone: "accent" }), "Ring alone, still: being worked on, paused while the run waits on you"],
-    ["next", Ring({ tone: "accent" }), "UP NEXT still outer Ring: the next unit, not started"],
-  ];
-  return legendOf(
-    key,
-    "Marks",
-    marks.map(([name, mark, words]) =>
-      drawn.has(name) ? boxEntry(`${key}/${name}`, { tone: "neutral", marks: [mark] }, words) : undefined,
-    ),
-  );
+  return legendOf(key, "Marks", markEntries(key, drawn));
 }
 
 /**

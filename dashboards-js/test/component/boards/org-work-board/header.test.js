@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { headerOf } from "../../../../src/boards/org-work-board/header.js";
 import { placeOf } from "../../../../src/boards/org-work-board/places.js";
-import { at, keys, lines, wordsOf } from "../runs/models.js";
+import { at, keys, lines, wordsOf } from "../trees.js";
 import { boardData, modelOf, repositoryData } from "./models.js";
 
 /** @param {object} [fields] */

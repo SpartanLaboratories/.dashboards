@@ -3,35 +3,18 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import {
-  AS_BUILT,
-  BUILDS,
-  HOLDS,
   IMPACTS,
-  LOCALITIES,
   ROW_STATES,
-  VERDICTS,
-  asBuiltParts,
-  closedWord,
   holdOf,
   impactOf,
   landedInto,
-  localityOf,
   reviewsShown,
   rowStatus,
   shownState,
-  systemTone,
   verdictOf,
 } from "../../../../src/boards/runs/states.js";
+import { looks } from "../trees.js";
 import { modelOf, rowOf } from "./models.js";
-
-/**
- * A table's looks, each as one string.
- * @param {Readonly<Record<string, import("../../../../src/boards/runs/states.js").Look>>} table
- */
-const looks = (table) =>
-  Object.entries(table).map(
-    ([key, { glyph, word, tone, planned }]) => `${key}: ${glyph} ${word}, ${tone}${planned ? ", planned" : ""}`,
-  );
 
 describe("src/boards/runs/states.js", () => {
   it("shows each state with its glyph, its word and its tone", () => {
@@ -52,43 +35,12 @@ describe("src/boards/runs/states.js", () => {
       "closed: ✓ closed, good",
       "no-board: – no board, neutral, planned",
     ]);
-    assert.deepEqual(looks(VERDICTS), [
-      "approved: ✓ approved, good",
-      "changes-requested: ✕ changes requested, critical",
-      "running: … in progress, neutral, planned",
-      "none: – no verdict recorded, neutral",
-    ]);
-    assert.deepEqual(looks(BUILDS), [
-      "blocking: ⊘ blocking, warning",
-      "clear: ✓ clear, good",
-      "pre-built: ◼ pre-built, neutral",
-      "dropped: ✕ dropped, critical",
-    ]);
-    assert.deepEqual(looks(LOCALITIES), [
-      "local-repository: ⌂ repo, locality-repository",
-      "local-organization: ◇ org, locality-organization",
-      "local-parent-org: △ parent org, locality-parent-organization",
-      "external: ↗ external, locality-external",
-    ]);
-    assert.deepEqual(looks(HOLDS), ["blocks: ⊘ blocks, warning", "enables: → enables, good"]);
     assert.deepEqual(looks(IMPACTS), [
       "planned: … impact planned, neutral, planned",
       "partial: ◐ impact partly reconciled, warning",
       "as-built: ✓ impact as built, good",
     ]);
-    assert.deepEqual(looks(AS_BUILT), [
-      "as-planned: ✓ as planned, good",
-      "amended: + amended, warning",
-      "deviated: ≠ deviated, serious",
-      "dropped: ✕ dropped, critical",
-      "landed: ✓ landed, good",
-      "complete: ☑ complete, good",
-      "partially-built: ◑ partially built, plain",
-      "in-progress: ▶ in progress, accent",
-      "deferred: → deferred, neutral, planned",
-      "pending: … pending, neutral, planned",
-    ]);
-    for (const table of [ROW_STATES, VERDICTS, BUILDS, LOCALITIES, HOLDS, IMPACTS, AS_BUILT]) {
+    for (const table of [ROW_STATES, IMPACTS]) {
       assert.ok(Object.isFrozen(table) && Object.values(table).every(Object.isFrozen));
     }
   });
@@ -103,15 +55,6 @@ describe("src/boards/runs/states.js", () => {
     assert.equal(shownState(rowOf({ status: "landed", closed: true })), "closed");
     assert.equal(shownState(rowOf({ status: "landed" })), "landed");
     assert.equal(shownState(rowOf({ status: "building", closed: true })), "building");
-  });
-
-  it("says why an issue is closed, and nothing of an open one", () => {
-    assert.equal(closedWord("CLOSED", "NOT_PLANNED"), "closed · not planned");
-    assert.equal(closedWord("CLOSED", "DUPLICATE"), "closed · duplicate");
-    assert.equal(closedWord("CLOSED", "COMPLETED"), "closed");
-    assert.equal(closedWord("CLOSED", undefined), "closed");
-    assert.equal(closedWord("OPEN", "NOT_PLANNED"), undefined);
-    assert.equal(closedWord(undefined, undefined), undefined);
   });
 
   it("reads a verdict: running where it is not known, none where a run that is over left one running", () => {
@@ -152,23 +95,6 @@ describe("src/boards/runs/states.js", () => {
     assert.deepEqual(shown({ step: "remediation", qa: [replanned] }), ["1 changes-requested"]);
   });
 
-  it("reads a locality from the repository where none is recorded, and none where the data says none", () => {
-    /** @param {object} fields */
-    const locality = (fields) => {
-      const [dependency] = rowOf({ waitsOn: [{ issue: 2, ...fields }] }).waitsOn;
-      return dependency === undefined ? undefined : localityOf(dependency, "o/r");
-    };
-    assert.deepEqual(locality({}), { key: "local-repository" });
-    assert.deepEqual(locality({ repo: "o/lib" }), { key: "local-organization" });
-    assert.equal(locality({ repo: "p/lib" }), undefined);
-    assert.equal(locality({ locality: null }), undefined);
-    assert.equal(locality({ locality: "odd" }), undefined);
-    assert.deepEqual(locality({ locality: "local-parent-org" }), { key: "local-parent-org" });
-    assert.deepEqual(locality({ locality: "external-p" }), { key: "external", name: "p" });
-    assert.deepEqual(locality({ locality: "external-" }), { key: "external" });
-    assert.deepEqual(locality({ locality: "external" }), { key: "external" });
-  });
-
   it("reads a hold from the entry, else from the Row's state and status", () => {
     /** @param {object} row @param {string} [hold] */
     const read = (row, hold) => {
@@ -199,28 +125,5 @@ describe("src/boards/runs/states.js", () => {
     assert.equal(impactOf(rowOf({ reconciliation: { state: "partial" } })), "partial");
     assert.equal(impactOf(rowOf({ reconciliation: { state: "odd" } })), undefined);
     assert.equal(impactOf(rowOf({})), undefined);
-  });
-
-  it("lists the as-built states in the table's order, those it does not know last, by name", () => {
-    const parts = asBuiltParts([["zeta", 1], ["pending", 2], ["alpha", 3], ["amended", 0], ["as-planned", 4]]);
-    assert.deepEqual(parts, [
-      { state: "as-planned", count: 4, glyph: "✓", word: "as planned", tone: "good" },
-      { state: "pending", count: 2, glyph: "…", word: "pending", tone: "neutral", planned: true },
-      { state: "alpha", count: 3, glyph: "?", word: "alpha", tone: "neutral" },
-      { state: "zeta", count: 1, glyph: "?", word: "zeta", tone: "neutral" },
-    ]);
-  });
-
-  it("gives a system its slot's tone", () => {
-    assert.equal(systemTone(undefined), "neutral");
-    assert.equal(systemTone({ slug: "a" }), "neutral");
-    assert.deepEqual(
-      [0, 1, 12, 13].map((slot) => systemTone({ slug: "a", slot })),
-      ["neutral", "system-1", "system-12", "neutral"],
-    );
-    assert.equal(systemTone({ slug: "a", slot: 1, status: "archived" }), "neutral");
-    assert.equal(systemTone({ slug: "a", slot: 1, top: "internal tooling" }), "plain");
-    assert.equal(systemTone({ slug: "a", slot: 1, name: "Internal Tooling" }), "plain");
-    assert.equal(systemTone({ slug: "a", slot: 1, name: "Internal Tooling", top: "Vault" }), "system-1");
   });
 });

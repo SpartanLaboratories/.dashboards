@@ -1,0 +1,1958 @@
+{
+  "schema": "board-elements/1",
+  "kind": "plan-board",
+  "title": ".example-boards · #16 issue board",
+  "header": [
+    {
+      "kind": "Group",
+      "key": "header/title",
+      "place": {
+        "kind": "wrap"
+      },
+      "children": [
+        {
+          "kind": "Chip",
+          "key": "header/title/number",
+          "action": {
+            "kind": "openLink",
+            "href": "https://github.com/other-owner/.example-boards/issues/16"
+          },
+          "text": "#16"
+        },
+        {
+          "kind": "Text",
+          "key": "header/title/title",
+          "text": "Vault: the old importer's format",
+          "role": "title"
+        }
+      ]
+    },
+    {
+      "kind": "Group",
+      "key": "header/issue",
+      "place": {
+        "kind": "wrap"
+      },
+      "children": [
+        {
+          "kind": "Text",
+          "key": "header/issue/1",
+          "text": "Read what the old importer wrote"
+        }
+      ]
+    },
+    {
+      "kind": "Group",
+      "key": "header/function",
+      "place": {
+        "kind": "wrap"
+      },
+      "children": [
+        {
+          "kind": "Text",
+          "key": "header/function/1",
+          "text": "Reads a file of the old importer into a vault."
+        }
+      ]
+    },
+    {
+      "kind": "Group",
+      "key": "header/facts",
+      "place": {
+        "kind": "wrap"
+      },
+      "children": [
+        {
+          "kind": "Group",
+          "key": "header/facts/status",
+          "place": {
+            "kind": "wrap"
+          },
+          "children": [
+            {
+              "kind": "Label",
+              "key": "header/facts/status/label",
+              "text": "status"
+            },
+            {
+              "kind": "Pill",
+              "key": "header/facts/status/pill",
+              "tone": "critical",
+              "text": "abandoned",
+              "glyph": "✕"
+            }
+          ]
+        },
+        {
+          "kind": "Group",
+          "key": "header/facts/systems",
+          "place": {
+            "kind": "wrap"
+          },
+          "children": [
+            {
+              "kind": "Label",
+              "key": "header/facts/systems/label",
+              "text": "system"
+            },
+            {
+              "kind": "Label",
+              "key": "header/facts/systems/system/old-importer",
+              "text": "Old importer · ⊟ archived"
+            }
+          ]
+        },
+        {
+          "kind": "Group",
+          "key": "header/facts/parent",
+          "place": {
+            "kind": "wrap"
+          },
+          "children": [
+            {
+              "kind": "Label",
+              "key": "header/facts/parent/label",
+              "text": "part of"
+            },
+            {
+              "kind": "Chip",
+              "key": "header/facts/parent/chip",
+              "action": {
+                "kind": "openBoard",
+                "board": "other-owner/!.example-boards/docs/plans/10-vault/plan.json"
+              },
+              "text": "#10"
+            }
+          ]
+        },
+        {
+          "kind": "Group",
+          "key": "header/facts/branch",
+          "place": {
+            "kind": "wrap"
+          },
+          "children": [
+            {
+              "kind": "Label",
+              "key": "header/facts/branch/label",
+              "text": "branch"
+            },
+            {
+              "kind": "CodeLabel",
+              "key": "header/facts/branch/name",
+              "text": "feat/issue-16-old-format"
+            }
+          ]
+        },
+        {
+          "kind": "Group",
+          "key": "header/facts/baseline",
+          "place": {
+            "kind": "wrap"
+          },
+          "children": [
+            {
+              "kind": "Label",
+              "key": "header/facts/baseline/label",
+              "text": "baseline"
+            },
+            {
+              "kind": "Text",
+              "key": "header/facts/baseline/text",
+              "text": "main"
+            },
+            {
+              "kind": "CodeLabel",
+              "key": "header/facts/baseline/code",
+              "action": {
+                "kind": "openLink",
+                "href": "https://github.com/other-owner/.example-boards/commit/1b2c3d4"
+              },
+              "text": "1b2c3d4"
+            },
+            {
+              "kind": "Text",
+              "key": "header/facts/baseline/date",
+              "text": "2027-01-28"
+            }
+          ]
+        },
+        {
+          "kind": "Group",
+          "key": "header/facts/as-built",
+          "place": {
+            "kind": "wrap"
+          },
+          "children": [
+            {
+              "kind": "Label",
+              "key": "header/facts/as-built/label",
+              "text": "as built"
+            },
+            {
+              "kind": "Text",
+              "key": "header/facts/as-built/text",
+              "state": "planned",
+              "text": "— · not landed"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "Panel",
+      "key": "wip",
+      "children": [
+        {
+          "kind": "Group",
+          "key": "wip/head",
+          "place": {
+            "kind": "wrap"
+          },
+          "children": [
+            {
+              "kind": "Pill",
+              "key": "wip/head/state",
+              "tone": "critical",
+              "text": "Cancelled",
+              "glyph": "✕"
+            },
+            {
+              "kind": "Group",
+              "key": "wip/head/since",
+              "place": {
+                "kind": "wrap"
+              },
+              "children": [
+                {
+                  "kind": "Text",
+                  "key": "wip/head/since/text",
+                  "text": "since"
+                },
+                {
+                  "kind": "Text",
+                  "key": "wip/head/since/date",
+                  "time": "2027-01-29T11:20:00Z"
+                }
+              ]
+            },
+            {
+              "kind": "Group",
+              "key": "wip/head/updated",
+              "place": {
+                "kind": "wrap"
+              },
+              "children": [
+                {
+                  "kind": "Text",
+                  "key": "wip/head/updated/text",
+                  "text": "updated"
+                },
+                {
+                  "kind": "Text",
+                  "key": "wip/head/updated/date",
+                  "time": "2027-01-29T11:20:00Z"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "Group",
+          "key": "wip/detail",
+          "place": {
+            "kind": "wrap"
+          },
+          "children": [
+            {
+              "kind": "Text",
+              "key": "wip/detail/1",
+              "text": "The old importer is archived, so nothing is left to read."
+            }
+          ]
+        },
+        {
+          "kind": "Group",
+          "key": "wip/facts",
+          "children": [
+            {
+              "kind": "Group",
+              "key": "wip/facts/reviews",
+              "place": {
+                "kind": "wrap"
+              },
+              "children": [
+                {
+                  "kind": "Label",
+                  "key": "wip/facts/reviews/label",
+                  "text": "Quality Reviews"
+                },
+                {
+                  "kind": "Group",
+                  "key": "wip/facts/reviews/review/1",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Pill",
+                      "key": "wip/facts/reviews/review/1/verdict",
+                      "text": "Quality Review 1 · no verdict recorded",
+                      "glyph": "–"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "Legend",
+          "key": "wip/legend/run",
+          "text": "The run",
+          "children": [
+            {
+              "kind": "Group",
+              "key": "wip/legend/run/cancelled",
+              "place": {
+                "kind": "wrap"
+              },
+              "children": [
+                {
+                  "kind": "Box",
+                  "key": "wip/legend/run/cancelled/sample",
+                  "tone": "critical"
+                },
+                {
+                  "kind": "Text",
+                  "key": "wip/legend/run/cancelled/words",
+                  "text": "✕ Cancelled, the run was cancelled before it landed; nothing is at work",
+                  "role": "label"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "Legend",
+          "key": "wip/legend/reviews",
+          "text": "Quality Reviews",
+          "children": [
+            {
+              "kind": "Group",
+              "key": "wip/legend/reviews/none",
+              "place": {
+                "kind": "wrap"
+              },
+              "children": [
+                {
+                  "kind": "Box",
+                  "key": "wip/legend/reviews/none/sample"
+                },
+                {
+                  "kind": "Text",
+                  "key": "wip/legend/reviews/none/words",
+                  "text": "– no verdict recorded, a review recorded as running on a board that has landed or was cancelled: no verdict on record, by its Quality Review number",
+                  "role": "label"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "tabs": [
+    {
+      "kind": "Tab",
+      "key": "tab/design",
+      "text": "Design",
+      "children": [
+        {
+          "kind": "Text",
+          "key": "design/lede",
+          "text": "Choose a Row, an option or a statement's § reference for its detail and the section that holds the rest.",
+          "role": "caption"
+        },
+        {
+          "kind": "Group",
+          "key": "design/rows",
+          "children": [
+            {
+              "kind": "Row",
+              "key": "design/head",
+              "text": "Columns",
+              "children": [
+                {
+                  "kind": "Cell",
+                  "key": "design/head/name",
+                  "text": "Row"
+                },
+                {
+                  "kind": "Cell",
+                  "key": "design/head/gap",
+                  "text": "Gap",
+                  "children": [
+                    {
+                      "kind": "Text",
+                      "key": "design/head/gap/question",
+                      "text": "What was missing or wrong at the baseline",
+                      "role": "caption"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Cell",
+                  "key": "design/head/considered",
+                  "text": "Considered",
+                  "children": [
+                    {
+                      "kind": "Text",
+                      "key": "design/head/considered/question",
+                      "text": "Every option weighed, each with its verdict",
+                      "role": "caption"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Cell",
+                  "key": "design/head/verdict",
+                  "text": "Verdict",
+                  "children": [
+                    {
+                      "kind": "Text",
+                      "key": "design/head/verdict/question",
+                      "text": "The decision and its defence, or why the gap stays",
+                      "role": "caption"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Cell",
+                  "key": "design/head/built",
+                  "text": "As built",
+                  "children": [
+                    {
+                      "kind": "Text",
+                      "key": "design/head/built/question",
+                      "text": "What exists now, and every change from the verdict",
+                      "role": "caption"
+                    },
+                    {
+                      "kind": "Text",
+                      "key": "design/head/built/state",
+                      "text": "not landed"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "Text",
+              "key": "design/group/Code",
+              "text": "Code · 2 Rows",
+              "role": "heading"
+            },
+            {
+              "kind": "Row",
+              "key": "design/row/old-records",
+              "subject": "row:old-records",
+              "action": {
+                "kind": "select",
+                "keys": [
+                  "row:old-records"
+                ]
+              },
+              "text": "Records of the old form",
+              "children": [
+                {
+                  "kind": "Cell",
+                  "key": "design/row/old-records/name",
+                  "text": "Row",
+                  "children": [
+                    {
+                      "kind": "Group",
+                      "key": "design/row/old-records/name/line",
+                      "place": {
+                        "kind": "wrap"
+                      },
+                      "children": [
+                        {
+                          "kind": "Label",
+                          "key": "design/row/old-records/name/system",
+                          "text": "Old importer"
+                        },
+                        {
+                          "kind": "Tag",
+                          "key": "design/row/old-records/name/archived",
+                          "text": "⊟ archived"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "Cell",
+                  "key": "design/row/old-records/gap",
+                  "text": "Gap",
+                  "children": [
+                    {
+                      "kind": "Group",
+                      "key": "design/row/old-records/gap/line",
+                      "place": {
+                        "kind": "wrap"
+                      },
+                      "children": [
+                        {
+                          "kind": "Tag",
+                          "key": "design/row/old-records/gap/kind",
+                          "text": "missing"
+                        },
+                        {
+                          "kind": "Text",
+                          "key": "design/row/old-records/gap/evidence",
+                          "text": "0 evidence",
+                          "role": "caption"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Group",
+                      "key": "design/row/old-records/gap/text",
+                      "place": {
+                        "kind": "wrap"
+                      },
+                      "children": [
+                        {
+                          "kind": "Text",
+                          "key": "design/row/old-records/gap/text/1",
+                          "text": "A vault cannot read the old form."
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "Cell",
+                  "key": "design/row/old-records/considered",
+                  "text": "Considered",
+                  "children": [
+                    {
+                      "kind": "Group",
+                      "key": "design/row/old-records/considered/line",
+                      "place": {
+                        "kind": "wrap"
+                      },
+                      "children": [
+                        {
+                          "kind": "Text",
+                          "key": "design/row/old-records/considered/count",
+                          "text": "1 option",
+                          "role": "caption"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Group",
+                      "key": "design/row/old-records/considered/option/reader",
+                      "subject": "option:old-records/reader",
+                      "action": {
+                        "kind": "select",
+                        "keys": [
+                          "option:old-records/reader"
+                        ]
+                      },
+                      "place": {
+                        "kind": "wrap"
+                      },
+                      "children": [
+                        {
+                          "kind": "Pill",
+                          "key": "design/row/old-records/considered/option/reader/verdict",
+                          "tone": "good",
+                          "text": "accepted",
+                          "glyph": "✓"
+                        },
+                        {
+                          "kind": "Text",
+                          "key": "design/row/old-records/considered/option/reader/name",
+                          "text": "A reader of its own"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "Cell",
+                  "key": "design/row/old-records/verdict",
+                  "text": "Verdict",
+                  "children": [
+                    {
+                      "kind": "Group",
+                      "key": "design/row/old-records/verdict/line",
+                      "place": {
+                        "kind": "wrap"
+                      },
+                      "children": [
+                        {
+                          "kind": "Tag",
+                          "key": "design/row/old-records/verdict/kind",
+                          "text": "build"
+                        },
+                        {
+                          "kind": "Text",
+                          "key": "design/row/old-records/verdict/counts",
+                          "text": "0 steps · 0 tests · 0 risks",
+                          "role": "caption"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Group",
+                      "key": "design/row/old-records/verdict/text",
+                      "place": {
+                        "kind": "wrap"
+                      },
+                      "children": [
+                        {
+                          "kind": "Text",
+                          "key": "design/row/old-records/verdict/text/1",
+                          "text": "Read the old form line by line."
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "Cell",
+                  "key": "design/row/old-records/built",
+                  "tone": "critical",
+                  "text": "As built",
+                  "children": [
+                    {
+                      "kind": "Group",
+                      "key": "design/row/old-records/built/state",
+                      "place": {
+                        "kind": "wrap"
+                      },
+                      "children": [
+                        {
+                          "kind": "Pill",
+                          "key": "design/row/old-records/built/state/pill",
+                          "tone": "critical",
+                          "text": "dropped",
+                          "glyph": "✕"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Group",
+                      "key": "design/row/old-records/built/text",
+                      "place": {
+                        "kind": "wrap"
+                      },
+                      "children": [
+                        {
+                          "kind": "Text",
+                          "key": "design/row/old-records/built/text/1",
+                          "text": "Not built: nothing writes the old form any more."
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Text",
+                      "key": "design/row/old-records/built/counts",
+                      "text": "0 changes · 0 commits",
+                      "role": "caption"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "Row",
+              "key": "design/row/old-dates",
+              "subject": "row:old-dates",
+              "action": {
+                "kind": "select",
+                "keys": [
+                  "row:old-dates"
+                ]
+              },
+              "text": "Dates with no zone",
+              "children": [
+                {
+                  "kind": "Cell",
+                  "key": "design/row/old-dates/name",
+                  "text": "Row",
+                  "children": [
+                    {
+                      "kind": "Group",
+                      "key": "design/row/old-dates/name/line",
+                      "place": {
+                        "kind": "wrap"
+                      },
+                      "children": [
+                        {
+                          "kind": "Label",
+                          "key": "design/row/old-dates/name/system",
+                          "text": "Old importer"
+                        },
+                        {
+                          "kind": "Tag",
+                          "key": "design/row/old-dates/name/archived",
+                          "text": "⊟ archived"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "Cell",
+                  "key": "design/row/old-dates/gap",
+                  "text": "Gap",
+                  "children": [
+                    {
+                      "kind": "Group",
+                      "key": "design/row/old-dates/gap/line",
+                      "place": {
+                        "kind": "wrap"
+                      },
+                      "children": [
+                        {
+                          "kind": "Tag",
+                          "key": "design/row/old-dates/gap/kind",
+                          "text": "unclear"
+                        },
+                        {
+                          "kind": "Text",
+                          "key": "design/row/old-dates/gap/evidence",
+                          "text": "0 evidence",
+                          "role": "caption"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Group",
+                      "key": "design/row/old-dates/gap/text",
+                      "place": {
+                        "kind": "wrap"
+                      },
+                      "children": [
+                        {
+                          "kind": "Text",
+                          "key": "design/row/old-dates/gap/text/1",
+                          "text": "The old dates name no zone."
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "Cell",
+                  "key": "design/row/old-dates/considered",
+                  "text": "Considered",
+                  "children": [
+                    {
+                      "kind": "Group",
+                      "key": "design/row/old-dates/considered/line",
+                      "place": {
+                        "kind": "wrap"
+                      },
+                      "children": [
+                        {
+                          "kind": "Text",
+                          "key": "design/row/old-dates/considered/count",
+                          "text": "0 options",
+                          "role": "caption"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Text",
+                      "key": "design/row/old-dates/considered/text",
+                      "text": "Not yet written."
+                    }
+                  ]
+                },
+                {
+                  "kind": "Cell",
+                  "key": "design/row/old-dates/verdict",
+                  "text": "Verdict",
+                  "children": [
+                    {
+                      "kind": "Group",
+                      "key": "design/row/old-dates/verdict/line",
+                      "place": {
+                        "kind": "wrap"
+                      },
+                      "children": [
+                        {
+                          "kind": "Tag",
+                          "key": "design/row/old-dates/verdict/kind",
+                          "text": "build"
+                        },
+                        {
+                          "kind": "Text",
+                          "key": "design/row/old-dates/verdict/counts",
+                          "text": "0 steps · 0 tests · 0 risks",
+                          "role": "caption"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Group",
+                      "key": "design/row/old-dates/verdict/text",
+                      "place": {
+                        "kind": "wrap"
+                      },
+                      "children": [
+                        {
+                          "kind": "Text",
+                          "key": "design/row/old-dates/verdict/text/1",
+                          "text": "Read them in the zone of the file."
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "Cell",
+                  "key": "design/row/old-dates/built",
+                  "tone": "critical",
+                  "text": "As built",
+                  "children": [
+                    {
+                      "kind": "Group",
+                      "key": "design/row/old-dates/built/state",
+                      "place": {
+                        "kind": "wrap"
+                      },
+                      "children": [
+                        {
+                          "kind": "Pill",
+                          "key": "design/row/old-dates/built/state/pill",
+                          "tone": "critical",
+                          "text": "dropped",
+                          "glyph": "✕"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Group",
+                      "key": "design/row/old-dates/built/text",
+                      "place": {
+                        "kind": "wrap"
+                      },
+                      "children": [
+                        {
+                          "kind": "Text",
+                          "key": "design/row/old-dates/built/text/1",
+                          "text": "Not built, with the reader."
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Text",
+                      "key": "design/row/old-dates/built/counts",
+                      "text": "0 changes · 0 commits",
+                      "role": "caption"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "Legend",
+          "key": "design/legend/options",
+          "text": "Options",
+          "children": [
+            {
+              "kind": "Group",
+              "key": "design/legend/options/accepted",
+              "place": {
+                "kind": "wrap"
+              },
+              "children": [
+                {
+                  "kind": "Box",
+                  "key": "design/legend/options/accepted/sample",
+                  "tone": "good"
+                },
+                {
+                  "kind": "Text",
+                  "key": "design/legend/options/accepted/words",
+                  "text": "✓ accepted, the option the verdict took",
+                  "role": "label"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "Legend",
+          "key": "design/legend/states",
+          "text": "States",
+          "children": [
+            {
+              "kind": "Group",
+              "key": "design/legend/states/dropped",
+              "place": {
+                "kind": "wrap"
+              },
+              "children": [
+                {
+                  "kind": "Box",
+                  "key": "design/legend/states/dropped/sample",
+                  "tone": "critical"
+                },
+                {
+                  "kind": "Text",
+                  "key": "design/legend/states/dropped/words",
+                  "text": "✕ dropped, not built, with the reason",
+                  "role": "label"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "Legend",
+          "key": "design/legend/kinds",
+          "text": "Kinds",
+          "children": [
+            {
+              "kind": "Group",
+              "key": "design/legend/kinds/gap",
+              "place": {
+                "kind": "wrap"
+              },
+              "children": [
+                {
+                  "kind": "Text",
+                  "key": "design/legend/kinds/gap/words",
+                  "text": "missing, unclear: the gap's kind",
+                  "role": "label"
+                }
+              ]
+            },
+            {
+              "kind": "Group",
+              "key": "design/legend/kinds/verdict",
+              "place": {
+                "kind": "wrap"
+              },
+              "children": [
+                {
+                  "kind": "Text",
+                  "key": "design/legend/kinds/verdict/words",
+                  "text": "build: the verdict's kind",
+                  "role": "label"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "Tab",
+      "key": "tab/timeline",
+      "text": "Timeline",
+      "children": [
+        {
+          "kind": "Tile",
+          "key": "tile/timeline",
+          "text": "Timeline",
+          "figure": "1 h",
+          "children": [
+            {
+              "kind": "Text",
+              "key": "tile/timeline/note",
+              "text": "29 Jan 2027 · not summed: Quality Review 1 (a bound not recorded) · not summed: Plan (bounds out of order) · no record of: Sizing, Branch, Correction, Document, Landing, Merge",
+              "role": "caption"
+            },
+            {
+              "kind": "Legend",
+              "key": "tile/timeline/legend",
+              "children": [
+                {
+                  "kind": "Group",
+                  "key": "tile/timeline/legend/kind-build",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Box",
+                      "key": "tile/timeline/legend/kind-build/b",
+                      "tone": "work-build-b"
+                    },
+                    {
+                      "kind": "Text",
+                      "key": "tile/timeline/legend/kind-build/words",
+                      "text": "build: Implementation",
+                      "role": "label"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "Group",
+              "key": "tile/timeline/visits",
+              "children": [
+                {
+                  "kind": "Group",
+                  "key": "tile/timeline/visit/plan/2027-01-29T09:40:00Z",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Text",
+                      "key": "tile/timeline/visit/plan/2027-01-29T09:40:00Z/label",
+                      "text": "Plan",
+                      "role": "label"
+                    },
+                    {
+                      "kind": "Group",
+                      "key": "tile/timeline/visit/plan/2027-01-29T09:40:00Z/start",
+                      "place": {
+                        "kind": "wrap"
+                      },
+                      "children": [
+                        {
+                          "kind": "Text",
+                          "key": "tile/timeline/visit/plan/2027-01-29T09:40:00Z/start/at",
+                          "time": "2027-01-29T09:40:00Z"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Text",
+                      "key": "tile/timeline/visit/plan/2027-01-29T09:40:00Z/to",
+                      "text": "→"
+                    },
+                    {
+                      "kind": "Group",
+                      "key": "tile/timeline/visit/plan/2027-01-29T09:40:00Z/end",
+                      "place": {
+                        "kind": "wrap"
+                      },
+                      "children": [
+                        {
+                          "kind": "Text",
+                          "key": "tile/timeline/visit/plan/2027-01-29T09:40:00Z/end/at",
+                          "time": "2027-01-29T09:10:00Z"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Text",
+                      "key": "tile/timeline/visit/plan/2027-01-29T09:40:00Z/span",
+                      "text": "—"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Group",
+                  "key": "tile/timeline/visit/implementation/2027-01-29T10:00:00Z",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Box",
+                      "key": "tile/timeline/visit/implementation/2027-01-29T10:00:00Z/sample",
+                      "tone": "work-build-b"
+                    },
+                    {
+                      "kind": "Text",
+                      "key": "tile/timeline/visit/implementation/2027-01-29T10:00:00Z/label",
+                      "text": "Implementation",
+                      "role": "label"
+                    },
+                    {
+                      "kind": "Group",
+                      "key": "tile/timeline/visit/implementation/2027-01-29T10:00:00Z/start",
+                      "place": {
+                        "kind": "wrap"
+                      },
+                      "children": [
+                        {
+                          "kind": "Text",
+                          "key": "tile/timeline/visit/implementation/2027-01-29T10:00:00Z/start/at",
+                          "time": "2027-01-29T10:00:00Z"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Text",
+                      "key": "tile/timeline/visit/implementation/2027-01-29T10:00:00Z/to",
+                      "text": "→"
+                    },
+                    {
+                      "kind": "Group",
+                      "key": "tile/timeline/visit/implementation/2027-01-29T10:00:00Z/end",
+                      "place": {
+                        "kind": "wrap"
+                      },
+                      "children": [
+                        {
+                          "kind": "Text",
+                          "key": "tile/timeline/visit/implementation/2027-01-29T10:00:00Z/end/at",
+                          "time": "2027-01-29T11:00:00Z"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Text",
+                      "key": "tile/timeline/visit/implementation/2027-01-29T10:00:00Z/span",
+                      "text": "1 h"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Group",
+                  "key": "tile/timeline/visit/qa/pass-1",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Text",
+                      "key": "tile/timeline/visit/qa/pass-1/label",
+                      "text": "Quality Review 1",
+                      "role": "label"
+                    },
+                    {
+                      "kind": "Group",
+                      "key": "tile/timeline/visit/qa/pass-1/start",
+                      "place": {
+                        "kind": "wrap"
+                      },
+                      "children": [
+                        {
+                          "kind": "Text",
+                          "key": "tile/timeline/visit/qa/pass-1/start/at",
+                          "time": "2027-01-29T11:00:00Z"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Text",
+                      "key": "tile/timeline/visit/qa/pass-1/to",
+                      "text": "→"
+                    },
+                    {
+                      "kind": "Text",
+                      "key": "tile/timeline/visit/qa/pass-1/end",
+                      "text": "—"
+                    },
+                    {
+                      "kind": "Text",
+                      "key": "tile/timeline/visit/qa/pass-1/span",
+                      "text": "—"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "Text",
+              "key": "tile/timeline/words",
+              "text": "— not recorded",
+              "role": "caption"
+            },
+            {
+              "kind": "Timeline",
+              "key": "tile/timeline/bar",
+              "parts": [
+                {
+                  "key": "tile/timeline/bar/implementation/2027-01-29T10:00:00Z",
+                  "value": 3600,
+                  "text": "Implementation (build): 1 h",
+                  "tone": "work-build-b"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "Group",
+          "key": "timeline/tiles",
+          "place": {
+            "kind": "wrap"
+          },
+          "children": [
+            {
+              "kind": "Tile",
+              "key": "tile/rows",
+              "text": "Rows",
+              "figure": "2",
+              "children": [
+                {
+                  "kind": "Text",
+                  "key": "tile/rows/note",
+                  "text": "1 group: Code",
+                  "role": "caption"
+                },
+                {
+                  "kind": "ShareBar",
+                  "key": "tile/rows/bar",
+                  "parts": [
+                    {
+                      "key": "tile/rows/bar/group/Code/neutral",
+                      "value": 2,
+                      "text": "Code: 2 · no system colour"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Legend",
+                  "key": "tile/rows/legend",
+                  "children": [
+                    {
+                      "kind": "Group",
+                      "key": "tile/rows/legend/neutral",
+                      "place": {
+                        "kind": "wrap"
+                      },
+                      "children": [
+                        {
+                          "kind": "Box",
+                          "key": "tile/rows/legend/neutral/sample"
+                        },
+                        {
+                          "kind": "Text",
+                          "key": "tile/rows/legend/neutral/words",
+                          "text": "no system colour",
+                          "role": "label"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "Text",
+                  "key": "tile/rows/tracer",
+                  "text": "Sizing + Research · not yet",
+                  "role": "caption"
+                }
+              ]
+            },
+            {
+              "kind": "Tile",
+              "key": "tile/options",
+              "text": "Options weighed",
+              "figure": "1",
+              "children": [
+                {
+                  "kind": "Text",
+                  "key": "tile/options/note",
+                  "text": "1 accepted",
+                  "role": "caption"
+                },
+                {
+                  "kind": "ShareBar",
+                  "key": "tile/options/bar",
+                  "parts": [
+                    {
+                      "key": "tile/options/bar/accepted",
+                      "value": 1,
+                      "text": "✓ accepted",
+                      "tone": "good"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Legend",
+                  "key": "tile/options/legend",
+                  "children": [
+                    {
+                      "kind": "Group",
+                      "key": "tile/options/legend/accepted",
+                      "place": {
+                        "kind": "wrap"
+                      },
+                      "children": [
+                        {
+                          "kind": "Box",
+                          "key": "tile/options/legend/accepted/sample",
+                          "tone": "good"
+                        },
+                        {
+                          "kind": "Text",
+                          "key": "tile/options/legend/accepted/words",
+                          "text": "✓ accepted",
+                          "role": "label"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "Text",
+                  "key": "tile/options/tracer",
+                  "text": "Research · not yet",
+                  "role": "caption"
+                }
+              ]
+            },
+            {
+              "kind": "Tile",
+              "key": "tile/verdicts",
+              "marks": [
+                {
+                  "kind": "Tracer",
+                  "to": "tile/timeline/visit/plan/2027-01-29T09:40:00Z",
+                  "text": "Plan · —",
+                  "tone": "work-planning-b"
+                }
+              ],
+              "text": "Verdicts",
+              "figure": "2",
+              "children": [
+                {
+                  "kind": "Text",
+                  "key": "tile/verdicts/note",
+                  "text": "build · 0 left for later",
+                  "role": "caption"
+                },
+                {
+                  "kind": "ShareBar",
+                  "key": "tile/verdicts/bar",
+                  "parts": [
+                    {
+                      "key": "tile/verdicts/bar/build",
+                      "value": 2,
+                      "text": "build",
+                      "tone": "strong-neutral"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Legend",
+                  "key": "tile/verdicts/legend",
+                  "children": [
+                    {
+                      "kind": "Group",
+                      "key": "tile/verdicts/legend/build",
+                      "place": {
+                        "kind": "wrap"
+                      },
+                      "children": [
+                        {
+                          "kind": "Box",
+                          "key": "tile/verdicts/legend/build/sample",
+                          "tone": "strong-neutral"
+                        },
+                        {
+                          "kind": "Text",
+                          "key": "tile/verdicts/legend/build/words",
+                          "text": "build",
+                          "role": "label"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "Tile",
+              "key": "tile/built",
+              "marks": [
+                {
+                  "kind": "Tracer",
+                  "to": "tile/timeline/bar/implementation/2027-01-29T10:00:00Z",
+                  "text": "Implementation · 1 h",
+                  "tone": "work-build-b"
+                }
+              ],
+              "text": "As built",
+              "figure": "0 / 0",
+              "children": [
+                {
+                  "kind": "Text",
+                  "key": "tile/built/note",
+                  "text": "Rows built · 2 dropped",
+                  "role": "caption"
+                },
+                {
+                  "kind": "ShareBar",
+                  "key": "tile/built/bar",
+                  "parts": [
+                    {
+                      "key": "tile/built/bar/dropped",
+                      "value": 2,
+                      "text": "✕ dropped",
+                      "tone": "critical"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Legend",
+                  "key": "tile/built/legend",
+                  "children": [
+                    {
+                      "kind": "Group",
+                      "key": "tile/built/legend/dropped",
+                      "place": {
+                        "kind": "wrap"
+                      },
+                      "children": [
+                        {
+                          "kind": "Box",
+                          "key": "tile/built/legend/dropped/sample",
+                          "tone": "critical"
+                        },
+                        {
+                          "kind": "Text",
+                          "key": "tile/built/legend/dropped/words",
+                          "text": "✕ dropped",
+                          "role": "label"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "Tile",
+              "key": "tile/reviews",
+              "marks": [
+                {
+                  "kind": "Tracer",
+                  "to": "tile/timeline/visit/qa/pass-1",
+                  "text": "Quality Review · —",
+                  "tone": "work-checking-b"
+                }
+              ],
+              "text": "Quality Reviews",
+              "figure": "1",
+              "children": [
+                {
+                  "kind": "SlotBar",
+                  "key": "tile/reviews/bar",
+                  "max": 3,
+                  "slots": [
+                    {
+                      "key": "tile/reviews/bar/1",
+                      "text": "Quality Review 1: no verdict recorded"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Legend",
+                  "key": "tile/reviews/legend",
+                  "children": [
+                    {
+                      "kind": "Group",
+                      "key": "tile/reviews/legend/none",
+                      "place": {
+                        "kind": "wrap"
+                      },
+                      "children": [
+                        {
+                          "kind": "Box",
+                          "key": "tile/reviews/legend/none/sample"
+                        },
+                        {
+                          "kind": "Text",
+                          "key": "tile/reviews/legend/none/words",
+                          "text": "– no verdict recorded",
+                          "role": "label"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Group",
+                      "key": "tile/reviews/legend/unused",
+                      "place": {
+                        "kind": "wrap"
+                      },
+                      "children": [
+                        {
+                          "kind": "Box",
+                          "key": "tile/reviews/legend/unused/sample",
+                          "state": "planned"
+                        },
+                        {
+                          "kind": "Text",
+                          "key": "tile/reviews/legend/unused/words",
+                          "text": "a review not used",
+                          "role": "label"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "Text",
+                  "key": "tile/reviews/review/1",
+                  "text": "Quality Review 1: no verdict recorded",
+                  "role": "caption"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "Legend",
+          "key": "timeline/legend",
+          "text": "Tracers",
+          "children": [
+            {
+              "kind": "Group",
+              "key": "timeline/legend/drawn",
+              "place": {
+                "kind": "wrap"
+              },
+              "children": [
+                {
+                  "kind": "Line",
+                  "key": "timeline/legend/drawn/sample"
+                },
+                {
+                  "kind": "Text",
+                  "key": "timeline/legend/drawn/words",
+                  "text": "a tracer: from a Tile up to the steps that made it, in the tone of their kind of work, its label their time",
+                  "role": "label"
+                }
+              ]
+            },
+            {
+              "kind": "Group",
+              "key": "timeline/legend/untimed",
+              "place": {
+                "kind": "wrap"
+              },
+              "children": [
+                {
+                  "kind": "Text",
+                  "key": "timeline/legend/untimed/words",
+                  "text": "a tracer that says \"—\": its steps have no time recorded",
+                  "role": "label"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "inspector": [
+    {
+      "subject": "row:old-records",
+      "text": "Records of the old form",
+      "children": [
+        {
+          "kind": "Group",
+          "key": "about/row/old-records/where",
+          "place": {
+            "kind": "wrap"
+          },
+          "children": [
+            {
+              "kind": "Label",
+              "key": "about/row/old-records/where/system",
+              "text": "Old importer"
+            }
+          ]
+        },
+        {
+          "kind": "Disclosure",
+          "key": "about/row/old-records/gap",
+          "text": "1 · Gap · missing",
+          "open": true,
+          "children": [
+            {
+              "kind": "Group",
+              "key": "about/row/old-records/gap/text",
+              "place": {
+                "kind": "wrap"
+              },
+              "children": [
+                {
+                  "kind": "Text",
+                  "key": "about/row/old-records/gap/text/1",
+                  "text": "A vault cannot read the old form."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "Disclosure",
+          "key": "about/row/old-records/considered",
+          "text": "2 · Considered · 1 option",
+          "open": true,
+          "children": [
+            {
+              "kind": "Group",
+              "key": "about/row/old-records/considered/option/reader",
+              "subject": "option:old-records/reader",
+              "action": {
+                "kind": "select",
+                "keys": [
+                  "option:old-records/reader"
+                ]
+              },
+              "place": {
+                "kind": "wrap"
+              },
+              "children": [
+                {
+                  "kind": "Pill",
+                  "key": "about/row/old-records/considered/option/reader/verdict",
+                  "tone": "good",
+                  "text": "accepted",
+                  "glyph": "✓"
+                },
+                {
+                  "kind": "Text",
+                  "key": "about/row/old-records/considered/option/reader/name",
+                  "text": "A reader of its own"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "Disclosure",
+          "key": "about/row/old-records/verdict",
+          "text": "3 · Verdict · build",
+          "open": true,
+          "children": [
+            {
+              "kind": "Group",
+              "key": "about/row/old-records/verdict/text",
+              "place": {
+                "kind": "wrap"
+              },
+              "children": [
+                {
+                  "kind": "Text",
+                  "key": "about/row/old-records/verdict/text/1",
+                  "text": "Read the old form line by line."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "Disclosure",
+          "key": "about/row/old-records/built",
+          "text": "4 · As built",
+          "open": true,
+          "children": [
+            {
+              "kind": "Group",
+              "key": "about/row/old-records/built/state",
+              "place": {
+                "kind": "wrap"
+              },
+              "children": [
+                {
+                  "kind": "Pill",
+                  "key": "about/row/old-records/built/state/pill",
+                  "tone": "critical",
+                  "text": "dropped",
+                  "glyph": "✕"
+                }
+              ]
+            },
+            {
+              "kind": "Text",
+              "key": "about/row/old-records/built/meaning",
+              "text": "not built, with the reason",
+              "role": "caption"
+            },
+            {
+              "kind": "Group",
+              "key": "about/row/old-records/built/text",
+              "place": {
+                "kind": "wrap"
+              },
+              "children": [
+                {
+                  "kind": "Text",
+                  "key": "about/row/old-records/built/text/1",
+                  "text": "Not built: nothing writes the old form any more."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "subject": "row:old-dates",
+      "text": "Dates with no zone",
+      "children": [
+        {
+          "kind": "Group",
+          "key": "about/row/old-dates/where",
+          "place": {
+            "kind": "wrap"
+          },
+          "children": [
+            {
+              "kind": "Label",
+              "key": "about/row/old-dates/where/system",
+              "text": "Old importer"
+            }
+          ]
+        },
+        {
+          "kind": "Disclosure",
+          "key": "about/row/old-dates/gap",
+          "text": "1 · Gap · unclear",
+          "open": true,
+          "children": [
+            {
+              "kind": "Group",
+              "key": "about/row/old-dates/gap/text",
+              "place": {
+                "kind": "wrap"
+              },
+              "children": [
+                {
+                  "kind": "Text",
+                  "key": "about/row/old-dates/gap/text/1",
+                  "text": "The old dates name no zone."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "Disclosure",
+          "key": "about/row/old-dates/considered",
+          "text": "2 · Considered",
+          "open": true,
+          "children": [
+            {
+              "kind": "Text",
+              "key": "about/row/old-dates/considered/none",
+              "text": "No options recorded yet."
+            }
+          ]
+        },
+        {
+          "kind": "Disclosure",
+          "key": "about/row/old-dates/verdict",
+          "text": "3 · Verdict · build",
+          "open": true,
+          "children": [
+            {
+              "kind": "Group",
+              "key": "about/row/old-dates/verdict/text",
+              "place": {
+                "kind": "wrap"
+              },
+              "children": [
+                {
+                  "kind": "Text",
+                  "key": "about/row/old-dates/verdict/text/1",
+                  "text": "Read them in the zone of the file."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "Disclosure",
+          "key": "about/row/old-dates/built",
+          "text": "4 · As built",
+          "open": true,
+          "children": [
+            {
+              "kind": "Group",
+              "key": "about/row/old-dates/built/state",
+              "place": {
+                "kind": "wrap"
+              },
+              "children": [
+                {
+                  "kind": "Pill",
+                  "key": "about/row/old-dates/built/state/pill",
+                  "tone": "critical",
+                  "text": "dropped",
+                  "glyph": "✕"
+                }
+              ]
+            },
+            {
+              "kind": "Text",
+              "key": "about/row/old-dates/built/meaning",
+              "text": "not built, with the reason",
+              "role": "caption"
+            },
+            {
+              "kind": "Group",
+              "key": "about/row/old-dates/built/text",
+              "place": {
+                "kind": "wrap"
+              },
+              "children": [
+                {
+                  "kind": "Text",
+                  "key": "about/row/old-dates/built/text/1",
+                  "text": "Not built, with the reader."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "subject": "option:old-records/reader",
+      "text": "A reader of its own",
+      "children": [
+        {
+          "kind": "Group",
+          "key": "about/option/old-records/reader/line",
+          "place": {
+            "kind": "wrap"
+          },
+          "children": [
+            {
+              "kind": "Pill",
+              "key": "about/option/old-records/reader/line/verdict",
+              "tone": "good",
+              "text": "accepted",
+              "glyph": "✓"
+            },
+            {
+              "kind": "Text",
+              "key": "about/option/old-records/reader/line/row",
+              "subject": "row:old-records",
+              "action": {
+                "kind": "select",
+                "keys": [
+                  "row:old-records"
+                ]
+              },
+              "text": "Records of the old form"
+            }
+          ]
+        },
+        {
+          "kind": "Group",
+          "key": "about/option/old-records/reader/why",
+          "children": [
+            {
+              "kind": "Label",
+              "key": "about/option/old-records/reader/why/label",
+              "text": "Why it was taken"
+            },
+            {
+              "kind": "Group",
+              "key": "about/option/old-records/reader/why/text",
+              "place": {
+                "kind": "wrap"
+              },
+              "children": [
+                {
+                  "kind": "Text",
+                  "key": "about/option/old-records/reader/why/text/1",
+                  "text": "The two forms share nothing."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "legends": [
+    {
+      "kind": "Legend",
+      "key": "legend/systems",
+      "text": "Systems",
+      "children": [
+        {
+          "kind": "Group",
+          "key": "legend/systems/neutral",
+          "place": {
+            "kind": "wrap"
+          },
+          "children": [
+            {
+              "kind": "Box",
+              "key": "legend/systems/neutral/sample"
+            },
+            {
+              "kind": "Text",
+              "key": "legend/systems/neutral/words",
+              "text": "no system colour",
+              "role": "label"
+            }
+          ]
+        },
+        {
+          "kind": "Group",
+          "key": "legend/systems/archived",
+          "place": {
+            "kind": "wrap"
+          },
+          "children": [
+            {
+              "kind": "Box",
+              "key": "legend/systems/archived/sample"
+            },
+            {
+              "kind": "Text",
+              "key": "legend/systems/archived/words",
+              "text": "⊟ archived, its system is archived: no longer developed, no colour of its own",
+              "role": "label"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "footer": [
+    {
+      "kind": "Group",
+      "key": "footer/line",
+      "place": {
+        "kind": "wrap"
+      },
+      "children": [
+        {
+          "kind": "Text",
+          "key": "footer/line/words",
+          "text": "Corresponds to"
+        },
+        {
+          "kind": "CodeLabel",
+          "key": "footer/line/file",
+          "action": {
+            "kind": "openFile",
+            "path": "docs/plans/10-vault/16-old-format/plan.json"
+          },
+          "text": "docs/plans/10-vault/16-old-format/plan.json"
+        }
+      ]
+    },
+    {
+      "kind": "Text",
+      "key": "footer/authority",
+      "text": "Code and the Markdown beside this board are authoritative on any conflict."
+    },
+    {
+      "kind": "Text",
+      "key": "footer/columns",
+      "text": "Columns 1 to 3 are written once; column 4 records every difference.",
+      "role": "caption"
+    }
+  ]
+}

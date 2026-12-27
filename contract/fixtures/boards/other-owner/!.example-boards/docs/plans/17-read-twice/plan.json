@@ -1,0 +1,420 @@
+{
+  "$comment": "A made-up board of a fix whose plan is being checked for the second time.",
+  "schema": "plan-board/1",
+  "repo": "other-owner/.example-boards",
+  "issue": 17,
+  "slug": "17-read-twice",
+  "folder": "docs/plans/17-read-twice",
+  "kind": "issue",
+  "status": "planned",
+  "branch": "fix/issue-17-read-twice",
+  "title": "Fix: a record read twice",
+  "issueTitle": "A record is read twice when its file grows",
+  "function": "Reads every record of a file once, however often the file grows.",
+  "sized": "2027-03-11T06:30:00Z",
+  "fixOf": {
+    "issue": 11,
+    "title": "Vault: the record's form",
+    "board": "../10-vault/11-record-form/dashboard.html"
+  },
+  "baseline": {
+    "ref": "main",
+    "sha": "8a9b0c1",
+    "date": "2027-03-11"
+  },
+  "asBuilt": null,
+  "systems": [],
+  "milestones": [
+    {
+      "column": "gap",
+      "label": "The cause found",
+      "date": "2027-03-11T09:00:00Z",
+      "ref": "research/read-path.md"
+    },
+    {
+      "column": "considered",
+      "label": "Research complete",
+      "date": "2027-03-11T13:00:00Z"
+    }
+  ],
+  "trail": [
+    {
+      "date": "2027-03-01",
+      "label": "Issue filed",
+      "ref": "#17"
+    }
+  ],
+  "documents": [
+    {
+      "label": "The plan",
+      "path": "plan.md"
+    },
+    {
+      "label": "What was found",
+      "path": "research/README.md"
+    }
+  ],
+  "rows": [
+    {
+      "id": "read-once",
+      "group": "Code",
+      "name": "Where reading goes on",
+      "where": "`Reader.next()`",
+      "gap": {
+        "kind": "wrong",
+        "summary": "Reading starts again at the last record, not after it.",
+        "evidence": [
+          "The last record of `a.log` is read again when the file grows."
+        ]
+      },
+      "options": [
+        {
+          "id": "after-the-record",
+          "name": "Go on after the last record",
+          "verdict": "accepted",
+          "why": "Its length is known."
+        },
+        {
+          "id": "skip-alike",
+          "name": "Leave out a record read before",
+          "verdict": "declined",
+          "why": "Two records may be alike."
+        }
+      ],
+      "verdict": {
+        "kind": "build",
+        "statements": [
+          {
+            "text": "Go on after the last record read.",
+            "ref": "plan.md#where-reading-goes-on"
+          }
+        ]
+      },
+      "asBuilt": {
+        "state": "pending"
+      }
+    },
+    {
+      "id": "read-mark",
+      "group": "Code",
+      "name": "The mark of what was read",
+      "where": "`Reader.mark`",
+      "gap": {
+        "kind": "unclear",
+        "summary": "The mark says where a record begins."
+      },
+      "options": [
+        {
+          "id": "end-of-record",
+          "name": "Mark where a record ends",
+          "verdict": "accepted",
+          "why": "Nothing is worked out twice."
+        }
+      ],
+      "verdict": {
+        "kind": "build",
+        "statements": [
+          {
+            "text": "Mark where the last record ends.",
+            "ref": "plan.md#the-mark"
+          }
+        ]
+      },
+      "asBuilt": {
+        "state": "pending"
+      }
+    },
+    {
+      "id": "keep-mark",
+      "group": "Code",
+      "name": "The mark after a stop",
+      "where": "`Reader.close()`",
+      "gap": {
+        "kind": "missing",
+        "summary": "The mark is lost when the reader stops."
+      },
+      "options": [
+        {
+          "id": "beside-the-file",
+          "name": "Write the mark beside the file",
+          "verdict": "accepted",
+          "why": "The next reader finds it."
+        }
+      ],
+      "verdict": {
+        "kind": "build",
+        "statements": [
+          {
+            "text": "Write the mark when the reader stops.",
+            "ref": "plan.md#the-mark"
+          }
+        ]
+      },
+      "asBuilt": {
+        "state": "pending"
+      }
+    },
+    {
+      "id": "reader-tests",
+      "group": "Tests",
+      "name": "Tests of a file that grows",
+      "gap": {
+        "kind": "untested",
+        "summary": "No test lets a file grow."
+      },
+      "options": [],
+      "asBuilt": {
+        "state": "pending"
+      }
+    },
+    {
+      "id": "count-tests",
+      "group": "Tests",
+      "name": "Tests of the count",
+      "gap": {
+        "kind": "untested",
+        "summary": "Nothing counts the records read."
+      },
+      "options": [],
+      "asBuilt": {
+        "state": "pending"
+      }
+    },
+    {
+      "id": "guide",
+      "group": "Documents",
+      "name": "The guide to reading",
+      "gap": {
+        "kind": "stale",
+        "summary": "It says that a file never grows."
+      },
+      "options": [],
+      "asBuilt": {
+        "state": "pending"
+      }
+    },
+    {
+      "id": "version",
+      "group": "Release",
+      "name": "The next version",
+      "gap": {
+        "kind": "due",
+        "summary": "The fix has to reach its readers."
+      },
+      "options": [],
+      "asBuilt": {
+        "state": "pending"
+      }
+    },
+    {
+      "id": "old-reader",
+      "group": "Left for later",
+      "name": "The older reader",
+      "gap": {
+        "kind": "duplicated",
+        "summary": "It reads a record twice too."
+      },
+      "options": [],
+      "asBuilt": {
+        "state": "pending"
+      }
+    }
+  ],
+  "wip": {
+    "step": "plan",
+    "since": "2027-03-11T13:00:00Z",
+    "updated": "2027-03-12T08:12:00Z",
+    "detail": "The mark is written when the reader stops; three Rows have their verdicts.",
+    "steps": [
+      "sizing",
+      "interview",
+      "research",
+      "plan",
+      "branch",
+      "implementation",
+      "qa",
+      "remediation",
+      "document",
+      "landing",
+      "merge",
+      "landed"
+    ],
+    "current": [
+      "considered",
+      "verdict"
+    ],
+    "qa": [],
+    "qaMax": 3,
+    "research": {
+      "phase": "complete",
+      "drafted": 3,
+      "since": {
+        "planning": "2027-03-11T07:10:00Z",
+        "research": "2027-03-11T08:00:00Z",
+        "verification": "2027-03-11T11:30:00Z",
+        "complete": "2027-03-11T13:00:00Z"
+      }
+    },
+    "questions": [
+      {
+        "question": "read-path",
+        "rows": [
+          "read-once",
+          "read-mark"
+        ],
+        "findings": "research/read-path.md",
+        "state": "complete",
+        "started": "2027-03-11T08:00:00Z",
+        "returned": "2027-03-11T09:00:00Z"
+      },
+      {
+        "question": "kept-mark",
+        "rows": [
+          "keep-mark"
+        ],
+        "findings": "research/kept-mark.md",
+        "state": "complete",
+        "started": "2027-03-11T08:00:00Z",
+        "returned": "2027-03-11T10:20:00Z"
+      },
+      {
+        "question": "other-readers",
+        "rows": [],
+        "findings": "research/other-readers.md",
+        "state": "complete",
+        "started": "2027-03-11T08:00:00Z",
+        "returned": "2027-03-11T11:30:00Z"
+      }
+    ],
+    "plan": {
+      "state": "writing",
+      "stages": [
+        {
+          "id": "write",
+          "state": "done",
+          "started": "2027-03-11T16:00:00Z",
+          "finished": "2027-03-11T17:10:00Z",
+          "report": "The mark is written when the reader stops.",
+          "reopened": "The plan lost the mark when the reader stops.",
+          "rounds": [
+            {
+              "started": "2027-03-11T13:00:00Z",
+              "finished": "2027-03-11T15:20:00Z",
+              "report": "Reading goes on after the last record."
+            }
+          ]
+        },
+        {
+          "id": "check",
+          "state": "current",
+          "started": "2027-03-11T17:10:00Z",
+          "rounds": [
+            {
+              "started": "2027-03-11T15:20:00Z",
+              "finished": "2027-03-11T16:00:00Z",
+              "report": "A reader that stops loses its mark.",
+              "result": "sent back"
+            }
+          ]
+        },
+        {
+          "id": "consequences",
+          "state": "todo"
+        },
+        {
+          "id": "report",
+          "state": "todo"
+        }
+      ]
+    },
+    "event": {
+      "name": "plan-stage",
+      "at": "2027-03-11T17:10:00Z",
+      "note": "check/accept, round 2"
+    },
+    "history": {
+      "sizing": [
+        {
+          "since": "2027-03-11T06:10:00Z",
+          "ended": "2027-03-11T06:30:00Z",
+          "endedBy": "sized",
+          "to": "interview",
+          "detail": "A fix to what #11 built."
+        }
+      ],
+      "interview": [
+        {
+          "since": "2027-03-11T06:30:00Z",
+          "ended": "2027-03-11T07:10:00Z",
+          "endedBy": "research-planning",
+          "to": "research",
+          "interview": [
+            {
+              "text": "May a file grow while it is read?",
+              "options": [
+                "Yes.",
+                "No."
+              ],
+              "answer": "Yes.",
+              "asked": "2027-03-11T06:35:00Z",
+              "answered": "2027-03-11T07:05:00Z"
+            }
+          ]
+        }
+      ],
+      "research": [
+        {
+          "since": "2027-03-11T07:10:00Z",
+          "ended": "2027-03-11T13:00:00Z",
+          "endedBy": "research-complete",
+          "to": "plan",
+          "research": {
+            "phase": "complete",
+            "drafted": 3,
+            "since": {
+              "planning": "2027-03-11T07:10:00Z",
+              "research": "2027-03-11T08:00:00Z",
+              "verification": "2027-03-11T11:30:00Z",
+              "complete": "2027-03-11T13:00:00Z"
+            }
+          },
+          "questions": [
+            {
+              "question": "read-path",
+              "rows": [
+                "read-once",
+                "read-mark"
+              ],
+              "findings": "research/read-path.md",
+              "state": "complete",
+              "started": "2027-03-11T08:00:00Z",
+              "returned": "2027-03-11T09:00:00Z"
+            },
+            {
+              "question": "kept-mark",
+              "rows": [
+                "keep-mark"
+              ],
+              "findings": "research/kept-mark.md",
+              "state": "complete",
+              "started": "2027-03-11T08:00:00Z",
+              "returned": "2027-03-11T10:20:00Z"
+            },
+            {
+              "question": "other-readers",
+              "rows": [],
+              "findings": "research/other-readers.md",
+              "state": "complete",
+              "started": "2027-03-11T08:00:00Z",
+              "returned": "2027-03-11T11:30:00Z"
+            }
+          ]
+        }
+      ]
+    },
+    "blockers": {
+      "waitsOn": [],
+      "blocks": []
+    }
+  }
+}

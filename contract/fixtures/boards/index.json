@@ -16,6 +16,30 @@
             }
           ],
           "html": "file:///home/example/example-repo/docs/plans/index.html"
+        },
+        {
+          "kind": "plan-board",
+          "title": "example-repo · #55 issue board",
+          "documents": [
+            {
+              "key": "example-owner/example-repo/docs/plans/55-client/plan.json",
+              "revision": "c873ab1039574447d8478b8c48b7524a7da3aa028f09a1315713deefc75b741c",
+              "file": "file:///home/example/example-repo/docs/plans/55-client/plan.json"
+            }
+          ],
+          "html": "file:///home/example/example-repo/docs/plans/55-client/dashboard.html"
+        },
+        {
+          "kind": "plan-board",
+          "title": "example-repo · #38 issue board",
+          "documents": [
+            {
+              "key": "example-owner/example-repo/docs/plans/38-empty-greeting/plan.json",
+              "revision": "6c21ca9f9cbfb9cf86e79202f1adcf906c652cb9ff5aef316a3c1b64ae699ec4",
+              "file": "file:///home/example/example-repo/docs/plans/38-empty-greeting/plan.json"
+            }
+          ],
+          "html": "file:///home/example/example-repo/docs/plans/38-empty-greeting/dashboard.html"
         }
       ]
     },
@@ -35,6 +59,18 @@
           ],
           "html": "file:///home/example/example-app/docs/plans/.live/index.html",
           "live": true
+        },
+        {
+          "kind": "plan-board",
+          "title": "example-app · #38 issue board",
+          "documents": [
+            {
+              "key": "example-owner/example-app/docs/plans/36-greeting-checks/38-empty-greeting/plan.json",
+              "revision": "16c503348e66d51b095d6335de5aeb51ffc0e79400d850fc06e4418fbe867475",
+              "file": "file:///home/example/example-app/docs/plans/36-greeting-checks/38-empty-greeting/plan.json"
+            }
+          ],
+          "html": "file:///home/example/example-app/docs/plans/36-greeting-checks/38-empty-greeting/dashboard.html"
         }
       ]
     },
@@ -54,6 +90,115 @@
           ],
           "html": "file:///home/example/.example-boards/docs/plans/.live/index.html",
           "live": true
+        },
+        {
+          "kind": "plan-board",
+          "title": ".example-boards · #11 issue board",
+          "documents": [
+            {
+              "key": "other-owner/!.example-boards/docs/plans/10-vault/11-record-form/plan.json",
+              "revision": "ca5ccc395d209cbc1c5331c9ce833cda180d27201159653c913dd1aad2e9f1a9",
+              "file": "file:///home/example/.example-boards/docs/plans/10-vault/11-record-form/plan.json"
+            }
+          ],
+          "html": "file:///home/example/.example-boards/docs/plans/10-vault/11-record-form/dashboard.html"
+        },
+        {
+          "kind": "plan-board",
+          "title": ".example-boards · #12 issue board",
+          "documents": [
+            {
+              "key": "other-owner/!.example-boards/docs/plans/10-vault/12-index/plan.json",
+              "revision": "3a5b3731ca06847e337a84d26ef7dfb7a4d129e8d7f86bc28e03963f4e5ba493",
+              "file": "file:///home/example/.example-boards/docs/plans/.live/view/10-vault/12-index/plan.json"
+            }
+          ],
+          "html": "file:///home/example/.example-boards/docs/plans/.live/view/10-vault/12-index/dashboard.html",
+          "live": true
+        },
+        {
+          "kind": "plan-board",
+          "title": ".example-boards · #13 issue board",
+          "documents": [
+            {
+              "key": "other-owner/!.example-boards/docs/plans/10-vault/13-writing/plan.json",
+              "revision": "6f9b68672910f14fd407ff7448742c2fe38fbc95879143e59fbd0613b35800d0",
+              "file": "file:///home/example/.example-boards/docs/plans/10-vault/13-writing/plan.json"
+            }
+          ],
+          "html": "file:///home/example/.example-boards/docs/plans/10-vault/13-writing/dashboard.html"
+        },
+        {
+          "kind": "plan-board",
+          "title": ".example-boards · #14 issue board",
+          "documents": [
+            {
+              "key": "other-owner/!.example-boards/docs/plans/10-vault/14-compaction/plan.json",
+              "revision": "a0372ca758e7fcee6bd59dd62ee9507eb606671bd9b93de9e4bf944597d4a7a3",
+              "file": "file:///home/example/.example-boards/docs/plans/10-vault/14-compaction/plan.json"
+            }
+          ],
+          "html": "file:///home/example/.example-boards/docs/plans/10-vault/14-compaction/dashboard.html"
+        },
+        {
+          "kind": "plan-board",
+          "title": ".example-boards · #15 issue board",
+          "documents": [
+            {
+              "key": "other-owner/!.example-boards/docs/plans/10-vault/15-export/plan.json",
+              "revision": "d2dc16564e2cf5c6e4bd2f2b0911aa866b71d93538544ddf96c7e8238b44dcca",
+              "file": "file:///home/example/.example-boards/docs/plans/10-vault/15-export/plan.json"
+            }
+          ],
+          "html": "file:///home/example/.example-boards/docs/plans/10-vault/15-export/dashboard.html"
+        },
+        {
+          "kind": "plan-board",
+          "title": ".example-boards · #16 issue board",
+          "documents": [
+            {
+              "key": "other-owner/!.example-boards/docs/plans/10-vault/16-old-format/plan.json",
+              "revision": "fa3f9eb3ab16ad6123e6ee9ba5c19e6649c85cc2f94f9a6f0e8acda9e54344d6",
+              "file": "file:///home/example/.example-boards/docs/plans/10-vault/16-old-format/plan.json"
+            }
+          ],
+          "html": "file:///home/example/.example-boards/docs/plans/10-vault/16-old-format/dashboard.html"
+        },
+        {
+          "kind": "plan-board",
+          "title": ".example-boards · #17 issue board",
+          "documents": [
+            {
+              "key": "other-owner/!.example-boards/docs/plans/17-read-twice/plan.json",
+              "revision": "4c73bea427e23a47a0d9d15e74d93b1c1c5054cfceabf687f34d5a906e497a19",
+              "file": "file:///home/example/.example-boards/docs/plans/17-read-twice/plan.json"
+            }
+          ],
+          "html": "file:///home/example/.example-boards/docs/plans/17-read-twice/dashboard.html"
+        },
+        {
+          "kind": "plan-board",
+          "title": ".example-boards · #18 issue board",
+          "documents": [
+            {
+              "key": "other-owner/!.example-boards/docs/plans/18-reader-cache/plan.json",
+              "revision": "53b30eb4293f0c43724448c4cf21e5b2443b2b77e7dc5699578ead602aff97c9",
+              "file": "file:///home/example/.example-boards/docs/plans/18-reader-cache/plan.json"
+            }
+          ],
+          "html": "file:///home/example/.example-boards/docs/plans/18-reader-cache/dashboard.html"
+        },
+        {
+          "kind": "plan-board",
+          "title": ".example-boards · #20 issue board",
+          "documents": [
+            {
+              "key": "other-owner/!.example-boards/docs/plans/20-two-places/plan.json",
+              "revision": "fce1db4d90e0ac91a83dcc4c791753536518912d4bd01ef7cc075a883b9fcc79",
+              "file": "file:///home/example/.example-boards/docs/plans/20-two-places/plan.json"
+            }
+          ],
+          "html": "file:///home/example/.example-boards/docs/plans/20-two-places/dashboard.html"
         }
       ]
     },
@@ -91,6 +236,67 @@
           ],
           "html": "file:///home/example/example-org/docs/plans/.live/org-work-board/index.html",
           "live": true
+        }
+      ]
+    },
+    {
+      "owner": "example-owner",
+      "name": "example-lib",
+      "boards": [
+        {
+          "kind": "plan-board",
+          "title": "example-lib · #70 issue board",
+          "documents": [
+            {
+              "key": "example-owner/example-lib/docs/plans/70-live-checks/plan.json",
+              "revision": "94b01ee596d303e02701b9df14ade3ed98a3152307a19233ed6a952f6585904d",
+              "file": "file:///home/example/example-lib/docs/plans/.live/view/70-live-checks/plan.json"
+            }
+          ],
+          "html": "file:///home/example/example-lib/docs/plans/.live/view/70-live-checks/dashboard.html",
+          "live": true
+        }
+      ]
+    },
+    {
+      "owner": "other-owner",
+      "name": "example-plans",
+      "boards": [
+        {
+          "kind": "plan-board",
+          "title": "example-plans · #60 issue board",
+          "documents": [
+            {
+              "key": "other-owner/example-plans/docs/plans/60-one-reader/plan.json",
+              "revision": "409618e63170844273ffab9b75236d7070bb7cdcf4c899e4f0fd6990578995e6",
+              "file": "file:///home/example/example-plans/docs/plans/60-one-reader/plan.json"
+            }
+          ],
+          "html": "file:///home/example/example-plans/docs/plans/60-one-reader/dashboard.html"
+        },
+        {
+          "kind": "plan-board",
+          "title": "example-plans · #61 issue board",
+          "documents": [
+            {
+              "key": "other-owner/example-plans/docs/plans/61-list-order/plan.json",
+              "revision": "ab6f175865047a10146f8d1094e056263aca0a9c00799ab2f7cbf380c21d7328",
+              "file": "file:///home/example/example-plans/docs/plans/61-list-order/plan.json"
+            }
+          ],
+          "html": "file:///home/example/example-plans/docs/plans/61-list-order/dashboard.html"
+        },
+        {
+          "kind": "plan-board",
+          "title": "example-plans · #70 issue board",
+          "documents": [
+            {
+              "key": "other-owner/example-plans/docs/plans/70-every-step/plan.json",
+              "revision": "47c6e14ba90077dcc586290c1f22184efa90d5719845dcd3432d468b92d01d18",
+              "file": "file:///home/example/example-plans/docs/plans/70-every-step/plan.json"
+            }
+          ],
+          "html": "file:///home/example/example-plans/docs/plans/70-every-step/dashboard.html"
         }
       ]
     }

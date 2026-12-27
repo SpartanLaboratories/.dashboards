@@ -1,0 +1,251 @@
+{
+  "$comment": "A made-up board whose run waits on a question in the middle of a fix.",
+  "schema": "plan-board/1",
+  "repo": "other-owner/.example-boards",
+  "issue": 13,
+  "slug": "13-writing",
+  "folder": "docs/plans/10-vault/13-writing",
+  "kind": "issue",
+  "status": "building",
+  "branch": "feat/issue-13-writing",
+  "title": "Vault: writing",
+  "issueTitle": "Write records in the order they come",
+  "function": "Writes records to a vault's file, each once and in their order.",
+  "sized": "2027-02-25T13:00:00Z",
+  "parent": {
+    "issue": 10,
+    "board": "../dashboard.html"
+  },
+  "baseline": {
+    "ref": "feat/issue-10-vault",
+    "sha": "3c4d5e6",
+    "date": "2027-02-25"
+  },
+  "systems": [
+    {
+      "slug": "vault",
+      "name": "Vault",
+      "top": "Vault",
+      "slot": 1,
+      "status": "built"
+    }
+  ],
+  "links": {
+    "boards": {
+      "vault": "../../../dashboards/vault/dashboard.html"
+    },
+    "pages": {}
+  },
+  "issueBoards": {
+    "12": "../12-index/dashboard.html"
+  },
+  "rows": [
+    {
+      "id": "append",
+      "group": "Code",
+      "name": "Adding a record",
+      "system": "vault",
+      "where": "`vault/write`",
+      "gap": {
+        "kind": "missing",
+        "summary": "Nothing writes a record yet."
+      },
+      "options": [],
+      "verdict": {
+        "kind": "build",
+        "summary": "Add each record at the end of the file."
+      },
+      "asBuilt": {
+        "state": "in-progress",
+        "summary": "Records are added at the end."
+      }
+    },
+    {
+      "id": "order",
+      "group": "Code",
+      "name": "The order of records",
+      "system": "vault",
+      "where": "`vault/write`",
+      "gap": {
+        "kind": "missing",
+        "summary": "Two records of one second have no order."
+      },
+      "options": [],
+      "verdict": {
+        "kind": "build",
+        "summary": "Keep the order the records came in."
+      },
+      "asBuilt": {
+        "state": "in-progress"
+      }
+    },
+    {
+      "id": "write-tests",
+      "group": "Tests",
+      "name": "Tests of writing",
+      "system": "vault",
+      "gap": {
+        "kind": "untested",
+        "summary": "Nothing holds the order."
+      },
+      "options": [],
+      "verdict": {
+        "kind": "build",
+        "summary": "Write two records and read them back."
+      },
+      "asBuilt": {
+        "state": "in-progress"
+      }
+    },
+    {
+      "id": "write-guide",
+      "group": "Documents",
+      "name": "The guide to writing",
+      "system": "vault",
+      "gap": {
+        "kind": "missing",
+        "summary": "The order is written down nowhere."
+      },
+      "options": [],
+      "verdict": {
+        "kind": "build",
+        "summary": "Say which order records keep."
+      },
+      "asBuilt": {
+        "state": "in-progress"
+      }
+    }
+  ],
+  "wip": {
+    "step": "halted",
+    "resume": "remediation",
+    "since": "2027-02-26T11:20:00Z",
+    "updated": "2027-03-11T09:00:00Z",
+    "detail": "Two records written in one second have no order yet.",
+    "waitingOn": "Which of two record orders to keep.",
+    "steps": [
+      "sizing",
+      "plan",
+      "branch",
+      "implementation",
+      "qa",
+      "remediation",
+      "document",
+      "landing",
+      "merge",
+      "landed"
+    ],
+    "current": [
+      "append.built",
+      "order.built",
+      "write-tests.built",
+      "write-guide.built"
+    ],
+    "asked": [
+      {
+        "step": "remediation",
+        "text": "May the fix change the first line of the file?",
+        "options": [],
+        "answer": "Yes: nothing reads it yet.",
+        "asked": "2027-02-26T11:20:00Z",
+        "answered": "2027-03-11T09:00:00Z"
+      },
+      {
+        "step": "remediation",
+        "text": "Which order do two records of one second keep?",
+        "options": [
+          "The order they were written in.",
+          "The order of their keys."
+        ],
+        "answer": null,
+        "asked": "2027-02-26T11:20:00Z",
+        "answered": null
+      }
+    ],
+    "qa": [
+      {
+        "pass": 1,
+        "verdict": "changes-requested",
+        "date": "2027-02-26",
+        "route": "on-the-spot",
+        "findings": {
+          "documentation": 0,
+          "test": 1,
+          "code": 1
+        },
+        "severity": {
+          "minor": 2,
+          "other": 0
+        },
+        "note": "No test holds the order of two records of one second."
+      }
+    ],
+    "qaMax": 3,
+    "remediation": {
+      "pass": 1,
+      "route": "on-the-spot",
+      "steps": [
+        {
+          "id": "fixes",
+          "name": "Minor fixes for Quality Review 1, made on the spot",
+          "state": "current",
+          "started": "2027-02-26T11:05:00Z"
+        },
+        {
+          "id": "documents",
+          "name": "The Document step",
+          "state": "todo"
+        }
+      ]
+    },
+    "event": {
+      "name": "halted",
+      "at": "2027-02-26T11:20:00Z"
+    },
+    "waits": [
+      {
+        "step": "remediation",
+        "since": "2027-02-26T11:20:00Z",
+        "ended": null,
+        "by": "halted"
+      }
+    ],
+    "history": {
+      "implementation": [
+        {
+          "since": "2027-02-26T10:00:00Z",
+          "ended": "2027-02-26T10:30:00Z",
+          "endedBy": "qa-pass",
+          "to": "qa",
+          "detail": "Every record is written once.",
+          "stages": [
+            {
+              "id": "S1",
+              "name": "Writing",
+              "state": "done",
+              "rows": [
+                "append",
+                "order",
+                "write-tests",
+                "write-guide"
+              ],
+              "started": "2027-02-26T10:00:00Z",
+              "finished": "2027-02-26T10:30:00Z",
+              "report": "Records are written and read back."
+            }
+          ]
+        }
+      ]
+    },
+    "blockers": {
+      "waitsOn": [
+        {
+          "issue": 12,
+          "state": "OPEN",
+          "build": "blocking"
+        }
+      ],
+      "blocks": []
+    }
+  }
+}

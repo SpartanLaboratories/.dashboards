@@ -2,7 +2,8 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { headerOf } from "../../../../src/boards/work-board/header.js";
-import { boardOf, keys, lines, wordsOf } from "../runs/models.js";
+import { boardOf } from "../runs/models.js";
+import { keys, lines, wordsOf } from "../trees.js";
 
 /** @param {object} [fields] */
 function headerFor(fields) {

@@ -6,12 +6,12 @@ import { ruleProblem } from "../../elements/problem.js";
 import { failure, success } from "../../kinds/outcome.js";
 import { boardAction, repoName } from "../links.js";
 import { footerLines, kept } from "../parts.js";
-import { readFirst } from "../reading.js";
+import { MAX_LEVELS, readFirst } from "../reading.js";
+import { systemsLegend } from "../systems.js";
 import { flowModel } from "../runs/flow.js";
-import { MAX_LEVELS, forestOf } from "../runs/forest.js";
+import { forestOf } from "../runs/forest.js";
 import { inspectorOf } from "../runs/inspector.js";
 import { readWorkBoard } from "../runs/read.js";
-import { systemsLegend } from "../runs/systems.js";
 import { blockingTab, waitsGraph } from "../runs/waits.js";
 import { contextPanel } from "./context.js";
 import { headerOf } from "./header.js";
@@ -71,6 +71,7 @@ function makeTree(documents) {
   const path = model.live === undefined ? "docs/plans/board.json" : "docs/plans/.live/board.json";
   // The systems the Rows and the Context are drawn in the colours of.
   const slugs = [...model.rows.filter((row) => !row.systemArchived), ...model.unscheduled].map(({ system }) => system);
+  const archived = model.rows.some(({ systemArchived }) => systemArchived);
   return success(
     boardElements({
       kind: "work-board",
@@ -82,7 +83,7 @@ function makeTree(documents) {
         blockingTab([model], graph, place, WAITS_WORDS),
       ]),
       inspector: inspectorOf([{ model, forest, place, flow, setting: FLOW }], graph, place),
-      legends: kept([systemsLegend("legend/systems", model, slugs)]),
+      legends: kept([systemsLegend("legend/systems", model, slugs, archived)]),
       footer: [contextPanel(model, place), ...footerLines(path)],
     }),
   );

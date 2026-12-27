@@ -1,18 +1,20 @@
-// What the boards of runs read of one run and draw in several places: its visits as the parts of a bar, its active time
-// and the time of each kind of work, its Rows as built, and its Quality Reviews as slots with their findings. Every
+// What the boards of runs read of one run and draw in several places: its visits in their order, its active time and
+// the time of each kind of work, its Rows as built, and its Quality Reviews as slots with their findings. Every
 // function here is pure.
 import { ShareBar, SlotBar, Text } from "../../elements/elements.js";
-import { DAY_SECONDS, formatStamp } from "../calendar.js";
-import { WORK_KINDS, findingsOf, passName, workKind, workTone } from "../names.js";
-import { captionOf, kept, legendEntry, sampleBox } from "../parts.js";
+import { DAY_SECONDS } from "../calendar.js";
+import { asBuiltParts } from "../looks.js";
+import { WORK_KINDS, findingsOf, passName, workKind } from "../names.js";
+import { captionOf, kept } from "../parts.js";
+import { VERDICTS, reviewWords } from "../reviews.js";
 import { joined, spanWords } from "../words.js";
-import { VERDICTS, asBuiltParts, reviewWords, verdictOf } from "./states.js";
+import { verdictOf } from "./states.js";
 
-/** @import { BoardElement, GroupElement, Part, Slot, Tone } from "../../elements/types.js" */
+/** @import { BoardElement, Part, Slot } from "../../elements/types.js" */
 /** @import { WorkKind } from "../names.js" */
 /** @import { Moment, Review, Row, Run, Visit } from "./types.js" */
 
-//region Visits
+//region Time
 /**
  * A run's visits in the order of their starts, then of their ends.
  * @param {Run | undefined} run
@@ -20,42 +22,6 @@ import { VERDICTS, asBuiltParts, reviewWords, verdictOf } from "./states.js";
  */
 export function visitsOf(run) {
   return (run?.visits ?? []).toSorted((a, b) => a.from - b.from || a.to - b.to);
-}
-
-/**
- * A visit's identity, which its elements' keys hold.
- * @param {Visit} args  the visit, which gives step and from
- * @returns {string}  <step>/<from>
- */
-export function visitIdentity({ step, from }) {
-  return `${step}/${formatStamp(from)}`;
-}
-
-/**
- * What a visit is called.
- * @param {Visit} args  the visit, which gives label and step
- * @returns {string}  its label, else its step's id
- */
-export function visitWords({ label, step }) {
-  return label ?? step;
-}
-
-/**
- * A run's visits as the parts of a Timeline or a Bar, in their order, each as long as its seconds.
- * @param {readonly Visit[]} visits
- * @param {string} key  the key each visit's identity follows
- * @returns {readonly Part[]}
- */
-export function visitParts(visits, key) {
-  return visits.map((visit) => {
-    const { family, shade, from, to } = visit;
-    return {
-      key: `${key}/${visitIdentity(visit)}`,
-      value: to - from,
-      text: `${visitWords(visit)} (${workKind(family)}): ${spanWords(to - from)}`,
-      tone: workTone(family, shade),
-    };
-  });
 }
 
 /**
@@ -79,25 +45,6 @@ export function timeByKind(run) {
     const own = visits.filter(({ family }) => workKind(family) === kind);
     const seconds = own.reduce((sum, { from, to }) => sum + to - from, 0);
     return own.length === 0 ? [] : [/** @type {const} */ ([kind, seconds])];
-  });
-}
-
-/**
- * The entries of a Legend for the kinds of work some visits have, each with a sample of every tone they have of it.
- * @param {string} key  the Legend's
- * @param {readonly Visit[]} visits
- * @param {(kind: WorkKind) => string} name  what the Legend calls a kind
- * @returns {readonly GroupElement[]}
- */
-export function kindEntries(key, visits, name) {
-  const tones = new Set(visits.map(({ family, shade }) => workTone(family, shade)));
-  return WORK_KINDS.flatMap((kind) => {
-    const entry = `${key}/kind-${kind}`;
-    const samples = ["a", "b"].flatMap((end) => {
-      const tone = /** @type {Tone} */ (`work-${kind}-${end}`);
-      return tones.has(tone) ? [sampleBox(`${entry}/${end}`, tone)] : [];
-    });
-    return samples.length === 0 ? [] : [legendEntry(entry, samples, name(kind))];
   });
 }
 

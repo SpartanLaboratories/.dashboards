@@ -3,7 +3,8 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { placeOf, workBoard } from "../../../../src/boards/work-board/kind.js";
 import { validate } from "../../../../src/elements/validate.js";
-import { at, keys, lines, modelOf, wordsOf } from "../runs/models.js";
+import { modelOf } from "../runs/models.js";
+import { at, keys, lines, wordsOf } from "../trees.js";
 
 /** @param {object} [fields] */
 const dataOf = (fields) => ({ schema: "work-board/1", repo: "o/r", rows: [{ issue: 1 }], ...fields });

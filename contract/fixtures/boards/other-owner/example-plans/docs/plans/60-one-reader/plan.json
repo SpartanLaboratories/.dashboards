@@ -1,0 +1,735 @@
+{
+  "$comment": "A made-up roadmap whose plan has landed: its units stand in other repositories, and the last is being filed.",
+  "schema": "plan-board/1",
+  "repo": "other-owner/example-plans",
+  "issue": 60,
+  "slug": "60-one-reader",
+  "folder": "docs/plans/60-one-reader",
+  "kind": "tracking",
+  "spans": "repositories",
+  "status": "building",
+  "branch": "feat/issue-60-one-reader",
+  "title": "One reader for every page",
+  "issueTitle": "Every page reads its parts in a way of its own",
+  "function": "Gives the pages one reader, and the parts one form.",
+  "baseline": {
+    "ref": "main",
+    "sha": "2a2b2c2",
+    "date": "2027-03-08"
+  },
+  "asBuilt": null,
+  "systems": [
+    {
+      "slug": "parts",
+      "name": "Parts",
+      "top": "Parts",
+      "slot": 9,
+      "status": "built"
+    },
+    {
+      "slug": "books",
+      "name": "Books",
+      "top": "Books",
+      "slot": 8,
+      "status": "built"
+    },
+    {
+      "slug": "reader",
+      "name": "Reader",
+      "top": "Reader",
+      "slot": 10,
+      "status": "planned"
+    },
+    {
+      "slug": "tools",
+      "name": "Tools",
+      "top": "Tools",
+      "slot": 11,
+      "status": "built"
+    }
+  ],
+  "milestones": [
+    {
+      "column": "considered",
+      "label": "The ways weighed",
+      "date": "2027-03-11",
+      "ref": "architecture.md"
+    },
+    {
+      "column": "verdict",
+      "label": "The plan merged",
+      "date": "2027-03-12",
+      "ref": "PR #63"
+    }
+  ],
+  "trail": [
+    {
+      "date": "2027-03-08T09:00:00Z",
+      "label": "Sized: a roadmap"
+    },
+    {
+      "date": "2027-03-11",
+      "label": "Architecture signed off",
+      "ref": "architecture.md"
+    }
+  ],
+  "documents": [
+    {
+      "label": "The architecture",
+      "path": "architecture.md"
+    }
+  ],
+  "rows": [
+    {
+      "id": "parts-form",
+      "group": "example-parts",
+      "name": "The form of a part",
+      "system": "parts",
+      "gap": {
+        "kind": "duplicated",
+        "summary": "A part has two forms."
+      },
+      "options": [
+        {
+          "id": "one-form",
+          "name": "One form for every part",
+          "verdict": "accepted",
+          "why": "One reader can then read it."
+        }
+      ],
+      "verdict": {
+        "kind": "build",
+        "statements": [
+          {
+            "text": "Give every part one form.",
+            "ref": "architecture.md#parts"
+          }
+        ]
+      },
+      "asBuilt": {
+        "state": "landed",
+        "summary": "Every part has one form."
+      },
+      "unit": {
+        "n": 1,
+        "slug": "parts-form",
+        "issue": "other-owner/example-parts#3",
+        "blockedBy": [],
+        "versions": "0.4.0",
+        "prior": "landed",
+        "landing": {
+          "pr": 4,
+          "merge": "5c6d7e8"
+        },
+        "reading": {
+          "status": "landed",
+          "board": "https://github.com/other-owner/example-parts/blob/main/docs/plans/3-parts-form/dashboard.html",
+          "asOf": "2027-03-12T08:20:00Z",
+          "landed": {
+            "pr": 4,
+            "merge": "5c6d7e8",
+            "date": "2027-03-09"
+          }
+        }
+      }
+    },
+    {
+      "id": "parts-list",
+      "group": "example-parts",
+      "name": "The list of parts",
+      "system": "parts",
+      "gap": {
+        "kind": "missing",
+        "summary": "Nothing lists the parts."
+      },
+      "options": [],
+      "verdict": {
+        "kind": "build",
+        "summary": "List every part once."
+      },
+      "asBuilt": {
+        "state": "pending"
+      },
+      "unit": {
+        "n": 2,
+        "slug": "parts-list",
+        "issue": "other-owner/example-parts#5",
+        "blockedBy": [
+          "other-owner/example-parts#3"
+        ],
+        "reading": {
+          "status": "merged",
+          "step": "merge",
+          "board": "https://github.com/other-owner/example-parts/blob/main/docs/plans/5-parts-list/dashboard.html",
+          "asOf": "2027-03-12T08:20:00Z"
+        }
+      }
+    },
+    {
+      "id": "parts-index",
+      "group": "example-parts",
+      "name": "The index of parts",
+      "system": "parts",
+      "gap": {
+        "kind": "missing",
+        "summary": "A part is found by reading them all."
+      },
+      "options": [],
+      "verdict": {
+        "kind": "build",
+        "summary": "Keep where each part stands."
+      },
+      "asBuilt": {
+        "state": "complete"
+      },
+      "unit": {
+        "n": 3,
+        "slug": "parts-index",
+        "issue": "other-owner/example-parts#8",
+        "blockedBy": [
+          "other-owner/example-parts#5"
+        ],
+        "prior": "in-progress",
+        "reading": {
+          "status": "complete",
+          "step": "merge",
+          "board": "https://github.com/other-owner/example-parts/blob/main/docs/plans/8-parts-index/dashboard.html",
+          "asOf": "2027-03-12T08:20:00Z"
+        }
+      }
+    },
+    {
+      "id": "page-reader",
+      "group": "example-books",
+      "name": "A page's reader",
+      "system": "books",
+      "gap": {
+        "kind": "duplicated",
+        "summary": "Three pages have readers of their own."
+      },
+      "options": [],
+      "verdict": {
+        "kind": "build",
+        "summary": "Bring the three into one."
+      },
+      "asBuilt": {
+        "state": "pending"
+      },
+      "unit": {
+        "n": 4,
+        "slug": "page-reader",
+        "issue": "other-owner/example-books#2",
+        "blockedBy": [
+          "other-owner/example-parts#3"
+        ],
+        "reading": {
+          "status": "building",
+          "step": "implementation",
+          "board": "https://github.com/other-owner/example-books/blob/main/docs/plans/2-page-reader/dashboard.html",
+          "asOf": "2027-03-12T08:20:00Z",
+          "chain": {
+            "landed": 1,
+            "total": 3,
+            "started": true
+          }
+        }
+      }
+    },
+    {
+      "id": "page-order",
+      "group": "example-books",
+      "name": "The order of a page's parts",
+      "system": "books",
+      "gap": {
+        "kind": "unclear",
+        "summary": "Parts stand as they were read."
+      },
+      "options": [],
+      "verdict": {
+        "kind": "build",
+        "summary": "Order them by their numbers."
+      },
+      "asBuilt": {
+        "state": "pending"
+      },
+      "unit": {
+        "n": 5,
+        "slug": "page-order",
+        "issue": "other-owner/example-books#4",
+        "blockedBy": [],
+        "reading": {
+          "status": "planning",
+          "step": "plan",
+          "board": "https://github.com/other-owner/example-books/blob/main/docs/plans/4-page-order/dashboard.html",
+          "asOf": "2027-03-12T08:20:00Z"
+        }
+      }
+    },
+    {
+      "id": "page-cache",
+      "group": "example-books",
+      "name": "A page kept once read",
+      "system": "books",
+      "gap": {
+        "kind": "missing",
+        "summary": "A page is read anew each time."
+      },
+      "options": [],
+      "verdict": {
+        "kind": "build",
+        "summary": "Keep a page while its parts stay the same."
+      },
+      "asBuilt": {
+        "state": "pending"
+      },
+      "unit": {
+        "n": 6,
+        "slug": "page-cache",
+        "issue": "other-owner/example-books#6",
+        "blockedBy": [
+          "other-owner/example-books#2"
+        ],
+        "reading": {
+          "status": "building",
+          "step": "sub-issues",
+          "board": "https://github.com/other-owner/example-books/blob/main/docs/plans/6-page-cache/dashboard.html",
+          "asOf": "2027-03-12T08:20:00Z",
+          "chain": {
+            "landed": 0,
+            "total": 4,
+            "started": false
+          }
+        }
+      }
+    },
+    {
+      "id": "page-keys",
+      "group": "example-books",
+      "name": "The keys of a page",
+      "system": "books",
+      "gap": {
+        "kind": "unclear",
+        "summary": "Two pages can share a key."
+      },
+      "options": [],
+      "verdict": {
+        "kind": "build",
+        "summary": "Give each page a key of its own."
+      },
+      "asBuilt": {
+        "state": "pending"
+      },
+      "unit": {
+        "n": 7,
+        "slug": "page-keys",
+        "issue": "other-owner/example-books#7",
+        "blockedBy": [],
+        "reading": {
+          "status": "halted",
+          "step": "interview",
+          "board": "https://github.com/other-owner/example-books/blob/main/docs/plans/7-page-keys/dashboard.html",
+          "asOf": "2027-03-12T08:20:00Z"
+        }
+      }
+    },
+    {
+      "id": "page-marks",
+      "group": "example-books",
+      "name": "Marks in a page",
+      "system": "books",
+      "gap": {
+        "kind": "stale",
+        "summary": "Marks stand for parts that are gone."
+      },
+      "options": [],
+      "verdict": {
+        "kind": "build",
+        "summary": "Take a mark out with its part."
+      },
+      "asBuilt": {
+        "state": "pending"
+      },
+      "unit": {
+        "n": 8,
+        "slug": "page-marks",
+        "issue": "other-owner/example-books#9",
+        "blockedBy": [],
+        "reading": {
+          "status": "escalated",
+          "step": "plan",
+          "board": "https://github.com/other-owner/example-books/blob/main/docs/plans/9-Page-Marks/dashboard.html",
+          "asOf": "2027-03-12T08:20:00Z"
+        }
+      }
+    },
+    {
+      "id": "old-parts",
+      "group": "example-parts",
+      "name": "Parts of the first form",
+      "system": "parts",
+      "gap": {
+        "kind": "stale",
+        "summary": "Older parts have the first form."
+      },
+      "options": [],
+      "verdict": {
+        "kind": "build",
+        "summary": "Write them again."
+      },
+      "asBuilt": {
+        "state": "dropped",
+        "summary": "None is left."
+      },
+      "unit": {
+        "n": 9,
+        "slug": "old-parts",
+        "issue": "other-owner/example-parts#10",
+        "blockedBy": [],
+        "reading": {
+          "status": "abandoned",
+          "board": "https://github.com/other-owner/example-parts/blob/main/docs/plans/10-old-parts/dashboard.html",
+          "asOf": "2027-03-12T08:20:00Z"
+        }
+      }
+    },
+    {
+      "id": "parts-twice",
+      "group": "example-parts",
+      "name": "Parts named twice",
+      "system": "parts",
+      "gap": {
+        "kind": "unclear",
+        "summary": "Two parts may share a name."
+      },
+      "options": [],
+      "verdict": {
+        "kind": "build",
+        "summary": "Refuse the second."
+      },
+      "asBuilt": {
+        "state": "dropped",
+        "summary": "The list refuses it already."
+      },
+      "unit": {
+        "n": 10,
+        "slug": "parts-twice",
+        "issue": "other-owner/example-parts#11",
+        "blockedBy": [],
+        "reading": {
+          "status": "not-planned",
+          "asOf": "2027-03-12T08:20:00Z"
+        }
+      }
+    },
+    {
+      "id": "parts-again",
+      "group": "example-parts",
+      "name": "Parts read again",
+      "system": "parts",
+      "gap": {
+        "kind": "wrong",
+        "summary": "A part is read twice."
+      },
+      "options": [],
+      "verdict": {
+        "kind": "build",
+        "summary": "Read it once."
+      },
+      "asBuilt": {
+        "state": "dropped",
+        "summary": "The index covers it."
+      },
+      "unit": {
+        "n": 11,
+        "slug": "parts-again",
+        "issue": "other-owner/example-parts#13",
+        "blockedBy": [],
+        "reading": {
+          "status": "duplicate",
+          "asOf": "2027-03-12T08:20:00Z"
+        }
+      }
+    },
+    {
+      "id": "one-reader",
+      "group": "example-books",
+      "name": "The one reader",
+      "system": "reader",
+      "gap": {
+        "kind": "missing",
+        "summary": "No reader serves every page."
+      },
+      "options": [
+        {
+          "id": "new-reader",
+          "name": "A reader of its own",
+          "verdict": "accepted",
+          "why": "No page owns it."
+        },
+        {
+          "id": "first-page",
+          "name": "The first page's reader",
+          "verdict": "declined",
+          "why": "It knows that page alone."
+        }
+      ],
+      "verdict": {
+        "kind": "build",
+        "statements": [
+          {
+            "text": "Write one reader that every page uses.",
+            "ref": "architecture.md#the-reader"
+          }
+        ]
+      },
+      "asBuilt": {
+        "state": "pending"
+      },
+      "unit": {
+        "n": 12,
+        "slug": "one-reader",
+        "issue": "other-owner/example-books#12",
+        "blockedBy": [
+          "other-owner/example-parts#3",
+          "other-owner/example-parts#10"
+        ],
+        "needs": [
+          {
+            "from": "other-owner/example-parts#8",
+            "artifact": "com.example:parts",
+            "version": "0.5.0"
+          },
+          {
+            "from": "other-owner/example-parts#5",
+            "artifact": "com.example:lists"
+          },
+          {
+            "from": "outside-owner/example-tool#12"
+          },
+          {
+            "from": "other-owner/example-parts#3",
+            "artifact": "com.example:parts",
+            "version": "0.4.0",
+            "out": true
+          }
+        ],
+        "after": [
+          "other-owner/example-books#2",
+          "other-owner/example-books#4"
+        ],
+        "reading": {
+          "status": "planned",
+          "board": "https://github.com/other-owner/example-books/blob/main/docs/plans/12-one-reader/dashboard.html",
+          "asOf": "2027-03-12T08:20:00Z"
+        }
+      }
+    },
+    {
+      "id": "other-tool",
+      "group": "example-tool",
+      "name": "The tool that writes parts",
+      "system": "tools",
+      "gap": {
+        "kind": "stale",
+        "summary": "It writes the first form."
+      },
+      "options": [],
+      "verdict": {
+        "kind": "build",
+        "summary": "Write the one form."
+      },
+      "asBuilt": {
+        "state": "pending"
+      },
+      "unit": {
+        "n": 13,
+        "slug": "other-tool",
+        "issue": "outside-owner/example-tool#12",
+        "blockedBy": [],
+        "reading": {
+          "unread": true
+        }
+      }
+    },
+    {
+      "id": "reader-guide",
+      "group": "example-plans",
+      "name": "The guide to the reader",
+      "system": "reader",
+      "gap": {
+        "kind": "missing",
+        "summary": "Nothing says how a page is read."
+      },
+      "options": [],
+      "verdict": {
+        "kind": "build",
+        "summary": "Write it once the reader stands."
+      },
+      "asBuilt": {
+        "state": "pending"
+      },
+      "unit": {
+        "n": 14,
+        "slug": "reader-guide",
+        "blockedBy": [
+          "other-owner/example-books#12"
+        ]
+      }
+    }
+  ],
+  "wip": {
+    "step": "sub-issues",
+    "since": "2027-03-12T07:50:00Z",
+    "updated": "2027-03-12T08:20:00Z",
+    "detail": "Thirteen units are filed; the guide's is being filed.",
+    "steps": [
+      "sizing",
+      "interview",
+      "research",
+      "architecture",
+      "document",
+      "landing",
+      "merge",
+      "sub-issues",
+      "implementation",
+      "landed"
+    ],
+    "current": [
+      "reader-guide.units"
+    ],
+    "next": "one-reader",
+    "landing": {
+      "pr": 63,
+      "merge": "5a5b5c5",
+      "date": "2027-03-12"
+    },
+    "event": {
+      "name": "landed",
+      "at": "2027-03-12T07:50:00Z",
+      "note": "PR #63 merged"
+    },
+    "history": {
+      "architecture": [
+        {
+          "since": "2027-03-10T09:00:00Z",
+          "ended": "2027-03-11T16:00:00Z",
+          "endedBy": "plan-accepted",
+          "to": "document",
+          "architecture": {
+            "stages": [
+              {
+                "id": "write",
+                "state": "done",
+                "started": "2027-03-10T09:00:00Z",
+                "finished": "2027-03-11T10:00:00Z",
+                "report": "Fourteen units in four repositories."
+              },
+              {
+                "id": "check",
+                "state": "done",
+                "started": "2027-03-11T10:00:00Z",
+                "finished": "2027-03-11T12:00:00Z",
+                "report": "No unit waits for itself.",
+                "result": "accepted"
+              },
+              {
+                "id": "report",
+                "state": "done",
+                "started": "2027-03-11T12:00:00Z",
+                "finished": "2027-03-11T14:00:00Z",
+                "report": "The units stand as they were put."
+              },
+              {
+                "id": "consequences",
+                "state": "done",
+                "started": "2027-03-11T14:00:00Z",
+                "finished": "2027-03-11T16:00:00Z",
+                "report": "Three pages change."
+              }
+            ]
+          }
+        }
+      ],
+      "document": [
+        {
+          "since": "2027-03-11T16:00:00Z",
+          "ended": "2027-03-12T07:10:00Z",
+          "endedBy": "landing",
+          "to": "landing",
+          "document": {
+            "tasks": [
+              {
+                "id": "documents",
+                "name": "The architecture and its consequences",
+                "state": "done",
+                "started": "2027-03-11T16:00:00Z",
+                "finished": "2027-03-11T17:00:00Z",
+                "report": "Both say the same."
+              },
+              {
+                "id": "list-of-units",
+                "state": "done",
+                "started": "2027-03-12T07:00:00Z",
+                "finished": "2027-03-12T07:10:00Z",
+                "report": "Each unit names its repository."
+              }
+            ]
+          }
+        }
+      ],
+      "landing": [
+        {
+          "since": "2027-03-12T07:10:00Z",
+          "ended": "2027-03-12T07:40:00Z",
+          "endedBy": "merge",
+          "to": "merge",
+          "event": {
+            "name": "landing",
+            "at": "2027-03-12T07:20:00Z",
+            "note": "land accepted, PR #63"
+          }
+        }
+      ],
+      "merge": [
+        {
+          "since": "2027-03-12T07:40:00Z",
+          "ended": "2027-03-12T07:50:00Z",
+          "endedBy": "landed",
+          "to": "sub-issues",
+          "event": {
+            "name": "merge",
+            "at": "2027-03-12T07:40:00Z",
+            "note": "merging PR #63"
+          }
+        }
+      ]
+    },
+    "blockers": {
+      "waitsOn": [
+        {
+          "issue": 46,
+          "repo": "other-owner/example-lib",
+          "state": "OPEN",
+          "build": "pre-built",
+          "locality": "local-organization"
+        },
+        {
+          "issue": 9,
+          "repo": "other-owner/example-parts",
+          "state": "CLOSED",
+          "stateReason": "NOT_PLANNED",
+          "build": "dropped",
+          "locality": "local-organization"
+        },
+        {
+          "issue": 11,
+          "repo": "outside-owner/example-tool",
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "external"
+        }
+      ],
+      "blocks": []
+    }
+  }
+}

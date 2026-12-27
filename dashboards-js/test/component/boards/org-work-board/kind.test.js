@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { orgWorkBoard } from "../../../../src/boards/org-work-board/kind.js";
 import { validate } from "../../../../src/elements/validate.js";
-import { keys, wordsOf } from "../runs/models.js";
+import { keys, wordsOf } from "../trees.js";
 import { boardData, orgData, repositoryData } from "./models.js";
 
 /** @param {readonly unknown[]} documents */

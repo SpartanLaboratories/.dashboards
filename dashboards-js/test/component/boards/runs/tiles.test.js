@@ -3,7 +3,8 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { tilesOf } from "../../../../src/boards/runs/tiles.js";
-import { at, boardOf, elementsOf, keys, lines, modelOf, wordsOf } from "./models.js";
+import { at, elementsOf, keys, lines, wordsOf } from "../trees.js";
+import { boardOf, modelOf } from "./models.js";
 
 const NOTE = "a note";
 /** The place of a display of several repositories. */

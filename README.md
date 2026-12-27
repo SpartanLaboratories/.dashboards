@@ -10,10 +10,10 @@ is what every module is held to.
 ## Status
 
 Nothing is released. `dashboards-js` is at `0.1.0-SNAPSHOT` and holds the Elements, Board kinds and Preview systems, the
-`preview` command and two kinds of board, the repository work board and the org work board: its test sets, its type
-check and its continuous integration exist. The contract's schemas, token sets and the documents every module is tested
-against are in [`contract/`](contract/README.md), with the tests that hold them. Modules 2 to 4 are planned, and each
-waits for something:
+`preview` command and three kinds of board, the repository work board, the org work board and the issue board, which a
+tracking issue's board is too: its test sets, its type check and its continuous integration exist. The contract's
+schemas, token sets and the documents every module is tested against are in [`contract/`](contract/README.md), with the
+tests that hold them. Modules 2 to 4 are planned, and each waits for something:
 
 - module 1 waits for nothing outside the repository;
 - modules 2 and 3 wait for the organization's build framework,
@@ -24,7 +24,7 @@ waits for something:
 
 | Module | Folders | What it is | State |
 |---|---|---|---|
-| 1 | `dashboards-js/` | a JavaScript module that holds the abstractions of dashboards: what a dashboard is, apart from any one way of drawing it | Elements, Board kinds and Preview built; two kinds of board, the repository work board and the org work board |
+| 1 | `dashboards-js/` | a JavaScript module that holds the abstractions of dashboards: what a dashboard is, apart from any one way of drawing it | Elements, Board kinds and Preview built; three kinds of board, the repository work board, the org work board and the issue board, whose Tabs Design and Timeline are built |
 | 2 | `dashboards-core/`, `dashboards-desktop/` | a Kotlin library that holds the same abstractions for Kotlin code, and everything the Kotlin applications share that draws nothing | planned |
 | 3 | `app-compose/`, `app-compose-desktop/`, `app-compose-web/`, `app-compose-server/` | a rewrite from the ground up, in Kotlin with Compose Multiplatform, for the web and the desktop | planned |
 | 4 | `app-spartan-desktop/` | a desktop application that displays the dashboards locally, drawn with SpartanUI | planned |
@@ -39,12 +39,12 @@ is reached by its command alone. The entry point exports one constructor for eac
 marks, the 7 actions and the 4 placements, and `boardElements` for the top level of a `board-elements/1` document, each
 returning a frozen plain value in the form a writer of the contract writes; `validate`, which reads a `board-elements/1`
 document as a reader of the contract reads it; and the registry of board kinds, an immutable value shipped as
-`boardKinds` with two kinds, the repository work board and the org work board, with `addBoardKind`, `boardKindById`,
-`boardKindOfDocument` and the builders `success`, `failure` and `ruleProblem` for a kind's code. It also exports, as
-JSDoc types, the forms a consumer names: `Tree`, `BoardElement` and one type for each kind of element, mark, action and
-placement, the named values such as `Tone`, the forms of a part such as `Part`, `Problem` with `SchemaProblem` and
-`RuleProblem`, and `BoardKindId`, `BoardKind`, `BoardKinds` and `Outcome`. Everything it exports is pure. From
-`dashboards-js/`, this module runs as written:
+`boardKinds` with three kinds, the repository work board, the org work board and the issue board, with `addBoardKind`,
+`boardKindById`, `boardKindOfDocument` and the builders `success`, `failure` and `ruleProblem` for a kind's code. It
+also exports, as JSDoc types, the forms a consumer names: `Tree`, `BoardElement` and one type for each kind of element,
+mark, action and placement, the named values such as `Tone`, the forms of a part such as `Part`, `Problem` with
+`SchemaProblem` and `RuleProblem`, and `BoardKindId`, `BoardKind`, `BoardKinds` and `Outcome`. Everything it exports is
+pure. From `dashboards-js/`, this module runs as written:
 
 ```js
 import {
@@ -168,6 +168,34 @@ A repository's own board and an issue's board open by their keys. A repository's
 `docs/plans/README.md` open their page on GitHub, and so does an issue's board whose folder makes no key, where GitHub
 holds it. The board shows the runs as its `board.json` was last written: the kind reads that document alone, and no
 repository's own file.
+
+## The issue board
+
+The kind `plan-board` reads an issue board's data file, `plan.json` (schema `plan-board/1`), of an issue, of a tracking
+issue or of a roadmap, and makes its `board-elements/1` document: the header; the run, with its StepBar, the step it is
+at and each finished step in a Tab of its own; the Tab `Design`, a Row for each part of the change with its gap, what
+was weighed, the verdict and what was built; the Tab `Timeline`, with the time each step took and five Tiles; for a
+tracking issue a Row for each unit, their chain and a Card for each unit at work; and an inspector entry for each Row,
+option and section of a document. Its other Tabs are planned. From `dashboards-js/`, this module runs as written:
+
+```js
+import { readFileSync } from "node:fs";
+import { boardKindOfDocument, boardKinds } from "@spartanlaboratories/dashboards";
+
+const file = "../contract/fixtures/boards/example-owner/example-repo/docs/plans/55-client/plan.json";
+const data = JSON.parse(readFileSync(file, "utf8"));
+const outcome = boardKindOfDocument(boardKinds, data)?.makeTree([data]);
+if (outcome?.success) {
+  console.log(outcome.value.tabs?.map((tab) => tab.text)); // [ 'Design', 'Timeline' ]
+} else {
+  console.log(outcome?.problems ?? "no kind of board reads this document");
+}
+```
+
+Another issue's board opens by the key of its data, by its page where the folder makes no key, and an issue with no
+board opens on GitHub. A reference to a section of a document opens the file, its words name the section, and the
+inspector quotes it. The board shows the run as its `plan.json` was last written: the kind reads that document alone,
+and no clock.
 
 ## Building and testing `dashboards-js`
 

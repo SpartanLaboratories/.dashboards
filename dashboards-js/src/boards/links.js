@@ -155,6 +155,37 @@ function isRelative(address) {
 }
 
 /**
+ * The path a relative address leads to from a folder of the repository.
+ * @param {readonly string[]} folder  the names of the folders from the repository's root to it
+ * @param {string} address
+ * @returns {string | undefined}  undefined for an address that leads out of the repository
+ */
+function walked(folder, address) {
+  const segments = [...folder];
+  for (const segment of address.split("/")) {
+    // A '..' with no folder left to take off leads out of the repository.
+    if (segment === "..") {
+      if (segments.pop() === undefined) {
+        return undefined;
+      }
+    } else if (segment !== ".") {
+      segments.push(segment);
+    }
+  }
+  return segments.join("/");
+}
+
+/**
+ * A path of a live board's folder as the path of the file it is a copy of.
+ * @param {string} path
+ * @returns {string}  below docs/plans/ for one below docs/plans/.live/view/ or docs/plans/.live/, else the path itself
+ */
+function outOfLive(path) {
+  const below = [`${LIVE}view/`, LIVE].find((folder) => path.startsWith(folder));
+  return below === undefined ? path : PLANS + path.slice(below.length);
+}
+
+/**
  * The path in the board's repository that an address of its data leads to: of a file: URL, the path from its last
  * /docs/plans/ on; of a relative address, the path below docs/plans/, or below docs/plans/.live/ on a live board. A
  * path below docs/plans/.live/view/ or docs/plans/.live/ reads as below docs/plans/. A relative address never leads out
@@ -172,28 +203,13 @@ export function repositoryPath(address, live) {
     path = at === -1 ? undefined : address.slice(at + 1);
     // In a URL a '%' begins an escaped character. The path is given as written, so one that holds a '%' would name
     // another file than the URL does.
-    if (path === undefined || path.includes("%")) {
+    if (path?.includes("%")) {
       return undefined;
     }
   } else if (isRelative(address)) {
-    // The segments start at the board's folder, and a '..' with none left to take off leads out of the repository.
-    /** @type {string[]} */
-    const segments = (live ? LIVE : PLANS).split("/").slice(0, -1);
-    for (const segment of address.split("/")) {
-      if (segment === "..") {
-        if (segments.pop() === undefined) {
-          return undefined;
-        }
-      } else if (segment !== ".") {
-        segments.push(segment);
-      }
-    }
-    path = segments.join("/");
-  } else {
-    return undefined;
+    path = walked((live ? LIVE : PLANS).split("/").slice(0, -1), address);
   }
-  const below = [`${LIVE}view/`, LIVE].find((folder) => path.startsWith(folder));
-  return below === undefined ? path : PLANS + path.slice(below.length);
+  return path === undefined ? undefined : outOfLive(path);
 }
 
 /**
@@ -227,6 +243,19 @@ function openPath(path) {
 }
 
 /**
+ * The action that opens an issue board of the repository by its page.
+ * @param {string} path  the page's
+ * @param {string} repo
+ * @returns {Action | undefined}  the board, by the key of the plan.json beside its page, or the page's file where that
+ *   path makes no key of the contract's form; undefined for a path that makes no key and is none an openFile action
+ *   takes
+ */
+function openPage(path, repo) {
+  const key = documentKey(repo, `${folderOf(path)}plan.json`);
+  return key === undefined ? openPath(path) : openBoard({ board: key });
+}
+
+/**
  * The action that opens the issue board an address leads to: the board, by the key of the plan.json beside its page,
  * or its page's file where that path makes no key of the contract's form.
  * @param {string} address  the address the data gives the board
@@ -237,11 +266,7 @@ function openPath(path) {
  */
 export function boardAction(address, repo, live) {
   const path = repositoryPath(address, live);
-  if (path === undefined) {
-    return undefined;
-  }
-  const key = documentKey(repo, `${folderOf(path)}plan.json`);
-  return key === undefined ? openPath(path) : openBoard({ board: key });
+  return path === undefined ? undefined : openPage(path, repo);
 }
 
 /**
@@ -275,5 +300,82 @@ export function boardLink(repo, { path, ref }, data = "plan.json") {
 export function fileAction(address, live) {
   const path = isRelative(address) ? repositoryPath(address, live) : undefined;
   return path === undefined ? undefined : openPath(path);
+}
+//endregion
+
+//region Addresses from a board's own folder
+/**
+ * The path in the repository that an address leads to from a folder: what stands before its anchor, read from the
+ * folder. A path below docs/plans/.live/view/ or docs/plans/.live/ reads as below docs/plans/.
+ * @param {string} folder  the folder's path, empty for the repository's root
+ * @param {string} address
+ * @returns {string | undefined}  undefined for an address that is empty before its anchor, is not relative or leads out
+ *   of the repository
+ */
+export function pathFrom(folder, address) {
+  const [target = ""] = address.split("#");
+  if (target === "" || !isRelative(target)) {
+    return undefined;
+  }
+  const path = walked(folder === "" ? [] : folder.split("/"), target);
+  return path === undefined ? undefined : outOfLive(path);
+}
+
+/**
+ * The action that opens the issue board an address leads to from a folder: the board, by the key of the plan.json
+ * beside its page, or its page's file where that path makes no key of the contract's form.
+ * @param {string} folder  the folder's path, empty for the repository's root
+ * @param {string} address  the address of the board's page
+ * @param {string} repo  the repository of both
+ * @returns {Action | undefined}  undefined for an address pathFrom gives no path for, and for one whose path makes no
+ *   key and is none an openFile action takes
+ */
+export function boardFrom(folder, address, repo) {
+  const path = pathFrom(folder, address);
+  return path === undefined ? undefined : openPage(path, repo);
+}
+
+/**
+ * The action that opens the file an address leads to from a folder.
+ * @param {string} folder  the folder's path, empty for the repository's root
+ * @param {string} address
+ * @returns {Action | undefined}  undefined for an address pathFrom gives no path for, and for one whose path no
+ *   openFile action takes
+ */
+export function fileFrom(folder, address) {
+  const path = pathFrom(folder, address);
+  return path === undefined ? undefined : openPath(path);
+}
+//endregion
+
+//region Addresses on GitHub
+/**
+ * The address of a commit's page.
+ * @param {string} repo  <owner>/<name>
+ * @param {string} sha  its hash, whole or shortened
+ * @returns {string}
+ */
+export function commitUrl(repo, sha) {
+  return `https://github.com/${repo}/commit/${sha}`;
+}
+
+// A file's page on GitHub: the repository, <owner>/<name>; the branch, the tag or the commit, up to the first
+// docs/plans/ after a '/', since a branch's name may hold '/'; and the path from there on.
+//language=RegExp
+const FILE_PAGE = /^https:\/\/github\.com\/([\w.-]+\/[\w.-]+)\/blob\/(.+?)\/(docs\/plans\/.*)$/u;
+// What an address holds that names more than a file, or a file by escaped characters.
+//language=RegExp
+const MORE_THAN_A_FILE = /[%?#]/u;
+
+/**
+ * The file below docs/plans/ whose page on GitHub an address is.
+ * @param {string} address
+ * @returns {{ readonly repo: string; readonly ref: string; readonly path: string } | undefined}  the file's
+ *   repository, its path there, and the branch, the tag or the commit the page shows it at; undefined for any other
+ *   address, and for one that holds a '%', a '?' or a '#'
+ */
+export function githubFile(address) {
+  const [, repo, ref, path] = MORE_THAN_A_FILE.test(address) ? [] : (FILE_PAGE.exec(address) ?? []);
+  return repo === undefined || ref === undefined || path === undefined ? undefined : Object.freeze({ repo, ref, path });
 }
 //endregion

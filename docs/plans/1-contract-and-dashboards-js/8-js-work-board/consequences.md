@@ -105,7 +105,8 @@ pinned to the architecture's slice. What passes at each seam is in
 - **[#10][i10] `js-plan-board-core` and [#11][i11] `js-plan-board-tabs`:** this board opens an issue's board by the key
   of its data, `<owner>/<name>/docs/plans/<folders>/plan.json`; their fixture boards stand at keys of that form. The
   names of steps, of a fix step by its route and of a Quality Review, the days and spans, and a sentence with code and
-  references in it are the shared modules'.
+  references in it are the shared modules'. **Noted 2026-12-27 ([issue 10][i10]):** built so; the issue boards' fixture
+  boards stand at keys of that form.
 - **[#12][i12] `js-tooling`:** `elements` finds the kind with `boardKindOfDocument(boardKinds, data)` and has a first
   one to run. A failure carries every problem of the data at once, each with its rule and its place, for the command to
   print. `write-expected.js` is the tests' own and no command; once `elements` writes the same form, it can take that
@@ -146,7 +147,8 @@ pinned to the architecture's slice. What passes at each seam is in
 - **[#1][i1]**, the tracking issue: #8 is the fifth of its units, #4 to #13, which land in that order.
 - **[#40][i40]**, open, a file's path that names a drive: this kind writes a path only from an address relative to the
   boards' folder or from the part of a `file:` URL below it, so none begins with a drive. The contract's pattern is that
-  issue's.
+  issue's. **Noted 2026-12-27 ([issue 10][i10]):** an address that climbs to the repository's root and goes on with a
+  drive, such as `../../C:/x.html`, does give one.
 - **[#41][i41] and [#42][i42]**, open, `validate`'s reading of inherited fields and its time on deeply nested elements
   that share a key: the kind's code does not call `validate`; the trees it makes hold no inherited field and each key
   once.
@@ -174,7 +176,7 @@ pinned to the architecture's slice. What passes at each seam is in
 | **Closed** ([pull request 48](https://github.com/SpartanLaboratories/.dashboards/pull/48), [run 51874077696](https://github.com/SpartanLaboratories/.dashboards/actions/runs/51874077696)). Both runs of continuous integration on the change's pull request: every test set at Node 22.12.0, on Linux and on Windows, and the Windows run's type check | The change's pull request, before it merges | The kind shown on the package's floor, and its documents' bytes on both systems |
 | **Closed**: they were refreshed when the first kind landed. The repository's state boards, which say that no kind is shipped | The landing, which refreshes them | The state boards show the registry's first kind and the code under `src/boards/` |
 | The clock's axis in the reader's own zone: its hour marks, its midnights and the names of its days | The Compose renderer, [#25][i25] and [#26][i26], which holds each piece's start and end as a time | The hour of the day on the axis, as the HTML board shows it |
-| **Noted 2026-12-26 ([issue 9][i9]):** the org work board's is added. The other kinds of board, each with its fixture board | [#9][i9] to [#11][i11] | The registry complete, and every board held to an expected document |
+| **Noted 2026-12-27 ([issue 10][i10]):** the issue and tracking boards' sixteen are added. **Noted 2026-12-26 ([issue 9][i9]):** the org work board's is added. The other kinds of board, each with its fixture board | [#9][i9] to [#11][i11] | The registry complete, and every board held to an expected document |
 | The processor of the machine these measurements were made on, which gives wrong values now and then, its first core above all; found beside this unit and no part of it ([`plan.md`, Risks & edge cases](plan.md#risks--edge-cases)) | The machine: a check and a repair of its processor; no code of this repository | A failing run there, and a document written there, that need no second look |
 
 ## 7. Known gaps

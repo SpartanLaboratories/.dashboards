@@ -5,7 +5,8 @@ import { describe, it } from "node:test";
 import { dayNumber, formatDay } from "../../../../src/boards/calendar.js";
 import { SMALL_FRAME, flowModel, flowOf, labelledDays } from "../../../../src/boards/runs/flow.js";
 import { FLOW } from "../../../../src/boards/work-board/runs.js";
-import { at, boardOf, elementsOf, keys, lines, modelOf, wordsOf } from "./models.js";
+import { at, elementsOf, keys, lines, wordsOf } from "../trees.js";
+import { boardOf, modelOf } from "./models.js";
 
 /** @typedef {import("../../../../src/elements/types.js").BoardElement} BoardElement */
 

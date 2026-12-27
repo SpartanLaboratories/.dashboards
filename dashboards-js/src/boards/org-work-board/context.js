@@ -7,7 +7,7 @@ import { grid } from "../../elements/placements.js";
 import { boardLink, fileUrl, githubUrl } from "../links.js";
 import { captionOf, kept, legendOf, lineOf } from "../parts.js";
 import { boardLines, countLine, documentLine, roadmapLines, unscheduledLines } from "../runs/context.js";
-import { systemEntries } from "../runs/systems.js";
+import { systemEntries } from "../systems.js";
 import { counted } from "../words.js";
 import { repositoriesOf } from "./places.js";
 

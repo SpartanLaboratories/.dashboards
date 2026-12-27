@@ -1,0 +1,845 @@
+{
+  "$comment": "A made-up board of a run that landed into its tracking issue's branch, with a record of every step but one.",
+  "schema": "plan-board/1",
+  "repo": "other-owner/.example-boards",
+  "issue": 11,
+  "slug": "11-record-form",
+  "folder": "docs/plans/10-vault/11-record-form",
+  "kind": "issue",
+  "status": "built",
+  "branch": "feat/issue-11-record-form",
+  "title": "Vault: the record's form",
+  "issueTitle": "Give every record one form",
+  "function": "Says how a record stands in a vault's file, so that it reads the same way every time.",
+  "sized": "2027-02-24T21:40:00Z",
+  "parent": {
+    "issue": 10,
+    "board": "../dashboard.html"
+  },
+  "baseline": {
+    "ref": "feat/issue-10-vault",
+    "sha": "1a2b3c4",
+    "date": "2027-02-24"
+  },
+  "asBuilt": {
+    "into": "feat/issue-10-vault",
+    "sha": "6f7a8b9",
+    "pr": 51,
+    "merge": "6f7a8b9",
+    "version": "0.2.0",
+    "date": "2027-02-26",
+    "at": "2027-02-26T15:40:00Z",
+    "landedWith": [
+      34,
+      43
+    ],
+    "commits": [
+      {
+        "sha": "5a6b7c8",
+        "at": "2027-02-24T21:58:00Z",
+        "step": "research"
+      }
+    ],
+    "approx": [
+      {
+        "step": "sizing",
+        "since": "2027-02-24T21:50:00Z",
+        "source": "arrival"
+      },
+      {
+        "step": "document",
+        "since": "2027-02-26T14:05:00Z",
+        "source": "arrival"
+      }
+    ]
+  },
+  "systems": [
+    {
+      "slug": "vault-index",
+      "name": "index",
+      "top": "Vault",
+      "slot": 1,
+      "status": "built"
+    }
+  ],
+  "links": {
+    "boards": {},
+    "pages": {
+      "vault-index": "../../../dashboards/vault-index/index.html"
+    }
+  },
+  "issueBoards": {
+    "12": "../12-index/dashboard.html"
+  },
+  "milestones": [
+    {
+      "column": "gap",
+      "label": "The gaps named",
+      "date": "2027-02-24T21:56:00Z"
+    },
+    {
+      "column": "considered",
+      "label": "The options weighed",
+      "date": "2027-02-24T23:20:00Z",
+      "note": "One option was left open."
+    },
+    {
+      "column": "verdict",
+      "label": "Plan accepted",
+      "date": "2027-02-25T00:20:00Z",
+      "ref": "plan.md"
+    },
+    {
+      "column": "built",
+      "label": "Landed into the branch",
+      "date": "2027-02-26T15:40:00Z",
+      "ref": "PR #51"
+    }
+  ],
+  "trail": [
+    {
+      "date": "2027-02-24T21:55:00Z",
+      "label": "Research started: `record-form`"
+    },
+    {
+      "date": "2027-02-24T22:08:00Z",
+      "label": "Research returned: `record-form`",
+      "ref": "research/record-form.md"
+    },
+    {
+      "date": "2027-02-26T14:40:00Z",
+      "label": "Document: the documents follow the build"
+    }
+  ],
+  "documents": [
+    {
+      "label": "The plan",
+      "path": "plan.md"
+    },
+    {
+      "label": "What was built",
+      "path": "final-implementation.md"
+    }
+  ],
+  "rows": [
+    {
+      "id": "record-form",
+      "group": "Code",
+      "name": "The form of a record",
+      "system": "vault-index",
+      "where": "`vault/record`",
+      "gap": {
+        "kind": "missing",
+        "summary": "Nothing says where a record ends.",
+        "detail": "A text of two lines reads as two records.",
+        "evidence": [
+          "A record of two lines comes back as two.",
+          "`vault/read` stops at the first line's end."
+        ],
+        "source": "the issue's first example",
+        "link": "../architecture.md#2-the-records-form"
+      },
+      "options": [
+        {
+          "id": "length-first",
+          "name": "The length before the text",
+          "signature": "record(length: Int, text: String)",
+          "summary": "A record begins with how long it is.",
+          "verdict": "accepted",
+          "why": "No sign is kept from a text.",
+          "source": "`research/record-form.md`",
+          "link": "research/record-form.md#what-was-found"
+        },
+        {
+          "id": "one-sign",
+          "name": "One sign at the end",
+          "summary": "A sign closes each record.",
+          "verdict": "declined",
+          "why": "The sign could stand in a text.",
+          "wins": "Records never held a text of their own."
+        }
+      ],
+      "verdict": {
+        "kind": "build",
+        "list": "numbered",
+        "statements": [
+          {
+            "text": "Write a record's length before its text.",
+            "ref": "plan.md#21-the-record",
+            "excerpt": {
+              "ref": "plan.md#21-the-record",
+              "heading": "2.1 The record",
+              "paragraph": "A record is its length, a space and its text."
+            }
+          },
+          {
+            "text": "Keep one form for every record of a vault.",
+            "ref": "../architecture.md#2-the-records-form",
+            "excerpt": {
+              "ref": "../architecture.md#2-the-records-form",
+              "heading": "2 The record's form",
+              "paragraph": "Every unit reads and writes the one form."
+            }
+          }
+        ],
+        "defense": "A length costs a few characters and keeps no sign from a text.",
+        "steps": [
+          {
+            "id": "A-1 (part)",
+            "what": "Write the length and the text",
+            "files": [
+              "vault/src/main/record/Form.txt",
+              "vault/src/main/record/Length.txt"
+            ],
+            "check": "a text of two lines is one record",
+            "link": "plan.md#21-the-record"
+          },
+          {
+            "id": "A-2",
+            "what": "Read them back",
+            "files": [
+              "vault/src/test/record/FormTest.txt"
+            ]
+          }
+        ],
+        "tests": [
+          "A text of two lines comes back whole.",
+          "An empty text is a record."
+        ],
+        "risks": [
+          "A length written wrong hides what follows it; the reader checks the end of each record."
+        ],
+        "leaves": [
+          "The index of the records, to #12."
+        ],
+        "source": "`plan.md`",
+        "link": "plan.md#21-the-record"
+      },
+      "asBuilt": {
+        "statements": [
+          {
+            "text": "A record is written with its length first.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#the-form-as-built",
+            "excerpt": {
+              "ref": "final-implementation.md#the-form-as-built",
+              "heading": "The form as built",
+              "paragraph": "The length stands before the text, in digits."
+            }
+          },
+          {
+            "text": "Every record of a vault has the one form.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#the-form-as-built"
+          }
+        ],
+        "files": [
+          "vault/src/main/record/Form.txt",
+          "vault/src/main/record/Length.txt",
+          "vault/src/test/record/FormTest.txt"
+        ],
+        "tests": "Nine tests read records back.",
+        "commits": [
+          "5f6a7b8",
+          "PR #51"
+        ],
+        "link": "final-implementation.md"
+      }
+    },
+    {
+      "id": "record-key",
+      "group": "Code",
+      "name": "The key of a record",
+      "system": "vault-index",
+      "where": "`vault/record`",
+      "gap": {
+        "kind": "unclear",
+        "summary": "Two records of one text cannot be told apart."
+      },
+      "options": [
+        {
+          "id": "own-number",
+          "name": "A number of its own",
+          "verdict": "partial",
+          "chosen": true,
+          "why": "The number was taken; counting it across vaults was not."
+        },
+        {
+          "id": "whole-text",
+          "name": "The text itself",
+          "verdict": "declined",
+          "why": "Two records may hold one text."
+        }
+      ],
+      "verdict": {
+        "kind": "build",
+        "statements": [
+          {
+            "text": "Give each record a number of its own.",
+            "ref": "research/record-form.md#what-was-found",
+            "excerpt": {
+              "ref": "research/record-form.md#what-was-found",
+              "heading": "What was found",
+              "paragraph": "A number tells two records of one text apart."
+            }
+          },
+          {
+            "text": "Count the numbers from one."
+          }
+        ]
+      },
+      "asBuilt": {
+        "statements": [
+          {
+            "text": "Each record has a number of its own.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The numbers count from zero.",
+            "state": "amended",
+            "ref": "final-implementation.md#the-key-as-built"
+          }
+        ],
+        "changes": [
+          {
+            "what": "The numbers count from zero, not from one.",
+            "why": "The first record is then the file's own.",
+            "when": "2027-02-26",
+            "ref": "7a8b9c0",
+            "link": "final-implementation.md#the-key-as-built"
+          }
+        ]
+      }
+    },
+    {
+      "id": "record-mark",
+      "group": "Code",
+      "name": "The mark of a record",
+      "system": "vault-index",
+      "where": "`vault/record`",
+      "gap": {
+        "kind": "missing",
+        "summary": "Nothing marks a record that was cut short."
+      },
+      "options": [
+        {
+          "id": "mark-last",
+          "name": "A mark at its end",
+          "verdict": "deferred",
+          "why": "Its cost was not known yet."
+        },
+        {
+          "id": "mark-first",
+          "name": "A mark at its start",
+          "verdict": "deferred",
+          "why": "Its cost was not known yet."
+        }
+      ],
+      "verdict": {
+        "kind": "build",
+        "summary": "Mark a record that is whole."
+      },
+      "asBuilt": {
+        "state": "deviated",
+        "summary": "The mark stands at the end, and only for a long record.",
+        "changes": [
+          {
+            "what": "Long records alone carry the mark.",
+            "why": "A short one is read at once.",
+            "settles": {
+              "option": "mark-last",
+              "verdict": "partial"
+            }
+          },
+          {
+            "what": "No mark stands at the start.",
+            "why": "It cannot say that the end was written.",
+            "settles": {
+              "option": "mark-first",
+              "verdict": "declined"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "old-records",
+      "group": "Code",
+      "name": "Records of the first form",
+      "system": "vault-index",
+      "gap": {
+        "kind": "missing",
+        "summary": "The first form cannot be read."
+      },
+      "options": [],
+      "verdict": {
+        "kind": "build",
+        "summary": "Read the first form too."
+      },
+      "asBuilt": {
+        "state": "dropped",
+        "summary": "Not built: no file holds the first form."
+      }
+    },
+    {
+      "id": "record-tests",
+      "group": "Tests",
+      "name": "Tests of the form",
+      "system": "vault-index",
+      "gap": {
+        "kind": "untested",
+        "summary": "Nothing reads a record back."
+      },
+      "options": [],
+      "verdict": {
+        "kind": "build",
+        "summary": "Write each kind of text and read it back.",
+        "tests": [
+          "Every text comes back whole."
+        ]
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "summary": "Nine tests read records back."
+      }
+    },
+    {
+      "id": "record-guide",
+      "group": "Documents",
+      "name": "The guide to the form",
+      "system": "vault-index",
+      "gap": {
+        "kind": "missing",
+        "summary": "The form is written down nowhere."
+      },
+      "options": [],
+      "verdict": {
+        "kind": "build",
+        "summary": "Describe the form with an example."
+      },
+      "asBuilt": {
+        "state": "amended",
+        "summary": "The guide holds two examples.",
+        "changes": [
+          {
+            "what": "A second example shows an empty text."
+          }
+        ]
+      }
+    },
+    {
+      "id": "next-version",
+      "group": "Release",
+      "name": "The next version",
+      "system": "vault-index",
+      "gap": {
+        "kind": "due",
+        "summary": "The form is new."
+      },
+      "options": [],
+      "verdict": {
+        "kind": "build",
+        "summary": "Raise the version by a minor step."
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "summary": "The version is 0.2.0.",
+        "verified": "The version stands in the file's first line."
+      }
+    },
+    {
+      "id": "shared-form",
+      "group": "Left for later",
+      "name": "One form for both files",
+      "system": "vault-index",
+      "gap": {
+        "kind": "duplicated",
+        "summary": "The list file has a form of its own."
+      },
+      "options": [],
+      "verdict": {
+        "kind": "leave",
+        "summary": "The list file belongs to another repository."
+      },
+      "asBuilt": {
+        "state": "deferred",
+        "summary": "It is asked for there.",
+        "issue": "other-owner/example-lib#5"
+      }
+    },
+    {
+      "id": "other-languages",
+      "group": "Left for later",
+      "name": "Records in other languages",
+      "system": "vault-index",
+      "gap": {
+        "kind": "untested",
+        "summary": "No text of another language is read back."
+      },
+      "options": [],
+      "verdict": {
+        "kind": "leave",
+        "summary": "The form keeps any text as it is."
+      },
+      "asBuilt": null
+    }
+  ],
+  "wip": {
+    "step": "landed",
+    "since": "2027-02-26T15:40:00Z",
+    "updated": "2027-02-26T15:40:00Z",
+    "detail": "The record's form is in the branch of #10.",
+    "steps": [
+      "sizing",
+      "interview",
+      "research",
+      "plan",
+      "branch",
+      "implementation",
+      "qa",
+      "remediation",
+      "document",
+      "landing",
+      "tidy",
+      "landed"
+    ],
+    "current": [],
+    "event": {
+      "name": "landed",
+      "at": "2027-02-26T15:40:00Z"
+    },
+    "qa": [
+      {
+        "pass": 1,
+        "verdict": "changes-requested",
+        "date": "2027-02-26",
+        "at": "2027-02-26T13:00:00Z",
+        "route": "on-the-spot",
+        "findings": {
+          "documentation": 1,
+          "code": 2,
+          "build script": 1
+        },
+        "severity": {
+          "minor": 3,
+          "other": 1,
+          "security": 0
+        },
+        "note": "The end of a record was not checked.",
+        "report": "build/reports/record/index.html"
+      },
+      {
+        "pass": 2,
+        "verdict": "approved",
+        "date": "2027-02-26",
+        "at": "2027-02-26T13:50:00Z",
+        "findings": {
+          "code": 0
+        }
+      }
+    ],
+    "qaMax": 3,
+    "document": {
+      "tasks": [
+        {
+          "id": "reconcile-documents",
+          "state": "done"
+        },
+        {
+          "id": "readme-changelog",
+          "name": "The README and the CHANGELOG",
+          "state": "done"
+        }
+      ]
+    },
+    "waits": [
+      {
+        "step": "remediation",
+        "since": "2027-02-26T13:05:00Z",
+        "ended": "2027-02-26T13:15:00Z",
+        "by": "halted"
+      }
+    ],
+    "outages": [
+      {
+        "step": "qa",
+        "since": "2027-02-26T13:30:00Z",
+        "ended": "2027-02-26T13:40:00Z",
+        "reason": "The computer restarted."
+      }
+    ],
+    "history": {
+      "plan": [
+        {
+          "since": "2027-02-24T22:10:00Z",
+          "ended": "2027-02-25T00:20:00Z",
+          "endedBy": "plan-accepted",
+          "to": "branch",
+          "event": {
+            "name": "plan-accepted",
+            "at": "2027-02-25T00:20:00Z"
+          },
+          "plan": {
+            "state": "re-pass",
+            "from": "parent",
+            "stages": [
+              {
+                "id": "re-pass",
+                "state": "done",
+                "started": "2027-02-24T22:10:00Z",
+                "finished": "2027-02-24T22:40:00Z",
+                "report": "The design holds against the code."
+              },
+              {
+                "id": "write",
+                "state": "done",
+                "started": "2027-02-24T22:40:00Z",
+                "finished": "2027-02-24T23:30:00Z",
+                "report": "The plan names every file."
+              },
+              {
+                "id": "check",
+                "state": "done",
+                "started": "2027-02-24T23:30:00Z",
+                "finished": "2027-02-25T00:05:00Z",
+                "report": "The plan covers the issue.",
+                "result": "accepted"
+              },
+              {
+                "id": "consequences",
+                "state": "done",
+                "started": "2027-02-25T00:05:00Z",
+                "finished": "2027-02-25T00:12:00Z",
+                "report": "The index follows the form."
+              },
+              {
+                "id": "report",
+                "state": "done",
+                "started": "2027-02-25T00:12:00Z",
+                "finished": "2027-02-25T00:20:00Z",
+                "report": "The plan was accepted."
+              }
+            ]
+          }
+        }
+      ],
+      "branch": [
+        {
+          "since": "2027-02-26T08:50:00Z",
+          "ended": "2027-02-26T09:00:00Z",
+          "endedBy": "branch-cut",
+          "to": "implementation",
+          "branch": "feat/issue-11-record-form"
+        }
+      ],
+      "implementation": [
+        {
+          "since": "2027-02-26T09:00:00Z",
+          "ended": "2027-02-26T12:00:00Z",
+          "endedBy": "qa-pass",
+          "to": "qa",
+          "detail": "Records are written and read back.",
+          "stages": [
+            {
+              "id": "S1",
+              "name": "The record",
+              "state": "done",
+              "rows": [
+                "record-form",
+                "record-key",
+                "record-mark"
+              ],
+              "brief": "The form, the key and the mark of a record.",
+              "ref": "plan.md#21-the-record",
+              "started": "2027-02-26T09:00:00Z",
+              "finished": "2027-02-26T10:30:00Z",
+              "report": "A record is written with its length."
+            },
+            {
+              "id": "S2",
+              "name": "Tests and guide",
+              "state": "done",
+              "rows": [
+                "record-tests",
+                "record-guide"
+              ],
+              "started": "2027-02-26T10:30:00Z",
+              "finished": "2027-02-26T11:40:00Z",
+              "report": "Every kind of text is read back."
+            },
+            {
+              "id": "S3",
+              "name": "The check",
+              "kind": "check",
+              "state": "done",
+              "result": "passed",
+              "started": "2027-02-26T11:40:00Z",
+              "finished": "2027-02-26T12:00:00Z",
+              "report": "All tests pass."
+            }
+          ]
+        }
+      ],
+      "qa": [
+        {
+          "since": "2027-02-26T12:00:00Z",
+          "ended": "2027-02-26T13:00:00Z",
+          "endedBy": "qa-pass",
+          "to": "remediation",
+          "qa": [
+            {
+              "pass": 1,
+              "verdict": "changes-requested",
+              "at": "2027-02-26T13:00:00Z",
+              "route": "on-the-spot",
+              "findings": {
+                "documentation": 1,
+                "code": 2,
+                "build script": 1
+              },
+              "severity": {
+                "minor": 3,
+                "other": 1,
+                "security": 0
+              },
+              "report": "build/reports/record/index.html"
+            }
+          ],
+          "open": [
+            {
+              "text": "The end of a record is not checked.",
+              "raised": "quality review 1",
+              "ref": "plan.md#21-the-record"
+            }
+          ]
+        },
+        {
+          "since": "2027-02-26T13:20:00Z",
+          "ended": "2027-02-26T13:30:00Z",
+          "endedBy": "outage",
+          "held": true,
+          "outage": "The computer restarted.",
+          "to": "qa",
+          "qa": [
+            {
+              "pass": 2,
+              "verdict": "running"
+            }
+          ]
+        },
+        {
+          "since": "2027-02-26T13:40:00Z",
+          "ended": "2027-02-26T13:50:00Z",
+          "endedBy": "qa-pass",
+          "to": "document",
+          "qa": [
+            {
+              "pass": 2,
+              "verdict": "approved",
+              "at": "2027-02-26T13:50:00Z",
+              "findings": {
+                "code": 0
+              }
+            }
+          ]
+        }
+      ],
+      "remediation": [
+        {
+          "since": "2027-02-26T13:00:00Z",
+          "ended": "2027-02-26T13:05:00Z",
+          "endedBy": "halted",
+          "held": true,
+          "to": "halted",
+          "asked": [
+            {
+              "step": "remediation",
+              "text": "May a record be refused when its end is missing?",
+              "options": [
+                "Refuse it.",
+                "Read what is there."
+              ],
+              "answer": "Refuse it.",
+              "asked": "2027-02-26T13:05:00Z",
+              "answered": "2027-02-26T13:15:00Z"
+            }
+          ],
+          "remediation": {
+            "pass": 1,
+            "route": "on-the-spot",
+            "steps": [
+              {
+                "id": "fixes",
+                "name": "Minor fixes for Quality Review 1, made on the spot",
+                "state": "current",
+                "started": "2027-02-26T13:00:00Z"
+              },
+              {
+                "id": "documents",
+                "name": "The Document step",
+                "state": "todo"
+              }
+            ]
+          }
+        },
+        {
+          "since": "2027-02-26T13:15:00Z",
+          "ended": "2027-02-26T13:20:00Z",
+          "endedBy": "qa-pass",
+          "to": "qa",
+          "remediation": {
+            "pass": 1,
+            "route": "on-the-spot",
+            "steps": [
+              {
+                "id": "fixes",
+                "name": "Minor fixes for Quality Review 1, made on the spot",
+                "state": "done",
+                "started": "2027-02-26T13:15:00Z",
+                "finished": "2027-02-26T13:20:00Z",
+                "report": "A record with no end is refused."
+              }
+            ]
+          }
+        }
+      ],
+      "landing": [
+        {
+          "since": "2027-02-26T15:00:00Z",
+          "ended": "2027-02-26T15:00:00Z",
+          "endedBy": "landing",
+          "to": "tidy",
+          "event": {
+            "name": "landing",
+            "at": "2027-02-26T15:00:00Z",
+            "note": "land accepted, PR #51"
+          }
+        }
+      ],
+      "tidy": [
+        {
+          "since": "2027-02-26T15:00:00Z",
+          "ended": null,
+          "endedBy": "landed",
+          "to": "landed",
+          "detail": "The branch of the unit is taken away."
+        }
+      ]
+    },
+    "blockers": {
+      "waitsOn": [],
+      "blocks": [
+        {
+          "issue": 12,
+          "state": "OPEN"
+        },
+        {
+          "issue": 6,
+          "repo": "other-owner/example-app",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED"
+        }
+      ]
+    }
+  }
+}

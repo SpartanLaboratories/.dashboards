@@ -132,7 +132,8 @@ the fields its own kind adds:
   element is the same element, so that what is open on a board survives a rewrite. A writer makes a key from the data's
   own identities, never from a position. The parts of a bar (its parts, slots and steps) carry keys of the same form,
   counted with the elements' keys. The pieces of one sentence that have no identity of their own, such as those of a
-  text with code and references in it, are numbered from 1 under the sentence's key.
+  text with code and references in it, are numbered from 1 under the sentence's key. An entry of a list whose entries
+  have no identity in the data is numbered from 1 under the key of what holds the list.
 - **The defaults that depend on the element** are stated in words alone, and the field is left out to take them: a
   `size` is the element's own measure; a Line with no `points` is a short horizontal Line; and the tone of a mark, a
   part, a slot or a side of a DualStatePill is the tone of the element that holds it.
@@ -171,9 +172,10 @@ action it does not know as none.
 
 An element may also name one selection key, its `subject`, and is marked while the selection holds that key. Nothing is
 implied between the two: an element that both shows a key and chooses it carries both. A selection key is an issue's
-`<owner>/<name>#<n>`, a Row's `row:<id>`, a day's `day:<date>`, or, on a board of several repositories, a repository's
-day `day:<owner>/<name>:<date>` or its week `week:<owner>/<name>:<YYYY>-W<ww>`; the schema holds it only to a string
-with a character other than white space, so that a board may add a form of key without a new major.
+`<owner>/<name>#<n>`, a Row's `row:<id>`, an option's `option:<row>/<id>`, a section of a document's
+`section:<path>#<anchor>`, a day's `day:<date>`, or, on a board of several repositories, a repository's day
+`day:<owner>/<name>:<date>` or its week `week:<owner>/<name>:<YYYY>-W<ww>`; the schema holds it only to a string with a
+character other than white space, so that a board may add a form of key without a new major.
 
 **The placements**, on a Group alone. A reader that does not know a placement uses a column, and ignores the `at` and
 `size` its children carry.

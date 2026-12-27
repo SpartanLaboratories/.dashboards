@@ -1,7 +1,8 @@
 // The elements every display of a board repeats: an issue's Chip, a line of an issue and its title, a labelled fact, a
 // Cell, a moment, a sentence with code and references, a Legend with its entries and their samples, and the lines of
 // the footer. Each function returns elements in the writer's form, frozen, or undefined where there is nothing to say.
-// Every function here is pure, and takes values a reader has checked: what a key is made of holds no white space.
+// Every function here is pure, and takes values a reader has checked: what a key is made of holds no white space, and
+// free text stands in a key as keyPart writes it.
 import { openFile, openLink } from "../elements/actions.js";
 import { Box, Cell, Chip, CodeLabel, Group, Label, Legend, Text } from "../elements/elements.js";
 import { wrap } from "../elements/placements.js";
@@ -57,6 +58,23 @@ export function lineOf(key, children, options = {}) {
 export function titleWords(title) {
   const words = title?.replaceAll("`", "");
   return words === undefined || words.trim() === "" ? undefined : words;
+}
+
+// What an element's key does not hold as it is written: a character of white space, '/', '#' or '%'.
+//language=RegExp
+const NO_KEY_CHARACTER = /[\s/#%]/gu;
+
+/**
+ * Free text as an element's key holds it, two texts that differ as two keys that differ.
+ * @param {string} text
+ * @returns {string}  each character of white space and each '/', '#' and '%' as '%' and the four upper-case hexadecimal
+ *   digits of its UTF-16 code unit, and any other character as it is
+ */
+export function keyPart(text) {
+  return text.replace(
+    NO_KEY_CHARACTER,
+    (character) => `%${character.charCodeAt(0).toString(16).toUpperCase().padStart(4, "0")}`,
+  );
 }
 
 /**
@@ -153,6 +171,34 @@ export function factGroup(key, label, texts) {
 }
 
 /**
+ * Words before an issue's Chip, as one line.
+ * @param {string} key
+ * @param {string} words
+ * @param {number | undefined} number  an issue of the place's repository
+ * @param {Place} place
+ * @returns {Types.GroupElement | undefined}  undefined for no issue
+ */
+export function referenceLine(key, words, number, place) {
+  return number === undefined
+    ? undefined
+    : lineOf(key, [Text({ key: `${key}/words`, text: words }), issueChip(`${key}/number`, number, undefined, place)]);
+}
+
+/**
+ * A Label and what stands under it, one below another.
+ * @param {string} key
+ * @param {string} words  the Label's
+ * @param {readonly (Types.BoardElement | undefined)[]} children  undefined ones are left out
+ * @returns {Types.GroupElement | undefined}  undefined where nothing stands under the Label
+ */
+export function headed(key, words, children) {
+  const held = kept(children);
+  return held.length === 0
+    ? undefined
+    : Group({ key, children: [Label({ key: `${key}/label`, text: words }), ...held] });
+}
+
+/**
  * A Cell that names its column and holds its content.
  * @param {string} key
  * @param {string} column
@@ -181,14 +227,15 @@ export function momentText(key, moment, role) {
  * @param {string} key
  * @param {string | undefined} text
  * @param {Place} place  the repository its references without one are of
+ * @param {Types.TextRole} [role]  of its words
  * @returns {Types.GroupElement | undefined}  undefined for no sentence, and for one with no piece
  */
-export function proseGroup(key, text, place) {
+export function proseGroup(key, text, place, role) {
   const pieces = piecesOf(text ?? "").map((piece, index) => {
     const at = `${key}/${index + 1}`;
     switch (piece.kind) {
       case "text":
-        return Text({ key: at, text: piece.text });
+        return Text({ key: at, text: piece.text, ...(role === undefined ? {} : { role }) });
       case "code":
         return CodeLabel({ key: at, text: piece.text });
       case "pull":
