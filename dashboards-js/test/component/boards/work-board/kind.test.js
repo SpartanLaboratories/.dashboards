@@ -84,6 +84,7 @@ describe("src/boards/work-board/kind.js", () => {
       "field-type at '/rows/0/issue'",
       "entry-once at '/rows/2/issue'",
     ]);
+    // Issues nest 32 levels deep at most.
     /** @param {number} levels */
     const nested = (levels) =>
       Array.from({ length: levels }, (_, index) => ({ issue: index + 1, ...(index === 0 ? {} : { parent: index }) }));

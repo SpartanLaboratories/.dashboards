@@ -6,6 +6,7 @@ import { assertSteady } from "./support.js";
 
 // 2027-01-01T23:30:00Z
 const START = 1_798_846_200;
+// 3900 seconds are 1 h 5 min.
 const VISIT = Object.freeze({ step: "plan", family: "planning", shade: 0, from: START, to: START + 3900 });
 const OTHER = Object.freeze({ step: "qa", label: "Review", from: START, to: START + 60 });
 const VISITS = Object.freeze([VISIT]);

@@ -43,7 +43,7 @@ function nameOfStage({ id = "", name }) {
 /**
  * What follows the name of a stage that runs, or ran, again.
  * @param {{ readonly state?: string; readonly rounds: readonly Model.Round[] }} stage
- * @returns {string}  such as , round 2; empty for its first round and for one to come
+ * @returns {string}  such as `, round 2`; empty for its first round and for one to come
  */
 function roundWords({ rounds, state }) {
   const isUnderWay = state === "done" || state === "current";

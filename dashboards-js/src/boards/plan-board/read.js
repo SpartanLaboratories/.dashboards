@@ -379,7 +379,7 @@ const readLinks = made(objectOf({ boards: namedOf(readText), pages: namedOf(read
 );
 
 /**
- * The reader of the issue a board's is part of, or a fix to.
+ * The reader of the issue that a board's issue is part of, or is a fix to.
  * @param {string} own  the board's own repository
  * @returns {Reader<Model.Related>}
  */

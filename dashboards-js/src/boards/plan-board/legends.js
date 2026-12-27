@@ -416,7 +416,7 @@ export function legendsOf(key, elements, names, context) {
  * The Legend of the Tracers.
  * @param {string} key
  * @param {readonly Tracing[]} tracings  what each Tile is traced to
- * @returns {Types.LegendElement | undefined}  undefined where no Tile has a tracer or lacks a step of its own
+ * @returns {Types.LegendElement | undefined}  undefined where no Tile has a tracer and each has a step of its own
  */
 export function tracerLegend(key, tracings) {
   const drawn = tracings.filter(({ to }) => to !== undefined);

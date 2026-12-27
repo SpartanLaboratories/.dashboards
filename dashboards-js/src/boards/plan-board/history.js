@@ -66,11 +66,12 @@ function momentIdentity(moment) {
 }
 
 /**
- * What identifies each visit of one step: the moment it began at, else the one it ended at, else its number; so a visit
- * under way keeps its identity when it ends.
+ * What identifies each visit of one step: the moment it began at, else to- and the moment it ended at, else running for
+ * one under way and its number for any other. One whose start is known keeps its identity
+ * when it ends.
  * @param {readonly { readonly since?: Moment; readonly ended?: Moment; readonly running?: boolean }[]} visits  in
  *   their order
- * @returns {readonly string[]}  one per visit, each once: one alike before it adds its count
+ * @returns {readonly string[]}  one per visit; one whose moment stood before adds its count, such as /2
  */
 export function identitiesOf(visits) {
   /** @type {Map<string, number>} */
@@ -301,6 +302,7 @@ function keptOf(model, step, trail) {
     case "architecture":
       return tracking ? { archStages: reconstructedStages(labels, ARCHITECTURE_RULES) } : {};
     case "plan": {
+      // The re-pass stands only where a plan is passed again: an issue that is part of another, or a line that says so.
       const isPassedAgain = parent !== undefined || labels.some((label) => RE_PASS.test(label));
       const stages = isPassedAgain ? PLAN_RULES.stages : PLAN_RULES.stages.filter((id) => id !== "re-pass");
       return tracking ? {} : { planStages: reconstructedStages(labels, { ...PLAN_RULES, stages }) };
@@ -405,8 +407,8 @@ const RE_PASS = /^plan stage(?: reopened)?: re-pass\b/iu;
 const PLAN_RULES = Object.freeze({
   stages: Object.freeze(["re-pass", "write", "check", "consequences", "report"]),
   // The stage that opens, the first time or again, with its round; then the stage it closes, how, and its report.
-  //language=RegExp
   moves:
+    //language=RegExp
     /^plan stage(?: reopened)?: (re-pass|write consequences|write|check\/accept|report)(?:, round \d+)?(?: · (?:re-pass|write consequences|write|check\/accept|report): (?:done|accepted|sent back)(?: — (.*))?)?$/iu,
   //language=RegExp
   closes: /^plan accepted\b/iu,
@@ -416,8 +418,8 @@ const PLAN_RULES = Object.freeze({
 const ARCHITECTURE_RULES = Object.freeze({
   stages: Object.freeze(["write", "check", "report", "consequences"]),
   // The stage that opens, the first time or again, with its round; then the stage it closes, how, and its report.
-  //language=RegExp
   moves:
+    //language=RegExp
     /^architecture stage(?: reopened)?: (write consequences|write|check\/accept|report)(?:, round \d+)?(?: · (?:write consequences|write|check\/accept|report): (?:done|accepted|sent back)(?: — (.*))?)?$/iu,
   //language=RegExp
   signs: /^architecture signed off\b/iu,
@@ -433,7 +435,7 @@ const STAGE_IDS = Object.freeze({ "check/accept": "check", "write consequences":
  * @param {Model.PlanStage} stage
  * @param {string | undefined} report
  * @param {string} next  the id of the stage that follows
- * @returns {Model.PlanStage}  a check with its result
+ * @returns {Model.PlanStage}  the stage marked done, a check with its result
  */
 function closedStage(stage, report, next) {
   const { id, late, rounds } = stage;

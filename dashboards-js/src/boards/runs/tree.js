@@ -56,7 +56,7 @@ function branchOf(node, model, place) {
 }
 
 /**
- * The tree, a group's heading before the first of its Rows where the group has no issue.
+ * The tree, the heading of a group that has no issue before the first of the roots next to each other that have it.
  * @param {Forest} args  the repository's issue tree, which gives roots
  * @param {WorkBoard} model
  * @param {Place} place

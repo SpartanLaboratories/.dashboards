@@ -6,8 +6,8 @@ import { boxEntry, captionOf, kept, legendOf } from "./parts.js";
 /** @import { BoardElement, Mark, Tone } from "../elements/types.js" */
 
 /**
- * A share of a Tile's bar: name, what its keys end with; value, how much of the bar it takes; text, its words; and
- * planned, for one its Legend draws dashed.
+ * A share of a Tile's bar: name, what its keys end with; value, how much of the bar it takes; text, its words; tone,
+ * its colour; and planned, for one its Legend draws dashed.
  * @typedef {{
  *   readonly name: string;
  *   readonly value: number;
@@ -21,10 +21,10 @@ import { boxEntry, captionOf, kept, legendOf } from "./parts.js";
  * A Tile: its name, its figure and its caption, and what else it holds.
  * @param {string} name  its name in its key
  * @param {string} text  its name
- * @param {string} figure
+ * @param {string} figure  the count or the words it shows large
  * @param {string | BoardElement | undefined} note  its caption, the caption's words or an element; undefined for none
  * @param {readonly (BoardElement | undefined)[]} [more]  undefined ones are left out
- * @param {readonly Mark[]} [marks]
+ * @param {readonly Mark[]} [marks]  none when left out
  * @returns {BoardElement}
  */
 export function tileOf(name, text, figure, note, more = [], marks = []) {

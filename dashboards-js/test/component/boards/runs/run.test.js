@@ -58,6 +58,7 @@ describe("src/boards/runs/run.js", () => {
 
   it("reads the time of a moment by its stamp, else by its day", () => {
     assert.equal(timeOf({ written: "x", stamp: "x", seconds: 5, day: 0 }, 7), 5);
+    // The seventh second after the 86,400 of the day before.
     assert.equal(timeOf({ written: "1970-01-02", day: 1 }, 7), 86407);
     assert.equal(timeOf({ written: "soon" }, 7), undefined);
     assert.equal(timeOf(undefined, 7), undefined);

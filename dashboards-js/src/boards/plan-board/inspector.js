@@ -293,6 +293,7 @@ function builtColumn(key, row, board) {
  */
 function dependenciesOf(unit, board) {
   return unitsNamed(unit.blockedBy, board).map(({ named, row }) => {
+    // A unit with no issue yet is one of this board's own.
     const local = named.issue === undefined ? { locality: "local-repository" } : {};
     if (row === undefined) {
       return { ...named, ...local };

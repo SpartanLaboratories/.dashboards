@@ -54,6 +54,7 @@ describe("src/boards/plan-board/history.js", () => {
   });
 
   it("identifies a visit", () => {
+    // 2024-10-04 is the 20,000th day after 1970-01-01.
     /** @param {string} written @param {string} [stamp] */
     const moment = (written, stamp) => ({ written, ...(stamp === undefined ? { day: 20_000 } : { stamp }) });
     const since = moment("2026-10-01T09:00Z", "2026-10-01T09:00:00Z");

@@ -256,7 +256,7 @@ const ISSUE_BOARD = {
   },
 };
 
-/** A tracking issue's board that holds every field of a visit and of a unit, and in its one mirror a mirror's own. */
+/** A tracking issue's board that holds every field of a visit, of a unit and, in its unit's live, of a mirror. */
 const TRACKING_BOARD = {
   schema: "plan-board/1",
   repo: "o/r",
@@ -365,6 +365,7 @@ describe("src/boards/plan-board/kind.js, faults and size", () => {
       treeOf(data);
       return placesOf(data).map((path) => /** @type {const} */ ([data, path]));
     });
+    // The two boards hold more than 400 places; fewer would mean that the walk misses some.
     assert.ok(damages.length > 400, `${damages.length} places`);
     let trees = 0;
     let refusals = 0;
@@ -403,7 +404,7 @@ describe("src/boards/plan-board/kind.js, faults and size", () => {
   });
 
   /**
-   * The parts of a name, each with its number, from 1.
+   * A list of as many items as count says, each made from its number, from 1.
    * @template T
    * @param {number} count
    * @param {(number: number) => T} make
@@ -411,7 +412,7 @@ describe("src/boards/plan-board/kind.js, faults and size", () => {
    */
   const each = (count, make) => Array.from({ length: count }, (_, index) => make(index + 1));
   const start = Date.UTC(2030, 0, 1);
-  // 3,600,000 milliseconds are an hour.
+  // 3,600,000 milliseconds are an hour. A stamp is written to the whole second.
   const stamp = (/** @type {number} */ hour) => new Date(start + hour * 3_600_000).toISOString().replace(".000Z", "Z");
   const board = { schema: "plan-board/1", repo: "o/r", issue: 1, folder: "docs/plans/1-a" };
 
@@ -464,6 +465,7 @@ describe("src/boards/plan-board/kind.js, faults and size", () => {
       },
     }));
     const tree = timed(() => treeOf({ ...board, kind: "tracking", status: "building", rows }));
+    //language=RegExp
     assert.equal(tree.inspector?.filter(({ subject }) => /^o\/r#\d+$/u.test(subject)).length, 100);
   });
 
@@ -489,6 +491,7 @@ describe("src/boards/plan-board/kind.js, faults and size", () => {
     /** @type {(wide: number, deep: number) => readonly Substage[]} */
     const below = (wide, deep) =>
       deep === 0 ? [] : each(wide, (number) => ({ id: `s${number}`, state: "done", steps: below(wide, deep - 1) }));
+    // Substages nest 32 levels deep at most.
     const stages = [
       { id: "wide", state: "current", steps: below(8, 4) },
       { id: "deep", state: "todo", steps: below(1, 32) },

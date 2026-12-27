@@ -12,8 +12,9 @@
 
 //region The board
 /**
- * An issue board as its data gives it: tracking, whether its issue has units; spans, whether those stand in several
- * repositories, a roadmap; and folder, the path of the board's own folder, which its addresses are read from.
+ * An issue board as its data gives it: tracking, whether its issue is a tracking issue; spans, whether the data says
+ * that its units stand in several repositories; and folder, the path of the board's own folder, which its addresses are
+ * read from.
  * @typedef {{
  *   readonly repo: string;
  *   readonly issue: number;
@@ -79,7 +80,8 @@
  * @typedef {System & { readonly board?: string; readonly page?: string }} PlanSystem
  */
 /**
- * A milestone: column, the column of the Rows it belongs to.
+ * A milestone: column, the column of the Rows it belongs to; label, its words; date, its day; ref, the address of
+ * what it is of; and note, what is said of it.
  * @typedef {{
  *   readonly column?: string;
  *   readonly label?: string;

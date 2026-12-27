@@ -326,7 +326,7 @@ export function pathFrom(folder, address) {
  * beside its page, or its page's file where that path makes no key of the contract's form.
  * @param {string} folder  the folder's path, empty for the repository's root
  * @param {string} address  the address of the board's page
- * @param {string} repo  the repository of both
+ * @param {string} repo  the repository the folder is of
  * @returns {Action | undefined}  undefined for an address pathFrom gives no path for, and for one whose path makes no
  *   key and is none an openFile action takes
  */

@@ -8,7 +8,8 @@
  * @typedef {readonly (readonly [string, number])[]} Counts
  */
 /**
- * A system of a repository: top, the name of the system it is part of, and slot, the place of its colour.
+ * A system of a repository: slug, what names it in the data; name, its name in words; top, the name of the system it
+ * is part of; slot, the place of its colour; and status, such as archived.
  * @typedef {{
  *   readonly slug: string;
  *   readonly name?: string;
@@ -18,7 +19,8 @@
  * }} System
  */
 /**
- * What names an issue, or a unit that has no issue yet: unit, its number among the units.
+ * What names an issue, or a unit that has no issue yet: unit, its number among the units, and slug, its short
+ * name.
  * @typedef {{
  *   readonly issue?: number;
  *   readonly repo?: string;
@@ -58,8 +60,11 @@
  * }} Review
  */
 /**
- * The counts of a tracking issue's units, those at work and the one up next. complete counts those built and approved
- * that are not merged; stopped says that the tracking issue's run was cancelled.
+ * The counts of a tracking issue's units, those at work and the one up next. total and landed leave out the units that
+ * dropped, deferred and left count, left being those left for later; complete counts those built and approved that are
+ * not merged. planned says that none has started; done, that the tracking issue or every unit counted has landed;
+ * closed, that it then reads as closed and not as landed; and stopped, that it is not done and its run was cancelled or
+ * its board abandoned.
  * @typedef {{
  *   readonly total: number;
  *   readonly landed: number;

@@ -431,6 +431,8 @@ describe("src/boards/plan-board/step-bodies.js", () => {
     /** @param {readonly string[]} states @param {object} [research] */
     const bar = (states, research = {}) => {
       const questions = states.map((state, index) => ({ question: `q${index}`, state }));
+      // Up to the last colon stands the step's text; its status alone is kept.
+      //language=RegExp
       return statuses(running("research", { questions, research }), "k/bar").map((step) => step.replace(/^.*: /u, ""));
     };
     assert.deepEqual(bar(["returned", "verifying"]), ["done", "done", "current"]);

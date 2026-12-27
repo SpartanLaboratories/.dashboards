@@ -23,10 +23,10 @@ import { knownFirst } from "./reading.js";
 
 //region Tables
 /**
- * A frozen table of states.
+ * A table of states, frozen in place with each of its looks.
  * @template {string} K
  * @param {Readonly<Record<K, Look>>} looks
- * @returns {Readonly<Record<K, Look>>}
+ * @returns {Readonly<Record<K, Look>>}  the table itself
  */
 export function table(looks) {
   Object.values(looks).forEach(Object.freeze);

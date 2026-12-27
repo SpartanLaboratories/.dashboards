@@ -6,7 +6,7 @@ import { namedReader } from "../../../../src/boards/plan-board/read-run.js";
 import { REPO, faultsOf, modelOf, planData } from "./models.js";
 
 const STAMP = "2027-01-01T10:00:00Z";
-// 2027-01-01 is the 20,819th day after 1970-01-01.
+// 2027-01-01 is the 20,819th day after 1970-01-01, and 1798797600 is 10:00 of it in seconds from 1970.
 const TEN = { written: STAMP, stamp: STAMP, seconds: 1798797600, day: 20819 };
 const DAY = { written: "2027-01-02", day: 20820 };
 

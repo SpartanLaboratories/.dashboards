@@ -6,7 +6,7 @@ import { PLAN_BOARD_SCHEMA, readPlanBoard } from "../../../../src/boards/plan-bo
 import { FOLDER, faultsOf, modelOf, planData } from "./models.js";
 
 const STAMP = "2027-01-01T10:00:00Z";
-// 2027-01-01 is the 20,819th day after 1970-01-01.
+// 2027-01-01 is the 20,819th day after 1970-01-01, and 1798797600 is 10:00 of it in seconds from 1970.
 const TEN = { written: STAMP, stamp: STAMP, seconds: 1798797600, day: 20819 };
 const DAY = { written: "2027-01-02", day: 20820 };
 
@@ -361,6 +361,8 @@ describe("src/boards/plan-board/read.js", () => {
     assert.deepEqual(units({ n: 1 }, { n: 1 }), ["entry-once at '/rows/1/unit/n'"]);
     const outcome = readPlanBoard(planData({ rows: [{ id: "a", unit: { n: 1 } }, null, { id: "b", unit: { n: 1 } }] }));
     assert.ok(!outcome.success);
+    // On the board, where a list's own entries must stand once in their list.
+    //language=RegExp
     assert.match(outcome.problems[0]?.message ?? "", /^must stand once on the board\. /u);
   });
 

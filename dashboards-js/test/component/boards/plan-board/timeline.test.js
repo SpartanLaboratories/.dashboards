@@ -28,7 +28,7 @@ function boundWords(bound) {
   return `${clock} ${bound.how}${bound.clamped ? " clamped" : ""}${bound.merge ? " merge" : ""}`;
 }
 
-/** @param {object} fields  the board's, its run's steps those above where it names none */
+/** @param {object} fields  the board's, as boardOf takes them */
 function timed(fields) {
   const { model, standing } = boardOf(fields);
   return timelineOf(model, standing);
@@ -36,7 +36,7 @@ function timed(fields) {
 
 /**
  * The visits of a board: each its label, its bounds and its seconds.
- * @param {object} wip
+ * @param {object} wip  its run, whose steps are those above where it names none
  * @param {object} [fields]
  */
 const visits = (wip, fields = {}) =>

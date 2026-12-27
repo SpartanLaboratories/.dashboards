@@ -184,6 +184,7 @@ describe("src/boards/parts.js", () => {
   });
 
   it("writes free text as a key holds it", () => {
+    // White space, '/', '#' and '%' stand as '%' and the four hexadecimal digits of their UTF-16 code unit.
     /** @type {readonly (readonly [string, string])[]} */
     const texts = [
       ["a b", "a%0020b"],

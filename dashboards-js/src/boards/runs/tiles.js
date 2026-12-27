@@ -12,8 +12,8 @@ import { ROW_STATES, rowStatus, shownState } from "./states.js";
 /** @import { RowState } from "./states.js" */
 
 /**
- * How a Tile's bar shows the Rows of a state, in the order the bar has them; landed, whether the Tile Landed's bar has
- * them too.
+ * How a Tile's bar shows the Rows of a state, in the order the bar has them: status, the state; word, its words; tone,
+ * its colour; planned, whether the Legend draws it dashed; and landed, whether the Tile Landed's bar has them too.
  * @typedef {{
  *   readonly status: RowState;
  *   readonly word: string;

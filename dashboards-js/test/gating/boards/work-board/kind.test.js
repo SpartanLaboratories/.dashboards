@@ -46,6 +46,7 @@ describe("src/boards/work-board/kind.js, on the fixture boards", () => {
 
   it("refuses no document, one of another schema, one with a field at fault, and one nested too deep", () => {
     const board = { schema: "work-board/1", repo: "o/r" };
+    // One level more than the 32 that issues nest at most.
     const nested = Array.from({ length: 33 }, (_, index) => ({ issue: index + 1, parent: index || null }));
     /** @type {readonly (readonly [readonly unknown[], string])[]} */
     const refused = [

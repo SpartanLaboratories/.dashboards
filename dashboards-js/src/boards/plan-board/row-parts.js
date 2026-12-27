@@ -201,7 +201,7 @@ export function statementList(key, statements, refs, { marked, numbered }) {
 
 /**
  * What was built of a Row in words: its statements, with its summary before them while it is being built; with none,
- * its summary.
+ * its summary, or, for one to come that has no summary, that it is not built yet.
  * @param {string} key
  * @param {Model.Row} row
  * @param {Model.Board} board
@@ -263,6 +263,7 @@ export function landingChips(key, row, board) {
       : Chip({
           key: `${key}/merge`,
           action: openLink({ href: commitUrl(repo, merge) }),
+          // The first seven characters, as a short hash has.
           text: `merge ${merge.slice(0, 7)}`,
         }),
   ]);

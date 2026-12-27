@@ -69,7 +69,7 @@ import { rankedWaits, reach, stateWord, waitingWords } from "./waits.js";
  * The line of a run's landing.
  * @param {string} key
  * @param {Model.Row} row
- * @returns {BoardElement | undefined}  undefined for an issue that has not landed
+ * @returns {BoardElement | undefined}  undefined for an issue that has not landed and records no day or merge of it
  */
 function landedLine(key, row) {
   const at = row.landed?.date ?? row.run?.merged;

@@ -185,7 +185,8 @@ function worded(look, word) {
 }
 
 /**
- * The look of an option: its verdict's, or, for one left open that a change settled, the settling verdict's.
+ * The look of an option: its verdict's, which says so where a partial one was chosen, or, for one left open that a
+ * change settled, the settling verdict's.
  * @param {Option} option
  * @param {Settlement | undefined} settlement  how the change settled it
  * @returns {Look}  declined for a verdict the board does not know and for none; accepted for one that settles and is
@@ -216,7 +217,7 @@ function timedLook(look, late) {
  * The look of a stage of an implementation, of a fix or of the Document step.
  * @param {{ readonly state?: string; readonly kind?: string; readonly result?: string; readonly late?: boolean }} stage
  * @param {boolean} finished  whether its step has ended
- * @returns {Look}  to come for a state the board does not know
+ * @returns {Look}  for a state the board does not know, to come, or not started once its step has ended
  */
 export function stageLook(stage, finished) {
   const { state, kind, result, late } = stage;
@@ -301,7 +302,8 @@ const BEFORE_UNITS = Object.freeze(["merge", "sub-issues", "boards"]);
 /**
  * Whether a unit read from another repository is under way.
  * @param {Reading} reading
- * @returns {boolean}  false for a tracking issue whose plan has landed and that has started no unit of its own
+ * @returns {boolean}  false for a status that is not of a unit under way, and for a tracking issue whose plan has
+ *   landed and that has started no unit of its own
  */
 export function readingGoes(reading) {
   const { status, step, chain } = reading;
@@ -310,7 +312,8 @@ export function readingGoes(reading) {
 }
 
 /**
- * Where a unit read from another repository stands, in words.
+ * Where a unit read from another repository stands, in words: those of its status, or, for one in progress that
+ * readingGoes says is not under way, that no unit of its own has started.
  * @param {Reading} reading
  * @returns {string}  not started for a status the board does not know and for none; empty for a unit nothing is read of
  */

@@ -453,6 +453,7 @@ function timeVisits({ line }, visits) {
         label,
         identity,
         family,
+        // A step alone in its family takes the middle shade.
         shade: steps.length === 1 ? 50 : percentOf(steps.indexOf(step), steps.length - 1),
         ...(start === undefined ? {} : { start }),
         ...(end === undefined ? {} : { end }),
@@ -551,6 +552,7 @@ export function tracingsOf(timed, tracking) {
         tile,
         steps: Object.freeze([...steps]),
         words: (visited.length > 0 ? visited : steps).map((step) => stepName(step, route)).join(" + "),
+        // The middle shade of its first step's family.
         tone: workTone(familyOf(steps[0] ?? ""), 50),
         ...(to === undefined ? {} : { to }),
         ...(part === undefined ? {} : { seconds: spans.reduce((sum, { seconds = 0 }) => sum + seconds, 0) }),

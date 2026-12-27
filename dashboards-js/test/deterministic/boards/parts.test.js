@@ -229,6 +229,7 @@ const EXPECTED = {
       { kind: "Chip", key: "k/number", action: BOARD, text: "#47" },
     ],
   },
+  // A space stands as '%' and the four hexadecimal digits of its UTF-16 code unit.
   keyPart: "a%0020b",
   headed: { kind: "Group", key: "k", children: [{ kind: "Label", key: "k/label", text: "A" }, A] },
 };

@@ -39,7 +39,7 @@ export function modelOf(fields = {}) {
 }
 
 /**
- * The board of a data document, with its chain where its issue has units.
+ * The board of a data document, with its chain where its issue is a tracking issue.
  * @param {object} [fields]  its fields beside those planData adds, none when left out
  * @returns {Board}
  * @throws {assert.AssertionError} for a document with a problem
@@ -56,7 +56,7 @@ export function boardOf(fields = {}) {
 /**
  * A Row of a board.
  * @param {Board} board
- * @param {string} [id]
+ * @param {string} [id]  a when left out
  * @returns {Row}
  * @throws {assert.AssertionError} for an id no Row has
  */

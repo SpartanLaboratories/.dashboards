@@ -112,7 +112,7 @@ describe("src/boards/runs/flow.js", () => {
       labels(dayNumber(2027, 1, 1), 730).slice(0, 4),
       [0, 90, 181, 273],
     );
-    // Every year there is: a handful of labels, found without walking over the days.
+    // Every year there is, 0 to 9999, in days: a handful of labels, found without walking over the days.
     const all = labels(dayNumber(0, 1, 1), 3_652_425);
     assert.ok(all.length > 8 && all.length < 12, String(all.length));
   });

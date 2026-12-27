@@ -95,8 +95,8 @@ export function hasFindings(review) {
  * A review as one line: its number and its verdict, whether its findings are fixed in place, and what it found.
  * @param {string} key
  * @param {Review} review
- * @param {Verdict} verdict
- * @returns {GroupElement | undefined}
+ * @param {Verdict} verdict  the one its Pill shows
+ * @returns {GroupElement | undefined}  never undefined: the Pill always stands
  */
 export function reviewLine(key, review, verdict) {
   const look = VERDICTS[verdict];
@@ -112,7 +112,8 @@ export function reviewLine(key, review, verdict) {
  * The entries of a Legend for the verdicts and the fixes in place drawn.
  * @param {string} key  the Legend's
  * @param {ReadonlySet<Verdict>} verdicts
- * @param {ReadonlySet<string | undefined>} inPlace  the keys of the fixes in place
+ * @param {ReadonlySet<string | undefined>} inPlace  those of the reviews drawn; undefined for a review with
+ *   none
  * @returns {readonly GroupElement[]}
  */
 export function reviewEntries(key, verdicts, inPlace) {

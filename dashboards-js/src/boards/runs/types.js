@@ -4,7 +4,10 @@
 // left out are 0. A repo stands only where it is another repository than the model's own.
 
 /** @typedef {import("../reading.js").Moment} Moment */
-/** @typedef {import("../types.js").Counts} Counts */
+/**
+ * Names with their counts, the names the board knows first, in its order, then the others in the order of the names.
+ * @typedef {import("../types.js").Counts} Counts
+ */
 
 /**
  * A repository work board: its repository, when it was made and from what, and what its data lists. live stands on the
@@ -23,7 +26,10 @@
  *   readonly unscheduled: readonly Unscheduled[];
  * }} WorkBoard
  */
-/** @typedef {import("../types.js").System} System */
+/**
+ * A system of the repository: top, the name of the system it is part of, and slot, the place of its colour.
+ * @typedef {import("../types.js").System} System
+ */
 /**
  * A group of the Rows: a tracking issue's, by its number, or one of issues that have none.
  * @typedef {{ readonly key: string; readonly issue?: number; readonly title?: string }} Group
@@ -68,8 +74,14 @@
  * An issue a Row waits on.
  * @typedef {import("../types.js").Dependency & { readonly issue: number }} Dependency
  */
-/** @typedef {import("../types.js").Blocked} Blocked */
-/** @typedef {import("../types.js").Review} Review */
+/**
+ * An issue a Row holds up, or lets go ahead.
+ * @typedef {import("../types.js").Blocked} Blocked
+ */
+/**
+ * A Quality Review, by its number.
+ * @typedef {import("../types.js").Review} Review
+ */
 /**
  * An issue's landing: into, the branch it was merged into where that is not the default one.
  * @typedef {{
@@ -83,8 +95,14 @@
  * A tracking issue's units and their counts.
  * @typedef {import("../types.js").Chain & { readonly units: readonly Unit[] }} Chain
  */
-/** @typedef {import("../types.js").Unit} Unit */
-/** @typedef {import("../types.js").Named} Blocker */
+/**
+ * A unit of a tracking issue: its number among the units, and its issue where it has one.
+ * @typedef {import("../types.js").Unit} Unit
+ */
+/**
+ * What holds up the unit that is next: an issue, or a unit that has none yet.
+ * @typedef {import("../types.js").Named} Blocker
+ */
 /**
  * The record of an issue's run: its timed visits to its steps, how many have no time, its Rows and their as-built
  * states, its Quality Reviews and when it merged.
@@ -97,7 +115,10 @@
  *   readonly merged?: Moment;
  * }} Run
  */
-/** @typedef {import("../types.js").Visit} Visit */
+/**
+ * A visit to a step: from and to in whole seconds from 1970, to not before from.
+ * @typedef {import("../types.js").Visit} Visit
+ */
 /**
  * An entry of the roadmap: a tracking issue with the issues it lists.
  * @typedef {{

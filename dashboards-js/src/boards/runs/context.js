@@ -40,7 +40,8 @@ function stateCaption(key, { state, stateReason }) {
 }
 
 /**
- * The roadmap of a repository: each of its tracking issues, then the issues it lists, with their state on the tracker.
+ * The roadmap of a repository: each of its tracking issues, then the issues it lists, these with their state on the
+ * tracker.
  * @param {string} key  what each line's key begins with
  * @param {WorkBoard} model
  * @param {Place} place  the repository's own

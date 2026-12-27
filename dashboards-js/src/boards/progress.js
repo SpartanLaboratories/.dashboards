@@ -15,7 +15,7 @@ import { counted, joined } from "./words.js";
 /**
  * What the run of a unit at work does, in words.
  * @param {Unit} args  the unit, which gives step, route and words
- * @returns {string}  the unit's own words, where it has them
+ * @returns {string}  the unit's own words, where it has them, else those of its step
  */
 export function unitWords({ step, route, words }) {
   if (words !== undefined) {

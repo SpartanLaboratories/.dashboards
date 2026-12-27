@@ -93,8 +93,8 @@ function says(text, word) {
 
 /**
  * Whether an object draws a state in its tone: a Pill or a side of a DualStatePill that has its glyph and says its
- * word, a Tag of its glyph and its word, or a slot, which has neither a kind nor a glyph, whose text ends with its
- * word.
+ * word, a Tag of its glyph and its word, or a slot, which has neither a kind nor a glyph, whose text ends with a
+ * colon and its word.
  * @param {Held} object
  * @param {{ readonly glyph: string; readonly tone: string; readonly word: string }} look
  */
@@ -174,6 +174,7 @@ function looksOf(element) {
   const looks = [...markLooks(element)];
   switch (element["kind"]) {
     case "Pill": {
+      // The words as the Legend has them: the state's alone, with a stand-in for the step and for the number.
       const word = text.replace(BESIDE, "").replace(AT_STEP, "run at <step>").replace("blocked by", "blocked by #n");
       looks.push(`${textIn(element, "glyph")} ${word}, ${tone}`);
       if (text.endsWith("time not recorded")) {
@@ -203,6 +204,7 @@ function looksOf(element) {
       );
       break;
     case "Text":
+      // The findings of a review that are counted begin with their number.
       looks.push(...(key.endsWith("/findings") && Number.parseInt(text, 10) >= 0 ? ["findings"] : []));
       break;
     default:
@@ -216,6 +218,7 @@ function looksOf(element) {
  * @returns {readonly string[]}
  */
 function explainedBy(entry) {
+  // A key ends with its Legend's name and the entry's.
   const [legend = "", name = ""] = textIn(entry, "key").split("/").slice(-2);
   const [first = {}, ...others] = /** @type {readonly Held[]} */ (entry["children"]);
   const words = textIn(others.at(-1) ?? first, "text");
@@ -237,7 +240,7 @@ function explainedBy(entry) {
 }
 
 /**
- * Texts, each once, in order.
+ * Texts, each once, sorted.
  * @param {readonly string[]} texts
  */
 function onceEach(texts) {
@@ -247,6 +250,7 @@ function onceEach(texts) {
 
 describe("src/boards/plan-board/kind.js, on the fixture boards", () => {
   it("is found by the registry for each board's data, and makes its expected document of it", () => {
+    // As many as the contract's index names of this kind.
     assert.equal(BOARDS.length, 16);
     for (const { key, documents, expected } of BOARDS) {
       const kind = boardKindOfDocument(boardKinds, documents()[0]);
@@ -260,6 +264,7 @@ describe("src/boards/plan-board/kind.js, on the fixture boards", () => {
 
   it("refuses no document, another schema, a field at fault and substages nested too deep", () => {
     const board = { schema: "plan-board/1", repo: "o/r", issue: 1, folder: "docs/plans/1-a" };
+    // Substages nest 32 levels deep at most: s33 is one level more.
     const deepest = { id: "s33", label: "A step", state: "todo" };
     const nested = Array.from({ length: 32 }).reduce(
       (/** @type {object} */ below, _, index) => ({ ...deepest, id: `s${32 - index}`, steps: [below] }),

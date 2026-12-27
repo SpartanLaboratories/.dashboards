@@ -4,7 +4,7 @@
 import assert from "node:assert/strict";
 
 /**
- * A JSON value, frozen at every depth.
+ * Freezes a JSON value in place, at every depth.
  * @param {unknown} value
  * @returns {unknown}  the value itself
  */
@@ -19,7 +19,7 @@ export function frozen(value) {
 /**
  * A JSON value with the fields of each object in reverse; each list keeps its order.
  * @param {unknown} value
- * @returns {unknown}
+ * @returns {unknown}  a new value; the one given is left as it was
  */
 export function reversed(value) {
   if (Array.isArray(value)) {

@@ -48,7 +48,7 @@ export function systemTone(system) {
  * A system by its slug.
  * @param {{ readonly systems: readonly System[] }} model  a model that holds a repository's systems
  * @param {string | undefined} slug
- * @returns {System | undefined}
+ * @returns {System | undefined}  undefined for no slug, and for one no system has
  */
 export function systemOf(model, slug) {
   return slug === undefined ? undefined : model.systems.find((system) => system.slug === slug);

@@ -184,7 +184,8 @@ const OR_FIXES = "or a Correction or Resolution if the review requests changes";
  *   readonly into?: string;
  * }} context  the run's own steps, empty where it names none; the route of its fix step; and whether the units of its
  *   issue land into one branch, and the branch's name
- * @returns {string | undefined}  undefined after the last step, and for one the run's order lacks
+ * @returns {string | undefined}  undefined after the last step, and for a step that has no words of its own here and
+ *   that the run's order lacks
  */
 export function nextStepWords(step, context) {
   const { steps, route, oneBranch, into } = context;

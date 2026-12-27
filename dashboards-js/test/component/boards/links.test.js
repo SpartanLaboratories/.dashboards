@@ -183,6 +183,7 @@ describe("src/boards/links.js", () => {
       ["../../../x.md", "x.md"],
       ["./x", "docs/plans/1-a/x"],
       ["x.md#a", "docs/plans/1-a/x.md"],
+      // A path below docs/plans/.live/view/ reads as below docs/plans/.
       ["../.live/view/2-b/plan.md", "docs/plans/2-b/plan.md"],
     ];
     for (const [address, path] of paths) {

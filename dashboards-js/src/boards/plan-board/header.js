@@ -148,7 +148,7 @@ function factsLine(board) {
 /**
  * The chain of a tracking issue: how far its units are, and a step per unit.
  * @param {Model.Board} board
- * @returns {Types.GroupElement | undefined}  undefined for an issue with no units
+ * @returns {Types.GroupElement | undefined}  undefined for an issue that is no tracking issue
  */
 function chainGroup(board) {
   const { place, standing } = board;

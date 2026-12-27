@@ -34,7 +34,8 @@ function eachOnce(entries, identity) {
 
 //region The board
 /**
- * The step a run stands at: while it waits, the one it goes back to, or else the one it came from.
+ * The step a run stands at: while it waits, the one it goes back to, or else the one it came from; otherwise
+ * its own.
  * @param {Model.Run} run
  * @returns {string | undefined}
  */
@@ -297,6 +298,7 @@ export function rowState(row, standing) {
     return stored;
   }
   const said = (row.asBuilt?.statements ?? []).map(({ state }) => ADAPTATIONS.find((name) => name === state));
+  // A Row that is no unit takes the furthest of its statements' states, where every statement has one of these.
   const isSaid = row.unit === undefined && said.length > 0 && !said.includes(undefined);
   const recorded = (isSaid ? ADAPTATIONS.find((name) => said.includes(name)) : undefined) ?? stored;
   if (standing.landed || standing.stopped) {
@@ -320,7 +322,8 @@ export function rowState(row, standing) {
  * How a change settled an option: the first that names it.
  * @param {Model.Row} row
  * @param {Model.Option} option
- * @returns {Model.Settlement | undefined}  accepted for a change that does not say how
+ * @returns {Model.Settlement | undefined}  accepted for a change that does not say how; undefined where none
+ *   names it
  */
 export function settlementOf(row, option) {
   const change = row.asBuilt?.changes.find(({ settles }) => settles?.option === option.id);
@@ -376,7 +379,7 @@ export function isAtWork(row, standing) {
 const GROUPS = Object.freeze(["Code", "Tests", "Documents", "Release", "Left for later"]);
 
 /**
- * The Rows by their groups, those of an issue with the known groups first.
+ * The Rows by their groups: an issue's with the known groups first, a tracking issue's in the order of its Rows.
  * @param {Model.PlanBoard} model
  * @returns {readonly (readonly [string | undefined, readonly Model.Row[]])[]}
  */

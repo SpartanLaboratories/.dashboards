@@ -125,7 +125,8 @@ export function verdictOf(row, review) {
 
 /**
  * The reviews a Row shows: those its board records and, where it records none running and has not approved, the one the
- * Row's step says is running now, or the last one marked as fixed in place.
+ * Row's step says is running now, or, where the last asked for changes on the spot and records no fix, that one
+ * marked as fixed in place, or as being fixed at the step remediation.
  * @param {Row} row
  * @returns {readonly Review[]}  the Row's own list where neither is due
  */

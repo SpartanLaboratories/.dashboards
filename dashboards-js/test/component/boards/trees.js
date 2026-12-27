@@ -22,7 +22,7 @@ export function elementsOf(element) {
 /**
  * The element of a key in some elements.
  * @param {string} key
- * @param {...(BoardElement | undefined)} roots
+ * @param {...(BoardElement | undefined)} roots  an undefined one is passed over
  * @returns {BoardElement}
  * @throws {assert.AssertionError}  for a key no element has
  */
@@ -55,7 +55,7 @@ export function wordsOf(element) {
 /**
  * The words of each element an element holds.
  * @param {BoardElement | undefined} element
- * @returns {readonly string[]}
+ * @returns {readonly string[]}  empty for undefined and for an element that holds none
  */
 export function lines(element) {
   return element !== undefined && "children" in element ? (element.children ?? []).map(wordsOf) : [];
@@ -64,7 +64,7 @@ export function lines(element) {
 /**
  * The keys of the elements an element holds.
  * @param {BoardElement | undefined} element
- * @returns {readonly string[]}
+ * @returns {readonly string[]}  empty for undefined and for an element that holds none
  */
 export function keys(element) {
   return element !== undefined && "children" in element ? (element.children ?? []).map(({ key }) => key) : [];
@@ -73,7 +73,7 @@ export function keys(element) {
 /**
  * A table's looks, each as one string.
  * @param {Readonly<Record<string, import("../../../src/boards/looks.js").Look>>} table
- * @returns {readonly string[]}  each state's name, glyph, word and tone, and planned for one drawn dashed
+ * @returns {readonly string[]}  each state's name, glyph, word and tone, with planned after them for one that has it
  */
 export function looks(table) {
   return Object.entries(table).map(

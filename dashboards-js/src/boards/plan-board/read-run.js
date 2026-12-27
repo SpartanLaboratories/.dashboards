@@ -87,12 +87,18 @@ export function namedReader(own, units) {
 //endregion
 
 //region Lines of the history
-/** @type {Reader<readonly Model.Milestone[]>} */
+/**
+ * Reads the milestones of a board or of a run's mirror. A value that is no list is a field-type.
+ * @type {Reader<readonly Model.Milestone[]>}
+ */
 export const readMilestones = listOf(
   objectOf({ column: readText, label: readText, date: readMoment, ref: readText, note: readText }),
 );
 
-/** @type {Reader<readonly Model.TrailLine[]>} */
+/**
+ * Reads the trail of a board or of a run's mirror. A value that is no list is a field-type.
+ * @type {Reader<readonly Model.TrailLine[]>}
+ */
 export const readTrail = listOf(objectOf({ date: readMoment, label: readText, ref: readText }));
 //endregion
 
