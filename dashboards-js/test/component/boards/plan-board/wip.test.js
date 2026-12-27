@@ -226,6 +226,16 @@ describe("src/boards/plan-board/wip.js", () => {
     assert.equal(at("wip/unit/a/run/state", drawn).marks?.[0]?.kind, "Ring");
   });
 
+  it("draws no wait on a board that has landed", () => {
+    const wip = { step: "halted", resume: "qa", waitingOn: "x" };
+    const issue = panel(wip, { status: "built" });
+    assert.deepEqual(parts(issue), ["wip/head", "wip/strip", "wip/steps"]);
+    assert.equal(wordsOf(at("wip/head", issue)), "✓ Landed");
+    const units = panel(wip, { status: "built", kind: "tracking", rows: [{ id: "a", unit: { n: 1 } }] });
+    assert.deepEqual(parts(units), ["wip/phase"]);
+    assert.ok(!keys(at("wip/phase", units)).includes("wip/phase/wait"));
+  });
+
   it("says that an escalated run waits", () => {
     const words = "Escalated: the run waits while the issue's scope is re-decided.";
     const drawn = tracking(

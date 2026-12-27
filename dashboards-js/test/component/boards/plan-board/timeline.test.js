@@ -70,14 +70,15 @@ describe("src/boards/plan-board/timeline.js", () => {
       { pass: 2, verdict: "approved", date: "2026-10-01" },
     ];
     assert.deepEqual(
-      timed({ wip: { step: "landed", steps: ["qa", "remediation"], qa } }).visits.map(({ identity, label }) => [
+      timed({ wip: { step: "landed", steps: ["qa", "remediation"], qa } }).visits.map(({ end, identity, label }) => [
         label,
         identity,
+        boundWords(end),
       ]),
       [
-        ["Quality Review 1", "pass-1"],
-        ["Correction", "pass-1"],
-        ["Quality Review 2", "pass-2"],
+        ["Quality Review 1", "pass-1", "10:00 exact"],
+        ["Correction", "pass-1", "-"],
+        ["Quality Review 2", "pass-2", "-"],
       ],
     );
   });
@@ -107,6 +108,42 @@ describe("src/boards/plan-board/timeline.js", () => {
     assert.deepEqual(visits(stopped), [["Plan", "-", "10:00 exact", undefined]]);
   });
 
+  it("draws the visit a wait cut short though an earlier wait ended as this one began", () => {
+    const wip = {
+      steps: ["research", "architecture", "plan"],
+      step: "halted",
+      resume: "plan",
+      history: { research: [{ since: at("09:00"), ended: at("09:30") }] },
+      waits: [{ since: at("10:00"), ended: at("10:30") }, { since: at("10:30") }],
+    };
+    const research = ["Research", "09:00 exact", "09:30 exact", 1800];
+    assert.deepEqual(visits(wip), [research, ["Plan", "-", "10:30 exact", undefined]]);
+    assert.deepEqual(visits({ ...wip, outages: [{ since: at("10:00"), ended: at("10:30") }] }), [research]);
+  });
+
+  it("numbers the review under way after those with a verdict it knows", () => {
+    /** @param {object} review */
+    const label = (review) => {
+      const qa = [{ pass: 1, ...review }];
+      return visits({ steps: ["qa"], step: "qa", since: at("09:00"), updated: at("09:30"), qa })[0]?.[0];
+    };
+    assert.equal(label({}), "Quality Review 1");
+    assert.equal(label({ verdict: "odd" }), "Quality Review 1");
+    assert.equal(label({ verdict: "running" }), "Quality Review 1");
+    assert.equal(label({ verdict: "changes-requested" }), "Quality Review 2");
+  });
+
+  it("names the fix under way by the review it answers", () => {
+    const remediation = { pass: 2, route: "re-plan-then-remediation" };
+    const wip = { steps: ["remediation"], step: "remediation", since: at("09:00"), updated: at("09:30"), remediation };
+    assert.deepEqual(visits(wip), [["Resolution of Quality Review 2", "09:00 exact", "09:30 now", 1800]]);
+  });
+
+  it("ends the visit under way at the last update, whatever merge the board names", () => {
+    const wip = { steps: ["plan"], step: "plan", since: at("09:00"), updated: at("10:00") };
+    assert.deepEqual(visits(wip, { asBuilt: { at: at("11:00") } }), [["Plan", "09:00 exact", "10:00 now", 3600]]);
+  });
+
   it("ends a landed run, and a stopped one, at its merge", () => {
     const wip = { steps: ["landing"], history: { landing: [{ since: at("11:00") }] } };
     const merged = [["Landing", "11:00 exact", "12:00 exact merge", 3600]];
@@ -133,6 +170,15 @@ describe("src/boards/plan-board/timeline.js", () => {
     assert.deepEqual(visits(far)[0], ["Sizing", "09:00 exact", "-", undefined]);
   });
 
+  it("starts a visit once the wait that began at the end before it is over", () => {
+    const history = { sizing: [{ since: at("09:00"), ended: at("09:30") }], plan: [{ ended: at("11:00") }] };
+    const wip = { step: "landed", steps: ["sizing", "plan"], history };
+    const gap = [{ since: at("09:30"), ended: at("10:00") }];
+    const plan = ["Plan", "10:00 exact", "11:00 exact", 3600];
+    assert.deepEqual(visits({ ...wip, waits: gap })[1], plan);
+    assert.deepEqual(visits({ ...wip, outages: gap })[1], plan);
+  });
+
   it("fills an approximate bound, and clamps one past a recorded time", () => {
     const wip = { step: "landed", steps: ["plan"], history: { plan: [{ ended: at("11:00") }] } };
     /** @param {string} since */
@@ -144,6 +190,13 @@ describe("src/boards/plan-board/timeline.js", () => {
     assert.deepEqual(visits(wip, guess), [["Plan", "-", "11:00 exact", undefined]]);
   });
 
+  it("holds an approximate bound between the times of its own stretch alone", () => {
+    const history = { sizing: [{ since: at("10:30"), ended: at("11:00") }], plan: [{ ended: at("12:00") }] };
+    const fields = { asBuilt: { approx: [{ step: "plan", since: at("10:00"), source: "arrival" }] } };
+    const wip = { step: "landed", steps: ["sizing", "interview", "plan"], history };
+    assert.deepEqual(visits(wip, fields)[1], ["Plan", "10:00 approx", "12:00 exact", 7200]);
+  });
+
   it("says a step was under way by its first commit", () => {
     const wip = { step: "landed", steps: ["plan"], history: { plan: [{ ended: at("11:00") }] } };
     const commits = [
@@ -152,6 +205,35 @@ describe("src/boards/plan-board/timeline.js", () => {
       { step: "qa", at: at("09:00") },
     ];
     assert.deepEqual(visits(wip, { asBuilt: { commits } }), [["Plan", "10:30 by", "11:00 exact", undefined]]);
+  });
+
+  it("takes no first commit for a step of several visits", () => {
+    const history = { plan: [{ ended: at("10:00") }, { since: at("10:30"), ended: at("11:00") }] };
+    const commits = [{ step: "plan", at: at("09:30") }];
+    assert.deepEqual(visits({ step: "landed", steps: ["plan"], history }, { asBuilt: { commits } }), [
+      ["Plan · visit 1", "-", "10:00 exact", undefined],
+      ["Plan · visit 2", "10:30 exact", "11:00 exact", 1800],
+    ]);
+  });
+
+  it("takes no first commit from after the visit's end", () => {
+    const wip = { step: "landed", steps: ["plan"], history: { plan: [{ ended: at("10:00") }] } };
+    /** @param {string} time */
+    const plan = (time) => visits(wip, { asBuilt: { commits: [{ step: "plan", at: at(time) }] } })[0];
+    assert.deepEqual(plan("11:00"), ["Plan", "-", "10:00 exact", undefined]);
+    assert.deepEqual(plan("10:00"), ["Plan", "10:00 by", "10:00 exact", undefined]);
+  });
+
+  it("puts a first commit in the place of a later approximate start alone", () => {
+    /** @param {string} time @param {object} visit @param {object} [asBuilt] */
+    const plan = (time, visit, asBuilt = {}) => {
+      const wip = { step: "landed", steps: ["plan"], history: { plan: [{ ended: at("11:00"), ...visit }] } };
+      return visits(wip, { asBuilt: { commits: [{ step: "plan", at: at(time) }], ...asBuilt } })[0];
+    };
+    assert.deepEqual(plan("09:00", { since: at("09:30") }), ["Plan", "09:30 exact", "11:00 exact", 5400]);
+    const approx = [{ step: "plan", since: at("10:00"), source: "arrival" }];
+    assert.deepEqual(plan("09:30", {}, { approx }), ["Plan", "09:30 by", "11:00 exact", undefined]);
+    assert.deepEqual(plan("10:30", {}, { approx }), ["Plan", "10:00 approx", "11:00 exact", 3600]);
   });
 
   it("names each visit", () => {

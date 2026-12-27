@@ -160,22 +160,21 @@ export function standingOf(model) {
  * Where a run stands.
  * @param {Model.Run} run  the board's own, or a unit's mirror
  * @param {boolean} over  whether it has landed or was cancelled
- * @returns {Model.RunStanding}
+ * @returns {Model.RunStanding}  one that is over waits for nothing, whatever its last step says
  */
 export function runStandingOf(run, over) {
   const step = stepAt(run);
-  const held = run.step !== undefined && WAITING.includes(run.step);
+  const waits = !over && (run.step === "halted" || run.step === "escalated") ? run.step : undefined;
   const visits = run.history.find(([name]) => name === "remediation")?.[1] ?? [];
-  const review = run.qa.toSorted((first, second) => first.pass - second.pass).findLast(isRefused);
+  const review = reviewsInOrder(run).findLast(isRefused);
   const answered = [run.remediation, review, visits.at(-1)?.remediation];
   const route = answered.find((fix) => fix?.route !== undefined)?.route;
   const pass = answered.find((fix) => fix?.pass !== undefined)?.pass;
   const isCancelled = run.step === "cancelled" || run.status === "abandoned";
-  const waits = run.step === "halted" || run.step === "escalated" ? run.step : "run";
   return Object.freeze({
-    kind: isCancelled ? "cancelled" : waits,
+    kind: isCancelled ? "cancelled" : (waits ?? "run"),
     ...(step === undefined ? {} : { step }),
-    held,
+    held: waits !== undefined,
     over,
     steps: stepsOf(run),
     context: Object.freeze({
@@ -183,6 +182,15 @@ export function runStandingOf(run, over) {
       ...(pass === undefined ? {} : { pass }),
     }),
   });
+}
+
+/**
+ * The reviews the data of a run records, in the order of their numbers.
+ * @param {Model.Run} run
+ * @returns {readonly Model.RunReview[]}
+ */
+export function reviewsInOrder(run) {
+  return run.qa.toSorted((first, second) => first.pass - second.pass);
 }
 
 /**
@@ -242,7 +250,7 @@ function runningPass(run, last) {
  * @returns {readonly (Model.RunReview & { readonly inPlace?: string })[]}
  */
 export function reviewsShown(run, over) {
-  const recorded = run.qa.toSorted((first, second) => first.pass - second.pass);
+  const recorded = reviewsInOrder(run);
   const last = recorded.at(-1);
   if (recorded.some((review) => verdictIn(review, false) === "running") || last?.verdict === "approved") {
     return Object.freeze(recorded);
@@ -255,7 +263,7 @@ export function reviewsShown(run, over) {
   if (last === undefined || !isRefused(last) || routeOf(run, last.pass) !== "on-the-spot") {
     return Object.freeze(recorded);
   }
-  const isFixing = !over && (run.step === "remediation" || (run.step === "halted" && run.resume === "remediation"));
+  const isFixing = !over && stepAt(run) === "remediation";
   return Object.freeze([...recorded.slice(0, -1), Object.freeze({ ...last, inPlace: isFixing ? "fixing" : "fixed" })]);
 }
 //endregion

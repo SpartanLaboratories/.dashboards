@@ -201,6 +201,14 @@ describe("src/boards/plan-board/stages.js", () => {
     ]);
   });
 
+  it("says that a round of a plan's stage was accepted", () => {
+    const stages = [{ id: "check", state: "current", rounds: [{ report: "Yes", result: "accepted" }] }];
+    const scope = scopeOf({ wip: { step: "plan", plan: { stages } } });
+    const [check] = planStageList("k", scope.run.plan?.stages ?? [], scope, { plan: "plan" });
+    assert.equal(check?.text, "1 · check/accept, round 2 · in progress · after round 1, accepted");
+    assert.equal(wordsOf(at("k/stage/check/round/1/head", check)), "Round 1 ✓ accepted");
+  });
+
   it("draws the stages of a fix and of the Document step", () => {
     const steps = [
       { name: "The `fixes`", state: "done", report: "Fixed", rounds: [{ report: "Once" }], reopened: "Again" },

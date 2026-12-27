@@ -12,7 +12,7 @@ import { identitiesOf } from "./history.js";
 import { referenceOf } from "./references.js";
 import { momentFact, nameOfRow, questionList, reviewBlock, workMarks } from "./run-parts.js";
 import { fixStageList, knownPlanStages, planStageList, planStageName, stageList } from "./stages.js";
-import { isAtWork, reviewsShown, verdictKind } from "./standing.js";
+import { isAtWork, reviewsInOrder, reviewsShown, verdictKind } from "./standing.js";
 import { RESEARCH_STATES, STAGE_STATES, isReturned, researchState } from "./states.js";
 import { fixName, routeWords } from "./steps.js";
 
@@ -479,12 +479,12 @@ function lineBranch(run) {
  */
 function documentBody(key, scope) {
   const { board, run, unit } = scope;
-  const { document, qa } = run;
+  const { document } = run;
   const words =
     "The documents are brought up to the build on the branch: the documentation reviewed and reconciled, the Dokka " +
     "check, the plan and its consequences reconciled, the README and the CHANGELOG, and the state boards as built, " +
     "then the Document commit that carries them.";
-  const tested = qa.findLast(({ report }) => report !== undefined);
+  const tested = reviewsInOrder(run).findLast(({ report }) => report !== undefined);
   const report =
     tested && `The test report of ${reviewName(tested.pass)}: \`${tested.report}\` (a build output, not committed)`;
   const parallel = document.filter(({ state }) => state === "current").length;
@@ -526,7 +526,7 @@ const BRANCH_HOLDS =
  * @returns {string}
  */
 function landingWords(run) {
-  const { event, qa, steps } = run;
+  const { event, steps } = run;
   const isAccepted = event?.name === "landing";
   const pull = pullOf(run, "landing");
   const accepted = `the land is accepted${pull === undefined ? "" : ` (${pull})`}`;
@@ -534,7 +534,7 @@ function landingWords(run) {
     const state = isAccepted ? `${accepted}: the branch carries ${BRANCH_CARRIES}` : "the land follows";
     return `The documents and the state boards are on the branch; ${state}; the merge is next.`;
   }
-  const last = qa.at(-1);
+  const last = reviewsInOrder(run).at(-1);
   const approved = `${last === undefined ? "The review" : reviewName(last.pass)} approved`;
   if (steps.includes("merge")) {
     return `${approved}; ${isAccepted ? accepted : "the land follows"}: ${BRANCH_HOLDS}.`;

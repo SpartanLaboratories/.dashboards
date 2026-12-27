@@ -202,6 +202,37 @@ describe("src/boards/plan-board/standing.js", () => {
     ]);
   });
 
+  it("shows the last review the run may have while it runs", () => {
+    const qa = [{ pass: 1, verdict: "changes-requested" }];
+    const shown = reviewsShown(runOf({ step: "qa", qa, qaMax: 2 }), false);
+    assert.deepEqual(
+      shown.map(({ pass, verdict }) => [pass, verdict]),
+      [
+        [1, "changes-requested"],
+        [2, "running"],
+      ],
+    );
+  });
+
+  it("shows a fix in place under way while the run waits to go back to it", () => {
+    const qa = [{ pass: 1, verdict: "changes-requested", route: "on-the-spot" }];
+    /** @param {object} wip */
+    const inPlace = (wip) => reviewsShown(runOf({ qa, ...wip }), false).at(-1)?.inPlace;
+    for (const step of ["halted", "escalated"]) {
+      assert.equal(inPlace({ step, resume: "remediation" }), "fixing", step);
+      assert.equal(inPlace({ step, last: "remediation" }), "fixing", step);
+      assert.equal(inPlace({ step, resume: "document", last: "remediation" }), "fixed", step);
+    }
+    assert.equal(inPlace({ step: "document", resume: "remediation" }), "fixed");
+  });
+
+  it("holds no run that is over", () => {
+    for (const step of ["halted", "escalated"]) {
+      const { held, kind, over } = runStandingOf(runOf({ step, resume: "qa" }), true);
+      assert.deepEqual({ held, kind, over }, { held: false, kind: "run", over: true }, step);
+    }
+  });
+
   it("finds a review's route", () => {
     const asked = { pass: 1, verdict: "changes-requested" };
     const remediation = { pass: 1, route: "remediation" };
@@ -216,6 +247,11 @@ describe("src/boards/plan-board/standing.js", () => {
       "re-plan-then-remediation",
     );
     assert.equal(route({ qa: [asked] }), undefined);
+    const bare = { remediation: { pass: 1 } };
+    assert.equal(
+      route({ qa: [asked], history: { remediation: [bare, ...history.remediation] } }),
+      "re-plan-then-remediation",
+    );
   });
 
   it("gives each Row its state", () => {

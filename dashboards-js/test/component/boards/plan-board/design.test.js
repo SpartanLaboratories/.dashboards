@@ -265,6 +265,11 @@ describe("src/boards/plan-board/design.js", () => {
     assert.deepEqual(markedKeys(tab), ["design/row/c/built"]);
   });
 
+  it("draws a tracking board's Row that is no unit", () => {
+    const tab = tabOf({ kind: "tracking", rows: [{ id: "a", asBuilt: { state: "landed" } }] });
+    assert.deepEqual(keys(at("design/row/a/built", tab)), ["design/row/a/built/state", "design/row/a/built/counts"]);
+  });
+
   it("marks what each Cell shows", () => {
     const rows = [{ id: "a" }, { id: "b", verdict: { summary: "Do it." } }];
     const questions = [{ question: "q", rows: ["a"], state: "researching" }];

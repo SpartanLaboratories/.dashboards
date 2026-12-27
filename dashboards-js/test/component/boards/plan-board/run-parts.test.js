@@ -142,6 +142,17 @@ describe("src/boards/plan-board/run-parts.js", () => {
     assert.equal(said({ step: "plan" }), undefined);
   });
 
+  it("says nothing of a wait on a board that has landed or was stopped", () => {
+    for (const step of ["halted", "escalated"]) {
+      for (const status of ["built", "abandoned"]) {
+        const { run, standing } = scopeOf({ status, wip: { step, resume: "qa", waitingOn: "x" } });
+        assert.equal(waitLine("k", run, standing, place), undefined, `${status}, ${step}`);
+        assert.equal(standing.held, false, `${status}, ${step}`);
+        assert.equal(standing.kind, status === "built" ? "run" : "cancelled", `${status}, ${step}`);
+      }
+    }
+  });
+
   it("says which issues landed together with one", () => {
     const own = landedTogether("k", [34, 43], undefined, place);
     assert.deepEqual(lines(own), ["landed together with", "#34", "#43"]);

@@ -4,6 +4,7 @@
 // visits around them and are nothing of their own. Every table is frozen, and every function here is pure.
 import { dayOfSecond } from "../calendar.js";
 import { passName, stepName, workTone } from "../names.js";
+import { verdictIn } from "../reviews.js";
 import { percentOf, spanWords } from "../words.js";
 import { identitiesOf, recordedOf } from "./history.js";
 import { routeOf, runStandingOf } from "./standing.js";
@@ -28,13 +29,14 @@ import { familyOf, fixName, stepsOf } from "./steps.js";
 /**
  * What the rules of the times read: line, the steps of the run in their order; isLive, whether it is under way; step,
  * the one it is at then; openWait, when the question it waits on was put, or when it stopped where no wait is recorded;
- * and gaps, the waits that have ended and the outages, each by its two ends.
+ * outages, those that have ended, each by its two ends; and gaps, the waits that have ended and those outages.
  * @typedef {{
  *   readonly model: Model.PlanBoard;
  *   readonly line: readonly string[];
  *   readonly isLive: boolean;
  *   readonly step: string | undefined;
  *   readonly openWait: Moment | undefined;
+ *   readonly outages: readonly { readonly since: number; readonly ended: number }[];
  *   readonly gaps: readonly { readonly since: number; readonly ended: number }[];
  * }} Context
  */
@@ -85,13 +87,15 @@ function contextOf(model, standing) {
   const isInLine = standing.step !== undefined && line.includes(standing.step);
   const open = run.waits.find(({ ended, since }) => since?.seconds !== undefined && ended?.seconds === undefined);
   const stop = standing.held && run.since?.seconds !== undefined ? run.since : undefined;
+  const outages = closedStretches(run.outages);
   return {
     model,
     line,
     isLive,
     step: isLive && isInLine ? standing.step : undefined,
     openWait: open?.since ?? stop,
-    gaps: [...closedStretches(run.waits), ...closedStretches(run.outages)],
+    outages,
+    gaps: [...closedStretches(run.waits), ...outages],
   };
 }
 //endregion
@@ -208,14 +212,14 @@ function readBackVisits(context, recorded) {
  * @returns {Draft | undefined}  undefined for a run that is over, for one at no step of its line, and for a wait whose
  *   visit is on record or was ended by an outage
  */
-function visitUnderWay({ gaps, model, openWait, step }) {
+function visitUnderWay({ model, openWait, outages, step }) {
   const { run } = model;
   if (step === undefined) {
     return undefined;
   }
   const recorded = run.history.find(([name]) => name === step)?.[1] ?? [];
   const asked = openWait?.seconds;
-  const isOver = recorded.some(({ ended }) => ended?.seconds === asked) || gaps.some(({ ended }) => ended === asked);
+  const isOver = recorded.some(({ ended }) => ended?.seconds === asked) || outages.some(({ ended }) => ended === asked);
   if (asked !== undefined && isOver) {
     return undefined;
   }
@@ -224,7 +228,7 @@ function visitUnderWay({ gaps, model, openWait, step }) {
   const end = running ? run.updated : openWait;
   const own = { ...(since && { since }), ...(running || openWait === undefined ? {} : { ended: openWait }), running };
   const identities = identitiesOf([...recorded, own]);
-  const passes = run.qa.filter(({ verdict }) => verdict !== "running").map(({ pass }) => pass);
+  const passes = run.qa.filter((review) => verdictIn(review, false) !== "running").map(({ pass }) => pass);
   const fix = step === "remediation" ? run.remediation : undefined;
   return {
     step,

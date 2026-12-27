@@ -242,6 +242,46 @@ describe("src/boards/plan-board/step-bodies.js", () => {
     assert.deepEqual(says("merge", { event }), ["The pull request is being merged; landed follows the merge."]);
   });
 
+  it("names the review with the highest number as the last, whatever the order of the data", () => {
+    const qa = [
+      { pass: 2, verdict: "approved", report: "b/two.md" },
+      { pass: 1, verdict: "changes-requested", report: "a/one.md" },
+    ];
+    assert.equal(
+      says("document", { qa })[1],
+      "The test report of Quality Review 2: b/two.md (a build output, not committed)",
+    );
+    assert.deepEqual(says("landing", { qa }), [
+      "Quality Review 2 approved; the land follows: its state boards refreshed on the branch, then the merge.",
+    ]);
+  });
+
+  it("draws the smallest record of a running review, fix and landing", () => {
+    assert.deepEqual(says("qa"), ["Quality Review 1 running", "… Quality Review 1 · in progress"]);
+    const fix = running("remediation");
+    assert.deepEqual(
+      fix.map(({ key }) => key),
+      ["k/answering", "k/stages", "k/note"],
+    );
+    assert.equal(wordsOf(at("k/answering", ...fix)), "Answering Quality Review ?");
+    assert.deepEqual(says("landing", { event: { name: "landing" } }), [
+      "The review approved; the land is accepted and being merged, its state boards refreshed on the branch before the " +
+        "merge.",
+    ]);
+  });
+
+  it("draws the smallest record of a finished fix, landing and merge", () => {
+    assert.deepEqual(said("remediation"), ["Answering Quality Review ?", "No stage was recorded."]);
+    assert.deepEqual(said("remediation", { remediation: { pass: 1 } }), [
+      "Answering Quality Review 1",
+      "No stage was recorded.",
+    ]);
+    assert.deepEqual(said("landing", { event: { name: "landing" } }), [
+      "The review had approved; the land was accepted and merged.",
+    ]);
+    assert.deepEqual(said("merge"), ["The pull request was merged."]);
+  });
+
   it("draws the body of a step the board does not know", () => {
     assert.deepEqual(says("other"), ["Nothing recorded for this step."]);
     assert.deepEqual(says("other", { detail: "x" }), []);
@@ -396,6 +436,7 @@ describe("src/boards/plan-board/step-bodies.js", () => {
       "▶ in progress 3. c its sub-issue first",
       ["k/units/unit/b", "k/units/unit/c"],
     ]);
+    assert.equal(units("boards", {}, { spans: "repos" })[3], "… to come 3. c its issue first");
     const waiting = runningBody("k", "sub-issues", scopeOf({ kind: "tracking", rows, wip: { step: "halted" } }));
     assert.equal(lines(at("k/units", ...waiting))[3], "… to come 3. c to file");
     assert.deepEqual(says("boards"), [
