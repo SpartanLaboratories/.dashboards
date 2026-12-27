@@ -26,6 +26,27 @@ gives, save what [Deviations](#deviations) names.
   [#5](../5-contract/consequences.md), [#6](../6-js-elements/consequences.md), [#8](../8-js-work-board/consequences.md)
   and [#9](../9-js-org-work-board/consequences.md).
 
+## Acceptance
+
+The eight items of [Acceptance](plan.md#acceptance):
+
+1. **`boardKinds` holds a third kind, `plan-board`, of the schema `plan-board/1`**, for an issue's board, a tracking
+   board and a roadmap's. Met.
+2. **The skill's four data files with every name made up, and twelve made-up boards, each in the fixture boards' index
+   and with its expected document, which the kind makes byte for byte.** Met on Linux; Windows is left to continuous
+   integration, as in item 7.
+3. **Every state of the kind's tables and of the shared ones shows in one expected document or another, and each of
+   those documents is valid.** Met; the gating set holds both.
+4. **No value of a data file makes the kind throw, one it cannot use is a rule problem at its place, and data of the
+   older forms makes a board.** Met.
+5. **The five expected documents that stood before keep every byte.** Met.
+6. **The kind makes a board of each `plan.json` in this repository and of each of the skill's four.** Met ([The kind
+   over real data](#the-kind-over-real-data)).
+7. **`npm test` and `npm run typecheck` pass from a clean copy on both systems, and the three documents say what the
+   change adds.** Met on Linux at Node 22.24.0. Windows, and Node 22.12.0, the package's floor, are left to the two runs
+   of continuous integration on the change's pull request ([follow-ups](consequences.md#6-follow-ups-this-unit-leaves)).
+8. **No version moves, and nothing is published.** Met.
+
 ## Measurements
 
 | Check | Result |
@@ -65,9 +86,13 @@ the wide and the deep substages 0.1 s.
 | 3 | 1,338 | 369 | 0 |
 | 4 | 345 | 81 | 0 |
 
-Each string that differs is one the mapping changes, and each of the sixteen files has the size and the SHA-256 the
-plan gives. **The skill's template** at the tip of its default branch is the commit the plan read, `8fd3dc6`: it has
-gained nothing that these Tabs or the header draw.
+Each string that differs is one the mapping changes, and each of the sixteen files has the size and the SHA-256 the plan
+gives.
+
+**The skill's template** has changed since the commit the plan read, `8fd3dc6`. As it stands at the skill's commit
+`a19ecab`, it draws one thing more that these Tabs show: the work outside a tracking board that a unit waits for, which
+is left to a change of its own ([Neighbouring issues](consequences.md#5-neighbouring-issues)). The skill's four data
+files are the same.
 
 **Sizes and times.** Sizes in bytes; times in milliseconds, the median of 21 runs. The sixteen data files hold 520,032
 bytes and their expected documents 8,056,517.
@@ -172,7 +197,7 @@ in, or `src/kinds/shipped.js`, or what else is named.
 | makes a Pill in a look, dashed for one that is planned | `looks.js`, `pillOf` | `look.planned === true` | `!(look.planned === true)` |
 | marks what is at work, held and up next | `looks.js`, `marksOf` | `===` | `!==` |
 | writes a Legend's entry of a look: its glyph, its word and what it means, beside a Box of its tone | `looks.js`, `stateEntry` | `===` | `!==` |
-| writes the entries of the marks drawn | `looks.js`, `MARK_WORDS` | `"Ring alone, still: being worked on, paused while the run waits on yo…` | `"Ring alone, still: being worked on, paused while the run waits on yo…` |
+| writes the entries of the marks drawn | `looks.js`, `MARK_WORDS` | `"Ring alone, still: … while the run waits on you"` | `"Ring alone, still: … while the run waits on youx"` |
 
 **`component/boards/parts.test.js`**
 
@@ -673,100 +698,275 @@ in, or `src/kinds/shipped.js`, or what else is named.
 
 ## Deviations
 
-- **`src/boards/types.js` imports no `Moment`** ([the module](plan.md#srcboardstypesjs-new)). None of its nine types
-  holds a moment, so the import would name nothing.
-- **`test/component/boards/trees.js` exports `looks`** beside its five helpers ([Test files](plan.md#test-files)). The
-  function writes a table's looks as strings. The one case that used it is split over four test files, and each needs
-  it.
-- **`test/component/boards/runs/forest.test.js` does not import `MAX_LEVELS`** ([The tests](plan.md#the-tests)). What is
-  left of its case writes 32 and 33 levels out and names the constant nowhere.
-- **`test/deterministic/boards/support.js` exports `assertSteady`** ([deterministic](plan.md#deterministic)): the one
-  check the seven new files of the shared modules make, written once.
-- **`made` of `src/boards/reading.js` types its `make` as one that may give `undefined`**
-  ([The data read](plan.md#the-data-read)), which leaves the value out, as every reader already may. Its behaviour is
-  the same. The new readers leave out an entry with no `text` this way.
-- **`src/boards/plan-board/read-run.js` exports `readTrail` and `readMilestones`** beside its two readers
-  ([`read-run.js`](plan.md#read-runjs)). A mirror's steps read back and the board itself hold the same two lists, so
-  `read.js` reads them by the same tables.
-- **A `slug` that makes no folder is a `field-form` at `/slug`** where the data gives no `folder`
-  ([The data read](plan.md#the-data-read)). The plan names the fault for `folder` alone; a slug such as `../x` would
-  otherwise make a footer that names no file of the repository.
-- **A pair of counts stands whole or not at all**: `units`, `verdicts` and a reading's `chain`
-  ([The data read](plan.md#the-data-read)). The types give both counts as required, and the plan does not say what
-  one alone means.
-- **A list of substages one level too deep is a `tree-depth` where it holds an entry**
-  ([The data read](plan.md#the-data-read)). An empty list there nests nothing.
-- **`Standing` holds `tracking` and `stages` too** ([`types.js`](plan.md#typesjs)): whether the issue has units, and the
-  stages of its run. `rowState` and `mirrorOf` take a `Standing` alone, and their rules ask for both.
-- **`states.js` exports `researchState`, `standing.js` exports `isLandedState`, `nameOfUnit`, `unitsNamed` and
-  `columnsToFill`** ([`states.js`](plan.md#statesjs), [`standing.js`](plan.md#standingjs)): a question's state, whether
-  a state says a unit landed, what names a unit, the units some references name each once, and the columns a foundation
-  has still to fill. Each is one rule of the plan that several modules apply.
-- **`run-parts.js` exports `ownScope`** beside `unitScope` ([`run-parts.js`](plan.md#run-partsjs)): the scope of the
-  board's own run, which several displays and the tests take. A board whose status says it was abandoned makes its run a
-  cancelled one there.
-- **`states.js` exports `isAnswered` and `isReturned`** ([`states.js`](plan.md#statesjs)): whether a question is answered,
-  and whether the findings of a research question are back. Several displays read each.
-- **A review's `date` is a `Moment`** ([`types.js`](plan.md#typesjs)), as every other date of a run is, and not a string.
-- **A visit of a fix step keeps the route its name was made with** ([The rule of times](plan.md#the-rule-of-times)): its
-  own, else that of the review it answers, else the run's. The Tracer's words for the step then name the same fix as the
-  visit does.
-- **`run-parts.js` exports `momentFact` and `workMarks`** ([`run-parts.js`](plan.md#run-partsjs)): a fact that is a
-  moment, and the mark of what a run has at work. Every display of a run draws both.
-- **`references.js` exports `isCommit`** ([`references.js`](plan.md#referencesjs)): whether an address has the form of a
-  commit's hash, which the header and a unit's landing ask too.
-- **What a unit is held up by is always written as an issue's Chip** ([A tracking
-  board](plan.md#a-tracking-board-its-chain-and-its-cards)). The data gives `needs[].from` and `after` as issues alone,
-  so the words `unit <n>` never arise there.
-- **`proseGroup` of `src/boards/parts.js` takes a text role** ([The stages a step
-  draws](plan.md#the-stages-a-step-draws)): a stage's brief is a sentence with code and references in the role
-  `caption`, and the function gave its words no role.
-- **`stages.js` exports `knownPlanStages` and `planStageName`** ([`stages.js`](plan.md#stagesjs)): the line above the
-  stages counts the same stages and names the current one as its Disclosure does.
-- **`run-parts.js` exports `nameOfRow`** ([`run-parts.js`](plan.md#run-partsjs)): what a Row a run names is called, the
-  board's own or a mirror's. A stage and a research question both name Rows.
-- **The words on a review's counted findings are an entry of words alone** in the Legend `reviews`
-  ([The Legends and the footer](plan.md#the-legends-and-the-footer)), where the plan calls them a caption: every child of
-  a Legend is an entry.
-- **`row-parts.js` exports `builtWords`** ([`row-parts.js`](plan.md#row-partsjs)): what was built of a Row in words, its
-  `/lead`, `/statements` and `/text`, which the As built Cell and the inspector draw alike.
-- **`standing.js` exports `groupsOf`** ([`standing.js`](plan.md#standingjs)): the Rows by their groups, in the order the
-  Tab Design draws them, which the Tile of the Rows has too.
-- **`src/boards/systems.js` exports `systemNames`** ([What moves up from the boards of
-  runs](plan.md#what-moves-up-from-the-boards-of-runs)): the names each colour stands for, which `systemEntries` writes
-  its entries from and the bar of the Rows its parts.
-- **`tileOf` of `src/boards/tiles.js` takes `marks` last** ([What moves up from the boards of
-  runs](plan.md#what-moves-up-from-the-boards-of-runs)): a Tile of the issue board carries its Tracer.
-- **The time of the case of damaged data** ([nonfunctional](plan.md#nonfunctional)): it takes 29 to 31 s on the host of
-  the measurements, where the plan expects well under 30 s, and it sets no limit of its own. The case damages 697 places
-  in 13 ways each, and a constructor copies the values it is given at every level of a tree. The first kind's case takes
-  25 s on the same host and sets no limit either.
-- **The two documents of that case share the fields of a run** ([nonfunctional](plan.md#nonfunctional)): the issue
-  board holds them in `wip`, the tracking board in a visit of its history. Each still stands once in each of the two
-  forms.
-- **When a run goes on, two more keys go than the plan names** ([deterministic](plan.md#deterministic)):
-  `tile/built/tracer`, the words that no step had yet built what the Tile counts, which a Tracer replaces when the
-  branch is cut; and `…/end/how` below the visit's line, the words on how its end was known while it ran. The visit of
-  the case keeps its key when it ends, since its data gives its start, so no key `running` is lost there.
-- **A slot is matched by its tone and its words alone** in the gating case on the states ([gating](plan.md#gating)): the
-  contract gives a slot no glyph.
-- **The comment of `src/kinds/shipped.js`** ([The documents](plan.md#the-documents)) names the three kinds without
-  counting them, as it named the two.
-- **`test/gating/boards/plan-board/kind.test.js` reads the archived mark of a system as explained by the board's own
-  Legend** ([The tests](plan.md#the-tests)): its Tag stands in the Tab Design, and `legend/systems` explains it, not a
-  Legend of that Tab.
-- **A run that is over waits for nothing** in `runStandingOf` ([Where the board
-  stands](plan.md#where-the-board-stands)): with `over` true, `kind` is neither `halted` nor `escalated` and `held` is
-  false, as the board's own `held` has it. The table of the plan gives those two fields without that condition.
-- **The number of the review under way** in `timelineOf` counts a review with no verdict, or with one the board does not
-  know, as running ([The rule of times](plan.md#the-rule-of-times)), as `verdictIn` reads it for every other display.
-  The plan names the verdict `running` alone.
-- **`standing.js` exports `reviewsInOrder`** ([`standing.js`](plan.md#standingjs)): the reviews a run records in the
-  order of their numbers, which the bodies of the Document step and of the landing take the last of.
-- **Eighteen component files of the kind hold 69 cases more than the plan lists**, 232 against the 163 of its tables
-  ([The tests](plan.md#the-tests)): those of `chain.js`, `design.js`, `header.js`, `history.js`, `inspector.js`,
-  `kind.js`, `legends.js`, `read.js`, `row-parts.js`, `run-parts.js`, `stages.js`, `standing.js`, `step-bodies.js`,
-  `step-panel.js`, `tiles.js`, `timeline.js`, `timeline-tab.js` and `wip.js`. Some of them hold a part of what one case
-  of the plan names, and most hold a condition of the rules of times and of standing, what a display leaves out
-  where its data says nothing, or the smallest record of a step. [Each new case seen
-  failing](#each-new-case-seen-failing) has them among the others.
+Each states the plan section the build departs from, what was built, why, and what that part of the plan rests on. D1 to
+D3 are what the modules give one another, what three functions take, and the types; D4 is what some data makes where the
+plan does not say; D5 to D10 are the rules of where a run stands, of its times, and of what a unit and a merge are
+called; D11 is an entry of a Legend and D12 the comments; D13 to D16 are the tests; D17 is where a repository's name is
+compared.
+
+### D1. Names the modules give one another
+
+- **Plan:** [File-by-file changes](plan.md#file-by-file-changes), the exports and the imports of each module, by which a
+  module "may export a further name to its neighbours where the build needs it" and the order the imports give "holds no
+  circle".
+- **Built:** every name the plan gives, and twenty more in eight modules, none of which the package's entry point
+  exports:
+
+  | Module | Exported beside the plan's list | What it gives | Taken by |
+  |---|---|---|---|
+  | `src/boards/systems.js` | `systemNames` | the names each colour stands for | `tiles.js`, for the bar of the Rows |
+  | `states.js` | `isAnswered` | whether a question is answered | `run-parts.js`, `history.js` |
+  | | `researchState` | the state of a research question | `standing.js`, `step-bodies.js` |
+  | | `isReturned` | whether a research question's findings are back | `wip.js`, `step-bodies.js` |
+  | `read-run.js` | `readMilestones`, `readTrail` | the readers of the two lists that a board and a step read back both hold | `read.js` |
+  | `references.js` | `isCommit` | whether a text has the form of a commit's hash ([D10](#d10-a-merge-that-is-no-commits-hash)) | `header.js`, `step-panel.js`, `row-parts.js`, `inspector.js` |
+  | `standing.js` | `columnsToFill` | the columns a foundation has still to fill | `design.js` |
+  | | `reviewsInOrder` | the reviews a run records, in the order of their numbers | `step-bodies.js` |
+  | | `isLandedState` | whether a state says that a unit has landed | `chain.js`, `design.js`, `inspector.js`, `tiles.js`, `wip.js` |
+  | | `groupsOf` | the Rows by their groups, in the order the Tab Design draws them | `design.js`, `tiles.js` |
+  | | `nameOfUnit` | what names a unit | `chain.js`, `inspector.js` |
+  | | `unitsNamed` | the units that some references name, each once | `inspector.js` |
+  | `stages.js` | `knownPlanStages` | the plan or the architecture stages the kind knows | `step-panel.js`, `step-bodies.js` |
+  | | `planStageName` | the name of such a stage | `step-bodies.js` |
+  | `run-parts.js` | `ownScope` | the scope of the board's own run | `wip.js`, and `models.js` of the tests |
+  | | `momentFact` | a fact that is a moment | `wip.js`, `step-panel.js`, `inspector.js`, `stages.js`, `step-bodies.js` |
+  | | `nameOfRow` | what a Row that a run names is called | `stages.js`, `step-bodies.js` |
+  | | `workMarks` | the mark of what a run has at work | `design.js`, `stages.js`, `step-bodies.js` |
+  | `row-parts.js` | `builtWords` | what was built of a Row, in words | `design.js`, `inspector.js` |
+
+  Twelve modules of the kind import a neighbour that their list does not name, or do without one that it does. There is
+  still no circle, and the kind imports nothing from `runs/` or from either work board.
+- **Why:** each is one rule, one word or one part that several displays apply, and one function for each keeps them
+  alike.
+- **The plan's basis:** the functions behind the package's entry point are none of the surfaces that
+  [§9](../architecture.md#9-extension-and-stability) promises.
+
+### D2. What three shared functions take
+
+- **Plan:** [What moves up from the boards of runs](plan.md#what-moves-up-from-the-boards-of-runs), by which `tileOf`
+  takes `(name, text, figure, note, more?)`; and the entries for
+  [`src/boards/parts.js`](plan.md#srcboardspartsjs-changed) and
+  [`src/boards/reading.js`](plan.md#srcboardsreadingjs-changed), which name no change to `proseGroup` or to `made`.
+- **Built:** `tileOf` takes a Tile's marks last. `proseGroup` takes a text role last, which the words of its sentence
+  then have. `made` types its `make` as one that may give `undefined`, which leaves the value out; it behaves as before.
+- **Why:** a Tile of the issue board carries its Tracer, which is a mark. The brief of a stage is a sentence with code
+  and references in the role `caption` ([The stages a step draws](plan.md#the-stages-a-step-draws)), and the function
+  gave its words no role. The new readers leave out an entry with no `text` in that way.
+- **The plan's basis:** as D1's ([§9](../architecture.md#9-extension-and-stability)).
+
+### D3. Types that differ from the plan's
+
+- **Plan:** [`src/boards/types.js`](plan.md#srcboardstypesjs-new), which "imports `Moment` from `reading.js`"; and the
+  kind's [`types.js`](plan.md#typesjs), where `Standing` has neither `tracking` nor `stages` and the `date` of a
+  `RunReview` is a string.
+- **Built:** no such import. `Standing` holds `tracking`, whether the issue has units, and `stages`, those of its run.
+  The `date` of a `RunReview` is a `Moment`.
+- **Why:** none of the nine shared types holds a moment. `rowState` and `mirrorOf` take a `Standing` alone, and their
+  rules ask for both fields. [The data read](plan.md#the-data-read) reads the `date` of a review as a moment, like every
+  other date of a run; of the plan's two statements the build takes that one.
+- **The plan's basis:** a kind reads its data into a checked model
+  ([§6.2](../architecture.md#62-module-1-dashboards-js)).
+
+### D4. What some data makes
+
+- **Plan:** [The data read](plan.md#the-data-read), [Where the board stands](plan.md#where-the-board-stands), [The
+  header](plan.md#the-header), [The WIP Panel](plan.md#the-wip-panel), [Finished steps, and a step read back from the
+  history](plan.md#finished-steps-and-a-step-read-back-from-the-history), [The KPI Tiles](plan.md#the-kpi-tiles) and
+  [The inspector](plan.md#the-inspector), which do not say what the data of this table makes.
+- **Built, and why:**
+
+  | The data | What it makes | Why |
+  |---|---|---|
+  | a `slug` that makes no folder, such as `../x`, with no `folder` given | a `field-form` at `/slug` | The footer would otherwise name no file of the repository. The plan names the fault for `folder` alone |
+  | one alone of a pair of counts: `units`, `verdicts`, the `chain` of a reading | the pair is left out | The types require both |
+  | a list of substages one level too deep that holds no entry | no fault | It nests nothing |
+  | a day with no time among the moments that tell when a step read back ended | it counts from the start of its day | A time of that day is then the later one |
+  | an `asBuilt` with no branch, no sha, no date and no pull request | `—` in the header | A `baseline` with none of its three makes the same |
+  | a tracking board that has landed into a branch, its `asBuilt.into` | the Card of its own phase says `Landed into <branch>`, as the Panel of an issue board does | One function draws the head line of both, and the words are as true of a tracking issue. The plan names an issue board alone |
+  | an ABI dump that names no merge | its words without `read at its merge` | There is no merge to name |
+  | a board whose `status` is `abandoned` and whose run has another step than `cancelled` | its run is drawn as a cancelled one | The plan calls such a board stopped, and gives the kind `cancelled` by the status for a unit's mirror alone |
+  | a `qaMax` of 0 | no limit: the review under way is added whatever its number, and the Tile of the reviews names no most and has three slots, as where the run gives none | The boards of runs read a 0 so. Three texts write the 0 all the same ([known gaps](consequences.md#7-known-gaps)) |
+- **The plan's basis:** the port of what the template reads and derives, from the data the skill's writers leave
+  ([§8.1](../architecture.md#81-the-dashboards-skill-skillsdashboards)).
+
+### D5. A run that is over waits for nothing
+
+- **Plan:** [Where the board stands](plan.md#where-the-board-stands), the table of `RunStanding`: `kind` is `halted` or
+  `escalated` by the run's step, and `held` is "halted or escalated", with no word of a run that is over.
+- **Built:** where `over` is true, `runStandingOf` gives neither `halted` nor `escalated` as the `kind`, and `held` is
+  false.
+- **Why:** the board's own `held` asks, in the same section, for a board "not landed or stopped". A board that has
+  landed, whose file still has `halted` as its step, would otherwise draw its run as one that waits.
+- **The plan's basis:** as D4's ([§8.1](../architecture.md#81-the-dashboards-skill-skillsdashboards)).
+
+### D6. Where a run that waits stands, for its reviews
+
+- **Plan:** [Where the board stands](plan.md#where-the-board-stands), "The reviews a run shows": the last review is
+  `fixing` while the run is at `remediation` "or waits to resume there"; a review under way has the number that the
+  current stage of the fix names, or at the step `qa` the next one, and there is "at any other step none".
+- **Built:** `reviewsShown` reads the two by different steps. `fixing` goes by the step the run stands at: for a halted
+  and for an escalated run its `resume`, else its `last`, the plan's one rule for a run that waits. A review under way
+  goes by the run's own step: a run that waits adds none, whatever a stage of its fix names, neither to the facts of the
+  WIP Panel nor to the Tile. The first Tab of a run that waits at its Quality Review says `Quality Review <n> running`
+  all the same, as [its table](plan.md#what-each-steps-record-holds) has it for the step the run stands at.
+- **Why:** nothing runs while a run waits, and the findings that a fix was answering are still being fixed when the run
+  goes on.
+- **The plan's basis:** as D4's ([§8.1](../architecture.md#81-the-dashboards-skill-skillsdashboards)).
+
+### D7. The number of the review under way
+
+- **Plan:** [The rule of times](plan.md#the-rule-of-times), step 4: a visit under way at `qa` has "the highest number of
+  a review recorded with a verdict that is not `running`, plus 1, or 1".
+- **Built:** a review with no verdict, or with one the board does not know, counts as running there too.
+- **Why:** the shared `verdictIn` reads such a review so for every other display, and a board then gives the review
+  under way one number throughout.
+- **The plan's basis:** as D4's ([§8.1](../architecture.md#81-the-dashboards-skill-skillsdashboards)).
+
+### D8. The route a visit to a fix keeps
+
+- **Plan:** [The rule of times](plan.md#the-rule-of-times), step 9, which finds the route of a visit to `remediation`
+  for its name alone: the visit's own, else that of the review it answers, else the run's.
+- **Built:** the visit that `nameVisits` gives has that route as its own.
+- **Why:** the Tracer's words and the Legend of the kinds of work name a fix by the route of its visits. They then name
+  it as the visit's own line does.
+- **The plan's basis:** as D4's ([§8.1](../architecture.md#81-the-dashboards-skill-skillsdashboards)).
+
+### D9. How a unit that holds another up is named
+
+- **Plan:** [A tracking board: its chain and its Cards](plan.md#a-tracking-board-its-chain-and-its-cards), `heldBy`: a
+  need gives "the unit's name, `unit <n>` or its Chip", and `comes after` "each unit's name".
+- **Built:** both by the rule the plan has for every name of a unit, `nameOf` of
+  [`src/boards/dependencies.js`](plan.md#srcboardsdependenciesjs-new): the Chip of its issue, or its slug where it has
+  no issue. `needs[].from` is an issue's reference alone, so a need names its unit by a Chip, and a unit's number there
+  is a `field-form`. `after` may name a unit by its number, and one with no issue reads there as its slug. The words
+  `unit <n>` arise in neither: a number that is no unit of the board is left out of `after`.
+- **Why:** a unit has one name on the whole board.
+- **The plan's basis:** as D4's ([§8.1](../architecture.md#81-the-dashboards-skill-skillsdashboards)).
+
+### D10. A merge that is no commit's hash
+
+- **Plan:** [The Tabs under the StepBar](plan.md#the-tabs-under-the-stepbar), the landing's fact `merge`, "CodeLabel the
+  sha, opening the commit"; and [The inspector](plan.md#the-inspector), the row `/dump`, "a CodeLabel of the merge's sha
+  that opens the commit". Neither says what another text makes.
+- **Built:** a text that has not the form of a hash, such as a branch's name, is written as it stands and opens nothing.
+  `isCommit` of `references.js`, 7 to 40 characters of `0-9a-f`, is the one condition there, and in the two places where
+  the plan asks for that form itself: the header's `baseline`, and the Chip of a unit's merge in [The Tab
+  Design](plan.md#the-tab-design).
+- **Why:** a link made of such a text leads to no commit.
+- **The plan's basis:** an element carries at most one action, one of a closed list
+  ([§6.1](../architecture.md#61-the-contract-contract)): a text that opens nothing carries none.
+
+### D11. The words on a review's counted findings
+
+- **Plan:** [The Legends and the footer](plan.md#the-legends-and-the-footer), the Legend `reviews`: "then the caption
+  `FINDINGS_WORDS`".
+- **Built:** an entry of words alone, the last of that Legend.
+- **Why:** every child of a Legend is an entry, and by the same section one of words alone is an entry "with no sample".
+- **The plan's basis:** the elements of the contract ([§6.1](../architecture.md#61-the-contract-contract)).
+
+### D12. Comments
+
+- **Plan:** [The documents](plan.md#the-documents), by which the comment of `src/kinds/shipped.js` changes "in the same
+  way" as that of `src/index.js`, which counts the kinds; [File-by-file changes](plan.md#file-by-file-changes), which
+  names the edits of each file; and [gating](plan.md#gating), by which `gating/boards/work-board/kind.test.js` "changes
+  its import paths alone".
+- **Built:** the comment of `shipped.js` names the three kinds without counting them, as it named the two. Comments of
+  `links.js`, of `org-work-board/context.js` and of `clock.js`, `context.js`, `inspector.js`, `row.js`, `states.js`,
+  `tiles.js` and `tree.js` in `runs/` are worded anew beyond those edits, and so are comments in five test files that
+  otherwise change their import lines alone, that gating file among them. No code changes with them.
+- **Why:** a comment gives every case of what it documents, and a count of the kinds in the registry's own comment goes
+  stale with each kind.
+- **The plan's basis:** the registry a kind is added to ([§6.2](../architecture.md#62-module-1-dashboards-js)); and, for
+  the comments, the organization's documentation levels, which [File-by-file changes](plan.md#file-by-file-changes)
+  names.
+
+### D13. What the tests share, and where they stand
+
+- **Plan:** [Test files](plan.md#test-files), five helpers in `component/boards/trees.js`; [The
+  tests](plan.md#the-tests), by which `forest.test.js` imports `MAX_LEVELS` from `reading.js`; and
+  [deterministic](plan.md#deterministic), "one case for each function the module gains".
+- **Built:** `trees.js` exports `looks` too, which writes the looks of a table as strings. `forest.test.js` does not
+  import `MAX_LEVELS`. `deterministic/boards/support.js` exports `assertSteady`: each of the seven new files there has
+  one case, which checks each function of its module with it; the new functions of `links.js` and `parts.js` are rows of
+  the case those files had; and `reading.test.js` has one case more.
+- **Why:** the one case that used `looks` is split over four test files. What is left of the case in `forest.test.js`
+  writes 32 and 33 levels out and names the constant nowhere. Every function of those modules is held to one sentence,
+  so one case goes over them all.
+- **The plan's basis:** one folder for each named test set ([§5](../architecture.md#5-the-repositorys-layout)).
+
+### D14. The case of damaged data
+
+- **Plan:** [nonfunctional](plan.md#nonfunctional): "a field of `Facts` once in `wip` and once in a visit of its
+  history", and "well under 30 s".
+- **Built:** the issue board of the case holds those fields in `wip`, and the tracking board in a visit of its history;
+  each still stands once in each of the two forms. The case damages 697 places in 13 ways each, 9,061 documents in all,
+  and takes 22 to 31 s on the host of the measurements. It sets no limit of its own.
+- **Why:** one table of readers reads the fields in both places. Half of the case's time goes into
+  `src/elements/build.js`; the copies that module makes of what an element holds, again at each level above it, take a
+  third of the case's time by themselves ([follow-ups](consequences.md#6-follow-ups-this-unit-leaves)). The first kind's
+  case takes 25 s on the same host and sets no limit either.
+- **The plan's basis:** as D3's ([§6.2](../architecture.md#62-module-1-dashboards-js)).
+
+### D15. Three cases over the expected documents
+
+- **Plan:** [deterministic](plan.md#deterministic), the keys that may go when a run goes on; [gating](plan.md#gating),
+  which asks for the glyph of a state in a slot too; and [The tests](plan.md#the-tests), by which each Tag of a state
+  "has its entry in a Legend of that display".
+- **Built:** two more keys go when a run goes on: `tile/built/tracer`, the words that no step had yet built what the
+  Tile counts, which a Tracer replaces when the branch is cut; and `…/end/how` below the visit's line, the words on how
+  its end was known while it ran. The visit of that case keeps its key when it ends, since its data gives its start. A
+  slot is matched by its tone and its words alone. The Tag of an archived system in the Tab Design is explained by the
+  board's own Legend, `legend/systems`.
+- **Why:** each is what the plan's own tables draw. The contract gives a slot no glyph, and the archived mark is a
+  system's, whose Legend is the board's.
+- **The plan's basis:** as D11's ([§6.1](../architecture.md#61-the-contract-contract)).
+
+### D16. Tests beyond the plan's tables
+
+- **Plan:** [component: the kind](plan.md#component-the-kind), whose tables give 163 cases, and [component: the shared
+  modules](plan.md#component-the-shared-modules).
+- **Built:** every case of the tables. The kind has 69 more, 232 in all, in eighteen of its twenty-two component files:
+
+  | Test file | Planned | Built |
+  |---|---|---|
+  | `chain.test.js` | 4 | 5 |
+  | `design.test.js` | 5 | 14 |
+  | `header.test.js` | 3 | 4 |
+  | `history.test.js` | 7 | 8 |
+  | `inspector.test.js` | 6 | 10 |
+  | `kind.test.js` | 5 | 6 |
+  | `legends.test.js` | 5 | 9 |
+  | `read.test.js` | 13 | 14 |
+  | `row-parts.test.js` | 10 | 11 |
+  | `run-parts.test.js` | 8 | 10 |
+  | `stages.test.js` | 7 | 13 |
+  | `standing.test.js` | 17 | 20 |
+  | `step-bodies.test.js` | 5 | 15 |
+  | `step-panel.test.js` | 7 | 12 |
+  | `tiles.test.js` | 6 | 8 |
+  | `timeline.test.js` | 13 | 22 |
+  | `timeline-tab.test.js` | 3 | 5 |
+  | `wip.test.js` | 7 | 14 |
+
+  Some rows of the tables are split over several cases, and many cases have a longer title than their row; all of them
+  are in [Each new case seen failing](#each-new-case-seen-failing). The shared modules have one more,
+  `reads the locality of a unit with no issue as an issue's` of `component/boards/dependencies.test.js`.
+- **Why:** each holds by itself what a row names only among other things, or does not name: a condition of the rule of
+  times or of where a run stands, what a display leaves out where its data says nothing, or the smallest record of a
+  step.
+- **The plan's basis:** one component test file for each module, at its path ([The tests](plan.md#the-tests)), within
+  the design's one folder for each named test set ([§5](../architecture.md#5-the-repositorys-layout)).
+
+### D17. Where a repository's name is compared
+
+- **Plan:** [What moves up from the boards of runs](plan.md#what-moves-up-from-the-boards-of-runs) and [Risks & edge
+  cases](plan.md#risks--edge-cases), on [issue 49](https://github.com/SpartanLaboratories/.dashboards/issues/49): the
+  kind compares no repository's name itself, but reads through the shared `otherThan` and names through `issueIdentity`
+  and `issueLabel`.
+- **Built:** two of its functions compare one with the board's own, letter for letter as those three do: the reader
+  that `namedReader` of `read-run.js` gives, for a reference to an issue such as `o/lib#7`, and `referenceOf` of
+  `references.js`, for an address of that form.
+- **Why:** such a reference is one text that holds the repository and the number, and each of the two takes it apart;
+  `otherThan` reads a repository that has a field of its own. Nothing the kind makes differs for it. A repair of that
+  issue changes these two with the shared three ([neighbouring issues](consequences.md#5-neighbouring-issues)).
+- **The plan's basis:** as D3's ([§6.2](../architecture.md#62-module-1-dashboards-js)).
