@@ -3,7 +3,8 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { flowModel } from "../../../../src/boards/runs/flow.js";
 import { runsTab } from "../../../../src/boards/work-board/runs.js";
-import { at, boardOf, elementsOf, keys, lines, wordsOf } from "../runs/models.js";
+import { boardOf } from "../runs/models.js";
+import { at, elementsOf, keys, lines, wordsOf } from "../trees.js";
 
 /** @param {object} [fields] */
 function tabOf(fields) {

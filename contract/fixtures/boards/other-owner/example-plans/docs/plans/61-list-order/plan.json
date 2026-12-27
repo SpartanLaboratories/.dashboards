@@ -1,0 +1,760 @@
+{
+  "$comment": "A made-up board of a run in the middle of its implementation, after a halt and an outage.",
+  "schema": "plan-board/1",
+  "repo": "other-owner/example-plans",
+  "issue": 61,
+  "slug": "61-list-order",
+  "folder": "docs/plans/61-list-order",
+  "kind": "issue",
+  "status": "building",
+  "branch": "feat/issue-61-list-order",
+  "title": "Lists: one order for every list",
+  "issueTitle": "Give every list one order",
+  "function": "Puts the entries of every list in one order that stays the same.",
+  "baseline": {
+    "ref": "main",
+    "sha": "3a4b5c6",
+    "date": "2027-03-10T16:00:00Z"
+  },
+  "asBuilt": null,
+  "systems": [
+    {
+      "slug": "lists",
+      "name": "Lists",
+      "top": "Lists",
+      "slot": 7,
+      "status": "planned"
+    },
+    {
+      "slug": "books",
+      "name": "Books",
+      "top": "Books",
+      "slot": 8,
+      "status": "built"
+    }
+  ],
+  "links": {
+    "boards": {
+      "books": "../../dashboards/books/dashboard.html"
+    },
+    "pages": {
+      "lists": "../../dashboards/lists/index.html"
+    }
+  },
+  "milestones": [
+    {
+      "column": "gap",
+      "label": "The gaps named",
+      "date": "2027-03-11T07:30:00Z"
+    },
+    {
+      "column": "considered",
+      "label": "The options weighed",
+      "date": "2027-03-11T10:00:00Z",
+      "ref": "research/order.md"
+    },
+    {
+      "column": "verdict",
+      "label": "Plan accepted",
+      "date": "2027-03-11T13:30:00Z",
+      "ref": "plan.md"
+    }
+  ],
+  "documents": [
+    {
+      "label": "The plan",
+      "path": "plan.md"
+    }
+  ],
+  "rows": [
+    {
+      "id": "order-key",
+      "group": "Code",
+      "name": "What a list is ordered by",
+      "system": "lists",
+      "where": "`lists/order`",
+      "gap": {
+        "kind": "unclear",
+        "summary": "Two lists of the same entries come in two orders."
+      },
+      "options": [
+        {
+          "id": "own-number",
+          "name": "A number of each entry",
+          "verdict": "accepted",
+          "why": "It never changes."
+        },
+        {
+          "id": "written-order",
+          "name": "The order they were written in",
+          "verdict": "declined",
+          "why": "A file written anew loses it."
+        }
+      ],
+      "verdict": {
+        "kind": "build",
+        "statements": [
+          {
+            "text": "Order a list by the number of its entries.",
+            "ref": "plan.md#21-the-number",
+            "label": "§2.1"
+          },
+          {
+            "text": "Give two entries of one number the order of their names.",
+            "ref": "plan.md#22-two-of-one-number",
+            "excerpt": {
+              "ref": "plan.md#22-two-of-one-number",
+              "heading": "2.2 Two of one number",
+              "paragraph": "Names settle what numbers leave open."
+            }
+          },
+          {
+            "text": "Leave a list of one entry as it is.",
+            "ref": "plan.md#lists-of-one",
+            "excerpt": {
+              "ref": "plan.md#lists-of-one",
+              "heading": "Lists of one",
+              "paragraph": ""
+            }
+          },
+          {
+            "text": "Keep alike entries in the order they came in.",
+            "ref": "plan.md#what-a-list-does-when-two-of-its-entries-are-alike",
+            "excerpt": {
+              "ref": "plan.md#what-a-list-does-when-two-of-its-entries-are-alike",
+              "heading": "What a list does when two of its entries are alike",
+              "paragraph": "It keeps them as they came."
+            }
+          },
+          {
+            "text": "Sort once, when a list is made.",
+            "ref": "plan.md#31-sorting",
+            "refNumber": {
+              "ref": "plan.md#31-sorting",
+              "label": "§3.1",
+              "from": "headings"
+            }
+          },
+          {
+            "text": "Hold no list longer than a page.",
+            "ref": "plan.md#42-limits",
+            "refNumber": {
+              "ref": "plan.md#42-limits",
+              "label": "§42",
+              "from": "anchor"
+            }
+          },
+          {
+            "text": "Name the order in every list.",
+            "ref": "plan.md#5-names"
+          },
+          {
+            "text": "Let an empty list have no order.",
+            "ref": "plan.md#the-empty-list"
+          },
+          {
+            "text": "Change no list that is read from a file.",
+            "ref": "plan.md"
+          }
+        ]
+      },
+      "asBuilt": {
+        "state": "in-progress",
+        "summary": "Lists are ordered by number; two of one number are not settled yet.",
+        "statements": [
+          {
+            "text": "A list is ordered by the number of its entries.",
+            "state": "as-planned"
+          }
+        ],
+        "changes": [
+          {
+            "what": "The order is named once for all lists.",
+            "why": "Every list has the same one."
+          }
+        ]
+      }
+    },
+    {
+      "id": "stable-sort",
+      "group": "Code",
+      "name": "A sort that keeps alike entries in place",
+      "system": "lists",
+      "where": "`lists/sort`",
+      "gap": {
+        "kind": "wrong",
+        "summary": "The sort moves alike entries."
+      },
+      "options": [],
+      "verdict": {
+        "kind": "build",
+        "summary": "Sort so that alike entries keep their places."
+      },
+      "asBuilt": {
+        "state": "pending",
+        "summary": "Lists keep alike entries in place; the pages' lists do not yet."
+      }
+    },
+    {
+      "id": "page-sort",
+      "group": "Code",
+      "name": "The order of a page's lists",
+      "system": "books",
+      "where": "`books/list`",
+      "gap": {
+        "kind": "missing",
+        "summary": "A page shows its lists as they come."
+      },
+      "options": [],
+      "verdict": {
+        "kind": "build",
+        "summary": "A page takes the one order."
+      },
+      "asBuilt": {
+        "state": "pending"
+      }
+    },
+    {
+      "id": "order-tests",
+      "group": "Tests",
+      "name": "Tests of the order",
+      "system": "lists",
+      "gap": {
+        "kind": "untested",
+        "summary": "Nothing holds the order."
+      },
+      "options": [],
+      "verdict": {
+        "kind": "build",
+        "summary": "Shuffle each list and order it again."
+      },
+      "asBuilt": {
+        "state": "pending"
+      }
+    },
+    {
+      "id": "order-guide",
+      "group": "Documents",
+      "name": "The guide to the order",
+      "system": "lists",
+      "gap": {
+        "kind": "missing",
+        "summary": "The order is written down nowhere."
+      },
+      "options": [],
+      "verdict": {
+        "kind": "build",
+        "summary": "Say what a list is ordered by."
+      },
+      "asBuilt": {
+        "state": "pending"
+      }
+    },
+    {
+      "id": "sort-tool",
+      "group": "Tools",
+      "name": "The tool that sorts a file",
+      "system": "books",
+      "where": "`tools/sort`",
+      "gap": {
+        "kind": "duplicated",
+        "summary": "The tool has a sort of its own."
+      },
+      "options": [],
+      "verdict": {
+        "kind": "build",
+        "summary": "The tool takes the one order."
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "summary": "The tool sorts as every list does."
+      }
+    },
+    {
+      "id": "by-name",
+      "group": "Left for later",
+      "name": "Lists ordered by name",
+      "system": "lists",
+      "gap": {
+        "kind": "missing",
+        "summary": "No list can be ordered by name."
+      },
+      "options": [
+        {
+          "id": "a-second-order",
+          "name": "A second order to choose",
+          "verdict": "deferred",
+          "why": "Nobody has asked for it yet."
+        }
+      ],
+      "verdict": {
+        "kind": "leave",
+        "summary": "One order is enough for now."
+      },
+      "asBuilt": {
+        "state": "pending"
+      }
+    },
+    {
+      "id": "old-order",
+      "name": "Lists written before",
+      "system": "lists",
+      "gap": {
+        "kind": "unclear",
+        "summary": "Older files hold lists of no known order."
+      },
+      "options": [],
+      "verdict": {
+        "kind": "build",
+        "summary": "Order them when they are read."
+      },
+      "asBuilt": {
+        "state": "pending"
+      }
+    }
+  ],
+  "wip": {
+    "step": "implementation",
+    "since": "2027-03-12T06:30:00Z",
+    "updated": "2027-03-12T08:05:00Z",
+    "detail": "The second check found two entries of one number in no order.",
+    "steps": [
+      "sizing",
+      "interview",
+      "research",
+      "plan",
+      "branch",
+      "implementation",
+      "qa",
+      "remediation",
+      "document",
+      "landing",
+      "merge",
+      "landed"
+    ],
+    "current": [
+      "order-key.built"
+    ],
+    "stages": [
+      {
+        "id": "S1",
+        "name": "The number of an entry",
+        "state": "done",
+        "rows": [
+          "order-key",
+          "sort-tool"
+        ],
+        "brief": "Every entry takes a number, and the tool uses it.",
+        "ref": "plan.md#21-the-number",
+        "started": "2027-03-11T13:35:00Z",
+        "finished": "2027-03-11T14:30:00Z",
+        "report": "Lists and the tool sort by number.",
+        "steps": [
+          {
+            "id": "number",
+            "name": "The number",
+            "state": "done",
+            "finished": "2027-03-11T14:00:00Z"
+          },
+          {
+            "id": "tool",
+            "name": "The tool",
+            "state": "done",
+            "finished": "2027-03-11T14:30:00Z"
+          }
+        ]
+      },
+      {
+        "id": "S2",
+        "name": "The first check",
+        "kind": "check",
+        "state": "done",
+        "result": "passed",
+        "started": "2027-03-11T14:30:00Z",
+        "finished": "2027-03-11T14:50:00Z",
+        "report": "Every list keeps its order."
+      },
+      {
+        "id": "S3",
+        "name": "Alike entries",
+        "state": "done",
+        "late": true,
+        "rows": [
+          "stable-sort"
+        ],
+        "report": "Alike entries keep their places."
+      },
+      {
+        "id": "S4",
+        "name": "The second check",
+        "kind": "check",
+        "state": "done",
+        "result": "failed",
+        "started": "2027-03-12T06:30:00Z",
+        "finished": "2027-03-12T07:20:00Z",
+        "report": "Two entries of one number have no order."
+      },
+      {
+        "id": "S5",
+        "name": "Two of one number",
+        "state": "current",
+        "rows": [
+          "order-key"
+        ],
+        "brief": "Names settle what numbers leave open.",
+        "started": "2027-03-12T07:20:00Z",
+        "steps": [
+          {
+            "id": "find",
+            "name": "Where it happens",
+            "state": "done",
+            "finished": "2027-03-12T07:35:00Z"
+          },
+          {
+            "id": "settle",
+            "name": "Settle it",
+            "steps": [
+              {
+                "id": "names",
+                "name": "Compare the names",
+                "state": "done",
+                "finished": "2027-03-12T07:50:00Z"
+              },
+              {
+                "id": "signs",
+                "name": "Signs in a name",
+                "steps": [
+                  {
+                    "id": "letters",
+                    "name": "Letters"
+                  },
+                  {
+                    "id": "digits",
+                    "name": "Digits"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "check-again",
+            "name": "Check it again"
+          }
+        ]
+      },
+      {
+        "name": "The pages' lists",
+        "state": "todo",
+        "rows": [
+          "stable-sort",
+          "page-sort"
+        ]
+      },
+      {
+        "id": "S7",
+        "name": "Tests and guide",
+        "state": "todo",
+        "rows": [
+          "order-tests",
+          "order-guide"
+        ],
+        "steps": [
+          {
+            "id": "examples",
+            "name": "The examples",
+            "state": "done"
+          },
+          {
+            "id": "guide",
+            "name": "The guide"
+          }
+        ]
+      }
+    ],
+    "qa": [],
+    "qaMax": 3,
+    "open": [
+      {
+        "text": "Two entries of one name and one number are not settled.",
+        "raised": "implementation-stage S3",
+        "ref": "plan.md#22-two-of-one-number"
+      },
+      {
+        "text": "The tool's name may change.",
+        "raised": "plan-accepted",
+        "resolved": "2027-03-12T07:00:00Z"
+      }
+    ],
+    "event": {
+      "name": "implementation-stage",
+      "at": "2027-03-12T07:20:00Z",
+      "note": "S4 reported done; S5 next"
+    },
+    "waits": [
+      {
+        "step": "plan",
+        "since": "2027-03-11T11:00:00Z",
+        "ended": "2027-03-11T12:30:00Z",
+        "by": "halted"
+      }
+    ],
+    "outages": [
+      {
+        "step": "implementation",
+        "since": "2027-03-11T17:00:00Z",
+        "ended": "2027-03-12T06:30:00Z",
+        "reason": "The computer was off."
+      }
+    ],
+    "history": {
+      "sizing": [
+        {
+          "since": null,
+          "ended": "2027-03-11T07:00:00Z",
+          "endedBy": "sized",
+          "to": "interview"
+        }
+      ],
+      "interview": [
+        {
+          "since": "2027-03-11T07:00:00Z",
+          "ended": "2027-03-11T07:20:00Z",
+          "endedBy": "research-planning",
+          "to": "research",
+          "interview": [
+            {
+              "text": "Which lists take the order?",
+              "options": [
+                "Every list.",
+                "The lists of a page."
+              ],
+              "answer": "Every list.",
+              "asked": "2027-03-11T07:05:00Z",
+              "answered": "2027-03-11T07:18:00Z"
+            },
+            {
+              "text": "May a list keep its old order?",
+              "options": [],
+              "answer": "No.",
+              "asked": "2027-03-11T07:05:00Z",
+              "answered": "2027-03-11T07:19:00Z"
+            }
+          ]
+        }
+      ],
+      "research": [
+        {
+          "since": "2027-03-11T07:20:00Z",
+          "ended": "2027-03-11T09:00:00Z",
+          "endedBy": "research-complete",
+          "to": "plan",
+          "research": {
+            "phase": "complete",
+            "drafted": 2,
+            "since": {
+              "planning": "2027-03-11T07:20:00Z",
+              "research": "2027-03-11T07:40:00Z",
+              "verification": "2027-03-11T08:40:00Z",
+              "complete": "2027-03-11T09:00:00Z"
+            }
+          },
+          "questions": [
+            {
+              "question": "order",
+              "rows": [
+                "order-key"
+              ],
+              "findings": "research/order.md",
+              "state": "complete",
+              "started": "2027-03-11T07:40:00Z",
+              "returned": "2027-03-11T08:20:00Z"
+            },
+            {
+              "question": "stable-sorts",
+              "rows": [
+                "stable-sort",
+                "page-sort"
+              ],
+              "findings": "research/stable-sorts.md",
+              "state": "complete",
+              "started": "2027-03-11T07:40:00Z",
+              "returned": "2027-03-11T08:35:00Z"
+            }
+          ]
+        }
+      ],
+      "plan": [
+        {
+          "since": "2027-03-11T09:00:00Z",
+          "ended": "2027-03-11T11:00:00Z",
+          "endedBy": "halted",
+          "held": true,
+          "to": "halted",
+          "asked": [
+            {
+              "step": "plan",
+              "text": "Do older files keep their lists as they are?",
+              "options": [
+                "Leave them.",
+                "Order them when they are read."
+              ],
+              "answer": "Order them when they are read.",
+              "asked": "2027-03-11T11:00:00Z",
+              "answered": "2027-03-11T12:30:00Z"
+            }
+          ],
+          "plan": {
+            "state": "writing",
+            "stages": [
+              {
+                "id": "write",
+                "state": "done",
+                "started": "2027-03-11T09:00:00Z",
+                "finished": "2027-03-11T10:40:00Z",
+                "report": "The plan names every list."
+              },
+              {
+                "id": "check",
+                "state": "current",
+                "started": "2027-03-11T10:40:00Z"
+              },
+              {
+                "id": "consequences",
+                "state": "todo"
+              },
+              {
+                "id": "report",
+                "state": "todo"
+              }
+            ]
+          }
+        },
+        {
+          "since": "2027-03-11T12:30:00Z",
+          "ended": "2027-03-11T13:30:00Z",
+          "endedBy": "plan-accepted",
+          "to": "branch",
+          "plan": {
+            "state": "writing",
+            "stages": [
+              {
+                "id": "write",
+                "state": "done",
+                "started": "2027-03-11T09:00:00Z",
+                "finished": "2027-03-11T10:40:00Z",
+                "report": "The plan names every list."
+              },
+              {
+                "id": "check",
+                "state": "done",
+                "started": "2027-03-11T10:40:00Z",
+                "finished": "2027-03-11T13:00:00Z",
+                "report": "Older files are covered.",
+                "result": "accepted"
+              },
+              {
+                "id": "consequences",
+                "state": "done",
+                "started": "2027-03-11T13:00:00Z",
+                "finished": "2027-03-11T13:15:00Z",
+                "report": "The pages follow the lists."
+              },
+              {
+                "id": "report",
+                "state": "done",
+                "started": "2027-03-11T13:15:00Z",
+                "finished": "2027-03-11T13:30:00Z",
+                "report": "The plan was accepted."
+              }
+            ]
+          }
+        }
+      ],
+      "branch": [
+        {
+          "since": "2027-03-11T13:30:00Z",
+          "ended": "2027-03-11T13:35:00Z",
+          "endedBy": "branch-cut",
+          "to": "implementation",
+          "branch": "feat/issue-61-list-order"
+        }
+      ],
+      "implementation": [
+        {
+          "since": "2027-03-11T13:35:00Z",
+          "ended": "2027-03-11T17:00:00Z",
+          "endedBy": "outage",
+          "held": true,
+          "outage": "The computer was off.",
+          "to": "implementation",
+          "detail": "Alike entries were being kept in place.",
+          "stages": [
+            {
+              "id": "S1",
+              "name": "The number of an entry",
+              "state": "done",
+              "rows": [
+                "order-key",
+                "sort-tool"
+              ],
+              "started": "2027-03-11T13:35:00Z",
+              "finished": "2027-03-11T14:30:00Z",
+              "report": "Lists and the tool sort by number."
+            },
+            {
+              "id": "S2",
+              "name": "The first check",
+              "kind": "check",
+              "state": "done",
+              "result": "passed",
+              "started": "2027-03-11T14:30:00Z",
+              "finished": "2027-03-11T14:50:00Z",
+              "report": "Every list keeps its order."
+            },
+            {
+              "id": "S3",
+              "name": "Alike entries",
+              "state": "current",
+              "rows": [
+                "stable-sort"
+              ],
+              "started": "2027-03-11T14:50:00Z"
+            },
+            {
+              "id": "S4",
+              "name": "The second check",
+              "kind": "check",
+              "state": "todo"
+            }
+          ]
+        }
+      ]
+    },
+    "blockers": {
+      "waitsOn": [
+        {
+          "issue": 46,
+          "repo": "other-owner/example-lib",
+          "state": "OPEN",
+          "build": "pre-built",
+          "locality": "local-organization"
+        },
+        {
+          "issue": 40,
+          "state": "CLOSED",
+          "stateReason": "NOT_PLANNED",
+          "build": "dropped",
+          "locality": "local-repository"
+        },
+        {
+          "issue": 11,
+          "repo": "outside-owner/example-tool",
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "external"
+        }
+      ],
+      "blocks": []
+    }
+  }
+}

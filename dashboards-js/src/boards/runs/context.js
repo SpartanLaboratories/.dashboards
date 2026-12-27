@@ -2,11 +2,12 @@
 // open issues on no roadmap, its issue boards and a document. Each is given its key and its place; which Cards hold
 // them, and what a Card says where it has none, is each kind's. Every function here is pure.
 import { Text } from "../../elements/elements.js";
+import { closedWord } from "../dependencies.js";
 import { issueIdentity, selectionKey } from "../links.js";
 import { captionOf, lineOf, momentText, sampleBox, titleLine } from "../parts.js";
+import { systemOf, systemTone } from "../systems.js";
 import { joined } from "../words.js";
-import { asIssue, systemOf } from "./row.js";
-import { closedWord, systemTone } from "./states.js";
+import { asIssue } from "./row.js";
 
 /** @import { Action, BoardElement } from "../../elements/types.js" */
 /** @import { Place } from "../parts.js" */
@@ -39,7 +40,8 @@ function stateCaption(key, { state, stateReason }) {
 }
 
 /**
- * The roadmap of a repository: each of its tracking issues, then the issues it lists, with their state on the tracker.
+ * The roadmap of a repository: each of its tracking issues, then the issues it lists, these with their state on the
+ * tracker.
  * @param {string} key  what each line's key begins with
  * @param {WorkBoard} model
  * @param {Place} place  the repository's own

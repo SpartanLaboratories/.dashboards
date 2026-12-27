@@ -4,16 +4,11 @@
 // show every state the kind's tables hold.
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
+import { BUILDS, HOLDS, LOCALITIES } from "../../../../src/boards/dependencies.js";
+import { AS_BUILT } from "../../../../src/boards/looks.js";
+import { VERDICTS } from "../../../../src/boards/reviews.js";
 import { workBoard } from "../../../../src/boards/work-board/kind.js";
-import {
-  AS_BUILT,
-  BUILDS,
-  HOLDS,
-  IMPACTS,
-  LOCALITIES,
-  ROW_STATES,
-  VERDICTS,
-} from "../../../../src/boards/runs/states.js";
+import { IMPACTS, ROW_STATES } from "../../../../src/boards/runs/states.js";
 import { PATTERNS } from "../../../../src/elements/patterns.js";
 import { validate } from "../../../../src/elements/validate.js";
 import { boardKindOfDocument } from "../../../../src/kinds/registry.js";
@@ -51,6 +46,7 @@ describe("src/boards/work-board/kind.js, on the fixture boards", () => {
 
   it("refuses no document, one of another schema, one with a field at fault, and one nested too deep", () => {
     const board = { schema: "work-board/1", repo: "o/r" };
+    // One level more than the 32 that issues nest at most.
     const nested = Array.from({ length: 33 }, (_, index) => ({ issue: index + 1, parent: index || null }));
     /** @type {readonly (readonly [readonly unknown[], string])[]} */
     const refused = [

@@ -2,7 +2,8 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { contextPanel } from "../../../../src/boards/work-board/context.js";
-import { at, boardOf, keys, lines } from "../runs/models.js";
+import { boardOf } from "../runs/models.js";
+import { at, keys, lines } from "../trees.js";
 
 /** @param {object} [fields] */
 function panelOf(fields) {

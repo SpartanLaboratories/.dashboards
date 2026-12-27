@@ -1,0 +1,341 @@
+{
+  "$comment": "A made-up board of a run at the fixes of its first review, read from its live view.",
+  "schema": "plan-board/1",
+  "repo": "other-owner/.example-boards",
+  "issue": 12,
+  "slug": "12-index",
+  "folder": "docs/plans/10-vault/12-index",
+  "kind": "issue",
+  "status": "building",
+  "branch": "feat/issue-12-index",
+  "title": "Vault: the index",
+  "issueTitle": "Find a record without reading the whole file",
+  "function": "Keeps where each record stands, so that one is found at once.",
+  "sized": "2027-02-24T16:00:00Z",
+  "parent": {
+    "issue": 10,
+    "board": "../dashboard.html"
+  },
+  "baseline": {
+    "ref": "feat/issue-10-vault",
+    "sha": "2b3c4d5",
+    "date": "2027-02-24"
+  },
+  "systems": [
+    {
+      "slug": "vault-index",
+      "name": "index",
+      "top": "Vault",
+      "slot": 1,
+      "status": "built"
+    }
+  ],
+  "links": {
+    "boards": {},
+    "pages": {
+      "vault-index": "../../../dashboards/vault-index/index.html"
+    }
+  },
+  "issueBoards": {
+    "11": "../11-record-form/dashboard.html",
+    "14": "../14-compaction/dashboard.html"
+  },
+  "rows": [
+    {
+      "id": "key-form",
+      "group": "Code",
+      "name": "The form of a key",
+      "system": "vault-index",
+      "where": "`index.key()`",
+      "gap": {
+        "kind": "unclear",
+        "summary": "A key of two parts can be read in two ways.",
+        "evidence": [
+          "`a-b` and `c` read as `a` and `b-c`."
+        ]
+      },
+      "options": [
+        {
+          "id": "length-first",
+          "name": "The length before each part",
+          "verdict": "accepted",
+          "why": "No sign is kept from a key."
+        },
+        {
+          "id": "one-sign",
+          "name": "One sign between the parts",
+          "verdict": "declined",
+          "why": "The sign could stand in a part."
+        }
+      ],
+      "verdict": {
+        "kind": "build",
+        "summary": "Write the length of each part before it.",
+        "link": "plan.md#keys"
+      },
+      "asBuilt": {
+        "state": "in-progress",
+        "summary": "The first form lacked the length of the last part."
+      }
+    },
+    {
+      "id": "rebuild",
+      "group": "Code",
+      "name": "Making the index again",
+      "system": "vault-index",
+      "where": "`index.rebuild()`",
+      "gap": {
+        "kind": "missing",
+        "summary": "A lost index cannot be made again."
+      },
+      "options": [],
+      "verdict": {
+        "kind": "build",
+        "summary": "Read the file once and write the index beside it."
+      },
+      "asBuilt": {
+        "state": "in-progress"
+      }
+    },
+    {
+      "id": "index-tests",
+      "group": "Tests",
+      "name": "Tests of the index",
+      "system": "vault-index",
+      "gap": {
+        "kind": "untested",
+        "summary": "Nothing finds a record by its key."
+      },
+      "options": [],
+      "verdict": {
+        "kind": "build",
+        "summary": "Find every record of a file by its key."
+      },
+      "asBuilt": {
+        "state": "pending"
+      }
+    },
+    {
+      "id": "index-guide",
+      "group": "Documents",
+      "name": "The guide to the index",
+      "system": "vault-index",
+      "gap": {
+        "kind": "missing",
+        "summary": "Nothing says where the index stands."
+      },
+      "options": [],
+      "verdict": {
+        "kind": "build",
+        "summary": "Say where it stands and how it is made again."
+      },
+      "asBuilt": {
+        "state": "pending"
+      }
+    },
+    {
+      "id": "index-release",
+      "group": "Release",
+      "name": "The next version",
+      "system": "vault-index",
+      "gap": {
+        "kind": "due",
+        "summary": "The index is new."
+      },
+      "options": [],
+      "verdict": {
+        "kind": "build",
+        "summary": "It goes out with the vault."
+      },
+      "asBuilt": {
+        "state": "pending"
+      }
+    }
+  ],
+  "wip": {
+    "step": "remediation",
+    "since": "2027-03-12T07:40:00Z",
+    "updated": "2027-03-12T08:00:00Z",
+    "detail": "Resolution of the findings in `index.rebuild()`, after PR #52; the key form follows #11 and other-owner/example-lib#5.",
+    "steps": [
+      "sizing",
+      "plan",
+      "branch",
+      "implementation",
+      "qa",
+      "remediation",
+      "document",
+      "landing",
+      "merge",
+      "landed"
+    ],
+    "current": [
+      "key-form.built",
+      "rebuild.built"
+    ],
+    "qa": [
+      {
+        "pass": 1,
+        "verdict": "changes-requested",
+        "date": "2027-03-12",
+        "at": "2027-03-12T07:40:00Z",
+        "route": "re-plan-then-remediation",
+        "findings": {
+          "documentation": 1,
+          "test": 0,
+          "code": 2
+        },
+        "severity": {
+          "minor": 1,
+          "other": 2
+        },
+        "report": "build/reports/index/index.html"
+      }
+    ],
+    "qaMax": 3,
+    "remediation": {
+      "pass": 1,
+      "route": "re-plan-then-remediation",
+      "steps": [
+        {
+          "id": "plan-again",
+          "name": "Plan re-pass for Quality Review 1's findings",
+          "state": "done",
+          "started": "2027-03-12T07:44:00Z",
+          "finished": "2027-03-12T07:48:00Z",
+          "report": "The form of a key is planned anew.",
+          "reopened": "The last part needs its length too.",
+          "rounds": [
+            {
+              "started": "2027-03-12T07:40:00Z",
+              "finished": "2027-03-12T07:44:00Z",
+              "report": "The last part was left out."
+            }
+          ]
+        },
+        {
+          "id": "fixes",
+          "name": "Fixes",
+          "state": "current",
+          "started": "2027-03-12T07:48:00Z"
+        },
+        {
+          "id": "review",
+          "name": "Quality Review 2, of at most 3",
+          "state": "todo"
+        }
+      ]
+    },
+    "open": [
+      {
+        "text": "The form of a key waits for other-owner/example-lib#5.",
+        "raised": "quality review 1",
+        "ref": "plan.md#keys"
+      }
+    ],
+    "event": {
+      "name": "qa-pass",
+      "at": "2027-03-12T07:40:00Z",
+      "note": "Quality Review 1: changes requested"
+    },
+    "history": {
+      "plan": [
+        {
+          "since": "2027-02-25T09:00:00Z",
+          "ended": "2027-02-25T11:00:00Z",
+          "endedBy": "plan-accepted",
+          "to": "branch"
+        }
+      ],
+      "implementation": [
+        {
+          "since": "2027-02-26T09:30:00Z",
+          "ended": "2027-02-26T11:00:00Z",
+          "endedBy": "qa-pass",
+          "to": "qa",
+          "stages": [
+            {
+              "id": "S1",
+              "name": "The key",
+              "state": "done",
+              "rows": [
+                "key-form"
+              ],
+              "started": "2027-02-26T09:30:00Z",
+              "finished": "2027-02-26T10:10:00Z",
+              "report": "A key is written and read."
+            },
+            {
+              "id": "S2",
+              "name": "The index",
+              "state": "done",
+              "rows": [
+                "rebuild",
+                "index-tests"
+              ],
+              "started": "2027-02-26T10:10:00Z",
+              "finished": "2027-02-26T11:00:00Z",
+              "report": "The index is made again from the file."
+            }
+          ]
+        }
+      ],
+      "qa": [
+        {
+          "since": "2027-03-12T07:00:00Z",
+          "ended": "2027-03-12T07:40:00Z",
+          "endedBy": "qa-pass",
+          "to": "remediation",
+          "qa": [
+            {
+              "pass": 1,
+              "verdict": "changes-requested",
+              "at": "2027-03-12T07:40:00Z",
+              "route": "re-plan-then-remediation",
+              "findings": {
+                "documentation": 1,
+                "test": 0,
+                "code": 2
+              },
+              "severity": {
+                "minor": 1,
+                "other": 2
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "blockers": {
+      "waitsOn": [
+        {
+          "issue": 11,
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "build": "clear",
+          "locality": "local-repository"
+        },
+        {
+          "issue": 5,
+          "repo": "other-owner/example-lib",
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-organization"
+        },
+        {
+          "issue": 3,
+          "repo": "parent-owner/example-base",
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-parent-org"
+        }
+      ],
+      "blocks": [
+        {
+          "issue": 14,
+          "state": "OPEN"
+        }
+      ]
+    }
+  }
+}

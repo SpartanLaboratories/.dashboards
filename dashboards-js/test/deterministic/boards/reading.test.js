@@ -4,6 +4,8 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import {
+  blocksReader,
+  byIssue,
   checkOnce,
   countFrom,
   countsOf,
@@ -11,14 +13,18 @@ import {
   isObject,
   knownFirst,
   listOf,
+  namedOf,
   numberedOf,
   objectOf,
+  onceOf,
+  otherThan,
   present,
   problemsOf,
   readDocument,
   readFirst,
   readFlag,
   readText,
+  waitsOnReader,
 } from "../../../src/boards/reading.js";
 
 /** @typedef {import("../../../src/boards/reading.js").Gathered} Gathered */
@@ -191,5 +197,34 @@ describe("src/boards/reading.js", () => {
     assert.deepStrictEqual(readFirst(documents, readOne), first);
     assert.deepStrictEqual(readOne(frozen(bad())), faulty);
     assert.deepStrictEqual(documents, [good(), bad()]);
+  });
+
+  it("reads issues, names and plain values alike each time, with another between, and changes nothing in them", () => {
+    /** @type {readonly (readonly [import("../../../src/boards/reading.js").Reader<unknown>, unknown, unknown])[]} */
+    const cases = [
+      [otherThan("o/r"), "o/lib", "o/lib"],
+      [waitsOnReader("o/r"), [{ issue: 2, repo: "o/r" }, { issue: 2 }], [{ issue: 2 }, { issue: 2 }]],
+      [blocksReader("o/r"), [{ issue: 3, hold: "blocks" }], [{ issue: 3, hold: "blocks" }]],
+      [namedOf(readText), { b: "1", a: "2" }, [["a", "2"], ["b", "1"]]],
+      [onceOf(readText), ["a", "b", "a"], ["a", "b", "a"]],
+    ];
+    for (const [reader, value, expected] of cases) {
+      const given = frozen(structuredClone(value));
+      const told = () => {
+        /** @type {Gathered[]} */
+        const found = [];
+        return { value: reader(given, [], found), found };
+      };
+      const first = told();
+      cases.forEach(([other, between]) => other(between, [], []));
+      assert.deepStrictEqual(first.value, expected);
+      assert.deepStrictEqual(told(), first);
+      assert.deepStrictEqual(given, value);
+    }
+    const identity = byIssue("o/r");
+    const entry = Object.freeze({ issue: 5, repo: "o/lib" });
+    assert.deepStrictEqual(identity(entry), ["o/lib#5", "issue"]);
+    assert.deepStrictEqual(identity({ issue: 6 }), ["#6", "issue"]);
+    assert.deepStrictEqual(identity(entry), ["o/lib#5", "issue"]);
   });
 });

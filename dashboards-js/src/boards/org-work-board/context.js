@@ -1,13 +1,13 @@
-// What stands under the Tabs of an org work board: the Context, four Cards of every repository's roadmap, its open
-// issues on no roadmap, its boards and documents, and the repositories the board does not show, with the Legend of the
-// colours the Cards draw. Every function here is pure.
+// What stands under the Tabs of an org work board: the Context, which is four Cards: the roadmap of every
+// repository, its open issues on no roadmap, its boards and documents, and the repositories the board does not show;
+// with the Legend of the colours the Cards draw. Every function here is pure.
 import { openLink } from "../../elements/actions.js";
 import { Card, Group, Panel, Text } from "../../elements/elements.js";
 import { grid } from "../../elements/placements.js";
 import { boardLink, fileUrl, githubUrl } from "../links.js";
 import { captionOf, kept, legendOf, lineOf } from "../parts.js";
 import { boardLines, countLine, documentLine, roadmapLines, unscheduledLines } from "../runs/context.js";
-import { systemEntries } from "../runs/systems.js";
+import { systemEntries } from "../systems.js";
 import { counted } from "../words.js";
 import { repositoriesOf } from "./places.js";
 
@@ -51,8 +51,8 @@ function groupedCard(name, text, count, drawn, linesOf, none) {
 }
 
 /**
- * The lines of a repository's boards and documents: its own work board, its state board and its guide where the data
- * names them, and the issue boards this board can open.
+ * The lines of a repository's boards and documents: its own work board; its state board and its README of plans, where
+ * the data names them; and the issue boards this board can open.
  * @param {string} group  what the lines' keys begin with
  * @param {Drawn} args  the repository, which gives repository and board
  * @returns {readonly (BoardElement | undefined)[]}

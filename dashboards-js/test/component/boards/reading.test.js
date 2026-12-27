@@ -3,13 +3,19 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import {
+  MAX_LEVELS,
+  blocksReader,
+  byIssue,
   checkOnce,
   countFrom,
   countsOf,
   listOf,
+  namedOf,
   numberedOf,
   objectOf,
   onceBy,
+  onceOf,
+  otherThan,
   present,
   problemsOf,
   readDocument,
@@ -20,6 +26,7 @@ import {
   readRepository,
   readStamp,
   readText,
+  waitsOnReader,
   withOneOf,
 } from "../../../src/boards/reading.js";
 import { success } from "../../../src/kinds/outcome.js";
@@ -268,5 +275,57 @@ describe("src/boards/reading.js", () => {
     };
     assert.deepEqual(said("on the board"), ['must stand once on the board. type string ("a") stands before it']);
     assert.deepEqual(said(), ['must stand once in its list. type string ("a") stands before it']);
+  });
+
+  it("holds a tree to 32 levels", () => {
+    assert.equal(MAX_LEVELS, 32);
+  });
+
+  it("leaves out the board's own repository", () => {
+    assert.deepEqual(reading(otherThan("o/r"), "o/r"), { read: undefined, faults: [] });
+    assert.deepEqual(reading(otherThan("o/r"), "o/lib"), { read: "o/lib", faults: [] });
+    assert.deepEqual(reading(otherThan("o/r"), "x"), { read: undefined, faults: ["field-form at "] });
+  });
+
+  it("identifies an entry by its issue", () => {
+    const identity = byIssue("o/r");
+    assert.deepEqual(identity({ issue: 5 }), ["#5", "issue"]);
+    assert.deepEqual(identity({ issue: 5, repo: "o/lib" }), ["o/lib#5", "issue"]);
+    assert.equal(identity({}), undefined);
+  });
+
+  it("reads what waits on what and what is held up, each issue once and the own repository left out", () => {
+    for (const reader of [waitsOnReader("o/r"), blocksReader("o/r")]) {
+      assert.deepEqual(reading(reader, [{ repo: "o/lib" }]).faults, ["field-required at 0"]);
+      assert.deepEqual(reading(reader, [{ issue: 5 }, { issue: 5, repo: "o/r" }]), {
+        read: [{ issue: 5 }, { issue: 5 }],
+        faults: ["entry-once at 1.issue"],
+      });
+    }
+    assert.deepEqual(reading(waitsOnReader("o/r"), [{ issue: 5, locality: null, build: "clear" }]).read, [
+      { issue: 5, locality: null, build: "clear" },
+    ]);
+    assert.deepEqual(reading(blocksReader("o/r"), [{ issue: 5, hold: "enables" }]).read, [
+      { issue: 5, hold: "enables" },
+    ]);
+  });
+
+  it("reads names as pairs in the order of their code units, and nothing under what is no name", () => {
+    assert.deepEqual(reading(namedOf(readText), { b: "1", a: "2", B: "3" }), {
+      read: [["B", "3"], ["a", "2"], ["b", "1"]],
+      faults: [],
+    });
+    assert.deepEqual(reading(namedOf(readText), { "a b": 1 }), { read: [], faults: ["field-form at a b"] });
+    assert.deepEqual(reading(namedOf(readText), []), { read: undefined, faults: ["field-type at "] });
+    assert.deepEqual(reading(namedOf(readText), { a: 1 }), { read: [], faults: ["field-type at a"] });
+  });
+
+  it("reads plain values that each stand once", () => {
+    const { read, faults } = reading(onceOf(readName), ["a", "b"]);
+    assert.deepEqual(read, ["a", "b"]);
+    assert.deepEqual(faults, []);
+    assert.ok(Object.isFrozen(read));
+    assert.deepEqual(reading(onceOf(readName), ["a", 5, "a"]).faults, ["field-type at 1", "entry-once at 2"]);
+    assert.deepEqual(reading(onceOf(readName), 5), { read: undefined, faults: ["field-type at "] });
   });
 });

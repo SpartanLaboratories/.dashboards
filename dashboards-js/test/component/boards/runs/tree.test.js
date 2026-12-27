@@ -4,7 +4,8 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { Group } from "../../../../src/elements/elements.js";
 import { runsOf } from "../../../../src/boards/runs/tree.js";
-import { at, boardOf, elementsOf, keys, lines, wordsOf } from "./models.js";
+import { at, elementsOf, keys, lines, wordsOf } from "../trees.js";
+import { boardOf } from "./models.js";
 
 /**
  * The runs of a board, in a Group of the test's own.

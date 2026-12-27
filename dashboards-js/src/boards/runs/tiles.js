@@ -1,7 +1,7 @@
 // The six Tiles of a board of runs, each a count of the Rows of every repository it shows together, two of them with a
 // bar of what the count is made of. Every function here is pure.
-import { ShareBar, Tile } from "../../elements/elements.js";
-import { boxEntry, captionOf, chipsOf, kept, legendOf, lineOf } from "../parts.js";
+import { captionOf, chipsOf, lineOf } from "../parts.js";
+import { sharesOf, tileOf } from "../tiles.js";
 import { counted, joined } from "../words.js";
 import { issueIn } from "./row.js";
 import { ROW_STATES, rowStatus, shownState } from "./states.js";
@@ -12,8 +12,8 @@ import { ROW_STATES, rowStatus, shownState } from "./states.js";
 /** @import { RowState } from "./states.js" */
 
 /**
- * How a Tile's bar shows the Rows of a state, in the order the bar has them; landed, whether the Tile Landed's bar has
- * them too.
+ * How a Tile's bar shows the Rows of a state, in the order the bar has them: status, the state; word, its words; tone,
+ * its colour; planned, whether the Legend draws it dashed; and landed, whether the Tile Landed's bar has them too.
  * @typedef {{
  *   readonly status: RowState;
  *   readonly word: string;
@@ -42,21 +42,6 @@ const SHARES = Object.freeze([
 ]);
 
 /**
- * A Tile: its name, its count and its caption, and what else it holds.
- * @param {string} name  its name in its key
- * @param {string} text  its name
- * @param {number} count
- * @param {string | BoardElement} note  its caption
- * @param {readonly (BoardElement | undefined)[]} [more]  undefined ones are left out
- * @returns {BoardElement}
- */
-function tileOf(name, text, count, note, more = []) {
-  const key = `tile/${name}`;
-  const caption = typeof note === "string" ? captionOf(`${key}/note`, note) : note;
-  return Tile({ key, text, figure: String(count), children: kept([caption, ...more]) });
-}
-
-/**
  * The six Tiles, counted over the Rows of every repository together.
  * @param {readonly WorkBoard[]} models  each repository's, in the board's order
  * @param {string} note  the caption of the first Tile
@@ -76,22 +61,17 @@ export function tilesOf(models, note, place) {
   /** @param {RowState} state @param {string} words */
   const clause = (state, words) => (count(state) > 0 ? `${count(state)} ${words}` : undefined);
   /** @param {string} name @param {readonly Share[]} shares */
-  const barOf = (name, shares) => {
-    const drawn = shares.filter(({ status }) => count(status) > 0);
-    const parts = drawn.map(({ status, word, tone }) => ({
-      key: `tile/${name}/bar/${status}`,
-      value: count(status),
-      text: `${ROW_STATES[status].glyph} ${word}`,
-      tone,
-    }));
-    const entries = drawn.map(({ status, word, tone, planned }) => {
-      const look = { tone, planned: planned === true };
-      return boxEntry(`tile/${name}/legend/${status}`, look, `${ROW_STATES[status].glyph} ${word}`);
-    });
-    return drawn.length === 0
-      ? []
-      : [ShareBar({ key: `tile/${name}/bar`, parts }), legendOf(`tile/${name}/legend`, undefined, entries)];
-  };
+  const barOf = (name, shares) =>
+    sharesOf(
+      name,
+      shares.map(({ status, word, tone, planned = false }) => ({
+        name: status,
+        value: count(status),
+        text: `${ROW_STATES[status].glyph} ${word}`,
+        tone,
+        planned,
+      })),
+    );
 
   const next = models.flatMap(({ repo, rows: own }) =>
     own.filter((row) => rowStatus(row) === "next").map(issueIn(repo)),
@@ -119,11 +99,11 @@ export function tilesOf(models, note, place) {
   ]);
   const landedShares = SHARES.filter((share) => share.landed === true);
   return [
-    tileOf("runs", "Runs", rows.length, note, barOf("runs", SHARES)),
-    tileOf("active", "Active now", rows.filter(({ active }) => active).length, "in a FullPulse below"),
-    tileOf("waiting", "Waiting on you", count("halted"), "halted runs"),
-    tileOf("landed", "Landed", count("landed"), landed || "merged", barOf("landed", landedShares)),
-    tileOf("next", "Up next", next.length, (next.length > 0 ? upNext : undefined) ?? "no unit named next"),
-    tileOf("not-started", "Not started", count("not-started") + count("no-board"), notStarted || "none"),
+    tileOf("runs", "Runs", String(rows.length), note, barOf("runs", SHARES)),
+    tileOf("active", "Active now", String(rows.filter(({ active }) => active).length), "in a FullPulse below"),
+    tileOf("waiting", "Waiting on you", String(count("halted")), "halted runs"),
+    tileOf("landed", "Landed", String(count("landed")), landed || "merged", barOf("landed", landedShares)),
+    tileOf("next", "Up next", String(next.length), (next.length > 0 ? upNext : undefined) ?? "no unit named next"),
+    tileOf("not-started", "Not started", String(count("not-started") + count("no-board")), notStarted || "none"),
   ];
 }

@@ -8,9 +8,9 @@ import {
   reviewSlots,
   timeByKind,
   timeOf,
-  visitParts,
   visitsOf,
 } from "../../../../src/boards/runs/run.js";
+import { visitParts } from "../../../../src/boards/visits.js";
 import { rowOf } from "./models.js";
 
 /** @param {object} fields @param {object} [row] */
@@ -58,6 +58,7 @@ describe("src/boards/runs/run.js", () => {
 
   it("reads the time of a moment by its stamp, else by its day", () => {
     assert.equal(timeOf({ written: "x", stamp: "x", seconds: 5, day: 0 }, 7), 5);
+    // Seven seconds into the second day: 86,400 and 7.
     assert.equal(timeOf({ written: "1970-01-02", day: 1 }, 7), 86407);
     assert.equal(timeOf({ written: "soon" }, 7), undefined);
     assert.equal(timeOf(undefined, 7), undefined);

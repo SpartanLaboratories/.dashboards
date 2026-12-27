@@ -3,7 +3,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { weekEntries, weeksModel, weeksOf } from "../../../../src/boards/org-work-board/weeks.js";
-import { at, elementsOf, keys, lines, wordsOf } from "../runs/models.js";
+import { at, elementsOf, keys, lines, wordsOf } from "../trees.js";
 import { boardData, boardsFrom, repositoryData } from "./models.js";
 
 /**

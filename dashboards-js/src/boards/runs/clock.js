@@ -8,9 +8,10 @@ import { DAY_SECONDS, MAX_SECOND, MIN_SECOND, dayOfSecond, formatStamp, shortDay
 import { issueIdentity, selectionKey } from "../links.js";
 import { workLabel, workTone } from "../names.js";
 import { captionOf, cellOf, kept, legendEntry, legendOf } from "../parts.js";
+import { kindEntries, visitIdentity, visitWords } from "../visits.js";
 import { counted, spanWords } from "../words.js";
 import { issueWords } from "./row.js";
-import { activeWords, kindEntries, timeOf, visitIdentity, visitWords, visitsOf } from "./run.js";
+import { activeWords, timeOf, visitsOf } from "./run.js";
 import { rowStatus } from "./states.js";
 
 /** @import { BoardElement, Part, TabElement, Tone } from "../../elements/types.js" */
@@ -18,7 +19,7 @@ import { rowStatus } from "./states.js";
 /** @import { Row as Issue, Visit, WorkBoard } from "./types.js" */
 
 const NOON = DAY_SECONDS / 2;
-// Visits no farther apart than this stand on one piece of the clock, and a piece reaches this far past them.
+// Visits no farther apart than JOIN_SECONDS stand on one piece of the clock, which reaches PAD_SECONDS past them.
 const JOIN_SECONDS = 90 * 60;
 const PAD_SECONDS = 15 * 60;
 
@@ -136,7 +137,7 @@ export function clockRuns(models) {
 
 /**
  * The windows of the clock, the one of the most at once last.
- * @param {ReturnType<typeof clockRuns>} args  the runs of the clock, one with a run, which gives runs and peak
+ * @param {ReturnType<typeof clockRuns>} args  the runs of the clock, at least one, which gives runs and peak
  * @returns {readonly Window[]}
  */
 function windowsOf({ runs, peak }) {

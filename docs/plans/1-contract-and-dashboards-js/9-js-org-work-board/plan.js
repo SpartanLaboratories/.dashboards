@@ -10,7 +10,7 @@ window.dashboardLive&&window.dashboardLive("plan",
   "title": "The org work board's JavaScript definition",
   "issueTitle": "The org work board's JavaScript definition",
   "function": "The org work board becomes the second kind of board `dashboards-js` can make: its data, `org-work-board/2` with `/1` read alike, is read, checked and turned into a `board-elements/1` document, each repository's Rows through the parts of the repository work board. A fixture board joins the contract with the document it must give, which the Kotlin library is held to later. It is unit 6 of #1 and lands after #8.",
-  "status": "building",
+  "status": "built",
   "sized": "2026-12-26T01:24:52Z",
   "parent": {
     "issue": 1,
@@ -23,7 +23,870 @@ window.dashboardLive&&window.dashboardLive("plan",
     "sha": "093237188bb73cf4c6864a5298682afb150df94f",
     "date": "2026-12-25"
   },
-  "asBuilt": null,
+  "asBuilt": {
+    "sha": "2447ddaefd56549340c98c48c64e24af2b192956",
+    "merge": "2447ddaefd56549340c98c48c64e24af2b192956",
+    "pr": 51,
+    "date": "2026-12-26",
+    "at": "2026-12-26T06:59:24Z",
+    "footprint": {
+      "computed": {
+        "base": "0932371",
+        "merge": "2447dda",
+        "from": "git diff --numstat --no-renames"
+      },
+      "totals": {
+        "files": 141,
+        "add": 65089,
+        "del": 14565,
+        "byKind": {
+          "code": {
+            "files": 49,
+            "add": 26333,
+            "del": 4705
+          },
+          "tests": {
+            "files": 56,
+            "add": 6421,
+            "del": 3601
+          },
+          "documents": {
+            "files": 11,
+            "add": 3465,
+            "del": 29
+          },
+          "boards": {
+            "files": 25,
+            "add": 28870,
+            "del": 6230
+          }
+        }
+      },
+      "tree": [
+        {
+          "path": "docs/",
+          "files": 32,
+          "add": 32282,
+          "del": 6242,
+          "kinds": {
+            "documents": 3424,
+            "boards": 35100
+          },
+          "system": null,
+          "children": [
+            {
+              "path": "docs/plans/",
+              "files": 19,
+              "add": 30978,
+              "del": 5518,
+              "kinds": {
+                "documents": 3424,
+                "boards": 33072
+              },
+              "system": null,
+              "children": [
+                {
+                  "path": "docs/plans/1-contract-and-dashboards-js/",
+                  "files": 16,
+                  "add": 30252,
+                  "del": 5332,
+                  "kinds": {
+                    "documents": 3424,
+                    "boards": 32160
+                  },
+                  "system": null,
+                  "children": [
+                    {
+                      "path": "docs/plans/1-contract-and-dashboards-js/9-js-org-work-board/",
+                      "files": 6,
+                      "add": 19561,
+                      "del": 0,
+                      "kinds": {
+                        "documents": 3392,
+                        "boards": 16169
+                      },
+                      "system": null
+                    },
+                    {
+                      "path": "docs/plans/1-contract-and-dashboards-js/8-js-work-board/",
+                      "files": 4,
+                      "add": 4348,
+                      "del": 1312,
+                      "kinds": {
+                        "documents": 13,
+                        "boards": 5647
+                      },
+                      "system": null
+                    },
+                    {
+                      "path": "docs/plans/1-contract-and-dashboards-js/5-contract/",
+                      "files": 1,
+                      "add": 3,
+                      "del": 2,
+                      "kinds": {
+                        "documents": 5
+                      },
+                      "system": null
+                    },
+                    {
+                      "path": "docs/plans/1-contract-and-dashboards-js/6-js-elements/",
+                      "files": 1,
+                      "add": 1,
+                      "del": 1,
+                      "kinds": {
+                        "documents": 2
+                      },
+                      "system": null
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "path": "docs/dashboards/",
+              "files": 13,
+              "add": 1304,
+              "del": 724,
+              "kinds": {
+                "boards": 2028
+              },
+              "system": null,
+              "children": [
+                {
+                  "path": "docs/dashboards/dashboards-js-board-definitions/",
+                  "files": 4,
+                  "add": 1024,
+                  "del": 518,
+                  "kinds": {
+                    "boards": 1542
+                  },
+                  "system": null
+                },
+                {
+                  "path": "docs/dashboards/dashboards-js-board-kinds/",
+                  "files": 4,
+                  "add": 82,
+                  "del": 78,
+                  "kinds": {
+                    "boards": 160
+                  },
+                  "system": null
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "path": "dashboards-js/",
+          "files": 100,
+          "add": 13006,
+          "del": 8306,
+          "kinds": {
+            "code": 11290,
+            "tests": 10022
+          },
+          "system": null,
+          "systems": 3,
+          "children": [
+            {
+              "path": "dashboards-js/src/",
+              "files": 44,
+              "add": 6585,
+              "del": 4705,
+              "kinds": {
+                "code": 11290
+              },
+              "system": null,
+              "systems": 3,
+              "children": [
+                {
+                  "path": "dashboards-js/src/boards/",
+                  "files": 42,
+                  "add": 6578,
+                  "del": 4699,
+                  "kinds": {
+                    "code": 11277
+                  },
+                  "system": "dashboards-js-board-definitions",
+                  "children": [
+                    {
+                      "path": "dashboards-js/src/boards/work-board/",
+                      "files": 15,
+                      "add": 110,
+                      "del": 4671,
+                      "kinds": {
+                        "code": 4781
+                      },
+                      "system": "dashboards-js-board-definitions"
+                    },
+                    {
+                      "path": "dashboards-js/src/boards/runs/",
+                      "files": 14,
+                      "add": 4703,
+                      "del": 0,
+                      "kinds": {
+                        "code": 4703
+                      },
+                      "system": "dashboards-js-board-definitions"
+                    },
+                    {
+                      "path": "dashboards-js/src/boards/org-work-board/",
+                      "files": 9,
+                      "add": 1375,
+                      "del": 0,
+                      "kinds": {
+                        "code": 1375
+                      },
+                      "system": "dashboards-js-board-definitions"
+                    }
+                  ]
+                },
+                {
+                  "path": "dashboards-js/src/kinds/",
+                  "files": 1,
+                  "add": 4,
+                  "del": 3,
+                  "kinds": {
+                    "code": 7
+                  },
+                  "system": "dashboards-js-board-kinds"
+                }
+              ]
+            },
+            {
+              "path": "dashboards-js/test/",
+              "files": 56,
+              "add": 6421,
+              "del": 3601,
+              "kinds": {
+                "tests": 10022
+              },
+              "system": "dashboards-js",
+              "children": [
+                {
+                  "path": "dashboards-js/test/component/",
+                  "files": 43,
+                  "add": 5750,
+                  "del": 3490,
+                  "kinds": {
+                    "tests": 9240
+                  },
+                  "system": "dashboards-js",
+                  "children": [
+                    {
+                      "path": "dashboards-js/test/component/boards/",
+                      "files": 42,
+                      "add": 5747,
+                      "del": 3488,
+                      "kinds": {
+                        "tests": 9235
+                      },
+                      "system": "dashboards-js"
+                    },
+                    {
+                      "path": "dashboards-js/test/component/kinds/",
+                      "files": 1,
+                      "add": 3,
+                      "del": 2,
+                      "kinds": {
+                        "tests": 5
+                      },
+                      "system": "dashboards-js"
+                    }
+                  ]
+                },
+                {
+                  "path": "dashboards-js/test/nonfunctional/",
+                  "files": 3,
+                  "add": 254,
+                  "del": 80,
+                  "kinds": {
+                    "tests": 334
+                  },
+                  "system": "dashboards-js",
+                  "children": [
+                    {
+                      "path": "dashboards-js/test/nonfunctional/boards/",
+                      "files": 3,
+                      "add": 254,
+                      "del": 80,
+                      "kinds": {
+                        "tests": 334
+                      },
+                      "system": "dashboards-js"
+                    }
+                  ]
+                },
+                {
+                  "path": "dashboards-js/test/deterministic/",
+                  "files": 7,
+                  "add": 221,
+                  "del": 30,
+                  "kinds": {
+                    "tests": 251
+                  },
+                  "system": "dashboards-js",
+                  "children": [
+                    {
+                      "path": "dashboards-js/test/deterministic/boards/",
+                      "files": 7,
+                      "add": 221,
+                      "del": 30,
+                      "kinds": {
+                        "tests": 251
+                      },
+                      "system": "dashboards-js"
+                    }
+                  ]
+                },
+                {
+                  "path": "dashboards-js/test/gating/",
+                  "files": 2,
+                  "add": 158,
+                  "del": 1,
+                  "kinds": {
+                    "tests": 159
+                  },
+                  "system": "dashboards-js",
+                  "children": [
+                    {
+                      "path": "dashboards-js/test/gating/boards/",
+                      "files": 2,
+                      "add": 158,
+                      "del": 1,
+                      "kinds": {
+                        "tests": 159
+                      },
+                      "system": "dashboards-js"
+                    }
+                  ]
+                },
+                {
+                  "path": "dashboards-js/test/e2e/",
+                  "files": 1,
+                  "add": 38,
+                  "del": 0,
+                  "kinds": {
+                    "tests": 38
+                  },
+                  "system": "dashboards-js",
+                  "children": [
+                    {
+                      "path": "dashboards-js/test/e2e/boards/",
+                      "files": 1,
+                      "add": 38,
+                      "del": 0,
+                      "kinds": {
+                        "tests": 38
+                      },
+                      "system": "dashboards-js"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "path": "contract/",
+          "files": 6,
+          "add": 19753,
+          "del": 4,
+          "kinds": {
+            "code": 19748,
+            "documents": 9
+          },
+          "system": null,
+          "systems": 1,
+          "children": [
+            {
+              "path": "contract/fixtures/",
+              "files": 5,
+              "add": 19748,
+              "del": 0,
+              "kinds": {
+                "code": 19748
+              },
+              "system": "contract",
+              "children": [
+                {
+                  "path": "contract/fixtures/expected/",
+                  "files": 2,
+                  "add": 18468,
+                  "del": 0,
+                  "kinds": {
+                    "code": 18468
+                  },
+                  "system": "contract",
+                  "children": [
+                    {
+                      "path": "contract/fixtures/expected/other-owner/",
+                      "files": 1,
+                      "add": 13715,
+                      "del": 0,
+                      "kinds": {
+                        "code": 13715
+                      },
+                      "system": "contract"
+                    },
+                    {
+                      "path": "contract/fixtures/expected/example-owner/",
+                      "files": 1,
+                      "add": 4753,
+                      "del": 0,
+                      "kinds": {
+                        "code": 4753
+                      },
+                      "system": "contract"
+                    }
+                  ]
+                },
+                {
+                  "path": "contract/fixtures/boards/",
+                  "files": 3,
+                  "add": 1280,
+                  "del": 0,
+                  "kinds": {
+                    "code": 1280
+                  },
+                  "system": "contract",
+                  "children": [
+                    {
+                      "path": "contract/fixtures/boards/other-owner/",
+                      "files": 1,
+                      "add": 811,
+                      "del": 0,
+                      "kinds": {
+                        "code": 811
+                      },
+                      "system": "contract"
+                    },
+                    {
+                      "path": "contract/fixtures/boards/example-owner/",
+                      "files": 1,
+                      "add": 432,
+                      "del": 0,
+                      "kinds": {
+                        "code": 432
+                      },
+                      "system": "contract"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "largest": [
+        {
+          "path": "contract/fixtures/expected/other-owner/example-org/docs/plans/org-work-board/board.json",
+          "add": 13715,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "contract"
+        },
+        {
+          "path": "docs/plans/1-contract-and-dashboards-js/9-js-org-work-board/dashboard.html",
+          "add": 9196,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "contract/fixtures/expected/example-owner/example-org/docs/plans/org-work-board/board.json",
+          "add": 4753,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "contract"
+        },
+        {
+          "path": "docs/plans/1-contract-and-dashboards-js/9-js-org-work-board/plan.js",
+          "add": 3488,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-contract-and-dashboards-js/9-js-org-work-board/plan.json",
+          "add": 3485,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-contract-and-dashboards-js/dashboard.html",
+          "add": 2110,
+          "del": 1338,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-contract-and-dashboards-js/plan.js",
+          "add": 2110,
+          "del": 1338,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-contract-and-dashboards-js/plan.json",
+          "add": 2110,
+          "del": 1338,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-contract-and-dashboards-js/9-js-org-work-board/plan.md",
+          "add": 2592,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-contract-and-dashboards-js/8-js-work-board/dashboard.html",
+          "add": 1451,
+          "del": 442,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-contract-and-dashboards-js/8-js-work-board/plan.js",
+          "add": 1445,
+          "del": 432,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-contract-and-dashboards-js/8-js-work-board/plan.json",
+          "add": 1445,
+          "del": 432,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "contract/fixtures/boards/other-owner/example-org/docs/plans/org-work-board/board.json",
+          "add": 811,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "contract"
+        },
+        {
+          "path": "docs/dashboards/dashboards-js-board-definitions/index.html",
+          "add": 512,
+          "del": 259,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "dashboards-js/test/component/boards/runs/read.test.js",
+          "add": 731,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "dashboards-js"
+        },
+        {
+          "path": "dashboards-js/test/component/boards/work-board/read.test.js",
+          "add": 0,
+          "del": 727,
+          "bin": false,
+          "kind": "tests",
+          "system": "dashboards-js"
+        },
+        {
+          "path": "docs/dashboards/dashboards-js-board-definitions/content.json",
+          "add": 453,
+          "del": 220,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "dashboards-js/src/boards/runs/row.js",
+          "add": 553,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "dashboards-js-board-definitions"
+        },
+        {
+          "path": "dashboards-js/src/boards/work-board/row.js",
+          "add": 0,
+          "del": 542,
+          "bin": false,
+          "kind": "code",
+          "system": "dashboards-js-board-definitions"
+        },
+        {
+          "path": "docs/plans/1-contract-and-dashboards-js/9-js-org-work-board/final-implementation.md",
+          "add": 530,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "dashboards-js/src/boards/runs/waits.js",
+          "add": 509,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "dashboards-js-board-definitions"
+        },
+        {
+          "path": "dashboards-js/src/boards/work-board/waits.js",
+          "add": 0,
+          "del": 503,
+          "bin": false,
+          "kind": "code",
+          "system": "dashboards-js-board-definitions"
+        },
+        {
+          "path": "dashboards-js/src/boards/work-board/read.js",
+          "add": 0,
+          "del": 486,
+          "bin": false,
+          "kind": "code",
+          "system": "dashboards-js-board-definitions"
+        },
+        {
+          "path": "dashboards-js/src/boards/runs/forest.js",
+          "add": 479,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "dashboards-js-board-definitions"
+        },
+        {
+          "path": "dashboards-js/test/component/boards/runs/inspector.test.js",
+          "add": 476,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "dashboards-js"
+        },
+        {
+          "path": "dashboards-js/src/boards/runs/inspector.js",
+          "add": 465,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "dashboards-js-board-definitions"
+        },
+        {
+          "path": "dashboards-js/src/boards/work-board/forest.js",
+          "add": 0,
+          "del": 462,
+          "bin": false,
+          "kind": "code",
+          "system": "dashboards-js-board-definitions"
+        },
+        {
+          "path": "dashboards-js/src/boards/runs/flow.js",
+          "add": 460,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "dashboards-js-board-definitions"
+        },
+        {
+          "path": "contract/fixtures/boards/example-owner/example-org/docs/plans/org-work-board/board.json",
+          "add": 432,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "contract"
+        },
+        {
+          "path": "dashboards-js/src/boards/work-board/flow.js",
+          "add": 0,
+          "del": 427,
+          "bin": false,
+          "kind": "code",
+          "system": "dashboards-js-board-definitions"
+        },
+        {
+          "path": "dashboards-js/src/boards/runs/states.js",
+          "add": 424,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "dashboards-js-board-definitions"
+        },
+        {
+          "path": "dashboards-js/src/boards/runs/clock.js",
+          "add": 423,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "dashboards-js-board-definitions"
+        },
+        {
+          "path": "dashboards-js/src/boards/work-board/states.js",
+          "add": 0,
+          "del": 423,
+          "bin": false,
+          "kind": "code",
+          "system": "dashboards-js-board-definitions"
+        },
+        {
+          "path": "dashboards-js/src/boards/work-board/clock.js",
+          "add": 0,
+          "del": 402,
+          "bin": false,
+          "kind": "code",
+          "system": "dashboards-js-board-definitions"
+        },
+        {
+          "path": "dashboards-js/src/boards/work-board/inspector.js",
+          "add": 0,
+          "del": 402,
+          "bin": false,
+          "kind": "code",
+          "system": "dashboards-js-board-definitions"
+        },
+        {
+          "path": "dashboards-js/test/component/boards/org-work-board/read.test.js",
+          "add": 378,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "dashboards-js"
+        },
+        {
+          "path": "dashboards-js/test/component/boards/runs/flow.test.js",
+          "add": 376,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "dashboards-js"
+        },
+        {
+          "path": "dashboards-js/test/component/boards/work-board/inspector.test.js",
+          "add": 0,
+          "del": 372,
+          "bin": false,
+          "kind": "tests",
+          "system": "dashboards-js"
+        },
+        {
+          "path": "dashboards-js/src/boards/org-work-board/weeks.js",
+          "add": 369,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "dashboards-js-board-definitions"
+        },
+        {
+          "path": "dashboards-js/src/boards/runs/read.js",
+          "add": 349,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "dashboards-js-board-definitions"
+        },
+        {
+          "path": "dashboards-js/test/component/boards/runs/row.test.js",
+          "add": 344,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "dashboards-js"
+        },
+        {
+          "path": "dashboards-js/test/component/boards/work-board/row.test.js",
+          "add": 0,
+          "del": 344,
+          "bin": false,
+          "kind": "tests",
+          "system": "dashboards-js"
+        },
+        {
+          "path": "dashboards-js/test/component/boards/work-board/flow.test.js",
+          "add": 0,
+          "del": 312,
+          "bin": false,
+          "kind": "tests",
+          "system": "dashboards-js"
+        },
+        {
+          "path": "dashboards-js/test/component/boards/runs/clock.test.js",
+          "add": 311,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "dashboards-js"
+        },
+        {
+          "path": "docs/plans/board.js",
+          "add": 242,
+          "del": 62,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/board.json",
+          "add": 242,
+          "del": 62,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/index.html",
+          "add": 242,
+          "del": 62,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "dashboards-js/src/boards/runs/tree.js",
+          "add": 303,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "dashboards-js-board-definitions"
+        },
+        {
+          "path": "dashboards-js/src/boards/work-board/runs.js",
+          "add": 23,
+          "del": 280,
+          "bin": false,
+          "kind": "code",
+          "system": "dashboards-js-board-definitions"
+        },
+        {
+          "path": "dashboards-js/test/component/boards/runs/forest.test.js",
+          "add": 296,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "dashboards-js"
+        }
+      ],
+      "rest": {
+        "files": 91,
+        "add": 6456,
+        "del": 2898
+      }
+    }
+  },
   "systems": [
     {
       "slug": "dashboards-js-board-definitions",
@@ -59,10 +922,10 @@ window.dashboardLive&&window.dashboardLive("plan",
     }
   ],
   "wip": {
-    "step": "document",
-    "since": "2026-12-26T05:31:01Z",
-    "updated": "2026-12-26T06:54:38Z",
-    "detail": "Document: 6 of 6 stages done; every stage done.",
+    "step": "landed",
+    "since": "2026-12-26T07:03:35Z",
+    "updated": "2026-12-26T07:03:35Z",
+    "detail": "Landed in PR #51.",
     "steps": [
       "sizing",
       "interview",
@@ -77,9 +940,7 @@ window.dashboardLive&&window.dashboardLive("plan",
       "merge",
       "landed"
     ],
-    "current": [
-      "built"
-    ],
+    "current": [],
     "questions": [],
     "research": null,
     "interview": [
@@ -443,13 +1304,13 @@ window.dashboardLive&&window.dashboardLive("plan",
         "text": "How the org work board follows the runs between two landings is open: its kind reads its own board.json alone, and it is settled with unit 14, the registry and the Workspace source (#17).",
         "raised": "plan-stage",
         "ref": "../architecture.md#86-the-org-work-board-and-organizationpage",
-        "shownOpen": "2026-12-26T03:53:29Z"
+        "shownOpen": "2026-12-26T03:53:29Z",
+        "resolved": "Left as a follow-up in consequences.md, to be settled with the registry and the Workspace source (#17)."
       }
     ],
     "event": {
-      "name": "document",
-      "at": "2026-12-26T06:54:38Z",
-      "note": "6 of 6 stages done"
+      "name": "landed",
+      "at": "2026-12-26T07:03:35Z"
     },
     "history": {
       "sizing": [
@@ -1027,6 +1888,101 @@ window.dashboardLive&&window.dashboardLive("plan",
             }
           ]
         }
+      ],
+      "document": [
+        {
+          "since": "2026-12-26T05:31:01Z",
+          "ended": "2026-12-26T06:56:31Z",
+          "endedBy": "landing",
+          "to": "landing",
+          "event": {
+            "name": "document",
+            "at": "2026-12-26T06:54:38Z",
+            "note": "6 of 6 stages done"
+          },
+          "detail": "Document: 6 of 6 stages done; every stage done.",
+          "open": [
+            {
+              "text": "How the org work board follows the runs between two landings is open: its kind reads its own board.json alone, and it is settled with unit 14, the registry and the Workspace source (#17).",
+              "raised": "plan-stage",
+              "ref": "../architecture.md#86-the-org-work-board-and-organizationpage",
+              "shownOpen": "2026-12-26T03:53:29Z"
+            }
+          ],
+          "document": {
+            "tasks": [
+              {
+                "id": "documentation-review",
+                "name": "Documentation review",
+                "state": "done",
+                "started": "2026-12-26T05:31:01Z",
+                "finished": "2026-12-26T05:42:07Z"
+              },
+              {
+                "id": "reconcile-documentation",
+                "name": "Reconcile documentation",
+                "state": "done",
+                "started": "2026-12-26T05:42:07Z",
+                "finished": "2026-12-26T06:02:21Z"
+              },
+              {
+                "id": "reconcile-plan",
+                "name": "Reconcile plan",
+                "state": "done",
+                "started": "2026-12-26T06:02:21Z",
+                "finished": "2026-12-26T06:35:21Z"
+              },
+              {
+                "id": "readme-changelog",
+                "name": "README and CHANGELOG",
+                "state": "done",
+                "started": "2026-12-26T06:35:21Z",
+                "finished": "2026-12-26T06:35:59Z"
+              },
+              {
+                "id": "state-boards",
+                "name": "State boards",
+                "state": "done",
+                "started": "2026-12-26T06:35:59Z",
+                "finished": "2026-12-26T06:49:31Z"
+              },
+              {
+                "id": "document-landing",
+                "name": "Document commit",
+                "state": "done",
+                "started": "2026-12-26T06:49:31Z",
+                "finished": "2026-12-26T06:54:38Z"
+              }
+            ]
+          }
+        }
+      ],
+      "landing": [
+        {
+          "since": "2026-12-26T06:56:31Z",
+          "ended": "2026-12-26T06:57:18Z",
+          "endedBy": "merge",
+          "to": "merge",
+          "event": {
+            "name": "landing",
+            "at": "2026-12-26T06:56:31Z",
+            "note": "land accepted"
+          },
+          "detail": "Landing: the land accepted; the branch carries the code, the version bump, the reconciled documents and the state boards."
+        }
+      ],
+      "merge": [
+        {
+          "since": "2026-12-26T06:57:18Z",
+          "ended": "2026-12-26T07:03:35Z",
+          "endedBy": "landed",
+          "to": "landed",
+          "event": {
+            "name": "landed",
+            "at": "2026-12-26T07:00:38Z"
+          },
+          "detail": "Landed in PR #51."
+        }
       ]
     },
     "next": null,
@@ -1132,6 +2088,13 @@ window.dashboardLive&&window.dashboardLive("plan",
       "date": "2026-12-26",
       "ref": "plan.md",
       "note": "eight stages, from the shared parts to the checks; the plan adds a second fixture board, the interview settled what a title opens and left following the runs to #17, and consequences.md says what the change leaves for the later units"
+    },
+    {
+      "column": "built",
+      "label": "Merged",
+      "date": "2026-12-26",
+      "ref": "PR #51",
+      "note": "merged as 2447dda"
     }
   ],
   "trail": [
@@ -1275,6 +2238,28 @@ window.dashboardLive&&window.dashboardLive("plan",
       "date": "2026-12-26",
       "column": "built",
       "label": "Document: every stage done"
+    },
+    {
+      "date": "2026-12-26",
+      "column": "built",
+      "label": "Landing: the land accepted"
+    },
+    {
+      "date": "2026-12-26",
+      "column": "built",
+      "label": "Open point resolved: How the org work board follows the runs between two landings is open: its kind reads its own board.json alone, and it is settled with unit 14, the registry and the Workspace source (#17).",
+      "ref": "../architecture.md#86-the-org-work-board-and-organizationpage"
+    },
+    {
+      "date": "2026-12-26",
+      "column": "built",
+      "label": "Merge: merging it"
+    },
+    {
+      "date": "2026-12-26",
+      "column": "built",
+      "label": "Landed in PR #51, merge 2447dda",
+      "ref": "PR #51"
     }
   ],
   "rows": [
@@ -1315,43 +2300,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "wins": "Once the data rules live in this repository (F2, F5)."
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "summary": null,
-        "statements": [
-          {
-            "state": "as-planned",
-            "text": "`read.js`, in `dashboards-js/src/boards/org-work-board/`, read the whole data file into a frozen model, whose form `types.js` states, and nothing was drawn before the data had passed."
-          },
-          {
-            "state": "as-planned",
-            "text": "`org-work-board/2` and `org-work-board/1` were read alike: the same data under either name gave the same document."
-          },
-          {
-            "state": "as-planned",
-            "text": "Data with a fault gave its problems and no document. The second fixture board, damaged at each distinct place of its data, gave a valid document or problems and never a throw.",
-            "ref": "final-implementation.md#measurements",
-            "excerpt": {
-              "ref": "final-implementation.md#measurements",
-              "heading": "Measurements",
-              "paragraph": "",
-              "hash": "6e3c7d60f792"
-            }
-          },
-          {
-            "state": "as-planned",
-            "text": "All faults came back at once, in the order of the document, each with its rule and its place. Data that names neither schema gave one problem and was read no further."
-          },
-          {
-            "state": "as-planned",
-            "text": "Each repository's own data was read by `workBoardReader`, in `src/boards/runs/read.js`, which the repository work board's reading uses too, and a fault in it was named by its place in the whole file."
-          },
-          {
-            "state": "as-planned",
-            "text": "No code read `ideas`: whatever the field held, the document stayed the same and no problem was given."
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -1451,6 +2399,43 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md, The data read and Errors and logging",
         "link": "plan.md#the-data-read"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "summary": null,
+        "statements": [
+          {
+            "state": "as-planned",
+            "text": "`read.js`, in `dashboards-js/src/boards/org-work-board/`, read the whole data file into a frozen model, whose form `types.js` states, and nothing was drawn before the data had passed."
+          },
+          {
+            "state": "as-planned",
+            "text": "`org-work-board/2` and `org-work-board/1` were read alike: the same data under either name gave the same document."
+          },
+          {
+            "state": "as-planned",
+            "text": "Data with a fault gave its problems and no document. The second fixture board, damaged at each distinct place of its data, gave a valid document or problems and never a throw.",
+            "ref": "final-implementation.md#measurements",
+            "excerpt": {
+              "ref": "final-implementation.md#measurements",
+              "heading": "Measurements",
+              "paragraph": "",
+              "hash": "6e3c7d60f792"
+            }
+          },
+          {
+            "state": "as-planned",
+            "text": "All faults came back at once, in the order of the document, each with its rule and its place. Data that names neither schema gave one problem and was read no further."
+          },
+          {
+            "state": "as-planned",
+            "text": "Each repository's own data was read by `workBoardReader`, in `src/boards/runs/read.js`, which the repository work board's reading uses too, and a fault in it was named by its place in the whole file."
+          },
+          {
+            "state": "as-planned",
+            "text": "No code read `ideas`: whatever the field held, the document stayed the same and no problem was given."
+          }
+        ]
       }
     },
     {
@@ -1527,28 +2512,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "plan.md#non-goals"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "summary": null,
-        "statements": [
-          {
-            "state": "as-planned",
-            "text": "`kind.js` made the document: the header with its six Tiles, the three Tabs, the Context, the footer and the inspector. The inspector held an entry for each issue the board names, each day of a repository's figure and each week with a landing. Run record and Blocking were left out where the data gave them nothing to show."
-          },
-          {
-            "state": "as-planned",
-            "text": "A title opened its issue's board by its key, for a board the data lists as on GitHub and for one it lists as not there yet. Where the board's folder makes no key, the title opened its page on GitHub, or nothing if GitHub does not hold it."
-          },
-          {
-            "state": "as-planned",
-            "text": "The state board opened its page on GitHub from the repository's Panel and from the Context, and the README of its plans from the Context. Both need the repository's default branch: where the data gives none, neither opened."
-          },
-          {
-            "state": "as-planned",
-            "text": "The kind read the first document it was given and passed over any other, and no code in it followed a run between two landings."
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -1647,6 +2610,28 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md, The kind and the displays' sections",
         "link": "plan.md#the-kind"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "summary": null,
+        "statements": [
+          {
+            "state": "as-planned",
+            "text": "`kind.js` made the document: the header with its six Tiles, the three Tabs, the Context, the footer and the inspector. The inspector held an entry for each issue the board names, each day of a repository's figure and each week with a landing. Run record and Blocking were left out where the data gave them nothing to show."
+          },
+          {
+            "state": "as-planned",
+            "text": "A title opened its issue's board by its key, for a board the data lists as on GitHub and for one it lists as not there yet. Where the board's folder makes no key, the title opened its page on GitHub, or nothing if GitHub does not hold it."
+          },
+          {
+            "state": "as-planned",
+            "text": "The state board opened its page on GitHub from the repository's Panel and from the Context, and the README of its plans from the Context. Both need the repository's default branch: where the data gives none, neither opened."
+          },
+          {
+            "state": "as-planned",
+            "text": "The kind read the first document it was given and passed over any other, and no code in it followed a run between two landings."
+          }
+        ]
       }
     },
     {
@@ -1677,27 +2662,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "../architecture.md#11-decomposition"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "summary": null,
-        "statements": [
-          {
-            "state": "as-planned",
-            "text": "Ten modules moved from `src/boards/work-board/` to `src/boards/runs/` and four were made beside them, and both boards drew a repository's runs with these. The trees of the three fixture repositories were the same on both boards, but for the names of their keys and for one title, whose board's folder makes no key: it opened a file on its own board and the page on GitHub on this one."
-          },
-          {
-            "state": "as-planned",
-            "text": "The three expected documents kept every byte, after each step of the move and at the end.",
-            "ref": "final-implementation.md#acceptance",
-            "excerpt": {
-              "ref": "final-implementation.md#acceptance",
-              "heading": "Acceptance",
-              "paragraph": "The eleven items of Acceptance:",
-              "hash": "e11457d2f240"
-            }
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -1795,6 +2759,27 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md, Modules, What the boards of runs share and S1",
         "link": "plan.md#what-the-boards-of-runs-share"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "summary": null,
+        "statements": [
+          {
+            "state": "as-planned",
+            "text": "Ten modules moved from `src/boards/work-board/` to `src/boards/runs/` and four were made beside them, and both boards drew a repository's runs with these. The trees of the three fixture repositories were the same on both boards, but for the names of their keys and for one title, whose board's folder makes no key: it opened a file on its own board and the page on GitHub on this one."
+          },
+          {
+            "state": "as-planned",
+            "text": "The three expected documents kept every byte, after each step of the move and at the end.",
+            "ref": "final-implementation.md#acceptance",
+            "excerpt": {
+              "ref": "final-implementation.md#acceptance",
+              "heading": "Acceptance",
+              "paragraph": "The eleven items of Acceptance:",
+              "hash": "e11457d2f240"
+            }
+          }
+        ]
       }
     },
     {
@@ -1824,16 +2809,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "../architecture.md#62-module-1-dashboards-js"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "summary": null,
-        "statements": [
-          {
-            "state": "as-planned",
-            "text": "`src/kinds/shipped.js` added the org work board after the repository work board, and the registry found it for the data of both fixture boards."
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -1868,6 +2843,16 @@ window.dashboardLive&&window.dashboardLive("plan",
         "risks": [],
         "source": "plan.md, The kind and Public surface",
         "link": "plan.md#the-kind"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "summary": null,
+        "statements": [
+          {
+            "state": "as-planned",
+            "text": "`src/kinds/shipped.js` added the org work board after the repository work board, and the registry found it for the data of both fixture boards."
+          }
+        ]
       }
     },
     {
@@ -1899,38 +2884,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "summary": "With a second board beside it, made up, for the cases the copy never shows."
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "summary": null,
-        "statements": [
-          {
-            "state": "as-planned",
-            "text": "The first fixture board was the skill's own, made up anew: 55 of its 187 strings differed, each at a place the plan maps, and no key, number, date, order or length did.",
-            "ref": "final-implementation.md#measurements",
-            "excerpt": {
-              "ref": "final-implementation.md#measurements",
-              "heading": "Measurements",
-              "paragraph": "",
-              "hash": "6e3c7d60f792"
-            }
-          },
-          {
-            "state": "as-planned",
-            "text": "The second was made up to hold what the first never shows: a run that spans repositories, landings on both sides of a year's end, a repository with no data, and an organization with no parent. It carried the older schema name and was a live board."
-          },
-          {
-            "state": "as-planned",
-            "text": "Both expected documents, of 185,656 and 553,623 bytes, were drawn by the `preview` command and read in a browser from top to foot, and as text. Beside the HTML board of the same data, the header, the Tabs, the Context and the footer were read in full; of the inspector, three entries of the first board were compared and none of the second's. The reading corrected nothing.",
-            "ref": "final-implementation.md#the-read-through",
-            "excerpt": {
-              "ref": "final-implementation.md#the-read-through",
-              "heading": "The read-through",
-              "paragraph": "Each new expected document was drawn by the `preview` command and its page read in a browser from top to foot: the header and its Tiles, the Tabs `Repositories`, `Run record` and `Blocking`, the inspector, the Context and the footer. Each was also read as text, every element of it in order.",
-              "hash": "f295845a3b4f"
-            }
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -2006,6 +2959,38 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md, The fixture boards and The expected documents",
         "link": "plan.md#the-fixture-boards"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "summary": null,
+        "statements": [
+          {
+            "state": "as-planned",
+            "text": "The first fixture board was the skill's own, made up anew: 55 of its 187 strings differed, each at a place the plan maps, and no key, number, date, order or length did.",
+            "ref": "final-implementation.md#measurements",
+            "excerpt": {
+              "ref": "final-implementation.md#measurements",
+              "heading": "Measurements",
+              "paragraph": "",
+              "hash": "6e3c7d60f792"
+            }
+          },
+          {
+            "state": "as-planned",
+            "text": "The second was made up to hold what the first never shows: a run that spans repositories, landings on both sides of a year's end, a repository with no data, and an organization with no parent. It carried the older schema name and was a live board."
+          },
+          {
+            "state": "as-planned",
+            "text": "Both expected documents, of 185,656 and 553,623 bytes, were drawn by the `preview` command and read in a browser from top to foot, and as text. Beside the HTML board of the same data, the header, the Tabs, the Context and the footer were read in full; of the inspector, three entries of the first board were compared and none of the second's. The reading corrected nothing.",
+            "ref": "final-implementation.md#the-read-through",
+            "excerpt": {
+              "ref": "final-implementation.md#the-read-through",
+              "heading": "The read-through",
+              "paragraph": "Each new expected document was drawn by the `preview` command and its page read in a browser from top to foot: the header and its Tiles, the Tabs `Repositories`, `Run record` and `Blocking`, the inspector, the Context and the footer. Each was also read as text, every element of it in order.",
+              "hash": "f295845a3b4f"
+            }
+          }
+        ]
       }
     },
     {
@@ -2034,50 +3019,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "../architecture.md#11-decomposition"
         }
       ],
-      "asBuilt": {
-        "state": "amended",
-        "summary": null,
-        "statements": [
-          {
-            "state": "amended",
-            "text": "Each expected document was made again from its data and compared byte for byte: twice, from frozen data, and from data with its fields in reverse. After Quality Review 1, three more cases and further assertions reached six fallbacks no component case had reached, and two cases stood in other test files than planned. In a clean copy on Linux 895 of 896 tests passed and one was skipped, which only Windows runs, and each new case had been seen to fail on a planted fault.",
-            "ref": "final-implementation.md#measurements",
-            "excerpt": {
-              "ref": "final-implementation.md#measurements",
-              "heading": "Measurements",
-              "paragraph": "",
-              "hash": "6e3c7d60f792"
-            }
-          },
-          {
-            "state": "as-planned",
-            "text": "A gating test held the tree of each of the three fixture repositories to the one its own board draws, and named the one title that opens something else."
-          }
-        ],
-        "changes": [
-          {
-            "what": "The case on no filing day, in `runs/flow.test.js`, asserts its words alone. That a board with no Row has no figure is held in `work-board/runs.test.js`.",
-            "why": "The repository work board's `runs.js` leaves the figure out itself, so its own test file holds it, once.",
-            "when": "Correction of Quality Review 1",
-            "ref": "f68a562",
-            "link": "final-implementation.md#d1-no-figure-for-a-board-with-no-row"
-          },
-          {
-            "what": "The case on the file a board is made from stands in `work-board/kind.test.js`, unchanged, and not in `work-board/context.test.js`.",
-            "why": "The repository work board's `kind.js` makes the footer now, and its `context.js` no longer does.",
-            "when": "Correction of Quality Review 1",
-            "ref": "f68a562",
-            "link": "final-implementation.md#d2-the-file-a-board-is-made-from"
-          },
-          {
-            "what": "Six fallbacks have a case or an assertion: data generated on no day, an entry with no name, a repository that makes no key, a commit cut inside a character, data with no source, and one week left out. The package went from 893 tests to 896.",
-            "why": "Quality Review 1 found that no component case reached them.",
-            "when": "Correction of Quality Review 1",
-            "ref": "f68a562",
-            "link": "final-implementation.md#measurements"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -2139,6 +3080,50 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md, The tests and Test plan",
         "link": "plan.md#the-tests"
+      },
+      "asBuilt": {
+        "state": "amended",
+        "summary": null,
+        "statements": [
+          {
+            "state": "amended",
+            "text": "Each expected document was made again from its data and compared byte for byte: twice, from frozen data, and from data with its fields in reverse. After Quality Review 1, three more cases and further assertions reached six fallbacks no component case had reached, and two cases stood in other test files than planned. In a clean copy on Linux 895 of 896 tests passed and one was skipped, which only Windows runs, and each new case had been seen to fail on a planted fault.",
+            "ref": "final-implementation.md#measurements",
+            "excerpt": {
+              "ref": "final-implementation.md#measurements",
+              "heading": "Measurements",
+              "paragraph": "",
+              "hash": "6e3c7d60f792"
+            }
+          },
+          {
+            "state": "as-planned",
+            "text": "A gating test held the tree of each of the three fixture repositories to the one its own board draws, and named the one title that opens something else."
+          }
+        ],
+        "changes": [
+          {
+            "what": "The case on no filing day, in `runs/flow.test.js`, asserts its words alone. That a board with no Row has no figure is held in `work-board/runs.test.js`.",
+            "why": "The repository work board's `runs.js` leaves the figure out itself, so its own test file holds it, once.",
+            "when": "Correction of Quality Review 1",
+            "ref": "f68a562",
+            "link": "final-implementation.md#d1-no-figure-for-a-board-with-no-row"
+          },
+          {
+            "what": "The case on the file a board is made from stands in `work-board/kind.test.js`, unchanged, and not in `work-board/context.test.js`.",
+            "why": "The repository work board's `kind.js` makes the footer now, and its `context.js` no longer does.",
+            "when": "Correction of Quality Review 1",
+            "ref": "f68a562",
+            "link": "final-implementation.md#d2-the-file-a-board-is-made-from"
+          },
+          {
+            "what": "Six fallbacks have a case or an assertion: data generated on no day, an entry with no name, a repository that makes no key, a commit cut inside a character, data with no source, and one week left out. The package went from 893 tests to 896.",
+            "why": "Quality Review 1 found that no component case reached them.",
+            "when": "Correction of Quality Review 1",
+            "ref": "f68a562",
+            "link": "final-implementation.md#measurements"
+          }
+        ]
       }
     },
     {
@@ -2168,24 +3153,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "../architecture.md#11-decomposition"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "summary": null,
-        "statements": [
-          {
-            "state": "as-planned",
-            "text": "The README gained the section \"The org work board\", whose example ran as written and printed the names of the three Tabs. Its status, its table of modules and its account of the registry named two kinds of board."
-          },
-          {
-            "state": "as-planned",
-            "text": "The CHANGELOG gained the entry under Unreleased: the new kind, its two fixture boards and the two forms of selection key."
-          },
-          {
-            "state": "as-planned",
-            "text": "The contract's README named both forms, `day:<owner>/<name>:<date>` and `week:<owner>/<name>:<YYYY>-W<ww>`."
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -2268,6 +3235,24 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md, The documents and Documentation impact",
         "link": "plan.md#the-documents"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "summary": null,
+        "statements": [
+          {
+            "state": "as-planned",
+            "text": "The README gained the section \"The org work board\", whose example ran as written and printed the names of the three Tabs. Its status, its table of modules and its account of the registry named two kinds of board."
+          },
+          {
+            "state": "as-planned",
+            "text": "The CHANGELOG gained the entry under Unreleased: the new kind, its two fixture boards and the two forms of selection key."
+          },
+          {
+            "state": "as-planned",
+            "text": "The contract's README named both forms, `day:<owner>/<name>:<date>` and `week:<owner>/<name>:<YYYY>-W<ww>`."
+          }
+        ]
       }
     },
     {
@@ -2296,9 +3281,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "../architecture.md#11-decomposition"
         }
       ],
-      "asBuilt": {
-        "state": "pending"
-      },
       "verdict": {
         "kind": "leave",
         "statements": [
@@ -2321,6 +3303,22 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md, Non-goals",
         "link": "plan.md#non-goals"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "statements": [
+          {
+            "state": "as-planned",
+            "text": "No Kotlin code was written. The two fixture boards and the two expected documents that #19's must equal stand in the contract.",
+            "ref": "consequences.md#4-sibling-units",
+            "excerpt": {
+              "ref": "consequences.md#4-sibling-units",
+              "heading": "4. Sibling units",
+              "paragraph": "Five siblings have landed, [#4][i4] to [#8][i8], and this unit is pinned to their files as built; every later unit is pinned to the architecture's slice. What passes at each seam is in `plan.md`; what binds each later unit:",
+              "hash": "63de9b782245"
+            }
+          }
+        ]
       }
     },
     {
@@ -2356,9 +3354,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "../architecture.md#10-alternatives-considered"
         }
       ],
-      "asBuilt": {
-        "state": "pending"
-      },
       "verdict": {
         "kind": "leave",
         "statements": [
@@ -2381,13 +3376,29 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md, Non-goals",
         "link": "plan.md#non-goals"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "statements": [
+          {
+            "state": "as-planned",
+            "text": "The skill's template was not touched: it goes on drawing the HTML board from the same data file, and two copies of the words stand until the design's follow-ups F2 to F4.",
+            "ref": "consequences.md#3-adoption",
+            "excerpt": {
+              "ref": "consequences.md#3-adoption",
+              "heading": "3. Adoption",
+              "paragraph": "The repository work board takes every part it shares with the new kind from `src/boards/runs/` and `src/boards/` in this change. No copy of a moved part stays in its folder, and none is made in the org work board's: a run, a Row, a Tile, a clock and a day are each drawn by one module for both boards. · `boardAction` of `src/boards/links.js`, which opens the board that a Row's address names, makes its key with the function the new `boardLink` uses, so a key is made in one place. The two functions stay apart: the one reads an address relative to the repository work board's page and falls back …",
+              "hash": "a8029507f477"
+            }
+          }
+        ]
       }
     }
   ],
   "impact": {
-    "basis": "plan",
+    "basis": "as-built",
     "none": null,
-    "summary": "The second kind of board joins `dashboards-js`: `boardKinds`, exported already, finds a kind for an org work board's data where it found none. Ten modules of the first kind move to a folder both kinds share, and the contract gains two fixture boards with their expected documents. Nothing is published, no version moves, and the exports, the dependencies and the contract's schemas do not change.",
+    "summary": "The second kind of board is added to `dashboards-js`: `boardKinds`, exported already, finds a kind for an org work board's data where it found none. Ten modules of the first kind moved to a folder both kinds share, and the contract gained two fixture boards with their expected documents. Nothing is published, no version moves, and the exports, the dependencies and the contract's schemas did not change.",
     "release": {
       "bump": "none",
       "nothingPublished": true,
@@ -2415,7 +3426,7 @@ window.dashboardLive&&window.dashboardLive("plan",
         "kind": "system",
         "system": null,
         "effect": "additive",
-        "summary": "Two more documents are read and written alike, and #19's equals them element for element. How the board follows the runs is settled with #17; nothing that binds #18 changes.",
+        "summary": "Two more documents are read and written alike, and #19's equals them element for element. What neither fixture board shows, such as the words for one week left out, no expected document holds. How the board follows the runs is settled with #17; nothing that binds #18 changes.",
         "link": "consequences.md#4-sibling-units"
       },
       {
@@ -2499,7 +3510,42 @@ window.dashboardLive&&window.dashboardLive("plan",
     ],
     "conversion": [],
     "source": "consequences.md",
-    "link": "consequences.md#1-published-artifacts"
+    "link": "consequences.md#1-published-artifacts",
+    "dump": {
+      "computed": {
+        "base": "0932371",
+        "merge": "2447dda",
+        "from": "git"
+      },
+      "dumps": []
+    },
+    "changes": [
+      {
+        "entry": "downstream.2",
+        "what": "One caption more that no expected document shows, for #19 to match: a single week left out between the first landing and the last has words of its own.",
+        "why": "The plan's words name more than one week, and 521 weeks with a landing in all but one of them leave one out.",
+        "when": "Document step: reconciling the consequences",
+        "link": "consequences.md#7-known-gaps"
+      },
+      {
+        "what": "Two known gaps recorded, each on both work boards and each with an issue: a repository named in another letter case counts as another repository (#49), and the caption under the figure of issues filed and landed can give a later day as the board's date (#50).",
+        "why": "Both are what the HTML boards do too, so the kinds keep them until the issues settle them.",
+        "when": "Document step: reconciling the consequences",
+        "link": "consequences.md#7-known-gaps"
+      },
+      {
+        "what": "The follow-up on continuous integration is met: both runs on the change's pull request, on Linux and on Windows at Node 22.12.0, passed before the merge.",
+        "why": "The build had been measured only on Linux and on a later Node.",
+        "when": "#9 landing",
+        "link": "consequences.md#6-follow-ups-this-unit-leaves"
+      },
+      {
+        "what": "The follow-up on the state boards is met: they show the registry's second kind and the shared modules under `src/boards/runs/`.",
+        "why": "They said that one kind is shipped until the Document step brought them up to the build.",
+        "when": "#9 landing",
+        "link": "consequences.md#6-follow-ups-this-unit-leaves"
+      }
+    ]
   },
   "tests": {
     "base": "main",
@@ -3390,7 +4436,7 @@ window.dashboardLive&&window.dashboardLive("plan",
     },
     {
       "name": "The kind run on the organization's own data file",
-      "note": "With #12, whose `elements` command makes the document of any data file."
+      "note": "With #12, whose `elements` command makes the document of any data file. Until then it is not confirmed that the organization's file has the shapes this kind reads."
     },
     {
       "name": "The clause on this package's kinds in the skill's guidance",
@@ -3399,14 +4445,6 @@ window.dashboardLive&&window.dashboardLive("plan",
     {
       "name": "The data's schema name in the organization's document of boards' names",
       "note": "In the organization's rules repository: it still gives `org-work-board/1`."
-    },
-    {
-      "name": "Both runs of continuous integration: every test set at Node 22.12.0, on Linux and on Windows",
-      "note": "On the change's pull request, before it merges."
-    },
-    {
-      "name": "The state boards show the registry's second kind and the moved modules",
-      "note": "At this unit's landing."
     },
     {
       "name": "The other kinds of board, each with its fixture board",

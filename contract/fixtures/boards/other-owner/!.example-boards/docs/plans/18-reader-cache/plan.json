@@ -1,0 +1,154 @@
+{
+  "$comment": "A made-up tracking board closed once every unit had landed, with no merge of its own.",
+  "schema": "plan-board/1",
+  "repo": "other-owner/.example-boards",
+  "issue": 18,
+  "slug": "18-reader-cache",
+  "folder": "docs/plans/18-reader-cache",
+  "kind": "tracking",
+  "status": "built",
+  "branch": null,
+  "title": "Reader: a first cache, replaced",
+  "issueTitle": "Keep what the reader has read",
+  "function": "Keeps the records a reader has read, so that a second read is fast.",
+  "baseline": {
+    "ref": "main",
+    "sha": "2c3d4e5",
+    "date": "2027-01-19"
+  },
+  "asBuilt": null,
+  "closed": {
+    "at": "2027-02-05T16:00:00Z"
+  },
+  "systems": [
+    {
+      "slug": "reader",
+      "name": "Reader",
+      "top": "Reader",
+      "slot": 2,
+      "status": "built"
+    }
+  ],
+  "rows": [
+    {
+      "id": "cache",
+      "group": "Reader",
+      "name": "The cache",
+      "system": "reader",
+      "gap": {
+        "kind": "missing",
+        "summary": "A second read reads the file again."
+      },
+      "options": [
+        {
+          "id": "in-memory",
+          "name": "A cache in memory",
+          "verdict": "accepted",
+          "why": "It needs no file."
+        }
+      ],
+      "verdict": {
+        "kind": "build",
+        "summary": "Keep the last hundred records."
+      },
+      "asBuilt": {
+        "state": "landed",
+        "summary": "The last hundred records are kept."
+      },
+      "unit": {
+        "n": 1,
+        "slug": "cache",
+        "issue": 35,
+        "blockedBy": [],
+        "landing": {
+          "pr": 39,
+          "merge": "3d4e5f6",
+          "landedWith": [
+            38
+          ]
+        }
+      }
+    },
+    {
+      "id": "limits",
+      "group": "Reader",
+      "name": "Its limits",
+      "system": null,
+      "gap": {
+        "kind": "missing",
+        "summary": "Nothing bounds how much a cache keeps."
+      },
+      "options": [],
+      "verdict": {
+        "kind": "build",
+        "summary": "A bound that every cache takes."
+      },
+      "asBuilt": {
+        "state": "landed",
+        "summary": "A cache takes its bound from its caller."
+      },
+      "unit": {
+        "n": 2,
+        "slug": "limits",
+        "issue": "other-owner/example-lib#36",
+        "blockedBy": [
+          35
+        ],
+        "landing": {
+          "pr": 37,
+          "merge": "4e5f6a7",
+          "landedWith": [
+            33
+          ]
+        }
+      }
+    }
+  ],
+  "wip": {
+    "step": "landed",
+    "since": "2027-02-05T16:00:00Z",
+    "updated": "2027-02-05T16:00:00Z",
+    "detail": "Both units landed.",
+    "steps": [
+      "sizing",
+      "interview",
+      "research",
+      "architecture",
+      "document",
+      "landing",
+      "merge",
+      "sub-issues",
+      "implementation",
+      "landed"
+    ],
+    "current": [],
+    "qa": [],
+    "qaMax": null,
+    "event": {
+      "name": "closed",
+      "at": "2027-02-05T16:00:00Z"
+    },
+    "history": {
+      "sub-issues": [
+        {
+          "since": "2027-01-21T09:00:00Z",
+          "ended": "2027-01-21T09:30:00Z",
+          "endedBy": "sub-issues-filed",
+          "to": "implementation",
+          "units": {
+            "done": 2,
+            "total": 2
+          }
+        }
+      ],
+      "implementation": [
+        {
+          "since": "2027-01-21T09:30:00Z",
+          "ended": "2027-02-05T16:00:00Z",
+          "endedBy": "closed",
+          "to": "landed"
+        }
+      ]
+    }
+  }
+}

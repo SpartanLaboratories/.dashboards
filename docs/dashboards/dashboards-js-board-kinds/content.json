@@ -5,7 +5,7 @@
   "header": {
     "trail": "[.dashboards](at:docs/dashboards) › dashboards-js › dashboards-js-board-kinds",
     "name": "dashboards-js-board-kinds",
-    "function": "The registry a kind of board is added to, so that code finds the kind that reads a data document without naming any. A registry is a frozen plain value: `addBoardKind` returns a new one that holds one kind more, and two lookups find a kind by its id or by the schema a document names. A kind's own code, `makeTree`, returns a tree or the problems that kept it from one, built with `success` and `failure`. The registry the package ships, `boardKinds`, holds two, the repository work board and the org work board. It is part of the private package dashboards-js; nothing is released yet.",
+    "function": "The registry a kind of board is added to, so that code finds the kind that reads a data document without naming any. A registry is a frozen plain value: `addBoardKind` returns a new one that holds one kind more, and two lookups find a kind by its id or by the schema a document names. A kind's own code, `makeTree`, returns a tree or the problems that kept it from one, built with `success` and `failure`. The registry the package ships, `boardKinds`, holds three: the repository work board, the org work board and the issue board. It is part of the private package dashboards-js; nothing is released yet.",
     "chips": [
       {"from": "version"},
       {"id": "platform", "label": "platform", "value": "**JavaScript · Node 22.12.0 or later**"},
@@ -17,12 +17,12 @@
     ]
   },
   "figures": [
-    {"id": "source", "label": "Source", "value": "5 files", "note": "281 lines · src/kinds/"},
+    {"id": "source", "label": "Source", "value": "5 files", "note": "282 lines · src/kinds/"},
     {"id": "exports", "label": "Exports", "value": "7 values", "note": "5 functions, 2 registries · 4 types"},
     {"id": "threads", "label": "Threads", "value": "0 of its own", "note": "every call runs on the caller's thread"},
-    {"id": "kinds-shipped", "label": "Kinds shipped", "value": "2 of 3 ids", "note": "work-board, org-work-board · plan-board to come"},
+    {"id": "kinds-shipped", "label": "Kinds shipped", "value": "3 of 3 ids", "note": "work-board, org-work-board, plan-board"},
     {"id": "tests", "label": "Tests", "value": "9 files", "note": "28 cases across 3 test sets"},
-    {"id": "open-issues", "label": "Open issues", "value": "5", "note": "none a bug"}
+    {"id": "open-issues", "label": "Open issues", "value": "4", "note": "none a bug"}
   ],
   "sides": {"server": "the registry", "client": "a kind's outcome", "wire": "shared by both", "consumer": "the caller's code", "external": "another system"},
   "tabs": [
@@ -73,9 +73,9 @@
             "w": 215,
             "h": 62,
             "t": "boardKinds",
-            "s": ["the registry the package ships;", "work-board, org-work-board"],
+            "s": ["the registry the package ships,", "with all three kinds"],
             "d": {
-              "role": "The registry the package ships: the empty one with the repository work board's kind and then the org work board's added by addBoardKind, when the module is loaded. Each further kind of board is added to it as that kind's code lands.",
+              "role": "The registry the package ships: the empty one with the repository work board's kind, the org work board's and then the issue board's added by addBoardKind, when the module is loaded.",
               "vis": "public · value",
               "files": ["kinds/shipped.js"],
               "threads": ["the caller's thread"]
@@ -436,8 +436,8 @@
               "def": "ok",
               "options": [
                 ["ok", "a schema the kind reads"],
-                ["work", "a board of runs' schema"],
-                ["major", "another major of either"],
+                ["work", "a shipped kind's schema"],
+                ["major", "another major of one"],
                 ["none", "no schema"],
                 ["list", "a list"]
               ]
@@ -446,12 +446,12 @@
           ],
           "names": {
             "ok": "a document of a schema the added kind reads",
-            "work": "a repository's or an organization's work-board data",
+            "work": "a repository's or an organization's work-board data, or an issue's board data",
             "major": "a document of another major",
             "none": "a document that names no schema",
             "list": "a list, no object",
             "own": "a registry with the kind added",
-            "ship": "the shipped registry, with the two boards of runs"
+            "ship": "the shipped registry, with its three kinds"
           },
           "nodes": {
             "IN": {"c": 0, "r": 0, "k": "p", "t": ["a parsed", "document"]},
@@ -482,7 +482,7 @@
               "id": "work-ship",
               "when": {"doc": "work", "reg": "ship"},
               "path": ["IN", "OBJ", "SCH", "HAS", "KIND"],
-              "outcome": "The kind that lists it: workBoard for work-board/1, orgWorkBoard for org-work-board/1 or org-work-board/2.",
+              "outcome": "The kind that lists it: workBoard for work-board/1, orgWorkBoard for org-work-board/1 or org-work-board/2, planBoard for plan-board/1.",
               "irrelevant": []
             },
             {
@@ -496,7 +496,7 @@
               "id": "ok-ship",
               "when": {"doc": "ok", "reg": "ship"},
               "path": ["IN", "OBJ", "SCH", "HAS", "NONE"],
-              "outcome": "No kind: the shipped registry holds the two boards of runs, and neither lists the added kind's schema.",
+              "outcome": "No kind: none of the shipped registry's three kinds lists the added kind's schema.",
               "irrelevant": []
             },
             {
@@ -764,7 +764,7 @@
         {
           "id": "under-test-set-kinds-run",
           "kind": "text",
-          "text": "Under `test/<set>/kinds/`; run one set with `npm run test:gating`, `test:component`, … The kinds they add are the tests' own; one file holds the shipped registry to the two kinds it has."
+          "text": "Under `test/<set>/kinds/`; run one set with `npm run test:gating`, `test:component`, … The kinds they add are the tests' own; one file holds the shipped registry to the three kinds it has."
         }
       ]
     },
@@ -832,7 +832,7 @@
     {
       "id": "roadmap",
       "title": "Roadmap",
-      "sub": "1 item · 2026-12-26",
+      "sub": "1 item · 2026-12-27",
       "body": [
         {
           "id": "roadmap",
@@ -844,7 +844,7 @@
               "repo": "SpartanLaboratories/.dashboards",
               "title": "[The contract and dashboards-js: the repository, the contract and module 1 up to its first release](board:1) {small|tracking issue · its units in landing order}",
               "chain": {
-                "landed": 5,
+                "landed": 6,
                 "total": 10,
                 "units": [
                   {"name": "The repository and the JavaScript package", "state": "done"},
@@ -852,8 +852,8 @@
                   {"name": "Elements and the board-kind registry, in JavaScript", "state": "done"},
                   {"name": "The plain HTML preview", "state": "done"},
                   {"name": "The repository work board's JavaScript definition", "state": "done"},
-                  {"name": "The org work board's JavaScript definition", "state": "current"},
-                  {"name": "The issue and tracking boards in JavaScript: the board itself", "state": "todo"},
+                  {"name": "The org work board's JavaScript definition", "state": "done"},
+                  {"name": "The issue and tracking boards in JavaScript: the board itself", "state": "current"},
                   {"name": "The issue and tracking boards in JavaScript: the remaining Tabs", "state": "todo"},
                   {"name": "The tooling and the built file", "state": "todo"},
                   {"name": "Module 1's first release", "state": "todo"}
@@ -866,21 +866,12 @@
                   "kind": "issues",
                   "rows": [
                     {
-                      "id": "dashboards-9",
-                      "issue": 9,
-                      "repo": "SpartanLaboratories/.dashboards",
-                      "title": "The org work board's JavaScript definition",
-                      "board": true,
-                      "note": "adds the second shipped kind, org-work-board; its branch is what this board shows",
-                      "badges": [{"id": "open", "text": "open"}]
-                    },
-                    {
                       "id": "dashboards-10",
                       "issue": 10,
                       "repo": "SpartanLaboratories/.dashboards",
                       "title": "The issue and tracking boards in JavaScript: the board itself",
                       "board": true,
-                      "note": "adds plan-board",
+                      "note": "adds the third shipped kind, plan-board; its branch is what this board shows",
                       "badges": [{"id": "open", "text": "open"}]
                     },
                     {
@@ -889,7 +880,7 @@
                       "repo": "SpartanLaboratories/.dashboards",
                       "title": "The issue and tracking boards in JavaScript: the remaining Tabs",
                       "board": true,
-                      "note": "completes plan-board",
+                      "note": "adds plan-board's remaining Tabs",
                       "badges": [{"id": "open", "text": "open"}]
                     },
                     {
@@ -915,7 +906,7 @@
                 {
                   "id": "other-units",
                   "kind": "text",
-                  "text": "Five of its units are landed: the package this code stands in ([#4](issue:4)), the contract that names the ids ([#5](issue:5)), the registry itself ([#6](issue:6)), the preview ([#7](issue:7)) and the first shipped kind, the repository work board's ([#8](issue:8)).",
+                  "text": "Six of its units are landed: the package this code stands in ([#4](issue:4)), the contract that names the ids ([#5](issue:5)), the registry itself ([#6](issue:6)), the preview ([#7](issue:7)) and the first two shipped kinds, the repository work board's ([#8](issue:8)) and the org work board's ([#9](issue:9)).",
                   "role": "more"
                 }
               ]
@@ -927,12 +918,12 @@
     {
       "id": "unscheduled-issues",
       "title": "Unscheduled issues",
-      "sub": "0 open touch this system · 2026-12-26",
+      "sub": "0 open touch this system · 2026-12-27",
       "body": [
         {
           "id": "none-touches-this-system",
           "kind": "text",
-          "text": "None of the repository's six unscheduled open issues touches this system.",
+          "text": "None of the repository's ten unscheduled open issues touches this system.",
           "role": "remark"
         }
       ]
@@ -962,12 +953,19 @@
               "text": "[#9 plan](file:docs/plans/1-contract-and-dashboards-js/9-js-org-work-board/plan.md) · [as built](file:docs/plans/1-contract-and-dashboards-js/9-js-org-work-board/final-implementation.md) · [consequences](file:docs/plans/1-contract-and-dashboards-js/9-js-org-work-board/consequences.md) — the second kind the shipped registry holds"
             },
             {
+              "id": "10-plan-as-built-consequences",
+              "text": "[#10 plan](file:docs/plans/1-contract-and-dashboards-js/10-js-plan-board-core/plan.md) · [as built](file:docs/plans/1-contract-and-dashboards-js/10-js-plan-board-core/final-implementation.md) · [consequences](file:docs/plans/1-contract-and-dashboards-js/10-js-plan-board-core/consequences.md) — the third kind the shipped registry holds"
+            },
+            {
               "id": "contract-s-readme-ids-kinds",
               "text": "[The contract's README](file:contract/README.md) — the ids of the kinds of board and the rule for versions"
             },
             {"id": "readme-example-kind-added-to", "text": "[README](file:README.md) — an example of a kind added to a registry"},
             {"id": "workspace-dsl-c4-model-beside", "text": "`workspace.dsl` — the C4 model beside this board; the C4 tab is rendered from it"},
-            {"id": "issue-board-that-shaped-system", "text": "Issue boards that shaped the system: [#6](issue:6), [#8](issue:8), [#9](issue:9)"},
+            {
+              "id": "issue-board-that-shaped-system",
+              "text": "Issue boards that shaped the system: [#6](issue:6), [#8](issue:8), [#9](issue:9), [#10](issue:10)"
+            },
             {
               "id": "repository-work-board-every-planning",
               "text": "[Repository work board](work-board:) — every planning and development run in the repository"
@@ -989,7 +987,8 @@
       "6": "at:docs/plans/1-contract-and-dashboards-js/6-js-elements",
       "7": "at:docs/plans/1-contract-and-dashboards-js/7-js-preview",
       "8": "at:docs/plans/1-contract-and-dashboards-js/8-js-work-board",
-      "9": "at:docs/plans/1-contract-and-dashboards-js/9-js-org-work-board"
+      "9": "at:docs/plans/1-contract-and-dashboards-js/9-js-org-work-board",
+      "10": "at:docs/plans/1-contract-and-dashboards-js/10-js-plan-board-core"
     }
   },
   "record": ["divergences from the template: none"]

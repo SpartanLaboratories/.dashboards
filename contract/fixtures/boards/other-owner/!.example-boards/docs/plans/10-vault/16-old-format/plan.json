@@ -1,0 +1,139 @@
+{
+  "$comment": "A made-up board of a run that was cancelled while a review ran.",
+  "schema": "plan-board/1",
+  "repo": "other-owner/.example-boards",
+  "issue": 16,
+  "slug": "16-old-format",
+  "folder": "docs/plans/10-vault/16-old-format",
+  "kind": "issue",
+  "status": "abandoned",
+  "branch": "feat/issue-16-old-format",
+  "title": "Vault: the old importer's format",
+  "issueTitle": "Read what the old importer wrote",
+  "function": "Reads a file of the old importer into a vault.",
+  "parent": {
+    "issue": 10,
+    "board": "../dashboard.html"
+  },
+  "baseline": {
+    "ref": "main",
+    "sha": "1b2c3d4",
+    "date": "2027-01-28"
+  },
+  "systems": [
+    {
+      "slug": "old-importer",
+      "name": "Old importer",
+      "top": "Old importer",
+      "slot": 3,
+      "status": "archived"
+    }
+  ],
+  "rows": [
+    {
+      "id": "old-records",
+      "group": "Code",
+      "name": "Records of the old form",
+      "system": "old-importer",
+      "gap": {
+        "kind": "missing",
+        "summary": "A vault cannot read the old form."
+      },
+      "options": [
+        {
+          "id": "reader",
+          "name": "A reader of its own",
+          "verdict": "accepted",
+          "why": "The two forms share nothing."
+        }
+      ],
+      "verdict": {
+        "kind": "build",
+        "summary": "Read the old form line by line."
+      },
+      "asBuilt": {
+        "state": "dropped",
+        "summary": "Not built: nothing writes the old form any more."
+      }
+    },
+    {
+      "id": "old-dates",
+      "group": "Code",
+      "name": "Dates with no zone",
+      "system": "old-importer",
+      "gap": {
+        "kind": "unclear",
+        "summary": "The old dates name no zone."
+      },
+      "options": [],
+      "verdict": {
+        "kind": "build",
+        "summary": "Read them in the zone of the file."
+      },
+      "asBuilt": {
+        "state": "dropped",
+        "summary": "Not built, with the reader."
+      }
+    }
+  ],
+  "wip": {
+    "step": "cancelled",
+    "since": "2027-01-29T11:20:00Z",
+    "updated": "2027-01-29T11:20:00Z",
+    "detail": "The old importer is archived, so nothing is left to read.",
+    "steps": [
+      "sizing",
+      "plan",
+      "branch",
+      "implementation",
+      "qa",
+      "remediation",
+      "document",
+      "landing",
+      "merge",
+      "landed"
+    ],
+    "current": [],
+    "qa": [
+      {
+        "pass": 1,
+        "verdict": "running"
+      }
+    ],
+    "qaMax": null,
+    "event": {
+      "name": "cancelled",
+      "at": "2027-01-29T11:20:00Z"
+    },
+    "history": {
+      "plan": [
+        {
+          "since": "2027-01-29T09:40:00Z",
+          "ended": "2027-01-29T09:10:00Z",
+          "endedBy": "plan-accepted",
+          "to": "branch"
+        }
+      ],
+      "implementation": [
+        {
+          "since": "2027-01-29T10:00:00Z",
+          "ended": "2027-01-29T11:00:00Z",
+          "endedBy": "qa-pass",
+          "to": "qa",
+          "stages": [
+            {
+              "id": "S1",
+              "name": "The reader",
+              "state": "done",
+              "rows": [
+                "old-records",
+                "old-dates"
+              ],
+              "finished": "2027-01-29T10:55:00Z"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

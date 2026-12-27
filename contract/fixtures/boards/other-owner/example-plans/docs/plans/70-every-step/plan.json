@@ -1,0 +1,1756 @@
+{
+  "$comment": "A made-up tracking board whose units stand one at each step of a run, and land into one branch.",
+  "schema": "plan-board/1",
+  "repo": "other-owner/example-plans",
+  "issue": 70,
+  "slug": "70-every-step",
+  "folder": "docs/plans/70-every-step",
+  "kind": "tracking",
+  "status": "building",
+  "branch": "docs/issue-70-every-step",
+  "title": "A unit at every step",
+  "issueTitle": "Show a unit at every step of its run",
+  "function": "Holds one unit in each state that a unit can stand in.",
+  "sized": "2027-02-01T09:00:00Z",
+  "baseline": {
+    "ref": "main",
+    "sha": "7a7b7c7",
+    "date": "2027-02-01"
+  },
+  "asBuilt": null,
+  "systems": [
+    {
+      "slug": "lists",
+      "name": "Lists",
+      "top": "Lists",
+      "slot": 7,
+      "status": "planned"
+    },
+    {
+      "slug": "books",
+      "name": "Books",
+      "top": "Books",
+      "slot": 8,
+      "status": "built"
+    },
+    {
+      "slug": "tools",
+      "name": "Tools",
+      "top": "Tools",
+      "slot": 11,
+      "status": "built"
+    }
+  ],
+  "milestones": [
+    {
+      "column": "gap",
+      "label": "The states named",
+      "date": "2027-02-01T18:00:00Z"
+    },
+    {
+      "column": "verdict",
+      "label": "The units filed",
+      "date": "2027-02-04T10:00:00Z"
+    }
+  ],
+  "trail": [
+    {
+      "date": "2027-02-01T09:00:00Z",
+      "label": "Sized: a tracking issue"
+    },
+    {
+      "date": "2027-02-04T10:00:00Z",
+      "label": "20 of 21 units filed"
+    },
+    {
+      "date": "2027-02-10T12:00:00Z",
+      "label": "#71 landed into the branch",
+      "ref": "PR #101"
+    }
+  ],
+  "documents": [
+    {
+      "label": "The architecture",
+      "path": "architecture.md"
+    }
+  ],
+  "rows": [
+    {
+      "id": "landed",
+      "group": "Lists",
+      "name": "A unit that has landed",
+      "system": "lists",
+      "gap": {
+        "kind": "missing",
+        "summary": "Lists have no head."
+      },
+      "options": [],
+      "verdict": {
+        "kind": "build",
+        "summary": "Give each list a head."
+      },
+      "asBuilt": {
+        "state": "landed",
+        "summary": "Each list has a head."
+      },
+      "unit": {
+        "n": 1,
+        "slug": "landed",
+        "issue": 71,
+        "blockedBy": [],
+        "versions": "0.3.0",
+        "folder": "71-landed/",
+        "board": "71-landed/dashboard.html",
+        "branch": "feat/issue-71-landed",
+        "landing": {
+          "pr": 101,
+          "merge": "6a6b6c6",
+          "into": "feat/issue-70-every-step"
+        },
+        "dump": {
+          "merge": "6a6b6c6",
+          "dumps": 1,
+          "changed": true,
+          "lines": [
+            420,
+            455
+          ],
+          "classes": [
+            40,
+            43
+          ],
+          "members": [
+            210,
+            231
+          ],
+          "added": {
+            "classes": 4,
+            "members": 25
+          },
+          "removed": {
+            "classes": 1,
+            "members": 4
+          }
+        }
+      }
+    },
+    {
+      "id": "sizing",
+      "group": "Lists",
+      "name": "A unit being sized",
+      "system": "lists",
+      "gap": {
+        "kind": "missing",
+        "summary": "Lists have no foot."
+      },
+      "options": [],
+      "verdict": {
+        "kind": "build",
+        "summary": "Give each list a foot."
+      },
+      "asBuilt": {
+        "state": "pending"
+      },
+      "unit": {
+        "n": 2,
+        "slug": "sizing",
+        "issue": 72,
+        "blockedBy": [
+          71
+        ],
+        "folder": "72-sizing/",
+        "board": "72-sizing/dashboard.html",
+        "live": {
+          "step": "sizing",
+          "since": "2027-03-12T08:20:00Z",
+          "updated": "2027-03-12T08:20:00Z",
+          "detail": "Its systems are being named.",
+          "steps": [
+            "sizing",
+            "interview",
+            "research",
+            "plan",
+            "branch",
+            "implementation",
+            "qa",
+            "remediation",
+            "document",
+            "landing",
+            "merge",
+            "landed"
+          ]
+        }
+      }
+    },
+    {
+      "id": "interview",
+      "group": "Lists",
+      "name": "A unit that waits at its interview",
+      "system": "lists",
+      "gap": {
+        "kind": "unclear",
+        "summary": "An empty list has no meaning."
+      },
+      "options": [],
+      "verdict": {
+        "kind": "build",
+        "summary": "Say what an empty list means."
+      },
+      "asBuilt": {
+        "state": "pending"
+      },
+      "unit": {
+        "n": 3,
+        "slug": "interview",
+        "issue": 73,
+        "blockedBy": [],
+        "folder": "73-interview/",
+        "board": "73-interview/dashboard.html",
+        "live": {
+          "step": "halted",
+          "resume": "interview",
+          "since": "2027-03-12T07:30:00Z",
+          "updated": "2027-03-12T07:30:00Z",
+          "detail": "One question is left.",
+          "waitingOn": "What an empty list shows.",
+          "steps": [
+            "sizing",
+            "interview",
+            "research",
+            "plan",
+            "branch",
+            "implementation",
+            "qa",
+            "remediation",
+            "document",
+            "landing",
+            "merge",
+            "landed"
+          ],
+          "interview": [
+            {
+              "text": "May a list be empty?",
+              "options": [
+                "Yes.",
+                "No."
+              ],
+              "answer": "Yes.",
+              "asked": "2027-03-12T07:10:00Z",
+              "answered": "2027-03-12T07:25:00Z"
+            },
+            {
+              "text": "What does an empty list show?",
+              "options": [
+                "Nothing.",
+                "A line that says so."
+              ],
+              "answer": null,
+              "asked": "2027-03-12T07:30:00Z",
+              "answered": null
+            }
+          ],
+          "history": {
+            "sizing": [
+              {
+                "since": "2027-03-12T06:50:00Z",
+                "ended": "2027-03-12T07:05:00Z",
+                "endedBy": "sized",
+                "to": "interview"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "research",
+      "group": "Lists",
+      "name": "A unit at its research",
+      "system": "lists",
+      "gap": {
+        "kind": "unclear",
+        "summary": "Long lists are slow."
+      },
+      "options": [],
+      "verdict": {
+        "kind": "build",
+        "summary": "Read a long list in parts."
+      },
+      "asBuilt": {
+        "state": "pending"
+      },
+      "unit": {
+        "n": 4,
+        "slug": "research",
+        "issue": 74,
+        "blockedBy": [],
+        "folder": "74-research/",
+        "board": "74-research/dashboard.html",
+        "live": {
+          "step": "research",
+          "since": "2027-03-11T09:00:00Z",
+          "updated": "2027-03-12T08:10:00Z",
+          "detail": "One finding is being verified.",
+          "steps": [
+            "sizing",
+            "interview",
+            "research",
+            "plan",
+            "branch",
+            "implementation",
+            "qa",
+            "remediation",
+            "document",
+            "landing",
+            "merge",
+            "landed"
+          ],
+          "research": {
+            "phase": "verification",
+            "drafted": 5,
+            "since": {
+              "planning": "2027-03-11T09:00:00Z",
+              "research": "2027-03-11T10:00:00Z",
+              "verification": "2027-03-12T07:00:00Z"
+            }
+          },
+          "questions": [
+            {
+              "question": "last-part",
+              "rows": [
+                "parts"
+              ],
+              "state": "planning"
+            },
+            {
+              "question": "first-part",
+              "rows": [
+                "parts"
+              ],
+              "state": "researching",
+              "started": "2027-03-12T08:00:00Z"
+            },
+            {
+              "question": "page-size",
+              "rows": [
+                "sizes"
+              ],
+              "findings": "research/page-size.md",
+              "state": "returned",
+              "started": "2027-03-11T10:00:00Z",
+              "returned": "2027-03-12T07:40:00Z"
+            },
+            {
+              "question": "long-lists",
+              "rows": [
+                "parts",
+                "sizes"
+              ],
+              "findings": "research/long-lists.md",
+              "state": "verifying",
+              "started": "2027-03-11T10:00:00Z",
+              "returned": "2027-03-11T18:00:00Z"
+            },
+            {
+              "question": "other-tools",
+              "rows": [],
+              "findings": "research/other-tools.md",
+              "state": "complete",
+              "started": "2027-03-11T10:00:00Z",
+              "returned": "2027-03-11T12:00:00Z"
+            }
+          ],
+          "rowNames": {
+            "parts": "The parts of a list",
+            "sizes": "How long a part is"
+          },
+          "event": {
+            "name": "research-verifying",
+            "at": "2027-03-12T08:10:00Z",
+            "note": "long-lists"
+          },
+          "recon": {
+            "sizing": {
+              "ended": "2027-03-11T08:00:00Z",
+              "sized": "2027-03-11T08:00:00Z"
+            },
+            "interview": {
+              "ended": "2027-03-11T09:00:00Z",
+              "interview": [
+                {
+                  "text": "How long may a list be?",
+                  "options": [],
+                  "answer": "As long as it needs.",
+                  "answered": "2027-03-11T08:50:00Z"
+                }
+              ],
+              "trail": [
+                {
+                  "date": "2027-03-11T09:00:00Z",
+                  "label": "Interview answered"
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "architecture",
+      "group": "Lists",
+      "name": "A unit at its architecture",
+      "system": "lists",
+      "gap": {
+        "kind": "missing",
+        "summary": "Lists cannot hold lists."
+      },
+      "options": [],
+      "verdict": {
+        "kind": "build",
+        "summary": "Let a list hold lists."
+      },
+      "asBuilt": {
+        "state": "pending"
+      },
+      "unit": {
+        "n": 5,
+        "slug": "architecture",
+        "issue": 75,
+        "blockedBy": [],
+        "folder": "75-architecture/",
+        "board": "75-architecture/dashboard.html",
+        "live": {
+          "step": "architecture",
+          "since": "2027-03-11T14:00:00Z",
+          "updated": "2027-03-12T08:00:00Z",
+          "detail": "Four units of its own are being checked.",
+          "steps": [
+            "sizing",
+            "interview",
+            "research",
+            "architecture",
+            "document",
+            "landing",
+            "merge",
+            "sub-issues",
+            "implementation",
+            "landed"
+          ],
+          "architecture": {
+            "stages": [
+              {
+                "id": "write",
+                "state": "done",
+                "started": "2027-03-11T14:00:00Z",
+                "finished": "2027-03-12T07:50:00Z",
+                "report": "Four units, in one order."
+              },
+              {
+                "id": "check",
+                "state": "current",
+                "started": "2027-03-12T07:50:00Z"
+              },
+              {
+                "id": "report",
+                "state": "todo"
+              },
+              {
+                "id": "consequences",
+                "state": "todo"
+              }
+            ]
+          },
+          "history": {
+            "research": [
+              {
+                "since": "2027-03-11T10:00:00Z",
+                "ended": "2027-03-11T14:00:00Z",
+                "endedBy": "research-complete",
+                "to": "architecture",
+                "research": {
+                  "phase": "complete",
+                  "since": {
+                    "complete": "2027-03-11T14:00:00Z"
+                  },
+                  "nothing": true
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "plan",
+      "group": "Lists",
+      "name": "A unit at its plan",
+      "system": "lists",
+      "gap": {
+        "kind": "stale",
+        "summary": "A list keeps entries that are gone."
+      },
+      "options": [],
+      "verdict": {
+        "kind": "build",
+        "summary": "Take them out when a list is read."
+      },
+      "asBuilt": {
+        "state": "pending"
+      },
+      "unit": {
+        "n": 6,
+        "slug": "plan",
+        "issue": 76,
+        "blockedBy": [
+          71
+        ],
+        "folder": "76-plan/",
+        "board": "76-plan/dashboard.html",
+        "live": {
+          "step": "plan",
+          "since": "2027-03-12T06:00:00Z",
+          "updated": "2027-03-12T08:05:00Z",
+          "detail": "The plan is being checked.",
+          "steps": [
+            "sizing",
+            "plan",
+            "branch",
+            "implementation",
+            "qa",
+            "remediation",
+            "document",
+            "landing",
+            "merge",
+            "landed"
+          ],
+          "plan": {
+            "state": "re-pass",
+            "from": "parent",
+            "stages": [
+              {
+                "id": "re-pass",
+                "state": "todo"
+              },
+              {
+                "id": "write",
+                "state": "done",
+                "late": true,
+                "report": "The plan names every list."
+              },
+              {
+                "id": "check",
+                "state": "current",
+                "started": "2027-03-12T07:30:00Z"
+              },
+              {
+                "id": "consequences",
+                "state": "todo"
+              },
+              {
+                "id": "report",
+                "state": "todo"
+              }
+            ]
+          },
+          "verdicts": {
+            "written": 3,
+            "total": 7
+          }
+        }
+      }
+    },
+    {
+      "id": "branch",
+      "group": "Lists",
+      "name": "A unit at its branch",
+      "system": "lists",
+      "gap": {
+        "kind": "duplicated",
+        "summary": "Two lists hold the same entries."
+      },
+      "options": [],
+      "verdict": {
+        "kind": "build",
+        "summary": "Keep one of them."
+      },
+      "asBuilt": {
+        "state": "pending"
+      },
+      "unit": {
+        "n": 7,
+        "slug": "branch",
+        "issue": 77,
+        "blockedBy": [],
+        "folder": "77-branch/",
+        "board": "77-branch/dashboard.html",
+        "live": {
+          "step": "branch",
+          "since": "2027-03-12T08:25:00Z",
+          "updated": "2027-03-12T08:25:00Z",
+          "branch": "fix/issue-77-branch",
+          "steps": [
+            "sizing",
+            "plan",
+            "branch",
+            "implementation",
+            "qa",
+            "remediation",
+            "document",
+            "landing",
+            "merge",
+            "landed"
+          ],
+          "event": {
+            "name": "plan-accepted",
+            "at": "2027-03-12T08:25:00Z"
+          },
+          "history": {
+            "plan": [
+              {
+                "since": "2027-03-12T06:00:00Z",
+                "ended": "2027-03-12T08:25:00Z",
+                "endedBy": "plan-accepted",
+                "to": "branch",
+                "plan": {
+                  "state": "re-pass",
+                  "from": "existing",
+                  "against": "8a8b8c8"
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "implementation",
+      "group": "Lists",
+      "name": "A unit at its implementation",
+      "system": "lists",
+      "gap": {
+        "kind": "missing",
+        "summary": "Rows of a list have no names."
+      },
+      "options": [],
+      "verdict": {
+        "kind": "build",
+        "summary": "Name each row."
+      },
+      "asBuilt": {
+        "state": "pending"
+      },
+      "unit": {
+        "n": 8,
+        "slug": "implementation",
+        "issue": 78,
+        "blockedBy": [
+          71
+        ],
+        "folder": "78-implementation/",
+        "board": "78-implementation/dashboard.html",
+        "live": {
+          "step": "implementation",
+          "since": "2027-03-12T07:00:00Z",
+          "updated": "2027-03-12T08:15:00Z",
+          "detail": "The ends of a list are at work.",
+          "branch": "feat/issue-78-implementation",
+          "steps": [
+            "sizing",
+            "plan",
+            "branch",
+            "implementation",
+            "qa",
+            "remediation",
+            "document",
+            "landing",
+            "merge",
+            "landed"
+          ],
+          "stages": [
+            {
+              "id": "S1",
+              "name": "The names",
+              "state": "done",
+              "rows": [
+                "row-names"
+              ],
+              "started": "2027-03-12T07:00:00Z",
+              "finished": "2027-03-12T07:50:00Z",
+              "report": "Each row has a name."
+            },
+            {
+              "id": "S2",
+              "name": "The ends",
+              "state": "current",
+              "rows": [
+                "row-names",
+                "ends"
+              ],
+              "started": "2027-03-12T07:50:00Z"
+            },
+            {
+              "id": "S3",
+              "name": "A check",
+              "kind": "check",
+              "state": "todo"
+            }
+          ],
+          "rowNames": {
+            "row-names": "The names of rows"
+          },
+          "deviations": 2,
+          "event": {
+            "name": "implementation-stage",
+            "at": "2027-03-12T07:50:00Z",
+            "note": "S1 reported done; S2 next"
+          }
+        }
+      }
+    },
+    {
+      "id": "review",
+      "group": "Lists",
+      "name": "A unit at its review",
+      "system": "lists",
+      "gap": {
+        "kind": "untested",
+        "summary": "Nothing tests a long list."
+      },
+      "options": [],
+      "verdict": {
+        "kind": "build",
+        "summary": "Test a list of a thousand rows."
+      },
+      "asBuilt": {
+        "state": "pending"
+      },
+      "unit": {
+        "n": 9,
+        "slug": "review",
+        "issue": 79,
+        "blockedBy": [],
+        "folder": "79-review/",
+        "board": "79-review/dashboard.html",
+        "live": {
+          "step": "qa",
+          "since": "2027-03-12T08:00:00Z",
+          "updated": "2027-03-12T08:00:00Z",
+          "detail": "The first review runs.",
+          "branch": "feat/issue-79-review",
+          "qa": [],
+          "qaMax": 3,
+          "steps": [
+            "sizing",
+            "plan",
+            "branch",
+            "implementation",
+            "qa",
+            "remediation",
+            "document",
+            "landing",
+            "merge",
+            "landed"
+          ],
+          "history": {
+            "implementation": [
+              {
+                "since": "2027-03-11T15:00:00Z",
+                "ended": "2027-03-12T08:00:00Z",
+                "endedBy": "qa-pass",
+                "to": "qa"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "correction",
+      "group": "Books",
+      "name": "A unit at its second fix",
+      "system": "books",
+      "gap": {
+        "kind": "wrong",
+        "summary": "A page shows a list twice."
+      },
+      "options": [],
+      "verdict": {
+        "kind": "build",
+        "summary": "Show each list once."
+      },
+      "asBuilt": {
+        "state": "pending"
+      },
+      "unit": {
+        "n": 10,
+        "slug": "correction",
+        "issue": 80,
+        "blockedBy": [],
+        "folder": "80-correction/",
+        "board": "80-correction/dashboard.html",
+        "live": {
+          "step": "remediation",
+          "since": "2027-03-12T07:20:00Z",
+          "updated": "2027-03-12T07:20:00Z",
+          "detail": "A list is still shown twice on a long page.",
+          "branch": "fix/issue-80-correction",
+          "qaMax": 3,
+          "steps": [
+            "sizing",
+            "plan",
+            "branch",
+            "implementation",
+            "qa",
+            "remediation",
+            "document",
+            "landing",
+            "merge",
+            "landed"
+          ],
+          "qa": [
+            {
+              "pass": 1,
+              "verdict": "changes-requested",
+              "at": "2027-03-11T16:00:00Z",
+              "route": "remediation",
+              "findings": {
+                "documentation": 0,
+                "test": 1,
+                "code": 1
+              },
+              "severity": {
+                "minor": 0,
+                "other": 2
+              }
+            },
+            {
+              "pass": 2,
+              "verdict": "changes-requested",
+              "at": "2027-03-12T07:20:00Z",
+              "route": "remediation",
+              "findings": {
+                "documentation": 0,
+                "test": 0,
+                "code": 1
+              },
+              "severity": {
+                "minor": 0,
+                "other": 1
+              }
+            }
+          ],
+          "remediation": {
+            "pass": 2,
+            "route": "remediation"
+          },
+          "history": {
+            "qa": [
+              {
+                "since": "2027-03-11T15:00:00Z",
+                "ended": "2027-03-11T16:00:00Z",
+                "endedBy": "qa-pass",
+                "to": "remediation",
+                "qa": [
+                  {
+                    "pass": 1,
+                    "verdict": "changes-requested",
+                    "at": "2027-03-11T16:00:00Z",
+                    "route": "remediation",
+                    "findings": {
+                      "documentation": 0,
+                      "test": 1,
+                      "code": 1
+                    },
+                    "severity": {
+                      "minor": 0,
+                      "other": 2
+                    }
+                  }
+                ]
+              },
+              {
+                "since": "2027-03-11T17:00:00Z",
+                "ended": "2027-03-12T07:20:00Z",
+                "endedBy": "qa-pass",
+                "to": "remediation",
+                "qa": [
+                  {
+                    "pass": 2,
+                    "verdict": "changes-requested",
+                    "at": "2027-03-12T07:20:00Z",
+                    "route": "remediation",
+                    "findings": {
+                      "documentation": 0,
+                      "test": 0,
+                      "code": 1
+                    },
+                    "severity": {
+                      "minor": 0,
+                      "other": 1
+                    }
+                  }
+                ]
+              }
+            ],
+            "remediation": [
+              {
+                "since": "2027-03-11T16:00:00Z",
+                "ended": "2027-03-11T17:00:00Z",
+                "endedBy": "qa-pass",
+                "to": "qa",
+                "remediation": {
+                  "pass": 1,
+                  "route": "remediation",
+                  "steps": [
+                    {
+                      "id": "fixes",
+                      "name": "Fixes",
+                      "state": "done",
+                      "started": "2027-03-11T16:00:00Z",
+                      "finished": "2027-03-11T17:00:00Z",
+                      "report": "A short page shows each list once."
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "document",
+      "group": "Books",
+      "name": "A unit at its documents",
+      "system": "books",
+      "gap": {
+        "kind": "missing",
+        "summary": "A page has no guide."
+      },
+      "options": [],
+      "verdict": {
+        "kind": "build",
+        "summary": "Write one."
+      },
+      "asBuilt": {
+        "state": "pending"
+      },
+      "unit": {
+        "n": 11,
+        "slug": "document",
+        "issue": 81,
+        "blockedBy": [],
+        "folder": "81-document/",
+        "board": "81-document/dashboard.html",
+        "live": {
+          "step": "document",
+          "since": "2027-03-12T07:40:00Z",
+          "updated": "2027-03-12T08:20:00Z",
+          "detail": "The guide and the CHANGELOG are at work.",
+          "branch": "feat/issue-81-document",
+          "qaMax": 3,
+          "steps": [
+            "sizing",
+            "plan",
+            "branch",
+            "implementation",
+            "qa",
+            "remediation",
+            "document",
+            "landing",
+            "merge",
+            "landed"
+          ],
+          "qa": [
+            {
+              "pass": 1,
+              "verdict": "changes-requested",
+              "at": "2027-03-12T07:20:00Z",
+              "route": "on-the-spot",
+              "findings": {
+                "documentation": 1,
+                "test": 0,
+                "code": 1
+              },
+              "severity": {
+                "minor": 2,
+                "other": 0
+              },
+              "report": "build/reports/books/index.html"
+            }
+          ],
+          "history": {
+            "remediation": [
+              {
+                "since": "2027-03-12T07:20:00Z",
+                "ended": "2027-03-12T07:40:00Z",
+                "endedBy": "document",
+                "to": "document",
+                "remediation": {
+                  "pass": 1,
+                  "route": "on-the-spot",
+                  "steps": [
+                    {
+                      "id": "fixes",
+                      "name": "Fixes",
+                      "state": "done",
+                      "started": "2027-03-12T07:20:00Z",
+                      "finished": "2027-03-12T07:40:00Z",
+                      "report": "A page is named as its list names it."
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          "document": {
+            "tasks": [
+              {
+                "id": "read-again",
+                "name": "The documents read again",
+                "state": "done",
+                "started": "2027-03-12T07:40:00Z",
+                "finished": "2027-03-12T08:00:00Z",
+                "report": "Two sentences were wrong."
+              },
+              {
+                "id": "guide",
+                "name": "The guide",
+                "state": "current",
+                "started": "2027-03-12T08:00:00Z"
+              },
+              {
+                "id": "changelog",
+                "name": "The CHANGELOG",
+                "state": "current",
+                "started": "2027-03-12T08:05:00Z"
+              },
+              {
+                "id": "last-look",
+                "state": "todo"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "landing",
+      "group": "Books",
+      "name": "A unit at its landing",
+      "system": "books",
+      "gap": {
+        "kind": "stale",
+        "summary": "A page names a list that is gone."
+      },
+      "options": [],
+      "verdict": {
+        "kind": "build",
+        "summary": "Name the lists there are."
+      },
+      "asBuilt": {
+        "state": "pending"
+      },
+      "unit": {
+        "n": 12,
+        "slug": "landing",
+        "issue": 82,
+        "blockedBy": [],
+        "folder": "82-landing/",
+        "board": "82-landing/dashboard.html",
+        "live": {
+          "step": "landing",
+          "since": "2027-03-12T08:10:00Z",
+          "updated": "2027-03-12T08:12:00Z",
+          "branch": "fix/issue-82-landing",
+          "qaMax": 3,
+          "steps": [
+            "sizing",
+            "plan",
+            "branch",
+            "implementation",
+            "qa",
+            "remediation",
+            "document",
+            "landing",
+            "merge",
+            "landed"
+          ],
+          "qa": [
+            {
+              "pass": 1,
+              "verdict": "approved",
+              "at": "2027-03-12T07:00:00Z"
+            }
+          ],
+          "event": {
+            "name": "landing",
+            "at": "2027-03-12T08:12:00Z",
+            "note": "land accepted, PR #102"
+          }
+        }
+      }
+    },
+    {
+      "id": "merge",
+      "group": "Books",
+      "name": "A unit at its merge",
+      "system": "books",
+      "gap": {
+        "kind": "wrong",
+        "summary": "A page ends before its last list."
+      },
+      "options": [],
+      "verdict": {
+        "kind": "build",
+        "summary": "Show every list."
+      },
+      "asBuilt": {
+        "state": "pending"
+      },
+      "unit": {
+        "n": 13,
+        "slug": "merge",
+        "issue": 83,
+        "blockedBy": [],
+        "folder": "83-merge/",
+        "board": "83-merge/dashboard.html",
+        "live": {
+          "step": "merge",
+          "since": "2027-03-12T08:28:00Z",
+          "updated": "2027-03-12T08:28:00Z",
+          "branch": "fix/issue-83-merge",
+          "qaMax": 3,
+          "steps": [
+            "sizing",
+            "plan",
+            "branch",
+            "implementation",
+            "qa",
+            "remediation",
+            "document",
+            "landing",
+            "merge",
+            "landed"
+          ],
+          "qa": [
+            {
+              "pass": 1,
+              "verdict": "approved",
+              "at": "2027-03-11T17:30:00Z",
+              "findings": {
+                "documentation": 0,
+                "test": 0,
+                "code": 0
+              }
+            }
+          ],
+          "event": {
+            "name": "merge",
+            "at": "2027-03-12T08:28:00Z",
+            "note": "merging PR #103"
+          },
+          "history": {
+            "sizing": [
+              {
+                "since": "2027-03-11T09:00:00Z",
+                "ended": "2027-03-11T09:10:00Z",
+                "endedBy": "sized",
+                "to": "plan"
+              }
+            ],
+            "plan": [
+              {
+                "since": "2027-03-11T09:10:00Z",
+                "ended": "2027-03-11T10:00:00Z",
+                "endedBy": "plan-accepted",
+                "to": "branch"
+              }
+            ],
+            "branch": [
+              {
+                "since": "2027-03-11T10:00:00Z",
+                "ended": "2027-03-11T10:05:00Z",
+                "endedBy": "branch-cut",
+                "to": "implementation",
+                "branch": "fix/issue-83-merge"
+              }
+            ],
+            "implementation": [
+              {
+                "since": "2027-03-11T10:05:00Z",
+                "ended": "2027-03-11T16:30:00Z",
+                "endedBy": "qa-pass",
+                "to": "qa",
+                "stages": [
+                  {
+                    "id": "S1",
+                    "name": "The last list",
+                    "state": "done",
+                    "rows": [
+                      "last-list"
+                    ],
+                    "started": "2027-03-11T10:05:00Z",
+                    "finished": "2027-03-11T16:30:00Z",
+                    "report": "A page shows every list."
+                  }
+                ]
+              }
+            ],
+            "qa": [
+              {
+                "since": "2027-03-11T16:30:00Z",
+                "ended": "2027-03-11T17:30:00Z",
+                "endedBy": "qa-pass",
+                "to": "document",
+                "qa": [
+                  {
+                    "pass": 1,
+                    "verdict": "approved",
+                    "at": "2027-03-11T17:30:00Z",
+                    "findings": {
+                      "documentation": 0,
+                      "test": 0,
+                      "code": 0
+                    }
+                  }
+                ]
+              }
+            ],
+            "document": [
+              {
+                "since": "2027-03-11T17:30:00Z",
+                "ended": "2027-03-12T08:00:00Z",
+                "endedBy": "landing",
+                "to": "landing",
+                "document": {
+                  "tasks": [
+                    {
+                      "id": "changelog",
+                      "name": "The CHANGELOG",
+                      "state": "done",
+                      "finished": "2027-03-12T08:00:00Z"
+                    }
+                  ]
+                }
+              }
+            ],
+            "landing": [
+              {
+                "since": "2027-03-12T08:00:00Z",
+                "ended": "2027-03-12T08:28:00Z",
+                "endedBy": "merge",
+                "to": "merge",
+                "event": {
+                  "name": "landing",
+                  "at": "2027-03-12T08:02:00Z",
+                  "note": "land accepted, PR #103"
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "escalated",
+      "group": "Books",
+      "name": "A unit whose scope is decided again",
+      "system": "books",
+      "gap": {
+        "kind": "missing",
+        "summary": "No page can be turned."
+      },
+      "options": [],
+      "verdict": {
+        "kind": "build",
+        "summary": "Turn them one by one."
+      },
+      "asBuilt": {
+        "state": "pending"
+      },
+      "unit": {
+        "n": 14,
+        "slug": "escalated",
+        "issue": 84,
+        "blockedBy": [],
+        "folder": "84-escalated/",
+        "board": "84-escalated/dashboard.html",
+        "live": {
+          "step": "escalated",
+          "last": "research",
+          "since": "2027-03-12T06:40:00Z",
+          "updated": "2027-03-12T06:40:00Z",
+          "detail": "It needs a second system.",
+          "steps": [
+            "sizing",
+            "interview",
+            "research",
+            "plan",
+            "branch",
+            "implementation",
+            "qa",
+            "remediation",
+            "document",
+            "landing",
+            "merge",
+            "landed"
+          ],
+          "history": {
+            "research": [
+              {
+                "since": "2027-03-12T06:00:00Z",
+                "ended": "2027-03-12T06:40:00Z",
+                "endedBy": "escalated",
+                "to": "escalated"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "cancelled",
+      "group": "Books",
+      "name": "A unit whose run was cancelled",
+      "system": "books",
+      "gap": {
+        "kind": "duplicated",
+        "summary": "Two pages show one list."
+      },
+      "options": [],
+      "verdict": {
+        "kind": "build",
+        "summary": "Keep one page."
+      },
+      "asBuilt": {
+        "state": "pending"
+      },
+      "unit": {
+        "n": 15,
+        "slug": "cancelled",
+        "issue": 85,
+        "blockedBy": [],
+        "folder": "85-cancelled/",
+        "board": "85-cancelled/dashboard.html",
+        "live": {
+          "step": "cancelled",
+          "status": "abandoned",
+          "since": "2027-03-11T12:00:00Z",
+          "updated": "2027-03-11T12:00:00Z",
+          "detail": "Both pages are needed.",
+          "steps": [
+            "sizing",
+            "plan",
+            "branch",
+            "implementation",
+            "qa",
+            "remediation",
+            "document",
+            "landing",
+            "merge",
+            "landed"
+          ]
+        }
+      }
+    },
+    {
+      "id": "no-mirror",
+      "group": "Books",
+      "name": "A unit whose run is not seen",
+      "system": "books",
+      "gap": {
+        "kind": "unclear",
+        "summary": "A page has no size."
+      },
+      "options": [],
+      "verdict": {
+        "kind": "build",
+        "summary": "Give each page a size."
+      },
+      "asBuilt": {
+        "state": "pending"
+      },
+      "unit": {
+        "n": 16,
+        "slug": "no-mirror",
+        "issue": 86,
+        "blockedBy": []
+      }
+    },
+    {
+      "id": "complete",
+      "group": "Books",
+      "name": "A unit that is complete",
+      "system": "books",
+      "gap": {
+        "kind": "missing",
+        "summary": "A page has no number."
+      },
+      "options": [],
+      "verdict": {
+        "kind": "build",
+        "summary": "Number the pages."
+      },
+      "asBuilt": {
+        "state": "complete",
+        "summary": "Every page has a number."
+      },
+      "unit": {
+        "n": 17,
+        "slug": "complete",
+        "issue": 87,
+        "blockedBy": [],
+        "folder": "87-complete/",
+        "board": "87-complete/dashboard.html",
+        "branch": "feat/issue-87-complete"
+      }
+    },
+    {
+      "id": "next",
+      "group": "Tools",
+      "name": "The unit up next",
+      "system": "tools",
+      "gap": {
+        "kind": "missing",
+        "summary": "No tool reads a page."
+      },
+      "options": [],
+      "verdict": {
+        "kind": "build",
+        "summary": "Write one."
+      },
+      "asBuilt": {
+        "state": "pending"
+      },
+      "unit": {
+        "n": 18,
+        "slug": "next",
+        "issue": 88,
+        "blockedBy": [
+          86,
+          89
+        ]
+      }
+    },
+    {
+      "id": "dropped",
+      "group": "Tools",
+      "name": "A unit that was dropped",
+      "system": "tools",
+      "gap": {
+        "kind": "missing",
+        "summary": "No tool writes a page."
+      },
+      "options": [],
+      "verdict": {
+        "kind": "build",
+        "summary": "Write one."
+      },
+      "asBuilt": {
+        "state": "dropped",
+        "summary": "A page is written by hand."
+      },
+      "unit": {
+        "n": 19,
+        "slug": "dropped",
+        "issue": 89,
+        "blockedBy": []
+      }
+    },
+    {
+      "id": "deferred",
+      "group": "Tools",
+      "name": "A unit moved to another issue",
+      "system": "tools",
+      "gap": {
+        "kind": "missing",
+        "summary": "No tool compares two pages."
+      },
+      "options": [],
+      "verdict": {
+        "kind": "build",
+        "summary": "Compare them line by line."
+      },
+      "asBuilt": {
+        "state": "deferred",
+        "issue": "other-owner/example-lib#5"
+      },
+      "unit": {
+        "n": 20,
+        "slug": "deferred",
+        "issue": 90,
+        "blockedBy": []
+      }
+    },
+    {
+      "id": "later",
+      "group": "Tools",
+      "name": "A unit left for later",
+      "system": "tools",
+      "gap": {
+        "kind": "missing",
+        "summary": "No tool prints a page."
+      },
+      "options": [],
+      "verdict": {
+        "kind": "leave",
+        "summary": "Nobody prints one yet."
+      },
+      "asBuilt": {
+        "state": "pending"
+      },
+      "unit": {
+        "n": 21,
+        "slug": "later",
+        "blockedBy": []
+      }
+    }
+  ],
+  "wip": {
+    "step": "implementation",
+    "since": "2027-02-04T10:00:00Z",
+    "updated": "2027-03-12T08:30:00Z",
+    "detail": "One unit has landed into the branch; fifteen are at work.",
+    "steps": [
+      "sizing",
+      "interview",
+      "research",
+      "architecture",
+      "sub-issues",
+      "implementation",
+      "document",
+      "landing",
+      "merge",
+      "landed"
+    ],
+    "line": {
+      "name": "one-branch",
+      "into": "feat/issue-70-every-step",
+      "at": "2027-02-01T09:00:00Z"
+    },
+    "current": [
+      "sizing.built",
+      "interview.built",
+      "research.built",
+      "architecture.built",
+      "plan.built",
+      "branch.built",
+      "implementation.built",
+      "review.built",
+      "correction.built",
+      "document.built",
+      "landing.built",
+      "merge.built",
+      "escalated.built",
+      "cancelled.built",
+      "no-mirror.built"
+    ],
+    "next": "next",
+    "waits": [
+      {
+        "step": "architecture",
+        "since": "2027-02-02T12:00:00Z",
+        "ended": "2027-02-03T08:00:00Z",
+        "by": "halted"
+      }
+    ],
+    "history": {
+      "sizing": [
+        {
+          "since": "2027-02-01T08:30:00Z",
+          "ended": "2027-02-01T09:00:00Z",
+          "endedBy": "sized",
+          "to": "interview"
+        }
+      ],
+      "interview": [
+        {
+          "since": "2027-02-01T09:00:00Z",
+          "ended": "2027-02-01T10:30:00Z",
+          "endedBy": "research-planning",
+          "to": "research",
+          "interview": [
+            {
+              "text": "Which states does a unit have?",
+              "options": [],
+              "answer": "One for each step.",
+              "asked": "2027-02-01T09:10:00Z",
+              "answered": "2027-02-01T10:20:00Z"
+            }
+          ]
+        }
+      ],
+      "research": [
+        {
+          "since": "2027-02-01T10:30:00Z",
+          "ended": "2027-02-01T18:00:00Z",
+          "endedBy": "research-complete",
+          "to": "architecture",
+          "research": {
+            "phase": "complete",
+            "drafted": 1,
+            "since": {
+              "planning": "2027-02-01T10:30:00Z",
+              "research": "2027-02-01T11:00:00Z",
+              "verification": "2027-02-01T16:00:00Z",
+              "complete": "2027-02-01T18:00:00Z"
+            }
+          },
+          "questions": [
+            {
+              "question": "unit-states",
+              "rows": [],
+              "findings": "research/unit-states.md",
+              "state": "complete",
+              "started": "2027-02-01T11:00:00Z",
+              "returned": "2027-02-01T16:00:00Z"
+            }
+          ]
+        }
+      ],
+      "architecture": [
+        {
+          "since": "2027-02-01T18:00:00Z",
+          "ended": "2027-02-02T12:00:00Z",
+          "endedBy": "halted",
+          "held": true,
+          "to": "halted",
+          "asked": [
+            {
+              "step": "architecture",
+              "text": "Do the units land into one branch?",
+              "options": [
+                "Into one branch.",
+                "Each by itself."
+              ],
+              "answer": "Into one branch.",
+              "asked": "2027-02-02T12:00:00Z",
+              "answered": "2027-02-03T08:00:00Z"
+            }
+          ],
+          "architecture": {
+            "stages": [
+              {
+                "id": "write",
+                "state": "current",
+                "started": "2027-02-02T10:00:00Z",
+                "reopened": "Two units stood in one state.",
+                "rounds": [
+                  {
+                    "started": "2027-02-01T18:00:00Z",
+                    "finished": "2027-02-02T09:00:00Z",
+                    "report": "Twenty units."
+                  }
+                ]
+              },
+              {
+                "id": "check",
+                "state": "todo",
+                "rounds": [
+                  {
+                    "started": "2027-02-02T09:00:00Z",
+                    "finished": "2027-02-02T10:00:00Z",
+                    "report": "Two units stand in one state.",
+                    "result": "sent back"
+                  }
+                ]
+              },
+              {
+                "id": "report",
+                "state": "todo"
+              },
+              {
+                "id": "consequences",
+                "state": "todo"
+              }
+            ]
+          }
+        },
+        {
+          "since": "2027-02-03T08:00:00Z",
+          "ended": "2027-02-03T17:00:00Z",
+          "endedBy": "plan-accepted",
+          "to": "sub-issues",
+          "architecture": {
+            "stages": [
+              {
+                "id": "write",
+                "state": "done",
+                "started": "2027-02-02T10:00:00Z",
+                "finished": "2027-02-03T12:00:00Z",
+                "report": "Twenty-one units.",
+                "reopened": "Two units stood in one state.",
+                "rounds": [
+                  {
+                    "started": "2027-02-01T18:00:00Z",
+                    "finished": "2027-02-02T09:00:00Z",
+                    "report": "Twenty units."
+                  }
+                ]
+              },
+              {
+                "id": "check",
+                "state": "done",
+                "started": "2027-02-03T12:00:00Z",
+                "finished": "2027-02-03T14:00:00Z",
+                "report": "Each unit has a state of its own.",
+                "result": "accepted",
+                "rounds": [
+                  {
+                    "started": "2027-02-02T09:00:00Z",
+                    "finished": "2027-02-02T10:00:00Z",
+                    "report": "Two units stand in one state.",
+                    "result": "sent back"
+                  }
+                ]
+              },
+              {
+                "id": "report",
+                "state": "done",
+                "started": "2027-02-03T14:00:00Z",
+                "finished": "2027-02-03T16:00:00Z",
+                "report": "The units stand as they were put."
+              },
+              {
+                "id": "consequences",
+                "state": "done",
+                "started": "2027-02-03T16:00:00Z",
+                "finished": "2027-02-03T17:00:00Z",
+                "report": "Lists change before pages."
+              }
+            ]
+          }
+        }
+      ],
+      "sub-issues": [
+        {
+          "since": "2027-02-03T17:00:00Z",
+          "ended": "2027-02-04T10:00:00Z",
+          "endedBy": "sub-issues-filed",
+          "to": "implementation",
+          "units": {
+            "done": 20,
+            "total": 21
+          },
+          "document": {
+            "tasks": [
+              {
+                "id": "documents",
+                "name": "The plan's documents on the branch",
+                "state": "done",
+                "started": "2027-02-03T17:00:00Z",
+                "finished": "2027-02-04T09:00:00Z",
+                "report": "The architecture stands on the branch."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "blockers": {
+      "waitsOn": [],
+      "blocks": []
+    }
+  }
+}

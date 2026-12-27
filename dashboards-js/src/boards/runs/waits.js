@@ -5,6 +5,7 @@ import { select, showTab } from "../../elements/actions.js";
 import { Chip, Group, Orbit, Row, Tab, Text } from "../../elements/elements.js";
 import { Arrow } from "../../elements/marks.js";
 import { grid } from "../../elements/placements.js";
+import { closedWord } from "../dependencies.js";
 import { issueIdentity, issueLabel, selectionKey } from "../links.js";
 import {
   captionOf,
@@ -19,7 +20,7 @@ import {
 } from "../parts.js";
 import { byCodeUnits } from "../reading.js";
 import { counted } from "../words.js";
-import { ROW_STATES, closedWord, rowStatus, shownState } from "./states.js";
+import { ROW_STATES, rowStatus, shownState } from "./states.js";
 
 /** @import { BoardElement, State, TabElement, Tone } from "../../elements/types.js" */
 /** @import { Place } from "../parts.js" */

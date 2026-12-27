@@ -5,7 +5,8 @@ import { describe, it } from "node:test";
 import { dayNumber, formatDay } from "../../../../src/boards/calendar.js";
 import { SMALL_FRAME, flowModel, flowOf, labelledDays } from "../../../../src/boards/runs/flow.js";
 import { FLOW } from "../../../../src/boards/work-board/runs.js";
-import { at, boardOf, elementsOf, keys, lines, modelOf, wordsOf } from "./models.js";
+import { at, elementsOf, keys, lines, wordsOf } from "../trees.js";
+import { boardOf, modelOf } from "./models.js";
 
 /** @typedef {import("../../../../src/elements/types.js").BoardElement} BoardElement */
 
@@ -106,12 +107,12 @@ describe("src/boards/runs/flow.js", () => {
 
   it("leaves out a day too near the last one named, and walks no further than its names", () => {
     assert.deepEqual(labels(dayNumber(2027, 1, 2), 80), [30, 58]);
-    // Two years: the first days of the months stand some 21 apart, so each third is named.
+    // Two years: the first days of the months stand some 21 px apart, so every third is named.
     assert.deepEqual(
       labels(dayNumber(2027, 1, 1), 730).slice(0, 4),
       [0, 90, 181, 273],
     );
-    // Every year there is: a handful of labels, found without walking over the days.
+    // Every year there is, 0 to 9999, in days: a handful of labels, found without walking over the days.
     const all = labels(dayNumber(0, 1, 1), 3_652_425);
     assert.ok(all.length > 8 && all.length < 12, String(all.length));
   });

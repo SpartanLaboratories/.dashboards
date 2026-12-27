@@ -7,11 +7,14 @@ import {
   chipsOf,
   factGroup,
   footerLines,
+  headed,
   issueChip,
+  keyPart,
   legendEntry,
   legendOf,
   momentText,
   proseGroup,
+  referenceLine,
   sampleBox,
   titleLine,
 } from "../../../src/boards/parts.js";
@@ -165,5 +168,52 @@ describe("src/boards/parts.js", () => {
       { kind: "Chip", key: "k/number", action: github("o/lib/issues/5"), text: "lib#5" },
       { kind: "Text", key: "k/title", action: BOARD, text: "T" },
     ]);
+  });
+
+  it("writes words before an issue's Chip", () => {
+    assert.deepEqual(referenceLine("k", "fix to", 5, PLACE), {
+      kind: "Group",
+      key: "k",
+      place: { kind: "wrap" },
+      children: [
+        { kind: "Text", key: "k/words", text: "fix to" },
+        { kind: "Chip", key: "k/number", action: github("o/r/issues/5"), text: "#5" },
+      ],
+    });
+    assert.equal(referenceLine("k", "fix to", undefined, PLACE), undefined);
+  });
+
+  it("writes free text as a key holds it", () => {
+    // White space, '/', '#' and '%' stand as '%' and the four hexadecimal digits of their UTF-16 code unit.
+    /** @type {readonly (readonly [string, string])[]} */
+    const texts = [
+      ["a b", "a%0020b"],
+      ["\t", "%0009"],
+      ["a/b", "a%002Fb"],
+      ["#1", "%00231"],
+      ["50%", "50%0025"],
+      ["a·b", "a·b"],
+      ["é", "é"],
+      ["\ud800", "\ud800"],
+      ["", ""],
+    ];
+    for (const [text, part] of texts) {
+      assert.equal(keyPart(text), part);
+    }
+  });
+
+  it("gives two keys for two texts that differ", () => {
+    assert.equal(keyPart("a b"), "a%0020b");
+    assert.equal(keyPart("a%0020b"), "a%00250020b");
+  });
+
+  it("heads what stands under a Label, and nothing where nothing does", () => {
+    const child = Text({ key: "a", text: "a" });
+    assert.deepEqual(headed("k", "Why", [undefined, child]), {
+      kind: "Group",
+      key: "k",
+      children: [{ kind: "Label", key: "k/label", text: "Why" }, child],
+    });
+    assert.equal(headed("k", "Why", [undefined]), undefined);
   });
 });

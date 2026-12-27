@@ -106,6 +106,9 @@ pinned to the architecture's slice. What passes at each seam is in
     `src/boards/`; it is not imported from there, and not copied.
   - A board of another repository opens by its key, and its page on GitHub stands in where its folder makes no key
     ([`plan.md`, Repositories, places and names](plan.md#repositories-places-and-names)).
+  **Noted 2026-12-27 ([issue 10][i10]):** built so. What the kind needed of `src/boards/runs/` moved up to
+  `src/boards/`: the looks, the reviews, the dependencies, the systems, a tracking issue's progress, the visits and the
+  Tiles.
 - **[#12][i12] `js-tooling`:** `elements` has a second kind to run, found in the same way, and makes its document from
   the one file it is given.
 - **[#13][i13] `js-first-release`:** the release ships two kinds, the repository work board first in the registry. The
@@ -139,7 +142,8 @@ pinned to the architecture's slice. What passes at each seam is in
   each week, as many as 520, and one for their total.
 - **[#29][i29] `compose-web-app`:** a fixture boards' index with five boards to show, three of them live copies. Of the
   boards that these two open, that index lists two, the work boards of `example-owner/example-repo` and of
-  `other-owner/.example-boards`; it lists no issue's board yet.
+  `other-owner/.example-boards`; it lists no issue's board yet. **Noted 2026-12-27 ([issue 10][i10]):** it lists
+  sixteen.
 - **The design's follow-up F7** gains this board's Source Tab (section 6).
 
 ## 5. Neighbouring issues
@@ -183,9 +187,9 @@ pinned to the architecture's slice. What passes at each seam is in
 | The kind run on the organization's own `board.json` | [#12][i12], whose `elements` command makes the document of any data file it is given | The forms of the data shown on real data, and not on the generator and made-up files alone (section 7) |
 | The clause in the skill's guidance (section 5) | The skill's repository | A change to an HTML board reaches the two kinds' code too |
 | The schema's name in the organization's document of boards' names (section 5) | The organization's rules repository | The data called by the name it is written under |
-| Both runs of continuous integration on the change's pull request: every test set at Node 22.12.0, on Linux and on Windows, and the Windows run's type check | The change's pull request, before it merges | The kind shown on the package's floor, and its documents' bytes on both systems |
-| The repository's state boards, which say that one kind is shipped and name the moved modules at their old places | The landing, which refreshes them | The state boards show the registry's second kind and the code where it stands |
-| The other kinds of board, each with its fixture board | [#10][i10] and [#11][i11] | The registry complete, and every board held to an expected document |
+| **Closed** ([pull request 51](https://github.com/SpartanLaboratories/.dashboards/pull/51), [run 51912285565](https://github.com/SpartanLaboratories/.dashboards/actions/runs/51912285565)). Both runs of continuous integration on the change's pull request: every test set at Node 22.12.0, on Linux and on Windows, and the Windows run's type check | The change's pull request, before it merges | The kind shown on the package's floor, and its documents' bytes on both systems |
+| **Closed**: they were refreshed when the second kind landed. The repository's state boards, which say that one kind is shipped and name the moved modules at their old places | The landing, which refreshes them | The state boards show the registry's second kind and the code where it stands |
+| **Noted 2026-12-27 ([issue 10][i10]):** the issue and tracking boards' sixteen are added. The other kinds of board, each with its fixture board | [#10][i10] and [#11][i11] | The registry complete, and every board held to an expected document |
 
 ## 7. Known gaps
 

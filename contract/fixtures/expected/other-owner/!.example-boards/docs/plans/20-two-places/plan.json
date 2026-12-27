@@ -1,0 +1,2096 @@
+{
+  "schema": "board-elements/1",
+  "kind": "plan-board",
+  "title": ".example-boards · #20 issue board",
+  "header": [
+    {
+      "kind": "Group",
+      "key": "header/title",
+      "place": {
+        "kind": "wrap"
+      },
+      "children": [
+        {
+          "kind": "Chip",
+          "key": "header/title/number",
+          "action": {
+            "kind": "openLink",
+            "href": "https://github.com/other-owner/.example-boards/issues/20"
+          },
+          "text": "#20"
+        },
+        {
+          "kind": "Text",
+          "key": "header/title/title",
+          "text": "Reader: read from two places",
+          "role": "title"
+        }
+      ]
+    },
+    {
+      "kind": "Group",
+      "key": "header/issue",
+      "place": {
+        "kind": "wrap"
+      },
+      "children": [
+        {
+          "kind": "Text",
+          "key": "header/issue/1",
+          "text": "One reader over a vault and a second source"
+        }
+      ]
+    },
+    {
+      "kind": "Group",
+      "key": "header/function",
+      "place": {
+        "kind": "wrap"
+      },
+      "children": [
+        {
+          "kind": "Text",
+          "key": "header/function/1",
+          "text": "Reads records from a vault and from a second source as one list."
+        }
+      ]
+    },
+    {
+      "kind": "Group",
+      "key": "header/chain",
+      "children": [
+        {
+          "kind": "Label",
+          "key": "header/chain/label",
+          "text": "tracking issue · chain"
+        },
+        {
+          "kind": "Group",
+          "key": "header/chain/progress",
+          "children": [
+            {
+              "kind": "Text",
+              "key": "header/chain/progress/total",
+              "text": "planned · no units yet"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "Group",
+      "key": "header/facts",
+      "place": {
+        "kind": "wrap"
+      },
+      "children": [
+        {
+          "kind": "Group",
+          "key": "header/facts/systems",
+          "place": {
+            "kind": "wrap"
+          },
+          "children": [
+            {
+              "kind": "Label",
+              "key": "header/facts/systems/label",
+              "text": "system"
+            },
+            {
+              "kind": "Label",
+              "key": "header/facts/systems/system/reader",
+              "tone": "system-2",
+              "text": "Reader"
+            }
+          ]
+        },
+        {
+          "kind": "Group",
+          "key": "header/facts/branch",
+          "place": {
+            "kind": "wrap"
+          },
+          "children": [
+            {
+              "kind": "Label",
+              "key": "header/facts/branch/label",
+              "text": "branch"
+            },
+            {
+              "kind": "CodeLabel",
+              "key": "header/facts/branch/name",
+              "text": "feat/issue-20-two-places"
+            }
+          ]
+        },
+        {
+          "kind": "Group",
+          "key": "header/facts/baseline",
+          "place": {
+            "kind": "wrap"
+          },
+          "children": [
+            {
+              "kind": "Label",
+              "key": "header/facts/baseline/label",
+              "text": "baseline"
+            },
+            {
+              "kind": "Text",
+              "key": "header/facts/baseline/text",
+              "text": "main"
+            },
+            {
+              "kind": "CodeLabel",
+              "key": "header/facts/baseline/code",
+              "action": {
+                "kind": "openLink",
+                "href": "https://github.com/other-owner/.example-boards/commit/4d5e6f7"
+              },
+              "text": "4d5e6f7"
+            },
+            {
+              "kind": "Text",
+              "key": "header/facts/baseline/date",
+              "text": "2027-03-11"
+            }
+          ]
+        },
+        {
+          "kind": "Group",
+          "key": "header/facts/as-built",
+          "place": {
+            "kind": "wrap"
+          },
+          "children": [
+            {
+              "kind": "Label",
+              "key": "header/facts/as-built/label",
+              "text": "as built"
+            },
+            {
+              "kind": "Text",
+              "key": "header/facts/as-built/text",
+              "state": "planned",
+              "text": "— · not landed"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "Panel",
+      "key": "wip",
+      "children": [
+        {
+          "kind": "Card",
+          "key": "wip/phase",
+          "text": "#20 · the tracking issue's own phase",
+          "children": [
+            {
+              "kind": "Group",
+              "key": "wip/phase/head",
+              "place": {
+                "kind": "wrap"
+              },
+              "children": [
+                {
+                  "kind": "Pill",
+                  "key": "wip/phase/head/state",
+                  "tone": "accent",
+                  "marks": [
+                    {
+                      "kind": "FullPulse"
+                    }
+                  ],
+                  "text": "Work in progress",
+                  "glyph": "●"
+                },
+                {
+                  "kind": "Text",
+                  "key": "wip/phase/head/step",
+                  "text": "step Architecture"
+                },
+                {
+                  "kind": "Group",
+                  "key": "wip/phase/head/updated",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Text",
+                      "key": "wip/phase/head/updated/text",
+                      "text": "updated"
+                    },
+                    {
+                      "kind": "Text",
+                      "key": "wip/phase/head/updated/date",
+                      "time": "2027-03-11T15:30:00Z"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "StepBar",
+              "key": "wip/phase/strip",
+              "steps": [
+                {
+                  "key": "wip/phase/strip/sizing",
+                  "text": "Sizing",
+                  "status": "done"
+                },
+                {
+                  "key": "wip/phase/strip/interview",
+                  "text": "Interview",
+                  "status": "done"
+                },
+                {
+                  "key": "wip/phase/strip/research",
+                  "text": "Research",
+                  "status": "done"
+                },
+                {
+                  "key": "wip/phase/strip/architecture",
+                  "text": "Architecture",
+                  "status": "current"
+                },
+                {
+                  "key": "wip/phase/strip/document",
+                  "text": "Document"
+                },
+                {
+                  "key": "wip/phase/strip/landing",
+                  "text": "Landing"
+                },
+                {
+                  "key": "wip/phase/strip/merge",
+                  "text": "Merge"
+                },
+                {
+                  "key": "wip/phase/strip/sub-issues",
+                  "text": "Sub-issues"
+                },
+                {
+                  "key": "wip/phase/strip/implementation",
+                  "text": "Implementation"
+                },
+                {
+                  "key": "wip/phase/strip/landed",
+                  "text": "Landed"
+                }
+              ]
+            },
+            {
+              "kind": "Text",
+              "key": "wip/phase/chain",
+              "text": "The chain · no units yet"
+            },
+            {
+              "kind": "Group",
+              "key": "wip/phase/facts",
+              "children": [
+                {
+                  "kind": "Group",
+                  "key": "wip/phase/facts/depends",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Label",
+                      "key": "wip/phase/facts/depends/label",
+                      "text": "depends on"
+                    },
+                    {
+                      "kind": "Group",
+                      "key": "wip/phase/facts/depends/on/#12",
+                      "place": {
+                        "kind": "wrap"
+                      },
+                      "children": [
+                        {
+                          "kind": "Chip",
+                          "key": "wip/phase/facts/depends/on/#12/number",
+                          "action": {
+                            "kind": "openLink",
+                            "href": "https://github.com/other-owner/.example-boards/issues/12"
+                          },
+                          "text": "#12"
+                        },
+                        {
+                          "kind": "DualStatePill",
+                          "key": "wip/phase/facts/depends/on/#12/state",
+                          "first": {
+                            "text": "blocking",
+                            "glyph": "⊘",
+                            "tone": "warning"
+                          },
+                          "second": {
+                            "text": "repo",
+                            "glyph": "⌂",
+                            "tone": "locality-repository"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Group",
+                      "key": "wip/phase/facts/depends/on/other-owner/example-app#7",
+                      "place": {
+                        "kind": "wrap"
+                      },
+                      "children": [
+                        {
+                          "kind": "Chip",
+                          "key": "wip/phase/facts/depends/on/other-owner/example-app#7/number",
+                          "action": {
+                            "kind": "openLink",
+                            "href": "https://github.com/other-owner/example-app/issues/7"
+                          },
+                          "text": "example-app#7"
+                        },
+                        {
+                          "kind": "DualStatePill",
+                          "key": "wip/phase/facts/depends/on/other-owner/example-app#7/state",
+                          "first": {
+                            "text": "blocking",
+                            "glyph": "⊘",
+                            "tone": "warning"
+                          },
+                          "second": {
+                            "text": "org",
+                            "glyph": "◇",
+                            "tone": "locality-organization"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "Group",
+              "key": "wip/phase/steps",
+              "children": [
+                {
+                  "kind": "Tab",
+                  "key": "wip/phase/now",
+                  "text": "Now: Architecture",
+                  "children": [
+                    {
+                      "kind": "Group",
+                      "key": "wip/phase/now/latest",
+                      "place": {
+                        "kind": "wrap"
+                      },
+                      "children": [
+                        {
+                          "kind": "Chip",
+                          "key": "wip/phase/now/latest/mark",
+                          "tone": "accent",
+                          "marks": [
+                            {
+                              "kind": "FullPulse"
+                            }
+                          ],
+                          "text": "Now"
+                        },
+                        {
+                          "kind": "Group",
+                          "key": "wip/phase/now/latest/text",
+                          "place": {
+                            "kind": "wrap"
+                          },
+                          "children": [
+                            {
+                              "kind": "Text",
+                              "key": "wip/phase/now/latest/text/1",
+                              "text": "The architecture is being checked."
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Group",
+                      "key": "wip/phase/now/body",
+                      "children": [
+                        {
+                          "kind": "Text",
+                          "key": "wip/phase/now/body/count",
+                          "text": "Architecture stage 2 of 4: check/accept · 1 done"
+                        },
+                        {
+                          "kind": "Text",
+                          "key": "wip/phase/now/body/words",
+                          "text": "The architecture is drafted with its units, checked and accepted, and put to you; once you sign it off, its consequences are written."
+                        },
+                        {
+                          "kind": "Group",
+                          "key": "wip/phase/now/body/stages",
+                          "children": [
+                            {
+                              "kind": "Disclosure",
+                              "key": "wip/phase/now/body/stages/stage/write",
+                              "tone": "strong-neutral",
+                              "text": "1 · write · done",
+                              "children": [
+                                {
+                                  "kind": "Group",
+                                  "key": "wip/phase/now/body/stages/stage/write/line",
+                                  "place": {
+                                    "kind": "wrap"
+                                  },
+                                  "children": [
+                                    {
+                                      "kind": "Pill",
+                                      "key": "wip/phase/now/body/stages/stage/write/line/state",
+                                      "tone": "strong-neutral",
+                                      "text": "done",
+                                      "glyph": "✓"
+                                    },
+                                    {
+                                      "kind": "Group",
+                                      "key": "wip/phase/now/body/stages/stage/write/line/started",
+                                      "place": {
+                                        "kind": "wrap"
+                                      },
+                                      "children": [
+                                        {
+                                          "kind": "Label",
+                                          "key": "wip/phase/now/body/stages/stage/write/line/started/label",
+                                          "text": "started"
+                                        },
+                                        {
+                                          "kind": "Text",
+                                          "key": "wip/phase/now/body/stages/stage/write/line/started/date",
+                                          "time": "2027-03-11T10:00:00Z"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "kind": "Group",
+                                      "key": "wip/phase/now/body/stages/stage/write/line/ended",
+                                      "place": {
+                                        "kind": "wrap"
+                                      },
+                                      "children": [
+                                        {
+                                          "kind": "Label",
+                                          "key": "wip/phase/now/body/stages/stage/write/line/ended/label",
+                                          "text": "ended"
+                                        },
+                                        {
+                                          "kind": "Text",
+                                          "key": "wip/phase/now/body/stages/stage/write/line/ended/date",
+                                          "time": "2027-03-11T14:00:00Z"
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "kind": "Text",
+                                  "key": "wip/phase/now/body/stages/stage/write/brief",
+                                  "text": "The architecture drafted, with its units",
+                                  "role": "caption"
+                                },
+                                {
+                                  "kind": "Group",
+                                  "key": "wip/phase/now/body/stages/stage/write/report",
+                                  "children": [
+                                    {
+                                      "kind": "Label",
+                                      "key": "wip/phase/now/body/stages/stage/write/report/label",
+                                      "text": "At its end"
+                                    },
+                                    {
+                                      "kind": "Group",
+                                      "key": "wip/phase/now/body/stages/stage/write/report/text",
+                                      "place": {
+                                        "kind": "wrap"
+                                      },
+                                      "children": [
+                                        {
+                                          "kind": "Text",
+                                          "key": "wip/phase/now/body/stages/stage/write/report/text/1",
+                                          "text": "The architecture is drafted, with three units."
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "Disclosure",
+                              "key": "wip/phase/now/body/stages/stage/check",
+                              "tone": "accent",
+                              "marks": [
+                                {
+                                  "kind": "FullPulse"
+                                }
+                              ],
+                              "text": "2 · check/accept · in progress",
+                              "open": true,
+                              "children": [
+                                {
+                                  "kind": "Group",
+                                  "key": "wip/phase/now/body/stages/stage/check/line",
+                                  "place": {
+                                    "kind": "wrap"
+                                  },
+                                  "children": [
+                                    {
+                                      "kind": "Pill",
+                                      "key": "wip/phase/now/body/stages/stage/check/line/state",
+                                      "tone": "accent",
+                                      "text": "in progress",
+                                      "glyph": "▶"
+                                    },
+                                    {
+                                      "kind": "Group",
+                                      "key": "wip/phase/now/body/stages/stage/check/line/started",
+                                      "place": {
+                                        "kind": "wrap"
+                                      },
+                                      "children": [
+                                        {
+                                          "kind": "Label",
+                                          "key": "wip/phase/now/body/stages/stage/check/line/started/label",
+                                          "text": "started"
+                                        },
+                                        {
+                                          "kind": "Text",
+                                          "key": "wip/phase/now/body/stages/stage/check/line/started/date",
+                                          "time": "2027-03-11T14:00:00Z"
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "kind": "Text",
+                                  "key": "wip/phase/now/body/stages/stage/check/brief",
+                                  "text": "The architecture checked, then accepted or sent back",
+                                  "role": "caption"
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "Disclosure",
+                              "key": "wip/phase/now/body/stages/stage/report",
+                              "state": "planned",
+                              "text": "3 · report · to come",
+                              "children": [
+                                {
+                                  "kind": "Group",
+                                  "key": "wip/phase/now/body/stages/stage/report/line",
+                                  "place": {
+                                    "kind": "wrap"
+                                  },
+                                  "children": [
+                                    {
+                                      "kind": "Pill",
+                                      "key": "wip/phase/now/body/stages/stage/report/line/state",
+                                      "state": "planned",
+                                      "text": "to come",
+                                      "glyph": "…"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "kind": "Text",
+                                  "key": "wip/phase/now/body/stages/stage/report/brief",
+                                  "text": "The architecture and its units put to you; it ends at your sign-off",
+                                  "role": "caption"
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "Disclosure",
+                              "key": "wip/phase/now/body/stages/stage/consequences",
+                              "state": "planned",
+                              "text": "4 · write consequences · to come",
+                              "children": [
+                                {
+                                  "kind": "Group",
+                                  "key": "wip/phase/now/body/stages/stage/consequences/line",
+                                  "place": {
+                                    "kind": "wrap"
+                                  },
+                                  "children": [
+                                    {
+                                      "kind": "Pill",
+                                      "key": "wip/phase/now/body/stages/stage/consequences/line/state",
+                                      "state": "planned",
+                                      "text": "to come",
+                                      "glyph": "…"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "kind": "Text",
+                                  "key": "wip/phase/now/body/stages/stage/consequences/brief",
+                                  "text": "What the change does to its surroundings, written down",
+                                  "role": "caption"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "Text",
+                          "key": "wip/phase/now/body/options",
+                          "text": "0 options weighed so far"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Group",
+                      "key": "wip/phase/now/facts",
+                      "children": [
+                        {
+                          "kind": "Group",
+                          "key": "wip/phase/now/facts/event",
+                          "place": {
+                            "kind": "wrap"
+                          },
+                          "children": [
+                            {
+                              "kind": "Label",
+                              "key": "wip/phase/now/facts/event/label",
+                              "text": "last event"
+                            },
+                            {
+                              "kind": "CodeLabel",
+                              "key": "wip/phase/now/facts/event/code",
+                              "text": "architecture-stage"
+                            },
+                            {
+                              "kind": "Text",
+                              "key": "wip/phase/now/facts/event/date",
+                              "time": "2027-03-11T14:00:00Z"
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "Group",
+                          "key": "wip/phase/now/facts/since",
+                          "place": {
+                            "kind": "wrap"
+                          },
+                          "children": [
+                            {
+                              "kind": "Label",
+                              "key": "wip/phase/now/facts/since/label",
+                              "text": "since"
+                            },
+                            {
+                              "kind": "Text",
+                              "key": "wip/phase/now/facts/since/date",
+                              "time": "2027-03-11T10:00:00Z"
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "Group",
+                          "key": "wip/phase/now/facts/next",
+                          "place": {
+                            "kind": "wrap"
+                          },
+                          "children": [
+                            {
+                              "kind": "Label",
+                              "key": "wip/phase/now/facts/next/label",
+                              "text": "next"
+                            },
+                            {
+                              "kind": "Text",
+                              "key": "wip/phase/now/facts/next/text",
+                              "text": "Document"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "Tab",
+                  "key": "wip/phase/steps/sizing",
+                  "text": "Sizing",
+                  "children": [
+                    {
+                      "kind": "Group",
+                      "key": "wip/phase/steps/sizing/visit/to-2027-03-11T08:00:00Z",
+                      "children": [
+                        {
+                          "kind": "Group",
+                          "key": "wip/phase/steps/sizing/visit/to-2027-03-11T08:00:00Z/body",
+                          "children": [
+                            {
+                              "kind": "Text",
+                              "key": "wip/phase/steps/sizing/visit/to-2027-03-11T08:00:00Z/body/words",
+                              "text": "Sized: the run starts at Interview."
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "Group",
+                          "key": "wip/phase/steps/sizing/visit/to-2027-03-11T08:00:00Z/facts",
+                          "children": [
+                            {
+                              "kind": "Group",
+                              "key": "wip/phase/steps/sizing/visit/to-2027-03-11T08:00:00Z/facts/ended",
+                              "place": {
+                                "kind": "wrap"
+                              },
+                              "children": [
+                                {
+                                  "kind": "Label",
+                                  "key": "wip/phase/steps/sizing/visit/to-2027-03-11T08:00:00Z/facts/ended/label",
+                                  "text": "ended"
+                                },
+                                {
+                                  "kind": "Text",
+                                  "key": "wip/phase/steps/sizing/visit/to-2027-03-11T08:00:00Z/facts/ended/date",
+                                  "time": "2027-03-11T08:00:00Z"
+                                },
+                                {
+                                  "kind": "Text",
+                                  "key": "wip/phase/steps/sizing/visit/to-2027-03-11T08:00:00Z/facts/ended/by",
+                                  "text": "by"
+                                },
+                                {
+                                  "kind": "CodeLabel",
+                                  "key": "wip/phase/steps/sizing/visit/to-2027-03-11T08:00:00Z/facts/ended/code",
+                                  "text": "sized"
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "Group",
+                              "key": "wip/phase/steps/sizing/visit/to-2027-03-11T08:00:00Z/facts/then",
+                              "place": {
+                                "kind": "wrap"
+                              },
+                              "children": [
+                                {
+                                  "kind": "Label",
+                                  "key": "wip/phase/steps/sizing/visit/to-2027-03-11T08:00:00Z/facts/then/label",
+                                  "text": "then"
+                                },
+                                {
+                                  "kind": "Text",
+                                  "key": "wip/phase/steps/sizing/visit/to-2027-03-11T08:00:00Z/facts/then/text",
+                                  "text": "Interview"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "Tab",
+                  "key": "wip/phase/steps/interview",
+                  "text": "Interview",
+                  "children": [
+                    {
+                      "kind": "Group",
+                      "key": "wip/phase/steps/interview/visit/2027-03-11T08:00:00Z",
+                      "children": [
+                        {
+                          "kind": "Group",
+                          "key": "wip/phase/steps/interview/visit/2027-03-11T08:00:00Z/body",
+                          "children": [
+                            {
+                              "kind": "Group",
+                              "key": "wip/phase/steps/interview/visit/2027-03-11T08:00:00Z/body/questions",
+                              "children": [
+                                {
+                                  "kind": "Text",
+                                  "key": "wip/phase/steps/interview/visit/2027-03-11T08:00:00Z/body/questions/count",
+                                  "text": "1 of 1 question answered"
+                                },
+                                {
+                                  "kind": "Group",
+                                  "key": "wip/phase/steps/interview/visit/2027-03-11T08:00:00Z/body/questions/1",
+                                  "children": [
+                                    {
+                                      "kind": "Group",
+                                      "key": "wip/phase/steps/interview/visit/2027-03-11T08:00:00Z/body/questions/1/line",
+                                      "place": {
+                                        "kind": "wrap"
+                                      },
+                                      "children": [
+                                        {
+                                          "kind": "Pill",
+                                          "key": "wip/phase/steps/interview/visit/2027-03-11T08:00:00Z/body/questions/1/state",
+                                          "text": "answered",
+                                          "glyph": "✓"
+                                        },
+                                        {
+                                          "kind": "Group",
+                                          "key": "wip/phase/steps/interview/visit/2027-03-11T08:00:00Z/body/questions/1/text",
+                                          "place": {
+                                            "kind": "wrap"
+                                          },
+                                          "children": [
+                                            {
+                                              "kind": "Text",
+                                              "key": "wip/phase/steps/interview/visit/2027-03-11T08:00:00Z/body/questions/1/text/1",
+                                              "text": "Which source wins where both hold a record?"
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "kind": "Group",
+                                      "key": "wip/phase/steps/interview/visit/2027-03-11T08:00:00Z/body/questions/1/answer",
+                                      "place": {
+                                        "kind": "wrap"
+                                      },
+                                      "children": [
+                                        {
+                                          "kind": "Label",
+                                          "key": "wip/phase/steps/interview/visit/2027-03-11T08:00:00Z/body/questions/1/answer/label",
+                                          "text": "answer"
+                                        },
+                                        {
+                                          "kind": "Group",
+                                          "key": "wip/phase/steps/interview/visit/2027-03-11T08:00:00Z/body/questions/1/answer/text",
+                                          "place": {
+                                            "kind": "wrap"
+                                          },
+                                          "children": [
+                                            {
+                                              "kind": "Text",
+                                              "key": "wip/phase/steps/interview/visit/2027-03-11T08:00:00Z/body/questions/1/answer/text/1",
+                                              "text": "The vault."
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "kind": "Text",
+                                          "key": "wip/phase/steps/interview/visit/2027-03-11T08:00:00Z/body/questions/1/answer/date",
+                                          "time": "2027-03-11T08:40:00Z"
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "Group",
+                          "key": "wip/phase/steps/interview/visit/2027-03-11T08:00:00Z/facts",
+                          "children": [
+                            {
+                              "kind": "Group",
+                              "key": "wip/phase/steps/interview/visit/2027-03-11T08:00:00Z/facts/since",
+                              "place": {
+                                "kind": "wrap"
+                              },
+                              "children": [
+                                {
+                                  "kind": "Label",
+                                  "key": "wip/phase/steps/interview/visit/2027-03-11T08:00:00Z/facts/since/label",
+                                  "text": "since"
+                                },
+                                {
+                                  "kind": "Text",
+                                  "key": "wip/phase/steps/interview/visit/2027-03-11T08:00:00Z/facts/since/date",
+                                  "time": "2027-03-11T08:00:00Z"
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "Group",
+                              "key": "wip/phase/steps/interview/visit/2027-03-11T08:00:00Z/facts/ended",
+                              "place": {
+                                "kind": "wrap"
+                              },
+                              "children": [
+                                {
+                                  "kind": "Label",
+                                  "key": "wip/phase/steps/interview/visit/2027-03-11T08:00:00Z/facts/ended/label",
+                                  "text": "ended"
+                                },
+                                {
+                                  "kind": "Text",
+                                  "key": "wip/phase/steps/interview/visit/2027-03-11T08:00:00Z/facts/ended/date",
+                                  "time": "2027-03-11T08:40:00Z"
+                                },
+                                {
+                                  "kind": "Text",
+                                  "key": "wip/phase/steps/interview/visit/2027-03-11T08:00:00Z/facts/ended/by",
+                                  "text": "by"
+                                },
+                                {
+                                  "kind": "CodeLabel",
+                                  "key": "wip/phase/steps/interview/visit/2027-03-11T08:00:00Z/facts/ended/code",
+                                  "text": "research-planning"
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "Group",
+                              "key": "wip/phase/steps/interview/visit/2027-03-11T08:00:00Z/facts/then",
+                              "place": {
+                                "kind": "wrap"
+                              },
+                              "children": [
+                                {
+                                  "kind": "Label",
+                                  "key": "wip/phase/steps/interview/visit/2027-03-11T08:00:00Z/facts/then/label",
+                                  "text": "then"
+                                },
+                                {
+                                  "kind": "Text",
+                                  "key": "wip/phase/steps/interview/visit/2027-03-11T08:00:00Z/facts/then/text",
+                                  "text": "Research"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "Tab",
+                  "key": "wip/phase/steps/research",
+                  "text": "Research",
+                  "children": [
+                    {
+                      "kind": "Group",
+                      "key": "wip/phase/steps/research/visit/2027-03-11T08:40:00Z",
+                      "children": [
+                        {
+                          "kind": "Group",
+                          "key": "wip/phase/steps/research/visit/2027-03-11T08:40:00Z/body",
+                          "children": [
+                            {
+                              "kind": "Group",
+                              "key": "wip/phase/steps/research/visit/2027-03-11T08:40:00Z/body/words",
+                              "place": {
+                                "kind": "wrap"
+                              },
+                              "children": [
+                                {
+                                  "kind": "Text",
+                                  "key": "wip/phase/steps/research/visit/2027-03-11T08:40:00Z/body/words/text",
+                                  "text": "Nothing to research: no question needed research, so the next step followed."
+                                },
+                                {
+                                  "kind": "Text",
+                                  "key": "wip/phase/steps/research/visit/2027-03-11T08:40:00Z/body/words/at",
+                                  "text": "at"
+                                },
+                                {
+                                  "kind": "Text",
+                                  "key": "wip/phase/steps/research/visit/2027-03-11T08:40:00Z/body/words/date",
+                                  "time": "2027-03-11T10:00:00Z"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "Group",
+                          "key": "wip/phase/steps/research/visit/2027-03-11T08:40:00Z/facts",
+                          "children": [
+                            {
+                              "kind": "Group",
+                              "key": "wip/phase/steps/research/visit/2027-03-11T08:40:00Z/facts/since",
+                              "place": {
+                                "kind": "wrap"
+                              },
+                              "children": [
+                                {
+                                  "kind": "Label",
+                                  "key": "wip/phase/steps/research/visit/2027-03-11T08:40:00Z/facts/since/label",
+                                  "text": "since"
+                                },
+                                {
+                                  "kind": "Text",
+                                  "key": "wip/phase/steps/research/visit/2027-03-11T08:40:00Z/facts/since/date",
+                                  "time": "2027-03-11T08:40:00Z"
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "Group",
+                              "key": "wip/phase/steps/research/visit/2027-03-11T08:40:00Z/facts/ended",
+                              "place": {
+                                "kind": "wrap"
+                              },
+                              "children": [
+                                {
+                                  "kind": "Label",
+                                  "key": "wip/phase/steps/research/visit/2027-03-11T08:40:00Z/facts/ended/label",
+                                  "text": "ended"
+                                },
+                                {
+                                  "kind": "Text",
+                                  "key": "wip/phase/steps/research/visit/2027-03-11T08:40:00Z/facts/ended/date",
+                                  "time": "2027-03-11T10:00:00Z"
+                                },
+                                {
+                                  "kind": "Text",
+                                  "key": "wip/phase/steps/research/visit/2027-03-11T08:40:00Z/facts/ended/by",
+                                  "text": "by"
+                                },
+                                {
+                                  "kind": "CodeLabel",
+                                  "key": "wip/phase/steps/research/visit/2027-03-11T08:40:00Z/facts/ended/code",
+                                  "text": "research-complete"
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "Group",
+                              "key": "wip/phase/steps/research/visit/2027-03-11T08:40:00Z/facts/then",
+                              "place": {
+                                "kind": "wrap"
+                              },
+                              "children": [
+                                {
+                                  "kind": "Label",
+                                  "key": "wip/phase/steps/research/visit/2027-03-11T08:40:00Z/facts/then/label",
+                                  "text": "then"
+                                },
+                                {
+                                  "kind": "Text",
+                                  "key": "wip/phase/steps/research/visit/2027-03-11T08:40:00Z/facts/then/text",
+                                  "text": "Architecture"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "Text",
+          "key": "wip/note/steps",
+          "text": "The steps of a run, and the stages of one, in their order: done; the one it is at; to come.",
+          "role": "caption"
+        },
+        {
+          "kind": "Legend",
+          "key": "wip/legend/run",
+          "text": "The run",
+          "children": [
+            {
+              "kind": "Group",
+              "key": "wip/legend/run/working",
+              "place": {
+                "kind": "wrap"
+              },
+              "children": [
+                {
+                  "kind": "Box",
+                  "key": "wip/legend/run/working/sample",
+                  "tone": "accent"
+                },
+                {
+                  "kind": "Text",
+                  "key": "wip/legend/run/working/words",
+                  "text": "● Work in progress, the run is under way",
+                  "role": "label"
+                }
+              ]
+            },
+            {
+              "kind": "Group",
+              "key": "wip/legend/run/now",
+              "place": {
+                "kind": "wrap"
+              },
+              "children": [
+                {
+                  "kind": "Box",
+                  "key": "wip/legend/run/now/sample",
+                  "tone": "accent"
+                },
+                {
+                  "kind": "Text",
+                  "key": "wip/legend/run/now/words",
+                  "text": "Now, the run's latest report",
+                  "role": "label"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "Legend",
+          "key": "wip/legend/points",
+          "text": "Questions and open points",
+          "children": [
+            {
+              "kind": "Group",
+              "key": "wip/legend/points/answered",
+              "place": {
+                "kind": "wrap"
+              },
+              "children": [
+                {
+                  "kind": "Box",
+                  "key": "wip/legend/points/answered/sample"
+                },
+                {
+                  "kind": "Text",
+                  "key": "wip/legend/points/answered/words",
+                  "text": "✓ answered, a question put to you, answered",
+                  "role": "label"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "Legend",
+          "key": "wip/legend/stages",
+          "text": "Stages",
+          "children": [
+            {
+              "kind": "Group",
+              "key": "wip/legend/stages/done",
+              "place": {
+                "kind": "wrap"
+              },
+              "children": [
+                {
+                  "kind": "Box",
+                  "key": "wip/legend/stages/done/sample",
+                  "tone": "strong-neutral"
+                },
+                {
+                  "kind": "Text",
+                  "key": "wip/legend/stages/done/words",
+                  "text": "✓ done, a stage finished, or a unit whose part of the step is done",
+                  "role": "label"
+                }
+              ]
+            },
+            {
+              "kind": "Group",
+              "key": "wip/legend/stages/todo",
+              "place": {
+                "kind": "wrap"
+              },
+              "children": [
+                {
+                  "kind": "Box",
+                  "key": "wip/legend/stages/todo/sample",
+                  "state": "planned"
+                },
+                {
+                  "kind": "Text",
+                  "key": "wip/legend/stages/todo/words",
+                  "text": "… to come, a stage to come, or a unit whose part of the step is to come",
+                  "role": "label"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "Legend",
+          "key": "wip/legend/states",
+          "text": "States",
+          "children": [
+            {
+              "kind": "Group",
+              "key": "wip/legend/states/in-progress",
+              "place": {
+                "kind": "wrap"
+              },
+              "children": [
+                {
+                  "kind": "Box",
+                  "key": "wip/legend/states/in-progress/sample",
+                  "tone": "accent"
+                },
+                {
+                  "kind": "Text",
+                  "key": "wip/legend/states/in-progress/words",
+                  "text": "▶ in progress, being worked on now: a stage, a Row a current stage builds, or a unit whose run is under way",
+                  "role": "label"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "Legend",
+          "key": "wip/legend/dependencies",
+          "text": "Dependencies",
+          "children": [
+            {
+              "kind": "Group",
+              "key": "wip/legend/dependencies/build-blocking",
+              "place": {
+                "kind": "wrap"
+              },
+              "children": [
+                {
+                  "kind": "Box",
+                  "key": "wip/legend/dependencies/build-blocking/sample",
+                  "tone": "warning"
+                },
+                {
+                  "kind": "Text",
+                  "key": "wip/legend/dependencies/build-blocking/words",
+                  "text": "⊘ blocking, a dependency's build state: its code is not merged yet",
+                  "role": "label"
+                }
+              ]
+            },
+            {
+              "kind": "Group",
+              "key": "wip/legend/dependencies/locality-local-repository",
+              "place": {
+                "kind": "wrap"
+              },
+              "children": [
+                {
+                  "kind": "Box",
+                  "key": "wip/legend/dependencies/locality-local-repository/sample",
+                  "tone": "locality-repository"
+                },
+                {
+                  "kind": "Text",
+                  "key": "wip/legend/dependencies/locality-local-repository/words",
+                  "text": "⌂ repo, a dependency's locality: this repository",
+                  "role": "label"
+                }
+              ]
+            },
+            {
+              "kind": "Group",
+              "key": "wip/legend/dependencies/locality-local-organization",
+              "place": {
+                "kind": "wrap"
+              },
+              "children": [
+                {
+                  "kind": "Box",
+                  "key": "wip/legend/dependencies/locality-local-organization/sample",
+                  "tone": "locality-organization"
+                },
+                {
+                  "kind": "Text",
+                  "key": "wip/legend/dependencies/locality-local-organization/words",
+                  "text": "◇ org, a dependency's locality: another repository of this organization",
+                  "role": "label"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "Legend",
+          "key": "wip/legend/marks",
+          "text": "Marks",
+          "children": [
+            {
+              "kind": "Group",
+              "key": "wip/legend/marks/active",
+              "place": {
+                "kind": "wrap"
+              },
+              "children": [
+                {
+                  "kind": "Box",
+                  "key": "wip/legend/marks/active/sample",
+                  "marks": [
+                    {
+                      "kind": "FullPulse",
+                      "tone": "accent"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Text",
+                  "key": "wip/legend/marks/active/words",
+                  "text": "FullPulse, breathing: being worked on now",
+                  "role": "label"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "tabs": [
+    {
+      "kind": "Tab",
+      "key": "tab/design",
+      "text": "Design",
+      "children": [
+        {
+          "kind": "Text",
+          "key": "design/lede",
+          "text": "One Row per unit, in landing order; each unit is planned and built on its own board. Choose a Row, an option or a statement's § reference for its detail and the section that holds the rest.",
+          "role": "caption"
+        },
+        {
+          "kind": "Group",
+          "key": "design/rows",
+          "children": [
+            {
+              "kind": "Row",
+              "key": "design/head",
+              "text": "Columns",
+              "children": [
+                {
+                  "kind": "Cell",
+                  "key": "design/head/name",
+                  "text": "Unit"
+                },
+                {
+                  "kind": "Cell",
+                  "key": "design/head/gap",
+                  "text": "Gap",
+                  "children": [
+                    {
+                      "kind": "Text",
+                      "key": "design/head/gap/question",
+                      "text": "What was missing or wrong at the baseline",
+                      "role": "caption"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Cell",
+                  "key": "design/head/considered",
+                  "marks": [
+                    {
+                      "kind": "FullPulse",
+                      "tone": "accent"
+                    }
+                  ],
+                  "text": "Considered",
+                  "children": [
+                    {
+                      "kind": "Text",
+                      "key": "design/head/considered/question",
+                      "text": "Every option weighed, each with its verdict",
+                      "role": "caption"
+                    },
+                    {
+                      "kind": "Group",
+                      "key": "design/head/considered/milestone",
+                      "place": {
+                        "kind": "wrap"
+                      },
+                      "children": [
+                        {
+                          "kind": "Group",
+                          "key": "design/head/considered/milestone/label",
+                          "place": {
+                            "kind": "wrap"
+                          },
+                          "children": [
+                            {
+                              "kind": "Text",
+                              "key": "design/head/considered/milestone/label/1",
+                              "text": "Architecture drafted"
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "Text",
+                          "key": "design/head/considered/milestone/date",
+                          "time": "2027-03-11T14:00:00Z"
+                        },
+                        {
+                          "kind": "CodeLabel",
+                          "key": "design/head/considered/milestone/ref",
+                          "action": {
+                            "kind": "openFile",
+                            "path": "docs/plans/20-two-places/architecture.md"
+                          },
+                          "text": "architecture.md"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "Cell",
+                  "key": "design/head/verdict",
+                  "text": "Verdict",
+                  "children": [
+                    {
+                      "kind": "Text",
+                      "key": "design/head/verdict/question",
+                      "text": "The decision and its defence, or why the gap stays",
+                      "role": "caption"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Cell",
+                  "key": "design/head/built",
+                  "text": "As built",
+                  "children": [
+                    {
+                      "kind": "Text",
+                      "key": "design/head/built/question",
+                      "text": "What exists now, and every change from the verdict",
+                      "role": "caption"
+                    },
+                    {
+                      "kind": "Text",
+                      "key": "design/head/built/state",
+                      "text": "not landed"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "Group",
+          "key": "design/none",
+          "place": {
+            "kind": "wrap"
+          },
+          "children": [
+            {
+              "kind": "Text",
+              "key": "design/none/1",
+              "text": "No units yet: they are written from the architecture at its sign-off."
+            }
+          ]
+        },
+        {
+          "kind": "Legend",
+          "key": "design/legend/marks",
+          "text": "Marks",
+          "children": [
+            {
+              "kind": "Group",
+              "key": "design/legend/marks/column",
+              "place": {
+                "kind": "wrap"
+              },
+              "children": [
+                {
+                  "kind": "Box",
+                  "key": "design/legend/marks/column/sample",
+                  "marks": [
+                    {
+                      "kind": "FullPulse",
+                      "tone": "accent"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Text",
+                  "key": "design/legend/marks/column/words",
+                  "text": "FullPulse on a column's head: that column at work, no single Row named",
+                  "role": "label"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "Tab",
+      "key": "tab/timeline",
+      "text": "Timeline",
+      "children": [
+        {
+          "kind": "Text",
+          "key": "timeline/lede",
+          "text": "The running step is open-ended: its time runs to the board's last update.",
+          "role": "caption"
+        },
+        {
+          "kind": "Tile",
+          "key": "tile/timeline",
+          "text": "Timeline",
+          "figure": "7 h 30 min",
+          "children": [
+            {
+              "kind": "Text",
+              "key": "tile/timeline/note",
+              "text": "so far · 11 Mar 2027 · not summed: Sizing (a bound not recorded)",
+              "role": "caption"
+            },
+            {
+              "kind": "Legend",
+              "key": "tile/timeline/legend",
+              "children": [
+                {
+                  "kind": "Group",
+                  "key": "tile/timeline/legend/kind-planning",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Box",
+                      "key": "tile/timeline/legend/kind-planning/a",
+                      "tone": "work-planning-a"
+                    },
+                    {
+                      "kind": "Box",
+                      "key": "tile/timeline/legend/kind-planning/b",
+                      "tone": "work-planning-b"
+                    },
+                    {
+                      "kind": "Text",
+                      "key": "tile/timeline/legend/kind-planning/words",
+                      "text": "planning: Interview · Research · Architecture",
+                      "role": "label"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "Group",
+              "key": "tile/timeline/visits",
+              "children": [
+                {
+                  "kind": "Group",
+                  "key": "tile/timeline/visit/sizing/to-2027-03-11T08:00:00Z",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Text",
+                      "key": "tile/timeline/visit/sizing/to-2027-03-11T08:00:00Z/label",
+                      "text": "Sizing",
+                      "role": "label"
+                    },
+                    {
+                      "kind": "Text",
+                      "key": "tile/timeline/visit/sizing/to-2027-03-11T08:00:00Z/start",
+                      "text": "—"
+                    },
+                    {
+                      "kind": "Text",
+                      "key": "tile/timeline/visit/sizing/to-2027-03-11T08:00:00Z/to",
+                      "text": "→"
+                    },
+                    {
+                      "kind": "Group",
+                      "key": "tile/timeline/visit/sizing/to-2027-03-11T08:00:00Z/end",
+                      "place": {
+                        "kind": "wrap"
+                      },
+                      "children": [
+                        {
+                          "kind": "Text",
+                          "key": "tile/timeline/visit/sizing/to-2027-03-11T08:00:00Z/end/at",
+                          "time": "2027-03-11T08:00:00Z"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Text",
+                      "key": "tile/timeline/visit/sizing/to-2027-03-11T08:00:00Z/span",
+                      "text": "—"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Group",
+                  "key": "tile/timeline/visit/interview/2027-03-11T08:00:00Z",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Box",
+                      "key": "tile/timeline/visit/interview/2027-03-11T08:00:00Z/sample",
+                      "tone": "work-planning-a"
+                    },
+                    {
+                      "kind": "Text",
+                      "key": "tile/timeline/visit/interview/2027-03-11T08:00:00Z/label",
+                      "text": "Interview",
+                      "role": "label"
+                    },
+                    {
+                      "kind": "Group",
+                      "key": "tile/timeline/visit/interview/2027-03-11T08:00:00Z/start",
+                      "place": {
+                        "kind": "wrap"
+                      },
+                      "children": [
+                        {
+                          "kind": "Text",
+                          "key": "tile/timeline/visit/interview/2027-03-11T08:00:00Z/start/at",
+                          "time": "2027-03-11T08:00:00Z"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Text",
+                      "key": "tile/timeline/visit/interview/2027-03-11T08:00:00Z/to",
+                      "text": "→"
+                    },
+                    {
+                      "kind": "Group",
+                      "key": "tile/timeline/visit/interview/2027-03-11T08:00:00Z/end",
+                      "place": {
+                        "kind": "wrap"
+                      },
+                      "children": [
+                        {
+                          "kind": "Text",
+                          "key": "tile/timeline/visit/interview/2027-03-11T08:00:00Z/end/at",
+                          "time": "2027-03-11T08:40:00Z"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Text",
+                      "key": "tile/timeline/visit/interview/2027-03-11T08:00:00Z/span",
+                      "text": "40 min"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Group",
+                  "key": "tile/timeline/visit/research/2027-03-11T08:40:00Z",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Box",
+                      "key": "tile/timeline/visit/research/2027-03-11T08:40:00Z/sample",
+                      "tone": "work-planning-b"
+                    },
+                    {
+                      "kind": "Text",
+                      "key": "tile/timeline/visit/research/2027-03-11T08:40:00Z/label",
+                      "text": "Research",
+                      "role": "label"
+                    },
+                    {
+                      "kind": "Group",
+                      "key": "tile/timeline/visit/research/2027-03-11T08:40:00Z/start",
+                      "place": {
+                        "kind": "wrap"
+                      },
+                      "children": [
+                        {
+                          "kind": "Text",
+                          "key": "tile/timeline/visit/research/2027-03-11T08:40:00Z/start/at",
+                          "time": "2027-03-11T08:40:00Z"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Text",
+                      "key": "tile/timeline/visit/research/2027-03-11T08:40:00Z/to",
+                      "text": "→"
+                    },
+                    {
+                      "kind": "Group",
+                      "key": "tile/timeline/visit/research/2027-03-11T08:40:00Z/end",
+                      "place": {
+                        "kind": "wrap"
+                      },
+                      "children": [
+                        {
+                          "kind": "Text",
+                          "key": "tile/timeline/visit/research/2027-03-11T08:40:00Z/end/at",
+                          "time": "2027-03-11T10:00:00Z"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Text",
+                      "key": "tile/timeline/visit/research/2027-03-11T08:40:00Z/span",
+                      "text": "1 h 20 min"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Group",
+                  "key": "tile/timeline/visit/architecture/2027-03-11T10:00:00Z",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Box",
+                      "key": "tile/timeline/visit/architecture/2027-03-11T10:00:00Z/sample",
+                      "tone": "work-planning-b"
+                    },
+                    {
+                      "kind": "Text",
+                      "key": "tile/timeline/visit/architecture/2027-03-11T10:00:00Z/label",
+                      "text": "Architecture",
+                      "role": "label"
+                    },
+                    {
+                      "kind": "Group",
+                      "key": "tile/timeline/visit/architecture/2027-03-11T10:00:00Z/start",
+                      "place": {
+                        "kind": "wrap"
+                      },
+                      "children": [
+                        {
+                          "kind": "Text",
+                          "key": "tile/timeline/visit/architecture/2027-03-11T10:00:00Z/start/at",
+                          "time": "2027-03-11T10:00:00Z"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Text",
+                      "key": "tile/timeline/visit/architecture/2027-03-11T10:00:00Z/to",
+                      "text": "→"
+                    },
+                    {
+                      "kind": "Group",
+                      "key": "tile/timeline/visit/architecture/2027-03-11T10:00:00Z/end",
+                      "place": {
+                        "kind": "wrap"
+                      },
+                      "children": [
+                        {
+                          "kind": "Text",
+                          "key": "tile/timeline/visit/architecture/2027-03-11T10:00:00Z/end/how",
+                          "text": "as of"
+                        },
+                        {
+                          "kind": "Text",
+                          "key": "tile/timeline/visit/architecture/2027-03-11T10:00:00Z/end/at",
+                          "time": "2027-03-11T15:30:00Z"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Text",
+                      "key": "tile/timeline/visit/architecture/2027-03-11T10:00:00Z/span",
+                      "text": "5 h 30 min so far"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "Text",
+              "key": "tile/timeline/words",
+              "text": "as of: the step running, to the board's last update · — not recorded",
+              "role": "caption"
+            },
+            {
+              "kind": "Timeline",
+              "key": "tile/timeline/bar",
+              "parts": [
+                {
+                  "key": "tile/timeline/bar/interview/2027-03-11T08:00:00Z",
+                  "value": 2400,
+                  "text": "Interview (planning): 40 min",
+                  "tone": "work-planning-a"
+                },
+                {
+                  "key": "tile/timeline/bar/research/2027-03-11T08:40:00Z",
+                  "value": 4800,
+                  "text": "Research (planning): 1 h 20 min",
+                  "tone": "work-planning-b"
+                },
+                {
+                  "key": "tile/timeline/bar/architecture/2027-03-11T10:00:00Z",
+                  "value": 19800,
+                  "text": "Architecture (planning): 5 h 30 min so far",
+                  "tone": "work-planning-b"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "Group",
+          "key": "timeline/tiles",
+          "place": {
+            "kind": "wrap"
+          },
+          "children": [
+            {
+              "kind": "Tile",
+              "key": "tile/rows",
+              "marks": [
+                {
+                  "kind": "Tracer",
+                  "to": "tile/timeline/bar/research/2027-03-11T08:40:00Z",
+                  "text": "Sizing + Research · 1 h 20 min",
+                  "tone": "work-planning-b"
+                }
+              ],
+              "text": "Units",
+              "figure": "0",
+              "children": [
+                {
+                  "kind": "Text",
+                  "key": "tile/rows/note",
+                  "text": "no units yet",
+                  "role": "caption"
+                }
+              ]
+            },
+            {
+              "kind": "Tile",
+              "key": "tile/options",
+              "marks": [
+                {
+                  "kind": "Tracer",
+                  "to": "tile/timeline/bar/research/2027-03-11T08:40:00Z",
+                  "text": "Research + Architecture · 6 h 50 min so far",
+                  "tone": "work-planning-b"
+                }
+              ],
+              "text": "Options weighed",
+              "figure": "0",
+              "children": [
+                {
+                  "kind": "Text",
+                  "key": "tile/options/note",
+                  "text": "none yet",
+                  "role": "caption"
+                }
+              ]
+            },
+            {
+              "kind": "Tile",
+              "key": "tile/verdicts",
+              "marks": [
+                {
+                  "kind": "Tracer",
+                  "to": "tile/timeline/bar/architecture/2027-03-11T10:00:00Z",
+                  "text": "Architecture · 5 h 30 min so far",
+                  "tone": "work-planning-b"
+                }
+              ],
+              "text": "Verdicts",
+              "figure": "0",
+              "children": [
+                {
+                  "kind": "Text",
+                  "key": "tile/verdicts/note",
+                  "text": "none written yet",
+                  "role": "caption"
+                }
+              ]
+            },
+            {
+              "kind": "Tile",
+              "key": "tile/built",
+              "text": "As built",
+              "figure": "0 / 0",
+              "children": [
+                {
+                  "kind": "Text",
+                  "key": "tile/built/note",
+                  "text": "units landed",
+                  "role": "caption"
+                },
+                {
+                  "kind": "Text",
+                  "key": "tile/built/tracer",
+                  "text": "Implementation · not yet",
+                  "role": "caption"
+                }
+              ]
+            },
+            {
+              "kind": "Tile",
+              "key": "tile/reviews",
+              "text": "Quality Reviews",
+              "figure": "0",
+              "children": [
+                {
+                  "kind": "Text",
+                  "key": "tile/reviews/note",
+                  "text": "no Quality Review yet",
+                  "role": "caption"
+                },
+                {
+                  "kind": "SlotBar",
+                  "key": "tile/reviews/bar",
+                  "max": 3,
+                  "slots": []
+                },
+                {
+                  "kind": "Legend",
+                  "key": "tile/reviews/legend",
+                  "children": [
+                    {
+                      "kind": "Group",
+                      "key": "tile/reviews/legend/unused",
+                      "place": {
+                        "kind": "wrap"
+                      },
+                      "children": [
+                        {
+                          "kind": "Box",
+                          "key": "tile/reviews/legend/unused/sample",
+                          "state": "planned"
+                        },
+                        {
+                          "kind": "Text",
+                          "key": "tile/reviews/legend/unused/words",
+                          "text": "a review not used",
+                          "role": "label"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "Text",
+                  "key": "tile/reviews/tracer",
+                  "text": "no step of its own: no tracer",
+                  "role": "caption"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "Legend",
+          "key": "timeline/legend",
+          "text": "Tracers",
+          "children": [
+            {
+              "kind": "Group",
+              "key": "timeline/legend/drawn",
+              "place": {
+                "kind": "wrap"
+              },
+              "children": [
+                {
+                  "kind": "Line",
+                  "key": "timeline/legend/drawn/sample"
+                },
+                {
+                  "kind": "Text",
+                  "key": "timeline/legend/drawn/words",
+                  "text": "a tracer: from a Tile up to the steps that made it, in the tone of their kind of work, its label their time",
+                  "role": "label"
+                }
+              ]
+            },
+            {
+              "kind": "Group",
+              "key": "timeline/legend/none",
+              "place": {
+                "kind": "wrap"
+              },
+              "children": [
+                {
+                  "kind": "Text",
+                  "key": "timeline/legend/none/words",
+                  "text": "no tracer: a Tile with no step of its own",
+                  "role": "label"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "inspector": [],
+  "legends": [
+    {
+      "kind": "Legend",
+      "key": "legend/systems",
+      "text": "Systems",
+      "children": [
+        {
+          "kind": "Group",
+          "key": "legend/systems/system-2",
+          "place": {
+            "kind": "wrap"
+          },
+          "children": [
+            {
+              "kind": "Box",
+              "key": "legend/systems/system-2/sample",
+              "tone": "system-2"
+            },
+            {
+              "kind": "Text",
+              "key": "legend/systems/system-2/words",
+              "text": "Reader",
+              "role": "label"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "footer": [
+    {
+      "kind": "Group",
+      "key": "footer/line",
+      "place": {
+        "kind": "wrap"
+      },
+      "children": [
+        {
+          "kind": "Text",
+          "key": "footer/line/words",
+          "text": "Corresponds to"
+        },
+        {
+          "kind": "CodeLabel",
+          "key": "footer/line/file",
+          "action": {
+            "kind": "openFile",
+            "path": "docs/plans/20-two-places/plan.json"
+          },
+          "text": "docs/plans/20-two-places/plan.json"
+        }
+      ]
+    },
+    {
+      "kind": "Text",
+      "key": "footer/authority",
+      "text": "Code and the Markdown beside this board are authoritative on any conflict."
+    },
+    {
+      "kind": "Text",
+      "key": "footer/columns",
+      "text": "Columns 1 to 3 are written once; column 4 records every difference.",
+      "role": "caption"
+    }
+  ]
+}

@@ -1,0 +1,123 @@
+{
+  "$comment": "A made-up board laid ahead of its run, from its tracking issue's documents.",
+  "schema": "plan-board/1",
+  "repo": "other-owner/.example-boards",
+  "issue": 14,
+  "slug": "14-compaction",
+  "folder": "docs/plans/10-vault/14-compaction",
+  "kind": "issue",
+  "status": "planned",
+  "branch": null,
+  "title": "Vault: compaction",
+  "issueTitle": "Take out the records a newer one replaces",
+  "function": "Takes replaced records out of a vault, so that its file stops growing.",
+  "parent": {
+    "issue": 10,
+    "title": "Vault: keep every record once",
+    "board": "../dashboard.html"
+  },
+  "baseline": {
+    "ref": "feat/issue-10-vault",
+    "sha": "4d5e6f7",
+    "date": "2027-03-10"
+  },
+  "asBuilt": null,
+  "systems": [
+    {
+      "slug": "old-importer",
+      "name": "Old importer",
+      "top": "Old importer",
+      "slot": 3,
+      "status": "archived",
+      "page": "docs/dashboards/old-importer/index.html"
+    }
+  ],
+  "issueBoards": {
+    "12": "../12-index/dashboard.html"
+  },
+  "rows": [
+    {
+      "id": "replaced-records",
+      "group": "Code",
+      "name": "Replaced records",
+      "system": "old-importer",
+      "where": "`vault/compact`",
+      "gap": {
+        "kind": "missing",
+        "summary": "A record that a newer one replaces stays in the file for good.",
+        "evidence": [
+          "`vault/records.txt` grows by a line at every change."
+        ],
+        "link": "../architecture.md#4-compaction"
+      },
+      "options": [
+        {
+          "id": "when-asked",
+          "name": "Take them out when asked",
+          "summary": "One call reads the file and writes it anew.",
+          "verdict": "accepted",
+          "why": "A write stays as fast as it is."
+        },
+        {
+          "id": "at-every-write",
+          "name": "Take them out at every write",
+          "summary": "Each write drops what it replaces.",
+          "verdict": "declined",
+          "why": "Every write would read the whole file."
+        }
+      ],
+      "verdict": null,
+      "asBuilt": {
+        "state": "pending"
+      }
+    },
+    {
+      "id": "read-order",
+      "group": "Tests",
+      "name": "The order records are read in",
+      "system": null,
+      "where": "`vault/compact.test`",
+      "gap": {
+        "kind": "untested",
+        "summary": "Nothing says that the order stays the same.",
+        "evidence": []
+      },
+      "options": [],
+      "verdict": null,
+      "asBuilt": null
+    }
+  ],
+  "wip": {
+    "step": null,
+    "since": null,
+    "updated": "2027-03-10T09:00:00Z",
+    "detail": "",
+    "current": [],
+    "qa": [],
+    "qaMax": 3,
+    "steps": [
+      "sizing",
+      "interview",
+      "research",
+      "plan",
+      "branch",
+      "implementation",
+      "qa",
+      "remediation",
+      "document",
+      "landing",
+      "merge",
+      "landed"
+    ],
+    "blockers": {
+      "waitsOn": [
+        {
+          "issue": 12,
+          "state": "OPEN",
+          "build": "blocking"
+        }
+      ],
+      "blocks": []
+    }
+  }
+}

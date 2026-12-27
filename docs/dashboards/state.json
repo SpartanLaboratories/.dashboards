@@ -1,8 +1,8 @@
 {
   "slug": "dashboards",
   "version": null,
-  "asIs": {"ref": "feat/issue-9-js-org-work-board", "sha": "f68a562", "date": "2026-12-26T05:29:20Z"},
-  "lastAmended": {"issue": 9, "title": "The org work board's JavaScript definition", "sha": "f68a562"},
-  "written": {"sha": "f68a5629b7ab0b749f9d6b4fbff0dffad3f2cd39"},
-  "consumers": {"computed": {"sha": "f68a562", "from": "git"}, "checkedAt": "2026-12-26T06:48:13Z", "scanned": {"read": 0, "noCheckout": 13, "noCheckoutPublic": ["WebTools", "KotlinBottools", "SpartanGraphics", "SpartanUI", "GeneralTools", "SpartanLabsBuildFramework", "MagicBot", "OrganizationPage", ".scripts", "MyGameTools", "MyGameServer", "MyGameClient", "RivenFell"]}, "systems": []}
+  "asIs": {"ref": "feat/issue-10-js-plan-board-core", "sha": "8dff0e3", "date": "2026-12-27T14:46:26Z"},
+  "lastAmended": {"issue": 10, "title": "The issue and tracking boards in JavaScript: the board itself", "sha": "8dff0e3"},
+  "written": {"sha": "8dff0e363b53bbb1232a082759abbe541e0d4804"},
+  "consumers": {"computed": {"sha": "8dff0e3", "from": "git and the sibling checkouts"}, "checkedAt": "2026-12-27T17:32:29Z", "scanned": {"read": 12, "noCheckout": 1, "noCheckoutPublic": [".scripts"]}, "systems": []}
 }

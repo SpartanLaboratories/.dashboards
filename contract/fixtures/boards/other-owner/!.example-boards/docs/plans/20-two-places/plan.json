@@ -1,0 +1,147 @@
+{
+  "$comment": "A made-up roadmap whose architecture is being checked: it has no unit yet.",
+  "schema": "plan-board/1",
+  "repo": "other-owner/.example-boards",
+  "issue": 20,
+  "slug": "20-two-places",
+  "folder": "docs/plans/20-two-places",
+  "kind": "tracking",
+  "spans": "repositories",
+  "status": "planned",
+  "branch": "feat/issue-20-two-places",
+  "title": "Reader: read from two places",
+  "issueTitle": "One reader over a vault and a second source",
+  "function": "Reads records from a vault and from a second source as one list.",
+  "baseline": {
+    "ref": "main",
+    "sha": "4d5e6f7",
+    "date": "2027-03-11"
+  },
+  "asBuilt": null,
+  "systems": [
+    {
+      "slug": "reader",
+      "name": "Reader",
+      "top": "Reader",
+      "slot": 2,
+      "status": "built"
+    }
+  ],
+  "milestones": [
+    {
+      "column": "considered",
+      "label": "Architecture drafted",
+      "date": "2027-03-11T14:00:00Z",
+      "ref": "architecture.md"
+    }
+  ],
+  "rows": [],
+  "wip": {
+    "step": "architecture",
+    "since": "2027-03-11T10:00:00Z",
+    "updated": "2027-03-11T15:30:00Z",
+    "detail": "The architecture is being checked.",
+    "steps": [
+      "sizing",
+      "interview",
+      "research",
+      "architecture",
+      "document",
+      "landing",
+      "merge",
+      "sub-issues",
+      "implementation",
+      "landed"
+    ],
+    "current": [
+      "considered"
+    ],
+    "qa": [],
+    "qaMax": null,
+    "architecture": {
+      "stages": [
+        {
+          "id": "write",
+          "state": "done",
+          "started": "2027-03-11T10:00:00Z",
+          "finished": "2027-03-11T14:00:00Z",
+          "report": "The architecture is drafted, with three units."
+        },
+        {
+          "id": "check",
+          "state": "current",
+          "started": "2027-03-11T14:00:00Z"
+        },
+        {
+          "id": "report",
+          "state": "todo"
+        },
+        {
+          "id": "consequences",
+          "state": "todo"
+        }
+      ]
+    },
+    "event": {
+      "name": "architecture-stage",
+      "at": "2027-03-11T14:00:00Z"
+    },
+    "history": {
+      "sizing": [
+        {
+          "since": null,
+          "ended": "2027-03-11T08:00:00Z",
+          "endedBy": "sized",
+          "to": "interview"
+        }
+      ],
+      "interview": [
+        {
+          "since": "2027-03-11T08:00:00Z",
+          "ended": "2027-03-11T08:40:00Z",
+          "endedBy": "research-planning",
+          "to": "research",
+          "interview": [
+            {
+              "text": "Which source wins where both hold a record?",
+              "options": [],
+              "answer": "The vault.",
+              "asked": "2027-03-11T08:10:00Z",
+              "answered": "2027-03-11T08:40:00Z"
+            }
+          ]
+        }
+      ],
+      "research": [
+        {
+          "since": "2027-03-11T08:40:00Z",
+          "ended": "2027-03-11T10:00:00Z",
+          "endedBy": "research-complete",
+          "to": "architecture",
+          "research": {
+            "nothing": true,
+            "since": {
+              "complete": "2027-03-11T10:00:00Z"
+            }
+          }
+        }
+      ]
+    },
+    "blockers": {
+      "waitsOn": [
+        {
+          "issue": 12,
+          "state": "OPEN",
+          "build": "blocking"
+        },
+        {
+          "issue": 7,
+          "repo": "other-owner/example-app",
+          "state": "OPEN",
+          "build": "blocking"
+        }
+      ],
+      "blocks": []
+    }
+  }
+}

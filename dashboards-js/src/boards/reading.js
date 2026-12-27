@@ -3,12 +3,16 @@
 // A reader never throws and never stops at the first fault: it gathers each fault with the path of its value, and
 // problemsOf gives them as rule problems in the order of the document. null, undefined and a string of white space
 // alone each stand for a value left out. What a reader returns is frozen and shares no object with the document. The
-// one thing a reader changes is the list it gathers into.
+// one thing a reader changes is the list it gathers into. Beside the readers of values, lists and objects stand those
+// of what waits on what, of names and of plain values that each stand once, and the most levels a board's tree has.
 import { inDocumentOrder } from "../elements/order.js";
 import { pointerTo, ruleProblem } from "../elements/problem.js";
 import { describeReceived } from "../elements/refusal.js";
 import { failure, success } from "../kinds/outcome.js";
 import { dayOfMoment, formatStamp, parseStamp } from "./calendar.js";
+import { issueIdentity } from "./links.js";
+
+/** @import { Blocked, Dependency } from "./types.js" */
 
 /**
  * @template T
@@ -281,10 +285,10 @@ export function objectOf(fields, required = []) {
 
 //region Readers built from others
 /**
- * A reader with what it reads made into another value.
+ * A reader with what it reads made into another value, or into undefined, which leaves it out.
  * @template T, U
  * @param {Reader<T>} reader
- * @param {(read: T, path: Path, found: Gathered[]) => U} make
+ * @param {(read: T, path: Path, found: Gathered[]) => U | undefined} make
  * @returns {Reader<U>}
  */
 export function made(reader, make) {
@@ -327,6 +331,26 @@ export function onceBy(entry, identity) {
       entries,
       ({ read }) => identity(read)?.[0],
       ({ read, path }) => [...path, identity(read)?.[1] ?? ""],
+      found,
+    );
+    return Object.freeze(entries.map(({ read }) => read));
+  });
+}
+
+/**
+ * The reader of a list of plain values that each stand once.
+ * @template {string | number} T
+ * @param {Reader<T>} entry
+ * @returns {Reader<readonly T[]>}
+ */
+export function onceOf(entry) {
+  // Each value is read with its path, since one that reads as undefined is left out and moves those after it.
+  const readEntries = listOf(made(entry, (read, path) => ({ read, path })));
+  return made(readEntries, (entries, _, found) => {
+    checkOnce(
+      entries,
+      ({ read }) => String(read),
+      ({ path }) => path,
       found,
     );
     return Object.freeze(entries.map(({ read }) => read));
@@ -432,6 +456,109 @@ export function numberedOf(entry) {
     }
     return Object.freeze(pairs.sort(([first], [second]) => first - second));
   };
+}
+
+/**
+ * The reader of an object whose names enter elements' keys, as pairs in the order of the names' UTF-16 code units. An
+ * entry that reads as undefined is left out. A value that is no object is a field-type; a name that holds white space,
+ * '/' or '#', and an empty one, is a field-form at it, and what stands under it is not read.
+ * @template T
+ * @param {Reader<T>} entry
+ * @returns {Reader<readonly (readonly [string, T])[]>}
+ */
+export function namedOf(entry) {
+  return (value, path, found) => {
+    if (!present(value)) {
+      return undefined;
+    }
+    if (!isObject(value)) {
+      return wrongType("an object", value, path, found);
+    }
+    /** @type {(readonly [string, T])[]} */
+    const pairs = [];
+    for (const name of Object.keys(value)) {
+      if (!isName(name)) {
+        wrongForm("under a name without white space, '/' or '#'", name, [...path, name], found);
+        continue;
+      }
+      const read = entry(value[name], [...path, name], found);
+      if (read !== undefined) {
+        pairs.push(Object.freeze(/** @type {const} */ ([name, read])));
+      }
+    }
+    return Object.freeze(pairs.sort(([first], [second]) => byCodeUnits(first, second)));
+  };
+}
+//endregion
+
+//region Issues
+/** The most levels a tree of a board has, of issues or of the steps of a stage, an entry under none being the first. */
+export const MAX_LEVELS = 32;
+
+/**
+ * The reader of a repository that leaves out the board's own, so that an issue has one identity.
+ * @param {string} own  the board's own repository
+ * @returns {Reader<string>}
+ */
+export function otherThan(own) {
+  return (value, path, found) => {
+    const repo = readRepository(value, path, found);
+    return repo === own ? undefined : repo;
+  };
+}
+
+/**
+ * What gives an entry its identity by its issue: the issue's number, and its repository where it is another than the
+ * board's.
+ * @param {string} own  the board's own repository
+ * @returns {(entry: { readonly issue?: number; readonly repo?: string }) => readonly [string, string] | undefined}
+ */
+export function byIssue(own) {
+  return ({ issue, repo }) => (issue === undefined ? undefined : [issueIdentity(issue, repo, own), "issue"]);
+}
+
+/**
+ * Reads a dependency's locality: null as null, which says that none fits, and any string as it is written, such as
+ * local-repository, or external-<name> as in external-example.
+ * @type {Reader<string | null>}
+ */
+function readLocality(value, path, found) {
+  return value === null ? null : readText(value, path, found);
+}
+
+/**
+ * The reader of what an issue waits on: a list of issues, each once.
+ * @param {string} own  the board's own repository
+ * @returns {Reader<readonly Dependency[]>}
+ */
+export function waitsOnReader(own) {
+  const fields = {
+    issue: countFrom(1),
+    repo: otherThan(own),
+    state: readText,
+    stateReason: readText,
+    build: readText,
+    locality: readLocality,
+    via: readText,
+    why: readText,
+  };
+  return onceBy(objectOf(fields, ["issue"]), byIssue(own));
+}
+
+/**
+ * The reader of what an issue holds up: a list of issues, each once.
+ * @param {string} own  the board's own repository
+ * @returns {Reader<readonly Blocked[]>}
+ */
+export function blocksReader(own) {
+  const fields = {
+    issue: countFrom(1),
+    repo: otherThan(own),
+    state: readText,
+    stateReason: readText,
+    hold: readText,
+  };
+  return onceBy(objectOf(fields, ["issue"]), byIssue(own));
 }
 //endregion
 

@@ -52,6 +52,14 @@ organization's [versioning rule](https://github.com/SpartanLaboratories/.github/
   by week, and what waits on what across the repositories. The contract gains two fixture boards, their index's
   entries and their expected documents: the dashboards skill's one, copied with every name and sentence made up, and a
   second for what that one never shows. It names two more forms of selection key, a repository's day and its week.
+- The third kind of board in `dashboards-js`, the issue board, a tracking issue's and a roadmap's among it, registered
+  in `boardKinds`: it reads `plan-board/1`, checks it, and makes its `board-elements/1` document: the header; the run
+  with its StepBar, the step it is at and each finished step in a Tab of its own; the Tab Design, a Row for each part of
+  the change; the Tab Timeline with the time each step took and five Tiles; a tracking issue's units and their chain;
+  and the inspector's entries of Rows, options and sections. Its other Tabs are planned. The contract gains sixteen
+  fixture boards, their index's entries and their expected documents: the dashboards skill's four, copied with every
+  name made up, and twelve for what those never show. It names two more forms of selection key, an option and a section
+  of a document.
 
 ### Changed
 

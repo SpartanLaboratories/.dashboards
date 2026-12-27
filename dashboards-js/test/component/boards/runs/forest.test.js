@@ -3,7 +3,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import {
-  MAX_LEVELS,
   belowWords,
   depthFirst,
   forestOf,
@@ -148,7 +147,6 @@ describe("src/boards/runs/forest.js", () => {
     /** @param {number} levels */
     const chain = (levels) =>
       modelOf({ rows: Array.from({ length: levels }, (_, n) => ({ issue: n + 1, parent: n || null })) });
-    assert.equal(MAX_LEVELS, 32);
     assert.equal(depthFirst(forestOf(chain(32))?.roots ?? []).length, 32);
     assert.equal(forestOf(chain(33)), undefined);
     // Far more levels than a call stack holds.
