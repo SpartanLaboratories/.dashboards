@@ -80,8 +80,8 @@
   "wip": {
     "step": "implementation",
     "since": "2026-12-20T01:34:57Z",
-    "updated": "2026-12-27T14:46:28Z",
-    "detail": "6 of 10 units landed; #10 complete, awaiting its landing; #11 up next.",
+    "updated": "2026-12-27T22:24:17Z",
+    "detail": "6 of 10 units landed; #11 in progress; #10 complete, awaiting its landing; #12 up next.",
     "steps": [
       "sizing",
       "interview",
@@ -95,7 +95,8 @@
       "landed"
     ],
     "current": [
-      "js-plan-board-core.built"
+      "js-plan-board-core.built",
+      "js-plan-board-tabs.built"
     ],
     "questions": [],
     "research": null,
@@ -106,7 +107,7 @@
     "open": [],
     "event": null,
     "history": {},
-    "next": "js-plan-board-tabs",
+    "next": "js-tooling",
     "qa": [],
     "qaMax": 3,
     "waitingOn": null,
@@ -227,6 +228,11 @@
       "date": "2026-12-27",
       "column": "built",
       "label": "#10 complete: the review approved"
+    },
+    {
+      "date": "2026-12-27",
+      "column": "built",
+      "label": "#11 started"
     }
   ],
   "rows": [
@@ -8817,11 +8823,133 @@
           10
         ],
         "branch": null,
-        "folder": null,
-        "board": null,
+        "folder": "11-js-plan-board-tabs/",
+        "board": "11-js-plan-board-tabs/dashboard.html",
         "dates": {
           "created": "2026-12-20",
           "landed": null
+        },
+        "live": {
+          "step": "halted",
+          "since": "2026-12-27T23:13:14Z",
+          "updated": "2026-12-27T23:13:14Z",
+          "detail": "The design was checked again against the code, the template and the data at hand and still fits: the remaining Tabs and the Context can be built on the kind as it landed. Two choices of intent are open before the plan is written.",
+          "steps": [
+            "sizing",
+            "interview",
+            "research",
+            "plan",
+            "branch",
+            "implementation",
+            "qa",
+            "remediation",
+            "document",
+            "landing",
+            "merge",
+            "landed"
+          ],
+          "waitingOn": "Two choices: how the lines a change touched are drawn folder by folder, and whether the cases of real data that no fixture board shows are added here.",
+          "resume": "interview",
+          "qa": [],
+          "qaMax": 3,
+          "status": "planned",
+          "branch": null,
+          "event": {
+            "name": "halted",
+            "at": "2026-12-27T23:13:14Z"
+          },
+          "interview": [
+            {
+              "text": "How should the board draw the lines a change touched, folder by folder, which the HTML board draws as a PartitionBar under ToggleButtons, two terms the contract does not hold?",
+              "options": [
+                "ShareBars in Disclosures, the contract as it stands: one ShareBar per level, each folder opening to the ShareBar of its own folders",
+                "Boxes in lines on a canvas, the contract as it stands, with the same folders in a list beside it",
+                "The contract takes the two terms first, as two new kinds of element",
+                "Left to the HTML board, with a follow-up"
+              ],
+              "answer": null,
+              "asked": "2026-12-27T23:13:14Z"
+            },
+            {
+              "text": "Which of the seventeen cases of real data that none of the sixteen fixture boards shows does this unit add to the fixture boards and the expected documents?",
+              "options": [
+                "All of them, on two further fixture boards",
+                "Only those that this unit's own Tabs and Context draw",
+                "None: they stay open as a change of their own"
+              ],
+              "answer": null,
+              "asked": "2026-12-27T23:13:14Z"
+            }
+          ],
+          "history": {
+            "sizing": [
+              {
+                "since": null,
+                "ended": "2026-12-27T22:24:17Z",
+                "endedBy": "sized",
+                "to": "interview"
+              }
+            ],
+            "interview": [
+              {
+                "since": "2026-12-27T22:24:17Z",
+                "ended": "2026-12-27T23:13:14Z",
+                "endedBy": "halted",
+                "to": "interview",
+                "event": {
+                  "name": "sized",
+                  "at": "2026-12-27T22:24:17Z"
+                },
+                "detail": "Sized; the interview starts.",
+                "interview": [
+                  {
+                    "text": "How should the board draw the lines a change touched, folder by folder, which the HTML board draws as a PartitionBar under ToggleButtons, two terms the contract does not hold?",
+                    "options": [
+                      "ShareBars in Disclosures, the contract as it stands: one ShareBar per level, each folder opening to the ShareBar of its own folders",
+                      "Boxes in lines on a canvas, the contract as it stands, with the same folders in a list beside it",
+                      "The contract takes the two terms first, as two new kinds of element",
+                      "Left to the HTML board, with a follow-up"
+                    ],
+                    "answer": null,
+                    "asked": "2026-12-27T23:13:14Z"
+                  },
+                  {
+                    "text": "Which of the seventeen cases of real data that none of the sixteen fixture boards shows does this unit add to the fixture boards and the expected documents?",
+                    "options": [
+                      "All of them, on two further fixture boards",
+                      "Only those that this unit's own Tabs and Context draw",
+                      "None: they stay open as a change of their own"
+                    ],
+                    "answer": null,
+                    "asked": "2026-12-27T23:13:14Z"
+                  }
+                ],
+                "held": true
+              }
+            ]
+          }
+        },
+        "run": {
+          "visits": [
+            {
+              "step": "interview",
+              "label": "Interview",
+              "family": "planning",
+              "shade": 100,
+              "from": "2026-12-27T22:24:17Z",
+              "to": "2026-12-27T23:13:14Z",
+              "ms": 2937000
+            }
+          ],
+          "activeMs": 2937000,
+          "untimed": 1,
+          "rows": 14,
+          "asBuilt": {
+            "pending": 14
+          },
+          "qa": [],
+          "sized": "2026-12-27T22:24:17Z",
+          "merged": null
         }
       },
       "gap": {
@@ -8890,7 +9018,7 @@
       },
       "asBuilt": {
         "state": "pending",
-        "summary": "Filed as #11; its run has not started."
+        "summary": "#11's run has started; it is not merged yet."
       }
     },
     {
