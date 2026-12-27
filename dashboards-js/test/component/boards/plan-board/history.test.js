@@ -255,12 +255,14 @@ describe("src/boards/plan-board/history.js", () => {
       [
         words("interview", [{ interview: [{ text: "a", answer: "b" }, { text: "c" }], held: true, outage: "cut" }])[0],
         words("branch", [{ branch: "feat/x" }])[0],
+        words("branch", [{}])[0],
         words("boards", [{ units: { done: 1, total: 2 } }])[0],
         words("boards", [{}])[0],
       ],
       [
         ["Visit 1 of 1", "1 of 2 questions answered", undefined],
         ["Visit 1 of 1", "branch feat/x", undefined],
+        ["Visit 1 of 1", undefined, undefined],
         ["Visit 1 of 1", "1 of 2 units", undefined],
         ["Visit 1 of 1", undefined, undefined],
       ],

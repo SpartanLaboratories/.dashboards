@@ -435,5 +435,8 @@ describe("src/boards/plan-board/inspector.js", () => {
       kind: "openLink",
       href: "https://github.com/o/r/commit/abcdef1",
     });
+    const named = drawn({ dump: { ...dump, merge: "main" } });
+    assert.equal(named.words(read), "read at its merge main");
+    assert.equal(at(`${read}/merge`, ...named.children).action, undefined);
   });
 });

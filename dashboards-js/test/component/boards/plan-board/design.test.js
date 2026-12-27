@@ -335,7 +335,15 @@ describe("src/boards/plan-board/design.js", () => {
     ];
     const tab = tabOf({ rows: [{ id: "a", options, verdict: { kind: "leave", summary: "It stands." } }] });
     assert.deepEqual(lines(at("design/row/a/verdict", tab)), ["leave as is 0 steps · 0 tests · 0 risks", "It stands."]);
-    assert.equal(wordsOf(at("design/row/a/considered/link", tab)), "alternatives plan.md#1");
+    /** @param {readonly object[]} given */
+    const link = (given) => wordsOf(at("design/row/a/considered/link", tabOf({ rows: [{ id: "a", options: given }] })));
+    assert.equal(link(options), "alternatives plan.md#1");
+    const accepted = { id: "o3", verdict: "accepted", link: "plan.md#3" };
+    assert.equal(link([{ id: "o1", verdict: "partial", link: "plan.md#1" }, accepted]), "alternatives plan.md#3");
+    assert.equal(
+      link([{ id: "o1", verdict: "declined", chosen: true, link: "plan.md#1" }, accepted]),
+      "alternatives plan.md#3",
+    );
   });
 
   it("draws an issue board's Row as no unit", () => {

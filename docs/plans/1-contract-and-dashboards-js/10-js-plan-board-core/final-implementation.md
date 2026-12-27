@@ -763,8 +763,10 @@ in, or `src/kinds/shipped.js`, or what else is named.
   The plan names the verdict `running` alone.
 - **`standing.js` exports `reviewsInOrder`** ([`standing.js`](plan.md#standingjs)): the reviews a run records in the
   order of their numbers, which the bodies of the Document step and of the landing take the last of.
-- **The component files of `design.js`, `history.js`, `inspector.js`, `read.js`, `row-parts.js`, `run-parts.js`,
-  `stages.js`, `standing.js`, `step-bodies.js`, `step-panel.js`, `timeline.js`, `timeline-tab.js` and `wip.js` hold 34
-  cases more than the plan lists** ([The tests](plan.md#the-tests)): most hold a condition of the rules of times and of
-  standing, what a display leaves out where its data says nothing, or the smallest record of a step. [Each new case seen
+- **Eighteen component files of the kind hold 69 cases more than the plan lists**, 232 against the 163 of its tables
+  ([The tests](plan.md#the-tests)): those of `chain.js`, `design.js`, `header.js`, `history.js`, `inspector.js`,
+  `kind.js`, `legends.js`, `read.js`, `row-parts.js`, `run-parts.js`, `stages.js`, `standing.js`, `step-bodies.js`,
+  `step-panel.js`, `tiles.js`, `timeline.js`, `timeline-tab.js` and `wip.js`. Some of them hold a part of what one case
+  of the plan names, and most hold a condition of the rules of times and of standing, what a display leaves out
+  where its data says nothing, or the smallest record of a step. [Each new case seen
   failing](#each-new-case-seen-failing) has them among the others.

@@ -112,6 +112,8 @@ describe("src/boards/plan-board/step-bodies.js", () => {
       "1 of 8 verdicts written",
       "Still to write: a, b, c, d, e, f, and 1 more.",
     ]);
+    const six = names.slice(1).map((id) => ({ id }));
+    assert.equal(says("plan", {}, { rows: six })[2], "Still to write: b, c, d, e, f, g.");
     assert.deepEqual(says("plan", {}, { rows: [{ id: "a" }] }).slice(1), [
       "0 of 1 verdict written",
       "Still to write: a.",
@@ -200,6 +202,8 @@ describe("src/boards/plan-board/step-bodies.js", () => {
     const history = {
       remediation: [
         { remediation: { pass: 1, route: "remediation" }, since: AT, ended: AT },
+        { remediation: { pass: 1, route: "odd" } },
+        {},
         { remediation: { pass: 2 } },
       ],
     };
@@ -210,7 +214,8 @@ describe("src/boards/plan-board/step-bodies.js", () => {
       "Answering Quality Review 2 · changes requested",
       "Route: a Correction, then the next review.",
       "✕ Quality Review 2 · changes requested 2 findings (2 code) route: a Correction, then the next review",
-      "Before this one Correction: answering Quality Review 1 · a Correction, then the next review " + `ended ${AT}`,
+      "Before this one Correction: answering Quality Review 1 · a Correction, then the next review " +
+        `ended ${AT} Correction: answering Quality Review 1`,
     ]);
     assert.equal(at(`k/before/${AT}`, ...fix).kind, "Group");
     assert.deepEqual(lines(at("k/stages", ...fix)), ["Fixes · in progress ▶ in progress"]);
@@ -316,6 +321,8 @@ describe("src/boards/plan-board/step-bodies.js", () => {
   it("draws the body of a step the board does not know", () => {
     assert.deepEqual(says("other"), ["Nothing recorded for this step."]);
     assert.deepEqual(says("other", { detail: "x" }), []);
+    assert.deepEqual(says("constructor"), ["Nothing recorded for this step."]);
+    assert.deepEqual(said("constructor"), []);
     assert.deepEqual(runningBody("k", undefined, scopeOf()).map(wordsOf), ["Nothing recorded for this step."]);
   });
 
@@ -473,6 +480,7 @@ describe("src/boards/plan-board/step-bodies.js", () => {
       "Fixes for the findings of Quality Review 1, with a plan re-pass first where the plan itself is wrong · in progress",
       next,
     ]);
+    assert.deepEqual(expected("constructor"), expected());
   });
 
   it("counts the units filed and with a board", () => {
@@ -533,6 +541,9 @@ describe("src/boards/plan-board/step-bodies.js", () => {
     const line = { line: { name: "one-branch" }, document: { tasks: [{ id: "readme", state: "done" }] } };
     const tracking = { kind: "tracking" };
     assert.equal(says("sub-issues", {}, tracking)[0], filed);
+    const none = "The units come from the architecture; none is on the board yet.";
+    assert.deepEqual(says("sub-issues", { document: line.document }, tracking), [filed, none]);
+    assert.deepEqual(says("sub-issues", { line: line.line }, tracking).slice(1), [none]);
     assert.equal(says("sub-issues", {}, { ...tracking, spans: "repos" })[0], spanning);
     assert.equal(says("sub-issues", line, { ...tracking, spans: "repos" })[0], spanning);
     assert.deepEqual(says("sub-issues", line, tracking).slice(0, 2), [

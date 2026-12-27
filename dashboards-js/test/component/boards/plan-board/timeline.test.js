@@ -270,6 +270,8 @@ describe("src/boards/plan-board/timeline.js", () => {
     assert.deepEqual(fixed([{}, {}]), ["Correction · visit 1", "Correction · visit 2"]);
     const qa = routes.map((route, index) => ({ pass: index + 2, verdict: "changes-requested", route }));
     assert.deepEqual(fixed([{ remediation: { pass: 2 } }], { qa }), ["Correction of Quality Review 2"]);
+    const answered = routes.map((route, index) => ({ qa: [{ pass: index + 1, verdict: "changes-requested", route }] }));
+    assert.deepEqual(fixed(answered), ["Correction", "Resolution of Quality Review 2"]);
   });
 
   it("gives no time for bounds out of order", () => {

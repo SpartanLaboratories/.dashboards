@@ -325,6 +325,8 @@ describe("src/boards/plan-board/step-panel.js", () => {
     const facts = (asBuilt) => lines(at("wip/now/landing", first({ step: "landed", landing }, { asBuilt })));
     assert.deepEqual(facts({ pr: 7, date: "2026-10-01" }), ["pull request PR #7", "landed 2026-10-01"]);
     assert.deepEqual(facts({ merge: SHA }), [`merge ${SHA}`]);
+    const named = at("wip/now/landing/merge/code", first({ step: "landed" }, { asBuilt: { merge: "main" } }));
+    assert.deepEqual([wordsOf(named), named.action], ["main", undefined]);
     assert.deepEqual(keys(first({ step: "landed", since: AT }, { asBuilt })), ["wip/now/landing"]);
     const closed = { kind: "tracking", closed: { at: AT } };
     assert.deepEqual(lines(at("wip/now/landing", first({ step: "landed" }, closed))), [

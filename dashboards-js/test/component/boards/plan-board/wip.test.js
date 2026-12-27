@@ -183,6 +183,9 @@ describe("src/boards/plan-board/wip.js", () => {
       "Quality Reviews … Quality Review 1 · in progress of at most 3",
       "branch feat/u",
     ]);
+    const landed = [{ id: "a", unit: { n: 1, live }, asBuilt: { state: "landed" } }];
+    const card = panel({ step: "implementation", current: ["a.asBuilt"] }, { kind: "tracking", rows: landed });
+    assert.deepEqual(keys(at("wip/unit/a/facts", card)), ["wip/unit/a/facts/updated", "wip/unit/a/facts/reviews"]);
   });
 
   it("says how far the chain is", () => {

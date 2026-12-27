@@ -181,7 +181,7 @@ describe("src/boards/plan-board/stages.js", () => {
     const live = {
       step: "implementation",
       rowNames: { x: "The x" },
-      stages: [{ id: "S1", state: "current", rows: ["x", "y"] }],
+      stages: [{ id: "S1", state: "current", rows: ["x", "y", "a"] }],
     };
     const scope = unitScopeOf({
       kind: "tracking",
@@ -189,7 +189,7 @@ describe("src/boards/plan-board/stages.js", () => {
       rows: [{ id: "a", unit: { n: 1, live } }],
     });
     const [stage] = stageList("k", scope.run.stages, scope, {});
-    assert.deepEqual(lines(at("k/stage/S1/rows", stage)), ["Touches 2 Rows", "The x", "y"]);
+    assert.deepEqual(lines(at("k/stage/S1/rows", stage)), ["Touches 3 Rows", "The x", "y", "a"]);
   });
 
   it("names a stage by its id where it has no name", () => {
@@ -273,7 +273,13 @@ describe("src/boards/plan-board/stages.js", () => {
 
   it("draws the stages of a fix and of the Document step", () => {
     const steps = [
-      { name: "The `fixes`", state: "done", report: "Fixed", rounds: [{ report: "Once" }], reopened: "Again" },
+      {
+        name: "The `fixes`",
+        state: "done",
+        report: "Fixed",
+        rounds: [{ report: "Once", result: "accepted" }],
+        reopened: "Again",
+      },
       { what: "The next review" },
     ];
     const scope = scopeOf({ wip: { step: "remediation", remediation: { pass: 1, steps } } });
