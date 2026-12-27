@@ -5,7 +5,7 @@
   "header": {
     "trail": "[.dashboards](at:docs/dashboards) › dashboards-js › dashboards-js-board-definitions",
     "name": "dashboards-js-board-definitions",
-    "function": "Turns one kind of board's data into the tree of elements a renderer draws, one definition for each kind. Two are built, the boards of runs: `workBoard`, for a repository's work board, reads `work-board/1`; `orgWorkBoard`, for an organization's, reads `org-work-board/1` and `/2` alike. Each one's `makeTree` takes the parsed `board.json` and returns a `board-elements/1` tree, or every problem of the data, each by its rule and its place. It is pure: it reads no file and no clock, throws for no JSON value, and gives the same tree for the same data. A caller finds a definition in `boardKinds`, the registry the package ships, and never by a name of its own. It is part of the private package dashboards-js; nothing is released yet.",
+    "function": "Turns one kind of board's data into the tree of elements a renderer draws, one definition for each kind. Three are built. Two are the boards of runs: `workBoard`, for a repository's work board, reads `work-board/1`; `orgWorkBoard`, for an organization's, reads `org-work-board/1` and `/2` alike. The third, `planBoard`, for the board of an issue, a tracking issue or a roadmap, reads `plan-board/1`, with its Tabs Design and Timeline; its other Tabs are planned. Each one's `makeTree` takes the board's parsed data and returns a `board-elements/1` tree, or every problem of the data, each by its rule and its place. It is pure: it reads no file and no clock, throws for no JSON value, and gives the same tree for the same data. A caller finds a definition in `boardKinds`, the registry the package ships, and never by a name of its own. It is part of the private package dashboards-js; nothing is released yet.",
     "chips": [
       {"from": "version"},
       {"id": "platform", "label": "platform", "value": "**JavaScript · Node 22.12.0 or later**"},
@@ -17,12 +17,12 @@
     ]
   },
   "figures": [
-    {"id": "source", "label": "Source", "value": "35 files", "note": "8,346 lines · src/boards/"},
-    {"id": "kinds-built", "label": "Kinds built", "value": "2 of 3", "note": "work-board, org-work-board built · plan-board planned"},
+    {"id": "source", "label": "Source", "value": "65 files", "note": "18,505 lines · src/boards/"},
+    {"id": "kinds-built", "label": "Kinds built", "value": "3 of 3", "note": "work-board, org-work-board, plan-board · plan-board with 2 of its Tabs"},
     {"id": "exports", "label": "Exports", "value": "0", "note": "reached as a kind of boardKinds"},
     {"id": "threads", "label": "Threads", "value": "0 of its own", "note": "every call runs on the caller's thread"},
-    {"id": "tests", "label": "Tests", "value": "48 files", "note": "374 cases across 5 test sets"},
-    {"id": "open-issues", "label": "Open issues", "value": "8", "note": "none labelled a bug"}
+    {"id": "tests", "label": "Tests", "value": "87 files", "note": "712 cases across 5 test sets"},
+    {"id": "open-issues", "label": "Open issues", "value": "11", "note": "none labelled a bug"}
   ],
   "sides": {
     "server": "the data, read and reckoned",
@@ -42,10 +42,11 @@
         "h": 812,
         "lanes": [
           {"id": "definition", "text": "THE KINDS OF BOARD", "at": {"x": 40, "y": 36}, "align": "start"},
-          {"id": "own-work-board", "text": "THE REPOSITORY WORK BOARD'S OWN", "at": {"x": 40, "y": 130}, "align": "start"},
-          {"id": "own-org-work-board", "text": "THE ORG WORK BOARD'S OWN", "at": {"x": 40, "y": 224}, "align": "start"},
-          {"id": "runs-shared", "text": "SHARED BY THE TWO BOARDS OF RUNS", "at": {"x": 40, "y": 388}, "align": "start"},
-          {"id": "shared", "text": "SHARED BY EVERY KIND OF BOARD", "at": {"x": 40, "y": 622}, "align": "start"}
+          {"id": "own-work-board", "text": "THE REPOSITORY WORK BOARD'S OWN", "at": {"x": 40, "y": 112}, "align": "start"},
+          {"id": "own-org-work-board", "text": "THE ORG WORK BOARD'S OWN", "at": {"x": 506, "y": 112}, "align": "start"},
+          {"id": "own-plan-board", "text": "THE ISSUE BOARD'S OWN", "at": {"x": 40, "y": 240}, "align": "start"},
+          {"id": "runs-shared", "text": "SHARED BY THE TWO BOARDS OF RUNS", "at": {"x": 40, "y": 422}, "align": "start"},
+          {"id": "shared", "text": "SHARED BY EVERY KIND OF BOARD", "at": {"x": 40, "y": 604}, "align": "start"}
         ],
         "notes": [
           {
@@ -53,7 +54,7 @@
             "at": {"x": 40, "y": 786},
             "lines": [
               "The constructors of every element and the words of a problem come from Elements;",
-              "success and failure come from Board kinds, whose shipped registry holds both kinds."
+              "success and failure come from Board kinds, whose shipped registry holds all three kinds."
             ]
           }
         ],
@@ -65,7 +66,7 @@
             "x": 40,
             "y": 46,
             "w": 300,
-            "h": 62,
+            "h": 48,
             "t": "workBoard",
             "s": ["id work-board · schema work-board/1", "makeTree: the data in, a tree out"],
             "d": {
@@ -82,7 +83,7 @@
             "x": 350,
             "y": 46,
             "w": 300,
-            "h": 62,
+            "h": 48,
             "t": "orgWorkBoard",
             "s": ["id org-work-board · schemas /1 and /2", "makeTree: the data in, a tree out"],
             "d": {
@@ -96,18 +97,17 @@
             "id": "planboard",
             "side": "server",
             "vis": "int",
-            "kind": "planned",
             "x": 660,
             "y": 46,
             "w": 300,
-            "h": 62,
-            "t": "plan-board",
-            "s": ["planned: the board of one issue,", "or of a tracking issue"],
+            "h": 48,
+            "t": "planBoard",
+            "s": ["id plan-board · schema plan-board/1", "makeTree: the data in, a tree out"],
             "d": {
-              "role": "Planned: the definition of the issue and tracking boards, in a folder of its own beside the other two.",
-              "vis": "planned",
-              "files": [],
-              "threads": []
+              "role": "The issue board as a kind of board, for one issue, a tracking issue or a roadmap: a frozen object of its id, the one schema it reads and makeTree, which puts together the header with the WIP Panel, the Tabs Design and Timeline, the inspector, the Legend of the systems and the footer.",
+              "vis": "internal",
+              "files": ["boards/plan-board/kind.js"],
+              "threads": ["the caller's thread"]
             }
           },
           {
@@ -115,9 +115,9 @@
             "side": "client",
             "vis": "int",
             "x": 40,
-            "y": 140,
+            "y": 120,
             "w": 221,
-            "h": 62,
+            "h": 48,
             "t": "headerOf",
             "s": ["what the board is, its facts,", "and its six Tiles"],
             "d": {
@@ -132,9 +132,9 @@
             "side": "client",
             "vis": "int",
             "x": 273,
-            "y": 140,
+            "y": 120,
             "w": 221,
-            "h": 62,
+            "h": 48,
             "t": "runsTab",
             "s": ["the Tab Runs: the flow over the", "tree of runs"],
             "d": {
@@ -148,10 +148,10 @@
             "id": "record",
             "side": "client",
             "vis": "int",
-            "x": 506,
-            "y": 140,
+            "x": 40,
+            "y": 174,
             "w": 221,
-            "h": 62,
+            "h": 48,
             "t": "recordTab",
             "s": ["the Tab Run record: the landed", "runs side by side"],
             "d": {
@@ -165,10 +165,10 @@
             "id": "context",
             "side": "client",
             "vis": "int",
-            "x": 739,
-            "y": 140,
+            "x": 273,
+            "y": 174,
             "w": 221,
-            "h": 62,
+            "h": 48,
             "t": "contextPanel",
             "s": ["three Cards: the roadmap, issues", "on none, the documents"],
             "d": {
@@ -182,10 +182,10 @@
             "id": "orgread",
             "side": "server",
             "vis": "int",
-            "x": 40,
-            "y": 234,
+            "x": 506,
+            "y": 120,
             "w": 221,
-            "h": 62,
+            "h": 48,
             "t": "readOrgBoard",
             "s": ["the parsed data in; a frozen", "model, or every problem, out"],
             "d": {
@@ -199,10 +199,10 @@
             "id": "places",
             "side": "server",
             "vis": "int",
-            "x": 273,
-            "y": 234,
+            "x": 739,
+            "y": 120,
             "w": 221,
-            "h": 62,
+            "h": 48,
             "t": "placeOf · boardsOf",
             "s": ["the repositories in order, and", "what opens an issue's board"],
             "d": {
@@ -217,32 +217,15 @@
             "side": "client",
             "vis": "int",
             "x": 506,
-            "y": 234,
+            "y": 174,
             "w": 221,
-            "h": 62,
-            "t": "headerOf",
-            "s": ["the organizations read, how many", "repositories, six Tiles"],
+            "h": 48,
+            "t": "headerOf · contextPanel",
+            "s": ["the organizations read and six", "Tiles; the Context, four Cards"],
             "d": {
-              "role": "Makes the header: one sentence, when the board was made, how many repositories hold data and how many none, the organizations, and the six Tiles over the Rows of every repository together.",
+              "role": "Makes the header: one sentence, when the board was made, how many repositories hold data and how many none, the organizations, and the six Tiles over the Rows of every repository together. Makes the Context under the Tabs: four Cards, the roadmaps, the open issues on none, the boards and documents, each grouped by repository, and the repositories not shown; and the Legend of each repository's colours.",
               "vis": "internal",
-              "files": ["boards/org-work-board/header.js"],
-              "threads": ["the caller's thread"]
-            }
-          },
-          {
-            "id": "orgcontext",
-            "side": "client",
-            "vis": "int",
-            "x": 739,
-            "y": 234,
-            "w": 221,
-            "h": 62,
-            "t": "contextPanel",
-            "s": ["four Cards over every repository,", "and the colours they use"],
-            "d": {
-              "role": "Makes the Context under the Tabs: four Cards, the roadmaps, the open issues on none, the boards and documents, each grouped by repository, and the repositories not shown; and the Legend of each repository's colours.",
-              "vis": "internal",
-              "files": ["boards/org-work-board/context.js"],
+              "files": ["boards/org-work-board/header.js", "boards/org-work-board/context.js"],
               "threads": ["the caller's thread"]
             }
           },
@@ -250,61 +233,227 @@
             "id": "repositories",
             "side": "client",
             "vis": "int",
-            "x": 40,
-            "y": 304,
+            "x": 739,
+            "y": 174,
             "w": 221,
-            "h": 62,
-            "t": "repositoriesTab",
-            "s": ["the Tab Repositories: a Panel", "for each repository"],
+            "h": 48,
+            "t": "repositoriesTab · recordTab",
+            "s": ["the Tabs Repositories and Run", "record, with the landings by week"],
             "d": {
-              "role": "Makes the Tab Repositories: a Panel for each repository, with where its data was read from, its figures, its flow at the small size and its runs as its own work board draws them, by the colours of its own systems. A sub-organization's repositories stand in a Panel of its own.",
+              "role": "Makes the Tab Repositories: a Panel for each repository, with where its data was read from, its figures, its flow at the small size and its runs as its own work board draws them, by the colours of its own systems. A sub-organization's repositories stand in a Panel of its own. Makes the Tab Run record: the runs of every repository on one clock, grouped by repository and opened on the days most runs were at work at once, then the landings by week. It stands where something landed, or where a run of an issue without units has a timed visit. Counts each repository's landings by ISO week, a Row for each repository and a Cell for each week, and makes the inspector's entry of each week with a landing. Where the landings span more than 520 weeks, the weeks with none are left out, and how many is said.",
               "vis": "internal",
-              "files": ["boards/org-work-board/repositories.js"],
+              "files": ["boards/org-work-board/repositories.js", "boards/org-work-board/record.js", "boards/org-work-board/weeks.js"],
               "threads": ["the caller's thread"]
             }
           },
           {
-            "id": "weeks",
+            "id": "planread",
+            "side": "server",
+            "vis": "int",
+            "x": 40,
+            "y": 248,
+            "w": 221,
+            "h": 48,
+            "t": "readPlanBoard",
+            "s": ["the parsed data in; a frozen", "model, or every problem, out"],
+            "d": {
+              "role": "Reads an issue's data into a checked model, frozen at every depth: the issue, its Rows, options and statements, its milestones and trail, its run, and the copy a tracking board holds of each unit's run. A field it does not read is left alone, whatever it holds. The model's types stand beside it.",
+              "vis": "internal",
+              "files": ["boards/plan-board/read.js", "boards/plan-board/read-run.js", "boards/plan-board/types.js"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "planstanding",
+            "side": "server",
+            "vis": "int",
+            "x": 273,
+            "y": 248,
+            "w": 221,
+            "h": 48,
+            "t": "standingOf · its tables",
+            "s": ["where the board, a Row and a unit", "stand, by tables of states"],
+            "d": {
+              "role": "Works out where the board, its run, each Row and each unit stand: what a Row's state is, the reviews a run shows, whether a unit is at work, and what holds a unit back. The states stand in tables, each with its glyph, its word and its tone, beside the steps of a run in their order.",
+              "vis": "internal",
+              "files": ["boards/plan-board/standing.js", "boards/plan-board/states.js", "boards/plan-board/steps.js"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "plantimes",
+            "side": "server",
+            "vis": "int",
+            "x": 506,
+            "y": 248,
+            "w": 221,
+            "h": 48,
+            "t": "timelineOf · finishedOf",
+            "s": ["the visits of a run, timed, and", "the steps it has finished"],
+            "d": {
+              "role": "Reckons the visits of a run, each with its start, its end and its seconds, and the finished steps in their order; a finished step with no visit on record is read back from what the board holds.",
+              "vis": "internal",
+              "files": ["boards/plan-board/timeline.js", "boards/plan-board/history.js"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "planrefs",
+            "side": "server",
+            "vis": "int",
+            "x": 739,
+            "y": 248,
+            "w": 221,
+            "h": 48,
+            "t": "referencesOf",
+            "s": ["what a commit, a file, an issue", "or a system opens"],
+            "d": {
+              "role": "Where every address of the board is read from: what a commit, a pull request, an issue, a file with its anchor, a folder and a system's name open; the keys a Row, an option and a section are chosen by; and files nested by their folders.",
+              "vis": "internal",
+              "files": ["boards/plan-board/references.js"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "planheader",
+            "side": "client",
+            "vis": "int",
+            "x": 40,
+            "y": 302,
+            "w": 221,
+            "h": 48,
+            "t": "headerOf",
+            "s": ["what the issue is, its facts,", "its units and the WIP Panel"],
+            "d": {
+              "role": "Makes the header: the issue and what it is for, its systems, the commit it starts from and the one that built it, a tracking issue's units as a StepBar, and the WIP Panel.",
+              "vis": "internal",
+              "files": ["boards/plan-board/header.js"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "planwip",
             "side": "client",
             "vis": "int",
             "x": 273,
-            "y": 304,
+            "y": 302,
             "w": 221,
-            "h": 62,
-            "t": "weeksOf · weekEntries",
-            "s": ["the landings of each repository", "by ISO week"],
+            "h": 48,
+            "t": "wipPanel",
+            "s": ["where the run is now, what it", "waits for and its reviews"],
             "d": {
-              "role": "Counts each repository's landings by ISO week, a Row for each repository and a Cell for each week, and makes the inspector's entry of each week with a landing. Where the landings span more than 520 weeks, the weeks with none are left out, and how many is said.",
+              "role": "Makes the WIP Panel: the step a run is at and how long it has been there, what it waits for, its questions, its open points and its reviews, the units of a tracking issue at work and up next, and the Tabs of its steps.",
               "vis": "internal",
-              "files": ["boards/org-work-board/weeks.js"],
+              "files": ["boards/plan-board/wip.js", "boards/plan-board/chain.js"],
               "threads": ["the caller's thread"]
             }
           },
           {
-            "id": "orgrecord",
+            "id": "plansteps",
             "side": "client",
             "vis": "int",
             "x": 506,
-            "y": 304,
-            "w": 454,
-            "h": 62,
-            "t": "recordTab",
-            "s": ["the Tab Run record: the runs of every repository on one clock,", "grouped by repository, then the landings by week"],
+            "y": 302,
+            "w": 221,
+            "h": 48,
+            "t": "stepTabs",
+            "s": ["a Tab for the step it is at and", "for each one it has finished"],
             "d": {
-              "role": "Makes the Tab Run record: the runs of every repository on one clock, grouped by repository and opened on the days most runs were at work at once, then the landings by week. It stands where something landed, or where a run of an issue without units has a timed visit.",
+              "role": "Makes the Tabs under the StepBar of a run, where it is now and then its finished steps in their order: what the record of each visit holds, with the stages of a plan, an implementation, a fix or the Document step.",
               "vis": "internal",
-              "files": ["boards/org-work-board/record.js"],
+              "files": ["boards/plan-board/step-panel.js", "boards/plan-board/step-bodies.js", "boards/plan-board/stages.js"],
               "threads": ["the caller's thread"]
             }
+          },
+          {
+            "id": "planparts",
+            "side": "client",
+            "vis": "int",
+            "x": 739,
+            "y": 302,
+            "w": 221,
+            "h": 48,
+            "t": "a run's and a Row's parts",
+            "s": ["questions, points, reviews, an", "option, a statement, a unit"],
+            "d": {
+              "role": "The groups of elements the displays of an issue's board make alike, of a run (its questions, its open points, a review, what it waits for) and of a Row (its state, an option, a statement with the section it cites, a unit, what a merge did to an API dump), with the Legends of what was drawn.",
+              "vis": "internal",
+              "files": ["boards/plan-board/run-parts.js", "boards/plan-board/row-parts.js", "boards/plan-board/legends.js"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "plandesign",
+            "side": "client",
+            "vis": "int",
+            "x": 40,
+            "y": 356,
+            "w": 221,
+            "h": 48,
+            "t": "designTab",
+            "s": ["the Tab Design: each Row over", "Gap, Considered, Verdict, As built"],
+            "d": {
+              "role": "Makes the Tab Design: the Rows by their groups, or a tracking issue's units in landing order, each over its four columns, with what depends on what.",
+              "vis": "internal",
+              "files": ["boards/plan-board/design.js"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "plantime",
+            "side": "client",
+            "vis": "int",
+            "x": 273,
+            "y": 356,
+            "w": 221,
+            "h": 48,
+            "t": "timelineTab · kpiTiles",
+            "s": ["the Tab Timeline: the visits of", "the run, then five Tiles"],
+            "d": {
+              "role": "Makes the Tab Timeline: the run's visits with each start and end, and five Tiles, the Rows, the options weighed, the verdicts, what was built and the Quality Reviews, each traced to the time of the steps that made it.",
+              "vis": "internal",
+              "files": ["boards/plan-board/timeline-tab.js", "boards/plan-board/tiles.js"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "planinspector",
+            "side": "client",
+            "vis": "int",
+            "x": 506,
+            "y": 356,
+            "w": 221,
+            "h": 48,
+            "t": "inspectorOf",
+            "s": ["one entry for each Row, option", "and section a reader can select"],
+            "d": {
+              "role": "Makes the inspector's entries: one for each Row, each of its options and each section of a document its statements cite.",
+              "vis": "internal",
+              "files": ["boards/plan-board/inspector.js"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "plantabs",
+            "side": "client",
+            "vis": "int",
+            "kind": "planned",
+            "x": 739,
+            "y": 356,
+            "w": 221,
+            "h": 48,
+            "t": "the remaining Tabs",
+            "s": ["planned: an issue board's other", "Tabs"],
+            "d": {"role": "Planned: the other Tabs of an issue's board, beside Design and Timeline.", "vis": "planned", "files": [], "threads": []}
           },
           {
             "id": "read",
             "side": "server",
             "vis": "int",
             "x": 40,
-            "y": 398,
+            "y": 430,
             "w": 221,
-            "h": 62,
+            "h": 48,
             "t": "readWorkBoard",
             "s": ["the parsed data in; a frozen", "model, or every problem, out"],
             "d": {
@@ -319,9 +468,9 @@
             "side": "server",
             "vis": "int",
             "x": 273,
-            "y": 398,
+            "y": 430,
             "w": 221,
-            "h": 62,
+            "h": 48,
             "t": "forestOf",
             "s": ["the issue tree: each issue once,", "32 levels deep at most"],
             "d": {
@@ -336,13 +485,13 @@
             "side": "server",
             "vis": "int",
             "x": 506,
-            "y": 398,
+            "y": 430,
             "w": 221,
-            "h": 62,
+            "h": 48,
             "t": "the state tables",
-            "s": ["each state's glyph, word and tone;", "which one an issue shows"],
+            "s": ["a Row's states and impacts, each", "with its glyph, word and tone"],
             "d": {
-              "role": "The states of a Row, a Quality Review, a dependency, its locality, a hold, an impact and a Row as built, each with its glyph, its word and its tone, and what the data says of each. A state the board does not know is shown as no board, or by its own name.",
+              "role": "The states of a Row and how far its impact is reconciled, each with its glyph, its word and its tone, the reviews a Row shows, and what it does to an issue it holds up. A state the board does not know is shown as no board, or by its own name.",
               "vis": "internal",
               "files": ["boards/runs/states.js"],
               "threads": ["the caller's thread"]
@@ -353,9 +502,9 @@
             "side": "server",
             "vis": "int",
             "x": 739,
-            "y": 398,
+            "y": 430,
             "w": 221,
-            "h": 62,
+            "h": 48,
             "t": "visitsOf · activeSeconds",
             "s": ["a run's timed visits, its active", "time and its bars"],
             "d": {
@@ -370,9 +519,9 @@
             "side": "client",
             "vis": "int",
             "x": 40,
-            "y": 468,
+            "y": 484,
             "w": 221,
-            "h": 62,
+            "h": 48,
             "t": "runsOf",
             "s": ["the runs of one repository, as a", "tree, with its Legends"],
             "d": {
@@ -387,9 +536,9 @@
             "side": "client",
             "vis": "int",
             "x": 273,
-            "y": 468,
+            "y": 484,
             "w": 221,
-            "h": 62,
+            "h": 48,
             "t": "issueRow",
             "s": ["one issue's Row: six Cells, each", "left out where it is empty"],
             "d": {
@@ -404,9 +553,9 @@
             "side": "client",
             "vis": "int",
             "x": 506,
-            "y": 468,
+            "y": 484,
             "w": 221,
-            "h": 62,
+            "h": 48,
             "t": "flowOf",
             "s": ["issues filed and landed, day by", "day, drawn on a canvas"],
             "d": {
@@ -421,9 +570,9 @@
             "side": "client",
             "vis": "int",
             "x": 739,
-            "y": 468,
+            "y": 484,
             "w": 221,
-            "h": 62,
+            "h": 48,
             "t": "clockOf",
             "s": ["the runs on one clock, in three", "windows"],
             "d": {
@@ -440,7 +589,7 @@
             "x": 40,
             "y": 538,
             "w": 221,
-            "h": 62,
+            "h": 48,
             "t": "blockingTab",
             "s": ["the Tab Blocking: what waits on", "each open issue"],
             "d": {
@@ -457,7 +606,7 @@
             "x": 273,
             "y": 538,
             "w": 221,
-            "h": 62,
+            "h": 48,
             "t": "inspectorOf",
             "s": ["one entry for each issue and", "each day a reader can select"],
             "d": {
@@ -474,7 +623,7 @@
             "x": 506,
             "y": 538,
             "w": 221,
-            "h": 62,
+            "h": 48,
             "t": "tilesOf",
             "s": ["the six Tiles: Runs, Active now,", "Waiting on you and the rest"],
             "d": {
@@ -491,13 +640,13 @@
             "x": 739,
             "y": 538,
             "w": 221,
-            "h": 62,
+            "h": 48,
             "t": "the Context's lines",
-            "s": ["a roadmap, issues on none, boards;", "a system's colour"],
+            "s": ["a roadmap, the issues on none,", "the boards, the documents"],
             "d": {
-              "role": "Makes the lines the Context's Cards hold, a repository's roadmap, its open issues on none, its issue boards and a document, and the Legend of the colours its systems are drawn in. Which Cards hold them is each kind's to say.",
+              "role": "Makes the lines the Context's Cards hold: a repository's roadmap, its open issues on none, its issue boards and a document. Which Cards hold them is each kind's to say.",
               "vis": "internal",
-              "files": ["boards/runs/context.js", "boards/runs/systems.js"],
+              "files": ["boards/runs/context.js"],
               "threads": ["the caller's thread"]
             }
           },
@@ -506,9 +655,9 @@
             "side": "wire",
             "vis": "int",
             "x": 40,
-            "y": 632,
+            "y": 612,
             "w": 221,
-            "h": 62,
+            "h": 48,
             "t": "the checked readers",
             "s": ["a value read in its form, or its", "fault gathered with its place"],
             "d": {
@@ -523,32 +672,15 @@
             "side": "wire",
             "vis": "int",
             "x": 273,
-            "y": 632,
+            "y": 612,
             "w": 221,
-            "h": 62,
-            "t": "the calendar",
-            "s": ["days, moments and ISO weeks by", "whole numbers, in UTC"],
+            "h": 48,
+            "t": "the calendar · the words",
+            "s": ["days, moments and weeks, by whole", "numbers; a count or span in words"],
             "d": {
-              "role": "Reads and writes days, moments and ISO weeks by whole-number arithmetic, from the year 0000 to 9999, with no clock and no time zone of the machine.",
+              "role": "Reads and writes days, moments and ISO weeks by whole-number arithmetic, from the year 0000 to 9999, with no clock and no time zone of the machine. Writes a count with its noun, a span of time and a share in percent, and joins the parts of a line.",
               "vis": "internal",
-              "files": ["boards/calendar.js"],
-              "threads": ["the caller's thread"]
-            }
-          },
-          {
-            "id": "words",
-            "side": "wire",
-            "vis": "int",
-            "x": 506,
-            "y": 632,
-            "w": 221,
-            "h": 62,
-            "t": "counted · spanWords",
-            "s": ["a count, a span of time or a", "share, in words"],
-            "d": {
-              "role": "Writes a count with its noun, a span of time and a share in percent, and joins the parts of a line.",
-              "vis": "internal",
-              "files": ["boards/words.js"],
+              "files": ["boards/calendar.js", "boards/words.js"],
               "threads": ["the caller's thread"]
             }
           },
@@ -556,10 +688,10 @@
             "id": "names",
             "side": "wire",
             "vis": "int",
-            "x": 739,
-            "y": 632,
+            "x": 506,
+            "y": 612,
             "w": 221,
-            "h": 62,
+            "h": 48,
             "t": "the step names",
             "s": ["steps, Quality Reviews, findings", "and kinds of work"],
             "d": {
@@ -573,33 +705,135 @@
             "id": "links",
             "side": "wire",
             "vis": "int",
-            "x": 40,
-            "y": 702,
+            "x": 739,
+            "y": 612,
             "w": 221,
-            "h": 62,
-            "t": "the issue links",
-            "s": ["an issue's key and address; what", "opens a board or a page"],
+            "h": 48,
+            "t": "the links · piecesOf",
+            "s": ["an issue's key and address; what", "opens a board; a sentence in parts"],
             "d": {
-              "role": "What an issue is known by: its identity in a key, its label, its selection key and its addresses; the key of a board's data document; and the action that opens a board, by that key, or its page on GitHub where its folder makes no key.",
+              "role": "What an issue is known by: its identity in a key, its label, its selection key and its addresses; the key of a board's data document; and the action that opens a board, by that key, or its page on GitHub where its folder makes no key. Takes a sentence of the data apart: code between backticks, and references to issues and pull requests, in one pass whatever it holds.",
               "vis": "internal",
-              "files": ["boards/links.js"],
+              "files": ["boards/links.js", "boards/prose.js"],
               "threads": ["the caller's thread"]
             }
           },
           {
-            "id": "prose",
+            "id": "looks",
+            "side": "wire",
+            "vis": "int",
+            "x": 40,
+            "y": 666,
+            "w": 221,
+            "h": 48,
+            "t": "the looks",
+            "s": ["a state's Pill, its mark and its", "entry in a Legend"],
+            "d": {
+              "role": "What every table of states is made of and drawn with: a state's Pill, the marks of what is at work, held or up next, and the entries of a Legend; with the as-built states of a run's Rows.",
+              "vis": "internal",
+              "files": ["boards/looks.js"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "reviews",
             "side": "wire",
             "vis": "int",
             "x": 273,
-            "y": 702,
+            "y": 666,
             "w": 221,
-            "h": 62,
-            "t": "piecesOf",
-            "s": ["a sentence as text, code and", "references"],
+            "h": 48,
+            "t": "the reviews",
+            "s": ["a Quality Review's verdict and", "its findings, in words"],
             "d": {
-              "role": "Takes a sentence of the data apart: code between backticks, and references to issues and pull requests, in one pass whatever it holds.",
+              "role": "The verdicts of a Quality Review and what stands beside one whose findings are fixed in place, with its findings in words.",
               "vis": "internal",
-              "files": ["boards/prose.js"],
+              "files": ["boards/reviews.js"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "dependencies",
+            "side": "wire",
+            "vis": "int",
+            "x": 506,
+            "y": 666,
+            "w": 221,
+            "h": 48,
+            "t": "the dependencies",
+            "s": ["what an issue waits on and what", "it holds up, a line each"],
+            "d": {
+              "role": "What an issue or a unit waits on and what it holds up or lets go ahead, a line each, with how far each is built and how near it is.",
+              "vis": "internal",
+              "files": ["boards/dependencies.js"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "systems",
+            "side": "wire",
+            "vis": "int",
+            "x": 739,
+            "y": 666,
+            "w": 221,
+            "h": 48,
+            "t": "the systems",
+            "s": ["a system's colour, name and", "Legend"],
+            "d": {
+              "role": "The colour a system is drawn in, the names a colour stands for, and the Legend of the colours some systems are drawn in.",
+              "vis": "internal",
+              "files": ["boards/systems.js"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "progress",
+            "side": "wire",
+            "vis": "int",
+            "x": 40,
+            "y": 720,
+            "w": 221,
+            "h": 48,
+            "t": "progressOf",
+            "s": ["a tracking issue's units: landed,", "at work and up next"],
+            "d": {
+              "role": "A tracking issue's progress: how many of its units have landed, those at work, the one up next with what blocks it, and those that stand apart from the count.",
+              "vis": "internal",
+              "files": ["boards/progress.js"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "visits",
+            "side": "wire",
+            "vis": "int",
+            "x": 273,
+            "y": 720,
+            "w": 221,
+            "h": 48,
+            "t": "the visits",
+            "s": ["a run's visits as the parts of", "a Timeline or a Bar"],
+            "d": {
+              "role": "What a visit of a run is called and known by, a run's visits as the parts of a Timeline or a Bar, each as long as its seconds, and the kinds of work in a Legend.",
+              "vis": "internal",
+              "files": ["boards/visits.js"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "tile",
+            "side": "wire",
+            "vis": "int",
+            "x": 506,
+            "y": 720,
+            "w": 221,
+            "h": 48,
+            "t": "tileOf · sharesOf",
+            "s": ["a Tile: its name, its figure, its", "caption, its bar"],
+            "d": {
+              "role": "The frame of a Tile, its name, its figure and its caption, with what else it holds, and a Tile's bar with the bar's Legend. A type that several of these modules share stands beside it.",
+              "vis": "internal",
+              "files": ["boards/tiles.js", "boards/types.js"],
               "threads": ["the caller's thread"]
             }
           },
@@ -607,12 +841,12 @@
             "id": "parts",
             "side": "wire",
             "vis": "int",
-            "x": 506,
-            "y": 702,
-            "w": 454,
-            "h": 62,
+            "x": 739,
+            "y": 720,
+            "w": 221,
+            "h": 48,
             "t": "the shared parts",
-            "s": ["an issue's Chip, a line of a title, a Cell, a caption, a moment,", "a Legend and its entries"],
+            "s": ["an issue's Chip, a line, a Cell, a", "caption, a Legend and its entries"],
             "d": {
               "role": "The groups of elements every definition makes alike, the lines at a board's foot among them, each left out where it would hold nothing.",
               "vis": "internal",
@@ -644,10 +878,19 @@
         "orgread": "repo.boards.orgread",
         "places": "repo.boards.orgboard",
         "orgheader": "repo.boards.orgboard",
-        "orgcontext": "repo.boards.orgboard",
         "repositories": "repo.boards.orgboard",
-        "weeks": "repo.boards.orgboard",
-        "orgrecord": "repo.boards.orgboard",
+        "planread": "repo.boards.planread",
+        "planstanding": "repo.boards.planstanding",
+        "plantimes": "repo.boards.planstanding",
+        "planrefs": "repo.boards.planrefs",
+        "planheader": "repo.boards.planboard",
+        "planwip": "repo.boards.planrun",
+        "plansteps": "repo.boards.planrun",
+        "planparts": "repo.boards.planrun",
+        "plandesign": "repo.boards.planboard",
+        "plantime": "repo.boards.planboard",
+        "planinspector": "repo.boards.planboard",
+        "plantabs": "repo.boards.plantabs",
         "read": "repo.boards.read",
         "forest": "repo.boards.reckoning",
         "states": "repo.boards.reckoning",
@@ -662,10 +905,15 @@
         "lines": "repo.boards.surround",
         "reading": "repo.boards.reading",
         "calendar": "repo.boards.parts",
-        "words": "repo.boards.parts",
         "names": "repo.boards.parts",
         "links": "repo.boards.parts",
-        "prose": "repo.boards.parts",
+        "looks": "repo.boards.looks",
+        "reviews": "repo.boards.looks",
+        "dependencies": "repo.boards.looks",
+        "systems": "repo.boards.looks",
+        "progress": "repo.boards.looks",
+        "visits": "repo.boards.looks",
+        "tile": "repo.boards.looks",
         "parts": "repo.boards.parts"
       }
     },
@@ -687,7 +935,7 @@
           "created": "never by the system: makeTree runs where the caller calls it",
           "runs": "the reading, the reckoning and the making of the tree, whole. Every call is synchronous and does no I/O.",
           "sends": ["an outcome, to its caller"],
-          "note": "A large board holds the thread for as long as it takes: 1,000 issues 32 levels deep took 0.9 s to make and validate on Windows at Node 24.19.0, and an org work board of 40 repositories with 25 Rows each took 1.1 s on Linux at Node 22.24.0.",
+          "note": "A large board holds the thread for as long as it takes: 1,000 issues 32 levels deep took 0.9 s to make and validate on Windows at Node 24.19.0. On Linux at Node 22.24.0, an org work board of 40 repositories with 25 Rows each took 1.1 s, an issue board of 200 Rows 0.7 s, and one whose run has 1,000 visits 0.5 s.",
           "start": {"kind": "eager", "word": "the caller's"},
           "short": "`makeTree`, whole: read, reckon, make"
         }
@@ -706,7 +954,10 @@
               "columns": [{"id": "work", "text": "Work"}, {"id": "caller-s-thread", "text": "The caller's thread"}],
               "rows": [
                 {"id": "reading", "cells": ["The data held to the form each field is read in, and every fault gathered", "{dot}"]},
-                {"id": "reckoning", "cells": ["The trees of issues, the waits, the runs, the days and the weeks", "{dot}"]},
+                {
+                  "id": "reckoning",
+                  "cells": ["The trees of issues, the waits, the runs, the days and the weeks; where an issue, its Rows and its units stand", "{dot}"]
+                },
                 {"id": "making", "cells": ["The elements made with Elements' constructors, each frozen", "{dot}"]}
               ]
             }
@@ -731,7 +982,7 @@
           "label": "the data",
           "kicker": "DATA TO READ",
           "runsOn": "the caller's thread",
-          "foot": "makeTree of either kind, in the order it asks · runs on the caller's thread",
+          "foot": "makeTree of any kind, in the order it asks · runs on the caller's thread",
           "controls": [
             {
               "id": "data",
@@ -745,7 +996,7 @@
                 ["fault", "two fields at fault"],
                 ["repo", "one repository at fault"],
                 ["unknown", "a field it does not read"],
-                ["deep", "issues 33 levels deep"]
+                ["deep", "nested 33 levels deep"]
               ]
             }
           ],
@@ -757,7 +1008,7 @@
             "fault": "two fields at fault",
             "repo": "an org work board with one repository's data at fault",
             "unknown": "a field the definition does not read",
-            "deep": "issues nested 33 levels deep"
+            "deep": "issues, or the parts of a stage, nested 33 levels deep"
           },
           "nodes": {
             "IN": {"c": 0, "r": 0, "k": "p", "t": ["a list of", "documents"]},
@@ -800,14 +1051,14 @@
               "id": "object",
               "when": {"data": "object"},
               "path": ["IN", "ANY", "DOC"],
-              "outcome": "One problem at the whole: must be an object that names its schema, work-board/1, or for an org work board org-work-board/1 or org-work-board/2.",
+              "outcome": "One problem at the whole: must be an object that names its schema, work-board/1; for an issue board plan-board/1, and for an org work board org-work-board/1 or org-work-board/2.",
               "irrelevant": []
             },
             {
               "id": "schema",
               "when": {"data": "schema"},
               "path": ["IN", "ANY", "SCH", "DOC"],
-              "outcome": "One problem at /schema: must be \"work-board/1\", or for an org work board \"org-work-board/1\" or \"org-work-board/2\". Nothing else of the document is read.",
+              "outcome": "One problem at /schema: must be \"work-board/1\"; for an issue board \"plan-board/1\", and for an org work board \"org-work-board/1\" or \"org-work-board/2\". Nothing else of the document is read.",
               "irrelevant": []
             },
             {
@@ -835,7 +1086,7 @@
               "id": "deep",
               "when": {"data": "deep"},
               "path": ["IN", "ANY", "SCH", "FORM", "DEEP", "TD"],
-              "outcome": "One problem at /rows, or for an org work board at the repository's own rows, such as /repositories/0/board/rows: must nest no deeper than 32 levels.",
+              "outcome": "One problem: must nest no deeper than 32 levels. It stands at /rows; on an org work board at the repository's own rows, such as /repositories/0/board/rows; on an issue board at the list of steps that is too deep, below its stage, such as /wip/stages/0.",
               "irrelevant": []
             }
           ]
@@ -845,9 +1096,14 @@
           "label": "the board's Tabs",
           "kicker": "A TAB OF THE BOARD",
           "runsOn": "the caller's thread",
-          "foot": "the Tabs of either board, for data that was read · runs on the caller's thread",
+          "foot": "the Tabs of a board, for data that was read · runs on the caller's thread",
           "controls": [
-            {"id": "tab", "label": "Tab", "def": "runs", "options": [["runs", "Runs or Repositories"], ["record", "Run record"], ["blocking", "Blocking"]]},
+            {
+              "id": "tab",
+              "label": "Tab",
+              "def": "runs",
+              "options": [["runs", "Runs or Repositories"], ["issue", "Design or Timeline"], ["record", "Run record"], ["blocking", "Blocking"]]
+            },
             {"id": "has", "label": "The data", "def": "yes", "options": [["yes", "has what the Tab shows"], ["no", "has none of it"]]}
           ],
           "names": {
@@ -855,7 +1111,8 @@
             "record": "the Tab Run record",
             "blocking": "the Tab Blocking",
             "yes": "data that has it",
-            "no": "data that has none"
+            "no": "data that has none",
+            "issue": "a Tab of an issue board, Design or Timeline"
           },
           "nodes": {
             "IN": {"c": 0, "r": 0, "k": "p", "t": ["a model,", "read"]},
@@ -868,7 +1125,7 @@
           },
           "edges": [
             ["IN", "W"],
-            ["W", "RUNS", "the first"],
+            ["W", "RUNS", "always there"],
             ["W", "REC", "Run record"],
             ["W", "BLK", "Blocking"],
             ["REC", "TAB", "yes"],
@@ -881,14 +1138,21 @@
               "id": "runs",
               "when": {"tab": "runs"},
               "path": ["IN", "W", "RUNS"],
-              "outcome": "The first Tab stands on every board: Runs on a repository work board, Repositories on an org work board. Where no run is recorded yet, it says so.",
+              "outcome": "The first Tab of a board of runs always stands: Runs on a repository work board, Repositories on an org work board. Where no run is recorded yet, it says so.",
+              "irrelevant": ["has"]
+            },
+            {
+              "id": "issue",
+              "when": {"tab": "issue"},
+              "path": ["IN", "W", "RUNS"],
+              "outcome": "Both Tabs stand on every issue board, Design first. An issue with nothing on record yet says so in them.",
               "irrelevant": ["has"]
             },
             {
               "id": "record-yes",
               "when": {"tab": "record", "has": "yes"},
               "path": ["IN", "W", "REC", "TAB"],
-              "outcome": "The Tab stands where a landed issue has the record of its run, or on an org work board where anything landed; and where a run of an issue without units has a timed visit.",
+              "outcome": "On a board of runs, the Tab stands where a landed issue has the record of its run, or on an org work board where anything landed; and where a run of an issue without units has a timed visit.",
               "irrelevant": []
             },
             {
@@ -902,7 +1166,7 @@
               "id": "blocking-yes",
               "when": {"tab": "blocking", "has": "yes"},
               "path": ["IN", "W", "BLK", "TAB"],
-              "outcome": "The Tab stands where one issue waits on another, in any repository of the board, a roadmap's own waits not counted; where every issue waited on is done, it says so.",
+              "outcome": "On a board of runs, the Tab stands where one issue waits on another, in any repository of the board, a roadmap's own waits not counted; where every issue waited on is done, it says so.",
               "irrelevant": []
             },
             {
@@ -920,7 +1184,7 @@
       "id": "reliable",
       "label": "Sequence",
       "title": "A board's data made into its tree",
-      "lede": "As built, with a repository's data; the org work board's takes the same steps. Step through it, or click any message.",
+      "lede": "As built, with a repository's data; the other kinds take the same steps. Step through it, or click any message.",
       "alt": "Sequence diagram",
       "sequence": {
         "kicker": "A BOARD'S DATA MADE INTO ITS TREE",
@@ -946,7 +1210,7 @@
             "to": "caller",
             "label": "the kind",
             "ret": true,
-            "n": "workBoard, one of the two kinds the shipped registry holds. Data of either org-work-board schema finds orgWorkBoard."
+            "n": "workBoard, one of the three kinds the shipped registry holds. Data of either org-work-board schema finds orgWorkBoard, and data of plan-board/1 finds planBoard."
           },
           {
             "id": "make",
@@ -960,7 +1224,7 @@
             "from": "maketree",
             "to": "reading",
             "label": "readWorkBoard(data)",
-            "n": "Every field held to its form. orgWorkBoard calls readOrgBoard, which reads each repository's data with the same reader."
+            "n": "Every field held to its form. orgWorkBoard calls readOrgBoard, which reads each repository's data with the same reader; planBoard calls readPlanBoard."
           },
           {
             "id": "model",
@@ -976,13 +1240,13 @@
             "to": "maketree",
             "label": "the tree of issues",
             "self": true,
-            "n": "Each issue once, in landing order; measured before anything is drawn from it. An org work board has one tree for each repository."
+            "n": "Each issue once, in landing order; measured before anything is drawn from it. An org work board has one tree for each repository. An issue board has none: it works out where the issue, its Rows and its units stand."
           },
           {
             "id": "draw",
             "from": "maketree",
             "to": "displays",
-            "label": "header, Tabs, inspector, Context",
+            "label": "header, Tabs, inspector, footer",
             "n": "Each display takes the model and what is reckoned from it."
           },
           {
@@ -1033,11 +1297,17 @@
               "id": "steps",
               "kind": "steps",
               "items": [
-                {"id": "schema", "text": "the first document, an object of a schema the kind reads: `work-board/1`, or `org-work-board/1` or `/2`"},
+                {
+                  "id": "schema",
+                  "text": "the first document, an object of a schema the kind reads: `work-board/1`, `org-work-board/1` or `/2`, or `plan-board/1`"
+                },
                 {"id": "fields", "text": "every field read in its form, or every fault as a problem"},
-                {"id": "forest", "text": "the tree of issues of each repository, 32 levels at most"},
+                {
+                  "id": "forest",
+                  "text": "the tree of issues of each repository, 32 levels at most; on an issue board, where the issue, its Rows and its units stand"
+                },
                 {"id": "displays", "text": "the header, the Tabs that have something to show, the inspector, the Legends and the footer"},
-                {"id": "tree", "text": "one `board-elements/1` tree of the kind `work-board` or `org-work-board`, frozen"}
+                {"id": "tree", "text": "one `board-elements/1` tree of the kind `work-board`, `org-work-board` or `plan-board`, frozen"}
               ]
             },
             {
@@ -1067,7 +1337,7 @@
                   "id": "entry-once",
                   "cells": ["`entry-once`", "an entry of a list that names what an earlier one names, or a repository that stands twice on an org work board"]
                 },
-                {"id": "tree-depth", "cells": ["`tree-depth`", "issues nested deeper than 32 levels"]}
+                {"id": "tree-depth", "cells": ["`tree-depth`", "issues, or the parts of a stage, nested deeper than 32 levels"]}
               ]
             }
           ]
@@ -1075,7 +1345,7 @@
         {
           "id": "trees-held",
           "title": "The trees it is held to",
-          "sub": "five fixture boards of the contract",
+          "sub": "twenty-one fixture boards of the contract",
           "phase": "run",
           "body": [
             {
@@ -1088,7 +1358,25 @@
                 {"id": "example-app", "cells": ["`example-app`", "874 elements: a live board"]},
                 {"id": "example-boards", "cells": ["`.example-boards`", "1,994 elements: the cases the two before it never show"]},
                 {"id": "example-owner-org", "cells": ["`example-owner/example-org`", "575 elements: an org work board as it is committed"]},
-                {"id": "other-owner-org", "cells": ["`other-owner/example-org`", "1,673 elements: a live org work board, with the cases the first never shows"]}
+                {"id": "other-owner-org", "cells": ["`other-owner/example-org`", "1,673 elements: a live org work board, with the cases the first never shows"]},
+                {
+                  "id": "issue-boards-1",
+                  "cells": [
+                    "`55-client`, `38-empty-greeting` (two), `70-live-checks`",
+                    "4,358, 5,293, 5,224 and 1,862 elements: a tracking issue, a landed issue on its own and as a sub-issue, and an issue in its research"
+                  ]
+                },
+                {
+                  "id": "issue-boards-2",
+                  "cells": ["the nine issue boards of `.example-boards`", "270 to 1,716 elements each: the cases the first four never show"]
+                },
+                {
+                  "id": "issue-boards-3",
+                  "cells": [
+                    "the three boards of `example-plans`",
+                    "1,685, 1,392 and 3,405 elements: a roadmap, an issue in its implementation, and a tracking issue with a unit at every step"
+                  ]
+                }
               ]
             },
             {
@@ -1135,11 +1423,15 @@
             },
             {
               "id": "never-thrown",
-              "text": "`makeTree` throws for no JSON value: a gating test damages a board's data at each distinct place, and every time a valid tree or problems come back."
+              "text": "`makeTree` throws for no JSON value: a gating test of each kind damages a board's data at each distinct place, and every time a valid tree or problems come back."
             },
             {
               "id": "whole",
-              "text": "One field at fault refuses the whole board: no tree is made from part of the data. {gap|On an org work board one repository's fault keeps every repository from being shown.}"
+              "text": "One field at fault refuses the whole board: no tree is made from part of the data. {gap|On an org work board one repository's fault keeps every repository from being shown, and on a tracking board one fault in the copy of a unit's run keeps the board from being shown.}"
+            },
+            {
+              "id": "gap-outside",
+              "text": "{gap|Work outside a tracking board that a unit waits for is not read: named in a unit's `after`, it refuses the whole board, and an outside issue that is closed is still shown as holding the unit up.}"
             },
             {
               "id": "gap-loop",
@@ -1169,9 +1461,12 @@
             {"id": "none", "text": "None of its own: a kind of board is added through Board kinds, with `addBoardKind` {tier|closed}"},
             {
               "id": "shared",
-              "text": "What every kind of the package shares stands in `src/boards/`: the checked readers, the calendar, the words, the names, the links and the shared parts. What the two boards of runs share stands in `src/boards/runs/`."
+              "text": "What every kind of the package shares stands in `src/boards/`: the checked readers, the calendar, the words, the names, the links, the looks of the states, the reviews, the dependencies, the systems and the shared parts. What the two boards of runs share stands in `src/boards/runs/`, and what is the issue board's alone in `src/boards/plan-board/`."
             },
-            {"id": "experimental", "text": "The keys, the words and the rule ids of `workBoard` and `orgWorkBoard` are Experimental until the first release."}
+            {
+              "id": "experimental",
+              "text": "The keys, the words and the rule ids of `workBoard`, `orgWorkBoard` and `planBoard` are Experimental until the first release."
+            }
           ]
         }
       ]
@@ -1179,24 +1474,24 @@
     {
       "id": "test-sets",
       "title": "Test sets",
-      "sub": "48 files · 374 cases",
+      "sub": "87 files · 712 cases",
       "body": [
         {
           "id": "bars",
           "kind": "bars",
           "label": "Test files per test set",
           "rows": [
-            {"id": "gating", "name": "gating", "count": 2, "text": "2"},
-            {"id": "component", "name": "component", "count": 33, "text": "33"},
-            {"id": "deterministic", "name": "deterministic", "count": 9, "text": "9"},
-            {"id": "e2e", "name": "e2e", "count": 2, "text": "2"},
-            {"id": "nonfunctional", "name": "nonfunctional", "count": 2, "text": "2"}
+            {"id": "gating", "name": "gating", "count": 3, "text": "3"},
+            {"id": "component", "name": "component", "count": 61, "text": "61"},
+            {"id": "deterministic", "name": "deterministic", "count": 17, "text": "17"},
+            {"id": "e2e", "name": "e2e", "count": 3, "text": "3"},
+            {"id": "nonfunctional", "name": "nonfunctional", "count": 3, "text": "3"}
           ]
         },
         {
           "id": "under-boards",
           "kind": "text",
-          "text": "Under `test/<set>/boards/`. The deterministic set holds each of the five fixture boards' trees to its expected document of the contract; a gating test holds a repository's tree on an org work board equal to the one its own board has. {gap|An expected document is the code's own output, read through by a person: a wrong word in it is held as right. No document of the contract shows what faulty data gives.}"
+          "text": "Under `test/<set>/boards/`. The deterministic set holds each of the twenty-one fixture boards' trees to its expected document of the contract; a gating test holds a repository's tree on an org work board equal to the one its own board has. {gap|An expected document is the code's own output, read through by a person: a wrong word in it is held as right. No document of the contract shows what faulty data gives.}"
         }
       ]
     },
@@ -1211,11 +1506,11 @@
             {"id": "snapshot", "text": "`0.1.0-SNAPSHOT`, with the package; private, nothing released."},
             {
               "id": "reads",
-              "text": "`workBoard` reads `work-board/1`, `orgWorkBoard` reads `org-work-board/1` and `/2` alike; data of another major finds no kind. Both write `board-elements/1`."
+              "text": "`workBoard` reads `work-board/1`, `orgWorkBoard` reads `org-work-board/1` and `/2` alike, `planBoard` reads `plan-board/1`; data of another major finds no kind. Each writes `board-elements/1`."
             },
             {
               "id": "gap-form",
-              "text": "{gap|No schema states the form of either board's `board.json`: a definition holds the fields it reads to the forms their writer gives them, and a change there is found when a board is refused. No organization's own data was read through `orgWorkBoard` yet.}"
+              "text": "{gap|No schema states the form of a board's data, `board.json` or `plan.json`: a definition holds the fields it reads to the forms their writer gives them, and a change there is found when a board is refused. No organization's own data was read through `orgWorkBoard` yet.}"
             },
             {"id": "gap-words", "text": "{gap|The words, glyphs and rules are the ones the HTML boards had when they were copied; nothing ties the two.}"},
             {
@@ -1235,7 +1530,7 @@
           "kind": "list",
           "items": [
             {"id": "pure", "text": "`makeTree` is pure: the data is not changed, and nothing is kept between calls."},
-            {"id": "frozen", "text": "Both kinds, their tables and every element of a tree are frozen."}
+            {"id": "frozen", "text": "The three kinds, their tables and every element of a tree are frozen."}
           ]
         }
       ]
@@ -1264,7 +1559,7 @@
     {
       "id": "roadmap",
       "title": "Roadmap",
-      "sub": "1 item · 2026-12-26",
+      "sub": "1 item · 2026-12-27",
       "body": [
         {
           "id": "roadmap",
@@ -1276,7 +1571,7 @@
               "repo": "SpartanLaboratories/.dashboards",
               "title": "[The contract and dashboards-js: the repository, the contract and module 1 up to its first release](board:1) {small|tracking issue · its units in landing order}",
               "chain": {
-                "landed": 5,
+                "landed": 6,
                 "total": 10,
                 "units": [
                   {"name": "The repository and the JavaScript package", "state": "done"},
@@ -1284,8 +1579,8 @@
                   {"name": "Elements and the board-kind registry, in JavaScript", "state": "done"},
                   {"name": "The plain HTML preview", "state": "done"},
                   {"name": "The repository work board's JavaScript definition", "state": "done"},
-                  {"name": "The org work board's JavaScript definition", "state": "current"},
-                  {"name": "The issue and tracking boards in JavaScript: the board itself", "state": "todo"},
+                  {"name": "The org work board's JavaScript definition", "state": "done"},
+                  {"name": "The issue and tracking boards in JavaScript: the board itself", "state": "current"},
                   {"name": "The issue and tracking boards in JavaScript: the remaining Tabs", "state": "todo"},
                   {"name": "The tooling and the built file", "state": "todo"},
                   {"name": "Module 1's first release", "state": "todo"}
@@ -1298,21 +1593,12 @@
                   "kind": "issues",
                   "rows": [
                     {
-                      "id": "dashboards-9",
-                      "issue": 9,
-                      "repo": "SpartanLaboratories/.dashboards",
-                      "title": "The org work board's JavaScript definition",
-                      "board": true,
-                      "note": "its branch is what this board shows",
-                      "badges": [{"id": "open", "text": "open"}]
-                    },
-                    {
                       "id": "dashboards-10",
                       "issue": 10,
                       "repo": "SpartanLaboratories/.dashboards",
                       "title": "The issue and tracking boards in JavaScript: the board itself",
                       "board": true,
-                      "note": "adds plan-board",
+                      "note": "adds the third kind, plan-board, with its Tabs Design and Timeline; its branch is what this board shows",
                       "badges": [{"id": "open", "text": "open"}]
                     },
                     {
@@ -1321,7 +1607,7 @@
                       "repo": "SpartanLaboratories/.dashboards",
                       "title": "The issue and tracking boards in JavaScript: the remaining Tabs",
                       "board": true,
-                      "note": "completes plan-board",
+                      "note": "adds plan-board's remaining Tabs",
                       "badges": [{"id": "open", "text": "open"}]
                     },
                     {
@@ -1347,7 +1633,7 @@
                 {
                   "id": "other-units",
                   "kind": "text",
-                  "text": "Five of its units are landed: the package this code stands in ([#4](issue:4)), the contract its trees are held to ([#5](issue:5)), the elements it is made of and the registry it is found in ([#6](issue:6)), the preview its trees are read through in ([#7](issue:7)), and the first definition, the repository work board's ([#8](issue:8)).",
+                  "text": "Six of its units are landed: the package this code stands in ([#4](issue:4)), the contract its trees are held to ([#5](issue:5)), the elements it is made of and the registry it is found in ([#6](issue:6)), the preview its trees are read through in ([#7](issue:7)), and the first two definitions, the repository work board's ([#8](issue:8)) and the org work board's ([#9](issue:9)).",
                   "role": "more"
                 }
               ]
@@ -1359,7 +1645,7 @@
     {
       "id": "unscheduled-issues",
       "title": "Unscheduled issues",
-      "sub": "3 open touch this system · 2026-12-26",
+      "sub": "7 open touch this system · 2026-12-27",
       "body": [
         {
           "id": "issues",
@@ -1391,6 +1677,42 @@
               "board": true,
               "note": "the caption under the flow, on both boards",
               "badges": [{"id": "open", "text": "open"}]
+            },
+            {
+              "id": "dashboards-52",
+              "issue": 52,
+              "repo": "SpartanLaboratories/.dashboards",
+              "title": "The work boards do not say which issues landed together",
+              "board": true,
+              "note": "the two boards of runs read past it; the issue board says it",
+              "badges": [{"id": "open", "text": "open"}]
+            },
+            {
+              "id": "dashboards-53",
+              "issue": 53,
+              "repo": "SpartanLaboratories/.dashboards",
+              "title": "A Row of a live work board opens no board when that board is read from the default branch",
+              "board": true,
+              "note": "the key made from such an address is one no index holds",
+              "badges": [{"id": "open", "text": "open"}]
+            },
+            {
+              "id": "dashboards-54",
+              "issue": 54,
+              "repo": "SpartanLaboratories/.dashboards",
+              "title": "The work boards miscount a review with no verdict and take the last review by data order",
+              "board": true,
+              "note": "the reviews of a Row on the two boards of runs",
+              "badges": [{"id": "open", "text": "open"}]
+            },
+            {
+              "id": "dashboards-55",
+              "issue": 55,
+              "repo": "SpartanLaboratories/.dashboards",
+              "title": "The issue boards' kind does not read the work outside a tracking board that a unit waits for",
+              "board": true,
+              "note": "the data that names it refuses the board, or shows a closed issue as holding a unit up",
+              "badges": [{"id": "open", "text": "open"}]
             }
           ]
         }
@@ -1416,10 +1738,14 @@
               "id": "n9-plan-as-built-consequences",
               "text": "[#9 plan](file:docs/plans/1-contract-and-dashboards-js/9-js-org-work-board/plan.md) · [as built](file:docs/plans/1-contract-and-dashboards-js/9-js-org-work-board/final-implementation.md) · [consequences](file:docs/plans/1-contract-and-dashboards-js/9-js-org-work-board/consequences.md) — the second kind and what the two share, the measurements, the known gaps and the follow-ups"
             },
+            {
+              "id": "n10-plan-as-built-consequences",
+              "text": "[#10 plan](file:docs/plans/1-contract-and-dashboards-js/10-js-plan-board-core/plan.md) · [as built](file:docs/plans/1-contract-and-dashboards-js/10-js-plan-board-core/final-implementation.md) · [consequences](file:docs/plans/1-contract-and-dashboards-js/10-js-plan-board-core/consequences.md) — the third kind, what every kind shares, the sixteen fixture boards, the measurements, the known gaps and the follow-ups"
+            },
             {"id": "readme", "text": "[README](file:README.md) — a board's data made into its tree, as an example that runs"},
             {"id": "contract-readme", "text": "[The contract's README](file:contract/README.md) — the fixture boards and their expected documents"},
             {"id": "workspace-dsl", "text": "`workspace.dsl` — the C4 model beside this board; the C4 tab is rendered from it"},
-            {"id": "issue-board", "text": "Issue boards that shaped the system: [#8](issue:8), [#9](issue:9)"},
+            {"id": "issue-board", "text": "Issue boards that shaped the system: [#8](issue:8), [#9](issue:9), [#10](issue:10)"},
             {"id": "repository-work-board", "text": "[Repository work board](work-board:) — every planning and development run in the repository"}
           ]
         }
@@ -1438,7 +1764,8 @@
       "6": "at:docs/plans/1-contract-and-dashboards-js/6-js-elements",
       "7": "at:docs/plans/1-contract-and-dashboards-js/7-js-preview",
       "8": "at:docs/plans/1-contract-and-dashboards-js/8-js-work-board",
-      "9": "at:docs/plans/1-contract-and-dashboards-js/9-js-org-work-board"
+      "9": "at:docs/plans/1-contract-and-dashboards-js/9-js-org-work-board",
+      "10": "at:docs/plans/1-contract-and-dashboards-js/10-js-plan-board-core"
     }
   },
   "record": ["divergences from the template: none"]

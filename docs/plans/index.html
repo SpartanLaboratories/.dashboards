@@ -631,11 +631,11 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
 {
   "schema": "work-board/1",
   "repo": "SpartanLaboratories/.dashboards",
-  "generated": "2026-12-26T06:49:44Z",
-  "asOf": "2026-12-26",
+  "generated": "2026-12-27T17:34:48Z",
+  "asOf": "2026-12-27",
   "tree": {
     "ref": "main",
-    "sha": "cd65fc8"
+    "sha": "5e129a0"
   },
   "links": {
     "repoBoard": "../dashboards/index.html"
@@ -704,9 +704,9 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "branch": null,
       "system": null,
       "step": "implementation",
-      "detail": "5 of 10 units landed; #9 in progress; #10 up next.",
+      "detail": "6 of 10 units landed; #10 complete, awaiting its landing; #11 up next.",
       "since": "2026-12-20T01:34:57Z",
-      "updated": "2026-12-26T04:30:55Z",
+      "updated": "2026-12-27T14:46:28Z",
       "qa": [],
       "qaMax": 3,
       "status": "building",
@@ -714,13 +714,13 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "landed": null,
       "reconciliation": {
         "state": "partial",
-        "landed": 5,
+        "landed": 6,
         "total": 10
       },
       "active": false,
       "chain": {
         "total": 10,
-        "landed": 5,
+        "landed": 6,
         "dropped": 0,
         "deferred": 0,
         "left": 0,
@@ -728,15 +728,19 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         "done": false,
         "current": [
           {
-            "issue": 9,
-            "slug": "js-org-work-board",
+            "issue": 10,
+            "slug": "js-plan-board-core",
             "step": "document"
           }
         ],
         "next": {
-          "issue": 10,
-          "slug": "js-plan-board-core",
-          "blockedBy": []
+          "issue": 11,
+          "slug": "js-plan-board-tabs",
+          "blockedBy": [
+            {
+              "issue": 10
+            }
+          ]
         },
         "units": [
           {
@@ -773,13 +777,13 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
             "n": 6,
             "issue": 9,
             "name": "The org work board's JavaScript definition",
-            "state": "current"
+            "state": "done"
           },
           {
             "n": 7,
             "issue": 10,
             "name": "The issue and tracking boards in JavaScript: the board itself",
-            "state": "todo"
+            "state": "current"
           },
           {
             "n": 8,
@@ -2152,7 +2156,9 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         },
         {
           "issue": 9,
-          "state": "OPEN",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-26T06:59:25Z",
           "hold": "enables"
         }
       ],
@@ -2426,7 +2432,8 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
     {
       "issue": 9,
       "title": "The org work board's JavaScript definition",
-      "state": "OPEN",
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
       "created": "2026-12-20",
       "parent": 1,
       "waitsOn": [
@@ -2443,22 +2450,22 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         {
           "issue": 19,
           "state": "OPEN",
-          "hold": "blocks"
+          "hold": "enables"
         },
         {
           "issue": 13,
           "state": "OPEN",
-          "hold": "blocks"
+          "hold": "enables"
         }
       ],
       "board": "1-contract-and-dashboards-js/9-js-org-work-board/dashboard.html",
       "folder": "1-contract-and-dashboards-js/9-js-org-work-board/",
-      "branch": "feat/issue-9-js-org-work-board",
+      "branch": null,
       "system": "dashboards-js-board-definitions",
-      "step": "document",
-      "detail": "Document: 5 of 6 stages done; Document commit current.",
-      "since": "2026-12-26T05:31:01Z",
-      "updated": "2026-12-26T06:49:31Z",
+      "step": "landed",
+      "detail": "Landed in PR #51.",
+      "since": "2026-12-26T07:03:35Z",
+      "updated": "2026-12-26T07:03:35Z",
       "qa": [
         {
           "pass": 1,
@@ -2479,15 +2486,20 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         }
       ],
       "qaMax": 3,
-      "status": "building",
+      "status": "landed",
       "fixOf": null,
-      "landed": null,
+      "landed": {
+        "pr": 51,
+        "merge": "2447ddaefd56549340c98c48c64e24af2b192956",
+        "version": null,
+        "date": "2026-12-26"
+      },
       "reconciliation": {
-        "state": "planned",
+        "state": "as-built",
         "landed": null,
         "total": null
       },
-      "active": true,
+      "active": false,
       "systemName": "Board definitions",
       "run": {
         "visits": [
@@ -2562,15 +2574,41 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
             "from": "2026-12-26T05:24:59Z",
             "to": "2026-12-26T05:31:01Z",
             "ms": 362000
+          },
+          {
+            "step": "document",
+            "label": "Document",
+            "family": "landing",
+            "shade": 0,
+            "from": "2026-12-26T05:31:01Z",
+            "to": "2026-12-26T06:56:31Z",
+            "ms": 5130000
+          },
+          {
+            "step": "landing",
+            "label": "Landing",
+            "family": "landing",
+            "shade": 50,
+            "from": "2026-12-26T06:56:31Z",
+            "to": "2026-12-26T06:57:18Z",
+            "ms": 47000
+          },
+          {
+            "step": "merge",
+            "label": "Merge",
+            "family": "landing",
+            "shade": 100,
+            "from": "2026-12-26T06:57:18Z",
+            "to": "2026-12-26T06:59:24Z",
+            "ms": 126000
           }
         ],
-        "activeMs": 14636000,
+        "activeMs": 19939000,
         "untimed": 1,
         "rows": 9,
         "asBuilt": {
-          "as-planned": 6,
-          "amended": 1,
-          "pending": 2
+          "as-planned": 8,
+          "amended": 1
         },
         "qa": [
           {
@@ -2585,7 +2623,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
           }
         ],
         "sized": "2026-12-26T01:24:52Z",
-        "merged": null
+        "merged": "2026-12-26T06:59:24Z"
       },
       "group": "1",
       "order": 6
@@ -2623,22 +2661,272 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
           "hold": "blocks"
         }
       ],
-      "board": null,
-      "folder": null,
-      "branch": null,
-      "system": "dashboards-js",
-      "step": null,
-      "detail": "Filed as #10; its run has not started.",
-      "qa": [],
-      "qaMax": null,
-      "status": "next",
+      "board": "1-contract-and-dashboards-js/10-js-plan-board-core/dashboard.html",
+      "folder": "1-contract-and-dashboards-js/10-js-plan-board-core/",
+      "branch": "feat/issue-10-js-plan-board-core",
+      "system": "dashboards-js-board-definitions",
+      "step": "document",
+      "detail": "Document: 4 of 6 stages done; State boards current.",
+      "since": "2026-12-27T14:46:28Z",
+      "updated": "2026-12-27T17:21:11Z",
+      "qa": [
+        {
+          "pass": 1,
+          "verdict": "changes-requested",
+          "date": "2026-12-27",
+          "at": "2026-12-27T07:27:43Z",
+          "findings": {
+            "test": 12,
+            "code": 5
+          },
+          "severity": {
+            "minor": 0,
+            "other": 17
+          },
+          "route": "remediation",
+          "note": "Of 1,200 tests 1,199 pass, and one is skipped, which only Windows runs. The right tests stand in the right sets. Changes requested, with five findings in the code and twelve in the tests. The header and the WIP Panel, three in the code: a landed board whose last step was a halt still says it waits, on a tracking board too; a fix that waits after an escalation reads as fixed; and two step bodies take the last review listed, not the one with the highest number. Four in its tests: the last permitted review while it runs, a review with no route, step bodies with values left out, and the look of an accepted result. The timeline, two in the code: a visit is left out where a new wait begins as an earlier one ends, and a review with no verdict gets two numbers. Six in its tests, each a rule of the times: a break that stops a bound, the first commits as a start, the merge as an end, a start after a wait, a review's end, and the review number of a running fix. The design, one in its tests: a tracking Row with no unit. A tracking board's units, one in their tests: a roadmap's own wording."
+        },
+        {
+          "pass": 2,
+          "verdict": "changes-requested",
+          "date": "2026-12-27",
+          "at": "2026-12-27T08:02:46Z",
+          "findings": {
+            "test": 14,
+            "code": 0
+          },
+          "severity": {
+            "minor": 0,
+            "other": 14
+          },
+          "route": "remediation",
+          "note": "All seventeen findings of Quality Review 1 are closed, and the code has none left. Fourteen rules hold with no test that asserts them; no output is wrong. The timeline, five: an approximate end across a break, the names of recorded fixes, a visit with one of its two days, a step outside the run's line, and two ties. The data read, four: figures missing their other half, the lowest references, two faulty references, and an empty list at the deepest level. The header and the WIP Panel, three: a landed board's branch, a line's target branch, and two blockers not on the board. The design, one: a built Row's summary beside its statements. A tracking board's units, one: a chain of no units."
+        },
+        {
+          "pass": 3,
+          "verdict": "changes-requested",
+          "date": "2026-12-27",
+          "at": "2026-12-27T09:06:14Z",
+          "findings": {
+            "test": 8,
+            "code": 1
+          },
+          "severity": {
+            "minor": 0,
+            "other": 9
+          },
+          "note": "All fourteen findings of Quality Review 2 are closed, no output is wrong, and the source has no finding. Changes requested, with eight findings in the tests and one in the as-built record, counted here as code. Eight rules hold with no case that asserts them. The header and the WIP Panel, six: a merge that is no commit hash; an earlier fix with an unknown route or no record; a visit to Branch with no branch; three limits of the step bodies; a landed unit's Card, a unit's stage and a fix's round; and a step named like a built-in. The timeline, one: a recorded fix named by the review its visit holds. The design, one: a partial option beside an accepted one. The record, one: it gives 34 as the cases beyond the plan's list. Those are the cases the two rounds of fixes added; the kind's component files hold 69 more than the plan's tables list.",
+          "route": "remediation"
+        },
+        {
+          "pass": 4,
+          "verdict": "approved",
+          "date": "2026-12-27",
+          "at": "2026-12-27T14:46:28Z",
+          "findings": {
+            "test": 1,
+            "code": 0
+          },
+          "severity": {
+            "minor": 1,
+            "other": 0
+          },
+          "note": "A short review of the changes made for Quality Review 3 alone. Approved: every rule that review asked for is asserted, each assertion fails when its rule is broken, and the count in the as-built record is right. One minor finding, in the tests of the design, fixed in place at 8dff0e3: the last changes had moved the check that a Row left as it is keeps the link to its options onto a Row with no verdict, and the Row left as it is has that check again. The full suite then ran on that commit: of 1,234 tests 1,233 pass, and one is skipped."
+        }
+      ],
+      "qaMax": 3,
+      "status": "complete",
+      "fixOf": null,
       "landed": null,
-      "reconciliation": null,
-      "active": false,
-      "next": true,
-      "blockedBy": [],
-      "systemName": "dashboards-js",
-      "run": null,
+      "reconciliation": {
+        "state": "planned",
+        "landed": null,
+        "total": null
+      },
+      "active": true,
+      "systemName": "Board definitions",
+      "run": {
+        "visits": [
+          {
+            "step": "interview",
+            "label": "Interview · visit 1",
+            "family": "planning",
+            "shade": 33,
+            "from": "2026-12-26T07:11:02Z",
+            "to": "2026-12-26T07:50:16Z",
+            "ms": 2354000
+          },
+          {
+            "step": "interview",
+            "label": "Interview · visit 2",
+            "family": "planning",
+            "shade": 33,
+            "from": "2026-12-26T18:57:09Z",
+            "to": "2026-12-26T18:57:33Z",
+            "ms": 24000
+          },
+          {
+            "step": "research",
+            "label": "Research",
+            "family": "planning",
+            "shade": 67,
+            "from": "2026-12-26T18:57:33Z",
+            "to": "2026-12-26T18:57:33Z",
+            "ms": 0
+          },
+          {
+            "step": "plan",
+            "label": "Plan",
+            "family": "planning",
+            "shade": 100,
+            "from": "2026-12-26T18:57:33Z",
+            "to": "2026-12-27T05:24:14Z",
+            "ms": 37601000
+          },
+          {
+            "step": "branch",
+            "label": "Branch",
+            "family": "build",
+            "shade": 0,
+            "from": "2026-12-27T05:24:14Z",
+            "to": "2026-12-27T05:26:06Z",
+            "ms": 112000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-12-27T05:26:06Z",
+            "to": "2026-12-27T07:07:11Z",
+            "ms": 6065000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 1",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-27T07:07:11Z",
+            "to": "2026-12-27T07:27:43Z",
+            "ms": 1232000
+          },
+          {
+            "step": "remediation",
+            "label": "Correction",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-27T07:27:43Z",
+            "to": "2026-12-27T07:36:20Z",
+            "ms": 517000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 2",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-27T07:36:20Z",
+            "to": "2026-12-27T08:02:46Z",
+            "ms": 1586000
+          },
+          {
+            "step": "remediation",
+            "label": "Correction of Quality Review 2",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-27T08:02:46Z",
+            "to": "2026-12-27T08:48:00Z",
+            "ms": 2714000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 3",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-27T08:48:00Z",
+            "to": "2026-12-27T09:06:14Z",
+            "ms": 1094000
+          },
+          {
+            "step": "remediation",
+            "label": "Correction of Quality Review 3 · visit 1",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-27T09:06:14Z",
+            "to": "2026-12-27T09:06:50Z",
+            "ms": 36000
+          },
+          {
+            "step": "remediation",
+            "label": "Correction of Quality Review 3 · visit 2",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-27T14:39:33Z",
+            "to": "2026-12-27T14:43:30Z",
+            "ms": 237000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 4",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-27T14:43:30Z",
+            "to": "2026-12-27T14:46:28Z",
+            "ms": 178000
+          }
+        ],
+        "activeMs": 53750000,
+        "untimed": 1,
+        "rows": 13,
+        "asBuilt": {
+          "amended": 8,
+          "as-planned": 2,
+          "pending": 3
+        },
+        "qa": [
+          {
+            "pass": 1,
+            "verdict": "changes-requested",
+            "at": "2026-12-27T07:27:43Z",
+            "findings": {
+              "test": 12,
+              "code": 5
+            },
+            "route": "remediation"
+          },
+          {
+            "pass": 2,
+            "verdict": "changes-requested",
+            "at": "2026-12-27T08:02:46Z",
+            "findings": {
+              "test": 14,
+              "code": 0
+            },
+            "route": "remediation"
+          },
+          {
+            "pass": 3,
+            "verdict": "changes-requested",
+            "at": "2026-12-27T09:06:14Z",
+            "findings": {
+              "test": 8,
+              "code": 1
+            },
+            "route": "remediation"
+          },
+          {
+            "pass": 4,
+            "verdict": "approved",
+            "at": "2026-12-27T14:46:28Z",
+            "findings": {
+              "test": 1,
+              "code": 0
+            },
+            "route": null
+          }
+        ],
+        "sized": "2026-12-26T07:11:02Z",
+        "merged": null
+      },
       "group": "1",
       "order": 7
     },
@@ -2676,10 +2964,16 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "detail": "Filed as #11; its run has not started.",
       "qa": [],
       "qaMax": null,
-      "status": "not-started",
+      "status": "next",
       "landed": null,
       "reconciliation": null,
       "active": false,
+      "next": true,
+      "blockedBy": [
+        {
+          "issue": 10
+        }
+      ],
       "systemName": "dashboards-js",
       "run": null,
       "group": "1",
@@ -2752,8 +3046,10 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         },
         {
           "issue": 9,
-          "state": "OPEN",
-          "build": "blocking",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-26T06:59:25Z",
+          "build": "clear",
           "locality": "local-repository"
         },
         {
@@ -2840,7 +3136,8 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         {
           "issue": 9,
           "title": "The org work board's JavaScript definition",
-          "state": "OPEN"
+          "state": "CLOSED",
+          "stateReason": "COMPLETED"
         },
         {
           "issue": 10,
@@ -2992,6 +3289,34 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
     }
   ],
   "unscheduled": [
+    {
+      "issue": 55,
+      "title": "The issue boards' kind does not read the work outside a tracking board that a unit waits for",
+      "labels": [],
+      "created": "2026-12-27",
+      "system": "dashboards-js-board-definitions"
+    },
+    {
+      "issue": 54,
+      "title": "The work boards miscount a review with no verdict and take the last review by data order",
+      "labels": [],
+      "created": "2026-12-27",
+      "system": "dashboards-js-board-definitions"
+    },
+    {
+      "issue": 53,
+      "title": "A Row of a live work board opens no board when that board is read from the default branch",
+      "labels": [],
+      "created": "2026-12-27",
+      "system": "dashboards-js-board-definitions"
+    },
+    {
+      "issue": 52,
+      "title": "The work boards do not say which issues landed together",
+      "labels": [],
+      "created": "2026-12-27",
+      "system": "dashboards-js-board-definitions"
+    },
     {
       "issue": 50,
       "title": "The figure of issues filed and landed can give a later day as the board's date",
@@ -3340,7 +3665,7 @@ function render(){
   cards.push(`<div class="card"><h3>Roadmap <small>${(B.roadmap||[]).length} item${(B.roadmap||[]).length===1?"":"s"} · ${day(B.asOf||"")}</small></h3>${(B.roadmap||[]).length?`<ul class="issues">${B.roadmap.map(m=>`<li><span class="nm">${pair(m.issue,m.title)}</span><ul class="issues">${(m.items||[]).map(i=>`<li><span class="nm">${i.title?pair(i.issue,i.title,i.repo):ilink(i.issue,i.repo)} <small>${esc(closedWord(i)||(i.state||"").toLowerCase())}</small></span></li>`).join("")}</ul></li>`).join("")}</ul>`:`<p class="lede">No tracking issue is open.</p>`}</div>`);
   const un=B.unscheduled||[];
   cards.push(`<div class="card"><h3>Unscheduled issues <small>${un.length} open · ${day(B.asOf||"")}</small></h3>${un.length?`<ul class="issues">${un.map(i=>`<li><span class="nm"><span class="sw" data-sys="${esc(i.system||"")}"></span>${pair(i.issue,i.title)}${i.labels&&i.labels.length?` <small>${esc(i.labels.join(" · "))}</small>`:""}</span></li>`).join("")}</ul>`:`<p class="lede">Every open issue sits on a roadmap item.</p>`}</div>`);
-  cards.push(`<div class="card"><h3>Plans and documents</h3><ul class="docs">${!B.live&&LIVE_WB?`<li><a href="${esc(LIVE_WB)}">The live repository work board</a> — every run as it is now, on this machine</li>`:""}<li>${linkOr(sharedLink("repoBoard"),"Repository state board")} — the repository as built</li><li>${linkOr(docHref(sharedLink("readme")),"docs/plans/README.md")} — how to read an issue board</li>${ROWS.filter(r=>r.board).map(r=>`<li>${pair(r.issue,r.title)} — issue board</li>`).join("")}</ul></div>`);
+  cards.push(`<div class="card"><h3>Plans and documents</h3><ul class="docs">${!B.live&&LIVE_WB?`<li><a href="${esc(LIVE_WB)}">The live repository work board</a> — every run as it is now, on this machine</li>`:""}<li>${linkOr(sharedLink("repoBoard"),"Repository state board")} — the repository as built</li>${sharedLink("readme")?`<li>${linkOr(docHref(sharedLink("readme")),"docs/plans/README.md")} — how to read an issue board</li>`:""}${ROWS.filter(r=>r.board).map(r=>`<li>${pair(r.issue,r.title)} — issue board</li>`).join("")}</ul></div>`);
   $("#context").innerHTML=cards.join(""); paint($("#context"));
   /* the Context's legend (GUIDANCE.md §2): the system swatches its cards drew, and the muted one of an issue with no system */
   const sws=[...$("#context").querySelectorAll(".sw[data-sys]")].map(e=>e.dataset.sys), ctops=new Map();
