@@ -3,11 +3,11 @@ window.dashboardLive&&window.dashboardLive("board",
 {
   "schema": "work-board/1",
   "repo": "SpartanLaboratories/.dashboards",
-  "generated": "2026-12-29T02:35:47Z",
+  "generated": "2026-12-29T03:47:09Z",
   "asOf": "2026-12-29",
   "tree": {
     "ref": "main",
-    "sha": "b2b1fc4"
+    "sha": "b65e83a"
   },
   "links": {
     "repoBoard": "../dashboards/index.html"
@@ -2028,7 +2028,9 @@ window.dashboardLive&&window.dashboardLive("board",
         },
         {
           "issue": 11,
-          "state": "OPEN",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-29T02:45:29Z",
           "hold": "enables"
         }
       ],
@@ -2335,7 +2337,8 @@ window.dashboardLive&&window.dashboardLive("board",
     {
       "issue": 11,
       "title": "The issue and tracking boards in JavaScript: the remaining Tabs",
-      "state": "OPEN",
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
       "created": "2026-12-20",
       "parent": 1,
       "waitsOn": [
@@ -2352,12 +2355,12 @@ window.dashboardLive&&window.dashboardLive("board",
         {
           "issue": 21,
           "state": "OPEN",
-          "hold": "blocks"
+          "hold": "enables"
         },
         {
           "issue": 13,
           "state": "OPEN",
-          "hold": "blocks"
+          "hold": "enables"
         }
       ],
       "board": "1-contract-and-dashboards-js/11-js-plan-board-tabs/dashboard.html",
@@ -2605,8 +2608,10 @@ window.dashboardLive&&window.dashboardLive("board",
         },
         {
           "issue": 11,
-          "state": "OPEN",
-          "build": "blocking",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-29T02:45:29Z",
+          "build": "clear",
           "locality": "local-repository"
         },
         {
@@ -2721,7 +2726,8 @@ window.dashboardLive&&window.dashboardLive("board",
         {
           "issue": 11,
           "title": "The issue and tracking boards in JavaScript: the remaining Tabs",
-          "state": "OPEN"
+          "state": "CLOSED",
+          "stateReason": "COMPLETED"
         },
         {
           "issue": 12,
