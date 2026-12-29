@@ -6,11 +6,11 @@ The as-built record of
 It states what was built, how it meets the plan's [acceptance](plan.md#requirements), what was measured and read, and
 where the build departs from the plan and why. What the unit leaves behind is in [`consequences.md`](consequences.md).
 
-- **Branch:** `feat/issue-13-js-first-release`, with `main` at `dd72ca7`, [issue 69][i69]'s change in it, merged in.
+- **Branch:** `feat/issue-13-js-first-release`, with `main` at `3b66042`, [issue 69][i69]'s change in it, merged in.
 - **Versions moved:** `dashboards-js` from `0.1.0-SNAPSHOT` to `0.1.0`. Nothing is released by the landing
   ([The release](#the-release)).
-- **The built file:** 1,286,632 bytes, SHA-256
-  `fa3cfd75dae640770b7d37cdd808b3c1bdc42fe670a69ed4644a3410f91dc982`.
+- **The built file:** 1,286,652 bytes, SHA-256
+  `9af1b3b8945a5d592c4f91aa471a25cbd424b164dc94b9f866c131d579ebb46f`.
 - **Host of the measurements:** Linux, with Node 22.24.0, and with Node 22.12.0, the package's floor, where that is
   said.
 
@@ -29,7 +29,8 @@ where the build departs from the plan and why. What the unit leaves behind is in
 The seven items of [Requirements](plan.md#requirements), "Acceptance":
 
 1. **The file from a clean copy, twice with the same bytes; the tests and the type check; both runs of continuous
-   integration.** Met on Linux ([Measurements](#measurements)). Both runs are left to the change's pull request.
+   integration.** Met on Linux ([Measurements](#measurements)). Both runs are left to the change's pull request
+   ([follow-ups](consequences.md#6-follow-ups)).
 2. **The 23 fixture boards made into their expected documents, all valid, and the invalid documents refused.** Met, by
    the tests the plan names, which pass.
 3. **`0.1.0` in three places, both gating cases passing and each seen to fail.** Met. All three places at
@@ -45,7 +46,7 @@ The seven items of [Requirements](plan.md#requirements), "Acceptance":
 
 ## Measurements
 
-From a clean copy of commit `7bd28de`:
+From a clean copy of commit `0f965f1`:
 
 | What | Outcome |
 |---|---|
@@ -165,19 +166,27 @@ Not made yet. It is made by hand after the landing, when the maintainer says so
 
 ## Deviations
 
-None in the code or the tests. In the checks and the documents:
+None in what the code or the tests do. In the comments, the checks and the documents:
 
-- **The real boards are 110, not the plan's 109,** and 108 are taken, not 107: they were run as they stood on the day.
+- **Two comments differ from the plan's [text](plan.md#file-by-file-changes).** The entry point's names the registry
+  where the plan wrote "It is Experimental", which could be read as more than the registry; its tier is the one [section
+  9 of the design](../architecture.md#9-extension-and-stability) gives. The lock file's gating test also says what the
+  empty key is, which its code does not show.
+- **The real boards are 110, not the [plan's 109](plan.md#current-state),** and 108 are taken, not 107: they were run as
+  they stood on the day.
 - **The CHANGELOG** also holds issue 69's entry, under `### Fixed` of the `0.1.0` section, moved there by hand as the
   plan's [risks](plan.md#risks--edge-cases) foresee.
-- **The nineteen documents were not each read whole by eye,** as the plan asks. Every picture of their pages was looked
-  at, but what stands right of 1,280 px was compared as text, some 14 kB of one document's inspector entries were seen
-  in pictures alone, and the HTML boards' inspector was not opened: the pictures were taken at the window's width, and
-  the script compared the Tabs' texts.
-- **The real boards' pages were looked at in part,** as above: together they are 23.5 million pixels long.
-- **Page zoom, the text size setting and the print preview's window** were not seen in Firefox and WebKit, which a
-  script drove; WebKit's reload cleared the checkbox's tick.
-- **`consequences.md`, section 5,** names the issues filed since the plan was written.
+- **The nineteen documents were not each read whole by eye,** as [the plan asks](plan.md#the-checks-and-their-record).
+  Every picture of their pages was looked at, but what stands right of 1,280 px was compared as text, some 14 kB of one
+  document's inspector entries were seen in pictures alone, and the HTML boards' inspector was not opened: the pictures
+  were taken at the window's width, and the script compared the Tabs' texts.
+- **The real boards' pages were looked at in part,** as above, where [the plan](plan.md#notes-in-the-earlier-records)
+  says "looked at": together they are 23.5 million pixels long.
+- **Page zoom, the text size setting and the print preview's window,** parts of [the eight
+  steps](plan.md#the-checks-and-their-record), were not seen in Firefox and WebKit, which a script drove; WebKit's
+  reload cleared the checkbox's tick.
+- **`consequences.md`, section 5,** names the issues filed since the plan was written, beside [those the plan
+  lists](plan.md#current-state).
 
 [i62]: https://github.com/SpartanLaboratories/.dashboards/issues/62
 [i63]: https://github.com/SpartanLaboratories/.dashboards/issues/63

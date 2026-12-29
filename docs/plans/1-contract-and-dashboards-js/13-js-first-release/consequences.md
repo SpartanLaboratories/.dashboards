@@ -110,6 +110,7 @@ versions alone from this change on. Of the later units:
 
 | Follow-up | Where it lands | What it brings |
 |---|---|---|
+| Both runs of continuous integration on the change's pull request, on Linux and on Windows, the size and SHA-256 of the built file that each prints, and the Windows run's type check | The change's pull request, before it merges | [Acceptance](final-implementation.md#acceptance) 1 and 5 shown whole: every test on Windows too and on Node 22.12.0, the package's floor, and the file's bytes alike on both systems |
 | The release of `0.1.0` and its record | By hand after the landing, when the maintainer says so and with issue 69's change in it ([`plan.md`, The release](plan.md#the-release)); a documents change then records it and closes the issue | The file at a version, with a hash, for a consumer to take |
 | The state boards' version and what they say of a release | With the landing, and again after the release | State boards that say what is so |
 | A file that a web page can load, asked for by `SpartanLaboratories/OrganizationPage#131` | A version of its own after `0.1.0` | A board's document made in the browser. The one built file is for Node |
