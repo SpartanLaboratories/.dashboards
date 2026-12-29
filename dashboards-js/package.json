@@ -8,6 +8,9 @@
   "exports": {
     ".": "./src/index.js"
   },
+  "bin": {
+    "dashboards": "bin/dashboards.js"
+  },
   "engines": {
     "node": ">=22.12.0"
   },
@@ -19,7 +22,8 @@
     "test:deterministic": "node --test \"test/deterministic/**/*.test.js\"",
     "test:e2e": "node --test \"test/e2e/**/*.test.js\"",
     "test:nonfunctional": "node --test \"test/nonfunctional/**/*.test.js\"",
-    "typecheck": "tsc -p ."
+    "typecheck": "tsc -p .",
+    "build": "node scripts/build.js"
   },
   "devDependencies": {
     "@types/node": "22.20.8",

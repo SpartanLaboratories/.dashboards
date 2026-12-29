@@ -1,20 +1,24 @@
 // Holds src/cli/files.js on the machine's own files, in a new temporary folder: a JSON file read strictly, and a file
 // written only where there is none or over one of the command's own, and never into a stream of another.
 import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
 import {
   chmodSync,
   closeSync,
+  lstatSync,
   mkdirSync,
   mkdtempSync,
   openSync,
   readFileSync,
   rmSync,
   statSync,
+  symlinkSync,
   writeFileSync,
 } from "node:fs";
 import { devNull, tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, describe, it } from "node:test";
+import { codeOf } from "../../../src/cli/errors.js";
 import { readJsonFile, replaceFile } from "../../../src/cli/files.js";
 
 const folder = mkdtempSync(join(tmpdir(), "dashboards-files-"));
@@ -125,6 +129,33 @@ describe("src/cli/files.js", () => {
 
   it("refuses a device", () => {
     assert.equal(replaceFile(devNull, `${START}x`, START), left(devNull));
+  });
+
+  const unpiped = process.platform === "win32" ? "Windows has no pipe among the files of a folder" : false;
+  it("refuses a pipe, which is still there", { skip: unpiped }, () => {
+    const path = join(folder, "pipe");
+    assert.equal(spawnSync("mkfifo", [path]).status, 0);
+    assert.equal(replaceFile(path, `${START}x`, START), left(path));
+    assert.ok(statSync(path).isFIFO());
+  });
+
+  it("follows a symbolic link to the file it names, and holds that file to the same rule", (context) => {
+    const own = fileOf("linked.html", `${START}old, and longer`);
+    const other = fileOf("linked.txt", "another file, longer than the start is");
+    const [toOwn, toOther] = [join(folder, "to-own.html"), join(folder, "to-other.txt")];
+    try {
+      symlinkSync(own, toOwn);
+      symlinkSync(other, toOther);
+    } catch (error) {
+      assert.equal(codeOf(error), "EPERM");
+      context.skip("this system lets the program make no link: on Windows that takes a right of its own");
+      return;
+    }
+    assert.equal(replaceFile(toOwn, `${START}new`, START), undefined);
+    assert.ok(lstatSync(toOwn).isSymbolicLink());
+    assert.equal(readFileSync(own, "utf8"), `${START}new`);
+    assert.equal(replaceFile(toOther, `${START}x`, START), left(toOther));
+    assert.equal(readFileSync(other, "utf8"), "another file, longer than the start is");
   });
 
   it("refuses a folder, which is still there, and a file in a folder that is not", () => {

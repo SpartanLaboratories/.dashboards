@@ -116,6 +116,8 @@ pinned to the architecture's slice. What passes at each seam is in
   one to run. A failure carries every problem of the data at once, each with its rule and its place, for the command to
   print. `write-expected.js` is the tests' own and no command; once `elements` writes the same form, it can take that
   file's place.
+  **Noted 2026-12-29 ([issue 12][i12]):** `elements` writes one line and the expected documents keep their indented
+  form, so `write-expected.js` keeps its place.
 - **[#13][i13] `js-first-release`:** the kind is the first the release ships. The registry and the contract are
   Experimental at that release ([§9](../architecture.md#9-extension-and-stability)), and with them this kind's keys, its
   words and its problems' rule ids; the README's section on it is part of module 1's account.

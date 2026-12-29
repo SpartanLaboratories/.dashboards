@@ -26,7 +26,7 @@
     "merge": "2b0dec33d85f1859795f2a7d4bb26f95376d1a84",
     "pr": 56,
     "date": "2026-12-27",
-    "at": "2026-12-27T17:43:53Z",
+    "at": "2026-12-27T17:43:54Z",
     "commits": [
       {
         "sha": "366ed8e",
@@ -978,8 +978,8 @@
   ],
   "wip": {
     "step": "landed",
-    "since": "2026-12-27T17:43:53Z",
-    "updated": "2026-12-27T17:43:53Z",
+    "since": "2026-12-27T17:49:28Z",
+    "updated": "2026-12-27T17:49:28Z",
     "detail": "Landed in PR #56.",
     "steps": [
       "sizing",
@@ -1435,7 +1435,7 @@
     "open": [],
     "event": {
       "name": "landed",
-      "at": "2026-12-27T17:43:53Z"
+      "at": "2026-12-27T17:49:28Z"
     },
     "history": {
       "sizing": [
@@ -2344,9 +2344,9 @@
       "document": [
         {
           "since": "2026-12-27T14:46:28Z",
-          "ended": "2026-12-27T17:43:53Z",
-          "endedBy": "landed",
-          "to": "merge",
+          "ended": "2026-12-27T17:40:15Z",
+          "endedBy": "landing",
+          "to": "landing",
           "event": {
             "name": "document",
             "at": "2026-12-27T17:38:20Z",
@@ -2405,15 +2405,29 @@
           }
         }
       ],
+      "landing": [
+        {
+          "since": "2026-12-27T17:40:15Z",
+          "ended": "2026-12-27T17:41:01Z",
+          "endedBy": "merge",
+          "to": "merge",
+          "event": {
+            "name": "landing",
+            "at": "2026-12-27T17:40:15Z",
+            "note": "land accepted"
+          },
+          "detail": "Landing: the land accepted; the branch carries the code, the version bump, the reconciled documents and the state boards."
+        }
+      ],
       "merge": [
         {
-          "since": "2026-12-27T17:43:53Z",
-          "ended": "2026-12-27T17:43:53Z",
+          "since": "2026-12-27T17:41:01Z",
+          "ended": "2026-12-27T17:49:28Z",
           "endedBy": "landed",
           "to": "landed",
           "event": {
             "name": "landed",
-            "at": "2026-12-27T17:43:53Z"
+            "at": "2026-12-27T17:45:22Z"
           },
           "detail": "Landed in PR #56."
         }
@@ -2837,6 +2851,16 @@
     {
       "date": "2026-12-27",
       "column": "built",
+      "label": "Landing: the land accepted"
+    },
+    {
+      "date": "2026-12-27",
+      "column": "built",
+      "label": "Merge: merging it"
+    },
+    {
+      "date": "2026-12-27",
+      "column": "built",
       "label": "Landed in PR #56, merge 2b0dec3",
       "ref": "PR #56"
     }
@@ -2890,100 +2914,6 @@
           "wins": "If a tracking board with one faulty copy should still show its other units."
         }
       ],
-      "asBuilt": {
-        "state": "amended",
-        "statements": [
-          {
-            "state": "amended",
-            "text": "`plan-board` read all three with one reader, and a run by one table of fields, for the board's own and for the copy a unit holds. The modules offer each other a few helpers more than planned.",
-            "ref": "final-implementation.md#d1-names-the-modules-give-one-another",
-            "excerpt": {
-              "ref": "final-implementation.md#d1-names-the-modules-give-one-another",
-              "heading": "D1. Names the modules give one another",
-              "paragraph": "Plan: File-by-file changes, the exports and the imports of each module, by which a module \"may export a further name to its neighbours where the build needs it\" and the order the imports give \"holds no circle\". · Built: every name the plan gives, and twenty more in eight modules, none of which the package's entry point exports:",
-              "hash": "a10095ce240d"
-            }
-          },
-          {
-            "state": "as-planned",
-            "text": "A Row, an option, a system, a question and a review must each hold what names it; most other fields may be left out."
-          },
-          {
-            "state": "amended",
-            "text": "Each fault gave its rule and its place, a JSON Pointer. The build settled three cases the plan left open: a slug that makes no folder, one count of a pair without the other, and substages one level too deep.",
-            "ref": "final-implementation.md#d4-what-some-data-makes",
-            "excerpt": {
-              "ref": "final-implementation.md#d4-what-some-data-makes",
-              "heading": "D4. What some data makes",
-              "paragraph": "Plan: The data read, Where the board stands, The header, The WIP Panel, Finished steps, and a step read back from the history, The KPI Tiles and The inspector, which do not say what the data of this table makes. · Built, and why:",
-              "hash": "8485bdc2fc5e"
-            }
-          },
-          {
-            "state": "as-planned",
-            "text": "A fault in the copy of a unit's run failed the whole board, at its place in that unit's Row."
-          },
-          {
-            "state": "as-planned",
-            "text": "What the kind does not draw was read past: a value of any type there gave no fault."
-          },
-          {
-            "state": "as-planned",
-            "text": "The older forms were read, and one of the made-up fixture boards is written in them."
-          }
-        ],
-        "changes": [
-          {
-            "what": "`read-run.js` exports `readTrail` and `readMilestones`; `states.js` exports `researchState`, `isAnswered` and `isReturned`; `references.js` exports `isCommit`.",
-            "why": "Each is one rule of the plan that several modules apply.",
-            "when": "Implementation",
-            "ref": "1f52eb8",
-            "link": "final-implementation.md#d1-names-the-modules-give-one-another"
-          },
-          {
-            "what": "A slug that makes no folder is a `field-form` fault at `/slug` where the data gives no folder.",
-            "why": "The plan names the fault for `folder` alone, and a slug such as `../x` would make a footer that names no file of the repository.",
-            "when": "Implementation",
-            "ref": "1f52eb8",
-            "link": "final-implementation.md#d4-what-some-data-makes"
-          },
-          {
-            "what": "A pair of counts stands whole or not at all.",
-            "why": "The model gives both counts as required, and the plan does not say what one alone means.",
-            "when": "Implementation",
-            "ref": "1f52eb8",
-            "link": "final-implementation.md#d4-what-some-data-makes"
-          },
-          {
-            "what": "A list of substages one level too deep is a `tree-depth` fault only where it holds an entry.",
-            "why": "An empty list there nests nothing.",
-            "when": "Implementation",
-            "ref": "1f52eb8",
-            "link": "final-implementation.md#d4-what-some-data-makes"
-          },
-          {
-            "what": "A review's date is a `Moment`, not a string.",
-            "why": "Every other date of a run is one.",
-            "when": "Implementation",
-            "ref": "1f52eb8",
-            "link": "final-implementation.md#d3-types-that-differ-from-the-plans"
-          },
-          {
-            "what": "Two of the kind's functions compare a repository's name with the board's own themselves: the reader of a reference to an issue, and `referenceOf`.",
-            "why": "Such a reference is one text that holds the repository and the number, and each of the two takes it apart. The plan has the kind compare none itself.",
-            "when": "Implementation",
-            "ref": "1f52eb8",
-            "link": "final-implementation.md#d17-where-a-repositorys-name-is-compared"
-          },
-          {
-            "what": "A day with no time, among the moments that tell when a step read back ended, counts from the start of its day.",
-            "why": "A time of that day is then the later one. The plan does not say.",
-            "when": "Implementation",
-            "ref": "1f52eb8",
-            "link": "final-implementation.md#d4-what-some-data-makes"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -3101,6 +3031,100 @@
         ],
         "source": "plan.md, The data read and Errors and logging",
         "link": "plan.md#the-data-read"
+      },
+      "asBuilt": {
+        "state": "amended",
+        "statements": [
+          {
+            "state": "amended",
+            "text": "`plan-board` read all three with one reader, and a run by one table of fields, for the board's own and for the copy a unit holds. The modules offer each other a few helpers more than planned.",
+            "ref": "final-implementation.md#d1-names-the-modules-give-one-another",
+            "excerpt": {
+              "ref": "final-implementation.md#d1-names-the-modules-give-one-another",
+              "heading": "D1. Names the modules give one another",
+              "paragraph": "Plan: File-by-file changes, the exports and the imports of each module, by which a module \"may export a further name to its neighbours where the build needs it\" and the order the imports give \"holds no circle\". · Built: every name the plan gives, and twenty more in eight modules, none of which the package's entry point exports:",
+              "hash": "a10095ce240d"
+            }
+          },
+          {
+            "state": "as-planned",
+            "text": "A Row, an option, a system, a question and a review must each hold what names it; most other fields may be left out."
+          },
+          {
+            "state": "amended",
+            "text": "Each fault gave its rule and its place, a JSON Pointer. The build settled three cases the plan left open: a slug that makes no folder, one count of a pair without the other, and substages one level too deep.",
+            "ref": "final-implementation.md#d4-what-some-data-makes",
+            "excerpt": {
+              "ref": "final-implementation.md#d4-what-some-data-makes",
+              "heading": "D4. What some data makes",
+              "paragraph": "Plan: The data read, Where the board stands, The header, The WIP Panel, Finished steps, and a step read back from the history, The KPI Tiles and The inspector, which do not say what the data of this table makes. · Built, and why:",
+              "hash": "8485bdc2fc5e"
+            }
+          },
+          {
+            "state": "as-planned",
+            "text": "A fault in the copy of a unit's run failed the whole board, at its place in that unit's Row."
+          },
+          {
+            "state": "as-planned",
+            "text": "What the kind does not draw was read past: a value of any type there gave no fault."
+          },
+          {
+            "state": "as-planned",
+            "text": "The older forms were read, and one of the made-up fixture boards is written in them."
+          }
+        ],
+        "changes": [
+          {
+            "what": "`read-run.js` exports `readTrail` and `readMilestones`; `states.js` exports `researchState`, `isAnswered` and `isReturned`; `references.js` exports `isCommit`.",
+            "why": "Each is one rule of the plan that several modules apply.",
+            "when": "Implementation",
+            "ref": "1f52eb8",
+            "link": "final-implementation.md#d1-names-the-modules-give-one-another"
+          },
+          {
+            "what": "A slug that makes no folder is a `field-form` fault at `/slug` where the data gives no folder.",
+            "why": "The plan names the fault for `folder` alone, and a slug such as `../x` would make a footer that names no file of the repository.",
+            "when": "Implementation",
+            "ref": "1f52eb8",
+            "link": "final-implementation.md#d4-what-some-data-makes"
+          },
+          {
+            "what": "A pair of counts stands whole or not at all.",
+            "why": "The model gives both counts as required, and the plan does not say what one alone means.",
+            "when": "Implementation",
+            "ref": "1f52eb8",
+            "link": "final-implementation.md#d4-what-some-data-makes"
+          },
+          {
+            "what": "A list of substages one level too deep is a `tree-depth` fault only where it holds an entry.",
+            "why": "An empty list there nests nothing.",
+            "when": "Implementation",
+            "ref": "1f52eb8",
+            "link": "final-implementation.md#d4-what-some-data-makes"
+          },
+          {
+            "what": "A review's date is a `Moment`, not a string.",
+            "why": "Every other date of a run is one.",
+            "when": "Implementation",
+            "ref": "1f52eb8",
+            "link": "final-implementation.md#d3-types-that-differ-from-the-plans"
+          },
+          {
+            "what": "Two of the kind's functions compare a repository's name with the board's own themselves: the reader of a reference to an issue, and `referenceOf`.",
+            "why": "Such a reference is one text that holds the repository and the number, and each of the two takes it apart. The plan has the kind compare none itself.",
+            "when": "Implementation",
+            "ref": "1f52eb8",
+            "link": "final-implementation.md#d17-where-a-repositorys-name-is-compared"
+          },
+          {
+            "what": "A day with no time, among the moments that tell when a step read back ended, counts from the start of its day.",
+            "why": "A time of that day is then the later one. The plan does not say.",
+            "when": "Implementation",
+            "ref": "1f52eb8",
+            "link": "final-implementation.md#d4-what-some-data-makes"
+          }
+        ]
       }
     },
     {
@@ -3186,107 +3210,6 @@
           "link": "plan.md#requirements"
         }
       ],
-      "asBuilt": {
-        "state": "amended",
-        "statements": [
-          {
-            "state": "as-planned",
-            "text": "The header closed with the WIP Panel, after the title, the function, a tracking issue's chain and the facts."
-          },
-          {
-            "state": "amended",
-            "text": "The first Tab was headed `Now:` with the step the run is at, and one Tab per finished step followed in the StepBar's order. A run that has landed or was cancelled waits for nothing, whatever its last step says. The displays of a run share more helpers than planned, and one Legend's words stand as an entry.",
-            "ref": "final-implementation.md#d5-a-run-that-is-over-waits-for-nothing",
-            "excerpt": {
-              "ref": "final-implementation.md#d5-a-run-that-is-over-waits-for-nothing",
-              "heading": "D5. A run that is over waits for nothing",
-              "paragraph": "Plan: Where the board stands, the table of `RunStanding`: `kind` is `halted` or `escalated` by the run's step, and `held` is \"halted or escalated\", with no word of a run that is over. · Built: where `over` is true, `runStandingOf` gives neither `halted` nor `escalated` as the `kind`, and `held` is false. · Why: the board's own `held` asks, in the same section, for a board \"not landed or stopped\". A board that has landed, whose file still has `halted` as its step, would otherwise draw its run as one that waits. · The plan's basis: as D4's (§8.1).",
-              "hash": "e56de2c19ae7"
-            }
-          },
-          {
-            "state": "as-planned",
-            "text": "Several visits were drawn as Disclosures, the latest open; a single one stood open with no head."
-          },
-          {
-            "state": "as-planned",
-            "text": "A step with no visit was read back from the trail, the milestones, the questions, the stages and the reviews, and its Tab says how it was read."
-          },
-          {
-            "state": "as-planned",
-            "text": "The steps of the StepBar carry a key, a text and a status alone, and none can be chosen."
-          },
-          {
-            "state": "as-planned",
-            "text": "The branch changed no file of the contract's schemas."
-          }
-        ],
-        "changes": [
-          {
-            "what": "`Standing` holds whether the issue has units, and its run's stages.",
-            "why": "Two functions take a `Standing` alone, and their rules ask for both.",
-            "when": "Implementation",
-            "ref": "1f52eb8",
-            "link": "final-implementation.md#d3-types-that-differ-from-the-plans"
-          },
-          {
-            "what": "`standing.js`, `run-parts.js` and `stages.js` export helpers the plan does not list, such as `ownScope`, `momentFact`, `workMarks` and `planStageName`.",
-            "why": "Several displays of a run, and the tests, need the same reading.",
-            "when": "Implementation",
-            "ref": "1f52eb8",
-            "link": "final-implementation.md#d1-names-the-modules-give-one-another"
-          },
-          {
-            "what": "In the Legend of the reviews, the words on the findings counted are an entry of words alone.",
-            "why": "The plan calls them a caption, and every child of a Legend is an entry.",
-            "when": "Implementation",
-            "ref": "1f52eb8",
-            "link": "final-implementation.md#d11-the-words-on-a-reviews-counted-findings"
-          },
-          {
-            "what": "A run that is over waits for nothing: `runStandingOf` gives it neither the kind `halted` nor `escalated`, and does not hold it.",
-            "why": "The plan's table gave those two fields without that condition, so a landed board whose last step was a halt still said it waits.",
-            "when": "Quality Review 1 fixes",
-            "ref": "cc8109e",
-            "link": "final-implementation.md#d5-a-run-that-is-over-waits-for-nothing"
-          },
-          {
-            "what": "`standing.js` exports `reviewsInOrder`, a run's reviews in the order of their numbers.",
-            "why": "The bodies of the Document step and of the landing took the last review listed; they now take the one with the highest number.",
-            "when": "Quality Review 1 fixes",
-            "ref": "cc8109e",
-            "link": "final-implementation.md#d1-names-the-modules-give-one-another"
-          },
-          {
-            "what": "A run that waits to go on with a fix still shows its last review as being fixed, whether it was halted or escalated, and adds no review as under way.",
-            "why": "Nothing runs while a run waits, and the findings are still being fixed when it goes on.",
-            "when": "Quality Review 1 fixes",
-            "ref": "cc8109e",
-            "link": "final-implementation.md#d6-where-a-run-that-waits-stands-for-its-reviews"
-          },
-          {
-            "what": "A merge whose text has not the form of a commit's hash, such as a branch's name, is written as it stands and opens nothing.",
-            "why": "A link made of such a text leads to no commit.",
-            "when": "Implementation",
-            "ref": "1f52eb8",
-            "link": "final-implementation.md#d10-a-merge-that-is-no-commits-hash"
-          },
-          {
-            "what": "An `asBuilt` with no branch, no commit, no date and no pull request reads `—` in the header.",
-            "why": "A `baseline` with none of its three reads the same.",
-            "when": "Implementation",
-            "ref": "1f52eb8",
-            "link": "final-implementation.md#d4-what-some-data-makes"
-          },
-          {
-            "what": "A board whose status is `abandoned` draws its run as a cancelled one, whatever its step.",
-            "why": "The plan calls such a board stopped, and gives this rule for the copy of a unit's run alone.",
-            "when": "Implementation",
-            "ref": "1f52eb8",
-            "link": "final-implementation.md#d4-what-some-data-makes"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -3415,6 +3338,107 @@
         ],
         "source": "plan.md, The header, The WIP Panel and The Tabs under the StepBar",
         "link": "plan.md#the-tabs-under-the-stepbar"
+      },
+      "asBuilt": {
+        "state": "amended",
+        "statements": [
+          {
+            "state": "as-planned",
+            "text": "The header closed with the WIP Panel, after the title, the function, a tracking issue's chain and the facts."
+          },
+          {
+            "state": "amended",
+            "text": "The first Tab was headed `Now:` with the step the run is at, and one Tab per finished step followed in the StepBar's order. A run that has landed or was cancelled waits for nothing, whatever its last step says. The displays of a run share more helpers than planned, and one Legend's words stand as an entry.",
+            "ref": "final-implementation.md#d5-a-run-that-is-over-waits-for-nothing",
+            "excerpt": {
+              "ref": "final-implementation.md#d5-a-run-that-is-over-waits-for-nothing",
+              "heading": "D5. A run that is over waits for nothing",
+              "paragraph": "Plan: Where the board stands, the table of `RunStanding`: `kind` is `halted` or `escalated` by the run's step, and `held` is \"halted or escalated\", with no word of a run that is over. · Built: where `over` is true, `runStandingOf` gives neither `halted` nor `escalated` as the `kind`, and `held` is false. · Why: the board's own `held` asks, in the same section, for a board \"not landed or stopped\". A board that has landed, whose file still has `halted` as its step, would otherwise draw its run as one that waits. · The plan's basis: as D4's (§8.1).",
+              "hash": "e56de2c19ae7"
+            }
+          },
+          {
+            "state": "as-planned",
+            "text": "Several visits were drawn as Disclosures, the latest open; a single one stood open with no head."
+          },
+          {
+            "state": "as-planned",
+            "text": "A step with no visit was read back from the trail, the milestones, the questions, the stages and the reviews, and its Tab says how it was read."
+          },
+          {
+            "state": "as-planned",
+            "text": "The steps of the StepBar carry a key, a text and a status alone, and none can be chosen."
+          },
+          {
+            "state": "as-planned",
+            "text": "The branch changed no file of the contract's schemas."
+          }
+        ],
+        "changes": [
+          {
+            "what": "`Standing` holds whether the issue has units, and its run's stages.",
+            "why": "Two functions take a `Standing` alone, and their rules ask for both.",
+            "when": "Implementation",
+            "ref": "1f52eb8",
+            "link": "final-implementation.md#d3-types-that-differ-from-the-plans"
+          },
+          {
+            "what": "`standing.js`, `run-parts.js` and `stages.js` export helpers the plan does not list, such as `ownScope`, `momentFact`, `workMarks` and `planStageName`.",
+            "why": "Several displays of a run, and the tests, need the same reading.",
+            "when": "Implementation",
+            "ref": "1f52eb8",
+            "link": "final-implementation.md#d1-names-the-modules-give-one-another"
+          },
+          {
+            "what": "In the Legend of the reviews, the words on the findings counted are an entry of words alone.",
+            "why": "The plan calls them a caption, and every child of a Legend is an entry.",
+            "when": "Implementation",
+            "ref": "1f52eb8",
+            "link": "final-implementation.md#d11-the-words-on-a-reviews-counted-findings"
+          },
+          {
+            "what": "A run that is over waits for nothing: `runStandingOf` gives it neither the kind `halted` nor `escalated`, and does not hold it.",
+            "why": "The plan's table gave those two fields without that condition, so a landed board whose last step was a halt still said it waits.",
+            "when": "Quality Review 1 fixes",
+            "ref": "cc8109e",
+            "link": "final-implementation.md#d5-a-run-that-is-over-waits-for-nothing"
+          },
+          {
+            "what": "`standing.js` exports `reviewsInOrder`, a run's reviews in the order of their numbers.",
+            "why": "The bodies of the Document step and of the landing took the last review listed; they now take the one with the highest number.",
+            "when": "Quality Review 1 fixes",
+            "ref": "cc8109e",
+            "link": "final-implementation.md#d1-names-the-modules-give-one-another"
+          },
+          {
+            "what": "A run that waits to go on with a fix still shows its last review as being fixed, whether it was halted or escalated, and adds no review as under way.",
+            "why": "Nothing runs while a run waits, and the findings are still being fixed when it goes on.",
+            "when": "Quality Review 1 fixes",
+            "ref": "cc8109e",
+            "link": "final-implementation.md#d6-where-a-run-that-waits-stands-for-its-reviews"
+          },
+          {
+            "what": "A merge whose text has not the form of a commit's hash, such as a branch's name, is written as it stands and opens nothing.",
+            "why": "A link made of such a text leads to no commit.",
+            "when": "Implementation",
+            "ref": "1f52eb8",
+            "link": "final-implementation.md#d10-a-merge-that-is-no-commits-hash"
+          },
+          {
+            "what": "An `asBuilt` with no branch, no commit, no date and no pull request reads `—` in the header.",
+            "why": "A `baseline` with none of its three reads the same.",
+            "when": "Implementation",
+            "ref": "1f52eb8",
+            "link": "final-implementation.md#d4-what-some-data-makes"
+          },
+          {
+            "what": "A board whose status is `abandoned` draws its run as a cancelled one, whatever its step.",
+            "why": "The plan calls such a board stopped, and gives this rule for the copy of a unit's run alone.",
+            "when": "Implementation",
+            "ref": "1f52eb8",
+            "link": "final-implementation.md#d4-what-some-data-makes"
+          }
+        ]
       }
     },
     {
@@ -3454,50 +3478,6 @@
           "wins": "Once `openFile` carries an anchor."
         }
       ],
-      "asBuilt": {
-        "state": "amended",
-        "statements": [
-          {
-            "state": "amended",
-            "text": "A head Row names the columns, and each Row stands below it in five Cells, in its group. Two helpers beyond the plan serve the Tab: the Rows by their groups, and what was built of a Row in words.",
-            "ref": "final-implementation.md#d1-names-the-modules-give-one-another",
-            "excerpt": {
-              "ref": "final-implementation.md#d1-names-the-modules-give-one-another",
-              "heading": "D1. Names the modules give one another",
-              "paragraph": "Plan: File-by-file changes, the exports and the imports of each module, by which a module \"may export a further name to its neighbours where the build needs it\" and the order the imports give \"holds no circle\". · Built: every name the plan gives, and twenty more in eight modules, none of which the package's entry point exports:",
-              "hash": "a10095ce240d"
-            }
-          },
-          {
-            "state": "as-planned",
-            "text": "Each of the three chose its own entry, by a key of its own form."
-          },
-          {
-            "state": "as-planned",
-            "text": "The keys that the sixteen fixture boards choose and the entries of their inspectors are the same sets, which a gating case holds."
-          },
-          {
-            "state": "as-planned",
-            "text": "A reference opened its file with the section in its words, and the inspector quoted the section where the data holds its excerpt."
-          }
-        ],
-        "changes": [
-          {
-            "what": "`standing.js` exports `groupsOf`, the Rows by their groups in the order the Tab draws them.",
-            "why": "The Tile of the Rows has the same groups.",
-            "when": "Implementation",
-            "ref": "1f52eb8",
-            "link": "final-implementation.md#d1-names-the-modules-give-one-another"
-          },
-          {
-            "what": "`row-parts.js` exports `builtWords`, what was built of a Row in words.",
-            "why": "The As built Cell and the inspector draw it alike.",
-            "when": "Implementation",
-            "ref": "1f52eb8",
-            "link": "final-implementation.md#d1-names-the-modules-give-one-another"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -3574,6 +3554,50 @@
         ],
         "source": "plan.md, The Tab Design, The inspector, and Keys and selection",
         "link": "plan.md#the-tab-design"
+      },
+      "asBuilt": {
+        "state": "amended",
+        "statements": [
+          {
+            "state": "amended",
+            "text": "A head Row names the columns, and each Row stands below it in five Cells, in its group. Two helpers beyond the plan serve the Tab: the Rows by their groups, and what was built of a Row in words.",
+            "ref": "final-implementation.md#d1-names-the-modules-give-one-another",
+            "excerpt": {
+              "ref": "final-implementation.md#d1-names-the-modules-give-one-another",
+              "heading": "D1. Names the modules give one another",
+              "paragraph": "Plan: File-by-file changes, the exports and the imports of each module, by which a module \"may export a further name to its neighbours where the build needs it\" and the order the imports give \"holds no circle\". · Built: every name the plan gives, and twenty more in eight modules, none of which the package's entry point exports:",
+              "hash": "a10095ce240d"
+            }
+          },
+          {
+            "state": "as-planned",
+            "text": "Each of the three chose its own entry, by a key of its own form."
+          },
+          {
+            "state": "as-planned",
+            "text": "The keys that the sixteen fixture boards choose and the entries of their inspectors are the same sets, which a gating case holds."
+          },
+          {
+            "state": "as-planned",
+            "text": "A reference opened its file with the section in its words, and the inspector quoted the section where the data holds its excerpt."
+          }
+        ],
+        "changes": [
+          {
+            "what": "`standing.js` exports `groupsOf`, the Rows by their groups in the order the Tab draws them.",
+            "why": "The Tile of the Rows has the same groups.",
+            "when": "Implementation",
+            "ref": "1f52eb8",
+            "link": "final-implementation.md#d1-names-the-modules-give-one-another"
+          },
+          {
+            "what": "`row-parts.js` exports `builtWords`, what was built of a Row in words.",
+            "why": "The As built Cell and the inspector draw it alike.",
+            "when": "Implementation",
+            "ref": "1f52eb8",
+            "link": "final-implementation.md#d1-names-the-modules-give-one-another"
+          }
+        ]
       }
     },
     {
@@ -3614,61 +3638,6 @@
           "wins": "Once the contract has an element that carries when a time began."
         }
       ],
-      "asBuilt": {
-        "state": "amended",
-        "statements": [
-          {
-            "state": "amended",
-            "text": "Each visit took its bounds from the record, from its neighbours or from the trail; one with no time is named and not summed, and an approximate one is marked ≈. A visit of a fix step keeps the route its name was made with, and a review with no verdict counts as the one under way.",
-            "ref": "final-implementation.md#d8-the-route-a-visit-to-a-fix-keeps",
-            "excerpt": {
-              "ref": "final-implementation.md#d8-the-route-a-visit-to-a-fix-keeps",
-              "heading": "D8. The route a visit to a fix keeps",
-              "paragraph": "Plan: The rule of times, step 9, which finds the route of a visit to `remediation` for its name alone: the visit's own, else that of the review it answers, else the run's. · Built: the visit that `nameVisits` gives has that route as its own. · Why: the Tracer's words and the Legend of the kinds of work name a fix by the route of its visits. They then name it as the visit's own line does. · The plan's basis: as D4's (§8.1).",
-              "hash": "d539fc4ad6c1"
-            }
-          },
-          {
-            "state": "as-planned",
-            "text": "The visit under way was measured to the board's last update, and the kind reads no clock. One that a wait cuts short stays on the Timeline, though an earlier wait ended as this one began."
-          },
-          {
-            "state": "as-planned",
-            "text": "The Timeline Tile names the first and the last day of the run in UTC."
-          },
-          {
-            "state": "as-planned",
-            "text": "The Tiles of the Rows, the options, the verdicts, what is built and the reviews stood under it, in that order."
-          },
-          {
-            "state": "as-planned",
-            "text": "Each Tile carried a Tracer to the part of its steps, or the words that say why it has none."
-          }
-        ],
-        "changes": [
-          {
-            "what": "A visit of a fix step keeps the route its name was made with: its own, else that of the review it answers, else the run's.",
-            "why": "The words of the Tracer then name the same fix as the visit does.",
-            "when": "Implementation",
-            "ref": "1f52eb8",
-            "link": "final-implementation.md#d8-the-route-a-visit-to-a-fix-keeps"
-          },
-          {
-            "what": "The number of the review under way counts a review with no verdict, or with one the board does not know, as running.",
-            "why": "Every other display reads such a review so, and it had taken two numbers. The plan names the verdict `running` alone.",
-            "when": "Quality Review 1 fixes",
-            "ref": "cc8109e",
-            "link": "final-implementation.md#d7-the-number-of-the-review-under-way"
-          },
-          {
-            "what": "A `qaMax` of 0 is no limit: the Tile of the reviews names no most and has three slots.",
-            "why": "The boards of runs read a 0 so. Three texts still write the 0, which is a known gap.",
-            "when": "Implementation",
-            "ref": "1f52eb8",
-            "link": "final-implementation.md#d4-what-some-data-makes"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -3763,6 +3732,61 @@
         ],
         "source": "plan.md, The Tab Timeline",
         "link": "plan.md#the-tab-timeline"
+      },
+      "asBuilt": {
+        "state": "amended",
+        "statements": [
+          {
+            "state": "amended",
+            "text": "Each visit took its bounds from the record, from its neighbours or from the trail; one with no time is named and not summed, and an approximate one is marked ≈. A visit of a fix step keeps the route its name was made with, and a review with no verdict counts as the one under way.",
+            "ref": "final-implementation.md#d8-the-route-a-visit-to-a-fix-keeps",
+            "excerpt": {
+              "ref": "final-implementation.md#d8-the-route-a-visit-to-a-fix-keeps",
+              "heading": "D8. The route a visit to a fix keeps",
+              "paragraph": "Plan: The rule of times, step 9, which finds the route of a visit to `remediation` for its name alone: the visit's own, else that of the review it answers, else the run's. · Built: the visit that `nameVisits` gives has that route as its own. · Why: the Tracer's words and the Legend of the kinds of work name a fix by the route of its visits. They then name it as the visit's own line does. · The plan's basis: as D4's (§8.1).",
+              "hash": "d539fc4ad6c1"
+            }
+          },
+          {
+            "state": "as-planned",
+            "text": "The visit under way was measured to the board's last update, and the kind reads no clock. One that a wait cuts short stays on the Timeline, though an earlier wait ended as this one began."
+          },
+          {
+            "state": "as-planned",
+            "text": "The Timeline Tile names the first and the last day of the run in UTC."
+          },
+          {
+            "state": "as-planned",
+            "text": "The Tiles of the Rows, the options, the verdicts, what is built and the reviews stood under it, in that order."
+          },
+          {
+            "state": "as-planned",
+            "text": "Each Tile carried a Tracer to the part of its steps, or the words that say why it has none."
+          }
+        ],
+        "changes": [
+          {
+            "what": "A visit of a fix step keeps the route its name was made with: its own, else that of the review it answers, else the run's.",
+            "why": "The words of the Tracer then name the same fix as the visit does.",
+            "when": "Implementation",
+            "ref": "1f52eb8",
+            "link": "final-implementation.md#d8-the-route-a-visit-to-a-fix-keeps"
+          },
+          {
+            "what": "The number of the review under way counts a review with no verdict, or with one the board does not know, as running.",
+            "why": "Every other display reads such a review so, and it had taken two numbers. The plan names the verdict `running` alone.",
+            "when": "Quality Review 1 fixes",
+            "ref": "cc8109e",
+            "link": "final-implementation.md#d7-the-number-of-the-review-under-way"
+          },
+          {
+            "what": "A `qaMax` of 0 is no limit: the Tile of the reviews names no most and has three slots.",
+            "why": "The boards of runs read a 0 so. Three texts still write the 0, which is a known gap.",
+            "when": "Implementation",
+            "ref": "1f52eb8",
+            "link": "final-implementation.md#d4-what-some-data-makes"
+          }
+        ]
       }
     },
     {
@@ -3792,60 +3816,6 @@
           "link": "../architecture.md#11-decomposition"
         }
       ],
-      "asBuilt": {
-        "state": "amended",
-        "statements": [
-          {
-            "state": "as-planned",
-            "text": "The header drew the units as a StepBar in landing order, with the count of those landed. Dropped units and those left for later stand apart from the count."
-          },
-          {
-            "state": "amended",
-            "text": "The tracking issue's own run stood in one Card and each unit at work in another, with the unit up next and what waits. A tracking issue that has landed or was cancelled shows no wait of its own. What holds a unit up is named as every unit is: by its issue's Chip, or by its slug where it has no issue.",
-            "ref": "final-implementation.md#d9-how-a-unit-that-holds-another-up-is-named",
-            "excerpt": {
-              "ref": "final-implementation.md#d9-how-a-unit-that-holds-another-up-is-named",
-              "heading": "D9. How a unit that holds another up is named",
-              "paragraph": "Plan: A tracking board: its chain and its Cards, `heldBy`: a need gives \"the unit's name, `unit <n>` or its Chip\", and `comes after` \"each unit's name\". · Built: both by the rule the plan has for every name of a unit, `nameOf` of `src/boards/dependencies.js`: the Chip of its issue, or its slug where it has no issue. `needs[].from` is an issue's reference alone, so a need names its unit by a Chip, and a unit's number there is a `field-form`. `after` may name a unit by its number, and one with no issue reads there as its slug. The words `unit <n>` arise in neither: a number that is no unit of …",
-              "hash": "8681674d4c22"
-            }
-          },
-          {
-            "state": "as-planned",
-            "text": "A unit's Card draws its StepBar, its facts and its step Tabs through the functions that draw the board's own run."
-          }
-        ],
-        "changes": [
-          {
-            "what": "A tracking issue's own run that is over waits for nothing, by the same rule as any issue's.",
-            "why": "A landed tracking board whose last step was a halt still said it waits.",
-            "when": "Quality Review 1 fixes",
-            "ref": "cc8109e",
-            "link": "final-implementation.md#d5-a-run-that-is-over-waits-for-nothing"
-          },
-          {
-            "what": "What a unit is held up by is named as every unit is: by its issue's Chip, or by its slug where it has no issue, never by the words `unit <n>`.",
-            "why": "A unit has one name on the whole board. A need names an issue alone; what a unit comes after may name a unit with no issue.",
-            "when": "Implementation",
-            "ref": "1f52eb8",
-            "link": "final-implementation.md#d9-how-a-unit-that-holds-another-up-is-named"
-          },
-          {
-            "what": "The Card of a tracking issue's own phase says `Landed into <branch>` where its issue landed into a branch.",
-            "why": "One function draws the head line of an issue's Panel and of that Card.",
-            "when": "Implementation",
-            "ref": "1f52eb8",
-            "link": "final-implementation.md#d4-what-some-data-makes"
-          },
-          {
-            "what": "The words of an ABI dump that names no merge leave out `read at its merge`.",
-            "why": "There is no merge to name.",
-            "when": "Implementation",
-            "ref": "1f52eb8",
-            "link": "final-implementation.md#d4-what-some-data-makes"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -3912,6 +3882,60 @@
         ],
         "source": "plan.md, A tracking board: its chain and its Cards",
         "link": "plan.md#a-tracking-board-its-chain-and-its-cards"
+      },
+      "asBuilt": {
+        "state": "amended",
+        "statements": [
+          {
+            "state": "as-planned",
+            "text": "The header drew the units as a StepBar in landing order, with the count of those landed. Dropped units and those left for later stand apart from the count."
+          },
+          {
+            "state": "amended",
+            "text": "The tracking issue's own run stood in one Card and each unit at work in another, with the unit up next and what waits. A tracking issue that has landed or was cancelled shows no wait of its own. What holds a unit up is named as every unit is: by its issue's Chip, or by its slug where it has no issue.",
+            "ref": "final-implementation.md#d9-how-a-unit-that-holds-another-up-is-named",
+            "excerpt": {
+              "ref": "final-implementation.md#d9-how-a-unit-that-holds-another-up-is-named",
+              "heading": "D9. How a unit that holds another up is named",
+              "paragraph": "Plan: A tracking board: its chain and its Cards, `heldBy`: a need gives \"the unit's name, `unit <n>` or its Chip\", and `comes after` \"each unit's name\". · Built: both by the rule the plan has for every name of a unit, `nameOf` of `src/boards/dependencies.js`: the Chip of its issue, or its slug where it has no issue. `needs[].from` is an issue's reference alone, so a need names its unit by a Chip, and a unit's number there is a `field-form`. `after` may name a unit by its number, and one with no issue reads there as its slug. The words `unit <n>` arise in neither: a number that is no unit of …",
+              "hash": "8681674d4c22"
+            }
+          },
+          {
+            "state": "as-planned",
+            "text": "A unit's Card draws its StepBar, its facts and its step Tabs through the functions that draw the board's own run."
+          }
+        ],
+        "changes": [
+          {
+            "what": "A tracking issue's own run that is over waits for nothing, by the same rule as any issue's.",
+            "why": "A landed tracking board whose last step was a halt still said it waits.",
+            "when": "Quality Review 1 fixes",
+            "ref": "cc8109e",
+            "link": "final-implementation.md#d5-a-run-that-is-over-waits-for-nothing"
+          },
+          {
+            "what": "What a unit is held up by is named as every unit is: by its issue's Chip, or by its slug where it has no issue, never by the words `unit <n>`.",
+            "why": "A unit has one name on the whole board. A need names an issue alone; what a unit comes after may name a unit with no issue.",
+            "when": "Implementation",
+            "ref": "1f52eb8",
+            "link": "final-implementation.md#d9-how-a-unit-that-holds-another-up-is-named"
+          },
+          {
+            "what": "The Card of a tracking issue's own phase says `Landed into <branch>` where its issue landed into a branch.",
+            "why": "One function draws the head line of an issue's Panel and of that Card.",
+            "when": "Implementation",
+            "ref": "1f52eb8",
+            "link": "final-implementation.md#d4-what-some-data-makes"
+          },
+          {
+            "what": "The words of an ABI dump that names no merge leave out `read at its merge`.",
+            "why": "There is no merge to name.",
+            "when": "Implementation",
+            "ref": "1f52eb8",
+            "link": "final-implementation.md#d4-what-some-data-makes"
+          }
+        ]
       }
     },
     {
@@ -3941,81 +3965,6 @@
           "link": "../9-js-org-work-board/consequences.md#4-sibling-units"
         }
       ],
-      "asBuilt": {
-        "state": "amended",
-        "statements": [
-          {
-            "state": "amended",
-            "text": "Seven modules and a file of types took from `runs/` what this board draws alike: the looks of a state, the reviews, the dependencies, the systems, a tracking issue's progress, the visits and the frame of a Tile. `links.js`, `parts.js` and `reading.js` gained the rest. Each part had one home afterwards, and the two work boards read it from there. Three of the shared modules offer a little more than planned.",
-            "ref": "final-implementation.md#d2-what-three-shared-functions-take",
-            "excerpt": {
-              "ref": "final-implementation.md#d2-what-three-shared-functions-take",
-              "heading": "D2. What three shared functions take",
-              "paragraph": "Plan: What moves up from the boards of runs, by which `tileOf` takes `(name, text, figure, note, more?)`; and the entries for `src/boards/parts.js` and `src/boards/reading.js`, which name no change to `proseGroup` or to `made`. · Built: `tileOf` takes a Tile's marks last. `proseGroup` takes a text role last, which the words of its sentence then have. `made` types its `make` as one that may give `undefined`, which leaves the value out; it behaves as before. · Why: a Tile of the issue board carries its Tracer, which is a mark. The brief of a stage is a sentence with code and references in the …",
-              "hash": "a685d79e4591"
-            }
-          },
-          {
-            "state": "as-planned",
-            "text": "No module of `src/boards/plan-board/` imported from `src/boards/runs/`."
-          },
-          {
-            "state": "as-planned",
-            "text": "The five expected documents of the two work boards kept every byte: the change touches none of them, and each written anew from its data came out the same.",
-            "ref": "final-implementation.md#measurements",
-            "excerpt": {
-              "ref": "final-implementation.md#measurements",
-              "heading": "Measurements",
-              "paragraph": "Each set by itself, before and after:",
-              "hash": "9a2a2a4aebfa"
-            }
-          }
-        ],
-        "changes": [
-          {
-            "what": "`systems.js` exports `systemNames`, the names each colour stands for.",
-            "why": "The Legend of the systems and the bar of the Rows' Tile are both written from it.",
-            "when": "Implementation",
-            "ref": "1f52eb8",
-            "link": "final-implementation.md#d1-names-the-modules-give-one-another"
-          },
-          {
-            "what": "`tileOf` of `tiles.js` takes a Tile's marks, last.",
-            "why": "A Tile of the issue board carries its Tracer; the work boards' Tiles give none and stay as they were.",
-            "when": "Implementation",
-            "ref": "1f52eb8",
-            "link": "final-implementation.md#d2-what-three-shared-functions-take"
-          },
-          {
-            "what": "`proseGroup` of `parts.js` takes a text role.",
-            "why": "A stage's brief is a caption that may hold code and references, and the function gave its words no role.",
-            "when": "Implementation",
-            "ref": "1f52eb8",
-            "link": "final-implementation.md#d2-what-three-shared-functions-take"
-          },
-          {
-            "what": "`made` of `reading.js` is typed so that what it makes may be `undefined`, which leaves the value out.",
-            "why": "The new readers leave out an entry with no text this way. What the function does is the same.",
-            "when": "Implementation",
-            "ref": "1f52eb8",
-            "link": "final-implementation.md#d2-what-three-shared-functions-take"
-          },
-          {
-            "what": "`types.js` imports no `Moment`.",
-            "why": "None of its types holds a moment, so the import would name nothing.",
-            "when": "Implementation",
-            "ref": "1f52eb8",
-            "link": "final-implementation.md#d3-types-that-differ-from-the-plans"
-          },
-          {
-            "what": "The shared modules' tests share two helpers more than planned: `looks` in `trees.js` and `assertSteady` in the deterministic set's `support.js`.",
-            "why": "The one case that wrote a table's looks was split over four test files, and the seven new deterministic files make the same one check.",
-            "when": "Implementation",
-            "ref": "1f52eb8",
-            "link": "final-implementation.md#d13-what-the-tests-share-and-where-they-stand"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -4107,6 +4056,81 @@
         ],
         "source": "plan.md, What moves up from the boards of runs",
         "link": "plan.md#what-moves-up-from-the-boards-of-runs"
+      },
+      "asBuilt": {
+        "state": "amended",
+        "statements": [
+          {
+            "state": "amended",
+            "text": "Seven modules and a file of types took from `runs/` what this board draws alike: the looks of a state, the reviews, the dependencies, the systems, a tracking issue's progress, the visits and the frame of a Tile. `links.js`, `parts.js` and `reading.js` gained the rest. Each part had one home afterwards, and the two work boards read it from there. Three of the shared modules offer a little more than planned.",
+            "ref": "final-implementation.md#d2-what-three-shared-functions-take",
+            "excerpt": {
+              "ref": "final-implementation.md#d2-what-three-shared-functions-take",
+              "heading": "D2. What three shared functions take",
+              "paragraph": "Plan: What moves up from the boards of runs, by which `tileOf` takes `(name, text, figure, note, more?)`; and the entries for `src/boards/parts.js` and `src/boards/reading.js`, which name no change to `proseGroup` or to `made`. · Built: `tileOf` takes a Tile's marks last. `proseGroup` takes a text role last, which the words of its sentence then have. `made` types its `make` as one that may give `undefined`, which leaves the value out; it behaves as before. · Why: a Tile of the issue board carries its Tracer, which is a mark. The brief of a stage is a sentence with code and references in the …",
+              "hash": "a685d79e4591"
+            }
+          },
+          {
+            "state": "as-planned",
+            "text": "No module of `src/boards/plan-board/` imported from `src/boards/runs/`."
+          },
+          {
+            "state": "as-planned",
+            "text": "The five expected documents of the two work boards kept every byte: the change touches none of them, and each written anew from its data came out the same.",
+            "ref": "final-implementation.md#measurements",
+            "excerpt": {
+              "ref": "final-implementation.md#measurements",
+              "heading": "Measurements",
+              "paragraph": "Each set by itself, before and after:",
+              "hash": "9a2a2a4aebfa"
+            }
+          }
+        ],
+        "changes": [
+          {
+            "what": "`systems.js` exports `systemNames`, the names each colour stands for.",
+            "why": "The Legend of the systems and the bar of the Rows' Tile are both written from it.",
+            "when": "Implementation",
+            "ref": "1f52eb8",
+            "link": "final-implementation.md#d1-names-the-modules-give-one-another"
+          },
+          {
+            "what": "`tileOf` of `tiles.js` takes a Tile's marks, last.",
+            "why": "A Tile of the issue board carries its Tracer; the work boards' Tiles give none and stay as they were.",
+            "when": "Implementation",
+            "ref": "1f52eb8",
+            "link": "final-implementation.md#d2-what-three-shared-functions-take"
+          },
+          {
+            "what": "`proseGroup` of `parts.js` takes a text role.",
+            "why": "A stage's brief is a caption that may hold code and references, and the function gave its words no role.",
+            "when": "Implementation",
+            "ref": "1f52eb8",
+            "link": "final-implementation.md#d2-what-three-shared-functions-take"
+          },
+          {
+            "what": "`made` of `reading.js` is typed so that what it makes may be `undefined`, which leaves the value out.",
+            "why": "The new readers leave out an entry with no text this way. What the function does is the same.",
+            "when": "Implementation",
+            "ref": "1f52eb8",
+            "link": "final-implementation.md#d2-what-three-shared-functions-take"
+          },
+          {
+            "what": "`types.js` imports no `Moment`.",
+            "why": "None of its types holds a moment, so the import would name nothing.",
+            "when": "Implementation",
+            "ref": "1f52eb8",
+            "link": "final-implementation.md#d3-types-that-differ-from-the-plans"
+          },
+          {
+            "what": "The shared modules' tests share two helpers more than planned: `looks` in `trees.js` and `assertSteady` in the deterministic set's `support.js`.",
+            "why": "The one case that wrote a table's looks was split over four test files, and the seven new deterministic files make the same one check.",
+            "when": "Implementation",
+            "ref": "1f52eb8",
+            "link": "final-implementation.md#d13-what-the-tests-share-and-where-they-stand"
+          }
+        ]
       }
     },
     {
@@ -4136,42 +4160,6 @@
           "link": "../architecture.md#62-module-1-dashboards-js"
         }
       ],
-      "asBuilt": {
-        "state": "amended",
-        "statements": [
-          {
-            "state": "amended",
-            "text": "`boardKinds` held the repository work board, the org work board and the issue board, in that order. The registry's comment names the three and does not count them.",
-            "ref": "final-implementation.md#d12-comments",
-            "excerpt": {
-              "ref": "final-implementation.md#d12-comments",
-              "heading": "D12. Comments",
-              "paragraph": "Plan: The documents, by which the comment of `src/kinds/shipped.js` changes \"in the same way\" as that of `src/index.js`, which counts the kinds; File-by-file changes, which names the edits of each file; and gating, by which `gating/boards/work-board/kind.test.js` \"changes its import paths alone\". · Built: the comment of `shipped.js` names the three kinds without counting them, as it named the two. Comments of `links.js`, of `org-work-board/context.js` and of `clock.js`, `context.js`, `inspector.js`, `row.js`, `states.js`, `tiles.js` and `tree.js` in `runs/` are worded anew beyond those edits, …",
-              "hash": "f5a6a34987ba"
-            }
-          },
-          {
-            "state": "as-planned",
-            "text": "`src/index.js` changed in its comment alone, and `boardKinds` finds the third kind through the functions it already had."
-          }
-        ],
-        "changes": [
-          {
-            "what": "The comment of `shipped.js` names the three kinds without counting them.",
-            "why": "It named the two in the same way.",
-            "when": "Implementation",
-            "ref": "1f52eb8",
-            "link": "final-implementation.md#d12-comments"
-          },
-          {
-            "what": "Comments of nine modules and of five test files are worded anew beyond the edits the plan names; no code changes with them.",
-            "why": "A comment gives every case of what it documents.",
-            "when": "Document",
-            "ref": "c40d8d0",
-            "link": "final-implementation.md#d12-comments"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -4225,6 +4213,42 @@
         "risks": [],
         "source": "plan.md, The kind and Public surface",
         "link": "plan.md#the-kind"
+      },
+      "asBuilt": {
+        "state": "amended",
+        "statements": [
+          {
+            "state": "amended",
+            "text": "`boardKinds` held the repository work board, the org work board and the issue board, in that order. The registry's comment names the three and does not count them.",
+            "ref": "final-implementation.md#d12-comments",
+            "excerpt": {
+              "ref": "final-implementation.md#d12-comments",
+              "heading": "D12. Comments",
+              "paragraph": "Plan: The documents, by which the comment of `src/kinds/shipped.js` changes \"in the same way\" as that of `src/index.js`, which counts the kinds; File-by-file changes, which names the edits of each file; and gating, by which `gating/boards/work-board/kind.test.js` \"changes its import paths alone\". · Built: the comment of `shipped.js` names the three kinds without counting them, as it named the two. Comments of `links.js`, of `org-work-board/context.js` and of `clock.js`, `context.js`, `inspector.js`, `row.js`, `states.js`, `tiles.js` and `tree.js` in `runs/` are worded anew beyond those edits, …",
+              "hash": "f5a6a34987ba"
+            }
+          },
+          {
+            "state": "as-planned",
+            "text": "`src/index.js` changed in its comment alone, and `boardKinds` finds the third kind through the functions it already had."
+          }
+        ],
+        "changes": [
+          {
+            "what": "The comment of `shipped.js` names the three kinds without counting them.",
+            "why": "It named the two in the same way.",
+            "when": "Implementation",
+            "ref": "1f52eb8",
+            "link": "final-implementation.md#d12-comments"
+          },
+          {
+            "what": "Comments of nine modules and of five test files are worded anew beyond the edits the plan names; no code changes with them.",
+            "why": "A comment gives every case of what it documents.",
+            "when": "Document",
+            "ref": "c40d8d0",
+            "link": "final-implementation.md#d12-comments"
+          }
+        ]
       }
     },
     {
@@ -4265,37 +4289,6 @@
           "link": "plan.md#the-fixture-boards"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "statements": [
-          {
-            "state": "as-planned",
-            "text": "The four stand in the contract, each file with the SHA-256 the plan gives. Compared with the skill's files, every string that differs is one the table of names changes.",
-            "ref": "final-implementation.md#the-fixture-boards",
-            "excerpt": {
-              "ref": "final-implementation.md#the-fixture-boards",
-              "heading": "The fixture boards",
-              "paragraph": "Boards 1 to 4 against the skill's files, every path, type and value, after the plan's mapping of names:",
-              "hash": "18611a59c8f1"
-            }
-          },
-          {
-            "state": "as-planned",
-            "text": "The twelve were written with the SHA-256 the plan gives, and each expected document was read against what its board must show.",
-            "ref": "final-implementation.md#the-fixture-boards",
-            "excerpt": {
-              "ref": "final-implementation.md#the-fixture-boards",
-              "heading": "The fixture boards",
-              "paragraph": "Boards 1 to 4 against the skill's files, every path, type and value, after the plan's mapping of names:",
-              "hash": "18611a59c8f1"
-            }
-          },
-          {
-            "state": "as-planned",
-            "text": "A gating case finds every state of the tables in one expected document or another."
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -4379,6 +4372,37 @@
         ],
         "source": "plan.md, The fixture boards and The expected documents",
         "link": "plan.md#the-fixture-boards"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "statements": [
+          {
+            "state": "as-planned",
+            "text": "The four stand in the contract, each file with the SHA-256 the plan gives. Compared with the skill's files, every string that differs is one the table of names changes.",
+            "ref": "final-implementation.md#the-fixture-boards",
+            "excerpt": {
+              "ref": "final-implementation.md#the-fixture-boards",
+              "heading": "The fixture boards",
+              "paragraph": "Boards 1 to 4 against the skill's files, every path, type and value, after the plan's mapping of names:",
+              "hash": "18611a59c8f1"
+            }
+          },
+          {
+            "state": "as-planned",
+            "text": "The twelve were written with the SHA-256 the plan gives, and each expected document was read against what its board must show.",
+            "ref": "final-implementation.md#the-fixture-boards",
+            "excerpt": {
+              "ref": "final-implementation.md#the-fixture-boards",
+              "heading": "The fixture boards",
+              "paragraph": "Boards 1 to 4 against the skill's files, every path, type and value, after the plan's mapping of names:",
+              "hash": "18611a59c8f1"
+            }
+          },
+          {
+            "state": "as-planned",
+            "text": "A gating case finds every state of the tables in one expected document or another."
+          }
+        ]
       }
     },
     {
@@ -4408,12 +4432,85 @@
           "link": "../architecture.md#11-decomposition"
         }
       ],
+      "verdict": {
+        "kind": "build",
+        "statements": [
+          {
+            "text": "Each board's document equals its expected document byte for byte, on Linux and on Windows.",
+            "ref": "plan.md#acceptance",
+            "excerpt": {
+              "ref": "plan.md#acceptance",
+              "heading": "Acceptance",
+              "paragraph": "`boardKinds` holds a third kind, `plan-board`, whose schema is `plan-board/1`. It makes issue boards and tracking boards alike, a roadmap's among them. · The four data files the skill holds stand among the fixture boards with every name made up, and twelve made-up boards beside them (The fixture boards). Each is named in the fixture boards' index and has its expected `board-elements/1` document, which the kind makes from its data, byte for byte, on Linux and on Windows. · Every state of the kind's own tables, and of the shared tables it draws from, shows in one expected document or another. …",
+              "hash": "fbf7924f233f"
+            }
+          },
+          {
+            "text": "Each expected document is read through in a browser before it is committed.",
+            "ref": "plan.md#the-expected-documents",
+            "excerpt": {
+              "ref": "plan.md#the-expected-documents",
+              "heading": "The expected documents",
+              "paragraph": "`node test/gating/boards/write-expected.js`, run from `dashboards-js/`, writes them beside the five that stand; run twice, the second run changes no byte, and neither run changes a byte of the five. Each new one is then drawn by `node bin/dashboards.js preview <document> --out <page>` and read through in a browser before it is committed, Tab by Tab, against what its board must show and the tables of the displays, from The header to The Legends and the footer, boards 1 to 4 beside the skill's own HTML board of their data. What was read, what it corrected, and each file's size go in …",
+              "hash": "1a35d15e9dbd"
+            }
+          },
+          {
+            "text": "Data damaged at any place gives a valid document or named faults, and the kind never throws.",
+            "ref": "plan.md#nonfunctional",
+            "excerpt": {
+              "ref": "plan.md#nonfunctional",
+              "heading": "nonfunctional",
+              "paragraph": "`nonfunctional/boards/plan-board/kind.test.js` damages a board's data at every place and makes large boards in a stated time, with `ODD`, `RULES`, `placesOf`, `changed` and `leads` of `../support.js`:",
+              "hash": "6326662f5cf5"
+            }
+          },
+          {
+            "text": "Each new case is seen to fail once, for the reason it names, before it passes.",
+            "ref": "plan.md#each-case-seen-failing-once",
+            "excerpt": {
+              "ref": "plan.md#each-case-seen-failing-once",
+              "heading": "Each case seen failing once",
+              "paragraph": "Each new case is run once with the one thing it guards taken away or changed, in a scratch copy, and seen to fail for the reason it names, before it passes; what was planted for each goes in `final-implementation.md`, and nothing planted is committed. A component case is failed by a fault in the module under test; a gating or deterministic case by an edit of a fixture, an expected document or the kind; a nonfunctional one by a guard taken out of the reading or a limit set to 0; the e2e case by a word changed in what it looks for. For the shared modules, one change in each display that moved, …",
+              "hash": "f247c0c9c4c8"
+            }
+          }
+        ],
+        "defense": "Each rule is held once, by the module that draws it, and the whole by documents that both languages answer to. An expected document is the code's own output, so its read-through and the values written by hand in the component tests are what keep a wrong word out.",
+        "steps": [
+          {
+            "id": "S7.held",
+            "what": "Write the kind's cases of the gating, deterministic, nonfunctional and end-to-end sets.",
+            "files": [
+              "dashboards-js/test/gating/boards/plan-board/kind.test.js",
+              "dashboards-js/test/deterministic/boards/plan-board/kind.test.js",
+              "dashboards-js/test/nonfunctional/boards/plan-board/kind.test.js",
+              "dashboards-js/test/e2e/boards/plan-board/kind.test.js"
+            ],
+            "check": "`npm test` passes; S9: from a clean copy, and each new case seen to fail for the fault planted for it",
+            "link": "plan.md#s7-the-fixture-boards"
+          }
+        ],
+        "tests": [
+          "component — twenty-two files in `plan-board/`, one for each module of the kind but its types, and six for the shared modules",
+          "gating — `plan-board/kind.test.js`: eight cases over the sixteen fixture boards",
+          "deterministic — `plan-board/kind.test.js`: the same bytes each time, and from frozen or reversed data",
+          "nonfunctional — `plan-board/kind.test.js`: damaged data, and four cases of large boards",
+          "e2e — `plan-board/kind.test.js`: from a fixture board's data to a page"
+        ],
+        "risks": [
+          "That a board reads well is judged by a person, once, before its expected document is committed.",
+          "The copies are compared with the skill's files once, by a script: the skill's repository is not beside a checkout in continuous integration."
+        ],
+        "source": "plan.md, The tests and Test plan",
+        "link": "plan.md#test-plan"
+      },
       "asBuilt": {
         "state": "amended",
         "statements": [
           {
             "state": "amended",
-            "text": "On Linux each of the sixteen equalled its expected document byte for byte, made twice, from frozen data and from data with its fields reversed. Windows is still to run, on the pull request. Three cases on the documents check a little otherwise than planned.",
+            "text": "Each of the sixteen equalled its expected document byte for byte, made twice, from frozen data and from data with its fields reversed: on Linux at the build, and on Linux and Windows in the pull request's two runs. Three cases on the documents check a little otherwise than planned.",
             "ref": "final-implementation.md#d15-three-cases-over-the-expected-documents",
             "excerpt": {
               "ref": "final-implementation.md#d15-three-cases-over-the-expected-documents",
@@ -4500,79 +4597,6 @@
             "link": "final-implementation.md#d14-the-case-of-damaged-data"
           }
         ]
-      },
-      "verdict": {
-        "kind": "build",
-        "statements": [
-          {
-            "text": "Each board's document equals its expected document byte for byte, on Linux and on Windows.",
-            "ref": "plan.md#acceptance",
-            "excerpt": {
-              "ref": "plan.md#acceptance",
-              "heading": "Acceptance",
-              "paragraph": "`boardKinds` holds a third kind, `plan-board`, whose schema is `plan-board/1`. It makes issue boards and tracking boards alike, a roadmap's among them. · The four data files the skill holds stand among the fixture boards with every name made up, and twelve made-up boards beside them (The fixture boards). Each is named in the fixture boards' index and has its expected `board-elements/1` document, which the kind makes from its data, byte for byte, on Linux and on Windows. · Every state of the kind's own tables, and of the shared tables it draws from, shows in one expected document or another. …",
-              "hash": "fbf7924f233f"
-            }
-          },
-          {
-            "text": "Each expected document is read through in a browser before it is committed.",
-            "ref": "plan.md#the-expected-documents",
-            "excerpt": {
-              "ref": "plan.md#the-expected-documents",
-              "heading": "The expected documents",
-              "paragraph": "`node test/gating/boards/write-expected.js`, run from `dashboards-js/`, writes them beside the five that stand; run twice, the second run changes no byte, and neither run changes a byte of the five. Each new one is then drawn by `node bin/dashboards.js preview <document> --out <page>` and read through in a browser before it is committed, Tab by Tab, against what its board must show and the tables of the displays, from The header to The Legends and the footer, boards 1 to 4 beside the skill's own HTML board of their data. What was read, what it corrected, and each file's size go in …",
-              "hash": "1a35d15e9dbd"
-            }
-          },
-          {
-            "text": "Data damaged at any place gives a valid document or named faults, and the kind never throws.",
-            "ref": "plan.md#nonfunctional",
-            "excerpt": {
-              "ref": "plan.md#nonfunctional",
-              "heading": "nonfunctional",
-              "paragraph": "`nonfunctional/boards/plan-board/kind.test.js` damages a board's data at every place and makes large boards in a stated time, with `ODD`, `RULES`, `placesOf`, `changed` and `leads` of `../support.js`:",
-              "hash": "6326662f5cf5"
-            }
-          },
-          {
-            "text": "Each new case is seen to fail once, for the reason it names, before it passes.",
-            "ref": "plan.md#each-case-seen-failing-once",
-            "excerpt": {
-              "ref": "plan.md#each-case-seen-failing-once",
-              "heading": "Each case seen failing once",
-              "paragraph": "Each new case is run once with the one thing it guards taken away or changed, in a scratch copy, and seen to fail for the reason it names, before it passes; what was planted for each goes in `final-implementation.md`, and nothing planted is committed. A component case is failed by a fault in the module under test; a gating or deterministic case by an edit of a fixture, an expected document or the kind; a nonfunctional one by a guard taken out of the reading or a limit set to 0; the e2e case by a word changed in what it looks for. For the shared modules, one change in each display that moved, …",
-              "hash": "f247c0c9c4c8"
-            }
-          }
-        ],
-        "defense": "Each rule is held once, by the module that draws it, and the whole by documents that both languages answer to. An expected document is the code's own output, so its read-through and the values written by hand in the component tests are what keep a wrong word out.",
-        "steps": [
-          {
-            "id": "S7.held",
-            "what": "Write the kind's cases of the gating, deterministic, nonfunctional and end-to-end sets.",
-            "files": [
-              "dashboards-js/test/gating/boards/plan-board/kind.test.js",
-              "dashboards-js/test/deterministic/boards/plan-board/kind.test.js",
-              "dashboards-js/test/nonfunctional/boards/plan-board/kind.test.js",
-              "dashboards-js/test/e2e/boards/plan-board/kind.test.js"
-            ],
-            "check": "`npm test` passes; S9: from a clean copy, and each new case seen to fail for the fault planted for it",
-            "link": "plan.md#s7-the-fixture-boards"
-          }
-        ],
-        "tests": [
-          "component — twenty-two files in `plan-board/`, one for each module of the kind but its types, and six for the shared modules",
-          "gating — `plan-board/kind.test.js`: eight cases over the sixteen fixture boards",
-          "deterministic — `plan-board/kind.test.js`: the same bytes each time, and from frozen or reversed data",
-          "nonfunctional — `plan-board/kind.test.js`: damaged data, and four cases of large boards",
-          "e2e — `plan-board/kind.test.js`: from a fixture board's data to a page"
-        ],
-        "risks": [
-          "That a board reads well is judged by a person, once, before its expected document is committed.",
-          "The copies are compared with the skill's files once, by a script: the skill's repository is not beside a checkout in continuous integration."
-        ],
-        "source": "plan.md, The tests and Test plan",
-        "link": "plan.md#test-plan"
       }
     },
     {
@@ -4601,66 +4625,6 @@
           "link": "../architecture.md#11-decomposition"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "statements": [
-          {
-            "state": "as-planned",
-            "text": "The README's section says what the kind reads and makes; its example ran as written and gave the two Tabs.",
-            "ref": "final-implementation.md#what-was-built",
-            "excerpt": {
-              "ref": "final-implementation.md#what-was-built",
-              "heading": "What was built",
-              "paragraph": "Every file of File-by-file changes, with the exports, words, keys and cases the plan gives, save what Deviations names.",
-              "hash": "2fcf22fa8c7c"
-            }
-          },
-          {
-            "state": "as-planned",
-            "text": "An entry under Unreleased names the kind, its fixture boards and the two forms of key.",
-            "ref": "final-implementation.md#what-was-built",
-            "excerpt": {
-              "ref": "final-implementation.md#what-was-built",
-              "heading": "What was built",
-              "paragraph": "Every file of File-by-file changes, with the exports, words, keys and cases the plan gives, save what Deviations names.",
-              "hash": "2fcf22fa8c7c"
-            }
-          },
-          {
-            "state": "as-planned",
-            "text": "`option:<row>/<id>` and `section:<path>#<anchor>` stand among the forms of selection key.",
-            "ref": "final-implementation.md#what-was-built",
-            "excerpt": {
-              "ref": "final-implementation.md#what-was-built",
-              "heading": "What was built",
-              "paragraph": "Every file of File-by-file changes, with the exports, words, keys and cases the plan gives, save what Deviations names.",
-              "hash": "2fcf22fa8c7c"
-            }
-          },
-          {
-            "state": "as-planned",
-            "text": "Such an entry is numbered from 1 under the key of what holds its list.",
-            "ref": "final-implementation.md#what-was-built",
-            "excerpt": {
-              "ref": "final-implementation.md#what-was-built",
-              "heading": "What was built",
-              "paragraph": "Every file of File-by-file changes, with the exports, words, keys and cases the plan gives, save what Deviations names.",
-              "hash": "2fcf22fa8c7c"
-            }
-          },
-          {
-            "state": "as-planned",
-            "text": "The four records gained notes dated 2026-12-27, and two follow-ups in the record of #9 were closed.",
-            "ref": "final-implementation.md#what-was-built",
-            "excerpt": {
-              "ref": "final-implementation.md#what-was-built",
-              "heading": "What was built",
-              "paragraph": "Every file of File-by-file changes, with the exports, words, keys and cases the plan gives, save what Deviations names.",
-              "hash": "2fcf22fa8c7c"
-            }
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -4763,6 +4727,66 @@
         ],
         "source": "plan.md, The documents and Documentation impact",
         "link": "plan.md#the-documents"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "statements": [
+          {
+            "state": "as-planned",
+            "text": "The README's section says what the kind reads and makes; its example ran as written and gave the two Tabs.",
+            "ref": "final-implementation.md#what-was-built",
+            "excerpt": {
+              "ref": "final-implementation.md#what-was-built",
+              "heading": "What was built",
+              "paragraph": "Every file of File-by-file changes, with the exports, words, keys and cases the plan gives, save what Deviations names.",
+              "hash": "2fcf22fa8c7c"
+            }
+          },
+          {
+            "state": "as-planned",
+            "text": "An entry under Unreleased names the kind, its fixture boards and the two forms of key.",
+            "ref": "final-implementation.md#what-was-built",
+            "excerpt": {
+              "ref": "final-implementation.md#what-was-built",
+              "heading": "What was built",
+              "paragraph": "Every file of File-by-file changes, with the exports, words, keys and cases the plan gives, save what Deviations names.",
+              "hash": "2fcf22fa8c7c"
+            }
+          },
+          {
+            "state": "as-planned",
+            "text": "`option:<row>/<id>` and `section:<path>#<anchor>` stand among the forms of selection key.",
+            "ref": "final-implementation.md#what-was-built",
+            "excerpt": {
+              "ref": "final-implementation.md#what-was-built",
+              "heading": "What was built",
+              "paragraph": "Every file of File-by-file changes, with the exports, words, keys and cases the plan gives, save what Deviations names.",
+              "hash": "2fcf22fa8c7c"
+            }
+          },
+          {
+            "state": "as-planned",
+            "text": "Such an entry is numbered from 1 under the key of what holds its list.",
+            "ref": "final-implementation.md#what-was-built",
+            "excerpt": {
+              "ref": "final-implementation.md#what-was-built",
+              "heading": "What was built",
+              "paragraph": "Every file of File-by-file changes, with the exports, words, keys and cases the plan gives, save what Deviations names.",
+              "hash": "2fcf22fa8c7c"
+            }
+          },
+          {
+            "state": "as-planned",
+            "text": "The four records gained notes dated 2026-12-27, and two follow-ups in the record of #9 were closed.",
+            "ref": "final-implementation.md#what-was-built",
+            "excerpt": {
+              "ref": "final-implementation.md#what-was-built",
+              "heading": "What was built",
+              "paragraph": "Every file of File-by-file changes, with the exports, words, keys and cases the plan gives, save what Deviations names.",
+              "hash": "2fcf22fa8c7c"
+            }
+          }
+        ]
       }
     },
     {
@@ -4791,33 +4815,6 @@
           "link": "../architecture.md#11-decomposition"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "statements": [
-          {
-            "state": "as-planned",
-            "text": "None of the other Tabs was drawn, nor the Context. The kind reads past the fields they draw, and #11 adds them after its two Tabs.",
-            "ref": "consequences.md#4-sibling-units",
-            "excerpt": {
-              "ref": "consequences.md#4-sibling-units",
-              "heading": "4. Sibling units",
-              "paragraph": "Six siblings have landed, [#4][i4] to [#9][i9], and this unit is pinned to their files as built; every later unit is pinned to the architecture's slice. What passes at each seam is in `plan.md`; what binds each later unit:",
-              "hash": "857f519425f7"
-            }
-          },
-          {
-            "state": "as-planned",
-            "text": "The Source Tab was not drawn, and stays with the design's follow-up F7.",
-            "ref": "consequences.md#6-follow-ups-this-unit-leaves",
-            "excerpt": {
-              "ref": "consequences.md#6-follow-ups-this-unit-leaves",
-              "heading": "6. Follow-ups this unit leaves",
-              "paragraph": "",
-              "hash": "02402842711c"
-            }
-          }
-        ]
-      },
       "verdict": {
         "kind": "leave",
         "statements": [
@@ -4850,6 +4847,33 @@
         ],
         "source": "plan.md, Non-goals; `consequences.md` §4",
         "link": "plan.md#non-goals"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "statements": [
+          {
+            "state": "as-planned",
+            "text": "None of them was built: the kind has its Design and Timeline Tabs, and the others and the Context are planned in #11, which adds them to this same kind.",
+            "ref": "consequences.md#4-sibling-units",
+            "excerpt": {
+              "ref": "consequences.md#4-sibling-units",
+              "heading": "4. Sibling units",
+              "paragraph": "Six siblings have landed, [#4][i4] to [#9][i9], and this unit is pinned to their files as built; every later unit is pinned to the architecture's slice. What passes at each seam is in `plan.md`; what binds each later unit:",
+              "hash": "857f519425f7"
+            }
+          },
+          {
+            "state": "as-planned",
+            "text": "No Source Tab was built; it stays with the design's follow-up F7.",
+            "ref": "consequences.md#6-follow-ups-this-unit-leaves",
+            "excerpt": {
+              "ref": "consequences.md#6-follow-ups-this-unit-leaves",
+              "heading": "6. Follow-ups this unit leaves",
+              "paragraph": "",
+              "hash": "02402842711c"
+            }
+          }
+        ]
       }
     },
     {
@@ -4878,22 +4902,6 @@
           "link": "../architecture.md#11-decomposition"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "statements": [
-          {
-            "state": "as-planned",
-            "text": "No Kotlin code was written. The sixteen fixture boards and the sixteen expected documents that those of #20 and #21 must equal stand in the contract.",
-            "ref": "consequences.md#4-sibling-units",
-            "excerpt": {
-              "ref": "consequences.md#4-sibling-units",
-              "heading": "4. Sibling units",
-              "paragraph": "Six siblings have landed, [#4][i4] to [#9][i9], and this unit is pinned to their files as built; every later unit is pinned to the architecture's slice. What passes at each seam is in `plan.md`; what binds each later unit:",
-              "hash": "857f519425f7"
-            }
-          }
-        ]
-      },
       "verdict": {
         "kind": "leave",
         "statements": [
@@ -4916,6 +4924,22 @@
         ],
         "source": "plan.md, Non-goals; `consequences.md` §4 and §7",
         "link": "plan.md#non-goals"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "statements": [
+          {
+            "state": "as-planned",
+            "text": "No Kotlin code was written. The sixteen fixture boards and the expected documents that #20's and #21's must equal stand in the contract.",
+            "ref": "consequences.md#4-sibling-units",
+            "excerpt": {
+              "ref": "consequences.md#4-sibling-units",
+              "heading": "4. Sibling units",
+              "paragraph": "Six siblings have landed, [#4][i4] to [#9][i9], and this unit is pinned to their files as built; every later unit is pinned to the architecture's slice. What passes at each seam is in `plan.md`; what binds each later unit:",
+              "hash": "857f519425f7"
+            }
+          }
+        ]
       }
     },
     {
@@ -4951,22 +4975,6 @@
           "link": "../architecture.md#10-alternatives-considered"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "statements": [
-          {
-            "state": "as-planned",
-            "text": "The skill's template was not touched: it goes on drawing the HTML board from the same data file, and two copies of the words stand until the design's follow-ups F2 to F4.",
-            "ref": "consequences.md#3-adoption",
-            "excerpt": {
-              "ref": "consequences.md#3-adoption",
-              "heading": "3. Adoption",
-              "paragraph": "The repository work board and the org work board take every part they share with the new kind from `src/boards/` in this change. No copy of a moved part stays in `src/boards/runs/`, no module there gives one on from its old place, and none is made in the new kind's folder: a system's colour, a Quality Review, a dependency, a tracking issue's progress, a visit to a step and the frame of a Tile are each drawn by one module for the three kinds. `runs/` keeps what only a board of runs draws, and the new kind imports nothing from it. · `repositoryPath`, `boardAction` and `fileAction` of …",
-              "hash": "a5d7e8b7ecc1"
-            }
-          }
-        ]
-      },
       "verdict": {
         "kind": "leave",
         "statements": [
@@ -4989,13 +4997,29 @@
         ],
         "source": "plan.md, Non-goals and Assumptions, A1",
         "link": "plan.md#non-goals"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "statements": [
+          {
+            "state": "as-planned",
+            "text": "The skill's template was not touched: it goes on drawing the HTML board from the same data file, and two copies of the words stand until the design's follow-ups F2 to F4.",
+            "ref": "consequences.md#3-adoption",
+            "excerpt": {
+              "ref": "consequences.md#3-adoption",
+              "heading": "3. Adoption",
+              "paragraph": "The repository work board and the org work board take every part they share with the new kind from `src/boards/` in this change. No copy of a moved part stays in `src/boards/runs/`, no module there gives one on from its old place, and none is made in the new kind's folder: a system's colour, a Quality Review, a dependency, a tracking issue's progress, a visit to a step and the frame of a Tile are each drawn by one module for the three kinds. `runs/` keeps what only a board of runs draws, and the new kind imports nothing from it. · `repositoryPath`, `boardAction` and `fileAction` of …",
+              "hash": "a5d7e8b7ecc1"
+            }
+          }
+        ]
       }
     }
   ],
   "impact": {
     "basis": "as-built",
     "none": null,
-    "summary": "The third kind of board is added to `dashboards-js`: `boardKinds`, exported already, finds a kind for the data of an issue's board, a tracking issue's and a roadmap's, where it found none. What the three kinds draw alike moved to the folder any board uses, and the contract gained sixteen fixture boards with their expected documents. Nothing is published, no version moves, and the exports, the dependencies and the contract's schemas did not change.",
+    "summary": "The third kind of board is added to `dashboards-js`: `boardKinds`, exported already, finds a kind for the data of an issue's board, a tracking issue's and a roadmap's, where it found none. What the three kinds draw alike moves to the folder any board uses, and the contract gains sixteen fixture boards with their expected documents. Nothing is published, no version moves, and the exports, the dependencies and the contract's schemas do not change.",
     "release": {
       "bump": "none",
       "nothingPublished": true,
@@ -5007,7 +5031,7 @@
         "kind": "system",
         "system": "dashboards-js-board-definitions",
         "effect": "additive",
-        "summary": "They are added to this kind, after its two Tabs, and the sixteen expected documents grow by them. What they take of the boards of runs moves up to `src/boards/`, as this unit's parts do.",
+        "summary": "They are added to this kind, after its two Tabs, on the modules as they were built, and the sixteen expected documents grow by them. What they take of the boards of runs moves up to `src/boards/`, as this unit's parts did. They are ported from the skill's template as it then stands.",
         "link": "consequences.md#4-sibling-units"
       },
       {
@@ -5023,7 +5047,7 @@
         "kind": "system",
         "system": null,
         "effect": "additive",
-        "summary": "Sixteen more documents are read and written alike, with shapes new to the expected documents, and those of #20 and #21 equal them element for element. Selection keys take two more forms. Where the build departs from the plan, the build binds #20 and #21. Nothing that binds #18 and #19 changes.",
+        "summary": "Sixteen more documents are read and written alike, with shapes new to the expected documents, and those of #20 and #21 equal them element for element. Where the build departs from the plan, the build binds #20 and #21. Selection keys take two more forms. Nothing that binds #18 and #19 changes.",
         "link": "consequences.md#4-sibling-units"
       },
       {
@@ -5039,7 +5063,7 @@
         "kind": "repository",
         "system": null,
         "effect": "none",
-        "summary": "Its template and scripts stay as they are and keep drawing the HTML board. Until F2 to F4 land, a change to that board has this kind and its expected documents as one more place to be made.",
+        "summary": "Its template and scripts were not touched and keep drawing the HTML board. Until F2 to F4 land, a change to that board has this kind and its expected documents as one more place to be made.",
         "link": "consequences.md#5-neighbouring-issues"
       },
       {
@@ -5056,7 +5080,7 @@
         "who": "The repository work board and the org work board",
         "system": "dashboards-js-board-definitions",
         "need": "none",
-        "summary": "They take every shared part from its new place in this same change, and their five expected documents keep every byte.",
+        "summary": "They took every shared part from its new place in this same change, and their five expected documents kept every byte.",
         "link": "consequences.md#3-adoption"
       },
       {
@@ -5119,19 +5143,51 @@
     "changes": [
       {
         "entry": "downstream.2",
-        "what": "The build binds the Kotlin board where it departs from the plan: what some data makes, where a run stands, how its reviews are numbered, and what a unit and a merge are called.",
-        "why": "The plan leaves these unsaid or says them too narrowly, and the build settled each, as the as-built record's deviations D4 to D11 have it.",
+        "what": "#20 and #21 are held to the build where it departs from the plan: what some data makes, where a run stands, how its reviews are numbered, and what a unit and a merge are called.",
+        "why": "The plan left these cases open or worded them otherwise, and the two languages could read them differently.",
         "when": "Document step: reconciling the consequences",
         "link": "consequences.md#4-sibling-units"
       },
       {
-        "what": "The work outside a tracking board that a unit waits for became a neighbouring issue, #55, and a known gap: the kind reads past one form of it and refuses the other.",
-        "why": "The skill's data gives both forms from a later commit than the one this kind was ported from.",
+        "entry": "downstream.0",
+        "what": "#11 builds on the modules as they were built: the names they give one another, their types and what their tests share.",
+        "why": "Each differs a little from the plan's lists.",
+        "when": "Document step: reconciling the consequences",
+        "link": "consequences.md#4-sibling-units"
+      },
+      {
+        "what": "The work outside a tracking board that a unit waits for is not read yet (#55): a closed issue among it is still named as holding the unit up, and a roadmap with a unit that comes after such work makes no document.",
+        "why": "The skill's data gained both forms after the commits this unit was ported from.",
         "when": "Document step: reconciling the consequences",
         "link": "consequences.md#5-neighbouring-issues"
       },
       {
-        "what": "The follow-up on continuous integration is met: both runs on the change's pull request, on Linux and on Windows, passed before the merge.",
+        "what": "A repair of #49, a repository named in another letter case, changes two functions of this kind too: the reader of a reference to an issue, and `referenceOf`.",
+        "why": "Each compares a repository's name itself, where the plan had only the shared functions do so.",
+        "when": "Document step: reconciling the consequences",
+        "link": "consequences.md#5-neighbouring-issues"
+      },
+      {
+        "what": "Four follow-ups added: how the two work boards count a run's reviews (#54), the work outside a tracking board (#55), the cases of real data that no fixture board shows, and what an element holds, copied once.",
+        "why": "The build, its tests and its run over real data showed them. Two that the plan already named have issues of their own now, #52 and #53.",
+        "when": "Document step: reconciling the consequences",
+        "link": "consequences.md#8-the-plans-assumptions-and-follow-ups-as-built"
+      },
+      {
+        "entry": "downstream.4",
+        "what": "The follow-up on a path that ends `.kts` is gone: the skill's template and its check read it whole, as this kind does.",
+        "why": "The skill changed while this unit was built. An HTML board drawn before keeps a link that leads to no file until it is drawn again.",
+        "when": "Document step: reconciling the consequences",
+        "link": "consequences.md#5-neighbouring-issues"
+      },
+      {
+        "what": "Known gaps recorded: no test holds the review that a finished fix answered, a `qaMax` of 0 is written as a number in three texts, and more cases of real data show on none of the sixteen fixture boards.",
+        "why": "Each is what the kind does as built, or what its tests do not reach, written down for the units after it.",
+        "when": "Document step: reconciling the consequences",
+        "link": "consequences.md#7-known-gaps"
+      },
+      {
+        "what": "The follow-up on continuous integration is met: both runs on the change's pull request, on Linux and on Windows at Node 22.12.0, passed before the merge.",
         "why": "The build had been measured only on Linux and on a later Node.",
         "when": "#10 landing",
         "link": "consequences.md#6-follow-ups-this-unit-leaves"
@@ -6655,7 +6711,8 @@
     "7": "../7-js-preview/dashboard.html",
     "8": "../8-js-work-board/dashboard.html",
     "9": "../9-js-org-work-board/dashboard.html",
-    "11": "../11-js-plan-board-tabs/dashboard.html"
+    "11": "../11-js-plan-board-tabs/dashboard.html",
+    "12": "../12-js-tooling/dashboard.html"
   },
   "links": {
     "workBoard": "../../index.html",

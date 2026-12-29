@@ -33,9 +33,9 @@ jobs:
     runs-on: ${{ matrix.runner }}
     # The limit only ends a job that hangs.
     timeout-minutes: 15
-    # Both runs always finish, so both checks always report. The test sets run on Linux and on Windows. The type check
-    # runs on Windows, the desktop the design builds in full, where the install also proves that the committed lock
-    # file installs the compiler.
+    # A failure of one run does not cancel the other, so both checks report, save where a newer push cancels the whole
+    # workflow run. The test sets run on Linux and on Windows. The type check runs on Windows, the desktop the design
+    # builds in full, where the install also proves that the committed lock file installs the compiler.
     strategy:
       fail-fast: false
       matrix:
@@ -73,6 +73,9 @@ jobs:
         run: npm ci
       - name: Test sets
         run: npm test
+      # The built file is made on both systems: that it can be is shown here, and what it does is held by the test sets.
+      - name: Built file
+        run: npm run build
       # The type check runs whatever the tests' outcome, so a failing test and a type error both report, and only after
       # an install that succeeded.
       - name: Type check

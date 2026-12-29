@@ -5,8 +5,9 @@ import { PAGE_START, previewPage } from "../preview/page.js";
 import { readArguments } from "./arguments.js";
 import { done, fileRefused, lineRefused } from "./command.js";
 import { readJsonFile, replaceFile } from "./files.js";
+import { problemLine } from "./problems.js";
 
-/** @import { Problem, Tree } from "../elements/types.js" */
+/** @import { Tree } from "../elements/types.js" */
 /** @import { Command, CommandResult } from "./command.js" */
 
 // The usage after the program's name, the line that states it, and what the help says after that line.
@@ -16,15 +17,6 @@ const ABOUT = Object.freeze([
   "draws a board-elements/1 document as one HTML file to look at",
   "--out <page>  the file to write: a new one, or a page this command wrote before, which it replaces",
 ]);
-
-/**
- * A problem of a document, as one line.
- * @param {Problem} problem
- * @returns {string}
- */
-function problemLine({ keyword, rule, at, message }) {
-  return `  ${keyword ?? rule} at ${at === "" ? "the document" : at}: ${message}`;
-}
 
 /**
  * Reads the document, validates it and writes its page.
@@ -56,7 +48,8 @@ function run(args) {
 /**
  * The preview command. Its exit codes: 0 when the page is written, or for help; 1 for a document that cannot be read or
  * has problems, or a page that cannot be written or is another's file; 2 for a command line it does not take. It
- * throws for a defect of the program, and for a page longer than the longest string.
+ * blocks until the files are read and written. It throws for a defect of the program, and for a page longer than the
+ * longest string.
  * @type {Command}
  */
 export const previewCommand = Object.freeze({ name: "preview", usage: USAGE, about: ABOUT, run });

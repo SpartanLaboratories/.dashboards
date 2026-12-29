@@ -1,7 +1,7 @@
 // Guards the settings of tsconfig.json that keep the type check whole: every setting in the file itself, in one
-// compilerOptions object, every .js file of src/, bin/ and test/ read and checked, strictly, with each of its checks
-// on, nothing emitted and the Node type definitions loaded. It holds those settings by name and no other. It reads the
-// file as it is in the tree, so it runs with nothing installed.
+// compilerOptions object, every .js file of src/, bin/, scripts/ and test/, and none beside them, read and checked,
+// strictly, with each of its checks on, nothing emitted and the Node type definitions loaded. It holds those settings
+// by name and no other. It reads the file as it is in the tree, so it runs with nothing installed.
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { describe, it } from "node:test";
@@ -34,9 +34,11 @@ describe("tsconfig.json", () => {
     // once, however its name is spelt. Accepts each string of the file, escapes included, and refuses to end one at a
     // quote that a backslash escapes; writes each again as JSON.stringify spells it, so that a name with an escape,
     // such as compiler\u004fptions, reads as the compiler reads it.
+    //language=RegExp
     const respelt = text.replace(/"(?:[^"\\]|\\.)*"/g, (quoted) => JSON.stringify(JSON.parse(quoted)));
     // Accepts the name compilerOptions in quotes and followed by a colon, a key at any depth. Refuses it as a value,
     // which no colon follows, and inside another string, where its quotes are escaped.
+    //language=RegExp
     const times = respelt.match(/"compilerOptions"\s*:/g)?.length ?? 0;
     if (times !== 1) {
       faults.push(`the key compilerOptions ${times} times`);
@@ -49,7 +51,7 @@ describe("tsconfig.json", () => {
     );
   });
 
-  it("checks the JavaScript of src/, bin/ and test/", () => {
+  it("checks the JavaScript of src/, bin/, scripts/ and test/", () => {
     /** @type {string[]} */
     const faults = [];
     for (const option of ["allowJs", "checkJs"]) {
@@ -57,11 +59,9 @@ describe("tsconfig.json", () => {
         faults.push(`${option} is not true`);
       }
     }
-    const include = config.include ?? [];
-    for (const glob of ["src/**/*.js", "bin/**/*.js", "test/**/*.js"]) {
-      if (!include.includes(glob)) {
-        faults.push(`include lacks ${glob}`);
-      }
+    const globs = new Set(["src/**/*.js", "bin/**/*.js", "scripts/**/*.js", "test/**/*.js"]);
+    for (const glob of globs.symmetricDifference(new Set(config.include))) {
+      faults.push(`include ${globs.has(glob) ? "lacks" : "also holds"} ${glob}`);
     }
     if (Object.hasOwn(config, "exclude")) {
       faults.push("there is an exclude field");
@@ -69,8 +69,8 @@ describe("tsconfig.json", () => {
     assert.deepEqual(
       faults,
       [],
-      "the type check reads and checks every .js file of src/, bin/ and test/, and tsconfig.json has: " +
-        faults.join("; "),
+      "the type check reads and checks every .js file of src/, bin/, scripts/ and test/, by those four globs alone, " +
+        `and tsconfig.json has: ${faults.join("; ")}`,
     );
   });
 
@@ -127,7 +127,7 @@ describe("tsconfig.json", () => {
     assert.equal(
       options["noEmit"],
       true,
-      "nothing of module 1 is compiled or emitted, the check is the only output: noEmit is true",
+      "the type check emits nothing: the built file is made from the source by scripts/build.js, and noEmit is true",
     );
   });
 

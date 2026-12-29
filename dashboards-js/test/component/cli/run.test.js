@@ -6,11 +6,12 @@ import { COMMANDS, run } from "../../../src/cli/run.js";
 
 const USAGE =
   "usage: dashboards <command>\n" +
+  "  elements <data> --out <document>  makes a board's data into its board-elements/1 document\n" +
   "  preview <document> --out <page>  draws a board-elements/1 document as one HTML file to look at\n";
 
 describe("src/cli/run.js", () => {
   it("holds each command once", () => {
-    assert.deepEqual(COMMANDS.map(({ name }) => name), ["preview"]);
+    assert.deepEqual(COMMANDS.map(({ name }) => name), ["elements", "preview"]);
     assert.ok(Object.isFrozen(COMMANDS) && COMMANDS.every((command) => Object.isFrozen(command)));
   });
 
@@ -38,6 +39,13 @@ describe("src/cli/run.js", () => {
       code: 2,
       out: "",
       err: `<document> must be given, and nothing more; received 2\n${usage}(--help prints this)\n`,
+    });
+    const elementsUsage = "usage: dashboards elements <data> --out <document>\n";
+    assert.ok(run(["elements", "--help"]).out.startsWith(elementsUsage));
+    assert.deepEqual(run(["elements", "a", "b", "--out", "c"]), {
+      code: 2,
+      out: "",
+      err: `<data> must be given, and nothing more; received 2\n${elementsUsage}(--help prints this)\n`,
     });
   });
 });

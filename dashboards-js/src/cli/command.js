@@ -11,7 +11,8 @@ import { plainText } from "../preview/text.js";
 
 /**
  * A command: its name, its usage after the program's name, the lines its own help prints after that, and what runs it
- * from the command line after its name. run throws for a defect of the program alone.
+ * from the command line after its name. run throws for a defect of the program, and for a text to write that is
+ * longer than the longest string.
  * @typedef {{
  *   readonly name: string;
  *   readonly usage: string;

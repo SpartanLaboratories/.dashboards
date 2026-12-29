@@ -169,7 +169,7 @@ pinned to the architecture's slice. The values fixed at each seam are given in f
 | The repository's state boards, which say that `dashboards-js` holds no source | The landing, which refreshes them | The state boards show module 1's two systems |
 | **Closed** ([issue 8][i8]). The first kind of board registered: `work-board/1`'s code, its fixture board and its expected document under `contract/fixtures/expected/`, and `src/boards/` in the list of `src.test.js` | [#8][i8], then [#9][i9] to [#11][i11] | The shipped registry holds a kind |
 | **Closed** ([issue 7][i7]). The plain HTML preview, which draws any tree | [#7][i7] | A tree seen |
-| The `elements` command and the built file | [#12][i12] | A data file's tree written |
+| **Closed** ([issue 12][i12]). The `elements` command and the built file | [#12][i12] | A data file's tree written |
 | The first release of module 1 | [#13][i13] | The exports a released surface |
 | The Kotlin reader held to the same documents and lists, every pattern of the contract read with ECMA-262's meaning | [#15][i15] | The two languages read one document alike |
 | An adapter of a problem to Standard Schema's issue (`{ message, path }`) | A change of its own, if a consumer asks for one | The problems read by tools built on Standard Schema |

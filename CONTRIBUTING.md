@@ -26,7 +26,21 @@ their first unit on. Neither starts the other.
 
 - The code is plain JavaScript in ES modules. A relative import carries its `.js` extension, which `nodenext`
   resolution requires.
-- Types are written as JSDoc and checked by the type check. Nothing is compiled or emitted.
+- Types are written as JSDoc and checked by the type check, which emits nothing. No tool rewrites the source: the one
+  file made from it, `dist/dashboards-js.cjs`, holds each module's text as it stands, save for three things: its
+  imports and exports take the built file's form, each CRLF becomes a line feed, and a first line that begins with `#!`
+  is left empty.
+- In `src/` and `bin/` an import or an export takes one of three forms, each beginning its line:
+  `import { … } from "…";`, on one line or several; `export const <name>` or `export function <name>`, one name to a
+  declaration; and `export { … } from "…";`. In braces stand names alone, with an `as` where one is renamed: no comment
+  and no `default`. A specifier stands in double quotes. A module of types alone, a `types.js`, ends in `export {};`,
+  and only JSDoc names it. Nothing is imported dynamically, no modules import one another in a circle, no `import.meta`
+  and no top-level `await` stands there, and no line of a comment or a template begins with `import` or `export`. The
+  one built file is made from these forms: `scripts/built-file.js` refuses another form and a circle, and
+  `test/gating/scripts/built-file.test.js` runs it on the source; an `import.meta` or a top-level `await` fails where
+  the file is compiled as a script, before it is written, or where the end-to-end tests run it; and
+  `test/gating/src.test.js` refuses a dynamic import. No check refuses a line of a comment or a template that is itself
+  one of the three forms: the built file holds it changed, as it does a statement.
 - The package has no dependency at run time. Its only dependencies are for development, each pinned to an exact
   version: the checker, the Node type definitions and the JSON Schema validator the tests use. The manifest's gating
   test fails a manifest that adds a dependency at run time, or a development dependency with a range.
@@ -39,14 +53,17 @@ their first unit on. Neither starts the other.
   - `@overload` on an arrow function or a function expression, which the checker ignores without an error.
 - Tests use `node:test` and `node:assert/strict`. A test imports Node's own modules, the package's own files, and, of
   what `npm ci` installs, only the JSON Schema validator, as `import { Ajv2020 } from "ajv/dist/2020.js";` (the default
-  import and the path without `.js` fail the type check). So the test sets run after `npm ci`. Code under `src/` and
-  `bin/` imports no package; `test/gating/src.test.js` holds that.
+  import and the path without `.js` fail the type check). So the test sets run after `npm ci`. Code under `src/`, `bin/`
+  and `scripts/` imports no package; `test/gating/src.test.js` holds that.
 - Code under `src/boards/`, `src/elements/`, `src/kinds/` and `src/preview/` is pure: it imports no package and no Node
   module, only files of `src/`, reads no file and no clock, and reaches nothing under `contract/`;
   `test/gating/src.test.js` holds it, with two allowances: `src/preview/script.js` imports `node:crypto`, for the hash
-  in the page's policy, and `src/preview/page-script.js` names `Date`, which runs in the page. Only `src/cli/` and
-  `bin/` read and write files. What the package needs from the contract it holds as its own copies, which gating tests
-  hold to the contract's files. `package.json`'s `exports` names `./src/index.js` alone.
+  in the page's policy, and `src/preview/page-script.js` names `Date`, which runs in the page. Only `src/cli/`, `bin/`
+  and `scripts/` read and write files. What the package needs from the contract it holds as its own copies, which gating
+  tests hold to the contract's files. `package.json`'s `exports` names `./src/index.js` alone.
+- `scripts/` holds what makes the built file: `built-file.js`, its text from the source it is given, and `build.js`,
+  which reads the source and writes the file. They are type checked as `src/` is, run with Node alone, and are no part
+  of what the package exports or of the built file.
 - A kind of board stands in `src/boards/<kind>/` and is added to the registry in `src/kinds/shipped.js`; what two kinds
   share stands in `src/boards/`, and what the boards of runs share, the repository work board and the org work board, in
   `src/boards/runs/`, which is no kind. `test/gating/folders.test.js` holds which of these folders may import from
@@ -81,13 +98,13 @@ their first unit on. Neither starts the other.
   script, `test:<set>`, and `npm test` runs all six. The manifest's gating test fails a folder, a test file or a
   script that breaks this.
 - `tsconfig.json` is plain JSON, with no comment, and holds every setting itself, in one `compilerOptions` object, with
-  no `extends`. It checks every `.js` file of `src/`, `bin/` and `test/`, strictly, with none of its checks turned off,
-  and emits nothing. Its gating test holds these settings by name, and no other: no `extends` and no `exclude` field;
-  the key `compilerOptions` named once in the file, since the compiler merges two such objects; the three globs of
-  `include`; `allowJs`, `checkJs`, `noEmit`, `strict` and the seven checks set beside `strict`, each `true`; none of
-  the checks that `strict` or the compiler turns on by default set to `false`, save `alwaysStrict`, which the compiler
-  itself refuses set to `false`; `noCheck` not `true`; and `types` `["node"]`. A change to any other setting is
-  checked against this rule by hand.
+  no `extends`. It checks every `.js` file of `src/`, `bin/`, `scripts/` and `test/`, strictly, with none of its checks
+  turned off, and emits nothing. Its gating test holds these settings by name, and no other: no `extends` and no
+  `exclude` field; the key `compilerOptions` named once in the file, since the compiler merges two such objects; the
+  four globs of `include`, and no other; `allowJs`, `checkJs`, `noEmit`, `strict` and the seven checks set beside
+  `strict`, each `true`; none of the checks that `strict` or the compiler turns on by default set to `false`, save
+  `alwaysStrict`, which the compiler itself refuses set to `false`; `noCheck` not `true`; and `types` `["node"]`. A
+  change to any other setting is checked against this rule by hand.
 - The `typecheck` script is `tsc -p .`, with no option of its own: an option on its command line would override
   `tsconfig.json`. The manifest's gating test fails any other script.
 
@@ -101,6 +118,7 @@ All of them run from `dashboards-js/`:
 | `npm test` | every test set; needs `npm ci` first |
 | `npm run test:<set>` | one test set; needs `npm ci` first |
 | `npm run typecheck` | the type check, `tsc -p .`; needs `npm ci` first |
+| `npm run build` | makes the one built file, `dist/dashboards-js.cjs`; needs Node alone |
 
 Node 22.12.0 is the floor; a later release runs them too. The commands of later modules arrive with them.
 
@@ -161,9 +179,10 @@ not. So:
 ## Continuous integration
 
 `.github/workflows/ci.yml` runs one job, `dashboards-js`, in two runs: `dashboards-js (Linux)` on `ubuntu-latest` and
-`dashboards-js (Windows)` on `windows-latest`, both at Node 22.12.0. Each installs from the lock file, then runs every
-test set; the Windows run then runs the type check, after an install that succeeded and whatever the tests' outcome. No
-test reads the workflow: a change to it keeps the rules below by hand.
+`dashboards-js (Windows)` on `windows-latest`, both at Node 22.12.0. Each installs from the lock file, runs every test
+set and then makes the built file; the Windows run then runs the type check, after an install that succeeded and
+whatever the tests' outcome. No condition stands on the step that makes the file: a run whose tests fail skips it, and
+has failed already. No test reads the workflow: a change to it keeps the rules below by hand.
 
 - **The runs' names are a contract.** They are the names under which the ruleset on `main` requires the two checks,
   once it is applied after the workflow's first run (Repository settings, below). The ruleset is a repository setting

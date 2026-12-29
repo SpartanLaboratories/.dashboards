@@ -20,5 +20,7 @@ desktop.ini
 *.swp
 *.swo
 *~
+# The built file of dashboards-js, made on demand by dashboards-js/scripts/build.js.
+dashboards-js/dist/
 # No bin/, build/ or out/ is ignored: dashboards-js/bin/ is source. The change that adds the Gradle build adds the
 # lines for its outputs here, written so that none catches dashboards-js/bin/.
