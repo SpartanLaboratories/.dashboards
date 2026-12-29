@@ -9,11 +9,12 @@ is what every module is held to.
 
 ## Status
 
-Nothing is released. `dashboards-js` is at `0.1.0-SNAPSHOT` and holds the Elements, Board kinds and Preview systems, the
-`preview` command and three kinds of board, the repository work board, the org work board and the issue board, which a
-tracking issue's board is too: its test sets, its type check and its continuous integration exist. The contract's
-schemas, token sets and the documents every module is tested against are in [`contract/`](contract/README.md), with the
-tests that hold them. Modules 2 to 4 are planned, and each waits for something:
+Nothing is released. `dashboards-js` is at `0.1.0-SNAPSHOT` and holds the Elements, Board kinds, Preview and Tooling
+systems, the `elements` and `preview` commands, the build of the one file that carries all of it, and three kinds of
+board, the repository work board, the org work board and the issue board, which a tracking issue's board is too: its
+test sets, its type check and its continuous integration exist. The contract's schemas, token sets and the documents
+every module is tested against are in [`contract/`](contract/README.md), with the tests that hold them. Modules 2 to 4
+are planned, and each waits for something:
 
 - module 1 waits for nothing outside the repository;
 - modules 2 and 3 wait for the organization's build framework,
@@ -24,7 +25,7 @@ tests that hold them. Modules 2 to 4 are planned, and each waits for something:
 
 | Module | Folders | What it is | State |
 |---|---|---|---|
-| 1 | `dashboards-js/` | a JavaScript module that holds the abstractions of dashboards: what a dashboard is, apart from any one way of drawing it | Elements, Board kinds and Preview built; three kinds of board, the repository work board, the org work board and the issue board, all but its Tab Source |
+| 1 | `dashboards-js/` | a JavaScript module that holds the abstractions of dashboards: what a dashboard is, apart from any one way of drawing it | Elements, Board kinds, Preview and Tooling built, with the commands `elements` and `preview` and the build of the one file that carries the module; three kinds of board, the repository work board, the org work board and the issue board, all but its Tab Source |
 | 2 | `dashboards-core/`, `dashboards-desktop/` | a Kotlin library that holds the same abstractions for Kotlin code, and everything the Kotlin applications share that draws nothing | planned |
 | 3 | `app-compose/`, `app-compose-desktop/`, `app-compose-web/`, `app-compose-server/` | a rewrite from the ground up, in Kotlin with Compose Multiplatform, for the web and the desktop | planned |
 | 4 | `app-spartan-desktop/` | a desktop application that displays the dashboards locally, drawn with SpartanUI | planned |
@@ -33,18 +34,19 @@ Only `dashboards-js/` exists. The other folders are named as the design plans th
 
 ## What `dashboards-js` holds
 
-`dashboards-js` holds the Elements, Board kinds and Preview systems. Elements and Board kinds stand under one entry
-point, `@spartanlaboratories/dashboards` (`src/index.js`); no other path of the package can be imported, and the preview
-is reached by its command alone. The entry point exports one constructor for each of the 31 kinds of element, the 7
-marks, the 7 actions and the 4 placements, and `boardElements` for the top level of a `board-elements/1` document, each
-returning a frozen plain value in the form a writer of the contract writes; `validate`, which reads a `board-elements/1`
-document as a reader of the contract reads it; and the registry of board kinds, an immutable value shipped as
-`boardKinds` with three kinds, the repository work board, the org work board and the issue board, with `addBoardKind`,
-`boardKindById`, `boardKindOfDocument` and the builders `success`, `failure` and `ruleProblem` for a kind's code. It
-also exports, as JSDoc types, the forms a consumer names: `Tree`, `BoardElement` and one type for each kind of element,
-mark, action and placement, the named values such as `Tone`, the forms of a part such as `Part`, `Problem` with
-`SchemaProblem` and `RuleProblem`, and `BoardKindId`, `BoardKind`, `BoardKinds` and `Outcome`. Everything it exports is
-pure. From `dashboards-js/`, this module runs as written:
+`dashboards-js` holds the Elements, Board kinds, Preview and Tooling systems. Elements and Board kinds stand under one
+entry point, `@spartanlaboratories/dashboards` (`src/index.js`); no other path of the package can be imported. Two
+commands stand over the systems: `elements` makes a board's data into its document, and `preview` draws a document; the
+preview is reached by its command alone. The entry point exports one constructor for each of the 31 kinds of element,
+the 7 marks, the 7 actions and the 4 placements, and `boardElements` for the top level of a `board-elements/1` document,
+each returning a frozen plain value in the form a writer of the contract writes; `validate`, which reads a
+`board-elements/1` document as a reader of the contract reads it; and the registry of board kinds, an immutable value
+shipped as `boardKinds` with three kinds, the repository work board, the org work board and the issue board, with
+`addBoardKind`, `boardKindById`, `boardKindOfDocument` and the builders `success`, `failure` and `ruleProblem` for a
+kind's code. It also exports, as JSDoc types, the forms a consumer names: `Tree`, `BoardElement` and one type for each
+kind of element, mark, action and placement, the named values such as `Tone`, the forms of a part such as `Part`,
+`Problem` with `SchemaProblem` and `RuleProblem`, and `BoardKindId`, `BoardKind`, `BoardKinds` and `Outcome`. Everything
+it exports is pure. From `dashboards-js/`, this module runs as written:
 
 ```js
 import {
@@ -96,6 +98,24 @@ and `boardKindOfDocument` answer `undefined` where they find no kind.
 
 The package is private, at `0.1.0-SNAPSHOT`, and not yet released; the contract it writes is Experimental.
 
+## Making a board's document
+
+The `elements` command reads one board's data file, such as a `board.json` or a `plan.json`, and writes the board's
+`board-elements/1` document. From `dashboards-js/`, with Node alone:
+
+```sh
+node bin/dashboards.js elements ../contract/fixtures/boards/example-owner/example-repo/docs/plans/board.json --out <document>
+```
+
+The schema the data names says which kind of board reads it. Data with problems writes nothing, and the command prints
+every problem at once, each by its rule and its place. The document is one line of JSON, which
+[`preview`](#looking-at-a-document) draws.
+
+`--out` names a new file, or one that begins as this command's own documents do, `{"schema":"board-elements/1",`, which
+it replaces; any other file is left as it is. The command exits with 0 when the document is written, 1 for a file (data
+that cannot be read or has problems, or a document that cannot be written or is another's file) and 2 for a command line
+it does not take. The command line is Experimental.
+
 ## Looking at a document
 
 The preview draws any valid `board-elements/1` document as one HTML file to look at. From `dashboards-js/`, with Node
@@ -113,6 +133,28 @@ nothing.
 `--out` names a new file, or one this command wrote before, which it replaces; any other file is left as it is. The
 command exits with 0 when the file is written, 1 for a file (a document that cannot be read or has problems, or a file
 that cannot be written) and 2 for a command line it does not take. The command line is Experimental.
+
+## The one built file
+
+All of `dashboards-js` can be made into one file, `dashboards-js/dist/dashboards-js.cjs`, with Node alone and nothing
+installed. From `dashboards-js/`:
+
+```sh
+node scripts/build.js
+```
+
+`npm run build` does the same. The file is not in the repository. It needs Node 22.12.0 or a later release, and nothing
+beside it. Run, it is the same program: `node dist/dashboards-js.cjs --help` prints the commands. Required, it gives
+what the package's entry point exports:
+
+```sh
+node -e "const { boardKinds } = require('./dist/dashboards-js.cjs'); console.log(boardKinds.kinds.map((kind) => kind.id))"
+```
+
+Its first line names the version it was made of, and the build prints its size and its SHA-256, by which a copy is
+checked. The file is Experimental.
+
+An install of the package from a checkout, by its path, gives the program the name `dashboards`.
 
 ## The repository work board
 
@@ -208,10 +250,11 @@ and no clock.
 The package needs Node 22.12.0 or a later release. From `dashboards-js/`:
 
 - `npm ci` installs the package's development dependencies from the lock file (the checker, the Node type
-  definitions and the JSON Schema validator the tests use), and comes first;
+  definitions and the JSON Schema validator the tests use), and comes first for the tests and the type check;
 - `npm test` then runs every test set;
 - `npm run test:<set>` runs one set: `gating`, `component`, `integration`, `deterministic`, `e2e` or `nonfunctional`;
-- `npm run typecheck` runs the type check: TypeScript over the package's JSDoc.
+- `npm run typecheck` runs the type check: TypeScript over the package's JSDoc;
+- `npm run build` makes [the one built file](#the-one-built-file), and needs Node alone.
 
 [`CONTRIBUTING.md`](CONTRIBUTING.md#build-and-test-commands) has the commands as a table, and
 [the lock file's rules](CONTRIBUTING.md#the-lock-file).
@@ -219,7 +262,8 @@ The package needs Node 22.12.0 or a later release. From `dashboards-js/`:
 ## Continuous integration
 
 [`.github/workflows/ci.yml`](.github/workflows/ci.yml) installs from the lock file and runs the test sets on Linux and
-on Windows at Node 22.12.0, and the type check on Windows, on every push and pull request to `main`.
+on Windows at Node 22.12.0, then makes the built file on both, and runs the type check on Windows, on every push and
+pull request to `main`.
 [`CONTRIBUTING.md`](CONTRIBUTING.md#continuous-integration) says what its checks are.
 
 ## Documentation

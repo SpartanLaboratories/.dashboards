@@ -70,6 +70,12 @@ organization's [versioning rule](https://github.com/SpartanLaboratories/.github/
   show the new Tabs. It names nine more forms of selection key: an as-built state's statements, a stage, a Row at a
   stage, the test classes of one set linked to a Row, a test class, an entry of the consequences, a new interface or
   abstract class of an ABI dump, a folder and a file.
+- The Tooling of `dashboards-js`, whole: the command `elements <data> --out <document>`, which makes one board's data
+  into its `board-elements/1` document on one line, prints every problem of the data and writes nothing for data that
+  has one, and replaces only a document it wrote itself; the one built file, `dist/dashboards-js.cjs`, all of module 1
+  as one CommonJS file for Node, made from the source by `npm run build` with nothing installed, which runs as the
+  program does and can be required; the program's name `dashboards`, by the manifest's `bin`; and a step in both runs
+  of continuous integration that makes the file.
 
 ### Changed
 
