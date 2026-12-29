@@ -110,7 +110,9 @@ later unit is pinned to the architecture's slice. The values fixed at each seam 
     `CommandResult`'s three builders, so that the exit codes keep one meaning: 0 written, 1 a file, 2 the command line.
   - The refusal of an unknown option is there already, and holds for every command that reads its line with
     `readArguments`.
-  - `replaceFile` replaces a file that begins with a given text; a JSON document has no such start, so what `elements`
+  - **Noted 2026-12-29 ([issue 12][i12]):** a document of the command's own is known by its start,
+    `{"schema":"board-elements/1",`, since the command writes it on one line with `schema` first.
+    `replaceFile` replaces a file that begins with a given text; a JSON document has no such start, so what `elements`
     may replace is that unit's to settle. On Windows it refuses, for every command, a name that stands for a stream
     inside a file.
   - The one built file carries the text of `pageScript` unchanged. A build that shortens, renames or adds helpers to
@@ -146,7 +148,7 @@ later unit is pinned to the architecture's slice. The values fixed at each seam 
 | **Closed** ([pull request 46](https://github.com/SpartanLaboratories/.dashboards/pull/46); section 8). Both runs of continuous integration on the change's pull request: every test set at Node 22.12.0, the command on Linux and on Windows, and the Windows run's type check | The change's pull request, before it merges | The package shown on its floor and the command on both systems ([`plan.md`, Assumptions](plan.md#assumptions), A4) |
 | The repository's state boards, which show `dashboards-js` with two systems and no command | The landing, which refreshes them | The state boards show the Preview system and the first command of the Tooling system |
 | **Closed** ([issue 8][i8]): the three expected documents, read through in the preview. The first expected document read through in the preview | [#8][i8] | A document seen before it is committed |
-| The `elements` command beside `preview`, and the one built file with the page's script unchanged | [#12][i12] | A data file's document written, and the tool as one file |
+| **Closed** ([issue 12][i12]). The `elements` command beside `preview`, and the one built file with the page's script unchanged | [#12][i12] | A data file's document written, and the tool as one file |
 | The preview checked in Firefox and in Safari, where neither is at hand when this lands | The first change to the preview on a machine that has them; the first release, [#13][i13], at the latest | The page shown in the two browsers it was not run in ([`plan.md`, Assumptions](plan.md#assumptions), A1) |
 | Three parts of the check by hand, not seen in Edge or Chrome: a reload that keeps the checkbox ticked, the print preview's own window, the page having been printed to PDF, and a contrast theme of the system itself, forced colours having been seen by the browsers' own switch ([`final-implementation.md`, The browser checks](final-implementation.md#the-browser-checks)) | The next check of the preview by hand | Steps 4, 5 and 6 of the check seen whole |
 
@@ -187,7 +189,9 @@ built file is [#12][i12]'s.
 - **A2, a browser of 2024 or later: held** in Edge 159 and Chrome 159. No older one was run. With the rules that need
   `:has()` made void in the two, a Group that a line joins is as wide as the page and has its faint edge there, on which
   the line ends, as the plan says.
-- **A3, `Function.prototype.toString` gives the script's source text: held** in Node 24.19.0, by
+- **Noted 2026-12-29 ([issue 12][i12]):** the built file keeps the text: `test/gating/scripts/built-file.test.js` finds
+  it whole in the file, and `test/e2e/scripts/build.test.js` compares a page the file writes with the source's.
+  **A3, `Function.prototype.toString` gives the script's source text: held** in Node 24.19.0, by
   `test/gating/preview/page-script.test.js`, which compares it with the module's. That the one built file keeps the
   text is [#12][i12]'s to show (section 4).
 - **Closed** ([pull request 46](https://github.com/SpartanLaboratories/.dashboards/pull/46); the note above). **A4, Node

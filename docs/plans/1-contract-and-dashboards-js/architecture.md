@@ -95,6 +95,9 @@ of it (`GUIDANCE.md`, `plan/scripts/…`, `system/…`, `templates/…`, `verify
    continuous integration runs both. Once unit 11 has landed, `./gradlew build` passes from a clean clone on a
    machine whose only Node is the one the Kotlin toolchain fetches for itself, and continuous integration runs
    it, the web application's distribution among what it builds.
+   > **Noted 2026-12-29 ([issue 12](https://github.com/SpartanLaboratories/.dashboards/issues/12)):** as built, Node
+   > alone makes the one built file, with nothing installed, and both runs of continuous integration make it after
+   > the tests; the tests run after `npm ci`, since they import the JSON Schema validator.
 2. For every fixture board, the JavaScript definition makes an element tree that is valid against the contract
    and equal to the fixture's golden tree, and the Kotlin definition makes the same tree from the same data on
    each of its targets. The Kotlin library reads every valid document among the fixtures and writes it back
