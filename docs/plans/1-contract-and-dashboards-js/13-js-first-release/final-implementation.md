@@ -113,13 +113,15 @@ no element of an unknown kind, every connector drawn.
   defect of what writes the data. A copy without the four repeats passes both commands.
 
 **Looked at by eye:** all 108 pages, each in part. Four AI agents looked at one sheet of pictures for each page, 1,385
-pictures in all: the first 1,280 by 1,100 px of its head, of each main Tab, of the inspector, of the Legends and of the
-footer, drawn at half size, with some of them opened at full size. That is about a fifteenth of the pages' length. What
-they reported was looked up in the code and, where it could be counted, in the documents.
+pictures in all, and a fifth at 133 more that the sheets had left out: the head of the Tab Final state on 100 boards,
+and 33 parts of the work board of `KotlinBottools`. Together they show the first screen of each page's head, of each
+main Tab, of the inspector, of the Legends and of the footer: 1,280 by 1,100 px, or 640 px of Final state's head, drawn
+at half size, with some opened at full size. That is less than a tenth of the pages' length. What was reported was
+looked up in the code and, where it could be counted, in the documents.
 
 | What was found | Issue |
 |---|---|
-| Evidence written as code with a line keeps a lone backtick and is placed in the wrong folder: 814 references on 55 boards | [#85][i85] |
+| Evidence written as code with a line keeps a lone backtick: 814 references on 55 boards. Where the path is written from the repository's root, it is also placed in the wrong folder | [#85][i85] |
 | Backticks, links and bold of the data shown as characters | [#86][i86] |
 | Words that read false or unclear: one name for several colours, a count over its limit, days that end early, and five more | [#87][i87] |
 | Four boards of `KotlinBottools` have paths too long for a document's key, so a link to them opens a file | [#88][i88] |

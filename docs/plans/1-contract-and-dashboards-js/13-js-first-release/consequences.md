@@ -74,7 +74,7 @@ versions alone from this change on. Of the later units:
     [#80][i80], a bar's part cannot say that it is planned, which is the contract's to add; [#81][i81], the Timeline's
     Legend leaves out kinds of work with no time; [#82][i82], small things left out or said loosely; [#83][i83], the
     place of a Row's evidence given as a short path; [#85][i85], evidence written as code with a line keeps a lone
-    backtick and is placed in the wrong folder; [#86][i86], backticks, links and bold are shown as characters;
+    backtick, and a path from the repository's root is placed in the wrong folder; [#86][i86], backticks, links and bold are shown as characters;
     [#87][i87], words that read false or unclear on real boards' data;
   - of the contract: [#88][i88], four real boards have paths longer than a document's key may be;
   - of the preview: [#63][i63], words cover the figure of issues filed and landed; [#65][i65], a list beside a wide
