@@ -41,9 +41,9 @@ The contract does not change: no schema, no colour, no fixture and no word of it
   comment; `bin/dashboards.js`, by the first line that names its interpreter and by its mode, 100755; `package.json` and
   `package-lock.json`; and `tsconfig.json`, by a fourth glob.
 - **In `dashboards-js/test/`:** six test files are new, two in the component set and one each in the integration,
-  gating, deterministic and e2e sets; six are changed, the two tests of `run.js`, the guards of the manifest, of
-  `tsconfig.json` and of the imports, and the program's own test ([`plan.md`, Cases](plan.md#cases)).
-  `test/<set>/scripts/` is a new folder in four sets.
+  gating, deterministic and e2e sets; seven are changed, the two tests of `run.js`, that of `files.js`, the guards of
+  the manifest, of `tsconfig.json` and of the imports, and the program's own test
+  ([`plan.md`, Cases](plan.md#cases)). `test/<set>/scripts/` is a new folder in four sets.
 - **Changed elsewhere:** `.github/workflows/ci.yml`, by one step; `.gitignore`; `README.md`, `CONTRIBUTING.md` and
   `CHANGELOG.md`; the design, by one note on its first acceptance; and the records of
   [#6](../6-js-elements/consequences.md), [#7](../7-js-preview/consequences.md),
@@ -66,9 +66,10 @@ The contract does not change: no schema, no colour, no fixture and no word of it
 
 - **Imports and exports in `src/` and `bin/`** keep to three forms, each at the start of its line, with the specifier in
   double quotes: `import { … } from "…";`, `export const` or `export function` with one name, and
-  `export { … } from "…";`. There is no dynamic import, no circle of imports, no `import.meta` and no top-level `await`.
-  Every module holds to this already, though nothing asked for it. From here on another form fails the build and its
-  tests, which name the file and the line of a statement they cannot take. A module that needs one brings it to
+  `export { … } from "…";`. In braces stand names alone, with an `as` where one is renamed: no comment and no
+  `default`. There is no dynamic import, no circle of imports, no `import.meta` and no top-level `await`. Every module
+  holds to this already, though nothing asked for it. From here on another form fails the build and its tests, which
+  name the file and the line of a statement they cannot take. A module that needs one brings it to
   `scripts/built-file.js` and that file's tests in the same change.
 - **A module of `src/` or `bin/` reads no file that stands beside it.** The built file is one file, alone in its folder:
   what the package needs of the contract it holds in its code, as the preview's colours stand in
@@ -197,7 +198,8 @@ later change or a user can run into:
 | Of the real boards in a private repository only counts and the rules that refused are on record | Whoever has that repository can run them again | A board there is refused for a reason its rule alone does not tell, and the record does not say so |
 | The command `dashboards` after an install is started once, by hand, on Linux. No test installs the package, and none starts it by that name on Windows, where npm writes the command that starts it | The gating test of the manifest, for `bin` and the file's first line; on Linux the program started by its own first line | An install on Windows gives a command that does not start, and every test passes |
 | The builder does not check a name imported from one of Node's own modules: in the built file such a name is `undefined`, where an import would end the program | The test sets, which run the source, where Node checks it | A build of a source that was never run gives a file that fails only where the name is used |
-| A line of a template or of a comment that is, word for word, one of the three forms would be changed in the built file, and the build says nothing | No line of the source is one; the documents and pages of the built file compared with the source's | A text the program prints or writes differs between the built file and the source |
+| A line of a template or of a comment that is, word for word, one of the three forms would be changed in the built file, and the build says nothing | The rule in `CONTRIBUTING.md`, which no line of the source breaks; the documents and pages of the built file compared with the source's | A text the program prints or writes differs between the built file and the source |
+| Code that asks whether `module`, `exports`, `require`, `__filename` or `__dirname` is there gets another answer in the built file, a CommonJS script, than in the source, whose files are ES modules | No file of `src/` or `bin/` asks; the documents, the pages and the exports of the built file compared with the source's | A module takes one way in the source and another in the built file |
 | A document this command wrote for an earlier major of `board-elements` is not known as its own | The answer says that the file is left as it is; it is deleted by hand | The command refuses to replace a document that it wrote itself, before the contract moved |
 | No test reads the workflow, its new step among it | The rules in `CONTRIBUTING.md`; the two runs read on the pull request | The step goes with a later change, the built file is made by no run, and both checks pass |
 | The README's commands, which no test reads | Their run once as written | An option is renamed, the README still gives the old name, and every test passes |

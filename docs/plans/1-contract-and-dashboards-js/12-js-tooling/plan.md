@@ -11,7 +11,9 @@ Architecture: [`../architecture.md`](../architecture.md), unit `js-tooling`; it 
 [8.8](../architecture.md#88-the-organizations-rules), [9](../architecture.md#9-extension-and-stability),
 [11](../architecture.md#11-decomposition) and [12](../architecture.md#12-risks-at-the-systems-level).
 
-Branch: `feat/issue-12-js-tooling`.
+Branch: `feat/issue-12-js-tooling`. At `9c68b05` it holds this unit's code as [an earlier form of this
+plan](superseded/plan-2026-12-29.md) has it; [Edits to the code as it stands](#edits-to-the-code-as-it-stands) brings it
+to this one.
 
 Research: none. The unit rests on the design, the package's code and what [Current state](#current-state) gives; the one
 finding it reuses is #7's,
@@ -27,7 +29,9 @@ Status: planning only. No version moves: `dashboards-js` stays private at `0.1.0
 1. `node dashboards-js/bin/dashboards.js elements <data> --out <document>` reads one board's data file, finds the kind
    of board by the schema the data names, and writes the board's document. `--out` must be given. A run reads one data
    file. On success it prints `wrote <document>`.
-2. Data with a fault writes nothing, and every fault is printed at once.
+2. Data with a fault writes nothing, and the faults the board's kind finds are printed together. One run need not show
+   every fault of the data: the two work boards' kinds look for issues nested deeper than 32 levels only in a
+   repository's data that has no other fault.
 3. The document is one line: `JSON.stringify` of what the kind's code makes, and a final line feed, UTF-8 with no byte
    order mark. It is validated before it is written.
 4. `--out` names a new file, or one that begins exactly as this command's own files begin,
@@ -35,9 +39,9 @@ Status: planning only. No version moves: `dashboards-js` stays private at `0.1.0
 5. An option the command does not know is refused, as every command of the program refuses it.
 6. `dashboards-js/dist/dashboards-js.cjs` carries all of module 1. It is made from the package's own source, on demand,
    with Node alone, with no bundler and no development dependency added. It is for Node only, and is not committed:
-   `dist/` is ignored by git and stands outside the type check. The source's text and comments stand in it unchanged.
-   `require` gives exactly the entry point's exports; run, it gives both commands. Its first line holds its version,
-   taken from the manifest; there is no `--version` option.
+   `dist/` is ignored by git and stands outside the type check. The source's text and comments stand in it unchanged,
+   and a name means there what it means in the source. `require` gives exactly the entry point's exports; run, it gives
+   both commands. Its first line holds its version, taken from the manifest; there is no `--version` option.
 7. `package.json` gains `bin`, so that an installed package gives a command `dashboards`. The package stays private at
    `0.1.0-SNAPSHOT`.
 8. Continuous integration makes the file inside its two existing checks, whose names do not change.
@@ -55,7 +59,8 @@ Status: planning only. No version moves: `dashboards-js` stays private at `0.1.0
    file.
 3. The built file, alone in a folder, gives the same documents, pages, exports and exit codes as the source, with
    nothing on standard error.
-4. No file but one of the command's own is replaced; data at fault writes nothing and prints every fault.
+4. No file is replaced but one that begins as the command's own documents do; data at fault writes nothing, and the
+   faults its kind finds are printed together.
 5. Both runs of continuous integration pass on the change's pull request, each making the file.
 6. The real boards at hand are run and recorded, and nothing private is in the record.
 7. The documents say what the unit adds; the wording checks find nothing; every link and anchor resolves; what must not
@@ -117,12 +122,12 @@ line numbers are those of the baseline.
 
 | Fact | Source |
 |---|---|
-| Node gives a CommonJS file's exports to an `import` by name where its static analysis finds them, by "common syntax patterns"; `module.exports = { a, b };` written out is one | [Node 22, CommonJS namespaces](https://nodejs.org/docs/latest-v22.x/api/esm.html#commonjs-namespaces) |
+| Node gives a CommonJS file's exports to an `import` by name where its static analysis finds them, by "common syntax patterns"; `exports.name = …;` is the one its example shows | [Node 22, CommonJS namespaces](https://nodejs.org/docs/latest-v22.x/api/esm.html#commonjs-namespaces) |
 | `require()` of an ES module works without a flag from Node 22.12.0 and prints an experimental warning until 22.13.0, so at the floor an ES module file would print one for each script that requires it; a CommonJS file prints none | [Node 22, loading ES modules with `require()`](https://nodejs.org/docs/latest-v22.x/api/modules.html#loading-ecmascript-modules-using-require) |
 | A file that `bin` names must begin with `#!/usr/bin/env node`, or it is started without Node | [npm, `package.json`, `bin`](https://docs.npmjs.com/cli/v10/configuring-npm/package-json#bin) |
 | Taking the word `export` away and nothing else leaves a function's source text as it is; esbuild prints it anew and may add helpers, Rollup indents it | [the script from modules](../7-js-preview/research/script-from-modules.md#pitfalls-and-regrets) |
 
-**Measured on Linux.** Made from the source at `b65e83a`, the built file is some 1.28 MB (0.32 MB compressed), some two
+**Measured on Linux.** Made from the branch's source, the built file is some 1.28 MB (0.32 MB compressed), some two
 fifths of it comments; it gives 59 names; it is made in under a tenth of a second; and it has the same bytes made with
 Node 22.12.0 and with 22.24.0. At both, alone in a folder of its own, it gives for all 23 fixture boards the document
 and the page the source gives, byte for byte, and prints nothing on standard error. `npm install` of the
@@ -209,10 +214,10 @@ uses them in. The answers, word for word (`<data>` and `<document>` as given on 
 | What happens | Code | Output |
 |---|---|---|
 | written | 0 | `wrote <document>` on standard output |
-| `--help`, `-h` | 0 | `usage: dashboards elements <data> --out <document>`, then `makes a board's data into its board-elements/1 document`, then `--out <document>  the file to write: a new one, or a document this command wrote before, which it replaces` |
+| `--help`, `-h` | 0 | `usage: dashboards elements <data> --out <document>`, then `makes a board's data into its board-elements/1 document`, then `--out <document>  the file to write: a new one, or one that begins as the command's documents do, which it replaces` |
 | the data cannot be read, or is no JSON in UTF-8 | 1 | `readJsonFile`'s message |
 | no kind of the registry reads it | 1 | `<data> is no board's data: its schema is none of work-board/1, org-work-board/1, org-work-board/2, plan-board/1` |
-| the data has faults | 1 | `<data> is no valid work-board data:` (the kind's id), then a line for each fault, `  <rule> at <place>: <words>`, such as `  field-required at the document: must hold the field "repo"` |
+| the data has faults | 1 | `<data> is no valid work-board data:` (the kind's id), then a line for each fault the kind finds, `  <rule> at <place>: <words>`, such as `  field-required at the document: must hold the field "repo"` |
 | the document made breaks the contract | 1 | `<data> makes no valid board-elements/1 document, a fault of this program and not of the data:`, then its problems |
 | the file cannot be written, or is another's | 1 | `replaceFile`'s message, such as `<document> is there already and is no file this command wrote: it is left as it is` |
 | the line is not taken | 2 | the reason, the usage line and `(--help prints this)` on standard error |
@@ -233,17 +238,19 @@ nothing, since a renderer would be given what the contract refuses. No fixture b
 (Row `document-written`.)
 
 The document is `` `${JSON.stringify(document)}\n` `` in UTF-8 with no byte order mark. One line, because a document
-made by a program is read by a program; it is a little over half the size of the indented form; and it is what tells a
-file of the command's own from one a person or a test wrote.
+made by a program is read by a program; it is a little over half the size of the indented form; and its start tells it
+from a document written over several lines, as every one in the repository is.
 
 The check is `replaceFile`'s, with `DOCUMENT_START`, `{"schema":"board-elements/1",`. The start holds because
-`boardElements` writes `schema` first and the command writes no white space.
+`boardElements` writes `schema` first and the command writes no white space. It is compared whole, the schema's major
+and the comma with it: a board's data on one line, a document of another major and an object that holds the schema alone
+each begin otherwise.
 
 | What stands at `--out` | What becomes of it |
 |---|---|
 | nothing | the document is made |
-| a document this command wrote, longer or shorter | replaced whole |
-| the data file itself, an expected or any other indented document, a page of `preview`, an empty file, any other text | left byte for byte; exit code 1 |
+| a file that begins as this command's documents do, longer or shorter | replaced whole |
+| the data file itself, on one line or several; an expected or any other indented document; a document of another major; a page of `preview`; an empty file; any other text | left byte for byte; exit code 1 |
 | a folder, a device or a pipe | left; exit code 1. For a folder the message differs between Linux and Windows |
 | on Windows, a name that stands for a stream inside a file | refused; exit code 1 |
 | a path in a folder that is not there | exit code 1; no folder is made |
@@ -275,11 +282,19 @@ written.
 (Row `built-file`.)
 
 The file is one CommonJS script. Each module stands in a function of its own that is called once and returns the
-module's exports; the functions stand in the order Node runs the modules, each after every module it imports. An import
-is a `const` of the same names on the same lines, taken from the module's returned object or from `require("node:…")`;
-the word `export` before a declaration is gone; every other character is the source's, line ends and the program's
-first line aside. At the end the entry point's exports are written out by name as `module.exports`, frozen, and the
-program of `bin/` stands under `if (require.main === module)`. For an entry point that passes on one name of one module:
+module's exports; the functions stand in the order Node runs the modules, each after every module it imports. In a
+module's function:
+
+- an import is a `const` of the same names on the same lines, taken from the object the other module returned, or from
+  `$require("node:…")` for one of Node's own;
+- a name passed on is declared nowhere, as in the source: the function returns it straight from the other module's
+  object, and the statement leaves its lines empty;
+- the word `export` before a declaration is gone;
+- every other character is the source's, line ends aside and the program's first line, which is left empty.
+
+At the end each export of the entry point is set on `exports`, on a line of its own, `exports` is frozen, and the
+program of `bin/` stands under `if (require.main === module)`. For an entry point that passes on the one name of a
+module with an import and a comment of each kind:
 
 ```js
 // @x/y 1.2.3: module 1 of the dashboards, whole, in one file.
@@ -289,20 +304,24 @@ program of `bin/` stands under `if (require.main === module)`. For an entry poin
 "use strict";
 
 const $modules = {};
+const $require = require;
 $modules["src/a.js"] = (function () {
-const one = 1;
+// A module.
+const { sep } = $require("node:path");
+
+/** One. */
+const one = sep;
 
 return { one };
 })();
 $modules["src/index.js"] = (function () {
-const { one } = $modules["src/a.js"];
 
-return { one };
+
+return { one: $modules["src/a.js"].one };
 })();
 
-const { one } = $modules["src/index.js"];
-module.exports = { one };
-Object.freeze(module.exports);
+exports.one = $modules["src/index.js"].one;
+Object.freeze(exports);
 
 if (require.main === module) {
 // p
@@ -313,8 +332,14 @@ const done = 1;
 Why this form:
 
 - A function for each module keeps two modules' equal names apart.
+- A name means what it means in the source, because a module's function declares nothing that the module does not, and
+  at its top level the file declares only `$modules` and `$require`. A `const` for each of the entry point's names there
+  would take the place of a global of the same name, such as `Number` or `Map`, in every module, and a `const` for a
+  name passed on would do so in its own; the build would say nothing.
+- `$require` is Node's `require` by a name that no module has, so that a module may have a `require` of its own.
 - `"use strict"` and a plain call give the code what a module gives it: strict code and no `this`.
-- Exports written out by name are what Node's analysis finds for an `import` by name.
+- `exports.<name> = …;` is what Node's analysis finds for an `import` by name. It declares nothing, so an entry point
+  may give a name such as `module` or `exports` too.
 - The exports are frozen, because what an ES module exports cannot be reassigned either.
 - The name ends in `.cjs`, because the package is `"type": "module"`.
 - It is CommonJS and no ES module, because a script of the dashboards skill requires it, and at the floor `require` of
@@ -336,15 +361,19 @@ The build refuses the following, each by throwing, with nothing written:
 
 | The source | The error |
 |---|---|
-| a form of import or export other than the three | `src/a.js, line 2: an import or an export of a form the built file is not made from` |
+| a form of import or export other than the three; a list in braces with a comment, a quoted name or `default` in it is another form too, `default` because `require` of one of Node's own modules gives no such name; so is a name written with an escape | `src/a.js, line 2: an import or an export of a form the built file is not made from` |
 | a name that a file of the package does not export: an `import` would end the program there, a `const` would only be given `undefined` | `src/a.js imports c from src/b.js, where the built file finds no export of that name` |
 | a package, or a file outside the package | `src/a.js imports ajv, which is no file of the package and no module of Node's own` |
 | a circle | `src/index.js imports src/a.js imports src/b.js imports src/a.js: a circle of imports has no order to run in` |
 
+The line named is the source's own, in the program too, whose first line is left empty and not taken out.
+
 What is left, such as an indented import or `import.meta`, is no script, and `new Script(…)` in `build.js` throws before
 the file is written. A dynamic `import()` is a script's too and would be left to load a file that is not there, so
 `test/gating/src.test.js` refuses one in `src/` and `bin/`. The names asked of one of Node's own modules are not checked
-by the builder; the test sets run the source, where Node checks them.
+by the builder; the test sets run the source, where Node checks them. And a line of a comment or a template that is
+itself one of the three forms is taken for a statement and changed: no line of the source is one, and `CONTRIBUTING.md`
+says that no check refuses it.
 
 `build.js` writes `dist/dashboards-js.cjs`, making `dist/`, and prints
 `wrote dist/dashboards-js.cjs: <n> bytes, SHA-256 <hash>`. The manifest's `"build": "node scripts/build.js"` runs it. It
@@ -396,7 +425,7 @@ leave a mix of both, as with `preview`; running again mends it.
 | `elements <data> --out <document>`, its exit codes, and the program's name `dashboards` | Closed | Experimental until something outside the repository runs it, as [section 9 of the design](../architecture.md#9-extension-and-stability) has the command line |
 | The built file: its name and place, that it runs and can be required, its frozen exports | Closed | Experimental with the command line, whose file it is |
 | The functions it gives, which are the entry point's | unchanged | unchanged: Stable Core at module 1's `1.0.0`; the registry Experimental |
-| `scripts/`, `elementsCommandOf`, `DOCUMENT_START`, `problemLine`, `$modules` and the built file's inside | Internal | Not API |
+| `scripts/`, `elementsCommandOf`, `DOCUMENT_START`, `problemLine`, `$modules`, `$require` and the built file's inside | Internal | Not API |
 
 No export is added to `src/index.js`. No breaking change.
 
@@ -414,7 +443,8 @@ No export is added to `src/index.js`. No breaking change.
 **How:** with the built file, alone in a temporary folder outside any checkout: `elements <data> --out <document>`, then
 `preview <document> --out <page>` on each document made. A throwaway script counts, for each file, the exit code, the
 ids of the rules in the problems, the sizes and the time. The script is not committed, and the temporary folder is
-deleted after.
+deleted after. The record names the built file by its size and its SHA-256, and it is the file the change lands: once
+the file's bytes are others, the run is made again.
 
 **Recorded** in `final-implementation.md`: for the first two places one row for each file, by its path; for the third,
 counts by schema alone, made and refused, with the ids of the rules that refused, and no path, no name and no word of a
@@ -446,9 +476,10 @@ check passing; all of them land in one change.
 Rows: `elements-command`, `document-written`, `option-refusal`, `tests`.
 
 `problems`: `src/cli/problems.js`, `src/cli/preview.js`, `test/component/cli/problems.test.js`. `elements`:
-`src/cli/elements.js`, `src/cli/run.js`, `src/cli/files.js` (its comment), `test/integration/cli/elements.test.js`,
-`run.test.js` in `test/component/cli/` and `test/gating/cli/`. `program`: `package.json` (`bin`), `package-lock.json`,
-`bin/dashboards.js`, the `bin` case of `test/gating/package.test.js`, `test/e2e/bin/dashboards.test.js`.
+`src/cli/elements.js`, `src/cli/run.js`, `src/cli/files.js` (its comment), `elements.test.js` and `files.test.js` in
+`test/integration/cli/`, `run.test.js` in `test/component/cli/` and `test/gating/cli/`. `program`: `package.json`
+(`bin`), `package-lock.json`, `bin/dashboards.js`, the `bin` case of `test/gating/package.test.js`,
+`test/e2e/bin/dashboards.test.js`.
 
 #### S2 — The one built file
 
@@ -513,7 +544,8 @@ export function problemLine({ keyword, rule, at, message }) {
 
 ```js
 // The elements command: a board's data read from a file, made into its board-elements/1 document by the kind of board
-// that reads it, and written. It writes nothing for data with problems, and only over a document of its own.
+// that reads it, and written. It writes nothing for data with problems, and over a file that is there only where that
+// begins as its own documents do.
 import { validate } from "../elements/validate.js";
 import { boardKindOfDocument } from "../kinds/registry.js";
 import { boardKinds } from "../kinds/shipped.js";
@@ -536,7 +568,7 @@ const USAGE = "elements <data> --out <document>";
 const USAGE_LINE = `usage: dashboards ${USAGE}`;
 const ABOUT = Object.freeze([
   "makes a board's data into its board-elements/1 document",
-  "--out <document>  the file to write: a new one, or a document this command wrote before, which it replaces",
+  "--out <document>  the file to write: a new one, or one that begins as the command's documents do, which it replaces",
 ]);
 
 /**
@@ -630,15 +662,18 @@ The line `#!/usr/bin/env node` is added as its first line, and the file's mode b
 
 ### `scripts/built-file.js`, new
 
-The first group of `FROM` is `\w+` and not the two words: `STATEMENT` has found which of the two stands there, and the
-guard of `src.test.js`, which reads a file's imports from its text, would read `(import|export) (…) from "` as an import
-of a package.
+The guard of `src.test.js` reads a file's imports from its text, and two places here allow for it. The first group of
+`FROM` is `\w+` and not the two words, since `(import|export) (…) from "` would be read as an import of a package;
+`STATEMENT` has found which of the two stands there. And `builtModule` asks whether the word is `export`, since the word
+`import` before a quotation mark would be read as an import too.
 
 ```js
 // The text of the package's one built file: all of module 1 as one CommonJS file for Node, which a program requires, or
 // which runs as the package's own program does. It is made from the source alone. Each module's text goes in as it
 // stands, in a function of its own, with nothing changed but its imports and its exports: no name of one module meets
-// another's, and the source text of a function, which the preview puts in its page, stays what it is.
+// another's, and the source text of a function, which the preview puts in its page, stays what it is. A name means what
+// it means in the source: a module's function declares nothing that the module does not, and at its top level the file
+// declares only $modules and $require.
 import { posix } from "node:path";
 
 /**
@@ -647,8 +682,9 @@ import { posix } from "node:path";
  */
 
 /**
- * A module in the built file's form: its code, and the names it exports, in the order it does.
- * @typedef {{ readonly code: string; readonly names: readonly string[] }} BuiltModule
+ * A module in the built file's form: its code, and the names it exports, in the order it does, each with the code that
+ * gives its value.
+ * @typedef {{ readonly code: string; readonly names: ReadonlyMap<string, string> }} BuiltModule
  */
 
 // The package's entry point, whose exports the file gives, and its program, which runs where the file is run.
@@ -659,13 +695,20 @@ const PROGRAM = "bin/dashboards.js";
 // that begins so.
 //language=RegExp
 const STATEMENT = /^(?:import|export)\b/gmu;
-// Names in braces, on one line or over several, imported or passed on from the module in double quotes. The first word
-// is the statement's, which STATEMENT has found to be import or export.
+// Names in braces, on one line or over several, imported or passed on from the module in double quotes: names alone,
+// with no comment among them, and none of them default, which require() does not give. The first word is the
+// statement's, which STATEMENT has found to be import or export.
 //language=RegExp
-const FROM = /(\w+) (\{[^{}]*\}) from "([^"\n]+)";/uy;
-// The word export before the declaration of a const or a function, and the name declared.
+const FROM = /(\w+) (\{(?![^}]*\bdefault\b)[\p{ID_Continue}$,\s]*\}) from "([^"\n]+)";/uy;
+// The word export before the declaration of a const or a function, and the whole name declared.
 //language=RegExp
-const DECLARED = /export (?=(?:const|function) ([\w$]+))/uy;
+const DECLARED = /export (?=(?:const|function) ([\p{ID_Continue}$]+)[\s=(])/uy;
+// The word as between a name of a list, which may be as itself, and the name the list gives it.
+//language=RegExp
+const AS = /(?<=[\p{ID_Continue}$])\s+as\s+/gu;
+// The first line of a program that names its interpreter.
+//language=RegExp
+const INTERPRETER = /^#!.*/u;
 
 /**
  * The names of a list in braces, in its order: each as its own module exports it, and as the list has it, which an as
@@ -680,14 +723,15 @@ function namesIn(list) {
     .map((entry) => entry.trim())
     .filter((entry) => entry !== "")
     .map((entry) => {
-      const [exported = "", local = exported] = entry.split(/\s+as\s+/u);
+      const [exported = "", local = exported] = entry.split(AS);
       return { exported, local };
     });
 }
 
 /**
- * A module in the built file's form. What it imports, or passes on, from another is a const of the same names on the
- * same lines, and the word export before a declaration goes; all else stands as it is. Pure but for what valueOf does.
+ * A module in the built file's form. What it imports from another is a const of the same names on the same lines. What
+ * it passes on from another it does not declare, as in the source, and the statement leaves its lines empty. The word
+ * export before a declaration goes. All else stands as it is, on the line it had. Pure but for what valueOf does.
  * @param {string} path  the module's path, for a refusal
  * @param {string} text  its text, its lines ended by line feeds
  * @param {(specifier: string, asked: readonly string[]) => string} valueOf  the code whose value is the module a
@@ -697,8 +741,8 @@ function namesIn(list) {
  *   throws.
  */
 function builtModule(path, text, valueOf) {
-  /** @type {string[]} */
-  const names = [];
+  /** @type {Map<string, string>} */
+  const names = new Map();
   let code = "";
   let end = 0;
   for (const { index } of text.matchAll(STATEMENT)) {
@@ -711,12 +755,18 @@ function builtModule(path, text, valueOf) {
       const [whole, word, list = "", specifier = ""] = from;
       const taken = namesIn(list);
       const value = valueOf(specifier, taken.map(({ exported }) => exported));
-      code += `const ${list.replaceAll(/\s+as\s+/gu, ": ")} = ${value};`;
-      names.push(...(word === "export" ? taken.map(({ local }) => local) : []));
+      if (word === "export") {
+        code += "\n".repeat(whole.split("\n").length - 1);
+        for (const { exported, local } of taken) {
+          names.set(local, `${value}.${exported}`);
+        }
+      } else {
+        code += `const ${list.replaceAll(AS, ": ")} = ${value};`;
+      }
       end = index + whole.length;
     } else if (declared !== null) {
       const [whole, name = ""] = declared;
-      names.push(name);
+      names.set(name, name);
       end = index + whole.length;
     } else {
       const line = text.slice(0, index).split("\n").length;
@@ -750,12 +800,12 @@ function modulesOf(read, paths) {
     if (modules.has(path)) {
       return;
     }
-    // Lines end in a line feed whatever the checkout has, so that the file has the same bytes on every system; and a
-    // first line that names the program's interpreter is for a file of its own alone.
-    const text = read(path).replaceAll("\r\n", "\n").replace(/^#!.*\n/u, "");
+    // Lines end in a line feed whatever the checkout has, so that the file has the same bytes on every system. The
+    // interpreter's line is for a file of its own alone, and is left empty, so that a refusal names the source's line.
+    const text = read(path).replaceAll("\r\n", "\n").replace(INTERPRETER, "");
     const built = builtModule(path, text, (specifier, asked) => {
       if (specifier.startsWith("node:")) {
-        return `require(${JSON.stringify(specifier)})`;
+        return `$require(${JSON.stringify(specifier)})`;
       }
       const target = posix.join(posix.dirname(path), specifier);
       if (!specifier.startsWith(".") || target.startsWith("../")) {
@@ -763,7 +813,7 @@ function modulesOf(read, paths) {
       }
       add(target, [...above, path]);
       // A const would be given undefined for a name its module does not export, where an import ends the program.
-      const missing = asked.find((name) => modules.get(target)?.names.includes(name) !== true);
+      const missing = asked.find((name) => modules.get(target)?.names.has(name) !== true);
       if (missing !== undefined) {
         throw new Error(`${path} imports ${missing} from ${target}, where the built file finds no export of that name`);
       }
@@ -789,16 +839,20 @@ function modulesOf(read, paths) {
 export function builtFile(read) {
   const { name, version, license, engines } = JSON.parse(read("package.json"));
   const modules = modulesOf(read, [ENTRY, PROGRAM]);
-  const names = /** @type {BuiltModule} */ (modules.get(ENTRY)).names.join(", ");
   const parts = [...modules]
     .filter(([path]) => path !== PROGRAM)
     .map(
-      ([path, built]) => `$modules[${JSON.stringify(path)}] = (function () {
-${built.code}
-return { ${built.names.join(", ")} };
+      ([path, { code, names }]) => `$modules[${JSON.stringify(path)}] = (function () {
+${code}
+return { ${[...names].map(([given, value]) => (given === value ? given : `${given}: ${value}`)).join(", ")} };
 })();
 `,
     );
+  // Each name is set on a line of its own, a form in which Node finds the names for an import by name, and none is made
+  // a const, which would stand in every module for a global of the same name.
+  const exported = [.../** @type {BuiltModule} */ (modules.get(ENTRY)).names.keys()].map(
+    (given) => `exports.${given} = $modules[${JSON.stringify(ENTRY)}].${given};\n`,
+  );
   return `// ${name} ${version}: module 1 of the dashboards, whole, in one file.
 // SPDX-License-Identifier: ${license}
 // Node ${engines.node}. require() gives what the package's entry point exports; node dashboards-js.cjs --help prints
@@ -806,10 +860,9 @@ return { ${built.names.join(", ")} };
 "use strict";
 
 const $modules = {};
+const $require = require;
 ${parts.join("")}
-const { ${names} } = $modules[${JSON.stringify(ENTRY)}];
-module.exports = { ${names} };
-Object.freeze(module.exports);
+${exported.join("")}Object.freeze(exports);
 
 if (require.main === module) {
 ${/** @type {BuiltModule} */ (modules.get(PROGRAM)).code}}
@@ -901,8 +954,10 @@ With no condition the step is skipped where the test sets fail, and such a run h
 
 ### `test/gating/tsconfig.test.js`
 
-- The opening comment and the case's name and message say `src/, bin/, scripts/ and test/`.
-- The list of globs gains `scripts/**/*.js`.
+- The opening comment and the case's name and message say `src/, bin/, scripts/ and test/`, and the comment that no file
+  beside them is read.
+- The globs are four, `scripts/**/*.js` with them, and `include` is held to them and no other: a glob less is the fault
+  `include lacks <glob>`, a glob more `include also holds <glob>`. The message says "by those four globs alone".
 - The message of "emits nothing" becomes "the type check emits nothing: the built file is made from the source by
   scripts/build.js, and noEmit is true".
 
@@ -917,6 +972,500 @@ the words of [Documentation impact](#documentation-impact).
 
 **Not changed:** `src/index.js`, `src/elements/`, `src/kinds/`, `src/boards/`, `src/preview/`, `src/cli/arguments.js`,
 `command.js` and `errors.js`, `test/gating/boards/`, `contract/`.
+
+## Edits to the code as it stands
+
+(Rows `elements-command`, `document-written`, `built-file`, `tests`, `documents`.)
+
+At `9c68b05` the branch holds this unit's code, tests and words as [an earlier form of this
+plan](superseded/plan-2026-12-29.md) has them. The edits below, to nine files, bring them to this plan. No exit code
+changes, and of what the commands print only the help of `elements`. Paths in this section are from the repository's
+root.
+
+| What the edits bring | Where |
+|---|---|
+| A name in the built file means what it means in the source: the entry point's names are set on `exports` and declared nowhere, a name passed on is declared nowhere, and Node's modules are taken by `$require` | `dashboards-js/scripts/built-file.js` and its component test |
+| A list in braces with a comment, a quoted name or `default` in it is refused, by its file and its line; a name of any letters is taken whole, and one that is the word `as` itself; a refusal in the program names the source's own line | the same two |
+| One whole built text is compared, its comments and `"use strict"` with it | the component test |
+| Which file `elements` replaces is said as it is, by how the file begins, and is held against files on one line | `dashboards-js/src/cli/elements.js`, its integration test, `CHANGELOG.md` |
+| What is said of a board's faults is what a kind gives, the ones it finds | the integration test, `README.md` in two places, `CHANGELOG.md` |
+| `replaceFile` is held on a pipe and through a symbolic link | `dashboards-js/test/integration/cli/files.test.js` |
+| `include` is held to the four globs and no other | `dashboards-js/test/gating/tsconfig.test.js`, `CONTRIBUTING.md` |
+| The rule on imports and exports says what may stand in braces, and what no check refuses | `CONTRIBUTING.md` |
+
+`dashboards-js/scripts/built-file.js` becomes [the text above](#scriptsbuilt-filejs-new), whole. Each other file takes
+one of the changes below, which `git apply` takes as they stand.
+
+```diff
+--- a/dashboards-js/src/cli/elements.js
++++ b/dashboards-js/src/cli/elements.js
+@@ -1,5 +1,6 @@
+ // The elements command: a board's data read from a file, made into its board-elements/1 document by the kind of board
+-// that reads it, and written. It writes nothing for data with problems, and only over a document of its own.
++// that reads it, and written. It writes nothing for data with problems, and over a file that is there only where that
++// begins as its own documents do.
+ import { validate } from "../elements/validate.js";
+ import { boardKindOfDocument } from "../kinds/registry.js";
+ import { boardKinds } from "../kinds/shipped.js";
+@@ -22,7 +23,7 @@
+ const USAGE_LINE = `usage: dashboards ${USAGE}`;
+ const ABOUT = Object.freeze([
+   "makes a board's data into its board-elements/1 document",
+-  "--out <document>  the file to write: a new one, or a document this command wrote before, which it replaces",
++  "--out <document>  the file to write: a new one, or one that begins as the command's documents do, which it replaces",
+ ]);
+
+ /**
+```
+
+```diff
+--- a/dashboards-js/test/component/scripts/built-file.test.js
++++ b/dashboards-js/test/component/scripts/built-file.test.js
+@@ -1,8 +1,9 @@
+-// Holds scripts/built-file.js on made-up modules: each form of import and export made into the built file's, the order
+-// of the modules, what is left as it stands, the file run and required, and each source it refuses.
++// Holds scripts/built-file.js on made-up modules: one whole text, each form of import and export made into the built
++// file's, the order of the modules, what is left as it stands, the meaning each name keeps, the file run and required,
++// and each source it refuses.
+ import assert from "node:assert/strict";
+ import { createRequire } from "node:module";
+-import { join } from "node:path";
++import { join, sep } from "node:path";
+ import { describe, it } from "node:test";
+ import { Script } from "node:vm";
+ import { builtFile } from "../../../scripts/built-file.js";
+@@ -26,6 +27,39 @@
+   "bin/dashboards.js": "// p\nconst done = 1;\n",
+ });
+
++// The text made of LEAST with an src/a.js that has a comment of each kind and an import.
++const WHOLE = `// @x/y 1.2.3: module 1 of the dashboards, whole, in one file.
++// SPDX-License-Identifier: Apache-2.0
++// Node >=22.12.0. require() gives what the package's entry point exports; node dashboards-js.cjs --help prints
++// the commands. Made from the source by dashboards-js/scripts/build.js: change the source, and make the file again.
++"use strict";
++
++const $modules = {};
++const $require = require;
++$modules["src/a.js"] = (function () {
++// A module.
++const { sep } = $require("node:path");
++
++/** One. */
++const one = sep;
++
++return { one };
++})();
++$modules["src/index.js"] = (function () {
++
++
++return { one: $modules["src/a.js"].one };
++})();
++
++exports.one = $modules["src/index.js"].one;
++Object.freeze(exports);
++
++if (require.main === module) {
++// p
++const done = 1;
++}
++`;
++
+ // Every form at once, two modules with a name of their own, hidden, that is the same, and a module that two others
+ // import.
+ /** @type {Files} */
+@@ -75,6 +109,11 @@
+ }
+
+ describe("scripts/built-file.js", () => {
++  it("makes the whole text: the head from the manifest, and each module as it stands, its comments with it", () => {
++    const text = '// A module.\nimport { sep } from "node:path";\n\n/** One. */\nexport const one = sep;\n';
++    assert.equal(builtOf({ ...LEAST, "src/a.js": text }), WHOLE);
++  });
++
+   it("makes each of the three forms of import and export, and freezes what the file gives", () => {
+     const { exports } = moduleOf(builtOf(FORMS));
+     assert.deepEqual(Object.keys(exports), ["one", "deux", "sep"]);
+@@ -97,16 +136,62 @@
+     assert.ok(builtOf(FORMS).includes('function two() {\n  return join("a", "b");\n}'));
+   });
+
++  it("keeps what a global, or a name Node gives the file, means, whatever the entry point exports", () => {
++    const files = {
++      ...LEAST,
++      "src/index.js": 'export { one } from "./a.js";\nexport { Number, exports, module, require } from "./b.js";\n',
++      "src/a.js": 'export const one = Number("1");\n',
++      "src/b.js":
++        'export const Number = "N";\nexport const exports = "e";\n' +
++        'export const module = "m";\nexport const require = "r";\n',
++    };
++    const given = { one: 1, Number: "N", exports: "e", module: "m", require: "r" };
++    assert.deepEqual({ ...moduleOf(builtOf(files)).exports }, given);
++  });
++
++  it("declares nothing for a name passed on, which may be a global's or be imported beside it", () => {
++    const text = builtOf({
++      ...LEAST,
++      "src/index.js": 'export { Number, base, one, start } from "./a.js";\n',
++      "src/a.js":
++        'import { base } from "./b.js";\nexport {\n  Number,\n  base,\n  base as start,\n} from "./b.js";\n' +
++        'export const one = Number("1") + base;\n',
++      "src/b.js": 'export const Number = "own";\nexport const base = 40;\n',
++    });
++    assert.deepEqual({ ...moduleOf(text).exports }, { Number: "own", base: 40, one: 41, start: 40 });
++    // The five lines of the statement stay, empty.
++    assert.ok(text.includes('const { base } = $modules["src/b.js"];\n\n\n\n\n\nconst one ='), text);
++  });
++
++  it("takes a name of any letters, and one that is the word as itself", () => {
++    const files = {
++      ...LEAST,
++      "src/a.js": 'import { as, as as b, café, café as é } from "./b.js";\nexport const one = [as, b, café, é];\n',
++      "src/b.js": "export const as = 1;\nexport const café = 2;\n",
++    };
++    assert.deepEqual(moduleOf(builtOf(files)).exports["one"], [1, 1, 2, 2]);
++  });
++
++  it("takes a module of Node's own by Node's require, whatever a module calls require", () => {
++    const files = {
++      ...LEAST,
++      "src/index.js": 'export { one, sep } from "./a.js";\n',
++      "src/a.js":
++        'import { join } from "node:path";\nexport { sep } from "node:path";\n' +
++        'function require() {\n  return "own";\n}\nexport const one = join("a", require());\n',
++    };
++    assert.deepEqual({ ...moduleOf(builtOf(files)).exports }, { one: join("a", "own"), sep });
++  });
++
+   it("reads a line end of two characters as a line feed", () => {
+     const text = builtOf({ ...LEAST, "src/a.js": "export const one = `a\r\nb`;\r\n" });
+     assert.equal(moduleOf(text).exports["one"], "a\nb");
+     assert.ok(!text.includes("\r"));
+   });
+
+-  it("leaves out the first line of the program that names its interpreter", () => {
++  it("leaves the first line of the program empty where it names an interpreter", () => {
+     const text = builtOf({ ...LEAST, "bin/dashboards.js": "#!/usr/bin/env node\n// p\nconst done = 1;\n" });
+-    assert.ok(!text.includes("#!"));
+-    assert.equal(text, builtOf(LEAST));
++    assert.equal(text, builtOf({ ...LEAST, "bin/dashboards.js": "\n// p\nconst done = 1;\n" }));
+   });
+
+   it("runs the program where the file is run, and not where it is required", () => {
+@@ -116,17 +201,6 @@
+     assert.equal(moduleOf(text, true).ran, 1);
+   });
+
+-  it("writes the head from the manifest", () => {
+-    const head =
+-      "// @x/y 1.2.3: module 1 of the dashboards, whole, in one file.\n" +
+-      "// SPDX-License-Identifier: Apache-2.0\n" +
+-      "// Node >=22.12.0. require() gives what the package's entry point exports; node dashboards-js.cjs --help " +
+-      "prints\n" +
+-      "// the commands. Made from the source by dashboards-js/scripts/build.js: change the source, and make the " +
+-      "file again.\n";
+-    assert.equal(builtOf(LEAST).slice(0, head.length), head);
+-  });
+-
+   it("refuses any other form of import or export, by its file and its line", () => {
+     for (const statement of [
+       "export default 1;",
+@@ -140,7 +214,13 @@
+       "export const { b } = { b: 1 };",
+       "export async function b() {}",
+       "export let b = 1;",
++      "export const n\\u0061me = 1;",
+       "export {};",
++      'import { default as b } from "./b.js";',
++      'import { default as path } from "node:path";',
++      'export { b as default } from "./b.js";',
++      'import {\n  b, // the b\n} from "./b.js";',
++      'import { "b" as b } from "./b.js";',
+       "const b = `\nimport it`;",
+     ]) {
+       const line = statement.startsWith("const") ? 3 : 2;
+@@ -152,7 +232,7 @@
+       const message = `src/a.js, line ${line}: an import or an export of a form the built file is not made from`;
+       assert.throws(() => builtOf(files), { message }, statement);
+     }
+-    const program = { ...LEAST, "bin/dashboards.js": "// p\n\nexport default 1;\n" };
++    const program = { ...LEAST, "bin/dashboards.js": "#!/usr/bin/env node\n\nexport default 1;\n" };
+     assert.throws(() => builtOf(program), {
+       message: "bin/dashboards.js, line 3: an import or an export of a form the built file is not made from",
+     });
+```
+
+```diff
+--- a/dashboards-js/test/integration/cli/elements.test.js
++++ b/dashboards-js/test/integration/cli/elements.test.js
+@@ -1,6 +1,6 @@
+ // Holds src/cli/elements.js on the contract's fixture boards and on files of a new temporary folder: the document
+-// written on one line, every fault of a board's data printed and nothing written, and no file but a document of its own
+-// replaced.
++// written on one line, the faults its kind finds in a board's data printed together and nothing written, and no file
++// replaced but one that begins as its own documents do.
+ import assert from "node:assert/strict";
+ import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+ import { tmpdir } from "node:os";
+@@ -82,7 +82,12 @@
+     const page = join(folder, "page.html");
+     assert.deepEqual(previewCommand.run([expected, "--out", page]), wrote(page));
+     const empty = fileOf("empty.json", "");
+-    for (const out of [data, expected, page, empty]) {
++    // On one line, as the command's own are: the data, a document of another major, and one that ends with its schema.
++    const { schema, ...rest } = /** @type {{ readonly [name: string]: unknown }} */ (board.documents()[0]);
++    const dataLine = fileOf("data-line.json", JSON.stringify({ schema, ...rest }));
++    const later = fileOf("later.json", oneLineOf(board).replace("board-elements/1", "board-elements/2"));
++    const bare = fileOf("bare.json", '{"schema":"board-elements/1"}\n');
++    for (const out of [data, expected, page, empty, dataLine, later, bare]) {
+       const before = readFileSync(out);
+       assert.deepEqual(elementsCommand.run([data, "--out", out]), {
+         code: 1,
+@@ -103,7 +108,7 @@
+     assert.deepEqual(readdirSync(path), []);
+   });
+
+-  it("prints every fault of the data at once, and writes nothing", () => {
++  it("prints together the faults the kind finds in the data, and writes nothing", () => {
+     const board = firstWorkBoard();
+     const { repo, ...rest } = /** @type {{ readonly [name: string]: unknown }} */ (board.documents()[0]);
+     assert.ok(repo !== undefined);
+@@ -168,7 +173,7 @@
+         code: 0,
+         out:
+           `${USAGE_LINE}makes a board's data into its board-elements/1 document\n` +
+-          "--out <document>  the file to write: a new one, or a document this command wrote before, " +
++          "--out <document>  the file to write: a new one, or one that begins as the command's documents do, " +
+           "which it replaces\n",
+         err: "",
+       });
+```
+
+```diff
+--- a/dashboards-js/test/integration/cli/files.test.js
++++ b/dashboards-js/test/integration/cli/files.test.js
+@@ -1,20 +1,24 @@
+ // Holds src/cli/files.js on the machine's own files, in a new temporary folder: a JSON file read strictly, and a file
+ // written only where there is none or over one of the command's own, and never into a stream of another.
+ import assert from "node:assert/strict";
++import { spawnSync } from "node:child_process";
+ import {
+   chmodSync,
+   closeSync,
++  lstatSync,
+   mkdirSync,
+   mkdtempSync,
+   openSync,
+   readFileSync,
+   rmSync,
+   statSync,
++  symlinkSync,
+   writeFileSync,
+ } from "node:fs";
+ import { devNull, tmpdir } from "node:os";
+ import { join } from "node:path";
+ import { after, describe, it } from "node:test";
++import { codeOf } from "../../../src/cli/errors.js";
+ import { readJsonFile, replaceFile } from "../../../src/cli/files.js";
+
+ const folder = mkdtempSync(join(tmpdir(), "dashboards-files-"));
+@@ -127,6 +131,33 @@
+     assert.equal(replaceFile(devNull, `${START}x`, START), left(devNull));
+   });
+
++  const unpiped = process.platform === "win32" ? "Windows has no pipe among the files of a folder" : false;
++  it("refuses a pipe, which is still there", { skip: unpiped }, () => {
++    const path = join(folder, "pipe");
++    assert.equal(spawnSync("mkfifo", [path]).status, 0);
++    assert.equal(replaceFile(path, `${START}x`, START), left(path));
++    assert.ok(statSync(path).isFIFO());
++  });
++
++  it("follows a symbolic link to the file it names, and holds that file to the same rule", (context) => {
++    const own = fileOf("linked.html", `${START}old, and longer`);
++    const other = fileOf("linked.txt", "another file, longer than the start is");
++    const [toOwn, toOther] = [join(folder, "to-own.html"), join(folder, "to-other.txt")];
++    try {
++      symlinkSync(own, toOwn);
++      symlinkSync(other, toOther);
++    } catch (error) {
++      assert.equal(codeOf(error), "EPERM");
++      context.skip("this system lets the program make no link: on Windows that takes a right of its own");
++      return;
++    }
++    assert.equal(replaceFile(toOwn, `${START}new`, START), undefined);
++    assert.ok(lstatSync(toOwn).isSymbolicLink());
++    assert.equal(readFileSync(own, "utf8"), `${START}new`);
++    assert.equal(replaceFile(toOther, `${START}x`, START), left(toOther));
++    assert.equal(readFileSync(other, "utf8"), "another file, longer than the start is");
++  });
++
+   it("refuses a folder, which is still there, and a file in a folder that is not", () => {
+     const inner = join(folder, "inner");
+     mkdirSync(inner);
+```
+
+```diff
+--- a/dashboards-js/test/gating/tsconfig.test.js
++++ b/dashboards-js/test/gating/tsconfig.test.js
+@@ -1,8 +1,8 @@
+ // Guards the settings of tsconfig.json that keep the type check whole: every setting in the file itself, in one
+-// compilerOptions object, every .js file of src/, bin/, scripts/ and test/ read and checked, strictly, with each of its
+-// checks on, nothing emitted and the Node type definitions loaded. It holds those settings by name and no other. It
+-// reads the file as it is in the tree, so it runs with nothing installed.
++// compilerOptions object, every .js file of src/, bin/, scripts/ and test/, and none beside them, read and checked,
++// strictly, with each of its checks on, nothing emitted and the Node type definitions loaded. It holds those settings
++// by name and no other. It reads the file as it is in the tree, so it runs with nothing installed.
+ import assert from "node:assert/strict";
+ import { readFileSync } from "node:fs";
+ import { describe, it } from "node:test";
+
+@@ -56,22 +56,20 @@
+       if (options[option] !== true) {
+         faults.push(`${option} is not true`);
+       }
+     }
+-    const include = config.include ?? [];
+-    for (const glob of ["src/**/*.js", "bin/**/*.js", "scripts/**/*.js", "test/**/*.js"]) {
+-      if (!include.includes(glob)) {
+-        faults.push(`include lacks ${glob}`);
+-      }
++    const globs = new Set(["src/**/*.js", "bin/**/*.js", "scripts/**/*.js", "test/**/*.js"]);
++    for (const glob of globs.symmetricDifference(new Set(config.include))) {
++      faults.push(`include ${globs.has(glob) ? "lacks" : "also holds"} ${glob}`);
+     }
+     if (Object.hasOwn(config, "exclude")) {
+       faults.push("there is an exclude field");
+     }
+     assert.deepEqual(
+       faults,
+       [],
+-      "the type check reads and checks every .js file of src/, bin/, scripts/ and test/, and tsconfig.json has: " +
+-        faults.join("; "),
++      "the type check reads and checks every .js file of src/, bin/, scripts/ and test/, by those four globs alone, " +
++        `and tsconfig.json has: ${faults.join("; ")}`,
+     );
+   });
+
+   it("checks strictly and turns none of its checks off", () => {
+```
+
+````diff
+--- a/README.md
++++ b/README.md
+@@ -107,10 +107,10 @@
+ node bin/dashboards.js elements ../contract/fixtures/boards/example-owner/example-repo/docs/plans/board.json --out <document>
+ ```
+
+ The schema the data names says which kind of board reads it. Data with problems writes nothing, and the command prints
+-every problem at once, each by its rule and its place. The document is one line of JSON, which
+-[`preview`](#looking-at-a-document) draws.
++all the problems the kind finds, each by its rule and its place; another may show once those are mended. The document is
++one line of JSON, which [`preview`](#looking-at-a-document) draws.
+
+ `--out` names a new file, or one that begins as this command's own documents do, `{"schema":"board-elements/1",`, which
+ it replaces; any other file is left as it is. The command exits with 0 when the document is written, 1 for a file (data
+ that cannot be read or has problems, or a document that cannot be written or is another's file) and 2 for a command line
+@@ -179,10 +179,10 @@
+
+ The same tree stands as a file, at the same path under `contract/fixtures/expected/`, and
+ [the preview](#looking-at-a-document) draws it.
+
+-A kind's code is pure and reads no file: what it is given is the parsed document, and what it gives is the tree, or
+-every problem of the data, each by its rule and its place.
++A kind's code is pure and reads no file: what it is given is the parsed document, and what it gives is the tree, or the
++problems it finds in the data, each by its rule and its place.
+
+ ## The org work board
+
+ The kind `org-work-board` reads an organization's work board data file, `board.json` (schema `org-work-board/2`, and
+````
+
+````diff
+--- a/CONTRIBUTING.md
++++ b/CONTRIBUTING.md
+@@ -29,15 +29,17 @@
+ - Types are written as JSDoc and checked by the type check, which emits nothing. No tool rewrites the source: the one
+   file made from it, `dist/dashboards-js.cjs`, holds each module's text as it stands, its imports and exports aside.
+ - In `src/` and `bin/` an import or an export takes one of three forms, each beginning its line:
+   `import { … } from "…";`, on one line or several; `export const <name>` or `export function <name>`, one name to a
+-  declaration; and `export { … } from "…";`. A specifier stands in double quotes. A module of types alone, a
+-  `types.js`, ends in `export {};`, and only JSDoc names it. Nothing is imported dynamically, no modules import one
+-  another in a circle, no `import.meta` and no top-level `await` stands there, and no line of a comment or a template
+-  begins with `import` or `export`. The one built file is made from these forms: `scripts/built-file.js` refuses
+-  another form and a circle, and `test/gating/scripts/built-file.test.js` runs it on the source; an `import.meta` or a
+-  top-level `await` fails where the file is compiled as a script, before it is written, or where the end-to-end tests
+-  run it; and `test/gating/src.test.js` refuses a dynamic import.
++  declaration; and `export { … } from "…";`. In braces stand names alone, with an `as` where one is renamed: no comment
++  and no `default`. A specifier stands in double quotes. A module of types alone, a `types.js`, ends in `export {};`,
++  and only JSDoc names it. Nothing is imported dynamically, no modules import one another in a circle, no `import.meta`
++  and no top-level `await` stands there, and no line of a comment or a template begins with `import` or `export`. The
++  one built file is made from these forms: `scripts/built-file.js` refuses another form and a circle, and
++  `test/gating/scripts/built-file.test.js` runs it on the source; an `import.meta` or a top-level `await` fails where
++  the file is compiled as a script, before it is written, or where the end-to-end tests run it; and
++  `test/gating/src.test.js` refuses a dynamic import. No check refuses a line of a comment or a template that is itself
++  one of the three forms: the built file holds it changed, as it does a statement.
+ - The package has no dependency at run time. Its only dependencies are for development, each pinned to an exact
+   version: the checker, the Node type definitions and the JSON Schema validator the tests use. The manifest's gating
+   test fails a manifest that adds a dependency at run time, or a development dependency with a range.
+ - No file uses the JSDoc forms the checker no longer reads:
+@@ -96,12 +98,12 @@
+ - `tsconfig.json` is plain JSON, with no comment, and holds every setting itself, in one `compilerOptions` object, with
+   no `extends`. It checks every `.js` file of `src/`, `bin/`, `scripts/` and `test/`, strictly, with none of its checks
+   turned off, and emits nothing. Its gating test holds these settings by name, and no other: no `extends` and no
+   `exclude` field; the key `compilerOptions` named once in the file, since the compiler merges two such objects; the
+-  four globs of `include`; `allowJs`, `checkJs`, `noEmit`, `strict` and the seven checks set beside `strict`, each
+-  `true`; none of the checks that `strict` or the compiler turns on by default set to `false`, save `alwaysStrict`,
+-  which the compiler itself refuses set to `false`; `noCheck` not `true`; and `types` `["node"]`. A change to any other
+-  setting is checked against this rule by hand.
++  four globs of `include`, and no other; `allowJs`, `checkJs`, `noEmit`, `strict` and the seven checks set beside
++  `strict`, each `true`; none of the checks that `strict` or the compiler turns on by default set to `false`, save
++  `alwaysStrict`, which the compiler itself refuses set to `false`; `noCheck` not `true`; and `types` `["node"]`. A
++  change to any other setting is checked against this rule by hand.
+ - The `typecheck` script is `tsc -p .`, with no option of its own: an option on its command line would override
+   `tsconfig.json`. The manifest's gating test fails any other script.
+
+ ## Build and test commands
+````
+
+````diff
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -70,13 +70,13 @@
+   show the new Tabs. It names nine more forms of selection key: an as-built state's statements, a stage, a Row at a
+   stage, the test classes of one set linked to a Row, a test class, an entry of the consequences, a new interface or
+   abstract class of an ABI dump, a folder and a file.
+ - The Tooling of `dashboards-js`, whole: the command `elements <data> --out <document>`, which makes one board's data
+-  into its `board-elements/1` document on one line, prints every problem of the data and writes nothing for data that
+-  has one, and replaces only a document it wrote itself; the one built file, `dist/dashboards-js.cjs`, all of module 1
+-  as one CommonJS file for Node, made from the source by `npm run build` with nothing installed, which runs as the
+-  program does and can be required; the program's name `dashboards`, by the manifest's `bin`; and a step in both runs
+-  of continuous integration that makes the file.
++  into its `board-elements/1` document on one line, prints all the problems the board's kind finds and writes nothing
++  for data that has any, and replaces only a file that begins as its own documents do; the one built file,
++  `dist/dashboards-js.cjs`, all of module 1 as one CommonJS file for Node, made from the source by `npm run build` with
++  nothing installed, which runs as the program does and can be required; the program's name `dashboards`, by the
++  manifest's `bin`; and a step in both runs of continuous integration that makes the file.
+
+ ### Changed
+
+ - The contract's stamp now refuses a time that names no instant: a month or a day that does not exist, 29 February of
+````
+
+**After them**, from `dashboards-js/`:
+
+1. `npm run build` prints the line below. The same source gives the same bytes on every system, so another size or hash
+   means that the source is not as above.
+
+   ```text
+   wrote dist/dashboards-js.cjs: 1284099 bytes, SHA-256 b2b37b6f4c3eb9b16da6b45ef7ceadb5acb6eca8f956b6d2252d375f0ed2d0f2
+   ```
+
+2. The [Runs](#runs) pass, and each planted change that [Each case seen failing once](#each-case-seen-failing-once) has
+   for these files is seen to fail.
+3. What is [run by hand](#what-cannot-be-automated) is run again: both commands over every real board, the README's
+   commands and the installed command `dashboards`. `final-implementation.md` then holds this file's size, hash and run
+   in place of the former's.
 
 ## Documentation impact
 
@@ -969,8 +1518,8 @@ node bin/dashboards.js elements ../contract/fixtures/boards/example-owner/exampl
 ```
 
 The schema the data names says which kind of board reads it. Data with problems writes nothing, and the command prints
-every problem at once, each by its rule and its place. The document is one line of JSON, which
-[`preview`](#looking-at-a-document) draws.
+all the problems the kind finds, each by its rule and its place; another may show once those are mended. The document is
+one line of JSON, which [`preview`](#looking-at-a-document) draws.
 
 `--out` names a new file, or one that begins as this command's own documents do, `{"schema":"board-elements/1",`, which
 it replaces; any other file is left as it is. The command exits with 0 when the document is written, 1 for a file (data
@@ -1004,6 +1553,11 @@ checked. The file is Experimental.
 An install of the package from a checkout, by its path, gives the program the name `dashboards`.
 ````
 
+In `## The repository work board`, the last paragraph becomes:
+
+> A kind's code is pure and reads no file: what it is given is the parsed document, and what it gives is the tree, or the
+> problems it finds in the data, each by its rule and its place.
+
 In `## Building and testing dashboards-js`, "and comes first;" of the `npm ci` item becomes "and comes first for the
 tests and the type check;", the `npm run typecheck` item ends in a semicolon, and after it:
 
@@ -1027,13 +1581,15 @@ The rule on types (`:29`) becomes, followed by a new rule:
 >   file made from it, `dist/dashboards-js.cjs`, holds each module's text as it stands, its imports and exports aside.
 > - In `src/` and `bin/` an import or an export takes one of three forms, each beginning its line:
 >   `import { … } from "…";`, on one line or several; `export const <name>` or `export function <name>`, one name to a
->   declaration; and `export { … } from "…";`. A specifier stands in double quotes. A module of types alone, a
->   `types.js`, ends in `export {};`, and only JSDoc names it. Nothing is imported dynamically, no modules import one
->   another in a circle, no `import.meta` and no top-level `await` stands there, and no line of a comment or a template
->   begins with `import` or `export`. The one built file is made from these forms: `scripts/built-file.js` refuses
->   another form and a circle, and `test/gating/scripts/built-file.test.js` runs it on the source; an `import.meta` or a
->   top-level `await` fails where the file is compiled as a script, before it is written, or where the end-to-end tests
->   run it; and `test/gating/src.test.js` refuses a dynamic import.
+>   declaration; and `export { … } from "…";`. In braces stand names alone, with an `as` where one is renamed: no comment
+>   and no `default`. A specifier stands in double quotes. A module of types alone, a `types.js`, ends in `export {};`,
+>   and only JSDoc names it. Nothing is imported dynamically, no modules import one another in a circle, no `import.meta`
+>   and no top-level `await` stands there, and no line of a comment or a template begins with `import` or `export`. The
+>   one built file is made from these forms: `scripts/built-file.js` refuses another form and a circle, and
+>   `test/gating/scripts/built-file.test.js` runs it on the source; an `import.meta` or a top-level `await` fails where
+>   the file is compiled as a script, before it is written, or where the end-to-end tests run it; and
+>   `test/gating/src.test.js` refuses a dynamic import. No check refuses a line of a comment or a template that is itself
+>   one of the three forms: the built file holds it changed, as it does a statement.
 
 - In the rule on what a test imports (`:42-43`), "Code under `src/` and `bin/` imports no package" becomes "Code under
   `src/`, `bin/` and `scripts/` imports no package".
@@ -1046,7 +1602,7 @@ The rule on types (`:29`) becomes, followed by a new rule:
 >   of what the package exports or of the built file.
 
 - In the rule on `tsconfig.json` (`:83-90`), "of `src/`, `bin/` and `test/`" becomes "of `src/`, `bin/`, `scripts/` and
-  `test/`", and "the three globs of `include`" becomes "the four globs of `include`".
+  `test/`", and "the three globs of `include`" becomes "the four globs of `include`, and no other".
 - The table of commands (`:98-103`) gains:
 
 > | `npm run build` | makes the one built file, `dist/dashboards-js.cjs`; needs Node alone |
@@ -1063,11 +1619,11 @@ The rule on types (`:29`) becomes, followed by a new rule:
 A new bullet, the last under `### Added` of `## [Unreleased]`:
 
 > - The Tooling of `dashboards-js`, whole: the command `elements <data> --out <document>`, which makes one board's data
->   into its `board-elements/1` document on one line, prints every problem of the data and writes nothing for data that
->   has one, and replaces only a document it wrote itself; the one built file, `dist/dashboards-js.cjs`, all of module 1
->   as one CommonJS file for Node, made from the source by `npm run build` with nothing installed, which runs as the
->   program does and can be required; the program's name `dashboards`, by the manifest's `bin`; and a step in both runs
->   of continuous integration that makes the file.
+>   into its `board-elements/1` document on one line, prints all the problems the board's kind finds and writes nothing
+>   for data that has any, and replaces only a file that begins as its own documents do; the one built file,
+>   `dist/dashboards-js.cjs`, all of module 1 as one CommonJS file for Node, made from the source by `npm run build` with
+>   nothing installed, which runs as the program does and can be required; the program's name `dashboards`, by the
+>   manifest's `bin`; and a step in both runs of continuous integration that makes the file.
 
 `contract/README.md` does not change. What the design says of the Tooling holds as built, and `../architecture.md`
 takes one note, on what its first acceptance asks of the tests.
@@ -1110,9 +1666,10 @@ data file or an expected document works on a copy.
 | component, `test/component/cli/run.test.js` | `USAGE` holds the three lines of the program's usage. `COMMANDS` names are `["elements", "preview"]`, frozen. `run(["elements", "--help"]).out` begins `usage: dashboards elements <data> --out <document>\n`; `run(["elements", "a", "b", "--out", "c"])` is code 2 with `<data> must be given, and nothing more; received 2`, the usage line and `(--help prints this)` |
 | gating, `test/gating/cli/run.test.js` | The usage holds `  elements <data> --out <document>  ` and `  preview <document> --out <page>  `. New: `run(["elements", <a fixture board's data>, "--out", out])` is `{ code: 0, out: "wrote <out>\n", err: "" }`, the file begins with `DOCUMENT_START`, and `validate(JSON.parse(text))` is empty. The refused lines gain `["elements", "a"]`: code 2, `--out must be given, with a value\nusage: dashboards elements <data> --out <document>\n` |
 | gating, `test/gating/package.test.js` | New "names the program dashboards": `manifest.bin` deep-equals `{ dashboards: "bin/dashboards.js" }`, and that file begins with `#!/usr/bin/env node\n`. New "builds the one file with Node alone": `manifest.scripts.build` is `node scripts/build.js` |
-| gating, `test/gating/tsconfig.test.js` | `include` holds the four globs |
+| gating, `test/gating/tsconfig.test.js` | `include` holds the four globs and no other |
 | gating, `test/gating/src.test.js` | No file of `src/`, `bin/` or `scripts/` imports a package; no file of `src/` or `bin/` imports dynamically |
 | e2e, `test/e2e/bin/dashboards.test.js` | New: from the temporary folder, `elements` on the first fixture work board gives `wrote document.json\n` and code 0, the file is the expected document on one line, and `preview document.json --out board.html` writes a page that begins `PAGE_START`. New: the program run by its own first line, `spawnSync(PROGRAM, ["--help"])`, with the folder of `process.execPath` first on `PATH`, gives code 0 and the usage; skipped on `win32` with the reason "Windows reads no first line of a script: npm starts the program there by a command it writes". This case also shows the file's mode on Linux |
+| integration, `test/integration/cli/files.test.js` | New "refuses a pipe, which is still there": over a pipe made with `mkfifo`, `replaceFile` gives `<path> is there already and is no file this command wrote: it is left as it is`, and a pipe still stands there; skipped on `win32` with the reason "Windows has no pipe among the files of a folder". New "follows a symbolic link to the file it names, and holds that file to the same rule": through a link, a file that begins with the start is replaced, the link still a link, and another file is left; skipped where the system refuses to make a link, by `EPERM` |
 
 **New: `test/component/cli/problems.test.js`** (component). `problemLine` gives `  key-once at /header/1/key: <words>`
 for a rule, `  required at /header/1: <words>` for a keyword, and `  field-required at the document: <words>` for
@@ -1125,15 +1682,15 @@ for a rule, `  required at /header/1: <words>` for a keyword, and `  field-requi
 |---|---|
 | writes each fixture board's document | For all 23: `{ code: 0, out: "wrote <out>\n", err: "" }`; the file equals `` `${JSON.stringify(JSON.parse(expectedText()))}\n` ``, begins with `DOCUMENT_START`, and its first byte is `{`, so it has no byte order mark |
 | replaces its own | One `--out`: the longest expected document's board, then the shortest's, then the longest's again; after each the file equals that document alone |
-| leaves every other file | As `--out`: the data file itself (a copy), a copy of an expected document, a page `previewCommand` wrote, an empty file. Each: `{ code: 1, out: "", err: "<out> is there already and is no file this command wrote: it is left as it is\n" }` and the same bytes |
+| leaves every other file | As `--out`: the data file itself (a copy), a copy of an expected document, a page `previewCommand` wrote, an empty file, and, each on one line, the data with its schema first, the board's document with `board-elements/2` for its schema, and `{"schema":"board-elements/1"}`. Each: `{ code: 1, out: "", err: "<out> is there already and is no file this command wrote: it is left as it is\n" }` and the same bytes |
 | leaves a folder | code 1, empty `out`, an `err` that begins with the folder's path; it is still an empty folder. The words after the path are the system's on Linux and the command's on Windows, so they are not held |
-| prints every fault | A copy of the first fixture work board's data with `repo` removed and `rows` set to `5`: code 1 and `err` exactly `<data> is no valid work-board data:\n  field-required at the document: must hold the field "repo"\n  field-type at /rows: must be a list. Received type number (5)\n`; no file is made, and a document written before at the same `--out` stays byte for byte |
+| prints the faults together | A copy of the first fixture work board's data with `repo` removed and `rows` set to `5`: code 1 and `err` exactly `<data> is no valid work-board data:\n  field-required at the document: must hold the field "repo"\n  field-type at /rows: must be a list. Received type number (5)\n`; no file is made, and a document written before at the same `--out` stays byte for byte |
 | refuses what is no board's data | `{"schema":"nothing/1"}` and a copy of an expected document: `<data> is no board's data: its schema is none of work-board/1, org-work-board/1, org-work-board/2, plan-board/1`. A file that is no JSON: begins `<data> is not JSON: `. A missing file: begins `<data> could not be read: ENOENT`. Each code 1, nothing written |
 | says that a kind at fault is the program's | `elementsCommandOf(addBoardKind(emptyBoardKinds, { id: "work-board", schemas: ["work-board/1"], makeTree }))`, where `makeTree` returns `success` of `{ schema: "board-elements/1", kind: "work-board" }`, cast to a `Tree`: code 1, `err` begins `<data> makes no valid board-elements/1 document, a fault of this program and not of the data:\n  required at the document: `; nothing written |
 | prints its help and refuses a line | `--help` and `-h`: code 0 and the three lines of [the answers](#the-elements-command). Each code 2 with the usage line and `(--help prints this)`, the data path naming no file: no argument (`received 0`), two (`received 2`), no `--out` and `--out ""` (`--out must be given, with a value`), `--out` twice (`--out must be given once`), `--out` with no value (begins `Option '--out <value>' argument missing`), `--look` (begins `Unknown option '--look'`) |
 
 What `replaceFile` does with a device, a pipe, a symbolic link and a stream is held by its own tests in
-`test/integration/cli/files.test.js`, which do not change.
+`test/integration/cli/files.test.js`, the pipe and the link from here on.
 
 **New: `test/component/scripts/built-file.test.js`** (component). Made-up modules are given through `read`, with a
 manifest of name `@x/y`, version `1.2.3`, licence `Apache-2.0` and `engines.node` `>=22.12.0`, an entry point
@@ -1142,15 +1699,19 @@ manifest of name `@x/y`, version `1.2.3`, licence `Apache-2.0` and `engines.node
 
 | Case | What it asserts |
 |---|---|
+| makes the whole text | For `src/a.js` with a `//` comment, an import, a `/** */` comment and an export, the text is, character for character, [the example](#the-built-file): the head from the manifest, `"use strict"`, each module as it stands with its comments, the exports and the program |
 | makes each of the three forms | Entry point with a passing-on over several lines and an `as`; `src/a.js` with an imported `as` and `join` from `node:path`; `src/b/shared.js`; `src/b/c.js`: the exports are `one` = 41, `deux()` = `join("a", "b")`, `sep` = `"other 40 41"`, frozen |
 | orders the modules | The `$modules[…] =` lines name `src/b/shared.js`, `src/a.js`, `src/b/c.js`, `src/index.js`, each once |
 | keeps two modules' equal names apart | `hidden` in two modules: `sep` holds both values |
 | keeps a function's text | The text holds `function two() {\n  return join("a", "b");\n}` |
+| keeps what a name means | An entry point that gives `Number`, `exports`, `module` and `require`, each a constant of `src/b.js`, beside `one`, which `src/a.js` makes by `Number("1")`: `one` is 1, and the four are what `src/b.js` has |
+| declares nothing for a name passed on | `src/a.js` imports `base` from `src/b.js`, passes on `Number`, `base` and `base as start` from it over five lines, and calls `Number("1")`: the exports are `Number` = `"own"`, `base` = 40, `one` = 41 and `start` = 40, and the five lines stand empty |
+| takes a name of any letters, and one that is `as` itself | `import { as, as as b, café, café as é } from "./b.js";`: each has its value |
+| takes Node's modules by Node's `require` | `src/a.js` has a function `require` of its own, imports `join` and passes on `sep` from `node:path`: `one` = `join("a", "own")`, and `sep` is Node's |
 | reads CRLF as line feeds | `` export const one = `a\r\nb`;\r\n `` gives `"a\nb"`, and the text holds no `\r` |
-| leaves out the program's first line | The text holds no `#!` |
+| leaves the interpreter's line empty | A program that begins `#!/usr/bin/env node` gives the text of one that begins with an empty line |
 | runs the program only where the file is run | A program that imports `one` and sets `module.ran = one`: `ran` is absent when required, 1 when run |
-| writes the head from the manifest | The first four lines are exactly those of [the example](#the-built-file) |
-| refuses another form | Each throws `<file>, line <n>: an import or an export of a form the built file is not made from`, with the file and line of the statement: a default export, a class, `export *`, `export { one };`, a default, a namespace, a bare and a single-quoted import, a destructured, an `async` and a `let` export, `export {};`, and a line of a template that begins `import` |
+| refuses another form | Each throws `<file>, line <n>: an import or an export of a form the built file is not made from`, with the file and line of the statement: a default export, a class, `export *`, `export { one };`, a default, a namespace, a bare and a single-quoted import, a destructured, an `async` and a `let` export, `export {};`, `default` on either side of an `as` in a list, from a file and from one of Node's modules, a comment and a quoted name in a list, a name written with an escape (`n\u0061me`), and a line of a template that begins `import`. In a program that begins with the interpreter's line, that line is counted |
 | refuses a name not exported | `export const b = 1, c = 2;` and an import of `c`: `src/a.js imports c from src/b.js, where the built file finds no export of that name` |
 | refuses a package and a file outside | `src/a.js imports ajv, which is no file of the package and no module of Node's own`; the same words for `../../contract/x.js` |
 | passes on what `read` throws | A missing file: the reader's own error |
@@ -1212,16 +1773,27 @@ Each change is planted, seen to fail, and undone; none is committed. A path is u
 | Planted change | Fails |
 |---|---|
 | `DOCUMENT_START` weakened to `{` | `integration/cli/elements.test.js`, the expected document given as `--out` |
+| `DOCUMENT_START` weakened to `{"schema":"`, to `{"schema":"board-elements/`, or by its comma | `integration/cli/elements.test.js`, the files on one line |
+| in `replaceFile`, the check for a plain file taken out; a link not followed | `integration/cli/files.test.js` |
 | the document indented | `integration/cli/elements.test.js`, `gating/cli/run.test.js` |
-| the check of `made.success` skipped | `integration/cli/elements.test.js`, every fault |
+| the check of `made.success` skipped | `integration/cli/elements.test.js`, the faults together |
 | the validation skipped | `integration/cli/elements.test.js`, the kind at fault |
 | `COMMANDS` in the other order | `component/cli/run.test.js` |
 | `bin` taken out | `gating/package.test.js` |
 | the program's first line taken out | `gating/package.test.js`, `e2e/bin/dashboards.test.js` on Linux |
-| `scripts/**/*.js` taken out of `include` | `gating/tsconfig.test.js` |
+| `scripts/**/*.js` taken out of `include`, or a fifth glob put in | `gating/tsconfig.test.js` |
 | a package imported in `scripts/` | `gating/src.test.js` |
 | a dynamic import in `src/cli/` | `gating/src.test.js` |
 | the CRLF replacement taken out | `component/scripts/built-file.test.js` |
+| a `//` comment, a `/** */` comment or `"use strict"` taken out of the built text | `component/scripts/built-file.test.js` |
+| the entry point's names made `const`s at the file's top level, or in a block there | `component/scripts/built-file.test.js` |
+| the exports set by `Object.assign` | `component/scripts/built-file.test.js`, `e2e/scripts/build.test.js`, the import by name |
+| a name passed on made a `const` of its module, or its statement's lines dropped | `component/scripts/built-file.test.js` |
+| one of Node's modules taken by `require` | `component/scripts/built-file.test.js` |
+| `default`, or anything but names, let into a list | `component/scripts/built-file.test.js` |
+| the look-behind of `AS` taken out | `component/scripts/built-file.test.js` |
+| a name held to ASCII letters, or the end of a declared name not looked at | `component/scripts/built-file.test.js` |
+| the interpreter's line left in, or taken out whole | `component/scripts/built-file.test.js` |
 | the modules written in the reverse order | `component/scripts/built-file.test.js`, `gating/scripts/built-file.test.js` |
 | the freeze taken out | `component/scripts/built-file.test.js`, `e2e/scripts/build.test.js` |
 | `require.main === module` replaced by `true` | `component/scripts/built-file.test.js`, `e2e/scripts/build.test.js` |
@@ -1231,6 +1803,8 @@ Each change is planted, seen to fail, and undone; none is committed. A path is u
 | the check of an imported name taken out | `component/scripts/built-file.test.js` |
 
 ### What cannot be automated
+
+Each is done on the code as it lands, and done again where that changes the built file or a word a command prints.
 
 - **The workflow:** its two runs are read on the change's pull request.
 - **The run over real boards**, which reads repositories no test reaches.
@@ -1245,7 +1819,11 @@ Each change is planted, seen to fail, and undone; none is committed. A path is u
 - **A write that fails part-way** leaves what it wrote, which still begins as the command's own and is replaced by the
   next run, unless not even the start was written.
 - **A line of a template that begins with `import` or `export`** would be read as a statement, and refused or, in one of
-  the known forms, changed. None does today; the comparison of pages and documents would show it.
+  the known forms, changed. None does today. No check refuses one in a known form; the comparison of pages and documents
+  would show it where its text is drawn.
+- **CommonJS's own names.** `exports`, `require`, `module`, `__filename` and `__dirname` have a value in the built file
+  and none in an ES module, so code that asks whether one of them is there gets another answer. No file of `src/` or
+  `bin/` does; one that declares such a name, as some declare `module`, means its own in both.
 - **A top-level `await (…)`** compiles in a script as a call and fails when the file is run, which the tests do.
 - **The file renamed to `.js`** inside an ES module package no longer loads.
 - **What a private file holds can appear in a problem's words**, which is why only rule ids are recorded of the private
