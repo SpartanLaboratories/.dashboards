@@ -1,12 +1,11 @@
-// Holds src/boards/plan-board/inspector.js: the order of the entries, and what each says of a Row, of a unit, of an
-// option and of a section, with everything and with nothing.
+// Holds src/boards/plan-board/inspector.js: the order of the entries, that each subject has one, and what the entry of
+// an option and of a section says, with everything and with nothing.
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { inspectorOf } from "../../../../src/boards/plan-board/inspector.js";
-import { at, elementsOf, lines, wordsOf } from "../trees.js";
+import { at, wordsOf } from "../trees.js";
 import { boardOf } from "./models.js";
 
-const STAMP = "2026-10-01T10:00:00Z";
 const FOLDER = "docs/plans/1-a";
 
 /** @param {object} fields */
@@ -21,11 +20,7 @@ function entryOf(fields, subject) {
     entry,
     children,
     /** @param {string} key */
-    lines: (key) => lines(at(key, ...children)),
-    /** @param {string} key */
     words: (key) => wordsOf(at(key, ...children)),
-    /** @param {string} key */
-    has: (key) => children.flatMap(elementsOf).some((element) => element.key === key),
   };
 }
 
@@ -36,12 +31,55 @@ describe("src/boards/plan-board/inspector.js", () => {
         id: "a",
         options: [{ id: "x" }, { id: "y" }],
         verdict: { statements: [{ text: "one", ref: "plan.md#two" }] },
-        asBuilt: { statements: [{ text: "two", ref: "plan.md#one" }] },
+        asBuilt: {
+          statements: [
+            { text: "two", ref: "plan.md#one", state: "deviated" },
+            { text: "four", state: "amended" },
+          ],
+        },
       },
       { id: "b", options: [{ id: "x" }], verdict: { statements: [{ text: "three", ref: "plan.md#two" }] } },
     ];
+    const dump = {
+      path: "api/a.api",
+      changed: true,
+      seams: [{ name: "Form" }, { name: "Key" }],
+    };
+    const impact = {
+      downstream: [{ who: "a" }],
+      api: [{ surface: "x" }, { surface: "y" }],
+      conversion: [{ what: "w" }],
+      dump: { dumps: [dump, { changed: true, seams: [{ name: "Other" }] }] },
+    };
+    const stages = [
+      { id: "S1", rows: ["b", "a"] },
+      { name: "The last", rows: ["a"] },
+    ];
+    const tests = {
+      added: [{ class: "x.OneTest", testSet: "gating", rows: ["b"] }],
+      amended: [{ class: "x.TwoTest", testSet: "component", rows: ["a", "b"] }],
+      relevant: [{ class: "x.ThreeTest", testSet: "gating", rows: ["a"] }],
+    };
+    const footprint = {
+      totals: { byKind: {} },
+      tree: [
+        { path: "src/", kinds: { code: 3 }, children: [{ path: "src/a/", kinds: { code: 3 } }] },
+        { path: "docs/" },
+      ],
+      largest: [
+        { path: "src/a/one.js", kind: "code" },
+        { path: "docs/notes.md", kind: "odd" },
+      ],
+      rest: {},
+    };
+    // After the Rows, the options and the sections: the statements' states, in the table's order; the entries of the
+    // consequences by section and number; the new interfaces and abstract classes by dump; the stages, then the
+    // Cells of the Rows by stage, Row by Row; the test classes by list, then the Cells of By Row, Row by Row and by
+    // set; and the folders, then the files, of the change.
     assert.deepEqual(
-      entriesOf({ rows }).map(({ subject }) => subject),
+      entriesOf({ rows, impact, tests, asBuilt: { footprint }, wip: { step: "implementation", stages } }).map(
+        ({ subject }) => subject,
+      ),
       [
         "row:a",
         "row:b",
@@ -50,119 +88,106 @@ describe("src/boards/plan-board/inspector.js", () => {
         "option:b/x",
         `section:${FOLDER}/plan.md#two`,
         `section:${FOLDER}/plan.md#one`,
+        "statements:amended",
+        "statements:deviated",
+        "consequence:downstream/1",
+        "consequence:api/1",
+        "consequence:api/2",
+        "consequence:conversion/1",
+        "seam:api%002Fa.api/Form",
+        "seam:api%002Fa.api/Key",
+        "seam:at/2/Other",
+        "stage:S1",
+        "stage:at/2",
+        "cell:a/S1",
+        "cell:a/at/2",
+        "cell:b/S1",
+        "test:added//x.OneTest/",
+        "test:amended//x.TwoTest/",
+        "test:relevant//x.ThreeTest/",
+        "tests:a/gating",
+        "tests:a/component",
+        "tests:b/gating",
+        "tests:b/component",
+        "folder:src/a/",
+        "file:src/a/one.js",
       ],
     );
-  });
-
-  it("draws a Row's entry with everything", () => {
-    const row = {
-      id: "a",
-      name: "The `reader`",
-      system: "core",
-      where: "`read.js`",
-      gap: {
-        kind: "missing",
-        summary: "No reader.",
-        detail: "It is asked for.",
-        evidence: ["one", "two"],
-        source: "the issue",
-        link: "research.md",
+    // On a tracking issue's board, after them: the runs of the units' own units, in the order of their lists, and
+    // then the days units were filed and landed on.
+    const run = { merged: "2027-01-03T10:00:00Z" };
+    const units = [
+      {
+        id: "a",
+        unit: { issue: 5, dates: { created: "2027-01-02", landed: "2027-01-04" } },
+        asBuilt: { state: "landed" },
       },
-      options: [{ id: "x", name: "One", verdict: "accepted" }],
-      verdict: {
-        statements: [{ text: "Read it." }],
-        defense: "It is short.",
-        steps: [{ id: "s1", what: "write", files: ["src/a.js"], check: "run it", link: "plan.md#1" }, { what: "end" }],
-        tests: ["a test"],
-        leaves: ["a unit"],
-        risks: ["a risk"],
-        source: "the plan",
-        link: "plan.md",
+      {
+        id: "b",
+        unit: {
+          issue: 6,
+          runs: [
+            { issue: 22, run },
+            { issue: 21, run },
+          ],
+          dates: { created: "2027-01-01" },
+        },
       },
-      asBuilt: {
-        state: "amended",
-        statements: [{ text: "Reads it.", state: "amended" }],
-        changes: [{ what: "more", why: "asked", when: "in review", ref: "abcdef1", link: "plan.md#2" }],
-        files: ["src/a.js"],
-        tests: "All pass.",
-        verified: "By hand.",
-        commits: ["abcdef1", "PR #4"],
-        issue: 9,
-        link: "final-implementation.md",
-      },
-    };
-    const fields = {
-      systems: [{ slug: "core", name: "Core" }],
-      baseline: { sha: "1234567" },
-      asBuilt: { sha: "7654321" },
-      rows: [row],
-    };
-    const { children, entry, has, lines: of, words } = entryOf(fields, "row:a");
-    assert.equal(entry.text, "The reader");
-    assert.equal(words("about/row/a/where"), "Core read.js");
-    const columns = children.slice(1).map((child) => {
-      assert.ok(child.kind === "Disclosure" && child.open === true);
-      return [child.key, child.text];
-    });
-    assert.deepEqual(columns, [
-      ["about/row/a/gap", "1 · Gap · missing"],
-      ["about/row/a/considered", "2 · Considered · 1 option"],
-      ["about/row/a/verdict", "3 · Verdict · build"],
-      ["about/row/a/built", "4 · As built · at 7654321"],
-    ]);
-    assert.deepEqual(of("about/row/a/gap"), [
-      "No reader.",
-      "It is asked for.",
-      "Evidence at 1234567 one two",
-      "source the issue",
-      "detail research.md",
-    ]);
-    assert.deepEqual(of("about/row/a/considered"), ["✓ accepted One"]);
-    assert.deepEqual(of("about/row/a/verdict"), [
-      "Read it.",
-      "It is short.",
-      "Steps s1 write src · 1 file a.js check run it in the plan plan.md#1 · end",
-      "Tests a test",
-      "Leaves to other units a unit",
-      "Risks and what bounds them a risk",
-      "source the plan",
-      "detail plan.md",
-    ]);
-    assert.deepEqual(of("about/row/a/built"), [
-      "+ amended",
-      "built as decided, plus changes added in implementation or review",
-      "+ amended Reads it.",
-      "Changes from the verdict more asked in review abcdef1 the reason plan.md#2",
-      "Files src · 1 file a.js",
-      "Tests All pass.",
-      "Verified By hand.",
-      "Commits abcdef1 PR #4",
-      "moved to #9",
-      "detail final-implementation.md",
-    ]);
-    for (const first of ["verdict/tests/1", "verdict/steps/1", "built/changes/1", "built/commits/line/1"]) {
-      assert.ok(has(`about/row/a/${first}`), first);
-    }
-  });
-
-  it("draws a Row's entry with nothing", () => {
-    const { children, entry, lines: of } = entryOf({ rows: [{ id: "a" }] }, "row:a");
-    assert.equal(entry.text, "a");
+    ];
     assert.deepEqual(
-      children.slice(1).map((child) => (child.kind === "Disclosure" ? child.text : undefined)),
-      ["1 · Gap", "2 · Considered", "3 · Verdict", "4 · As built"],
+      entriesOf({ kind: "tracking", rows: units, tests: { added: [{ class: "x.OneTest", unit: "a" }] } }).map(
+        ({ subject }) => subject,
+      ),
+      ["o/r#5", "o/r#6", "o/r#22", "o/r#21", "day:2027-01-01", "day:2027-01-02", "day:2027-01-04"],
     );
-    assert.deepEqual(of("about/row/a/gap"), ["Not yet written."]);
-    assert.deepEqual(of("about/row/a/considered"), ["No options recorded yet."]);
-    assert.deepEqual(of("about/row/a/verdict"), ["Not yet written."]);
-    assert.deepEqual(of("about/row/a/built"), ["… pending", "not built yet", "Not built yet."]);
-    const left = entryOf({ rows: [{ id: "a", verdict: { kind: "leave", summary: "It stands." } }] }, "row:a");
-    const verdict = at("about/row/a/verdict", ...left.children);
-    assert.equal(wordsOf(verdict), "3 · Verdict · leave as is It stands.");
-    const evidence = entryOf({ rows: [{ id: "a", gap: { evidence: ["one"] } }] }, "row:a");
-    assert.equal(evidence.words("about/row/a/gap/evidence"), "Evidence at the baseline one");
-    const moved = entryOf({ rows: [{ id: "a", asBuilt: { state: "deferred", issue: 9 } }] }, "row:a");
-    assert.equal(moved.has("about/row/a/built/moved"), false);
+  });
+
+  it("has one entry for each subject", () => {
+    // A folder and a file that both sides of the Switch draw, without the generated boards and with them, have one
+    // entry each; so has a folder that one side alone draws.
+    const footprint = {
+      totals: { byKind: {} },
+      tree: [
+        { path: "src/", kinds: { code: 3, boards: 2 } },
+        { path: "boards/", kinds: { boards: 5 } },
+      ],
+      largest: [
+        { path: "src/one.js", kind: "code" },
+        { path: "boards/plan.json", kind: "boards" },
+      ],
+      rest: {},
+    };
+    const subjects = entriesOf({ rows: [{ id: "a" }], asBuilt: { footprint } }).map(({ subject }) => subject);
+    assert.deepEqual(subjects, ["row:a", "folder:src/", "folder:boards/", "file:src/one.js", "file:boards/plan.json"]);
+    assert.equal(new Set(subjects).size, subjects.length);
+    // An issue that is a unit of the board and stands in another unit's list of runs has the unit's entry alone,
+    // and one that two lists name has one.
+    const run = { merged: "2027-01-03T10:00:00Z" };
+    const units = [
+      { id: "a", unit: { issue: 5, run } },
+      {
+        id: "b",
+        unit: {
+          issue: 6,
+          runs: [
+            { issue: 5, run },
+            { issue: 21, run },
+          ],
+        },
+      },
+      {
+        id: "c",
+        unit: {
+          issue: 7,
+          runs: [
+            { issue: 21, run },
+            { issue: 6, run },
+          ],
+        },
+      },
+    ];
+    const ofRuns = entriesOf({ kind: "tracking", rows: units }).map(({ subject }) => subject);
+    assert.deepEqual(ofRuns, ["o/r#5", "o/r#6", "o/r#7", "o/r#21"]);
   });
 
   it("draws an option's entry", () => {
@@ -269,174 +294,5 @@ describe("src/boards/plan-board/inspector.js", () => {
       "A section of a document",
       "No paragraph under the heading.",
     ]);
-  });
-
-  it("draws a unit's part", () => {
-    const dump = {
-      merge: "abcdef1",
-      dumps: 2,
-      changed: true,
-      lines: [1, 2],
-      classes: [3, 4],
-      members: [5, 6],
-      added: { classes: 1, members: 1 },
-      removed: { classes: 0, members: 0 },
-    };
-    const live = {
-      step: "halted",
-      resume: "plan",
-      waitingOn: "an answer",
-      detail: "Two are open.",
-      since: STAMP,
-      branch: "feat/b",
-    };
-    const fields = {
-      kind: "tracking",
-      rows: [
-        { id: "a", unit: { n: 1, issue: 5, slug: "one", dump, versions: "`1.2.0`" }, asBuilt: { state: "landed" } },
-        { id: "b", unit: { n: 2, issue: 6, slug: "two", blockedBy: [5, 40], live } },
-        { id: "c", unit: { n: 3, blockedBy: [{ unit: 2 }, 6], folder: "../3-c/", branch: "feat/c" } },
-        { id: "d", unit: { n: 4, issue: 8 }, asBuilt: { state: "landed" } },
-      ],
-      wip: { step: "implementation", current: ["b.built"] },
-    };
-    const landed = entryOf(fields, "o/r#5");
-    const a = "about/row/a/built";
-    assert.deepEqual(landed.lines(`${a}/unit`), [
-      "Unit",
-      "1. #5 one",
-      "blocks · enables #6 → enables",
-      "Dependencies → enables, this issue is done: these issues can go ahead",
-      "versions 1.2.0",
-      "no plan folder yet",
-    ]);
-    assert.deepEqual(landed.lines(`${a}/dump`), [
-      "ABI dump at its merge",
-      "1 → 2 lines · 3 → 4 classes (+1 −0) · 5 → 6 members (+1 −0)",
-      "read at its merge abcdef1 summed over its 2 dumps",
-    ]);
-    const working = entryOf(fields, "o/r#6");
-    const b = "about/row/b/built";
-    assert.deepEqual(working.lines(`${b}/unit/depends`), ["depends on", "#5 ✓ clear ⌂ repo", "#40 ⌂ repo"]);
-    assert.deepEqual(working.lines(`${b}/unit/holds`), ["blocks · enables", "c ⊘ blocks"]);
-    assert.equal(working.words(`${b}/unit/branch`), "branch feat/b");
-    assert.deepEqual(working.lines(`${b}/run`), [
-      "Its run now, from its board",
-      "⏸ waiting on you at Plan",
-      `since ${STAMP}`,
-      "Waiting on you: an answer",
-      "Two are open.",
-    ]);
-    assert.equal(
-      working.words(`${b}/dump`),
-      "ABI dump at its merge Not recorded yet: it is recorded when the unit lands.",
-    );
-    const unfiled = entryOf(fields, "row:c");
-    const c = "about/row/c/built";
-    assert.deepEqual(unfiled.lines(`${c}/unit/name`), ["3.", "c"]);
-    assert.deepEqual(unfiled.lines(`${c}/unit/depends`), ["depends on", "#6 ⊘ blocking ⌂ repo"]);
-    assert.equal(unfiled.words(`${c}/unit/folder`), "folder ../3-c/");
-    assert.equal(unfiled.has(`${c}/run`), false);
-    assert.equal(
-      entryOf(fields, "o/r#8").words("about/row/d/built/dump"),
-      "ABI dump at its merge Not recorded for this unit.",
-    );
-  });
-
-  it("draws a file tree as a Group of its own", () => {
-    const files = ["a/b/src/main/X.kt", "a/b/README.md"];
-    const { children, has } = entryOf({ rows: [{ id: "a", asBuilt: { files } }] }, "row:a");
-    const tree = "about/row/a/built/files/tree";
-    const drawn = elementsOf(at(tree, ...children)).map(({ key, kind }) => [kind, key.slice(tree.length)]);
-    assert.deepEqual(drawn, [
-      ["Group", ""],
-      ["Disclosure", "/module/a%002Fb"],
-      ["Disclosure", "/module/a%002Fb/set/main"],
-      ["CodeLabel", "/module/a%002Fb/set/main/file/a%002Fb%002Fsrc%002Fmain%002FX.kt"],
-      ["Disclosure", "/module/a"],
-      ["Disclosure", "/module/a/folder/b%002F"],
-      ["CodeLabel", "/module/a/folder/b%002F/file/a%002Fb%002FREADME.md"],
-    ]);
-    assert.equal(has("about/row/a/verdict/steps"), false);
-    assert.equal(entryOf({ rows: [{ id: "a" }] }, "row:a").has(tree), false);
-  });
-
-  it("draws what a unit waits on, what it holds up and what it is known by", () => {
-    const rows = [
-      {
-        id: "a",
-        unit: {
-          n: 1,
-          issue: 5,
-          blockedBy: [{ unit: 3 }, "o/lib#9", 8],
-          branch: "feat/u",
-          live: { step: "plan", branch: "feat/b" },
-        },
-      },
-      { id: "c", unit: { n: 3 } },
-      {
-        id: "d",
-        unit: { issue: 8, slug: "four", folder: "../8-d/", board: "../8-d/dashboard.html" },
-        asBuilt: { state: "dropped" },
-      },
-      { id: "e", unit: { n: 5, issue: 9, branch: "feat/e" }, asBuilt: { state: "landed" } },
-      { id: "z" },
-    ];
-    const fields = { kind: "tracking", rows, wip: { step: "implementation", current: ["a.built"] } };
-    const { has, lines: of, words } = entryOf(fields, "o/r#5");
-    const a = "about/row/a/built/unit";
-    assert.deepEqual(of(`${a}/depends`), ["depends on", "c ⊘ blocking ⌂ repo", "lib#9 ◇ org", "#8 ✕ dropped ⌂ repo"]);
-    assert.equal(has(`${a}/holds`), false);
-    assert.deepEqual(
-      of(`${a}/legend`).filter((entry) => entry.includes("this issue")),
-      [],
-    );
-    assert.equal(words(`${a}/branch`), "branch feat/u");
-    const unnumbered = entryOf(fields, "o/r#8");
-    assert.deepEqual(unnumbered.lines("about/row/d/built/unit/name"), ["#8 four"]);
-    assert.equal(unnumbered.has("about/row/d/built/unit/folder"), false);
-    assert.equal(entryOf(fields, "o/r#9").has("about/row/e/built/unit/branch"), false);
-  });
-
-  it("says a unit's report once, and of its dump what is recorded", () => {
-    /** @param {object} unit */
-    const drawn = (unit) => {
-      const rows = [{ id: "a", unit: { n: 1, issue: 5, ...unit } }];
-      return entryOf({ kind: "tracking", rows, wip: { step: "implementation", current: ["a.built"] } }, "o/r#5");
-    };
-    const run = "about/row/a/built/run";
-    assert.deepEqual(
-      drawn({ live: { step: "plan", detail: "At work" } })
-        .lines(run)
-        .slice(1),
-      ["▶ run at Plan", "At work"],
-    );
-    assert.deepEqual(
-      drawn({ live: { step: "halted", detail: "Stopped" } })
-        .lines(run)
-        .slice(1),
-      ["⏸ waiting on you", "Waiting on you: Stopped"],
-    );
-    const shape = { classes: 0, members: 0 };
-    const dump = {
-      dumps: 1,
-      changed: true,
-      lines: [1, 2],
-      classes: [3, 4],
-      members: [5, 6],
-      added: shape,
-      removed: shape,
-    };
-    const read = "about/row/a/built/dump/read";
-    assert.equal(drawn({ dump }).has(read), false);
-    const merged = drawn({ dump: { ...dump, merge: "abcdef1" } });
-    assert.equal(merged.words(read), "read at its merge abcdef1");
-    assert.deepEqual(at(`${read}/merge`, ...merged.children).action, {
-      kind: "openLink",
-      href: "https://github.com/o/r/commit/abcdef1",
-    });
-    const named = drawn({ dump: { ...dump, merge: "main" } });
-    assert.equal(named.words(read), "read at its merge main");
-    assert.equal(at(`${read}/merge`, ...named.children).action, undefined);
   });
 });

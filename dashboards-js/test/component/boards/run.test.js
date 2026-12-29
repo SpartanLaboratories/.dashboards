@@ -1,23 +1,43 @@
-// Holds src/boards/runs/run.js: a run's visits, its time, its Rows as built and its reviews.
+// Holds src/boards/run.js: a run's visits, its time, its Rows as built and its reviews, each read in the look it is
+// handed.
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
+import { VERDICTS, verdictIn } from "../../../src/boards/reviews.js";
+import { readRun } from "../../../src/boards/run-record.js";
 import {
   activeSeconds,
   activeWords,
   asBuiltBar,
   reviewSlots,
+  slotsOf,
   timeByKind,
   timeOf,
   visitsOf,
-} from "../../../../src/boards/runs/run.js";
-import { visitParts } from "../../../../src/boards/visits.js";
-import { rowOf } from "./models.js";
+} from "../../../src/boards/run.js";
+import { visitParts } from "../../../src/boards/visits.js";
 
-/** @param {object} fields @param {object} [row] */
-function runOf(fields, row) {
-  const read = rowOf({ run: fields, ...row });
-  assert.ok(read.run !== undefined);
-  return { row: read, run: read.run };
+/** @import { Review } from "../../../src/boards/types.js" */
+
+/**
+ * A run's record, read.
+ * @param {object} fields
+ */
+function runOf(fields) {
+  /** @type {import("../../../src/boards/reading.js").Gathered[]} */
+  const found = [];
+  const run = readRun(fields, [], found);
+  assert.ok(run !== undefined && found.length === 0, JSON.stringify(found));
+  return { run };
+}
+
+/**
+ * How a run that has landed reads a review: by the verdicts' table, one left running as one with no verdict.
+ * @param {Review} review
+ */
+function landedLook(review) {
+  const name = verdictIn(review, true);
+  const { word, tone } = VERDICTS[name];
+  return { name, word, tone, hasVerdict: name !== "none" };
 }
 
 const VISITS = [
@@ -26,7 +46,7 @@ const VISITS = [
   { step: "plan", from: "2027-01-01T23:30:00Z", to: "2027-01-02T00:35:00Z", family: "planning", shade: 100 },
 ];
 
-describe("src/boards/runs/run.js", () => {
+describe("src/boards/run.js", () => {
   it("gives a run's visits in the order they began, each as long as it was", () => {
     const { run } = runOf({ visits: VISITS });
     assert.deepEqual(visitParts(visitsOf(run), "k"), [
@@ -50,10 +70,8 @@ describe("src/boards/runs/run.js", () => {
     assert.equal(activeSeconds(run), 11100);
     assert.deepEqual(timeByKind(run), [["planning", 3900], ["checking", 0], ["other", 7200]]);
     assert.equal(activeSeconds(undefined), 0);
-    assert.equal(activeWords(run, "landed"), "3 h 5 min active");
-    for (const status of ["building", "planning", "halted", "escalated", "in-progress"]) {
-      assert.equal(activeWords(run, status), "3 h 5 min active so far");
-    }
+    assert.equal(activeWords(run, false), "3 h 5 min active");
+    assert.equal(activeWords(run, true), "3 h 5 min active so far");
   });
 
   it("reads the time of a moment by its stamp, else by its day", () => {
@@ -113,8 +131,8 @@ describe("src/boards/runs/run.js", () => {
       { pass: 3, verdict: "running", findings: { code: 9 } },
       { pass: 4, verdict: "approved", findings: { code: 0 } },
     ];
-    const { row, run } = runOf({ qa }, { status: "landed" });
-    assert.deepEqual(reviewSlots(run, row, "k", 6), [
+    const { run } = runOf({ qa });
+    assert.deepEqual(reviewSlots(run, landedLook, "k", 6), [
       {
         kind: "SlotBar",
         key: "k/bar",
@@ -132,10 +150,58 @@ describe("src/boards/runs/run.js", () => {
       { kind: "Text", key: "k/4", text: "Quality Review 4: 0 findings", role: "caption" },
       { kind: "Text", key: "k/by-pass", text: "findings, pass by pass: 3 → ? → ? → 0" },
     ]);
-    const one = runOf({ qa: qa.slice(0, 2) }, { status: "landed" });
-    assert.deepEqual(reviewSlots(one.run, one.row, "k", 2).map(({ key }) => key), ["k/bar", "k/1", "k/2"]);
-    assert.deepEqual(reviewSlots(runOf({}).run, row, "k", 2), [
+    const one = runOf({ qa: qa.slice(0, 2) });
+    assert.deepEqual(reviewSlots(one.run, landedLook, "k", 2).map(({ key }) => key), ["k/bar", "k/1", "k/2"]);
+    assert.deepEqual(reviewSlots(runOf({}).run, landedLook, "k", 2), [
       { kind: "Text", key: "k/none", text: "no review recorded" },
     ]);
+  });
+
+  it("reads a review in the look it is handed", () => {
+    const qa = [
+      { pass: 1, verdict: "approved", findings: { code: 2 } },
+      { pass: 2, verdict: "approved", findings: { code: 1 } },
+      { pass: 3, verdict: "approved", findings: { test: 4 } },
+    ];
+    /** @param {Review} review */
+    const lookOf = ({ pass }) =>
+      pass === 1
+        ? /** @type {const} */ ({ name: "left", word: "no verdict recorded", tone: "neutral", hasVerdict: false })
+        : /** @type {const} */ ({ name: "passed", word: "passed", tone: "good", hasVerdict: true });
+    const { run } = runOf({ qa });
+    assert.deepEqual(slotsOf(run.qa, lookOf, "s"), [
+      { key: "s/1", text: "Quality Review 1: no verdict recorded", tone: "neutral" },
+      { key: "s/2", text: "Quality Review 2: passed", tone: "good" },
+      { key: "s/3", text: "Quality Review 3: passed", tone: "good" },
+    ]);
+    // The first says its look's word in place of its findings, and stands in no total.
+    assert.deepEqual(reviewSlots(run, lookOf, "k", 3), [
+      {
+        kind: "SlotBar",
+        key: "k/bar",
+        slots: [
+          { key: "k/bar/1", text: "Quality Review 1: no verdict recorded" },
+          { key: "k/bar/2", text: "Quality Review 2: passed", tone: "good" },
+          { key: "k/bar/3", text: "Quality Review 3: passed", tone: "good" },
+        ],
+        max: 3,
+      },
+      { kind: "Text", key: "k/1", text: "Quality Review 1: no verdict recorded", role: "caption" },
+      { kind: "Text", key: "k/2", text: "Quality Review 2: 1 finding (1 code)", role: "caption" },
+      { kind: "Text", key: "k/3", text: "Quality Review 3: 4 findings (4 test)", role: "caption" },
+      { kind: "Text", key: "k/by-pass", text: "findings, pass by pass: ? → 1 → 4" },
+    ]);
+  });
+
+  it("says that a run is still going only where it is open", () => {
+    const visits = [{ step: "plan", from: "2027-01-02T10:00:00Z", to: "2027-01-02T11:00:00Z" }];
+    const { run } = runOf({ visits });
+    assert.equal(activeWords(run, true), "1 h active so far");
+    assert.equal(activeWords(run, false), "1 h active");
+    // What the board says decides, and not whether the record holds a merge.
+    const merged = runOf({ visits, merged: "2027-01-03" }).run;
+    assert.equal(activeWords(merged, true), "1 h active so far");
+    assert.equal(activeWords(merged, false), "1 h active");
+    assert.equal(activeWords(undefined, true), "under 1 min active so far");
   });
 });

@@ -1,18 +1,30 @@
 // Holds src/boards/plan-board/states.js: the glyph, the word, the tone and the meaning of each state of an issue's
-// board, the look of an option and of a stage, and the words of a unit read from another repository.
+// board, the names a word alone says, the look of an option and of a stage, and the words of a unit read from another
+// repository.
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { AS_BUILT } from "../../../../src/boards/looks.js";
 import {
+  API_CHANGES,
+  COMPATIBILITIES,
+  DUMP_CHECKS,
+  EFFECTS,
+  EXTEND_TIERS,
   HEAD_STATES,
+  NEEDS,
   OPTION_STATES,
+  PARTY_KINDS,
   PLAN_STAGE_STATES,
   POINT_STATES,
+  RECONCILIATIONS,
   RESEARCH_STATES,
   REVIEW_RESULTS,
   RUN_KINDS,
+  STAGE_ENDS,
   STAGE_STATES,
   STATUSES,
+  TEST_RESULTS,
+  TIERS,
   optionLook,
   planStageLook,
   readingGoes,
@@ -115,6 +127,78 @@ describe("src/boards/plan-board/states.js", () => {
       assert.ok(Object.isFrozen(table) && Object.values(table).every(Object.isFrozen));
     }
     assert.equal(STAGE_STATES.current, AS_BUILT["in-progress"]);
+  });
+
+  it("holds each state's look, frozen, in its order", () => {
+    assert.deepEqual(written(RECONCILIATIONS), [
+      "planned: … planned, neutral, planned — impact planned: the plan's, nothing reconciled yet",
+      "partial: ◐ partly reconciled, warning — impact partly reconciled: changes recorded as the work lands",
+      "as-built: ✓ as built, good — impact as built: reconciled with the build",
+    ]);
+    assert.deepEqual(written(COMPATIBILITIES), ["breaking: ✕ breaking, critical", "notable: ⚠ worth noting, warning"]);
+    assert.deepEqual(written(EFFECTS), [
+      "none: ○ no change, neutral — effect downstream",
+      "additive: + additive, neutral — effect downstream",
+      "behaviour: ~ behaviour change, warning — effect downstream",
+      "breaking: ! breaking, critical — effect downstream",
+    ]);
+    assert.deepEqual(written(NEEDS), [
+      "none: ○ nothing to change, neutral",
+      "optional: ◇ optional change, neutral",
+      "required: ! required change, warning — it does not break",
+      "breaking: ! required change, critical — not adapting breaks it",
+    ]);
+    assert.deepEqual(written(API_CHANGES), [
+      "added: + added, neutral — API change",
+      "changed: ~ changed, warning — API change",
+      "deprecated: ⚠ deprecated, warning — API change",
+      "removed: ✕ removed, critical — API change",
+      "unreleased: ✕ removed, neutral — API change: no released version had it, so nothing breaks",
+    ]);
+    assert.deepEqual(written(DUMP_CHECKS), [
+      "kept: ✓ nothing removed, good — the dump lost no class or member",
+      "recorded: ! a recorded removal, warning — the dump lost a class or member, and an API entry records it",
+      "unrecorded: ✕ an unrecorded removal, critical — the dump lost a class or member that no API entry records",
+    ]);
+    assert.deepEqual(written(STAGE_ENDS), [
+      "stopped: … not finished when the run ended, neutral, planned — a stage not finished when the run ended",
+    ]);
+    assert.deepEqual(written(TEST_RESULTS), [
+      "passed: ✓ passed, good — its latest run passed",
+      "failed: ✕ failed, critical — its latest run failed",
+      "skipped: ↷ skipped, neutral — its latest run skipped it",
+      "not-run: … not run yet, neutral, planned — no result recorded yet (pending)",
+      "untouched: ⊘ not run: untouched by this change, neutral — counted only: never run for this change",
+    ]);
+    assert.deepEqual(Object.entries(PARTY_KINDS), [
+      ["consumer", "consumer"],
+      ["system", "system"],
+      ["repository", "repository"],
+      ["artifact", "published artifact"],
+      ["operator", "operator"],
+    ]);
+    const tiers = [
+      ["stable-core", "Stable Core"],
+      ["supported-extension", "Supported Extension"],
+      ["experimental", "Experimental"],
+      ["internal", "internal"],
+    ];
+    assert.deepEqual(Object.entries(TIERS), tiers);
+    assert.deepEqual(Object.entries(EXTEND_TIERS), [...tiers, ["closed", "closed"]]);
+    const tables = [
+      RECONCILIATIONS,
+      COMPATIBILITIES,
+      EFFECTS,
+      NEEDS,
+      API_CHANGES,
+      DUMP_CHECKS,
+      STAGE_ENDS,
+      TEST_RESULTS,
+    ];
+    for (const table of tables) {
+      assert.ok(Object.isFrozen(table) && Object.values(table).every(Object.isFrozen));
+    }
+    assert.ok([PARTY_KINDS, TIERS, EXTEND_TIERS].every(Object.isFrozen));
   });
 
   it("gives an option the look of its verdict or of what settled it", () => {

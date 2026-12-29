@@ -1,19 +1,32 @@
 // The issue board as a kind of board: it makes the data of an issue's board, plan.json of the schema plan-board/1, into
-// the tree a renderer draws, or gives what is wrong with the data. It is pure: the same data gives the same tree
-// wherever the code runs, and it changes nothing of its argument and throws for no JSON value.
+// the tree a renderer draws, or gives what is wrong with the data. It draws the header with the run; the Tabs Design,
+// Timeline, Decisions, As built and Tests, and on a tracking issue's board Landing Order and, where a landed run is
+// recorded, a run has a timed visit or a unit the figure counts has a filing day, Run record; the inspector; the
+// systems' Legend; and a footer that begins with the Context. The HTML board's Tab Source is not among them. It is
+// pure: the same data gives the same tree wherever the code runs, and it changes nothing of its argument and throws
+// for no JSON value.
 import { boardElements } from "../../elements/board.js";
 import { success } from "../../kinds/outcome.js";
 import { repoName } from "../links.js";
 import { captionOf, footerLines, kept } from "../parts.js";
 import { readFirst } from "../reading.js";
 import { systemsLegend } from "../systems.js";
+import { asBuiltTab } from "./as-built-tab.js";
 import { chainOf } from "./chain.js";
+import { classesOf } from "./classes.js";
+import { contextPanel } from "./context.js";
+import { decisionsTab } from "./decisions-tab.js";
 import { designTab } from "./design.js";
+import { linesOf } from "./footprint.js";
 import { headerOf } from "./header.js";
+import { weighedOf } from "./impact.js";
 import { inspectorOf } from "./inspector.js";
+import { landingOrderTab } from "./landing-order.js";
 import { readPlanBoard } from "./read.js";
+import { recordTab } from "./record-tab.js";
 import { referencesOf } from "./references.js";
 import { standingOf } from "./standing.js";
+import { testsTab } from "./tests-tab.js";
 import { timelineTab } from "./timeline-tab.js";
 import { timelineOf } from "./timeline.js";
 
@@ -22,7 +35,8 @@ import { timelineOf } from "./timeline.js";
 /** @import { Board, PlanBoard } from "./types.js" */
 
 /**
- * A board with what several of its displays read, derived once.
+ * A board with what several of its displays read, derived once: where it stands, where its addresses lead, its test
+ * classes, a tracking board's chain of units, what its consequences come to and the lines its change touched.
  * @param {PlanBoard} model
  * @returns {Board}
  */
@@ -30,8 +44,16 @@ function boardOf(model) {
   const standing = standingOf(model);
   const refs = referencesOf(model, model.folder);
   /** @type {Board} */
-  const board = Object.freeze({ model, standing, place: refs.place, refs });
-  return model.tracking ? Object.freeze({ ...board, chain: chainOf(board) }) : board;
+  const board = Object.freeze({ model, standing, place: refs.place, refs, classes: classesOf(model) });
+  const chain = model.tracking ? chainOf(board) : undefined;
+  const weighed = weighedOf(model, standing, chain);
+  const lines = linesOf(model, refs);
+  return Object.freeze({
+    ...board,
+    ...(chain === undefined ? {} : { chain }),
+    ...(weighed === undefined ? {} : { weighed }),
+    ...(lines === undefined ? {} : { lines }),
+  });
 }
 
 /**
@@ -56,10 +78,19 @@ function makeTree(documents) {
       kind: "plan-board",
       title: `${repoName(repo)} · #${issue} issue board`,
       header: headerOf(board),
-      tabs: [designTab(board), timelineTab(board, timelineOf(model, board.standing))],
+      tabs: kept([
+        designTab(board),
+        timelineTab(board, timelineOf(model, board.standing)),
+        decisionsTab(board),
+        asBuiltTab(board),
+        testsTab(board),
+        model.tracking ? landingOrderTab(board) : undefined,
+        recordTab(board),
+      ]),
       inspector: inspectorOf(board),
       legends: kept([systemsLegend("legend/systems", model, slugs, archived)]),
       footer: [
+        contextPanel(board),
         ...footerLines(`${folder}/plan.json`),
         ...kept([captionOf("footer/columns", "Columns 1 to 3 are written once; column 4 records every difference.")]),
       ],

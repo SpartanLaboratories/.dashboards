@@ -4,7 +4,8 @@
 // problemsOf gives them as rule problems in the order of the document. null, undefined and a string of white space
 // alone each stand for a value left out. What a reader returns is frozen and shares no object with the document. The
 // one thing a reader changes is the list it gathers into. Beside the readers of values, lists and objects stand those
-// of what waits on what, of names and of plain values that each stand once, and the most levels a board's tree has.
+// of what waits on what, of an object's names, those that enter a key as they are and those that are free text, and of
+// plain values that each stand once, and the most levels a board's tree has.
 import { inDocumentOrder } from "../elements/order.js";
 import { pointerTo, ruleProblem } from "../elements/problem.js";
 import { describeReceived } from "../elements/refusal.js";
@@ -67,7 +68,7 @@ export function present(value) {
  * @param {Gathered[]} found
  * @returns {undefined}
  */
-function wrongType(type, value, path, found) {
+export function wrongType(type, value, path, found) {
   found.push({ rule: "field-type", path, message: `must be ${type}. Received ${describeReceived(value)}` });
   return undefined;
 }
@@ -459,9 +460,10 @@ export function numberedOf(entry) {
 }
 
 /**
- * The reader of an object whose names enter elements' keys, as pairs in the order of the names' UTF-16 code units. An
- * entry that reads as undefined is left out. A value that is no object is a field-type; a name that holds white space,
- * '/' or '#', and an empty one, is a field-form at it, and what stands under it is not read.
+ * The reader of an object whose names enter elements' keys as they are, as pairs in the order of the names' UTF-16 code
+ * units: the one to use where a name is an id, such as a Row's. An entry that reads as undefined is left out. A value
+ * that is no object is a field-type; a name that holds white space, '/' or '#', and an empty one, is a field-form at
+ * it, and what stands under it is not read. Where the names are free text, pairsOf reads them.
  * @template T
  * @param {Reader<T>} entry
  * @returns {Reader<readonly (readonly [string, T])[]>}
@@ -482,6 +484,35 @@ export function namedOf(entry) {
         continue;
       }
       const read = entry(value[name], [...path, name], found);
+      if (read !== undefined) {
+        pairs.push(Object.freeze(/** @type {const} */ ([name, read])));
+      }
+    }
+    return Object.freeze(pairs.sort(([first], [second]) => byCodeUnits(first, second)));
+  };
+}
+
+/**
+ * The reader of an object whose names are free text, as pairs in the order of the names' UTF-16 code units: the one to
+ * use where a name is what somebody wrote, such as a note's or a module's, and enters a key only through keyPart. No
+ * name is refused; one that is empty or white space alone is left out, and what stands under it is not read. An entry
+ * that reads as undefined is left out. A value that is no object is a field-type.
+ * @template T
+ * @param {Reader<T>} entry
+ * @returns {Reader<readonly (readonly [string, T])[]>}
+ */
+export function pairsOf(entry) {
+  return (value, path, found) => {
+    if (!present(value)) {
+      return undefined;
+    }
+    if (!isObject(value)) {
+      return wrongType("an object", value, path, found);
+    }
+    /** @type {(readonly [string, T])[]} */
+    const pairs = [];
+    for (const name of Object.keys(value)) {
+      const read = present(name) ? entry(value[name], [...path, name], found) : undefined;
       if (read !== undefined) {
         pairs.push(Object.freeze(/** @type {const} */ ([name, read])));
       }

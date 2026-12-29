@@ -184,5 +184,18 @@
       "waitsOn": [],
       "blocks": []
     }
+  },
+  "impact": {
+    "basis": "plan",
+    "summary": null,
+    "none": "Nobody reads the exported file but the person who asked for it.",
+    "release": null,
+    "downstream": [],
+    "adaptation": [],
+    "api": [],
+    "conversion": [],
+    "changes": [],
+    "source": "plan.md",
+    "link": "plan.md#4-consequences"
   }
 }

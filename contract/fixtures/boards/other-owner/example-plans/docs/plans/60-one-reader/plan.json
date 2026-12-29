@@ -129,7 +129,8 @@
             "pr": 4,
             "merge": "5c6d7e8",
             "date": "2027-03-09"
-          }
+          },
+          "created": "2027-03-05"
         }
       }
     },
@@ -161,7 +162,11 @@
           "status": "merged",
           "step": "merge",
           "board": "https://github.com/other-owner/example-parts/blob/main/docs/plans/5-parts-list/dashboard.html",
-          "asOf": "2027-03-12T08:20:00Z"
+          "asOf": "2027-03-12T08:20:00Z",
+          "created": "2027-03-10",
+          "landed": {
+            "date": "2027-03-09"
+          }
         }
       }
     },
@@ -194,7 +199,8 @@
           "status": "complete",
           "step": "merge",
           "board": "https://github.com/other-owner/example-parts/blob/main/docs/plans/8-parts-index/dashboard.html",
-          "asOf": "2027-03-12T08:20:00Z"
+          "asOf": "2027-03-12T08:20:00Z",
+          "created": "2027-03-09"
         }
       }
     },
@@ -231,7 +237,8 @@
             "landed": 1,
             "total": 3,
             "started": true
-          }
+          },
+          "created": "2027-03-09"
         }
       }
     },
@@ -261,7 +268,8 @@
           "status": "planning",
           "step": "plan",
           "board": "https://github.com/other-owner/example-books/blob/main/docs/plans/4-page-order/dashboard.html",
-          "asOf": "2027-03-12T08:20:00Z"
+          "asOf": "2027-03-12T08:20:00Z",
+          "created": "2027-03-10"
         }
       }
     },
@@ -298,7 +306,8 @@
             "landed": 0,
             "total": 4,
             "started": false
-          }
+          },
+          "created": "2027-03-10"
         }
       }
     },
@@ -328,7 +337,8 @@
           "status": "halted",
           "step": "interview",
           "board": "https://github.com/other-owner/example-books/blob/main/docs/plans/7-page-keys/dashboard.html",
-          "asOf": "2027-03-12T08:20:00Z"
+          "asOf": "2027-03-12T08:20:00Z",
+          "created": "2027-03-11"
         }
       }
     },
@@ -358,7 +368,8 @@
           "status": "escalated",
           "step": "plan",
           "board": "https://github.com/other-owner/example-books/blob/main/docs/plans/9-Page-Marks/dashboard.html",
-          "asOf": "2027-03-12T08:20:00Z"
+          "asOf": "2027-03-12T08:20:00Z",
+          "created": "2027-03-11"
         }
       }
     },
@@ -388,7 +399,8 @@
         "reading": {
           "status": "abandoned",
           "board": "https://github.com/other-owner/example-parts/blob/main/docs/plans/10-old-parts/dashboard.html",
-          "asOf": "2027-03-12T08:20:00Z"
+          "asOf": "2027-03-12T08:20:00Z",
+          "created": "2027-03-11"
         }
       }
     },
@@ -520,7 +532,8 @@
         "reading": {
           "status": "planned",
           "board": "https://github.com/other-owner/example-books/blob/main/docs/plans/12-one-reader/dashboard.html",
-          "asOf": "2027-03-12T08:20:00Z"
+          "asOf": "2027-03-12T08:20:00Z",
+          "created": "2027-03-13"
         }
       }
     },

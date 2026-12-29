@@ -2025,6 +2025,196 @@
           ]
         }
       ]
+    },
+    {
+      "kind": "Tab",
+      "key": "tab/decisions",
+      "text": "Decisions",
+      "children": [
+        {
+          "kind": "Text",
+          "key": "decisions/lede",
+          "text": "Declined options stay on record: a later plan argues against them before reopening a question."
+        },
+        {
+          "kind": "Text",
+          "key": "decisions/none",
+          "text": "no options recorded yet"
+        }
+      ]
+    },
+    {
+      "kind": "Tab",
+      "key": "tab/as-built",
+      "text": "As built",
+      "children": [
+        {
+          "kind": "Tab",
+          "key": "tab/as-built/final",
+          "text": "Final state",
+          "children": [
+            {
+              "kind": "Text",
+              "key": "final/lede",
+              "text": "The verdict is never edited to match what was built: every difference lives here."
+            },
+            {
+              "kind": "Text",
+              "key": "final/none",
+              "text": "No units yet: they are written from the architecture at its sign-off."
+            }
+          ]
+        },
+        {
+          "kind": "Tab",
+          "key": "tab/as-built/who",
+          "text": "Who feels it",
+          "children": [
+            {
+              "kind": "Card",
+              "key": "who/none",
+              "text": "No downstream impact recorded yet.",
+              "children": [
+                {
+                  "kind": "Text",
+                  "key": "who/none/words",
+                  "text": "Filled from consequences.md when the plan is accepted, as Consequences is."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "Tab",
+          "key": "tab/as-built/consequences",
+          "text": "Consequences",
+          "children": [
+            {
+              "kind": "Text",
+              "key": "consequences/lede",
+              "text": "The change's impact as best known now. How it differed from the plan is under Final state."
+            },
+            {
+              "kind": "Card",
+              "key": "consequences/none",
+              "text": "No downstream impact recorded yet.",
+              "children": [
+                {
+                  "kind": "Text",
+                  "key": "consequences/none/source",
+                  "text": "Source: nothing written so far (the run is at Architecture)."
+                },
+                {
+                  "kind": "Text",
+                  "key": "consequences/none/words",
+                  "text": "This Tab is filled from consequences.md, and plan.md where it states API or migration facts, when the plan is accepted, and reconciled from final-implementation.md at the landing."
+                }
+              ]
+            },
+            {
+              "kind": "Panel",
+              "key": "consequences/units",
+              "text": "Units · 0 of 0 recorded",
+              "children": [
+                {
+                  "kind": "Text",
+                  "key": "consequences/units/question",
+                  "text": "Each unit's own impact in a sentence or two; its board holds the rest.",
+                  "role": "caption"
+                },
+                {
+                  "kind": "Text",
+                  "key": "consequences/units/none",
+                  "text": "No units yet: they appear when the architecture is signed off."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "Tab",
+      "key": "tab/tests",
+      "text": "Tests",
+      "children": [
+        {
+          "kind": "Text",
+          "key": "tests/lede",
+          "text": "Every unit's tests, summed."
+        },
+        {
+          "kind": "Group",
+          "key": "tests/lists",
+          "children": [
+            {
+              "kind": "Tab",
+              "key": "tab/tests/added",
+              "text": "Added 0",
+              "children": [
+                {
+                  "kind": "Text",
+                  "key": "tests/added/none",
+                  "text": "None recorded on its units' boards yet."
+                }
+              ]
+            },
+            {
+              "kind": "Tab",
+              "key": "tab/tests/amended",
+              "text": "Amended 0",
+              "children": [
+                {
+                  "kind": "Text",
+                  "key": "tests/amended/none",
+                  "text": "None recorded on its units' boards yet."
+                }
+              ]
+            },
+            {
+              "kind": "Tab",
+              "key": "tab/tests/relevant",
+              "text": "Relevant 0",
+              "children": [
+                {
+                  "kind": "Text",
+                  "key": "tests/relevant/none",
+                  "text": "None recorded on its units' boards yet."
+                }
+              ]
+            },
+            {
+              "kind": "Tab",
+              "key": "tab/tests/other",
+              "text": "Other 0",
+              "children": [
+                {
+                  "kind": "Text",
+                  "key": "tests/other/none",
+                  "text": "None recorded on its units' boards yet."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "Tab",
+      "key": "tab/landing-order",
+      "text": "Landing Order",
+      "children": [
+        {
+          "kind": "Text",
+          "key": "landing-order/lede",
+          "text": "Columns are the earliest a unit can start."
+        },
+        {
+          "kind": "Text",
+          "key": "landing-order/none",
+          "text": "No units yet: they are written from the architecture at its sign-off."
+        }
+      ]
     }
   ],
   "inspector": [],
@@ -2058,6 +2248,202 @@
     }
   ],
   "footer": [
+    {
+      "kind": "Panel",
+      "key": "context",
+      "text": "Context",
+      "children": [
+        {
+          "kind": "Group",
+          "key": "context/cards",
+          "place": {
+            "kind": "grid",
+            "columns": 3
+          },
+          "children": [
+            {
+              "kind": "Card",
+              "key": "context/roadmap",
+              "text": "Roadmap",
+              "children": [
+                {
+                  "kind": "Group",
+                  "key": "context/roadmap/count",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Text",
+                      "key": "context/roadmap/count/words",
+                      "text": "#20 · 0 units",
+                      "role": "caption"
+                    },
+                    {
+                      "kind": "Text",
+                      "key": "context/roadmap/count/at",
+                      "time": "2027-03-11T15:30:00Z",
+                      "role": "caption"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Text",
+                  "key": "context/roadmap/none",
+                  "text": "No units yet: they are written from the architecture at its sign-off."
+                }
+              ]
+            },
+            {
+              "kind": "Card",
+              "key": "context/follow-ups",
+              "text": "Follow-ups and related issues",
+              "children": [
+                {
+                  "kind": "Group",
+                  "key": "context/follow-ups/count",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Text",
+                      "key": "context/follow-ups/count/words",
+                      "text": "0",
+                      "role": "caption"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Text",
+                  "key": "context/follow-ups/none",
+                  "text": "None recorded."
+                }
+              ]
+            },
+            {
+              "kind": "Card",
+              "key": "context/trail",
+              "text": "Trail",
+              "children": [
+                {
+                  "kind": "Group",
+                  "key": "context/trail/count",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Text",
+                      "key": "context/trail/count/words",
+                      "text": "1 event",
+                      "role": "caption"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Group",
+                  "key": "context/trail/milestone/1",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Text",
+                      "key": "context/trail/milestone/1/at",
+                      "time": "2027-03-11T14:00:00Z"
+                    },
+                    {
+                      "kind": "Tag",
+                      "key": "context/trail/milestone/1/phase",
+                      "text": "CONSIDERED"
+                    },
+                    {
+                      "kind": "Group",
+                      "key": "context/trail/milestone/1/label",
+                      "place": {
+                        "kind": "wrap"
+                      },
+                      "children": [
+                        {
+                          "kind": "Text",
+                          "key": "context/trail/milestone/1/label/1",
+                          "text": "Architecture drafted"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "CodeLabel",
+                      "key": "context/trail/milestone/1/ref",
+                      "action": {
+                        "kind": "openFile",
+                        "path": "docs/plans/20-two-places/architecture.md"
+                      },
+                      "text": "architecture.md"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "Card",
+              "key": "context/documents",
+              "text": "Plans and documents",
+              "children": [
+                {
+                  "kind": "Group",
+                  "key": "context/documents/work-board",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Text",
+                      "key": "context/documents/work-board/name",
+                      "action": {
+                        "kind": "openBoard",
+                        "board": "other-owner/!.example-boards/docs/plans/board.json"
+                      },
+                      "text": "Repository work board"
+                    },
+                    {
+                      "kind": "Text",
+                      "key": "context/documents/work-board/words",
+                      "text": "every run in the repository",
+                      "role": "caption"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Group",
+                  "key": "context/documents/state-board",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Text",
+                      "key": "context/documents/state-board/name",
+                      "action": {
+                        "kind": "openFile",
+                        "path": "docs/dashboards/index.html"
+                      },
+                      "text": "Repository state board"
+                    },
+                    {
+                      "kind": "Text",
+                      "key": "context/documents/state-board/words",
+                      "text": "the repository as built",
+                      "role": "caption"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
     {
       "kind": "Group",
       "key": "footer/line",

@@ -1,16 +1,18 @@
-// Holds src/boards/runs/flow.js: the days it draws, where each line, band, label and point stands, what it leaves
-// undrawn, and every day as a list.
+// Holds src/boards/flow.js: the days it draws, where each line, band, label and point stands, what it leaves undrawn,
+// every day as a list, and what it takes from its setting. The items are those a work board's Rows make, drawn with the
+// repository work board's setting where a case names no other.
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { dayNumber, formatDay } from "../../../../src/boards/calendar.js";
-import { SMALL_FRAME, flowModel, flowOf, labelledDays } from "../../../../src/boards/runs/flow.js";
-import { FLOW } from "../../../../src/boards/work-board/runs.js";
-import { at, elementsOf, keys, lines, wordsOf } from "../trees.js";
-import { boardOf, modelOf } from "./models.js";
+import { dayNumber, formatDay } from "../../../src/boards/calendar.js";
+import { SMALL_FRAME, flowModel, flowOf, labelledDays } from "../../../src/boards/flow.js";
+import { flowItems } from "../../../src/boards/runs/items.js";
+import { FLOW } from "../../../src/boards/work-board/runs.js";
+import { boardOf, modelOf } from "./runs/models.js";
+import { at, elementsOf, keys, lines, wordsOf } from "./trees.js";
 
-/** @typedef {import("../../../../src/elements/types.js").BoardElement} BoardElement */
+/** @typedef {import("../../../src/elements/types.js").BoardElement} BoardElement */
 
-/** @typedef {import("../../../../src/boards/runs/flow.js").FlowSetting} FlowSetting */
+/** @typedef {import("../../../src/boards/flow.js").FlowSetting} FlowSetting */
 
 /** @param {object} fields @param {FlowSetting} [setting]  the repository work board's when left out */
 function flowFor(fields, setting = FLOW) {
@@ -21,7 +23,7 @@ function flowFor(fields, setting = FLOW) {
 /** @param {object} fields */
 function modelFor(fields) {
   const { rows, generated, asOf } = modelOf(fields);
-  return flowModel(rows, generated?.day ?? asOf?.day);
+  return flowModel(flowItems(rows), generated?.day ?? asOf?.day);
 }
 
 /** @param {number} issue @param {string} created @param {string} [date] */
@@ -51,14 +53,14 @@ const THREE_DAYS = {
   ],
 };
 
-describe("src/boards/runs/flow.js", () => {
+describe("src/boards/flow.js", () => {
   it("counts what was filed and landed on each day, and to its end", () => {
     const { days, end } = modelFor(THREE_DAYS);
     assert.deepEqual(
       days.map((one) => [
         one.day,
-        one.filed.map(({ issue }) => issue),
-        one.landed.map(({ issue }) => issue),
+        one.filed.map(({ number }) => number),
+        one.landed.map(({ number }) => number),
         one.filedTotal,
         one.landedTotal,
       ]),
@@ -373,5 +375,72 @@ describe("src/boards/runs/flow.js", () => {
       assert.deepEqual(action, { kind: "select", keys: ["day:o/r:2027-01-04", "o/r#1"] });
     }
     assert.equal(wordsOf(at("k/none", flowFor({ rows: [] }, { ...setting, none: "nothing" }))), "nothing");
+  });
+
+  it("takes its noun, its words for the closed and its end's caption from the setting", () => {
+    const setting = {
+      ...FLOW,
+      words: { one: "unit", opened: "the units here", closed: "dropped" },
+      until: (/** @type {number} */ end) => `the lines stop on ${formatDay(end)}`,
+    };
+    /** @param {string} written */
+    const on = (written) => ({ written, day: dayNumber(2027, 1, Number(written.slice(-2))) });
+    const open = { isLanded: false, isClosed: false };
+    const unfiled = { number: 2, ...open };
+    const dropped = { number: 4, filed: on("2027-01-02"), isLanded: false, isClosed: true };
+    const items = [
+      { number: 1, filed: on("2027-01-02"), ...open },
+      unfiled,
+      { number: 3, filed: on("2027-01-02"), landed: on("2027-01-01"), isLanded: true, isClosed: false },
+      dropped,
+    ];
+    const { place } = boardOf({});
+    const flow = flowOf(flowModel(items, dayNumber(2027, 1, 4)), setting, place);
+    assert.deepEqual(
+      keys(flow)
+        .filter((key) => key.startsWith("flow/notes/"))
+        .map((key) => wordsOf(at(key, flow))),
+      [
+        "1 unit with no recorded filing date, not drawn",
+        "1 landing dated before the unit's filing, not drawn",
+        "1 unit dropped, not drawn",
+      ],
+    );
+    assert.deepEqual(lines(at("flow/legend", flow)), [
+      "opened: the units here, by the day each was filed",
+      "landed: by the day each landed",
+      "the band between the lines: units on this board still open",
+      "a point: a day something was filed or landed; select it for that day's units",
+    ]);
+    assert.equal(wordsOf(at("flow/until", flow)), "the lines stop on 2027-01-04");
+    // Where nothing can be drawn, the notes stand after the setting's words, in the same nouns.
+    const none = flowOf(flowModel([unfiled, dropped]), setting, place);
+    assert.equal(
+      wordsOf(at("flow/none", none)),
+      `${FLOW.none} 1 unit with no recorded filing date, not drawn; 1 unit dropped, not drawn.`,
+    );
+    const two = flowOf(flowModel([unfiled, unfiled, dropped, dropped]), setting, place);
+    assert.equal(
+      wordsOf(at("flow/none", two)),
+      `${FLOW.none} 2 units with no recorded filing date, not drawn; 2 units dropped, not drawn.`,
+    );
+  });
+
+  it("chooses an item of another repository by its own key", () => {
+    const day = { written: "2027-01-02", day: dayNumber(2027, 1, 2) };
+    const items = [
+      { number: 5, repo: "o/lib", filed: day, landed: day, isLanded: true, isClosed: false },
+      { number: 1, filed: day, isLanded: false, isClosed: false },
+    ];
+    const flow = flowOf(flowModel(items), FLOW, boardOf({}).place);
+    const chosen = { kind: "select", keys: ["day:2027-01-02", "o/lib#5", "o/r#1"] };
+    for (const key of ["flow/point/2027-01-02/filed", "flow/point/2027-01-02/landed", "flow/days/2027-01-02"]) {
+      assert.deepEqual(at(key, flow).action, chosen, key);
+    }
+    assert.deepEqual(keys(at("flow/days/2027-01-02/filed", flow)), [
+      "flow/days/2027-01-02/filed/o/lib#5",
+      "flow/days/2027-01-02/filed/#1",
+    ]);
+    assert.deepEqual(lines(at("flow/days", flow)), ["2 Jan 2027 Filed lib#5 #1 Landed lib#5 Open 1"]);
   });
 });

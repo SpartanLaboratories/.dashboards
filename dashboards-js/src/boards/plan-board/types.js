@@ -1,13 +1,14 @@
-// The types of the issue board: the model of an issue's data, what a run and its history hold, a Row, and what is
-// derived from them once for several displays. Types alone: the module exports no value. Every value of a model is
-// frozen. A field the data leaves out is left out here too, and a list it leaves out is empty.
+// The types of the issue board: the model of an issue's data, what a run and its history hold, a Row, the consequences,
+// the test classes and the lines by folder, and what is derived from them once for several displays. Types alone: the
+// module exports no value. Every value of a model is frozen. A field the data leaves out is left out here too, and a
+// list it leaves out is empty, but for `other` of the tests and `runs` of a unit, which stay left out.
 
 /** @import { WorkKind } from "../names.js" */
 /** @import { Place } from "../parts.js" */
 /** @import { Moment } from "../reading.js" */
 /** @import { Verdict as ReviewVerdict } from "../reviews.js" */
 /** @import { Tone } from "../../elements/types.js" */
-/** @import { Blocked, Chain, Dependency, Named, Review, System } from "../types.js" */
+/** @import { Blocked, Chain, Dependency, Named, Review, Run as RunRecord, System } from "../types.js" */
 /** @import { HEAD_STATES, RUN_KINDS } from "./states.js" */
 
 //region The board
@@ -34,17 +35,30 @@
  *   readonly closed?: { readonly at?: Moment };
  *   readonly systems: readonly PlanSystem[];
  *   readonly links?: {
- *     readonly boards: readonly (readonly [string, string])[];
- *     readonly pages: readonly (readonly [string, string])[];
+ *     readonly boards: Pairs<string>;
+ *     readonly pages: Pairs<string>;
+ *     readonly repoBoard?: string;
+ *     readonly repoPage?: string;
+ *     readonly workBoard?: string;
  *   };
  *   readonly issueBoards: readonly (readonly [number, string])[];
  *   readonly milestones: readonly Milestone[];
- *   readonly trail: readonly TrailLine[];
+ *   readonly trail: readonly PhasedLine[];
  *   readonly documents: readonly DocumentLink[];
  *   readonly foundation?: { readonly considered: boolean };
  *   readonly rows: readonly Row[];
  *   readonly run: Run;
+ *   readonly impact?: Impact;
+ *   readonly tests?: Tests;
+ *   readonly roadmap?: Roadmap;
+ *   readonly followUps: readonly FollowUp[];
+ *   readonly notes: Pairs<readonly NoteEntry[]>;
  * }} PlanBoard
+ */
+/**
+ * The entries of an object of the data whose names are its own, as pairs in the order of the names' code units.
+ * @template T
+ * @typedef {readonly (readonly [string, T])[]} Pairs
  */
 /**
  * The issue this one is part of, or a fix to: board, the address of its board.
@@ -56,8 +70,8 @@
  */
 /**
  * How the board's work landed: into, the branch it landed into where that is not the default one; landedWith, the other
- * issues its pull request closed; commits, those of its history; and approx, the bounds of visits that were worked out
- * after them.
+ * issues its pull request closed; commits, those of its history; approx, the bounds of visits that were worked out
+ * after them; and footprint, the lines the change touched, folder by folder.
  * @typedef {Commit & {
  *   readonly at?: Moment;
  *   readonly pr?: number;
@@ -73,6 +87,7 @@
  *     readonly ended?: Moment;
  *     readonly source?: string;
  *   }[];
+ *   readonly footprint?: Footprint;
  * }} Landed
  */
 /**
@@ -95,8 +110,270 @@
  * @typedef {{ readonly date?: Moment; readonly label?: string; readonly ref?: string }} TrailLine
  */
 /**
- * A document of the issue.
- * @typedef {{ readonly label?: string; readonly path?: string }} DocumentLink
+ * A line of the board's own trail: phase, the phase of the work the data files it under, which places no line.
+ * @typedef {TrailLine & { readonly phase?: string }} PhasedLine
+ */
+/**
+ * A document of the issue: note, what is said of it.
+ * @typedef {{ readonly label?: string; readonly path?: string; readonly note?: string }} DocumentLink
+ */
+/**
+ * The roadmap a board's issue is part of: issue, the roadmap's own; asOf, when it was read; and its items.
+ * @typedef {{
+ *   readonly issue: number;
+ *   readonly title?: string;
+ *   readonly asOf?: Moment;
+ *   readonly items: readonly RoadmapItem[];
+ * }} Roadmap
+ */
+/**
+ * An item of a roadmap: repo, its repository where that is another than the board's; ref, the address of what it
+ * leads to; and section, the heading of the roadmap it stands under.
+ * @typedef {{
+ *   readonly issue: number;
+ *   readonly repo?: string;
+ *   readonly title?: string;
+ *   readonly state?: string;
+ *   readonly stateReason?: string;
+ *   readonly ref?: string;
+ *   readonly section?: string;
+ * }} RoadmapItem
+ */
+/**
+ * A follow-up or a related issue: an issue, with its repository where that is another than the board's, or what is
+ * named or noted of one that is not filed.
+ * @typedef {{
+ *   readonly issue?: number;
+ *   readonly repo?: string;
+ *   readonly title?: string;
+ *   readonly note?: string;
+ *   readonly name?: string;
+ * }} FollowUp
+ */
+/**
+ * An entry of a note: what it says, and when it was written.
+ * @typedef {{ readonly what: string; readonly when?: Moment }} NoteEntry
+ */
+//endregion
+
+//region The consequences
+/**
+ * The consequences of a change: reconciled, whether they are those of the build and not the plan's; none, what is said
+ * where there are none; its four sections; changes, how they changed from the plan's; units, those of a tracking
+ * issue's units; and dump, what the ABI dumps say.
+ * @typedef {{
+ *   readonly reconciled: boolean;
+ *   readonly summary?: string;
+ *   readonly none?: string;
+ *   readonly source?: string;
+ *   readonly link?: string;
+ *   readonly release?: Release;
+ *   readonly downstream: readonly Party[];
+ *   readonly adaptation: readonly Adaptation[];
+ *   readonly api: readonly ApiChange[];
+ *   readonly conversion: readonly Migration[];
+ *   readonly changes: readonly ImpactChange[];
+ *   readonly units: readonly UnitImpact[];
+ *   readonly dump?: AbiDumps;
+ * }} Impact
+ */
+/**
+ * The release a change asks for: bump, how the version moves; unreleased, that no version was released yet;
+ * nothingPublished, that the change publishes nothing; rides, the release it goes out with; and first, the first
+ * release of what it adds.
+ * @typedef {{
+ *   readonly bump?: string;
+ *   readonly version?: string;
+ *   readonly note?: string;
+ *   readonly unreleased: boolean;
+ *   readonly nothingPublished: boolean;
+ *   readonly rides?: string;
+ *   readonly first?: string;
+ * }} Release
+ */
+/**
+ * What every entry of the consequences may carry: system, the slug of the system it is of; compat, how compatible the
+ * data says it is.
+ * @typedef {{
+ *   readonly system?: string;
+ *   readonly summary?: string;
+ *   readonly link?: string;
+ *   readonly compat?: string;
+ * }} Effect
+ */
+/**
+ * Who feels a change downstream: who, its name; kind, what kind of party it is; and effect, what it sees.
+ * @typedef {Effect & { readonly who?: string; readonly kind?: string; readonly effect?: string }} Party
+ */
+/**
+ * What a party has to do: need, how far it must.
+ * @typedef {Effect & { readonly who?: string; readonly need?: string }} Adaptation
+ */
+/**
+ * A change of the public surface: tier, the tier of what is called; extendTier, the tier of what is implemented.
+ * @typedef {Effect & {
+ *   readonly surface?: string;
+ *   readonly change?: string;
+ *   readonly tier?: string;
+ *   readonly extendTier?: string;
+ * }} ApiChange
+ */
+/**
+ * A step of the conversion.
+ * @typedef {{ readonly what?: string; readonly link?: string; readonly compat?: string }} Migration
+ */
+/**
+ * A change of the consequences from the plan's: entry, the entry it names, <section>.<n> from 0; unit, the Row of the
+ * unit it is of; and none, that it records that nothing changed.
+ * @typedef {{
+ *   readonly what?: string;
+ *   readonly why?: string;
+ *   readonly when?: string;
+ *   readonly ref?: string;
+ *   readonly system?: string;
+ *   readonly entry?: string;
+ *   readonly unit?: string;
+ *   readonly none: boolean;
+ * }} ImpactChange
+ */
+/**
+ * The consequences of one unit of a tracking issue: unit, its Row's id.
+ * @typedef {{
+ *   readonly unit?: string;
+ *   readonly reconciled: boolean;
+ *   readonly summary?: string;
+ *   readonly compat?: string;
+ *   readonly source?: string;
+ *   readonly link?: string;
+ *   readonly release?: Release;
+ *   readonly changes: readonly ImpactChange[];
+ * }} UnitImpact
+ */
+/**
+ * What the ABI dumps say of a change: base and merge, the commits they were read at.
+ * @typedef {{ readonly base?: string; readonly merge?: string; readonly dumps: readonly AbiDump[] }} AbiDumps
+ */
+/**
+ * The figures of an ABI dump at one commit.
+ * @typedef {{ readonly lines: number; readonly classes: number; readonly members: number }} DumpFigures
+ */
+/**
+ * How one ABI dump changed: classes.added, the names of its new classes; addedKinds, how many of them are of each
+ * kind; seams, its new interfaces and abstract classes; and moved, what came in from and went out to another dump.
+ * @typedef {{
+ *   readonly path?: string;
+ *   readonly changed: boolean;
+ *   readonly before: DumpFigures;
+ *   readonly after: DumpFigures;
+ *   readonly classes: { readonly added: readonly string[]; readonly removed: number };
+ *   readonly members: { readonly added: number; readonly removed: number };
+ *   readonly addedKinds: Pairs<number>;
+ *   readonly seams: readonly Seam[];
+ *   readonly moved: { readonly in: readonly Move[]; readonly out: readonly Move[] };
+ * }} AbiDump
+ */
+/**
+ * An interface or an abstract class new in a dump: implementations, the classes that supply it, nested in it or not,
+ * new or not; takenBy and returnedBy, the members that take and give it.
+ * @typedef {{
+ *   readonly name: string;
+ *   readonly kind?: string;
+ *   readonly members: number;
+ *   readonly implementations: readonly {
+ *     readonly name: string;
+ *     readonly nested: boolean;
+ *     readonly isNew: boolean;
+ *   }[];
+ *   readonly takenBy: readonly string[];
+ *   readonly returnedBy: readonly string[];
+ * }} Seam
+ */
+/**
+ * What moved between two dumps: path, the other dump's.
+ * @typedef {{ readonly path?: string; readonly classes: number; readonly members: number }} Move
+ */
+//endregion
+
+//region The test classes
+/**
+ * The test classes of a change: those it added, amended and found relevant; other, every other test, counted by module
+ * and by test set; and rowNames, the names of the Rows of a unit's own board, by their ids.
+ * @typedef {{
+ *   readonly added: readonly TestClass[];
+ *   readonly amended: readonly TestClass[];
+ *   readonly relevant: readonly TestClass[];
+ *   readonly other?: Pairs<Pairs<{ readonly classes: number; readonly tests?: number }>>;
+ *   readonly rowNames: Pairs<string>;
+ * }} Tests
+ */
+/**
+ * A test class: testLevel, the older code of its test set; tests, how many tests it holds; rows, the ids of the Rows it
+ * is linked to; and result, how its latest run ended.
+ * @typedef {{
+ *   readonly name: string;
+ *   readonly module?: string;
+ *   readonly path?: string;
+ *   readonly stage?: string;
+ *   readonly testSet?: string;
+ *   readonly testLevel?: string;
+ *   readonly tests?: number;
+ *   readonly rows: readonly string[];
+ *   readonly result?: TestResult;
+ * }} TestClass
+ */
+/**
+ * How a test class's latest run ended: pass, the review that ran it; at, when.
+ * @typedef {{
+ *   readonly state?: string;
+ *   readonly passed?: number;
+ *   readonly failed?: number;
+ *   readonly skipped?: number;
+ *   readonly pass?: number;
+ *   readonly at?: Moment;
+ *   readonly note?: string;
+ * }} TestResult
+ */
+//endregion
+
+//region The lines by folder
+/**
+ * The lines a change touched, folder by folder: base and merge, the commits they were read between; totals, with
+ * those of each kind of file; tree, the top folders; largest, the largest files; and rest, the files that are not
+ * named.
+ * @typedef {{
+ *   readonly base?: string;
+ *   readonly merge?: string;
+ *   readonly totals: Lines & { readonly byKind: Pairs<Lines> };
+ *   readonly tree: readonly Folder[];
+ *   readonly largest: readonly ChangedFile[];
+ *   readonly rest: Lines;
+ * }} Footprint
+ */
+/**
+ * Files changed, and the lines added and removed in them.
+ * @typedef {{ readonly files: number; readonly add: number; readonly del: number }} Lines
+ */
+/**
+ * A folder a change touched: path, down to it, with its '/'; kinds, its lines by kind of file; system, the slug of the
+ * one system that owns it; systems, how many own it; and children, the folders in it.
+ * @typedef {Lines & {
+ *   readonly path: string;
+ *   readonly kinds: Pairs<number>;
+ *   readonly system?: string;
+ *   readonly systems?: number;
+ *   readonly children: readonly Folder[];
+ * }} Folder
+ */
+/**
+ * A file a change touched: binary, whether its lines are not counted.
+ * @typedef {{
+ *   readonly path: string;
+ *   readonly add: number;
+ *   readonly del: number;
+ *   readonly binary: boolean;
+ *   readonly kind?: string;
+ *   readonly system?: string;
+ * }} ChangedFile
  */
 //endregion
 
@@ -428,7 +705,9 @@
  */
 /**
  * A unit of a tracking issue: named, what names it; live, the mirror of its run; prior, its state before the board's
- * own run; needs and after, what a roadmap's unit waits for.
+ * own run; needs and after, what a roadmap's unit waits for; run, the record of its run; runs, the records of its own
+ * units' runs, which stands for a unit that is itself a tracking issue; tests, its test classes; and dates, the days
+ * it was filed and landed.
  * @typedef {{
  *   readonly n?: number;
  *   readonly slug?: string;
@@ -450,6 +729,10 @@
  *   readonly needs: readonly Need[];
  *   readonly after: readonly Named[];
  *   readonly dump?: Dump;
+ *   readonly run?: RunRecord;
+ *   readonly runs?: readonly { readonly issue: number; readonly run: RunRecord }[];
+ *   readonly tests?: Tests;
+ *   readonly dates?: { readonly created?: Moment; readonly landed?: Moment };
  * }} BoardUnit
  */
 /**
@@ -462,7 +745,8 @@
  * }} Need
  */
 /**
- * What is read of a unit of another repository from its board there: unread, that nothing is; asOf, when it was read.
+ * What is read of a unit of another repository from its board there: unread, that nothing is; asOf, when it was read;
+ * created and landed, the days it was filed and landed.
  * @typedef {{
  *   readonly unread: boolean;
  *   readonly status?: string;
@@ -470,6 +754,8 @@
  *   readonly board?: string;
  *   readonly asOf?: Moment;
  *   readonly chain?: { readonly landed: number; readonly total: number; readonly started: boolean };
+ *   readonly created?: Moment;
+ *   readonly landed?: Moment;
  * }} Reading
  */
 /**
@@ -489,13 +775,18 @@
 
 //region What is derived
 /**
- * A board with what is derived from it once.
+ * A board with what is derived from it once: weighed, what its consequences come to, where it records any; classes,
+ * its test classes, the lists empty where none is recorded; and lines, the lines its change touched, folder by folder,
+ * on an issue's board whose record holds them.
  * @typedef {{
  *   readonly model: PlanBoard;
  *   readonly standing: Standing;
  *   readonly place: Place;
  *   readonly refs: References;
  *   readonly chain?: UnitChain;
+ *   readonly weighed?: Weighed;
+ *   readonly classes: Classes;
+ *   readonly lines?: Lined;
  * }} Board
  */
 /**
@@ -558,6 +849,146 @@
 /**
  * The units of a tracking issue: counted, those its total counts, in landing order.
  * @typedef {Chain & { readonly counted: readonly Row[] }} UnitChain
+ */
+/**
+ * How compatible an entry of the consequences is.
+ * @typedef {"breaking" | "notable" | "compatible"} Compatibility
+ */
+/**
+ * A release whose bump the board knows.
+ * @typedef {Release & { readonly bump: "none" | "fix" | "feat" | "major" }} KnownRelease
+ */
+/**
+ * What the consequences of a board come to: release, the release they ask for, where its bump is known; movesNothing,
+ * that no version moves because nobody downstream would see a difference; its four sections, each entry weighed;
+ * reconciliation, how far they are reconciled with what was built; changes, those from the plan's that are drawn; and
+ * units, the consequences of each unit by its Row's id.
+ * @typedef {{
+ *   readonly impact: Impact;
+ *   readonly release?: KnownRelease;
+ *   readonly movesNothing: boolean;
+ *   readonly sections: {
+ *     readonly downstream: readonly WeighedEntry[];
+ *     readonly adaptation: readonly WeighedEntry[];
+ *     readonly api: readonly WeighedEntry[];
+ *     readonly conversion: readonly WeighedEntry[];
+ *   };
+ *   readonly reconciliation: Reconciliation;
+ *   readonly changes: readonly WeighedChange[];
+ *   readonly units: ReadonlyMap<string, UnitImpact>;
+ * }} Weighed
+ */
+/**
+ * An entry of the consequences as it is drawn: its section, its number in the data's list from 1, the name it goes by,
+ * Entry and its number where the data gives none, and Step and its number for a step of the conversion, which has no
+ * system, how compatible it is, and the board's system of its slug.
+ * @typedef {{
+ *   readonly section: keyof Weighed["sections"];
+ *   readonly n: number;
+ *   readonly name: string;
+ *   readonly entry: Effect;
+ *   readonly compat: Compatibility;
+ *   readonly system?: PlanSystem;
+ * }} WeighedEntry
+ */
+/**
+ * A change of the consequences as it is drawn: its number in the data's list from 1, the entry it names, the Row of
+ * the unit it is of, and its own system, else its entry's.
+ * @typedef {{
+ *   readonly n: number;
+ *   readonly change: ImpactChange;
+ *   readonly entry?: WeighedEntry;
+ *   readonly row?: Row;
+ *   readonly system?: PlanSystem;
+ * }} WeighedChange
+ */
+/**
+ * How far the consequences are reconciled: landed and total, the units landed and counted; unchanged, the counted
+ * units a recorded "no change" names; and missing, the counted units landed since the board began that no change
+ * names.
+ * @typedef {{
+ *   readonly state: "planned" | "partial" | "as-built";
+ *   readonly landed: number;
+ *   readonly total: number;
+ *   readonly unchanged: readonly Row[];
+ *   readonly missing: readonly Row[];
+ * }} Reconciliation
+ */
+/**
+ * The name of a test set, none for no test set.
+ * @typedef {"gating" | "component" | "integration" | "deterministic" | "e2e" | "nonfunctional" | "uat" | "none"
+ * } TestSetName
+ */
+/**
+ * How a test class's latest run ended.
+ * @typedef {"passed" | "failed" | "skipped" | "not-run"} TestOutcome
+ */
+/**
+ * A test class as it is drawn: list, the list it stands in; unit, on a tracking board, the Row of the unit it is of;
+ * set, its test set; short and folder, its name without what stands before it, and that; outcome, how its latest run
+ * ended; identity, what it is known by within its list, as a key holds it; and linked, the ids of the Rows of the board
+ * it is linked to.
+ * @typedef {{
+ *   readonly list: "added" | "amended" | "relevant";
+ *   readonly item: TestClass;
+ *   readonly unit?: Row;
+ *   readonly set: TestSetName;
+ *   readonly short: string;
+ *   readonly folder?: string;
+ *   readonly outcome: TestOutcome;
+ *   readonly identity: string;
+ *   readonly linked: readonly string[];
+ * }} Classed
+ */
+/**
+ * The test classes of a board: each list with a class once; each, every class once over the three lists, in the first
+ * that has it; and byRow, those of each linked to a Row, by the Row's id.
+ * @typedef {{
+ *   readonly added: readonly Classed[];
+ *   readonly amended: readonly Classed[];
+ *   readonly relevant: readonly Classed[];
+ *   readonly each: readonly Classed[];
+ *   readonly byRow: ReadonlyMap<string, readonly Classed[]>;
+ * }} Classes
+ */
+/**
+ * The lines a change touched as they are drawn: record, the data's; root, the repository as a folder, its folders
+ * those of the record, each path once, and the files at its root as one more, ./; folders, every folder by its path;
+ * files, the largest files, each path once; reach, what each Row's references found, by the Row's id; and byFolder and
+ * byFile, the ids of the Rows that reach a folder and a file, in the order of the board's Rows.
+ * @typedef {{
+ *   readonly record: Footprint;
+ *   readonly root: Folder;
+ *   readonly folders: ReadonlyMap<string, Folder>;
+ *   readonly files: readonly ChangedFile[];
+ *   readonly reach: ReadonlyMap<string, readonly Reached[]>;
+ *   readonly byFolder: ReadonlyMap<string, readonly string[]>;
+ *   readonly byFile: ReadonlyMap<string, readonly string[]>;
+ * }} Lined
+ */
+/**
+ * What a reference of a Row found in the change: reference, as it is written; how, what gave it; file, the file among
+ * the largest it found; folder, the deepest folder the record keeps that holds it; and changed, whether the change
+ * touched it: a class it added or amended, or a file found.
+ * @typedef {{
+ *   readonly reference: string;
+ *   readonly how: "linked test class" | "gap evidence";
+ *   readonly file?: string;
+ *   readonly folder?: string;
+ *   readonly changed: boolean;
+ * }} Reached
+ */
+/**
+ * A folder as it is shown among those of the folder it stands in: folder, the folder itself, or the deepest of those
+ * it is drawn as one with; label, its name below the folder it stands in, with those of the folders drawn as one with
+ * it; lines, its lines of the kinds counted; own, those of its own files; and folders, those shown in it.
+ * @typedef {{
+ *   readonly folder: Folder;
+ *   readonly label: string;
+ *   readonly lines: number;
+ *   readonly own: number;
+ *   readonly folders: readonly Shown[];
+ * }} Shown
  */
 /**
  * A finished step, with its visits or read back.

@@ -2,17 +2,12 @@
 // problem of it: a whole document, or one that stands within another. What the boards of runs do not read is left
 // unread, whatever it holds; null, an empty string and white space alone read as left out, save a dependency's
 // locality, whose null says that none fits. A repository that is the data's own is left out of the model, so that an
-// issue has one identity. The module is pure: it changes nothing of its argument and throws for no JSON value.
-import { formatStamp } from "../calendar.js";
-import { AS_BUILT } from "../looks.js";
-import { FINDING_KINDS, FINDING_SEVERITIES } from "../names.js";
+// issue has one identity. A run's record and a Row's reviews are read by ../run-record.js, which every board that holds
+// a run uses. The module is pure: it changes nothing of its argument and throws for no JSON value.
 import {
   blocksReader,
   byIssue,
   countFrom,
-  countsOf,
-  isName,
-  isObject,
   listOf,
   made,
   modelled,
@@ -25,12 +20,11 @@ import {
   readMoment,
   readName,
   readRepository,
-  readStamp,
   readText,
   waitsOnReader,
   withOneOf,
-  wrongForm,
 } from "../reading.js";
+import { readReviews, readRun } from "../run-record.js";
 
 /** @import { Reader } from "../reading.js" */
 /** @import * as Model from "./types.js" */
@@ -41,26 +35,6 @@ export const WORK_BOARD_SCHEMA = "work-board/1";
 const NONE = Object.freeze([]);
 const readCount = countFrom(0);
 const readNumber = countFrom(1);
-
-//region Strings of a form
-const readFindings = countsOf(FINDING_KINDS);
-const readSeverities = countsOf(FINDING_SEVERITIES);
-const readStates = countsOf(Object.keys(AS_BUILT));
-
-/**
- * Reads the as-built states of a run's Rows with their counts: each name enters an element's key.
- * @type {Reader<Model.Counts>}
- */
-function readAsBuilt(value, path, found) {
-  const counts = readStates(value, path, found);
-  for (const name of isObject(value) ? Object.keys(value) : []) {
-    if (!isName(name)) {
-      wrongForm("under a name without white space, '/' or '#'", name, [...path, name], found);
-    }
-  }
-  return counts;
-}
-//endregion
 
 //region The document
 /**
@@ -74,49 +48,6 @@ export function workBoardReader(own) {
   // Any text says that the issue spans others; what it says is not kept.
   const readSpans = made(readText, () => true);
   const ofIssue = byIssue(own);
-
-  const readReview = made(
-    objectOf(
-      {
-        pass: readNumber,
-        verdict: readText,
-        route: readText,
-        inPlace: readText,
-        findings: readFindings,
-        severity: readSeverities,
-      },
-      ["pass"],
-    ),
-    (read) => /** @type {Model.Review} */ (modelled({ findings: NONE, severity: NONE, ...read })),
-  );
-  const readReviews = onceBy(readReview, ({ pass }) => (pass === undefined ? undefined : [String(pass), "pass"]));
-
-  const readVisit = made(
-    objectOf(
-      { step: readName, label: readText, family: readText, shade: readCount, from: readStamp, to: readStamp },
-      ["step", "from", "to"],
-    ),
-    (read, path, found) => {
-      if (read.from !== undefined && read.to !== undefined && read.to < read.from) {
-        wrongForm("no earlier than its from", formatStamp(read.to), [...path, "to"], found);
-      }
-      return /** @type {Model.Visit} */ (modelled(read));
-    },
-  );
-  const readVisits = onceBy(readVisit, ({ step, from }) =>
-    step === undefined || from === undefined ? undefined : [`${step}/${formatStamp(from)}`, "step"],
-  );
-  const readRun = made(
-    objectOf({
-      visits: readVisits,
-      untimed: readCount,
-      rows: readCount,
-      asBuilt: readAsBuilt,
-      qa: readReviews,
-      merged: readMoment,
-    }),
-    (read) => /** @type {Model.Run} */ (modelled({ visits: NONE, untimed: 0, asBuilt: NONE, qa: NONE, ...read })),
-  );
 
   const readBlockers = onceBy(
     withOneOf(objectOf({ issue: readNumber, repo: readOther, unit: readCount, slug: readName }), ["issue", "unit"]),

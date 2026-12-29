@@ -2,9 +2,9 @@
 // each Cell of a Row holds, and what is marked, each with its words written out.
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { designTab } from "../../../../src/boards/plan-board/design.js";
+import { builtMarks, designTab, noneWords } from "../../../../src/boards/plan-board/design.js";
 import { at, elementsOf, keys, lines, wordsOf } from "../trees.js";
-import { boardOf } from "./models.js";
+import { boardOf, rowIn } from "./models.js";
 
 const COLUMNS = ["name", "gap", "considered", "verdict", "built"];
 
@@ -350,5 +350,31 @@ describe("src/boards/plan-board/design.js", () => {
     const tab = tabOf({ rows: [{ id: "a", unit: { n: 1, issue: 5 }, asBuilt: { state: "landed" } }] });
     assert.deepEqual(lines(at("design/row/a/name", tab)), ["no system recorded"]);
     assert.deepEqual(lines(at("design/row/a/built", tab)), ["✓ landed", "0 changes · 0 commits"]);
+  });
+
+  it("gives the words for no Row, and the marks of a Row's As built Cell, by themselves", () => {
+    assert.equal(noneWords(boardOf({})), "No Rows yet: they are named from the gaps before the research starts.");
+    assert.equal(noneWords(boardOf({ status: "built" })), "No Rows recorded.");
+    assert.equal(noneWords(boardOf({ kind: "tracking", status: "abandoned" })), "No units recorded.");
+    assert.equal(
+      noneWords(boardOf({ foundation: { considered: true }, parent: { issue: 7 } })),
+      "The Gap and Considered columns are being written from #7's documents: " +
+        "the Rows appear here as soon as they are.",
+    );
+    const rows = [
+      { id: "a", unit: { n: 1, issue: 5, live: { step: "halted", resume: "plan" } } },
+      { id: "b", unit: { n: 2, issue: 6, live: { step: "plan" } } },
+      { id: "c", unit: { n: 3 } },
+      { id: "d", unit: { n: 4 } },
+    ];
+    const wip = { step: "implementation", current: ["a.built", "b.built", "d.considered"], next: "c" };
+    const board = boardOf({ kind: "tracking", rows, wip });
+    // What the Cell carries on Design: a unit's own run at work or waiting, the unit up next, and nothing else.
+    assert.deepEqual(builtMarks(rowIn(board, "a"), board), [{ kind: "Ring", tone: "accent" }]);
+    assert.deepEqual(builtMarks(rowIn(board, "b"), board), [{ kind: "FullPulse", tone: "accent" }]);
+    assert.deepEqual(builtMarks(rowIn(board, "c"), board), [{ kind: "Ring", tone: "accent" }]);
+    assert.deepEqual(builtMarks(rowIn(board, "d"), board), []);
+    const own = boardOf({ rows: [{ id: "a" }], wip: { step: "implementation", current: ["a.built"] } });
+    assert.deepEqual(builtMarks(rowIn(own), own), [{ kind: "FullPulse", tone: "accent" }]);
   });
 });

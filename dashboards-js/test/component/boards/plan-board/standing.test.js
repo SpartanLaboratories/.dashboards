@@ -2,6 +2,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import {
+  eachOnce,
   heldBy,
   isAtWork,
   isLeftForLater,
@@ -439,5 +440,24 @@ describe("src/boards/plan-board/standing.js", () => {
     assert.equal(research({}, "d"), undefined);
     assert.equal(research({ status: "built" }), undefined);
     assert.equal(research({ status: "abandoned" }), undefined);
+  });
+
+  it("keeps the first of the entries that are one, and every one with no identity", () => {
+    const entries = Object.freeze([
+      { name: "a", at: 1 },
+      { at: 2 },
+      { name: "b", at: 3 },
+      { name: "a", at: 4 },
+      { at: 5 },
+      { name: "a", at: 6 },
+    ]);
+    const once = eachOnce(entries, ({ name }) => name);
+    assert.deepEqual(
+      once.map(({ at }) => at),
+      [1, 2, 3, 5],
+    );
+    assert.equal(once[0], entries[0]);
+    assert.ok(Object.isFrozen(once));
+    assert.deepEqual(eachOnce([], () => "a"), []);
   });
 });

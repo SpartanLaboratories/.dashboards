@@ -1,8 +1,9 @@
-// Holds src/boards/runs/waits.js: how far out each issue that waits stands, which issues are open and in which
-// order they are ranked, and what the Tab Blocking draws of them.
+// Holds src/boards/runs/waits.js: the issues as the nodes of their waits, which issues are open and in which order
+// they are ranked, and what the Tab Blocking draws of them.
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { blockingTab, rankedWaits, reach, waitsGraph } from "../../../../src/boards/runs/waits.js";
+import { blockingTab, issueNodes, rankedWaits } from "../../../../src/boards/runs/waits.js";
+import { waitsGraph } from "../../../../src/boards/waits.js";
 import { at, keys, lines, wordsOf } from "../trees.js";
 import { boardOf, modelOf } from "./models.js";
 
@@ -15,7 +16,7 @@ const WORDS = {
 /** @param {readonly object[]} rows */
 function tabOf(rows) {
   const { model, place } = boardOf({ rows });
-  return blockingTab([model], waitsGraph([model], place), place, WORDS);
+  return blockingTab([model], waitsGraph(issueNodes([model], place)), place, WORDS);
 }
 
 /**
@@ -24,7 +25,7 @@ function tabOf(rows) {
  */
 function graphOf(rows) {
   const { model, place } = boardOf({ rows });
-  return waitsGraph([model], place);
+  return waitsGraph(issueNodes([model], place));
 }
 
 /** The place of a display of several repositories. */
@@ -37,7 +38,7 @@ const EVERYWHERE = { prefix: "", repo: "", boardOf: () => undefined };
  */
 function ofTwo(first, second) {
   const models = [modelOf({ repo: "o/a", rows: first }), modelOf({ repo: "o/b", rows: second })];
-  const graph = waitsGraph(models, EVERYWHERE);
+  const graph = waitsGraph(issueNodes(models, EVERYWHERE));
   return { graph, tab: blockingTab(models, graph, EVERYWHERE, WORDS) };
 }
 
@@ -54,49 +55,7 @@ const row = (issue, waitsOn = [], fields) => ({
   ...fields,
 });
 
-/**
- * What waits on an issue: each issue's number, its distance and the number of the one it waits through.
- * @param {readonly object[]} rows
- * @param {number} centre
- */
-function reached(rows, centre) {
-  const { dist, via, ...rest } = reach(graphOf(rows), `o/r#${centre}`);
-  /** @param {string | undefined} key */
-  const number = (key) => key?.replace("o/r#", "");
-  const waits = [...dist].map(([key, distance]) => `${number(key)}@${distance} via ${number(via.get(key)) ?? "-"}`);
-  return { ...rest, waits };
-}
-
 describe("src/boards/runs/waits.js", () => {
-  it("stands each issue as far out as its longest chain of waits", () => {
-    assert.deepEqual(reached([row(1), row(2, [1]), row(3, [2])], 1), {
-      deepest: 2,
-      count: 2,
-      loop: false,
-      waits: ["1@0 via -", "2@1 via 1", "3@2 via 2"],
-    });
-    // 5 waits on 1 through 2, and through 3 and 4.
-    const diamond = [row(1), row(2, [1]), row(3, [1]), row(4, [3]), row(5, [2, 4]), row(6, [5, 1])];
-    assert.deepEqual(reached(diamond, 1), {
-      deepest: 4,
-      count: 5,
-      loop: false,
-      waits: ["1@0 via -", "2@1 via 1", "3@1 via 1", "6@4 via 5", "5@3 via 4", "4@2 via 3"],
-    });
-    assert.deepEqual(reached(diamond, 6), { deepest: 0, count: 0, loop: false, waits: ["6@0 via -"] });
-    assert.equal(reached([row(1, [1])], 1).count, 0, "an issue does not wait on itself");
-  });
-
-  it("ends a loop of waits with its rounds, the issue itself not counted", () => {
-    // 21, 22 and 23 wait on each other round, 21 waits on 42, and 24 waits on 21.
-    const rows = [row(21, [22, 42]), row(22, [23]), row(23, [21]), row(24, [21])];
-    const { waits, ...rest } = reached(rows, 42);
-    assert.deepEqual(rest, { deepest: 19, count: 4, loop: true });
-    assert.deepEqual(waits.toSorted(), ["21@19 via 22", "22@18 via 23", "23@17 via 21", "24@17 via 21", "42@0 via -"]);
-    const round = reached(rows, 21);
-    assert.deepEqual([round.loop, round.deepest, round.count], [false, 2, 3], "a loop through the centre ends at it");
-  });
-
   it("ranks the open issues by how many wait, then by the longest chain, then by their order", () => {
     const rows = [
       row(1),

@@ -7,6 +7,7 @@ import {
   ROW_STATES,
   holdOf,
   impactOf,
+  isUnderWay,
   landedInto,
   reviewsShown,
   rowStatus,
@@ -71,6 +72,16 @@ describe("src/boards/runs/states.js", () => {
     assert.equal(read("running", "landed"), "none");
     assert.equal(read("running", "abandoned"), "none");
     assert.equal(read("approved", "landed"), "approved");
+  });
+
+  it("names the statuses under way", () => {
+    const underWay = ["building", "planning", "halted", "escalated", "in-progress"];
+    for (const status of underWay) {
+      assert.ok(isUnderWay(status), status);
+    }
+    const others = [...Object.keys(ROW_STATES).filter((status) => !underWay.includes(status)), "odd", "", "Building"];
+    assert.deepEqual(others.filter(isUnderWay), []);
+    assert.equal(Object.keys(ROW_STATES).length - underWay.length, 10, "every other state of the table is asked");
   });
 
   it("shows the review running now after those recorded, or the last as fixed in place", () => {

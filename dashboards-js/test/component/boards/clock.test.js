@@ -1,11 +1,14 @@
-// Holds src/boards/runs/clock.js: the runs in their order, the most at work at once, the windows, the pieces of
-// each window's clock and every bar's length, and the words for what is not drawn.
+// Holds src/boards/clock.js: the runs in their order, the most at work at once, the windows, the pieces of each
+// window's clock and every bar's length, a group's heading, and the words for what is not drawn. The items are those a
+// work board's Rows make.
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { repoName } from "../../../../src/boards/links.js";
-import { clockOf, clockRuns } from "../../../../src/boards/runs/clock.js";
-import { at, keys, lines, wordsOf } from "../trees.js";
-import { boardOf, modelOf } from "./models.js";
+import { clockOf, clockRuns } from "../../../src/boards/clock.js";
+import { repoName } from "../../../src/boards/links.js";
+import { readRun } from "../../../src/boards/run-record.js";
+import { clockItems } from "../../../src/boards/runs/items.js";
+import { boardOf, modelOf } from "./runs/models.js";
+import { at, keys, lines, wordsOf } from "./trees.js";
 
 // The repository work board's words, but for lede.
 const WORDS = {
@@ -14,10 +17,15 @@ const WORDS = {
   opensOnMost: false,
 };
 
+/**
+ * The one group of a repository's Rows.
+ * @param {readonly object[]} rows
+ */
+const groupOf = (rows) => ({ key: "runs", items: clockItems(modelOf({ rows })) });
+
 /** @param {readonly object[]} rows */
 function clockFor(rows) {
-  const { model, place } = boardOf({ rows });
-  return clockOf([model], place, WORDS);
+  return clockOf([groupOf(rows)], boardOf({}).place, WORDS);
 }
 
 /**
@@ -29,7 +37,12 @@ function clockFor(rows) {
 function clockOfTwo(first, second, words) {
   const models = [modelOf({ repo: "o/a", rows: first }), modelOf({ repo: "o/b", rows: second })];
   const place = { prefix: "", repo: "", boardOf: () => undefined };
-  return clockOf(models, place, { ...WORDS, headingOf: repoName, ...words });
+  const groups = models.map((model) => ({
+    key: `repository/${model.repo}`,
+    heading: repoName(model.repo),
+    items: clockItems(model, model.repo),
+  }));
+  return clockOf(groups, place, { ...WORDS, ...words });
 }
 
 /** @param {string} from @param {string} to @param {object} [fields] */
@@ -42,22 +55,36 @@ const run = (issue, visits, fields) => ({ issue, status: "building", run: { visi
 const day2 = (time) => `2027-01-02T${time}:00Z`;
 
 /**
+ * An item of an issue with a run of some visits, as a board hands it in.
+ * @param {number} number
+ * @param {readonly object[]} visits
+ * @returns {import("../../../src/boards/clock.js").ClockItem}
+ */
+function item(number, visits) {
+  /** @type {import("../../../src/boards/reading.js").Gathered[]} */
+  const found = [];
+  const read = readRun({ visits }, [], found);
+  assert.ok(read !== undefined && found.length === 0, JSON.stringify(found));
+  return { number, label: `#${number}`, run: read, isOpen: false };
+}
+
+/**
  * The parts of a bar, each as "name: value", its key's end as its name.
  * @param {string} key
- * @param {import("../../../../src/elements/types.js").BoardElement} clock
+ * @param {import("../../../src/elements/types.js").BoardElement} clock
  */
 function parts(key, clock) {
   const bar = at(key, clock);
   return "parts" in bar ? bar.parts.map((part) => `${part.key.slice(key.length + 1)}: ${part.value}`) : [];
 }
 
-/** @param {string} key @param {import("../../../../src/elements/types.js").BoardElement} clock */
+/** @param {string} key @param {import("../../../src/elements/types.js").BoardElement} clock */
 function total(key, clock) {
   const bar = at(key, clock);
   return "parts" in bar ? bar.parts.reduce((sum, { value }) => sum + value, 0) : undefined;
 }
 
-describe("src/boards/runs/clock.js", () => {
+describe("src/boards/clock.js", () => {
   it("stands the runs in the order they started, one with no visit at its landing", () => {
     const rows = [
       run(1, [visit(day2("15:00"), day2("16:00")), visit(day2("10:00"), day2("11:00"))]),
@@ -71,14 +98,14 @@ describe("src/boards/runs/clock.js", () => {
       { issue: 9, status: "landed", landed: { date: "soon" } },
       { issue: 10, status: "landed", landed: { date: "2027-01-01" }, chain: {} },
     ];
-    const { runs, unplaced } = clockRuns([modelOf({ rows })]);
-    assert.deepEqual(runs.map(({ row }) => row.issue), [3, 1, 6, 2, 5, 4]);
+    const { runs, unplaced } = clockRuns([groupOf(rows)]);
+    assert.deepEqual(runs.map(({ item }) => item.number), [3, 1, 6, 2, 5, 4]);
     assert.equal(unplaced, 2);
   });
 
   it("finds the first moment most runs were at work at once", () => {
     /** @param {readonly (readonly object[])[]} runs */
-    const peak = (runs) => clockRuns([modelOf({ rows: runs.map((visits, index) => run(index + 1, visits)) })]).peak;
+    const peak = (runs) => clockRuns([groupOf(runs.map((visits, index) => run(index + 1, visits)))]).peak;
     const [a, b, c] = [
       visit(day2("10:00"), day2("12:00")),
       visit(day2("11:00"), day2("13:00")),
@@ -308,5 +335,60 @@ describe("src/boards/runs/clock.js", () => {
     const windows = (opensOnMost) => keys(at("clock/windows", clockOfTwo(first, second, { opensOnMost })));
     assert.deepEqual(windows(true), ["clock/most", "clock/all", "clock/days14"]);
     assert.deepEqual(windows(false), ["clock/all", "clock/days14", "clock/most"]);
+  });
+
+  it("cuts the clock only where no run of any group was active", () => {
+    // The first run pauses for four hours, which is more than a piece joins; the second is at work through the pause.
+    const paused = item(1, [visit(day2("10:00"), day2("11:00")), visit(day2("15:00"), day2("16:00"))]);
+    const through = item(2, [visit(day2("10:30"), day2("15:30"))]);
+    const place = boardOf({}).place;
+    /** @param {import("../../../src/elements/types.js").BoardElement} clock */
+    const pieces = (clock) => {
+      const bar = at("clock/all/axis/bar", clock);
+      const from = "clock/all/axis/".length;
+      return "parts" in bar ? bar.parts.map(({ key, value }) => `${key.slice(from)}: ${value}`) : [];
+    };
+    const alone = clockOf([{ key: "a", items: [paused] }], place, WORDS);
+    assert.deepEqual(pieces(alone), ["2027-01-02T09:45:00Z: 5400", "2027-01-02T14:45:00Z: 5400"]);
+    assert.ok(keys(at("clock/legend", alone)).includes("clock/legend/cut"));
+    const both = clockOf([{ key: "a", items: [paused] }, { key: "b", items: [through] }], place, WORDS);
+    // One piece, from a quarter of an hour before the first start to as long after the last end: six and a half hours.
+    assert.deepEqual(pieces(both), ["2027-01-02T09:45:00Z: 23400"]);
+    assert.ok(!keys(at("clock/legend", both)).includes("clock/legend/cut"));
+    assert.equal(total("clock/all/#1/on-the-clock/bar", both), 23400);
+    assert.equal(total("clock/all/#2/on-the-clock/bar", both), 23400);
+  });
+
+  it("heads each group once in a window, before its first Row", () => {
+    /** @param {number} number @param {string} hour */
+    const at10 = (number, hour) => item(number, [visit(day2(`${hour}:00`), day2(`${hour}:30`))]);
+    const groups = [
+      { key: "units/a", heading: "First", items: [at10(1, "11"), at10(2, "10")] },
+      { key: "own", items: [at10(3, "12")] },
+      { key: "units/c", heading: "Third", items: [at10(4, "13"), at10(5, "14"), item(6, [])] },
+    ];
+    const clock = clockOf(groups, boardOf({}).place, WORDS);
+    assert.deepEqual(keys(at("clock/all", clock)), [
+      "clock/all/axis",
+      "clock/all/units/a",
+      "clock/all/#2",
+      "clock/all/#1",
+      "clock/all/#3",
+      "clock/all/units/c",
+      "clock/all/#4",
+      "clock/all/#5",
+    ]);
+    assert.deepEqual(at("clock/all/units/c", clock), {
+      kind: "Text",
+      key: "clock/all/units/c",
+      text: "Third",
+      role: "heading",
+    });
+    assert.deepEqual(keys(at("clock/days14", clock)).filter((key) => !key.includes("#")), [
+      "clock/days14/axis",
+      "clock/days14/units/a",
+      "clock/days14/units/c",
+    ]);
+    assert.equal(wordsOf(at("clock/unplaced", clock)), "1 run with no step times and no landing date, not drawn");
   });
 });

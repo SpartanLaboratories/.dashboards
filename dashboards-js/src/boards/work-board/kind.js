@@ -4,15 +4,17 @@
 import { boardElements } from "../../elements/board.js";
 import { ruleProblem } from "../../elements/problem.js";
 import { failure, success } from "../../kinds/outcome.js";
+import { flowModel } from "../flow.js";
 import { boardAction, repoName } from "../links.js";
 import { footerLines, kept } from "../parts.js";
 import { MAX_LEVELS, readFirst } from "../reading.js";
 import { systemsLegend } from "../systems.js";
-import { flowModel } from "../runs/flow.js";
+import { waitsGraph } from "../waits.js";
 import { forestOf } from "../runs/forest.js";
 import { inspectorOf } from "../runs/inspector.js";
+import { flowItems } from "../runs/items.js";
 import { readWorkBoard } from "../runs/read.js";
-import { blockingTab, waitsGraph } from "../runs/waits.js";
+import { blockingTab, issueNodes } from "../runs/waits.js";
 import { contextPanel } from "./context.js";
 import { headerOf } from "./header.js";
 import { recordTab } from "./record.js";
@@ -66,8 +68,8 @@ function makeTree(documents) {
     return failure([ruleProblem("tree-depth", "/rows", `must nest no deeper than ${MAX_LEVELS} levels`)]);
   }
   const place = placeOf(model);
-  const flow = flowModel(model.rows, model.generated?.day ?? model.asOf?.day);
-  const graph = waitsGraph([model], place);
+  const flow = flowModel(flowItems(model.rows), model.generated?.day ?? model.asOf?.day);
+  const graph = waitsGraph(issueNodes([model], place));
   const path = model.live === undefined ? "docs/plans/board.json" : "docs/plans/.live/board.json";
   // The systems the Rows and the Context are drawn in the colours of.
   const slugs = [...model.rows.filter((row) => !row.systemArchived), ...model.unscheduled].map(({ system }) => system);

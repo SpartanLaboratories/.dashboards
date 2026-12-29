@@ -131,6 +131,137 @@
             "classes": 1,
             "members": 4
           }
+        },
+        "run": {
+          "visits": [
+            {
+              "step": "sizing",
+              "label": "Sizing",
+              "family": "planning",
+              "shade": 0,
+              "from": "2027-02-04T10:30:00Z",
+              "to": "2027-02-04T10:40:00Z",
+              "ms": 600000
+            },
+            {
+              "step": "research",
+              "label": "Research",
+              "family": "planning",
+              "shade": 50,
+              "from": "2027-02-04T10:40:00Z",
+              "to": "2027-02-04T13:00:00Z",
+              "ms": 8400000
+            },
+            {
+              "step": "plan",
+              "label": "Plan",
+              "family": "planning",
+              "shade": 100,
+              "from": "2027-02-05T08:00:00Z",
+              "to": "2027-02-05T10:30:00Z",
+              "ms": 9000000
+            },
+            {
+              "step": "branch",
+              "label": "Branch",
+              "family": "build",
+              "shade": 0,
+              "from": "2027-02-05T10:30:00Z",
+              "to": "2027-02-05T10:35:00Z",
+              "ms": 300000
+            },
+            {
+              "step": "implementation",
+              "label": "Implementation",
+              "family": "build",
+              "shade": 100,
+              "from": "2027-02-08T08:00:00Z",
+              "to": "2027-02-08T15:30:00Z",
+              "ms": 27000000
+            },
+            {
+              "step": "qa",
+              "label": "Quality Review 1",
+              "family": "checking",
+              "shade": 0,
+              "from": "2027-02-09T08:00:00Z",
+              "to": "2027-02-09T09:00:00Z",
+              "ms": 3600000
+            },
+            {
+              "step": "remediation",
+              "label": "Correction",
+              "family": "checking",
+              "shade": 100,
+              "from": "2027-02-09T09:00:00Z",
+              "to": "2027-02-09T11:00:00Z",
+              "ms": 7200000
+            },
+            {
+              "step": "qa",
+              "label": "Quality Review 2",
+              "family": "checking",
+              "shade": 0,
+              "from": "2027-02-10T08:00:00Z",
+              "to": "2027-02-10T08:45:00Z",
+              "ms": 2700000
+            },
+            {
+              "step": "document",
+              "label": "Document",
+              "family": "landing",
+              "shade": 0,
+              "from": "2027-02-10T08:45:00Z",
+              "to": "2027-02-10T10:00:00Z",
+              "ms": 4500000
+            },
+            {
+              "step": "landing",
+              "label": "Landing",
+              "family": "landing",
+              "shade": 50,
+              "from": "2027-02-10T11:30:00Z",
+              "to": "2027-02-10T12:00:00Z",
+              "ms": 1800000
+            }
+          ],
+          "activeMs": 65100000,
+          "untimed": 0,
+          "rows": 5,
+          "asBuilt": {
+            "as-planned": 4,
+            "deviated": 1
+          },
+          "qa": [
+            {
+              "pass": 1,
+              "verdict": "changes-requested",
+              "at": "2027-02-09T09:00:00Z",
+              "route": "remediation",
+              "findings": {
+                "code": 2,
+                "test": 1
+              },
+              "severity": {
+                "minor": 1,
+                "other": 2
+              }
+            },
+            {
+              "pass": 2,
+              "verdict": "approved",
+              "at": "2027-02-10T08:45:00Z",
+              "findings": {
+                "code": 0
+              }
+            }
+          ],
+          "sized": "2027-02-04T10:40:00Z",
+          "merged": "2027-02-10T12:00:00Z"
+        },
+        "dates": {
+          "created": "2027-02-02",
+          "landed": "2027-02-10"
         }
       }
     },
@@ -179,6 +310,10 @@
             "merge",
             "landed"
           ]
+        },
+        "dates": {
+          "created": "2027-02-02",
+          "landed": null
         }
       }
     },
@@ -259,6 +394,10 @@
               }
             ]
           }
+        },
+        "dates": {
+          "created": "2027-02-02",
+          "landed": null
         }
       }
     },
@@ -392,6 +531,10 @@
               ]
             }
           }
+        },
+        "dates": {
+          "created": "2027-02-02",
+          "landed": null
         }
       }
     },
@@ -477,6 +620,10 @@
               }
             ]
           }
+        },
+        "dates": {
+          "created": "2027-02-02",
+          "landed": null
         }
       }
     },
@@ -556,6 +703,10 @@
             "written": 3,
             "total": 7
           }
+        },
+        "dates": {
+          "created": "2027-02-03",
+          "landed": null
         }
       }
     },
@@ -619,6 +770,10 @@
               }
             ]
           }
+        },
+        "dates": {
+          "created": "2027-02-03",
+          "landed": null
         }
       }
     },
@@ -704,6 +859,10 @@
             "at": "2027-03-12T07:50:00Z",
             "note": "S1 reported done; S2 next"
           }
+        },
+        "dates": {
+          "created": "2027-02-03",
+          "landed": null
         }
       }
     },
@@ -761,6 +920,10 @@
               }
             ]
           }
+        },
+        "dates": {
+          "created": "2027-02-03",
+          "landed": null
         }
       }
     },
@@ -915,6 +1078,10 @@
               }
             ]
           }
+        },
+        "dates": {
+          "created": "2027-02-03",
+          "landed": null
         }
       }
     },
@@ -1031,6 +1198,10 @@
               }
             ]
           }
+        },
+        "dates": {
+          "created": "2027-02-03",
+          "landed": null
         }
       }
     },
@@ -1088,6 +1259,10 @@
             "at": "2027-03-12T08:12:00Z",
             "note": "land accepted, PR #102"
           }
+        },
+        "dates": {
+          "created": "2027-02-04",
+          "landed": null
         }
       }
     },
@@ -1249,6 +1424,10 @@
               }
             ]
           }
+        },
+        "dates": {
+          "created": "2027-02-04",
+          "landed": null
         }
       }
     },
@@ -1306,6 +1485,10 @@
               }
             ]
           }
+        },
+        "dates": {
+          "created": "2027-02-04",
+          "landed": null
         }
       }
     },
@@ -1351,6 +1534,10 @@
             "merge",
             "landed"
           ]
+        },
+        "dates": {
+          "created": "2027-02-04",
+          "landed": null
         }
       }
     },
@@ -1403,7 +1590,34 @@
         "blockedBy": [],
         "folder": "87-complete/",
         "board": "87-complete/dashboard.html",
-        "branch": "feat/issue-87-complete"
+        "branch": "feat/issue-87-complete",
+        "dates": {
+          "created": "2027-02-04",
+          "landed": null
+        },
+        "tests": {
+          "base": "feat/issue-70-every-step",
+          "updated": "2027-03-11T09:00:00Z",
+          "added": [
+            {
+              "class": "books.chain.CompleteTest",
+              "module": "books",
+              "testSet": "gating",
+              "path": "books/src/test/chain/CompleteTest.txt",
+              "tests": 3,
+              "stage": "S1",
+              "result": {
+                "state": "passed",
+                "passed": 3,
+                "pass": 1,
+                "at": "2027-03-11T09:00:00Z"
+              }
+            }
+          ],
+          "amended": [],
+          "relevant": [],
+          "rowNames": {}
+        }
       }
     },
     {
@@ -1430,7 +1644,11 @@
         "blockedBy": [
           86,
           89
-        ]
+        ],
+        "dates": {
+          "created": "2027-02-04",
+          "landed": null
+        }
       }
     },
     {
@@ -1455,7 +1673,11 @@
         "n": 19,
         "slug": "dropped",
         "issue": 89,
-        "blockedBy": []
+        "blockedBy": [],
+        "dates": {
+          "created": "2027-02-04",
+          "landed": null
+        }
       }
     },
     {
@@ -1480,7 +1702,11 @@
         "n": 20,
         "slug": "deferred",
         "issue": 90,
-        "blockedBy": []
+        "blockedBy": [],
+        "dates": {
+          "created": "2027-02-04",
+          "landed": null
+        }
       }
     },
     {
@@ -1752,5 +1978,84 @@
       "waitsOn": [],
       "blocks": []
     }
+  },
+  "parent": {
+    "issue": 40,
+    "title": "Lists and pages in one order",
+    "board": "../40-one-order/dashboard.html"
+  },
+  "impact": {
+    "basis": "plan",
+    "summary": "Shows a reader where every unit of a chain stands.",
+    "none": null,
+    "release": {
+      "bump": "feat",
+      "version": "lists 0.3.0"
+    },
+    "downstream": [
+      {
+        "who": "People who follow a chain",
+        "kind": "operator",
+        "system": "lists",
+        "effect": "additive",
+        "summary": "Each unit says its step.",
+        "link": "architecture.md#4-consequences"
+      }
+    ],
+    "adaptation": [],
+    "api": [],
+    "conversion": [],
+    "changes": [
+      {
+        "unit": "landed",
+        "none": true
+      }
+    ],
+    "units": [
+      {
+        "unit": "landed",
+        "basis": "as-built",
+        "summary": "Each list gains a head, which a reader may leave out.",
+        "release": {
+          "bump": "feat",
+          "version": "lists 0.3.0"
+        },
+        "compat": null,
+        "source": "71-landed/impact.md",
+        "link": "71-landed/impact.md",
+        "changes": []
+      }
+    ],
+    "source": "architecture.md",
+    "link": "architecture.md#4-consequences"
+  },
+  "roadmap": {
+    "issue": 40,
+    "title": "Lists and pages in one order",
+    "asOf": "2027-03-12T08:00:00Z",
+    "items": [
+      {
+        "issue": 44,
+        "title": "Order every list by hand",
+        "state": "closed",
+        "stateReason": "duplicate"
+      },
+      {
+        "issue": 61,
+        "title": "Lists: one order for every list",
+        "state": "open"
+      },
+      {
+        "issue": 70,
+        "title": "A unit at every step",
+        "state": "open",
+        "ref": "../40-one-order/roadmap.md#2-every-step",
+        "section": "Every step"
+      },
+      {
+        "issue": 62,
+        "title": "The pages' own order"
+      }
+    ]
   }
 }

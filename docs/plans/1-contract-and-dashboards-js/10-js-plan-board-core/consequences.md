@@ -118,6 +118,9 @@ what binds each later unit:
     units filed and landed day by day. `work-board/record.js`, `runs/clock.js` and `runs/flow.js` of `src/boards/` draw
     these for the work boards today. What it takes of them moves up to `src/boards/`, as this unit's parts did, since
     the kind imports nothing from `runs/`.
+  **Noted 2026-12-28 ([issue 11][i11]):** built so. More moved up than the three modules named here: the reader of a
+  run's record, what a run's record says, the graph of what waits on what, and the inspector's entries of a run and of a
+  day.
 - **[#12][i12] `js-tooling`:** `elements` has a third kind to run, found in the same way, and makes its document from
   the one file it is given.
 - **[#13][i13] `js-first-release`:** the release ships three kinds, the two work boards first in the registry. The
@@ -125,6 +128,7 @@ what binds each later unit:
 - **[#15][i15] `kotlin-elements`:** sixteen more documents to read and to write back alike, with shapes that no expected
   document held before: a Panel, StepBars and Tabs in the header; Cards that hold StepBars, Tabs and Disclosures; a
   CodeBlock; and Tracers.
+  **Noted 2026-12-28 ([issue 11][i11]):** eighteen documents now, which hold this board's other Tabs too.
 - **[#16][i16] `kotlin-view-state`:** two more forms of selection key, an option's and that of a section of a document.
   Tabs stand in several places of one board, the step Panel's and each Card's, each with a choice of its own. The first
   Tab under a StepBar has one key whatever step the run is at, so a viewer who reads it follows the run from step to
@@ -144,6 +148,7 @@ what binds each later unit:
   its reviews are numbered, and what a unit and a merge are called (D4 to D11 of the
   [Deviations](final-implementation.md#deviations)). The data it refuses is the data this kind refuses, which no
   document of the contract shows (section 7).
+  **Noted 2026-12-28 ([issue 11][i11]):** eighteen documents now, which hold this board's other Tabs too.
 - **[#22][i22] `kotlin-desktop-workspace`:** the issue boards that the two work boards open by their keys now have a
   kind that draws them. The path of an `openFile` is a file's name as it stands, and it can begin with a drive until
   [#40][i40] is settled (section 5).
@@ -155,6 +160,8 @@ what binds each later unit:
   the twenty issue boards that the documents of the five work boards open by their keys, it lists seven: `55-client` of
   `example-owner/example-repo`, and `11-record-form`, `12-index`, `13-writing`, `15-export`, `16-old-format` and
   `17-read-twice` of `other-owner/.example-boards`.
+  **Noted 2026-12-28 ([issue 11][i11]):** twenty-three boards, five of them live copies; the two more are among those
+  that `60-one-reader` opens.
 - **The design's follow-up F7** has this board's Source Tab already (section 6).
 
 ## 5. Neighbouring issues
@@ -191,6 +198,8 @@ what binds each later unit:
   ([D17](final-implementation.md#d17-where-a-repositorys-name-is-compared)), and change with them.
 - **[#50][i50]**, open, the caption under a figure of issues filed and landed: this unit draws no such figure. A
   tracking board's, of its units, is [#11][i11]'s.
+  **Noted 2026-12-28 ([issue 11][i11]):** a tracking board's figure names the last day recorded where that is later than
+  the board's, so its caption is true.
 - **[#52][i52]**, open, the issues that landed together, which the two work boards do not name: this kind names them, in
   the record of a landing and beside the landing of a unit. What it uses can serve them (section 6).
 - **[#53][i53]**, open, a Row of a live work board whose issue's board stands on the default branch alone: the board
@@ -219,7 +228,7 @@ what binds each later unit:
 |---|---|---|
 | A press on a step of a StepBar that opens that step's Tab below it. In the contract a step carries a key, a text and a status, so the contract comes first: an optional action of a step, its constructor, and the preview that draws it | The contract with `src/elements/` and `src/preview/`; then this kind, and [#20][i20]'s in the same way | The strip leads to a step's record, as the Tabs below it do |
 | An anchor on `openFile`, which takes a path alone today, so that a reference to a section opens its file at the head | The contract, in the same way; then this kind, and what opens a file, the Opener of [#22][i22] and the web application, [#29][i29] | A reference lands on the section that its words name and the inspector quotes |
-| The board's other Tabs and its Context | [#11][i11] | The board complete, in the sixteen expected documents |
+| **Closed** ([issue 11][i11]). The board's other Tabs and its Context | [#11][i11] | The board complete, in the sixteen expected documents |
 | The same board in Kotlin | [#20][i20] and [#21][i21] | The board made where no JavaScript runs, held to the same documents |
 | This board's Source Tab, its data file as text, once the Source Tab's form as elements is settled for every board | The design's follow-up F7 | The one Tab of the skill's board that no unit draws |
 | The words and rules of this board from one source, for the skill's scripts and templates and for this kind | The design's follow-ups F2 to F4 | The two copies end (section 7) |
@@ -229,7 +238,7 @@ what binds each later unit:
 | A Row of a live repository work board whose issue's board stands on the default branch and in no checkout ([issue 53][i53]). The skill keeps a copy of such a board below `docs/plans/.live/default/`, so the Row's address begins `default/docs/plans/`; `repositoryPath` (`src/boards/links.js`) takes that for a folder below `docs/plans/`, and the Row opens a key that no index holds | This repository, a change of its own: `docs/plans/.live/default/` read as the repository's root, as `docs/plans/.live/view/` is read as `docs/plans/` | The Row opens the board of its issue, which this kind draws |
 | How the two work boards count a run's reviews ([issue 54][i54]): a review with no verdict is not taken for the one running, so a second is added beside it, and the last review is the last in the data, not the one with the highest number | This repository, a change of its own: `reviewsShown` of `src/boards/runs/states.js`, with the reviews sorted by number and each verdict read through `verdictIn`, and a component case for each | A work board shows the reviews that the issue's own board shows |
 | The work outside a tracking board that a unit waits for, as the skill writes it (section 5), [#55][i55] | This repository, a change of its own: the reading of `unit.closedOutside` and of the entry `{ issue, closed? }`, what a unit waits for, and a case on a fixture board with its expected document; then [#20][i20], in the same way | A roadmap whose unit comes after such work is drawn, and a closed issue holds nothing up, as on the HTML board |
-| The cases of real data that none of the sixteen fixture boards shows (section 7), on a board of their own or on those that stand: data and an expected document, with no code to change | [#11][i11], whose Tabs change every expected document of this kind, or a change of its own | The Kotlin kind held to them by an expected document, and not by its own component tests alone |
+| **Closed** ([issue 11][i11]): two more fixture boards show each of them. The cases of real data that none of the sixteen fixture boards shows (section 7), on a board of their own or on those that stand: data and an expected document, with no code to change | [#11][i11], whose Tabs change every expected document of this kind, or a change of its own | The Kotlin kind held to them by an expected document, and not by its own component tests alone |
 | What an element holds, copied once: `src/elements/build.js` copies it again at each level above it, on which the case that damages data spends much of its time ([D14](final-implementation.md#d14-the-case-of-damaged-data)) | This repository, a change of its own in `src/elements/` | The cases that damage data and make large boards take less time, and no document changes |
 | Both runs of continuous integration on the change's pull request: every test set at Node 22.12.0, on Linux and on Windows, and the Windows run's type check | The change's pull request, before it merges | The kind shown on the package's floor, and its documents' bytes on both systems |
 | The repository's state boards, which say that two kinds are shipped and name the moved parts at their old places | The landing, which refreshes them | The state boards show the registry's third kind and the code where it stands |
@@ -248,12 +257,12 @@ same way.
 | No schema states the shape of `plan.json`, and one value of another form refuses the whole board, one in the copy of a unit's run among them ([assumptions A2 and A3](plan.md#assumptions)) | A problem names the field, its rule and its place; a field the kind does not read is passed over, whatever it holds; the kind was run over every `plan.json` of this repository and the skill's four ([`final-implementation.md`](final-implementation.md#the-kind-over-real-data)) | One unit's run holds a number as text, and the tracking board makes no document, though its HTML still draws; so does a roadmap's whose unit comes after work outside the board (section 5) |
 | A repository named in another letter case than the board has it, `o/lib` where the board has `o/Lib`, is taken for another one: names are compared as they are written, as on the HTML board, though GitHub takes the two for one ([issue 49][i49]) | Each `plan.json` at hand spells a repository in one way | An issue of the board's own repository is shown as `lib#7` and opens on GitHub, where `#7` would open its board |
 | The skill's template and this kind say the same words, and no test ties the two: the words and rules are ported from the template as it stands at the commits the plan names ([assumption A1](plan.md#assumptions)) | The read-through beside the HTML board of the same data, and the template compared once more with the kind as built ([`final-implementation.md`](final-implementation.md#the-fixture-boards)); from the landing on, the clause in the skill's guidance (section 5) | A word changes in the template, and the HTML board and the document name one thing differently |
-| What none of the sixteen fixture boards shows, which the plan lists ([What the sixteen show between them, and what none shows](plan.md#what-the-sixteen-show-between-them-and-what-none-shows)), with the cases below this table: the two languages may draw it differently | Each kind's own component tests ([`plan.md`, Test plan](plan.md#test-plan)) | One real board is drawn differently in the two languages, while both equal every expected document |
+| **Noted 2026-12-28 ([issue 11][i11]):** the cases below this table show on two more fixture boards, each held at its element by a gating case. What none of the sixteen fixture boards shows, which the plan lists ([What the sixteen show between them, and what none shows](plan.md#what-the-sixteen-show-between-them-and-what-none-shows)), with the cases below this table: the two languages may draw it differently | Each kind's own component tests ([`plan.md`, Test plan](plan.md#test-plan)) | One real board is drawn differently in the two languages, while both equal every expected document |
 | Faulty data: no document of the contract holds what a kind gives for it, its rule ids and places among it | The component tests of this kind and its case that damages the data at every place, in JavaScript alone | The Kotlin kind draws a board that this one refuses, and every test of both passes |
 | An expected document is the code's own output, so a wrong word in it is held as right | Its read-through before it is committed, against the plan's tables; the component tests, whose values are written by hand | A wrong caption stands in the document the code makes and in the expected one alike, and every test passes |
 | The four copies of the skill's data files against its own: held once, by a comparison whose result [`final-implementation.md`](final-implementation.md#the-fixture-boards) gives, since the skill's repository is not beside a checkout in continuous integration | The comparison, run again when the skill's files change | One of the skill's files gains a case that its copy lacks |
 | The days of a run, in the caption of the Tile `Timeline`, are UTC's, where the HTML board takes the reader's | Each start and end of a step stands in the lines below as a time, which a renderer shows in the reader's zone | A run that begins near midnight has one day in the caption and its neighbour in its first line |
-| The review that a finished fix answered, drawn in that step's Tab from the visit's own record: no test holds it, and no fixture board shows it | The kind's run over this repository's own data, six of whose seven files draw it | The review is left out of the Tab of a finished fix, and every test passes |
+| **Closed** ([issue 11][i11]): the fixture board `3-parts-form` shows it. The review that a finished fix answered, drawn in that step's Tab from the visit's own record: no test holds it, and no fixture board shows it | The kind's run over this repository's own data, six of whose seven files draw it | The review is left out of the Tab of a finished fix, and every test passes |
 | A `qaMax` of 0, which is no limit: three texts give it as a number, `of at most 0` beside the reviews in the WIP Panel, `at most 0 reviews` while a review runs, and `, of at most 0` on the next review that a fix names | The skill's scripts write 3 there, or nothing | Data written by hand with a `qaMax` of 0 shows a review `of at most 0` |
 | The README's example, which no test reads | Its run once as written ([`final-implementation.md`](final-implementation.md#measurements)) | A name is changed, the example still gives the old one, and every test passes |
 
@@ -270,6 +279,9 @@ over real data](final-implementation.md#the-kind-over-real-data) hold each:
   the answer; and a line that says where a run stopped;
 - **of the rest:** a commit with no branch or tag named; a unit whose repository holds no ABI dump; a system that names
   no top system; and a `#` in prose that begins no reference.
+
+**Noted 2026-12-28 ([issue 11][i11]):** each shows on `2-page-reader` of `other-owner/example-books` or on
+`3-parts-form` of `other-owner/example-parts`.
 
 ## 8. The plan's assumptions and follow-ups, as built
 
@@ -288,6 +300,7 @@ No assumption of [`plan.md`](plan.md#assumptions) has failed. Three, A1, A2 and 
 - **A4, sixteen fixture boards are enough: held** for every state of the tables, each of which one expected document or
   another shows. Some cases of real data show in none; section 7 lists them, and a follow-up of section 6 adds them with
   no code to change.
+  **Noted 2026-12-28 ([issue 11][i11]):** eighteen now, and the cases of real data among them.
 - **A5, the board shows the run as its file was last written: held.** The time of the step under way is reckoned to the
   board's last update and says so, as `20 min so far` does on the board `12-index`. The kind reads no clock.
 - **A6, a step with no visit recorded is told from what else the board holds: held.** Twelve of the sixteen boards hold

@@ -114,6 +114,7 @@ pinned to the architecture's slice. The values fixed at each seam are given in f
   `org-work-board/2`, a schema name belonging to one kind; a kind's code returns a failure for an empty list of
   documents. **Noted 2026-12-26 ([issue 9][i9]):** it does. **Noted 2026-12-27 ([issue 10][i10]):** so does the issue
   board's.
+  **Noted 2026-12-28 ([issue 11][i11]):** the issue board's other Tabs join that kind and register none of their own.
 - **[#12][i12] `js-tooling`:** `boardKindOfDocument` finds a data file's kind by the schema it names; `JSON.stringify`
   of a tree the constructors build writes a document in the writer's form, which the command writes as UTF-8 with no
   byte order mark and a final line feed; `validate` checks what it writes, and its problems (`keyword` or `rule`, `at`,

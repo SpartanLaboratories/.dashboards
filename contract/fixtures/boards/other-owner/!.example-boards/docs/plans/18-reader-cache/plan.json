@@ -66,6 +66,92 @@
           "landedWith": [
             38
           ]
+        },
+        "run": {
+          "visits": [
+            {
+              "step": "research",
+              "label": "Research",
+              "family": "planning",
+              "shade": 50,
+              "from": "2027-01-21T09:30:00Z",
+              "to": "2027-01-21T11:00:00Z",
+              "ms": 5400000
+            },
+            {
+              "step": "plan",
+              "label": "Plan",
+              "family": "planning",
+              "shade": 100,
+              "from": "2027-01-21T11:00:00Z",
+              "to": "2027-01-21T12:30:00Z",
+              "ms": 5400000
+            },
+            {
+              "step": "branch",
+              "label": "Branch",
+              "family": "build",
+              "shade": 0,
+              "from": "2027-01-21T12:30:00Z",
+              "to": "2027-01-21T12:30:00Z",
+              "ms": 0
+            },
+            {
+              "step": "implementation",
+              "label": "Implementation",
+              "family": "build",
+              "shade": 100,
+              "from": "2027-01-22T08:00:00Z",
+              "to": "2027-01-22T13:00:00Z",
+              "ms": 18000000
+            },
+            {
+              "step": "qa",
+              "label": "Quality Review 1",
+              "family": "checking",
+              "shade": 0,
+              "from": "2027-01-22T13:00:00Z",
+              "to": "2027-01-22T13:40:00Z",
+              "ms": 2400000
+            },
+            {
+              "step": "document",
+              "label": "Document",
+              "family": "landing",
+              "shade": 0,
+              "from": "2027-01-22T13:40:00Z",
+              "to": "2027-01-22T14:10:00Z",
+              "ms": 1800000
+            },
+            {
+              "step": "merge",
+              "label": "Merge",
+              "family": "landing",
+              "shade": 100,
+              "from": "2027-01-22T14:10:00Z",
+              "to": "2027-01-22T14:20:00Z",
+              "ms": 600000
+            }
+          ],
+          "activeMs": 33600000,
+          "untimed": 0,
+          "rows": 4,
+          "asBuilt": {
+            "as-planned": 3,
+            "amended": 1
+          },
+          "qa": [
+            {
+              "pass": 1,
+              "verdict": "approved",
+              "at": "2027-01-22T13:40:00Z",
+              "findings": {
+                "code": 0
+              }
+            }
+          ],
+          "sized": "2027-01-21T09:30:00Z",
+          "merged": "2027-01-22T14:20:00Z"
         }
       }
     },
@@ -100,6 +186,17 @@
           "landedWith": [
             33
           ]
+        },
+        "run": {
+          "visits": [],
+          "activeMs": 0,
+          "untimed": 3,
+          "rows": 2,
+          "asBuilt": {
+            "as-planned": 2
+          },
+          "qa": [],
+          "merged": "2027-02-05T15:30:00Z"
         }
       }
     }
@@ -150,5 +247,61 @@
         }
       ]
     }
+  },
+  "impact": {
+    "basis": "as-built",
+    "summary": "A second read costs nothing, and a cache never grows past its bound.",
+    "none": null,
+    "release": {
+      "bump": "feat",
+      "version": "reader 0.3.0",
+      "note": "Both units go out in one release."
+    },
+    "downstream": [
+      {
+        "who": "Programs that read a file twice",
+        "kind": "consumer",
+        "system": "reader",
+        "effect": "additive",
+        "summary": "The second read is fast.",
+        "link": "impact.md"
+      }
+    ],
+    "adaptation": [],
+    "api": [],
+    "conversion": [],
+    "changes": [],
+    "units": [
+      {
+        "unit": "cache",
+        "basis": "as-built",
+        "summary": "The reader gains a cache of a hundred records.",
+        "release": {
+          "bump": "feat",
+          "version": "reader-cache 0.1.0",
+          "unreleased": true
+        },
+        "compat": null,
+        "source": "35-cache/impact.md",
+        "link": "35-cache/impact.md",
+        "changes": []
+      },
+      {
+        "unit": "limits",
+        "basis": "as-built",
+        "summary": "The bound is a number its caller gives.",
+        "release": {
+          "bump": "none",
+          "version": null,
+          "nothingPublished": true
+        },
+        "compat": null,
+        "source": "impact.md",
+        "link": null,
+        "changes": []
+      }
+    ],
+    "source": "impact.md",
+    "link": "impact.md"
   }
 }

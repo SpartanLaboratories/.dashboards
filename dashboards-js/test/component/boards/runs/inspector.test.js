@@ -2,9 +2,11 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { formatDay } from "../../../../src/boards/calendar.js";
-import { flowModel } from "../../../../src/boards/runs/flow.js";
+import { flowModel } from "../../../../src/boards/flow.js";
 import { inspectorOf } from "../../../../src/boards/runs/inspector.js";
-import { waitsGraph } from "../../../../src/boards/runs/waits.js";
+import { flowItems } from "../../../../src/boards/runs/items.js";
+import { issueNodes } from "../../../../src/boards/runs/waits.js";
+import { waitsGraph } from "../../../../src/boards/waits.js";
 import { FLOW } from "../../../../src/boards/work-board/runs.js";
 import { at, elementsOf, keys, wordsOf } from "../trees.js";
 import { boardOf } from "./models.js";
@@ -12,8 +14,8 @@ import { boardOf } from "./models.js";
 /** @param {object} fields */
 function entriesOf(fields) {
   const { model, forest, place } = boardOf(fields);
-  const flow = flowModel(model.rows, model.generated?.day ?? model.asOf?.day);
-  return inspectorOf([{ model, forest, place, flow, setting: FLOW }], waitsGraph([model], place), place);
+  const flow = flowModel(flowItems(model.rows), model.generated?.day ?? model.asOf?.day);
+  return inspectorOf([{ model, forest, place, flow, setting: FLOW }], waitsGraph(issueNodes([model], place)), place);
 }
 
 /**
@@ -35,9 +37,10 @@ function entriesOfTwo(first, second) {
       dayKey: (/** @type {number} */ day) => `day:${repo}:${formatDay(day)}`,
       kicker: `issues of ${repo} · one day`,
     };
-    return { ...board, flow: flowModel(rows), setting };
+    return { ...board, flow: flowModel(flowItems(rows)), setting };
   });
-  return inspectorOf(boards, waitsGraph(boards.map(({ model }) => model), everywhere), everywhere);
+  const nodes = issueNodes(boards.map(({ model }) => model), everywhere);
+  return inspectorOf(boards, waitsGraph(nodes), everywhere);
 }
 
 /**
@@ -181,6 +184,17 @@ describe("src/boards/runs/inspector.js", () => {
       "No step times recorded on its board; it landed 2 Jan.",
     ]);
     assert.deepEqual(rowEntry({ ...landed, chain: {} }).words.slice(2), ["landed 2027-01-02"]);
+  });
+
+  it("says nothing of a landing for an issue under way, though its Row holds a day of one", () => {
+    const landed = { date: "2027-01-02" };
+    const sentence = "No step times recorded on its board; it landed 2 Jan.";
+    assert.ok(rowEntry({ status: "merged", landed }).words.includes(sentence));
+    for (const status of ["building", "halted", "next"]) {
+      const { children, words } = rowEntry({ status, landed });
+      assert.ok(!children.some(({ key }) => key === "about/#1/no-times"), status);
+      assert.deepEqual(words.filter((line) => line.includes("it landed")), [], status);
+    }
   });
 
   it("says what was built and what each review found", () => {

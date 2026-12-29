@@ -1,13 +1,14 @@
 // The Tab Runs of a repository work board: the issues filed and landed day by day, then every issue as a tree of its
 // sub-issue chain with the Legends of what the tree drew. Every function here is pure.
 import { Tab, Text } from "../../elements/elements.js";
+import { LARGE_FRAME, dayKey, flowOf } from "../flow.js";
 import { kept } from "../parts.js";
-import { LARGE_FRAME, dayKey, flowOf } from "../runs/flow.js";
+import { ISSUE_FLOW } from "../runs/items.js";
 import { runsOf } from "../runs/tree.js";
 
 /** @import { TabElement } from "../../elements/types.js" */
+/** @import { Flow, FlowSetting } from "../flow.js" */
 /** @import { Place } from "../parts.js" */
-/** @import { Flow, FlowSetting } from "../runs/flow.js" */
 /** @import { Forest } from "../runs/forest.js" */
 /** @import { WorkBoard } from "../runs/types.js" */
 
@@ -25,6 +26,7 @@ export const FLOW = Object.freeze({
     "The issues on this board, filed and landed, day by day: the band between the two lines is the work still open.",
   none: "No issue on this board has a recorded filing date: there is nothing to draw yet.",
   kicker: "issues on this board · one day",
+  ...ISSUE_FLOW,
 });
 
 /**

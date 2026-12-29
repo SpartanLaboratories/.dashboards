@@ -18,6 +18,7 @@ import {
   objectOf,
   onceOf,
   otherThan,
+  pairsOf,
   present,
   problemsOf,
   readDocument,
@@ -25,7 +26,9 @@ import {
   readFlag,
   readText,
   waitsOnReader,
+  wrongType,
 } from "../../../src/boards/reading.js";
+import { assertSteady, reversed } from "./support.js";
 
 /** @typedef {import("../../../src/boards/reading.js").Gathered} Gathered */
 
@@ -226,5 +229,42 @@ describe("src/boards/reading.js", () => {
     assert.deepStrictEqual(identity(entry), ["o/lib#5", "issue"]);
     assert.deepStrictEqual(identity({ issue: 6 }), ["#6", "issue"]);
     assert.deepStrictEqual(identity(entry), ["o/lib#5", "issue"]);
+  });
+
+  it("gives the same result for the same arguments, with other calls between, and leaves them as they were", () => {
+    const given = { b: 1, "a/c": 2, "#": 3, "a b": "x", " ": 5 };
+    const kept = frozen(structuredClone(given));
+    /** @param {import("../../../src/boards/reading.js").Reader<unknown>} reader @param {unknown} value */
+    const told = (reader, value) => {
+      /** @type {Gathered[]} */
+      const found = [];
+      return { value: reader(value, ["at"], found), found };
+    };
+    const fault = (/** @type {unknown} */ value) => {
+      /** @type {Gathered[]} */
+      const found = [];
+      return { value: wrongType("a list", value, ["at"], found), found };
+    };
+    const expected = {
+      value: [["#", 3], ["a/c", 2], ["b", 1]],
+      found: [{ rule: "field-type", path: ["at", "a b"], message: 'must be a number. Received type string ("x")' }],
+    };
+    assertSteady({
+      pairsOf: {
+        call: () => told(pairsOf(countFrom(0)), kept),
+        expected,
+        other: () => told(pairsOf(countFrom(0)), { z: 1 }),
+      },
+      wrongType: {
+        call: () => fault(5),
+        expected: {
+          value: undefined,
+          found: [{ rule: "field-type", path: ["at"], message: "must be a list. Received type number (5)" }],
+        },
+        other: () => fault("a"),
+      },
+    });
+    assert.deepStrictEqual(told(pairsOf(countFrom(0)), reversed(given)), expected);
+    assert.deepStrictEqual(kept, given);
   });
 });

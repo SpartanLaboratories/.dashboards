@@ -1,6 +1,6 @@
 // The states of a Row and of an impact, each with its glyph, its word and its tone; and what a repository's data says
-// of each, and of a Row's Quality Reviews and of the issues it holds up. Every table is frozen, its entries in the
-// order a Legend lists them, and every function here is pure.
+// of each, of which statuses are of a run under way, and of a Row's Quality Reviews and of the issues it holds up.
+// Every table is frozen, its entries in the order a Legend lists them, and every function here is pure.
 import { HOLDS } from "../dependencies.js";
 import { known, table } from "../looks.js";
 import { verdictIn } from "../reviews.js";
@@ -108,6 +108,19 @@ export function landedInto(row, rows) {
   }
   const parent = rows.find((other) => other !== row && other.issue === row.parent);
   return parent !== undefined && rowStatus(parent) === "landed" ? undefined : `landed into ${into}`;
+}
+//endregion
+
+//region Runs under way
+const UNDER_WAY = Object.freeze(["building", "planning", "halted", "escalated", "in-progress"]);
+
+/**
+ * Whether a status says that a run is under way: its active time is then its time so far.
+ * @param {string} status  a Row's
+ * @returns {boolean}
+ */
+export function isUnderWay(status) {
+  return UNDER_WAY.includes(status);
 }
 //endregion
 

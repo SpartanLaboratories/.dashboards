@@ -1,6 +1,7 @@
 // What the displays of an issue's board draw alike of a Row: its system, its state and what that means, an option, the
-// statements of its verdict and of what was built with the sections they cite, and of a unit its name, its landing,
-// how its run goes and what its merge did to the API dumps. Every function here is pure.
+// statements of its verdict and of what was built with the sections they cite, the changes from what was decided, and
+// of a unit its name, its landing, how its run goes, what holds it back and what its merge did to the API dumps. Every
+// function here is pure.
 import { openLink, select } from "../../elements/actions.js";
 import { Chip, CodeLabel, Group, Label, Text } from "../../elements/elements.js";
 import { wrap } from "../../elements/placements.js";
@@ -8,11 +9,11 @@ import { identityIn, nameOf } from "../dependencies.js";
 import { commitUrl, pullUrl } from "../links.js";
 import { AS_BUILT, known, pillOf } from "../looks.js";
 import { stepName } from "../names.js";
-import { issueChip, kept, lineOf, momentText, proseGroup, titleLine, titleWords } from "../parts.js";
+import { factGroup, issueChip, kept, lineOf, momentText, proseGroup, titleLine, titleWords } from "../parts.js";
 import { reviewLine, verdictIn } from "../reviews.js";
 import { systemOf, systemTone } from "../systems.js";
 import { counted } from "../words.js";
-import { isCommit, optionKey, sectionKey } from "./references.js";
+import { isCommit, optionKey, referenceOf, rowKey, sectionKey } from "./references.js";
 import { landedTogether, runState, unitScope } from "./run-parts.js";
 import { heldBy, isReadGoing, reviewsShown, rowState, settlementOf, unitNamed } from "./standing.js";
 import { optionLook, readingWords } from "./states.js";
@@ -238,7 +239,31 @@ export function unitLine(key, row, board) {
 }
 
 /**
- * The pull request and the merge a unit landed by, and the issues that landed together with it.
+ * A unit by its number and its name: the name is its Row's, else the Row's id, and stands alone where the unit has no
+ * number.
+ * @param {Model.Row} row
+ * @returns {string}
+ */
+export function numberedName(row) {
+  const name = titleWords(row.name) ?? row.id;
+  return row.unit?.n === undefined ? name : `${row.unit.n}. ${name}`;
+}
+
+/**
+ * A unit by its number and its name as one Text, which chooses it.
+ * @param {string} key
+ * @param {Model.Row} row
+ * @param {Model.Board} board
+ * @returns {Types.TextElement}
+ */
+export function unitChoice(key, row, board) {
+  const subject = rowKey(row, board.place);
+  return Text({ key, subject, action: select({ keys: [subject] }), text: numberedName(row) });
+}
+
+/**
+ * The pull request and the merge a unit landed by, where that is a commit's hash, and the issues that landed together
+ * with it.
  * @param {string} key
  * @param {Model.Row} row
  * @param {Model.Board} board
@@ -349,6 +374,18 @@ export function runLine(key, row, board) {
         ]),
     ]);
   }
+  return heldLines(key, row, board);
+}
+
+/**
+ * What holds a unit back and what is read of it from its own repository: the versions it waits for, the units it comes
+ * after, and its reading.
+ * @param {string} key
+ * @param {Model.Row} row
+ * @param {Model.Board} board
+ * @returns {readonly Types.BoardElement[]}  empty for a Row with none of them
+ */
+export function heldLines(key, row, board) {
   const held = heldBy(row, board);
   const reading = row.unit?.reading;
   const after = held?.after ?? [];
@@ -363,6 +400,34 @@ export function runLine(key, row, board) {
         ]),
     reading && readingLine(`${key}/reading`, row, reading, board),
   ]);
+}
+
+/**
+ * Changes, each a Group numbered from 1 under a key: what changed and why as sentences, and a line of when, the
+ * reference and the reason.
+ * @param {string} key  the key each one's number follows
+ * @param {readonly (Model.Change | Model.ImpactChange)[]} changes
+ * @param {Model.Board} board
+ * @returns {readonly Types.GroupElement[]}
+ */
+export function changeLines(key, changes, { place, refs }) {
+  return changes.map((change, index) => {
+    const at = `${key}/${index + 1}`;
+    const { ref, what, when, why } = change;
+    const link = "link" in change ? change.link : undefined;
+    return Group({
+      key: at,
+      children: kept([
+        proseGroup(`${at}/what`, what, place),
+        proseGroup(`${at}/why`, why, place),
+        lineOf(`${at}/facts`, [
+          when === undefined ? undefined : Text({ key: `${at}/facts/when`, text: when }),
+          ...referenceOf(`${at}/facts/ref`, ref, refs),
+          factGroup(`${at}/facts/link`, "the reason", referenceOf(`${at}/facts/link/ref`, link, refs)),
+        ]),
+      ]),
+    });
+  });
 }
 
 /**

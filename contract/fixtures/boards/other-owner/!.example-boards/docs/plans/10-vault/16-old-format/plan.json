@@ -134,6 +134,35 @@
           ]
         }
       ]
-    }
+    },
+    "stages": [
+      {
+        "id": "S1",
+        "name": "The reader",
+        "state": "done",
+        "rows": [
+          "old-records",
+          "old-dates"
+        ],
+        "started": "2027-01-29T10:00:00Z",
+        "finished": "2027-01-29T10:55:00Z",
+        "report": "A file of the old form is read."
+      },
+      {
+        "id": "S2",
+        "name": "Dates with no zone",
+        "state": "current",
+        "rows": [
+          "old-dates"
+        ],
+        "started": "2027-01-29T10:55:00Z"
+      },
+      {
+        "id": "S3",
+        "name": "The check",
+        "kind": "check",
+        "state": "todo"
+      }
+    ]
   }
 }

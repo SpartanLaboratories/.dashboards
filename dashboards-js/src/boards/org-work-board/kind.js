@@ -6,7 +6,8 @@ import { success } from "../../kinds/outcome.js";
 import { footerLines, kept } from "../parts.js";
 import { readFirst } from "../reading.js";
 import { inspectorOf } from "../runs/inspector.js";
-import { blockingTab, waitsGraph } from "../runs/waits.js";
+import { blockingTab, issueNodes } from "../runs/waits.js";
+import { waitsGraph } from "../waits.js";
 import { contextPanel } from "./context.js";
 import { headerOf } from "./header.js";
 import { boardsOf, placeOf } from "./places.js";
@@ -41,7 +42,7 @@ function makeTree(documents) {
   const boards = boardsOf(model, place);
   const drawn = [...boards.values()];
   const models = drawn.map((board) => board.model);
-  const graph = waitsGraph(models, place);
+  const graph = waitsGraph(issueNodes(models, place));
   const weeks = weeksModel(model);
   const path = `docs/plans/${model.live ? ".live/" : ""}org-work-board/board.json`;
   return success(

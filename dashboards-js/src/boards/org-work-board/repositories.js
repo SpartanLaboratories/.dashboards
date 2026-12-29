@@ -3,9 +3,9 @@
 // draws them, by the colours of its own systems. Every function here is pure.
 import { openLink } from "../../elements/actions.js";
 import { Chip, CodeLabel, Disclosure, Panel, Tab, Text } from "../../elements/elements.js";
+import { flowOf } from "../flow.js";
 import { boardLink, fileUrl, githubUrl } from "../links.js";
 import { captionOf, factGroup, kept, lineOf, momentText } from "../parts.js";
-import { flowOf } from "../runs/flow.js";
 import { ROW_STATES, shownState } from "../runs/states.js";
 import { runsOf } from "../runs/tree.js";
 import { systemsLegend } from "../systems.js";

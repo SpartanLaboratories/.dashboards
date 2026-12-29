@@ -109,6 +109,8 @@ pinned to the architecture's slice. What passes at each seam is in
   **Noted 2026-12-27 ([issue 10][i10]):** built so. What the kind needed of `src/boards/runs/` moved up to
   `src/boards/`: the looks, the reviews, the dependencies, the systems, a tracking issue's progress, the visits and the
   Tiles.
+  **Noted 2026-12-28 ([issue 11][i11]):** what a tracking board's runs need moved up in the same way: a run's record,
+  the landed runs, the clock, the figure of days, what waits on what.
 - **[#12][i12] `js-tooling`:** `elements` has a second kind to run, found in the same way, and makes its document from
   the one file it is given.
 - **[#13][i13] `js-first-release`:** the release ships two kinds, the repository work board first in the registry. The
@@ -144,6 +146,7 @@ pinned to the architecture's slice. What passes at each seam is in
   boards that these two open, that index lists two, the work boards of `example-owner/example-repo` and of
   `other-owner/.example-boards`; it lists no issue's board yet. **Noted 2026-12-27 ([issue 10][i10]):** it lists
   sixteen.
+  **Noted 2026-12-28 ([issue 11][i11]):** it lists eighteen.
 - **The design's follow-up F7** gains this board's Source Tab (section 6).
 
 ## 5. Neighbouring issues
@@ -189,7 +192,7 @@ pinned to the architecture's slice. What passes at each seam is in
 | The schema's name in the organization's document of boards' names (section 5) | The organization's rules repository | The data called by the name it is written under |
 | **Closed** ([pull request 51](https://github.com/SpartanLaboratories/.dashboards/pull/51), [run 51912285565](https://github.com/SpartanLaboratories/.dashboards/actions/runs/51912285565)). Both runs of continuous integration on the change's pull request: every test set at Node 22.12.0, on Linux and on Windows, and the Windows run's type check | The change's pull request, before it merges | The kind shown on the package's floor, and its documents' bytes on both systems |
 | **Closed**: they were refreshed when the second kind landed. The repository's state boards, which say that one kind is shipped and name the moved modules at their old places | The landing, which refreshes them | The state boards show the registry's second kind and the code where it stands |
-| **Noted 2026-12-27 ([issue 10][i10]):** the issue and tracking boards' sixteen are added. The other kinds of board, each with its fixture board | [#10][i10] and [#11][i11] | The registry complete, and every board held to an expected document |
+| **Closed** ([issue 11][i11]): the issue board's other Tabs, and two more fixture boards. **Noted 2026-12-27 ([issue 10][i10]):** the issue and tracking boards' sixteen are added. The other kinds of board, each with its fixture board | [#10][i10] and [#11][i11] | The registry complete, and every board held to an expected document |
 
 ## 7. Known gaps
 

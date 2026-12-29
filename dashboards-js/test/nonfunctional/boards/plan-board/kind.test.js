@@ -1,7 +1,8 @@
 // Holds the issue board's kind for data at fault and data of great size: whatever stands at any place of a board's
-// data, it gives a valid tree or the data's problems and never throws; and an issue board of two hundred Rows, a
-// tracking board of a hundred units, a run of a thousand visits, and wide and deep substages are each made and
-// validated in seconds.
+// data, the fields of the other Tabs among them, it gives a valid tree or the data's problems and never throws; and
+// an issue board of two hundred Rows, a tracking board of a hundred units, a run of a thousand visits, wide and deep
+// substages, a thousand test classes with forty stages by two hundred Rows, the lines of five thousand folders, and a
+// hundred units in one chain with a run, tests and a dump each are each made and validated in seconds.
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { planBoard } from "../../../../src/boards/plan-board/kind.js";
@@ -10,7 +11,7 @@ import { ODD, RULES, changed, leads, placesOf } from "../support.js";
 
 /** @import { Tree } from "../../../../src/elements/types.js" */
 
-//region Data that holds every field
+//region Data that holds every field of the header, Design, Timeline and the run
 const AT = "2031-03-01T08:00:00Z";
 const LATER = "2031-03-01T09:00:00Z";
 const ROUND = { started: AT, finished: LATER, report: "One found.", result: "sent back", reopened: "One more came." };
@@ -111,7 +112,10 @@ const STATEMENT = {
   excerpt: { ref: "plan.md#21-the-reader", heading: "2.1 The reader", paragraph: "It reads a file once." },
 };
 
-/** An issue's board that holds every field but those of a visit, of a unit and of a unit's mirror. */
+/**
+ * An issue's board that holds every field of the header, Design, Timeline and the run, but those of a visit, of a unit
+ * and of a unit's mirror.
+ */
 const ISSUE_BOARD = {
   schema: "plan-board/1",
   repo: "o/r",
@@ -256,7 +260,10 @@ const ISSUE_BOARD = {
   },
 };
 
-/** A tracking issue's board that holds every field of a visit, of a unit and, in its unit's live, of a mirror. */
+/**
+ * A tracking issue's board that holds, of the fields of the header, Design, Timeline and the run, every one of a
+ * visit, of a unit and, in its unit's live, of a mirror.
+ */
 const TRACKING_BOARD = {
   schema: "plan-board/1",
   repo: "o/r",
@@ -330,6 +337,215 @@ const TRACKING_BOARD = {
 };
 //endregion
 
+//region Data that holds every field of the other Tabs
+const EFFECT = { system: "files", summary: "It reads `once`.", link: "impact.md#1-who", compat: "notable" };
+const LINES = { files: 3, add: 40, del: 2 };
+const TEST_CLASS = {
+  class: "files.read.OnceTest",
+  module: "files",
+  path: "files/src/test/read/OnceTest.txt",
+  stage: "S1",
+  testSet: "gating",
+  testLevel: 1,
+  tests: 3,
+  rows: ["reader"],
+  result: { state: "passed", passed: 1, failed: 1, skipped: 1, pass: 2, at: LATER, note: "Run `again`." },
+};
+const TESTS = {
+  added: [TEST_CLASS],
+  amended: [{ ...TEST_CLASS, class: "files.read.TwiceTest" }],
+  relevant: [{ ...TEST_CLASS, class: "files.read.AgainTest" }],
+  other: { byModule: { files: { gating: 3, component: { classes: 2, tests: 9 } } } },
+};
+const RELEASE = {
+  bump: "feat",
+  version: "files 1.2.0",
+  note: "One release.",
+  unreleased: true,
+  nothingPublished: true,
+  rides: "1.2.0",
+  first: "files 1.0.0",
+};
+const IMPACT_CHANGE = {
+  what: "A caller more",
+  why: "It was found late",
+  when: "Stage S1",
+  ref: "PR #4",
+  system: "files",
+  entry: "downstream.0",
+  unit: "reader",
+  none: true,
+};
+const MOVE = { path: "other/api/other.api", classes: 1, members: ["Other public fun read ()V"] };
+const ABI_DUMP = {
+  path: "files/api/files.api",
+  changed: true,
+  before: { lines: 10, classes: 2, members: 8 },
+  after: { lines: 14, classes: 3, members: 11 },
+  classes: { added: ["Reader"], removed: ["Old"] },
+  members: { added: 4, removed: ["Old public fun read ()V"] },
+  addedKinds: { interface: 1 },
+  seams: [
+    {
+      name: "Reader",
+      kind: "interface",
+      members: 2,
+      implementations: [{ name: "Reader.Plain", nested: true, isNew: true }],
+      takenBy: ["Files.read"],
+      returnedBy: ["Files.reader"],
+    },
+  ],
+  moved: { in: [MOVE], out: [MOVE] },
+};
+const IMPACT = {
+  basis: "as-built",
+  summary: "A file is read `once`.",
+  none: "Nobody else reads it.",
+  source: "impact.md",
+  link: "impact.md#1-who",
+  release: RELEASE,
+  downstream: [{ ...EFFECT, who: "Callers", kind: "consumer", effect: "behaviour" }],
+  adaptation: [{ ...EFFECT, who: "Callers", need: "required" }],
+  api: [{ ...EFFECT, surface: "`Files.read`", change: "changed", tier: "stable-core", extendTier: "closed" }],
+  conversion: [{ what: "Call `read` once.", link: "impact.md#4-moving", compat: "breaking" }],
+  changes: [IMPACT_CHANGE],
+  dump: { computed: { base: "0123456", merge: "89abcde" }, dumps: [ABI_DUMP] },
+};
+const FOLDER = { ...LINES, path: "files/", kinds: { code: 42 }, system: "files", systems: 1 };
+const FOOTPRINT = {
+  computed: { base: "0123456", merge: "89abcde" },
+  totals: { ...LINES, byKind: { code: LINES } },
+  tree: [{ ...FOLDER, children: [{ ...FOLDER, path: "files/src/", children: [] }] }],
+  largest: [{ path: "files/src/read.txt", add: 30, del: 2, bin: true, kind: "code", system: "files" }],
+  rest: LINES,
+};
+const SMALL = {
+  schema: "plan-board/1",
+  repo: "o/r",
+  issue: 1,
+  status: "built",
+  systems: [{ slug: "files", name: "Files", slot: 1 }],
+};
+
+/** An issue's board that holds every field of the other Tabs once, and little else. */
+const ISSUE_TABS = {
+  ...SMALL,
+  folder: "docs/plans/1-reader",
+  kind: "issue",
+  asBuilt: { ...NAMED, ...TOGETHER, footprint: FOOTPRINT },
+  links: {
+    repoBoard: "../../dashboards/index.html",
+    repoPage: "../../dashboards/page.html",
+    workBoard: "../index.html",
+  },
+  documents: [{ label: "What it asks", path: "impact.md", note: "Who sees `it`." }],
+  trail: [{ date: AT, label: "The gaps named", column: "gap" }],
+  roadmap: {
+    issue: 9,
+    title: "Files",
+    asOf: LATER,
+    items: [
+      {
+        issue: 1,
+        repo: "o/other",
+        title: "Read once",
+        state: "closed",
+        stateReason: "not planned",
+        ref: "../roadmap.md#1-read-once",
+        section: "Read once",
+      },
+    ],
+  },
+  followUps: [{ issue: 7, repo: "o/other", title: "Read less", note: "Later.", name: "read-less" }],
+  notes: { "a list": ["One line.", { what: "It was `corrected`.", when: LATER }], "a text": "One line." },
+  rows: [{ id: "reader", name: "The reader", system: "files", asBuilt: { state: "as-planned" } }],
+  wip: { step: "merge", stages: [{ id: "S1", name: "The reader", state: "done", rows: ["reader"] }] },
+  impact: IMPACT,
+  tests: TESTS,
+};
+
+const RUN_RECORD = {
+  visits: [{ step: "plan", label: "Plan", family: "planning", shade: 100, from: AT, to: LATER, ms: 3_600_000 }],
+  untimed: 1,
+  rows: 2,
+  asBuilt: { "as-planned": 1, amended: 1 },
+  qa: [
+    {
+      pass: 1,
+      verdict: "changes-requested",
+      route: "on-the-spot",
+      inPlace: "fixed",
+      at: LATER,
+      findings: { code: 1 },
+      severity: { minor: 1 },
+    },
+  ],
+  merged: LATER,
+};
+const UNIT_DUMP = {
+  merge: "89abcde",
+  dumps: 1,
+  changed: true,
+  lines: [10, 14],
+  classes: [2, 3],
+  members: [8, 11],
+  added: { classes: 2, members: 4 },
+  removed: { classes: 1, members: 1 },
+};
+
+/** A tracking issue's board that holds every field of the other Tabs that a unit has, once, and little else. */
+const TRACKING_TABS = {
+  ...SMALL,
+  folder: "docs/plans/1-files",
+  kind: "tracking",
+  rows: [
+    {
+      id: "reader",
+      name: "The reader",
+      system: "files",
+      asBuilt: { state: "landed" },
+      unit: {
+        n: 1,
+        issue: 2,
+        landing: { pr: 4, merge: "89abcde" },
+        run: RUN_RECORD,
+        runs: [{ issue: 3, run: { merged: LATER } }],
+        tests: { added: [{ class: "files.read.OnceTest", rows: ["reader"] }], rowNames: { reader: "The reader" } },
+        dates: { created: "2031-02-27", landed: "2031-03-01" },
+        dump: UNIT_DUMP,
+      },
+    },
+    {
+      id: "writer",
+      name: "The writer",
+      unit: {
+        n: 2,
+        issue: "o/other#5",
+        blockedBy: [2],
+        reading: {
+          status: "landed",
+          asOf: LATER,
+          created: "2031-02-27",
+          landed: { pr: 6, merge: "0123456", date: "2031-03-01" },
+        },
+      },
+    },
+  ],
+  impact: {
+    units: [
+      {
+        ...EFFECT,
+        unit: "reader",
+        basis: "as-built",
+        source: "2-reader/impact.md",
+        release: RELEASE,
+        changes: [IMPACT_CHANGE],
+      },
+    ],
+  },
+};
+//endregion
+
 /**
  * A board's tree, valid.
  * @param {object} data
@@ -361,12 +577,16 @@ describe("src/boards/plan-board/kind.js, faults and size", () => {
   };
 
   it("gives a valid document or problems for data damaged at any place", () => {
-    const damages = [ISSUE_BOARD, TRACKING_BOARD].flatMap((data) => {
-      treeOf(data);
-      return placesOf(data).map((path) => /** @type {const} */ ([data, path]));
-    });
-    // The two boards hold more than 400 places; fewer would mean that the walk misses some.
-    assert.ok(damages.length > 400, `${damages.length} places`);
+    const placed = (/** @type {readonly object[]} */ boards) =>
+      boards.flatMap((data) => {
+        treeOf(data);
+        return placesOf(data).map((path) => /** @type {const} */ ([data, path]));
+      });
+    const [standing, others] = [placed([ISSUE_BOARD, TRACKING_BOARD]), placed([ISSUE_TABS, TRACKING_TABS])];
+    // Fewer places than the boards were written with would mean that the walk misses some, or that a field is gone.
+    assert.ok(standing.length >= 697, `${standing.length} places`);
+    assert.ok(others.length >= 418, `${others.length} places of the other Tabs`);
+    const damages = [...standing, ...others];
     let trees = 0;
     let refusals = 0;
     for (const [data, path] of damages) {
@@ -383,6 +603,16 @@ describe("src/boards/plan-board/kind.js, faults and size", () => {
             holder[name] = odd;
           }),
         ),
+        // An entry of a list a second time, at its end: drawn once, or refused.
+        ...(typeof path.at(-1) === "number"
+          ? [
+              changed(data, path, (holder, name) => {
+                if (Array.isArray(holder)) {
+                  holder.push(structuredClone(holder[Number(name)]));
+                }
+              }),
+            ]
+          : []),
       ];
       damaged.forEach((document, index) => {
         const where = `/${path.join("/")}, change ${index}`;
@@ -501,5 +731,159 @@ describe("src/boards/plan-board/kind.js, faults and size", () => {
     const text = JSON.stringify(timed(() => treeOf({ ...board, status: "building", wip })));
     assert.ok(text.includes("/stage/wide/steps/step/s8/step/s8/step/s8/step/s8"), "the widest");
     assert.ok(text.includes(`/stage/deep/steps${"/step/s1".repeat(32)}`), "the deepest");
+  });
+
+  /**
+   * The text of the element of a key in a tree.
+   * @param {unknown} value
+   * @param {string} key
+   * @returns {string | undefined}  undefined where no element has the key, or the element no text
+   */
+  const textAt = (value, key) => {
+    if (typeof value !== "object" || value === null) {
+      return undefined;
+    }
+    if ("key" in value && value.key === key) {
+      return "text" in value && typeof value.text === "string" ? value.text : undefined;
+    }
+    for (const held of Object.values(value)) {
+      const found = textAt(held, key);
+      if (found !== undefined) {
+        return found;
+      }
+    }
+    return undefined;
+  };
+
+  it("makes an issue's board of 1,000 test classes and 40 stages by 200 Rows in a stated time", () => {
+    const rows = each(200, (row) => ({
+      id: `row-${row}`,
+      name: `Row ${row}`,
+      group: "Code",
+      verdict: { kind: "build" },
+      asBuilt: { state: "as-planned" },
+    }));
+    const stages = each(40, (stage) => ({
+      id: `S${stage}`,
+      name: `Stage ${stage}`,
+      state: "done",
+      rows: rows.map(({ id }) => id),
+    }));
+    // Each class names two Rows, so that each Row is named by ten classes.
+    const added = each(1000, (n) => ({
+      class: `files.read.C${n}Test`,
+      module: "files",
+      testSet: "gating",
+      tests: 3,
+      rows: [`row-${((n - 1) % 200) + 1}`, `row-${((n + 6) % 200) + 1}`],
+      result: { state: "passed", passed: 3 },
+    }));
+    const data = { ...board, kind: "issue", status: "built", rows, wip: { step: "merge", stages }, tests: { added } };
+    const tree = timed(() => treeOf(data));
+    assert.equal(textAt(tree.tabs, "how-built/facts/size"), "40 stages × 200 Rows");
+    assert.equal(textAt(tree.tabs, "tests/by-row/facts/classes"), "1000 classes recorded · 1000 linked to a Row");
+    assert.equal(textAt(tree.tabs, "tests/by-row/row/row-200/end/words"), "10 classes");
+  });
+
+  it("draws the lines of 5,000 folders in a stated time", () => {
+    /** @typedef {{ readonly path: string; readonly files: number; readonly children?: readonly Counted[] }} Counted */
+    /**
+     * The folders below a path, level by level: as many at each level as its number says, each holding one line
+     * of code for each folder at the last level below it.
+     * @type {(path: string, wide: readonly number[]) => readonly Counted[]}
+     */
+    const below = (path, [count = 0, ...deeper]) =>
+      each(count, (n) => {
+        const files = deeper.reduce((product, next) => product * next, 1);
+        const folder = { path: `${path}d${n}/`, files, add: files, del: 0, kinds: { code: files } };
+        return deeper.length === 0 ? folder : { ...folder, children: below(folder.path, deeper) };
+      });
+    // Four levels: 10 folders, 100, 1,000 and 5,000, a file in each of the last.
+    const tree = below("", [10, 10, 10, 5]);
+    const lines = { files: 5000, add: 5000, del: 0 };
+    const footprint = {
+      computed: { base: "0123456", merge: "89abcde" },
+      totals: { ...lines, byKind: { code: lines } },
+      tree,
+      largest: each(50, (n) => ({ path: `d1/d1/d1/d1/file-${n}.txt`, add: 1, del: 0, kind: "code" })),
+      rest: { files: 4950, add: 4950, del: 0 },
+    };
+    // Each Row's evidence names a file of one of the ten folders at the top, so ten Rows reach every folder below it.
+    const rows = each(100, (row) => ({
+      id: `row-${row}`,
+      name: `Row ${row}`,
+      gap: {
+        kind: "missing",
+        summary: "It is not there.",
+        evidence: [`d${(row % 10) + 1}/read.txt:4`],
+      },
+      asBuilt: { state: "as-planned" },
+    }));
+    const asBuilt = { ref: "main", sha: "89abcde", date: "2030-01-02", footprint };
+    const drawn = timed(() => treeOf({ ...board, kind: "issue", status: "built", rows, asBuilt }));
+    assert.equal(textAt(drawn.tabs, "how-built/lines/facts/files"), "5000 files changed");
+    assert.equal(
+      textAt(drawn.tabs, "how-built/lines/without/folder/d10%002Fd10%002Fd10%002Fd5%002F/chip"),
+      "d10/d10/d10/d5/",
+    );
+  });
+
+  it("makes a tracking board of 100 units with a run, tests and a dump each in a stated time", () => {
+    // Each unit waits on the one before it, a chain of 99 waits, and every fourth on the one before that too, so that
+    // the ways through the waits double 25 times. A unit's run begins a day after the one before.
+    const rows = each(100, (n) => ({
+      id: `unit-${n}`,
+      name: `Unit ${n}`,
+      asBuilt: { state: "landed" },
+      unit: {
+        n,
+        issue: n + 1,
+        blockedBy: n === 1 ? [] : n % 4 === 0 ? [n, n - 1] : [n],
+        landing: { pr: 500 + n, merge: "89abcde" },
+        run: {
+          visits: each(12, (visit) => ({
+            step: "plan",
+            label: "Plan",
+            family: "planning",
+            shade: 100,
+            from: stamp(n * 24 + visit),
+            to: stamp(n * 24 + visit + 1),
+          })),
+          rows: 5,
+          qa: [{ pass: 1, verdict: "approved" }],
+          merged: stamp(n * 24 + 20),
+        },
+        dates: { created: "2030-01-01", landed: stamp(n * 24 + 20).slice(0, 10) },
+        tests: {
+          added: each(10, (test) => ({
+            class: `files.U${n}C${test}Test`,
+            module: "files",
+            testSet: "gating",
+            rows: ["x"],
+          })),
+          rowNames: { x: "X" },
+        },
+        dump: {
+          merge: "89abcde",
+          dumps: 1,
+          changed: true,
+          lines: [n, n + 2],
+          classes: [n, n + 1],
+          members: [n, n + 3],
+          added: { classes: 1, members: 3 },
+          removed: { classes: 0, members: 0 },
+        },
+      },
+    }));
+    const tree = timed(() => treeOf({ ...board, kind: "tracking", status: "building", rows }));
+    assert.equal(
+      textAt(tree.inspector, "about/row/unit-1/waits/words"),
+      "99 units wait on it, directly or through others; the longest chain is 99 waits.",
+    );
+    assert.equal(textAt(tree.tabs, "tab/tests/added"), "Added 1000");
+    assert.equal(
+      textAt(tree.tabs, "record/lede"),
+      "100 landed runs, a Row each: grouped by the issue each is part of, in the order they landed.",
+    );
   });
 });

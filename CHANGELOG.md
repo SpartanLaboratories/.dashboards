@@ -56,12 +56,20 @@ organization's [versioning rule](https://github.com/SpartanLaboratories/.github/
   in `boardKinds`: it reads `plan-board/1`, checks it, and makes its `board-elements/1` document: the header; the run
   with its StepBar, the step it is at and each finished step in a Tab of its own; the Tab Design, a Row for each part of
   the change; the Tab Timeline with the time each step took and five Tiles; a tracking issue's units and their chain;
-  and the inspector's entries of Rows, options and sections. Its other Tabs are planned. The contract gains sixteen
+  and the inspector's entries of Rows, options and sections. The contract gains sixteen
   fixture boards, their index's entries and their expected documents: the dashboards skill's four, copied with every
   name made up, and twelve for what those never show. It names two more forms of selection key, an option and a section
   of a document.
 - `.github/workflows/post-footer.yml`, through which the organization's shared workflow removes the Claude Code footer
   from the descriptions of this repository's issues and pull requests.
+- The other Tabs of the issue board in `dashboards-js`: Decisions; As built, with Final state, Who feels it,
+  Consequences and How it was built; Tests; and on a tracking issue's board Landing Order and Run record, its units'
+  landed runs side by side, their runs on one clock, and the units filed and landed. The board's Context stands at its
+  foot, and the inspector has an entry for everything these choose. The contract gains two fixture boards, their index's
+  entries and their expected documents, for cases that real boards hold; the expected documents of the other sixteen
+  show the new Tabs. It names nine more forms of selection key: an as-built state's statements, a stage, a Row at a
+  stage, the test classes of one set linked to a Row, a test class, an entry of the consequences, a new interface or
+  abstract class of an ABI dump, a folder and a file.
 
 ### Changed
 

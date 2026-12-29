@@ -98,6 +98,10 @@ pinned to the architecture's slice. What passes at each seam is in
     it.
   - Its fixture board joins the contract's index, and its expected document is written by `write-expected.js`, read
     through in the preview and committed.
+  **Noted 2026-12-28 ([issue 11][i11]):** a run's record and what it says, the landed runs side by side, the runs on one
+  clock, the figure of days, what waits on what and the inspector's entries of a run and of a day moved up to
+  `src/boards/`, for a tracking board's units. A name of the data that may hold any character, such as a note's, enters
+  a key through `keyPart`.
 - **[#9][i9] `js-org-work-board`:** the Row of an issue is built for a place, `{ prefix, repo, boardOf }`, so each
   repository's Rows stand under keys of their own. A Cell with nothing to hold is left out, so a Cell is known by its
   `text`, never by its place in the Row. **Noted 2026-12-26 ([issue 9][i9]):** built so. What the two boards of runs
@@ -107,6 +111,7 @@ pinned to the architecture's slice. What passes at each seam is in
   names of steps, of a fix step by its route and of a Quality Review, the days and spans, and a sentence with code and
   references in it are the shared modules'. **Noted 2026-12-27 ([issue 10][i10]):** built so; the issue boards' fixture
   boards stand at keys of that form.
+  **Noted 2026-12-28 ([issue 11][i11]):** the two further fixture boards stand at keys of that form too.
 - **[#12][i12] `js-tooling`:** `elements` finds the kind with `boardKindOfDocument(boardKinds, data)` and has a first
   one to run. A failure carries every problem of the data at once, each with its rule and its place, for the command to
   print. `write-expected.js` is the tests' own and no command; once `elements` writes the same form, it can take that
@@ -176,7 +181,7 @@ pinned to the architecture's slice. What passes at each seam is in
 | **Closed** ([pull request 48](https://github.com/SpartanLaboratories/.dashboards/pull/48), [run 51874077696](https://github.com/SpartanLaboratories/.dashboards/actions/runs/51874077696)). Both runs of continuous integration on the change's pull request: every test set at Node 22.12.0, on Linux and on Windows, and the Windows run's type check | The change's pull request, before it merges | The kind shown on the package's floor, and its documents' bytes on both systems |
 | **Closed**: they were refreshed when the first kind landed. The repository's state boards, which say that no kind is shipped | The landing, which refreshes them | The state boards show the registry's first kind and the code under `src/boards/` |
 | The clock's axis in the reader's own zone: its hour marks, its midnights and the names of its days | The Compose renderer, [#25][i25] and [#26][i26], which holds each piece's start and end as a time | The hour of the day on the axis, as the HTML board shows it |
-| **Noted 2026-12-27 ([issue 10][i10]):** the issue and tracking boards' sixteen are added. **Noted 2026-12-26 ([issue 9][i9]):** the org work board's is added. The other kinds of board, each with its fixture board | [#9][i9] to [#11][i11] | The registry complete, and every board held to an expected document |
+| **Closed** ([issue 11][i11]): the issue board's other Tabs, and two more fixture boards. **Noted 2026-12-27 ([issue 10][i10]):** the issue and tracking boards' sixteen are added. **Noted 2026-12-26 ([issue 9][i9]):** the org work board's is added. The other kinds of board, each with its fixture board | [#9][i9] to [#11][i11] | The registry complete, and every board held to an expected document |
 | The processor of the machine these measurements were made on, which gives wrong values now and then, its first core above all; found beside this unit and no part of it ([`plan.md`, Risks & edge cases](plan.md#risks--edge-cases)) | The machine: a check and a repair of its processor; no code of this repository | A failing run there, and a document written there, that need no second look |
 
 ## 7. Known gaps

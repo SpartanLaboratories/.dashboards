@@ -1,7 +1,9 @@
 // The data of an issue's board, of the schema plan-board/1, read and checked into the model of types.js, or every
-// problem of it. What the board does not show is left unread, whatever it holds; null, an empty string and white space
-// alone read as left out. A repository that is the data's own is left out of the model, so that an issue has one
-// identity. The module is pure: it changes nothing of its argument and throws for no JSON value.
+// problem of it: the board with its Rows and its units, and of its own the roadmap, the follow-ups, the notes and the
+// links; the consequences, the test classes and the lines by folder are read by their own modules. What the board does
+// not show is left unread, whatever it holds; null, an empty string and white space alone read as left out. A
+// repository that is the data's own is left out of the model, so that an issue has one identity. The module is pure:
+// it changes nothing of its argument and throws for no JSON value.
 import { matches } from "../../elements/patterns.js";
 import { issueIdentity } from "../links.js";
 import {
@@ -16,6 +18,8 @@ import {
   objectOf,
   onceBy,
   onceOf,
+  otherThan,
+  pairsOf,
   present,
   readDocument,
   readFlag,
@@ -24,8 +28,13 @@ import {
   readRepository,
   readText,
   wrongForm,
+  wrongType,
 } from "../reading.js";
-import { namedReader, readMilestones, readTrail, runReader } from "./read-run.js";
+import { readRun as readRecord } from "../run-record.js";
+import { readTests } from "./read-classes.js";
+import { readFootprint } from "./read-footprint.js";
+import { readImpact } from "./read-impact.js";
+import { namedReader, readMilestones, readPhasedTrail, runReader } from "./read-run.js";
 
 /** @import { Outcome } from "../../kinds/types.js" */
 /** @import { Gathered, Path, Reader } from "../reading.js" */
@@ -244,9 +253,40 @@ const readReading = made(
       ({ landed, total, started = false }) =>
         landed === undefined || total === undefined ? undefined : Object.freeze({ landed, total, started }),
     ),
+    created: readMoment,
+    landed: made(objectOf({ date: readMoment }), ({ date }) => date),
   }),
   (reading) => Object.freeze({ ...reading, unread: reading.unread ?? false }),
 );
+
+/**
+ * Reads the runs of a unit's own units: each the issue of the board's repository that ran, and the record of its run.
+ * An entry with no issue or no run is left out.
+ * @type {Reader<NonNullable<Model.BoardUnit["runs"]>>}
+ */
+const readRuns = listOf(
+  made(objectOf({ issue: readNumber, run: readRecord }), ({ issue, run }) =>
+    issue === undefined || run === undefined ? undefined : Object.freeze({ issue, run }),
+  ),
+);
+
+/**
+ * The days a unit was filed and landed: its own block of days wherever that stands, one with no day in it too, and
+ * that alone; else those read of its board.
+ * @param {NonNullable<Model.BoardUnit["dates"]> | undefined} dates  the unit's own
+ * @param {Model.Reading | undefined} reading  what is read of its board
+ * @returns {Model.BoardUnit["dates"]}  undefined where it has no block of its own and none was read of its board
+ */
+function daysOf(dates, reading) {
+  if (dates !== undefined) {
+    return dates;
+  }
+  const { created, landed } = reading ?? {};
+  if (created === undefined && landed === undefined) {
+    return undefined;
+  }
+  return Object.freeze({ ...(created === undefined ? {} : { created }), ...(landed === undefined ? {} : { landed }) });
+}
 
 /**
  * The reader of a unit: what names it is its issue, or, where it has none yet, its number and its slug.
@@ -278,19 +318,25 @@ function readUnit(own) {
     ),
     after: readUnits,
     dump: readDump,
+    run: readRecord,
+    runs: readRuns,
+    tests: readTests,
+    dates: objectOf({ created: readMoment, landed: readMoment }),
   };
-  return made(objectOf(fields), ({ issue, ...unit }) => {
+  return made(objectOf(fields), ({ issue, dates, ...unit }) => {
     const { n, slug } = unit;
     const byNumber = Object.freeze({
       ...(n === undefined ? {} : { unit: n }),
       ...(slug === undefined ? {} : { slug }),
     });
+    const days = daysOf(dates, unit.reading);
     return Object.freeze({
       ...unit,
       named: issue ?? byNumber,
       blockedBy: unit.blockedBy ?? NONE,
       needs: unit.needs ?? NONE,
       after: unit.after ?? NONE,
+      ...(days === undefined ? {} : { dates: days }),
     });
   });
 }
@@ -374,9 +420,99 @@ const readSystem = made(
 );
 
 /** @type {Reader<NonNullable<Model.PlanBoard["links"]>>} */
-const readLinks = made(objectOf({ boards: namedOf(readText), pages: namedOf(readText) }), (links) =>
-  Object.freeze({ boards: links.boards ?? NONE, pages: links.pages ?? NONE }),
+const readLinks = made(
+  objectOf({
+    boards: namedOf(readText),
+    pages: namedOf(readText),
+    repoBoard: readText,
+    repoPage: readText,
+    workBoard: readText,
+  }),
+  (links) => Object.freeze({ ...links, boards: links.boards ?? NONE, pages: links.pages ?? NONE }),
 );
+
+/**
+ * The reader of the roadmap a board's issue is part of. One with no issue of its own reads as none, and an item with
+ * no issue is left out.
+ * @param {string} own  the board's own repository
+ * @returns {Reader<Model.Roadmap>}
+ */
+function readRoadmap(own) {
+  const readItem = made(
+    objectOf({
+      issue: readNumber,
+      repo: otherThan(own),
+      title: readText,
+      state: readText,
+      stateReason: readText,
+      ref: readText,
+      section: readText,
+    }),
+    ({ issue, ...item }) => (issue === undefined ? undefined : Object.freeze({ ...item, issue })),
+  );
+  return made(
+    objectOf({ issue: readNumber, title: readText, asOf: readMoment, items: listOf(readItem) }),
+    ({ issue, ...roadmap }) =>
+      issue === undefined ? undefined : Object.freeze({ ...roadmap, issue, items: roadmap.items ?? NONE }),
+  );
+}
+
+/**
+ * The reader of the follow-ups and related issues. One with neither an issue, a name nor a note is left out.
+ * @param {string} own  the board's own repository
+ * @returns {Reader<readonly Model.FollowUp[]>}
+ */
+function readFollowUps(own) {
+  const fields = { issue: readNumber, repo: otherThan(own), title: readText, note: readText, name: readText };
+  return listOf(
+    made(objectOf(fields), (followUp) =>
+      followUp.issue === undefined && followUp.name === undefined && followUp.note === undefined ? undefined : followUp,
+    ),
+  );
+}
+
+const readDatedNote = made(objectOf({ what: readText, when: readMoment }), ({ what, when }) =>
+  what === undefined ? undefined : Object.freeze({ what, ...(when === undefined ? {} : { when }) }),
+);
+const readPlainNote = made(readText, (what) => Object.freeze({ what }));
+
+/**
+ * Reads an entry of a note: a text, or what it says with when it was written. One that says nothing is left out; a
+ * value that is neither a string nor an object is a field-type.
+ * @type {Reader<Model.NoteEntry>}
+ */
+function readNoteEntry(value, path, found) {
+  if (!present(value)) {
+    return undefined;
+  }
+  if (typeof value === "string") {
+    return readPlainNote(value, path, found);
+  }
+  return isObject(value) ? readDatedNote(value, path, found) : wrongType("a string or an object", value, path, found);
+}
+
+const readNoteEntries = made(listOf(readNoteEntry), (entries) => (entries.length === 0 ? undefined : entries));
+const readOneNote = made(readPlainNote, (entry) => Object.freeze([entry]));
+
+/**
+ * Reads the entries of one note: a text, which is one entry, or a list of entries. A note with no entry is left out;
+ * a value that is neither a string nor a list is a field-type.
+ * @type {Reader<readonly Model.NoteEntry[]>}
+ */
+function readNote(value, path, found) {
+  if (!present(value)) {
+    return undefined;
+  }
+  if (typeof value === "string") {
+    return readOneNote(value, path, found);
+  }
+  return Array.isArray(value)
+    ? readNoteEntries(value, path, found)
+    : wrongType("a string or a list", value, path, found);
+}
+
+/** Reads the notes, each under its name, which is free text. */
+const readNotes = pairsOf(readNote);
 
 /**
  * The reader of the issue that a board's issue is part of, or is a fix to.
@@ -404,6 +540,7 @@ const readLanded = made(
     approx: listOf(
       objectOf({ step: readText, visit: readNumber, since: readMoment, ended: readMoment, source: readText }),
     ),
+    footprint: readFootprint,
   }),
   (landed) =>
     Object.freeze({
@@ -464,8 +601,13 @@ function boardReader(own) {
     links: readLinks,
     issueBoards: numberedOf(readText),
     milestones: readMilestones,
-    trail: readTrail,
-    documents: listOf(objectOf({ label: readText, path: readText })),
+    trail: readPhasedTrail,
+    documents: listOf(objectOf({ label: readText, path: readText, note: readText })),
+    impact: readImpact,
+    tests: readTests,
+    roadmap: readRoadmap(own),
+    followUps: readFollowUps(own),
+    notes: readNotes,
     foundation: made(objectOf({ considered: readFlag }), ({ considered = false }) => Object.freeze({ considered })),
     rows: readRows(own),
     wip: readRun,
@@ -486,6 +628,8 @@ function boardReader(own) {
       trail: board.trail ?? NONE,
       documents: board.documents ?? NONE,
       rows: board.rows ?? NONE,
+      followUps: board.followUps ?? NONE,
+      notes: board.notes ?? NONE,
       run,
     });
   });

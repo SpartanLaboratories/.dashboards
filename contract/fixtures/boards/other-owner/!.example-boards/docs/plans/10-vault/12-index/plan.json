@@ -337,5 +337,119 @@
         }
       ]
     }
+  },
+  "impact": {
+    "basis": "plan",
+    "summary": "A record is found by its key without reading the file.",
+    "none": null,
+    "release": {
+      "bump": "feat",
+      "version": "vault-index 0.1.0",
+      "first": "vault-index 0.1.0",
+      "note": "The index has no release yet."
+    },
+    "downstream": [
+      {
+        "who": "Programs that look a record up",
+        "kind": "consumer",
+        "system": "vault-index",
+        "effect": "additive",
+        "summary": "`index.find()` answers at once.",
+        "link": "plan.md#4-consequences"
+      }
+    ],
+    "adaptation": [
+      {
+        "who": "Programs that look a record up",
+        "need": "optional",
+        "system": "vault-index",
+        "summary": "Ask the index in place of the reader."
+      }
+    ],
+    "api": [
+      {
+        "surface": "`Index.find`",
+        "change": "added",
+        "tier": "experimental",
+        "extendTier": "experimental",
+        "system": "vault-index",
+        "summary": "One record by its key."
+      },
+      {
+        "surface": "`Index.lines`",
+        "change": "removed",
+        "tier": "experimental",
+        "system": "vault-index",
+        "summary": "It stood on the branch alone."
+      }
+    ],
+    "conversion": [],
+    "changes": [
+      {
+        "what": "`Index.lines` is gone",
+        "why": "The first review found that nothing calls it",
+        "when": "Quality Review 1",
+        "entry": "api.1"
+      }
+    ],
+    "source": "plan.md",
+    "link": "plan.md#4-consequences"
+  },
+  "tests": {
+    "base": "feat/issue-10-vault",
+    "updated": "2027-03-12T07:40:00Z",
+    "added": [
+      {
+        "class": "vault.index.KeyFormTest",
+        "module": "vault",
+        "testSet": "gating",
+        "path": "vault/src/test/index/KeyFormTest.txt",
+        "tests": 6,
+        "rows": [
+          "key-form"
+        ],
+        "stage": "S1",
+        "result": {
+          "state": "failed",
+          "passed": 4,
+          "failed": 2,
+          "pass": 1,
+          "at": "2027-03-12T07:30:00Z",
+          "note": "`a-b` with `c` reads as `a` with `b-c`."
+        }
+      },
+      {
+        "class": "vault.index.RebuildTest",
+        "module": "vault",
+        "testSet": "component",
+        "path": "vault/src/test/index/RebuildTest.txt",
+        "tests": 3,
+        "rows": [
+          "rebuild",
+          "index-tests"
+        ],
+        "stage": "S2"
+      }
+    ],
+    "amended": [
+      {
+        "class": "vault.record.FormTest",
+        "module": "vault",
+        "testSet": "gating",
+        "path": "vault/src/test/record/FormTest.txt",
+        "tests": 10,
+        "rows": [
+          "key-form"
+        ],
+        "stage": "S1",
+        "result": {
+          "state": "passed",
+          "passed": 10,
+          "pass": 1,
+          "at": "2027-03-12T07:30:00Z"
+        }
+      }
+    ],
+    "relevant": []
   }
 }

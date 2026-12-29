@@ -1,6 +1,6 @@
 {
   "repo": "SpartanLaboratories/.dashboards",
-  "updated": "2026-12-27",
+  "updated": "2026-12-29",
   "systems": [
     {
       "slug": "dashboards",
@@ -8,13 +8,13 @@
       "kind": "repo",
       "parent": null,
       "status": "built",
-      "function": "One repository for dashboards, apart from any one way of drawing them: the contract as data and, of dashboards-js, Elements, Board kinds, the Preview, the Tooling with its first command and the Board definitions of a repository's work board, an organization's and an issue's, are built; the issue board's remaining Tabs and the other modules' code are planned.",
+      "function": "One repository for dashboards, apart from any one way of drawing them: the contract as data and, of dashboards-js, Elements, Board kinds, the Preview, the Tooling with its first command and the Board definitions of a repository's work board, an organization's and an issue's, are built; the other modules' code is planned.",
       "paths": [
         "."
       ],
       "version": null,
-      "asIs": {"ref": "feat/issue-10-js-plan-board-core", "sha": "8dff0e3", "date": "2026-12-27T14:46:26Z"},
-      "lastAmended": {"issue": 10, "sha": "8dff0e3"},
+      "asIs": {"ref": "feat/issue-11-js-plan-board-tabs", "sha": "b2b1fc4", "date": "2026-12-29T00:41:36Z"},
+      "lastAmended": {"issue": 11, "sha": "b2b1fc4"},
       "board": "index.html",
       "dsl": "workspace.dsl",
       "partPaths": {
@@ -76,7 +76,7 @@
       "kind": "system",
       "parent": null,
       "status": "built",
-      "function": "The form of the documents the modules exchange or are held to, as data: the JSON Schemas board-elements/1, board-index/1 and board-tokens/1, the token document, the documents to test against with their records, twenty-one fixture boards with the tree expected of each, and a pinned copy of SpartanUI's vocabulary.",
+      "function": "The form of the documents the modules exchange or are held to, as data: the JSON Schemas board-elements/1, board-index/1 and board-tokens/1, the token document, the documents to test against with their records, twenty-three fixture boards with the tree expected of each, and a pinned copy of SpartanUI's vocabulary.",
       "paths": [
         "contract/schema/",
         "contract/tokens/",
@@ -90,7 +90,7 @@
       },
       "c4": {
         "workspace.dsl": "repo.contract"
-      }, "asIs": {"ref": "feat/issue-10-js-plan-board-core", "sha": "8dff0e3", "date": "2026-12-27T14:46:26Z"}, "lastAmended": {"issue": 10, "sha": "8dff0e3"}
+      }, "asIs": {"ref": "feat/issue-11-js-plan-board-tabs", "sha": "b2b1fc4", "date": "2026-12-29T00:41:36Z"}, "lastAmended": {"issue": 11, "sha": "b2b1fc4"}
     },
     {
       "slug": "dashboards-js-elements",
@@ -195,7 +195,7 @@
       "kind": "system",
       "parent": "dashboards-js",
       "status": "built",
-      "function": "Turns one kind of board's data into the tree of elements a renderer draws, one definition for each kind; the repository work board's, the org work board's and the issue board's are built, the last with its remaining Tabs planned.",
+      "function": "Turns one kind of board's data into the tree of elements a renderer draws, one definition for each kind; the repository work board's, the org work board's and the issue board's are built.",
       "paths": [
         "dashboards-js/src/boards/"
       ],
@@ -210,8 +210,8 @@
         "dashboards-js-board-definitions/workspace.dsl": "repo.boards",
         "workspace.dsl": "repo.js.boards"
       },
-      "asIs": {"ref": "feat/issue-10-js-plan-board-core", "sha": "8dff0e3", "date": "2026-12-27T14:46:26Z"},
-      "lastAmended": {"issue": 10, "sha": "8dff0e3"}
+      "asIs": {"ref": "feat/issue-11-js-plan-board-tabs", "sha": "b2b1fc4", "date": "2026-12-29T00:41:36Z"},
+      "lastAmended": {"issue": 11, "sha": "b2b1fc4"}
     }
   ]
 }

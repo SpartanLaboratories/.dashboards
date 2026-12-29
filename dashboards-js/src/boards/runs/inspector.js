@@ -1,42 +1,29 @@
 // The inspector of a board of runs, of one repository or of several: one entry for each issue and each day the board
-// lets a reader select, with everything the board says of it, whichever display it was chosen in. Every function here
-// is pure.
-import { Cell, Group, Label, Row, ShareBar, SlotBar, Text, Timeline } from "../../elements/elements.js";
-import { dayOfSecond, dayWords, formatDay, formatStamp, shortDayWords } from "../calendar.js";
+// lets a reader select, with everything the board says of it, whichever display it was chosen in. What it says of a run
+// with a record and of a day is drawn by ../run-entries.js, which every board uses; what it says of an issue stands
+// here. Every function here is pure.
+import { Group, Label, Text } from "../../elements/elements.js";
+import { dayOfSecond, shortDayWords } from "../calendar.js";
+import { landedAt } from "../clock.js";
 import { issueIdentity, issueLabel, selectionKey } from "../links.js";
-import { asBuiltParts, pillOf } from "../looks.js";
-import { passName, workLabel, workTone } from "../names.js";
-import { captionOf, issueChip, kept, lineOf, momentText, titleLine, titleWords } from "../parts.js";
-import { VERDICTS, reviewWords } from "../reviews.js";
+import { pillOf } from "../looks.js";
+import { captionOf, issueChip, kept, lineOf, titleLine, titleWords } from "../parts.js";
+import { dayEntry, landedLine, runParts } from "../run-entries.js";
 import { systemOf, systemTone } from "../systems.js";
-import { visitIdentity, visitParts, visitWords } from "../visits.js";
-import { counted, joined, percentOf, spanWords } from "../words.js";
-import { landedAt } from "./clock.js";
+import { reach } from "../waits.js";
 import { depthFirst, parentsOf, roadmapParents } from "./forest.js";
-import { asIssue, bareStateElement, systemLabel } from "./row.js";
-import {
-  activeSeconds,
-  activeWords,
-  asBuiltShares,
-  slotsOf,
-  timeByKind,
-  visitsOf,
-} from "./run.js";
-import {
-  ROW_STATES,
-  landedInto,
-  rowStatus,
-  shownState,
-  verdictOf,
-} from "./states.js";
-import { rankedWaits, reach, stateWord, waitingWords } from "./waits.js";
+import { overAt, runItem } from "./items.js";
+import { bareStateElement, systemLabel } from "./row.js";
+import { ROW_STATES, landedInto, shownState } from "./states.js";
+import { rankedWaits, stateWord, waitingWords } from "./waits.js";
 
 /** @import { BoardElement, InspectorEntry } from "../../elements/types.js" */
+/** @import { Flow, FlowSetting } from "../flow.js" */
 /** @import { Issue, Place } from "../parts.js" */
-/** @import { Flow, FlowDay, FlowSetting } from "./flow.js" */
+/** @import { WaitsGraph } from "../waits.js" */
 /** @import { Forest, Node } from "./forest.js" */
 /** @import * as Model from "./types.js" */
-/** @import { WaitsGraph } from "./waits.js" */
+/** @import { Waiter } from "./waits.js" */
 
 /**
  * What the inspector is given of one repository's board: its model, its issue tree, the repository's own place, its
@@ -66,130 +53,20 @@ import { rankedWaits, reach, stateWord, waitingWords } from "./waits.js";
 
 //region A run
 /**
- * The line of a run's landing.
- * @param {string} key
- * @param {Model.Row} row
- * @returns {BoardElement | undefined}  undefined for an issue that has not landed and records no day or merge of it
- */
-function landedLine(key, row) {
-  const at = row.landed?.date ?? row.run?.merged;
-  if (at === undefined && rowStatus(row) !== "landed") {
-    return undefined;
-  }
-  const rows = row.run?.rows;
-  return lineOf(key, [
-    Text({ key: `${key}/words`, text: at === undefined ? "its landing day not recorded" : "landed" }),
-    at && momentText(`${key}/at`, at),
-    rows === undefined ? undefined : Text({ key: `${key}/rows`, text: counted(rows, "Row") }),
-  ]);
-}
-
-/**
- * The times of a run: its active time, its Timeline, the time of each kind of work, and each visit.
- * @param {string} key  the entry's
- * @param {Model.Row} row
- * @param {Model.Run} run
- * @returns {readonly (BoardElement | undefined)[]}
- */
-function timesOf(key, row, run) {
-  const visits = visitsOf(run);
-  if (visits.length === 0) {
-    return [Text({ key: `${key}/no-times`, text: "no step times recorded" })];
-  }
-  const { untimed } = run;
-  const without = untimed > 0 ? ` (${counted(untimed, "visit")} without times, not counted)` : "";
-  const total = activeSeconds(run);
-  const kinds = timeByKind(run).map(([kind, seconds]) => {
-    const share = total === 0 ? "" : ` (${percentOf(seconds, total)} %)`;
-    return `${workLabel(kind)} ${spanWords(seconds)}${share}`;
-  });
-  return [
-    Text({
-      key: `${key}/active`,
-      text: `${activeWords(run, rowStatus(row))} over ${counted(visits.length, "timed visit")}${without}.`,
-    }),
-    Timeline({ key: `${key}/timeline`, parts: visitParts(visits, `${key}/timeline`) }),
-    Text({ key: `${key}/kinds`, text: kinds.join(", ") }),
-    ...visits.map((visit) => {
-      const line = `${key}/visits/${visitIdentity(visit)}`;
-      const { from, to, family, shade } = visit;
-      /**
-       * @param {string} name
-       * @param {string} column
-       * @param {{ readonly time: string } | { readonly text: string }} said
-       */
-      const cell = (name, column, said) =>
-        Cell({ key: `${line}/${name}`, text: column, children: [Text({ key: `${line}/${name}/at`, ...said })] });
-      return Row({
-        key: line,
-        tone: workTone(family, shade),
-        text: visitWords(visit),
-        children: [
-          cell("from", "From", { time: formatStamp(from) }),
-          cell("to", "To", { time: formatStamp(to) }),
-          cell("time", "Time", { text: spanWords(to - from) }),
-        ],
-      });
-    }),
-  ];
-}
-
-/**
- * A run's Rows as built.
- * @param {string} key  the entry's
- * @param {Model.Run} run
- * @returns {readonly BoardElement[]}  empty for a run with none recorded
- */
-function asBuiltOf(key, run) {
-  const bar = `${key}/as-built`;
-  const parts = asBuiltShares(run, `${bar}/bar`);
-  const words = asBuiltParts(run.asBuilt).map(({ count, word }) => `${count} ${word}`);
-  return parts.length === 0
-    ? []
-    : [ShareBar({ key: bar, parts }), Text({ key: `${bar}/counts`, text: joined(words) })];
-}
-
-/**
- * A run's Quality Reviews, with their verdicts and their findings.
- * @param {string} key  the entry's
- * @param {Model.Row} row
- * @param {Model.Run} args  the run, which gives qa
- * @returns {readonly BoardElement[]}  empty for a run with none
- */
-function reviewsOf(key, row, { qa }) {
-  const bar = `${key}/reviews`;
-  return qa.length === 0
-    ? []
-    : [
-        SlotBar({ key: bar, max: qa.length, slots: slotsOf(qa, row, `${bar}/bar`) }),
-        ...qa.map((review) => {
-          const { word } = VERDICTS[verdictOf(row, review)];
-          const words = joined([`${passName(review.pass)}: ${word}`, reviewWords(review)]);
-          return Text({ key: `${bar}/${review.pass}`, text: words });
-        }),
-      ];
-}
-
-/**
  * What the board records of an issue's run.
  * @param {string} key  the entry's
  * @param {Model.Row} row
  * @returns {readonly (BoardElement | undefined)[]}
  */
 function runOf(key, row) {
-  const { run, chain } = row;
-  if (run !== undefined) {
-    return [
-      landedLine(`${key}/landed`, row),
-      ...timesOf(key, row, run),
-      ...asBuiltOf(key, run),
-      ...reviewsOf(key, row, run),
-    ];
+  const item = runItem(row);
+  if (item.run !== undefined) {
+    return runParts(key, item);
   }
-  const at = chain === undefined ? landedAt(row) : undefined;
+  const at = row.chain === undefined ? landedAt({ landed: overAt(row) }) : undefined;
   const words = "No step times recorded on its board; it landed";
   return [
-    landedLine(`${key}/landed`, row),
+    landedLine(`${key}/landed`, item),
     at === undefined
       ? undefined
       : Text({ key: `${key}/no-times`, text: `${words} ${shortDayWords(dayOfSecond(at))}.` }),
@@ -239,7 +116,7 @@ function stateLine(key, { board, row, node, said, system: slug }, parent, place)
  * What waits on an issue, and what it waits on.
  * @param {string} key  the entry's
  * @param {Subject} args  the issue, which gives subject, repo and row
- * @param {WaitsGraph} graph
+ * @param {WaitsGraph<Waiter>} graph
  * @param {(subject: string) => string | undefined} titleOf  an issue's title by its selection key
  * @param {ReadonlyMap<string, Model.Row>} rows  every board's Rows by their selection keys
  * @param {Place} place
@@ -278,7 +155,7 @@ function waitsOf(key, { subject, repo: own, row }, graph, titleOf, rows, place) 
  * The issues the board lets a reader select, each once: every repository's Rows, the trees' issues with none, those
  * only a wait names, and those only the Context lists.
  * @param {readonly Inspected[]} boards
- * @param {WaitsGraph} graph
+ * @param {WaitsGraph<Waiter>} graph
  * @param {Place} place
  * @returns {readonly Subject[]}
  */
@@ -363,41 +240,6 @@ function subjectsOf(boards, graph, place) {
 }
 //endregion
 
-//region A day
-/**
- * The entry of a day of the flow: what was filed and landed on it.
- * @param {FlowDay} args  the day, which gives day, filed, landed, filedTotal and landedTotal
- * @param {Inspected} board  its board, which gives setting and place
- * @returns {InspectorEntry}
- */
-function dayEntry({ day, filed, landed, filedTotal, landedTotal }, { setting, place }) {
-  const key = `${setting.about}/${formatDay(day)}`;
-  const counts = joined([
-    filed.length === 0 ? undefined : `${filed.length} filed`,
-    landed.length === 0 ? undefined : `${landed.length} landed`,
-  ]);
-  const open = `open on this board at the day's end: ${filedTotal - landedTotal} of ${filedTotal} filed by then.`;
-  /** @param {string} name @param {string} words @param {readonly Model.Row[]} rows */
-  const list = (name, words, rows) =>
-    rows.length === 0
-      ? []
-      : [
-          Text({ key: `${key}/${name}`, text: words }),
-          ...rows.map((row) => titleLine(`${key}/${name}/#${row.issue}`, asIssue(row), place)),
-        ];
-  return {
-    subject: setting.dayKey(day),
-    text: dayWords(day),
-    children: kept([
-      captionOf(`${key}/kicker`, setting.kicker),
-      Text({ key: `${key}/counts`, text: `${counts}; ${open}` }),
-      ...list("filed", "Filed that day", filed),
-      ...list("landed", "Landed that day", landed),
-    ]),
-  };
-}
-//endregion
-
 /**
  * What gives an issue the issue it is part of: what its own board says, else the first board whose roadmap lists it.
  * @param {readonly Inspected[]} boards
@@ -428,7 +270,7 @@ function parentIn(boards) {
  * The entries of the inspector: one for each issue and each day that stands on the board as a subject, the issues first
  * and then each repository's days.
  * @param {readonly Inspected[]} boards  each repository's, in the board's order
- * @param {WaitsGraph} graph  their waits
+ * @param {WaitsGraph<Waiter>} graph  their waits
  * @param {Place} place  the place the board writes issues in outside a repository's own
  * @returns {readonly InspectorEntry[]}
  */
@@ -458,5 +300,8 @@ export function inspectorOf(boards, graph, place) {
       ]),
     };
   });
-  return [...issues, ...boards.flatMap((board) => board.flow.days.map((day) => dayEntry(day, board)))];
+  return [
+    ...issues,
+    ...boards.flatMap(({ flow, setting, place: own }) => flow.days.map((day) => dayEntry(day, setting, own))),
+  ];
 }

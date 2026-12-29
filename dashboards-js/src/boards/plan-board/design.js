@@ -241,6 +241,17 @@ function cellMarks(key, column, row, board) {
   ];
   return marks.length === 0 && column === "built" && standing.next === row ? marksOf("next") : marks;
 }
+
+/**
+ * The marks a Row's As built Cell carries on this Tab: that it is at work, by its own run where it has one, or that it
+ * is up next.
+ * @param {Model.Row} row
+ * @param {Model.Board} board
+ * @returns {readonly Types.Mark[]}
+ */
+export function builtMarks(row, board) {
+  return cellMarks(`design/row/${row.id}`, "built", row, board);
+}
 //endregion
 
 //region Rows
@@ -343,7 +354,7 @@ function headRow(board) {
  * @param {Model.Board} board
  * @returns {string}
  */
-function noneWords({ model, standing }) {
+export function noneWords({ model, standing }) {
   const { parent, repo, tracking } = model;
   if (standing.landed || standing.stopped) {
     return tracking ? "No units recorded." : "No Rows recorded.";

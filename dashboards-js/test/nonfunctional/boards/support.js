@@ -18,7 +18,8 @@ export const ODD = [
   null,
   true,
   -1.5,
-  "a",
+  // A name that every object has: a table read by it without asking whether it holds it gives a function.
+  "constructor",
   [],
   {},
   "",
