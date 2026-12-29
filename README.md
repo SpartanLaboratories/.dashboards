@@ -108,8 +108,8 @@ node bin/dashboards.js elements ../contract/fixtures/boards/example-owner/exampl
 ```
 
 The schema the data names says which kind of board reads it. Data with problems writes nothing, and the command prints
-every problem at once, each by its rule and its place. The document is one line of JSON, which
-[`preview`](#looking-at-a-document) draws.
+all the problems the kind finds, each by its rule and its place; another may show once those are mended. The document is
+one line of JSON, which [`preview`](#looking-at-a-document) draws.
 
 `--out` names a new file, or one that begins as this command's own documents do, `{"schema":"board-elements/1",`, which
 it replaces; any other file is left as it is. The command exits with 0 when the document is written, 1 for a file (data
@@ -180,8 +180,8 @@ if (outcome?.success) {
 The same tree stands as a file, at the same path under `contract/fixtures/expected/`, and
 [the preview](#looking-at-a-document) draws it.
 
-A kind's code is pure and reads no file: what it is given is the parsed document, and what it gives is the tree, or
-every problem of the data, each by its rule and its place.
+A kind's code is pure and reads no file: what it is given is the parsed document, and what it gives is the tree, or the
+problems it finds in the data, each by its rule and its place.
 
 ## The org work board
 

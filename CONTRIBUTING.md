@@ -30,13 +30,15 @@ their first unit on. Neither starts the other.
   file made from it, `dist/dashboards-js.cjs`, holds each module's text as it stands, its imports and exports aside.
 - In `src/` and `bin/` an import or an export takes one of three forms, each beginning its line:
   `import { … } from "…";`, on one line or several; `export const <name>` or `export function <name>`, one name to a
-  declaration; and `export { … } from "…";`. A specifier stands in double quotes. A module of types alone, a
-  `types.js`, ends in `export {};`, and only JSDoc names it. Nothing is imported dynamically, no modules import one
-  another in a circle, no `import.meta` and no top-level `await` stands there, and no line of a comment or a template
-  begins with `import` or `export`. The one built file is made from these forms: `scripts/built-file.js` refuses
-  another form and a circle, and `test/gating/scripts/built-file.test.js` runs it on the source; an `import.meta` or a
-  top-level `await` fails where the file is compiled as a script, before it is written, or where the end-to-end tests
-  run it; and `test/gating/src.test.js` refuses a dynamic import.
+  declaration; and `export { … } from "…";`. In braces stand names alone, with an `as` where one is renamed: no comment
+  and no `default`. A specifier stands in double quotes. A module of types alone, a `types.js`, ends in `export {};`,
+  and only JSDoc names it. Nothing is imported dynamically, no modules import one another in a circle, no `import.meta`
+  and no top-level `await` stands there, and no line of a comment or a template begins with `import` or `export`. The
+  one built file is made from these forms: `scripts/built-file.js` refuses another form and a circle, and
+  `test/gating/scripts/built-file.test.js` runs it on the source; an `import.meta` or a top-level `await` fails where
+  the file is compiled as a script, before it is written, or where the end-to-end tests run it; and
+  `test/gating/src.test.js` refuses a dynamic import. No check refuses a line of a comment or a template that is itself
+  one of the three forms: the built file holds it changed, as it does a statement.
 - The package has no dependency at run time. Its only dependencies are for development, each pinned to an exact
   version: the checker, the Node type definitions and the JSON Schema validator the tests use. The manifest's gating
   test fails a manifest that adds a dependency at run time, or a development dependency with a range.
@@ -97,10 +99,10 @@ their first unit on. Neither starts the other.
   no `extends`. It checks every `.js` file of `src/`, `bin/`, `scripts/` and `test/`, strictly, with none of its checks
   turned off, and emits nothing. Its gating test holds these settings by name, and no other: no `extends` and no
   `exclude` field; the key `compilerOptions` named once in the file, since the compiler merges two such objects; the
-  four globs of `include`; `allowJs`, `checkJs`, `noEmit`, `strict` and the seven checks set beside `strict`, each
-  `true`; none of the checks that `strict` or the compiler turns on by default set to `false`, save `alwaysStrict`,
-  which the compiler itself refuses set to `false`; `noCheck` not `true`; and `types` `["node"]`. A change to any other
-  setting is checked against this rule by hand.
+  four globs of `include`, and no other; `allowJs`, `checkJs`, `noEmit`, `strict` and the seven checks set beside
+  `strict`, each `true`; none of the checks that `strict` or the compiler turns on by default set to `false`, save
+  `alwaysStrict`, which the compiler itself refuses set to `false`; `noCheck` not `true`; and `types` `["node"]`. A
+  change to any other setting is checked against this rule by hand.
 - The `typecheck` script is `tsc -p .`, with no option of its own: an option on its command line would override
   `tsconfig.json`. The manifest's gating test fails any other script.
 
