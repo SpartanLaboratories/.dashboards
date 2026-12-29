@@ -1,8 +1,8 @@
 {
   "slug": "dashboards",
   "version": null,
-  "asIs": {"ref": "feat/issue-10-js-plan-board-core", "sha": "8dff0e3", "date": "2026-12-27T14:46:26Z"},
-  "lastAmended": {"issue": 10, "title": "The issue and tracking boards in JavaScript: the board itself", "sha": "8dff0e3"},
-  "written": {"sha": "8dff0e363b53bbb1232a082759abbe541e0d4804"},
-  "consumers": {"computed": {"sha": "8dff0e3", "from": "git and the sibling checkouts"}, "checkedAt": "2026-12-27T17:32:29Z", "scanned": {"read": 12, "noCheckout": 1, "noCheckoutPublic": [".scripts"]}, "systems": []}
+  "asIs": {"ref": "feat/issue-11-js-plan-board-tabs", "sha": "b2b1fc4", "date": "2026-12-29T00:41:36Z"},
+  "lastAmended": {"issue": 11, "title": "The issue and tracking boards in JavaScript: the remaining Tabs", "sha": "b2b1fc4"},
+  "written": {"sha": "b2b1fc45ad8954d144e89b64bb81d55fa436774b"},
+  "consumers": {"computed": {"sha": "b2b1fc4", "from": "git and the sibling checkouts"}, "checkedAt": "2026-12-29T02:28:15Z", "scanned": {"read": 5, "noCheckout": 8, "noCheckoutPublic": ["KotlinBottools", "GeneralTools", "MagicBot", ".scripts", "MyGameTools", "MyGameServer", "MyGameClient", "RivenFell"]}, "systems": []}
 }
