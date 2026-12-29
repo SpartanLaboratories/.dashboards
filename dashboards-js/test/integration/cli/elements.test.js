@@ -1,6 +1,6 @@
 // Holds src/cli/elements.js on the contract's fixture boards and on files of a new temporary folder: the document
-// written on one line, every fault of a board's data printed and nothing written, and no file but a document of its own
-// replaced.
+// written on one line, the faults its kind finds in a board's data printed together and nothing written, and no file
+// replaced but one that begins as its own documents do.
 import assert from "node:assert/strict";
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -82,7 +82,12 @@ describe("src/cli/elements.js", () => {
     const page = join(folder, "page.html");
     assert.deepEqual(previewCommand.run([expected, "--out", page]), wrote(page));
     const empty = fileOf("empty.json", "");
-    for (const out of [data, expected, page, empty]) {
+    // On one line, as the command's own are: the data, a document of another major, and one that ends with its schema.
+    const { schema, ...rest } = /** @type {{ readonly [name: string]: unknown }} */ (board.documents()[0]);
+    const dataLine = fileOf("data-line.json", JSON.stringify({ schema, ...rest }));
+    const later = fileOf("later.json", oneLineOf(board).replace("board-elements/1", "board-elements/2"));
+    const bare = fileOf("bare.json", '{"schema":"board-elements/1"}\n');
+    for (const out of [data, expected, page, empty, dataLine, later, bare]) {
       const before = readFileSync(out);
       assert.deepEqual(elementsCommand.run([data, "--out", out]), {
         code: 1,
@@ -103,7 +108,7 @@ describe("src/cli/elements.js", () => {
     assert.deepEqual(readdirSync(path), []);
   });
 
-  it("prints every fault of the data at once, and writes nothing", () => {
+  it("prints together the faults the kind finds in the data, and writes nothing", () => {
     const board = firstWorkBoard();
     const { repo, ...rest } = /** @type {{ readonly [name: string]: unknown }} */ (board.documents()[0]);
     assert.ok(repo !== undefined);
@@ -168,7 +173,7 @@ describe("src/cli/elements.js", () => {
         code: 0,
         out:
           `${USAGE_LINE}makes a board's data into its board-elements/1 document\n` +
-          "--out <document>  the file to write: a new one, or a document this command wrote before, " +
+          "--out <document>  the file to write: a new one, or one that begins as the command's documents do, " +
           "which it replaces\n",
         err: "",
       });

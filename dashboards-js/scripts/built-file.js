@@ -1,7 +1,9 @@
 // The text of the package's one built file: all of module 1 as one CommonJS file for Node, which a program requires, or
 // which runs as the package's own program does. It is made from the source alone. Each module's text goes in as it
 // stands, in a function of its own, with nothing changed but its imports and its exports: no name of one module meets
-// another's, and the source text of a function, which the preview puts in its page, stays what it is.
+// another's, and the source text of a function, which the preview puts in its page, stays what it is. A name means what
+// it means in the source: a module's function declares nothing that the module does not, and at its top level the file
+// declares only $modules and $require.
 import { posix } from "node:path";
 
 /**
@@ -10,8 +12,9 @@ import { posix } from "node:path";
  */
 
 /**
- * A module in the built file's form: its code, and the names it exports, in the order it does.
- * @typedef {{ readonly code: string; readonly names: readonly string[] }} BuiltModule
+ * A module in the built file's form: its code, and the names it exports, in the order it does, each with the code that
+ * gives its value.
+ * @typedef {{ readonly code: string; readonly names: ReadonlyMap<string, string> }} BuiltModule
  */
 
 // The package's entry point, whose exports the file gives, and its program, which runs where the file is run.
@@ -22,13 +25,20 @@ const PROGRAM = "bin/dashboards.js";
 // that begins so.
 //language=RegExp
 const STATEMENT = /^(?:import|export)\b/gmu;
-// Names in braces, on one line or over several, imported or passed on from the module in double quotes. The first word
-// is the statement's, which STATEMENT has found to be import or export.
+// Names in braces, on one line or over several, imported or passed on from the module in double quotes: names alone,
+// with no comment among them, and none of them default, which require() does not give. The first word is the
+// statement's, which STATEMENT has found to be import or export.
 //language=RegExp
-const FROM = /(\w+) (\{[^{}]*\}) from "([^"\n]+)";/uy;
-// The word export before the declaration of a const or a function, and the name declared.
+const FROM = /(\w+) (\{(?![^}]*\bdefault\b)[\p{ID_Continue}$,\s]*\}) from "([^"\n]+)";/uy;
+// The word export before the declaration of a const or a function, and the whole name declared.
 //language=RegExp
-const DECLARED = /export (?=(?:const|function) ([\w$]+))/uy;
+const DECLARED = /export (?=(?:const|function) ([\p{ID_Continue}$]+)[\s=(])/uy;
+// The word as between a name of a list, which may be as itself, and the name the list gives it.
+//language=RegExp
+const AS = /(?<=[\p{ID_Continue}$])\s+as\s+/gu;
+// The first line of a program that names its interpreter.
+//language=RegExp
+const INTERPRETER = /^#!.*/u;
 
 /**
  * The names of a list in braces, in its order: each as its own module exports it, and as the list has it, which an as
@@ -43,14 +53,15 @@ function namesIn(list) {
     .map((entry) => entry.trim())
     .filter((entry) => entry !== "")
     .map((entry) => {
-      const [exported = "", local = exported] = entry.split(/\s+as\s+/u);
+      const [exported = "", local = exported] = entry.split(AS);
       return { exported, local };
     });
 }
 
 /**
- * A module in the built file's form. What it imports, or passes on, from another is a const of the same names on the
- * same lines, and the word export before a declaration goes; all else stands as it is. Pure but for what valueOf does.
+ * A module in the built file's form. What it imports from another is a const of the same names on the same lines. What
+ * it passes on from another it does not declare, as in the source, and the statement leaves its lines empty. The word
+ * export before a declaration goes. All else stands as it is, on the line it had. Pure but for what valueOf does.
  * @param {string} path  the module's path, for a refusal
  * @param {string} text  its text, its lines ended by line feeds
  * @param {(specifier: string, asked: readonly string[]) => string} valueOf  the code whose value is the module a
@@ -60,8 +71,8 @@ function namesIn(list) {
  *   throws.
  */
 function builtModule(path, text, valueOf) {
-  /** @type {string[]} */
-  const names = [];
+  /** @type {Map<string, string>} */
+  const names = new Map();
   let code = "";
   let end = 0;
   for (const { index } of text.matchAll(STATEMENT)) {
@@ -74,12 +85,18 @@ function builtModule(path, text, valueOf) {
       const [whole, word, list = "", specifier = ""] = from;
       const taken = namesIn(list);
       const value = valueOf(specifier, taken.map(({ exported }) => exported));
-      code += `const ${list.replaceAll(/\s+as\s+/gu, ": ")} = ${value};`;
-      names.push(...(word === "export" ? taken.map(({ local }) => local) : []));
+      if (word === "export") {
+        code += "\n".repeat(whole.split("\n").length - 1);
+        for (const { exported, local } of taken) {
+          names.set(local, `${value}.${exported}`);
+        }
+      } else {
+        code += `const ${list.replaceAll(AS, ": ")} = ${value};`;
+      }
       end = index + whole.length;
     } else if (declared !== null) {
       const [whole, name = ""] = declared;
-      names.push(name);
+      names.set(name, name);
       end = index + whole.length;
     } else {
       const line = text.slice(0, index).split("\n").length;
@@ -113,12 +130,12 @@ function modulesOf(read, paths) {
     if (modules.has(path)) {
       return;
     }
-    // Lines end in a line feed whatever the checkout has, so that the file has the same bytes on every system; and a
-    // first line that names the program's interpreter is for a file of its own alone.
-    const text = read(path).replaceAll("\r\n", "\n").replace(/^#!.*\n/u, "");
+    // Lines end in a line feed whatever the checkout has, so that the file has the same bytes on every system. The
+    // interpreter's line is for a file of its own alone, and is left empty, so that a refusal names the source's line.
+    const text = read(path).replaceAll("\r\n", "\n").replace(INTERPRETER, "");
     const built = builtModule(path, text, (specifier, asked) => {
       if (specifier.startsWith("node:")) {
-        return `require(${JSON.stringify(specifier)})`;
+        return `$require(${JSON.stringify(specifier)})`;
       }
       const target = posix.join(posix.dirname(path), specifier);
       if (!specifier.startsWith(".") || target.startsWith("../")) {
@@ -126,7 +143,7 @@ function modulesOf(read, paths) {
       }
       add(target, [...above, path]);
       // A const would be given undefined for a name its module does not export, where an import ends the program.
-      const missing = asked.find((name) => modules.get(target)?.names.includes(name) !== true);
+      const missing = asked.find((name) => modules.get(target)?.names.has(name) !== true);
       if (missing !== undefined) {
         throw new Error(`${path} imports ${missing} from ${target}, where the built file finds no export of that name`);
       }
@@ -152,16 +169,20 @@ function modulesOf(read, paths) {
 export function builtFile(read) {
   const { name, version, license, engines } = JSON.parse(read("package.json"));
   const modules = modulesOf(read, [ENTRY, PROGRAM]);
-  const names = /** @type {BuiltModule} */ (modules.get(ENTRY)).names.join(", ");
   const parts = [...modules]
     .filter(([path]) => path !== PROGRAM)
     .map(
-      ([path, built]) => `$modules[${JSON.stringify(path)}] = (function () {
-${built.code}
-return { ${built.names.join(", ")} };
+      ([path, { code, names }]) => `$modules[${JSON.stringify(path)}] = (function () {
+${code}
+return { ${[...names].map(([given, value]) => (given === value ? given : `${given}: ${value}`)).join(", ")} };
 })();
 `,
     );
+  // Each name is set on a line of its own, a form in which Node finds the names for an import by name, and none is made
+  // a const, which would stand in every module for a global of the same name.
+  const exported = [.../** @type {BuiltModule} */ (modules.get(ENTRY)).names.keys()].map(
+    (given) => `exports.${given} = $modules[${JSON.stringify(ENTRY)}].${given};\n`,
+  );
   return `// ${name} ${version}: module 1 of the dashboards, whole, in one file.
 // SPDX-License-Identifier: ${license}
 // Node ${engines.node}. require() gives what the package's entry point exports; node dashboards-js.cjs --help prints
@@ -169,10 +190,9 @@ return { ${built.names.join(", ")} };
 "use strict";
 
 const $modules = {};
+const $require = require;
 ${parts.join("")}
-const { ${names} } = $modules[${JSON.stringify(ENTRY)}];
-module.exports = { ${names} };
-Object.freeze(module.exports);
+${exported.join("")}Object.freeze(exports);
 
 if (require.main === module) {
 ${/** @type {BuiltModule} */ (modules.get(PROGRAM)).code}}

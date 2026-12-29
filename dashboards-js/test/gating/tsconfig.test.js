@@ -1,7 +1,7 @@
 // Guards the settings of tsconfig.json that keep the type check whole: every setting in the file itself, in one
-// compilerOptions object, every .js file of src/, bin/, scripts/ and test/ read and checked, strictly, with each of its
-// checks on, nothing emitted and the Node type definitions loaded. It holds those settings by name and no other. It
-// reads the file as it is in the tree, so it runs with nothing installed.
+// compilerOptions object, every .js file of src/, bin/, scripts/ and test/, and none beside them, read and checked,
+// strictly, with each of its checks on, nothing emitted and the Node type definitions loaded. It holds those settings
+// by name and no other. It reads the file as it is in the tree, so it runs with nothing installed.
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { describe, it } from "node:test";
@@ -57,11 +57,9 @@ describe("tsconfig.json", () => {
         faults.push(`${option} is not true`);
       }
     }
-    const include = config.include ?? [];
-    for (const glob of ["src/**/*.js", "bin/**/*.js", "scripts/**/*.js", "test/**/*.js"]) {
-      if (!include.includes(glob)) {
-        faults.push(`include lacks ${glob}`);
-      }
+    const globs = new Set(["src/**/*.js", "bin/**/*.js", "scripts/**/*.js", "test/**/*.js"]);
+    for (const glob of globs.symmetricDifference(new Set(config.include))) {
+      faults.push(`include ${globs.has(glob) ? "lacks" : "also holds"} ${glob}`);
     }
     if (Object.hasOwn(config, "exclude")) {
       faults.push("there is an exclude field");
@@ -69,8 +67,8 @@ describe("tsconfig.json", () => {
     assert.deepEqual(
       faults,
       [],
-      "the type check reads and checks every .js file of src/, bin/, scripts/ and test/, and tsconfig.json has: " +
-        faults.join("; "),
+      "the type check reads and checks every .js file of src/, bin/, scripts/ and test/, by those four globs alone, " +
+        `and tsconfig.json has: ${faults.join("; ")}`,
     );
   });
 

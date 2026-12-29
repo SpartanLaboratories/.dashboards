@@ -1,5 +1,6 @@
 // The elements command: a board's data read from a file, made into its board-elements/1 document by the kind of board
-// that reads it, and written. It writes nothing for data with problems, and only over a document of its own.
+// that reads it, and written. It writes nothing for data with problems, and over a file that is there only where that
+// begins as its own documents do.
 import { validate } from "../elements/validate.js";
 import { boardKindOfDocument } from "../kinds/registry.js";
 import { boardKinds } from "../kinds/shipped.js";
@@ -22,7 +23,7 @@ const USAGE = "elements <data> --out <document>";
 const USAGE_LINE = `usage: dashboards ${USAGE}`;
 const ABOUT = Object.freeze([
   "makes a board's data into its board-elements/1 document",
-  "--out <document>  the file to write: a new one, or a document this command wrote before, which it replaces",
+  "--out <document>  the file to write: a new one, or one that begins as the command's documents do, which it replaces",
 ]);
 
 /**

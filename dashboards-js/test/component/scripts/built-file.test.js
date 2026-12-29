@@ -1,8 +1,9 @@
-// Holds scripts/built-file.js on made-up modules: each form of import and export made into the built file's, the order
-// of the modules, what is left as it stands, the file run and required, and each source it refuses.
+// Holds scripts/built-file.js on made-up modules: one whole text, each form of import and export made into the built
+// file's, the order of the modules, what is left as it stands, the meaning each name keeps, the file run and required,
+// and each source it refuses.
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
-import { join } from "node:path";
+import { join, sep } from "node:path";
 import { describe, it } from "node:test";
 import { Script } from "node:vm";
 import { builtFile } from "../../../scripts/built-file.js";
@@ -25,6 +26,39 @@ const LEAST = Object.freeze({
   "src/a.js": "export const one = 1;\n",
   "bin/dashboards.js": "// p\nconst done = 1;\n",
 });
+
+// The text made of LEAST with an src/a.js that has a comment of each kind and an import.
+const WHOLE = `// @x/y 1.2.3: module 1 of the dashboards, whole, in one file.
+// SPDX-License-Identifier: Apache-2.0
+// Node >=22.12.0. require() gives what the package's entry point exports; node dashboards-js.cjs --help prints
+// the commands. Made from the source by dashboards-js/scripts/build.js: change the source, and make the file again.
+"use strict";
+
+const $modules = {};
+const $require = require;
+$modules["src/a.js"] = (function () {
+// A module.
+const { sep } = $require("node:path");
+
+/** One. */
+const one = sep;
+
+return { one };
+})();
+$modules["src/index.js"] = (function () {
+
+
+return { one: $modules["src/a.js"].one };
+})();
+
+exports.one = $modules["src/index.js"].one;
+Object.freeze(exports);
+
+if (require.main === module) {
+// p
+const done = 1;
+}
+`;
 
 // Every form at once, two modules with a name of their own, hidden, that is the same, and a module that two others
 // import.
@@ -75,6 +109,11 @@ function moduleOf(text, asProgram = false) {
 }
 
 describe("scripts/built-file.js", () => {
+  it("makes the whole text: the head from the manifest, and each module as it stands, its comments with it", () => {
+    const text = '// A module.\nimport { sep } from "node:path";\n\n/** One. */\nexport const one = sep;\n';
+    assert.equal(builtOf({ ...LEAST, "src/a.js": text }), WHOLE);
+  });
+
   it("makes each of the three forms of import and export, and freezes what the file gives", () => {
     const { exports } = moduleOf(builtOf(FORMS));
     assert.deepEqual(Object.keys(exports), ["one", "deux", "sep"]);
@@ -97,16 +136,62 @@ describe("scripts/built-file.js", () => {
     assert.ok(builtOf(FORMS).includes('function two() {\n  return join("a", "b");\n}'));
   });
 
+  it("keeps what a global, or a name Node gives the file, means, whatever the entry point exports", () => {
+    const files = {
+      ...LEAST,
+      "src/index.js": 'export { one } from "./a.js";\nexport { Number, exports, module, require } from "./b.js";\n',
+      "src/a.js": 'export const one = Number("1");\n',
+      "src/b.js":
+        'export const Number = "N";\nexport const exports = "e";\n' +
+        'export const module = "m";\nexport const require = "r";\n',
+    };
+    const given = { one: 1, Number: "N", exports: "e", module: "m", require: "r" };
+    assert.deepEqual({ ...moduleOf(builtOf(files)).exports }, given);
+  });
+
+  it("declares nothing for a name passed on, which may be a global's or be imported beside it", () => {
+    const text = builtOf({
+      ...LEAST,
+      "src/index.js": 'export { Number, base, one, start } from "./a.js";\n',
+      "src/a.js":
+        'import { base } from "./b.js";\nexport {\n  Number,\n  base,\n  base as start,\n} from "./b.js";\n' +
+        'export const one = Number("1") + base;\n',
+      "src/b.js": 'export const Number = "own";\nexport const base = 40;\n',
+    });
+    assert.deepEqual({ ...moduleOf(text).exports }, { Number: "own", base: 40, one: 41, start: 40 });
+    // The five lines of the statement stay, empty.
+    assert.ok(text.includes('const { base } = $modules["src/b.js"];\n\n\n\n\n\nconst one ='), text);
+  });
+
+  it("takes a name of any letters, and one that is the word as itself", () => {
+    const files = {
+      ...LEAST,
+      "src/a.js": 'import { as, as as b, café, café as é } from "./b.js";\nexport const one = [as, b, café, é];\n',
+      "src/b.js": "export const as = 1;\nexport const café = 2;\n",
+    };
+    assert.deepEqual(moduleOf(builtOf(files)).exports["one"], [1, 1, 2, 2]);
+  });
+
+  it("takes a module of Node's own by Node's require, whatever a module calls require", () => {
+    const files = {
+      ...LEAST,
+      "src/index.js": 'export { one, sep } from "./a.js";\n',
+      "src/a.js":
+        'import { join } from "node:path";\nexport { sep } from "node:path";\n' +
+        'function require() {\n  return "own";\n}\nexport const one = join("a", require());\n',
+    };
+    assert.deepEqual({ ...moduleOf(builtOf(files)).exports }, { one: join("a", "own"), sep });
+  });
+
   it("reads a line end of two characters as a line feed", () => {
     const text = builtOf({ ...LEAST, "src/a.js": "export const one = `a\r\nb`;\r\n" });
     assert.equal(moduleOf(text).exports["one"], "a\nb");
     assert.ok(!text.includes("\r"));
   });
 
-  it("leaves out the first line of the program that names its interpreter", () => {
+  it("leaves the first line of the program empty where it names an interpreter", () => {
     const text = builtOf({ ...LEAST, "bin/dashboards.js": "#!/usr/bin/env node\n// p\nconst done = 1;\n" });
-    assert.ok(!text.includes("#!"));
-    assert.equal(text, builtOf(LEAST));
+    assert.equal(text, builtOf({ ...LEAST, "bin/dashboards.js": "\n// p\nconst done = 1;\n" }));
   });
 
   it("runs the program where the file is run, and not where it is required", () => {
@@ -114,17 +199,6 @@ describe("scripts/built-file.js", () => {
     const text = builtOf({ ...LEAST, "bin/dashboards.js": program });
     assert.ok(!Object.hasOwn(moduleOf(text), "ran"));
     assert.equal(moduleOf(text, true).ran, 1);
-  });
-
-  it("writes the head from the manifest", () => {
-    const head =
-      "// @x/y 1.2.3: module 1 of the dashboards, whole, in one file.\n" +
-      "// SPDX-License-Identifier: Apache-2.0\n" +
-      "// Node >=22.12.0. require() gives what the package's entry point exports; node dashboards-js.cjs --help " +
-      "prints\n" +
-      "// the commands. Made from the source by dashboards-js/scripts/build.js: change the source, and make the " +
-      "file again.\n";
-    assert.equal(builtOf(LEAST).slice(0, head.length), head);
   });
 
   it("refuses any other form of import or export, by its file and its line", () => {
@@ -140,7 +214,13 @@ describe("scripts/built-file.js", () => {
       "export const { b } = { b: 1 };",
       "export async function b() {}",
       "export let b = 1;",
+      "export const n\\u0061me = 1;",
       "export {};",
+      'import { default as b } from "./b.js";',
+      'import { default as path } from "node:path";',
+      'export { b as default } from "./b.js";',
+      'import {\n  b, // the b\n} from "./b.js";',
+      'import { "b" as b } from "./b.js";',
       "const b = `\nimport it`;",
     ]) {
       const line = statement.startsWith("const") ? 3 : 2;
@@ -152,7 +232,7 @@ describe("scripts/built-file.js", () => {
       const message = `src/a.js, line ${line}: an import or an export of a form the built file is not made from`;
       assert.throws(() => builtOf(files), { message }, statement);
     }
-    const program = { ...LEAST, "bin/dashboards.js": "// p\n\nexport default 1;\n" };
+    const program = { ...LEAST, "bin/dashboards.js": "#!/usr/bin/env node\n\nexport default 1;\n" };
     assert.throws(() => builtOf(program), {
       message: "bin/dashboards.js, line 3: an import or an export of a form the built file is not made from",
     });
