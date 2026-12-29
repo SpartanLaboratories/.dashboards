@@ -3,11 +3,11 @@ window.dashboardLive&&window.dashboardLive("board",
 {
   "schema": "work-board/1",
   "repo": "SpartanLaboratories/.dashboards",
-  "generated": "2026-12-29T16:24:37Z",
+  "generated": "2026-12-29T17:55:56Z",
   "asOf": "2026-12-29",
   "tree": {
     "ref": "main",
-    "sha": "1d84956"
+    "sha": "a2e0643"
   },
   "links": {
     "repoBoard": "../dashboards/index.html"
@@ -3137,6 +3137,15 @@ window.dashboardLive&&window.dashboardLive("board",
     }
   ],
   "unscheduled": [
+    {
+      "issue": 71,
+      "title": "The org work board links a repository's name to GitHub, not to its work board",
+      "labels": [
+        "bug"
+      ],
+      "created": "2026-12-29",
+      "system": "dashboards-js-board-definitions"
+    },
     {
       "issue": 69,
       "title": "Some words of the issue boards' kind say what the data does not",
