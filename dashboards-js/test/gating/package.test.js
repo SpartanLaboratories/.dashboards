@@ -93,6 +93,7 @@ describe("package.json", () => {
     assert.ok(version !== undefined, "package.json has no version");
     // Accepts three numbers with no leading zero, alone or followed by -SNAPSHOT: 0.1.0-SNAPSHOT, 0.1.0, 1.12.3.
     // Refuses everything else, a trailing letter among it: 0.1.0a, 0.1.0-a, 0.1, 01.0.0, v0.1.0.
+    //language=RegExp
     const lineForm = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(-SNAPSHOT)?$/;
     assert.match(
       version,
@@ -149,6 +150,7 @@ describe("package.json", () => {
   it("pins each development dependency exactly", () => {
     // Accepts one release: three numbers, alone or with a pre-release after a hyphen, such as 7.1.2 or 7.2.0-rc.1.
     // Refuses a range (^7.1.2, ~7.1, >=7, 7.x, *), a tag (latest), a path and an address.
+    //language=RegExp
     const oneRelease = /^\d+\.\d+\.\d+(-[0-9A-Za-z.-]+)?$/;
     const unpinned = Object.entries(manifest.devDependencies ?? {})
       .filter(([, version]) => !oneRelease.test(version))

@@ -29,6 +29,7 @@ const alone = join(folder, "alone");
 const made = join(copy, "dist", "dashboards-js.cjs");
 
 // No variable of Node's own reaches a child, so that a warning shows and no package outside is reachable.
+//language=RegExp
 const env = Object.fromEntries(Object.entries(process.env).filter(([name]) => !/^NODE_/iu.test(name)));
 
 /**
@@ -109,6 +110,7 @@ describe("scripts/build.js", () => {
 
   it("gives every fixture board's document to a program that requires it", () => {
     const boards = boardKinds.kinds.flatMap((kind) => fixtureBoards(kind.id));
+    // As many as the contract's index names, of every kind.
     assert.equal(boards.length, 23);
     const script = `
       const { readFileSync } = require("node:fs");

@@ -52,6 +52,7 @@ function firstWorkBoard() {
 
 describe("src/cli/elements.js", () => {
   it("writes each fixture board's document on one line, with no byte order mark", () => {
+    // As many as the contract's index names, of every kind.
     assert.equal(BOARDS.length, 23);
     for (const [index, board] of BOARDS.entries()) {
       const out = join(folder, `document-${index}.json`);
@@ -82,10 +83,12 @@ describe("src/cli/elements.js", () => {
     const page = join(folder, "page.html");
     assert.deepEqual(previewCommand.run([expected, "--out", page]), wrote(page));
     const empty = fileOf("empty.json", "");
-    // On one line, as the command's own are: the data, a document of another major, and one that ends with its schema.
+    // Each on one line, as the command's own documents are: the data, its schema first; a document of another major
+    // version; and an object that holds its schema, board-elements/1, and nothing more.
     const { schema, ...rest } = /** @type {{ readonly [name: string]: unknown }} */ (board.documents()[0]);
     const dataLine = fileOf("data-line.json", JSON.stringify({ schema, ...rest }));
     const later = fileOf("later.json", oneLineOf(board).replace("board-elements/1", "board-elements/2"));
+    //language=JSON
     const bare = fileOf("bare.json", '{"schema":"board-elements/1"}\n');
     for (const out of [data, expected, page, empty, dataLine, later, bare]) {
       const before = readFileSync(out);
@@ -132,6 +135,7 @@ describe("src/cli/elements.js", () => {
   it("refuses what is no board's data, and says why", () => {
     const out = join(folder, "no-board.json");
     const none = "its schema is none of work-board/1, org-work-board/1, org-work-board/2, plan-board/1";
+    //language=JSON
     const unknown = fileOf("nothing.json", '{"schema":"nothing/1"}');
     const document = fileOf("a-document.json", firstWorkBoard().expectedText());
     const broken = fileOf("broken.json", "{");

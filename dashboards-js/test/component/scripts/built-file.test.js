@@ -233,6 +233,8 @@ describe("scripts/built-file.js", () => {
       'import { "b" as b } from "./b.js";',
       "const b = `\nimport it`;",
     ]) {
+      // Each statement starts on line 2 of src/a.js and is refused there, but the const statement: its import stands on
+      // the second line of a template, which is line 3.
       const line = statement.startsWith("const") ? 3 : 2;
       const files = {
         ...LEAST,

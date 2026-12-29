@@ -1,9 +1,11 @@
 // The text of the package's one built file: all of module 1 as one CommonJS file for Node, which a program requires, or
-// which runs as the package's own program does. It is made from the source alone. Each module's text goes in as it
-// stands, in a function of its own, with nothing changed but its imports and its exports: no name of one module meets
-// another's, and the source text of a function, which the preview puts in its page, stays what it is. A name means what
-// it means in the source: a module's function declares nothing that the module does not, and at its top level the file
-// declares only $modules and $require.
+// which runs as the package's own program does. It is made from the source alone. Each module's text goes in with a
+// scope of its own, a function's or, for the program, a block's, so that no name of one module meets another's. Three
+// things are changed in the text, and all else stands as it is: its imports and its exports take the built file's form,
+// each line end of two characters, CRLF, becomes a line feed, and a first line that names an interpreter (#!) is left
+// empty. So the source text of a function, which the preview puts in its page, is what it is in the source, its lines
+// ended by line feeds. A name means what it means in the source: a module's scope declares nothing that the module does
+// not, and at its top level the file declares only $modules and $require.
 import { posix } from "node:path";
 
 /**
@@ -76,6 +78,7 @@ function builtModule(path, text, valueOf) {
   let code = "";
   let end = 0;
   for (const { index } of text.matchAll(STATEMENT)) {
+    // Both expressions are sticky: each matches only at its lastIndex, set here to the statement's start.
     FROM.lastIndex = index;
     DECLARED.lastIndex = index;
     const from = FROM.exec(text);
@@ -92,6 +95,7 @@ function builtModule(path, text, valueOf) {
           names.set(local, `${value}.${exported}`);
         }
       } else {
+        // The list becomes a destructuring pattern, in which a colon stands for the word as.
         code += `const ${list.replaceAll(AS, ": ")} = ${value};`;
       }
       end = index + whole.length;
@@ -165,7 +169,9 @@ function modulesOf(read, paths) {
  * does.
  * @param {ReadText} read
  * @returns {string}
- * @throws {Error} for a source the file cannot be made from, naming the file, and whatever read throws.
+ * @throws {Error} for a module the file cannot be made from, naming the module's file, and whatever read throws.
+ * @throws {SyntaxError} for a manifest that is not JSON, without naming it.
+ * @throws {TypeError} for a manifest that is null or has no engines, without naming it.
  */
 export function builtFile(read) {
   const { name, version, license, engines } = JSON.parse(read("package.json"));

@@ -108,6 +108,8 @@ describe("bin/dashboards.js", () => {
     process.platform === "win32" &&
     "Windows reads no first line of a script: npm starts the program there by a command it writes";
   it("runs by its own first line, a file that may be executed", { skip }, () => {
+    // The program's first line finds node through PATH. The folder of the Node that runs this test stands first in it,
+    // so that the same Node runs the program.
     const path = `${dirname(process.execPath)}${delimiter}${process.env["PATH"] ?? ""}`;
     const { status, stdout, stderr, error } = spawnSync(PROGRAM, ["--help"], {
       cwd: folder,

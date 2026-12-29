@@ -112,6 +112,8 @@ function withoutComments(text) {
       end += 1;
     }
     out += text.slice(index, end + 1);
+    // After a closed string, template or regular expression, a '/' divides. After a part of a template that opens a ${,
+    // it begins a regular expression.
     regexAllowed = text[end] === "{";
     index = end + 1;
   };
@@ -247,6 +249,8 @@ function allowancesOf(file) {
  */
 function packageFaults(code) {
   const { fixed, dynamic } = specifiersOf(code);
+  // Reads an argument that is one string or template written whole, with no quote, $ or backslash in it, and takes its
+  // content. Any other argument stays as it is.
   //language=RegExp
   const quoted = dynamic.map((argument) => /^\s*(["'`])([^"'`$\\]*)\1\s*$/u.exec(argument)?.[2] ?? argument);
   //language=RegExp
