@@ -76,8 +76,8 @@ function readCounted(value, path, found) {
 //region The block
 /**
  * Reads the test classes of a board or of a unit. A value that is no object is a field-type, and so is each field of
- * another JSON type than its own; a count below 0 or not whole is a field-form, and so is a Row's id under rowNames
- * that is no name.
+ * another JSON type than its own; a count below 0 or not whole is a field-form, and so are a review's number below 1
+ * and a Row's id under rowNames that is no name. A class with no name is left out.
  * @type {Reader<Model.Tests>}
  */
 export const readTests = made(

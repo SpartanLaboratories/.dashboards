@@ -1,7 +1,8 @@
 // The Tab Landing Order of a tracking issue's board: its units in columns by the earliest each can start, with an
 // Arrow from each to the units it blocks; and, for the inspector's entry of a unit, what waits on it, round it on
-// tracks and as a list. A blocker that is no unit of the board is drawn by neither. Waits that form a loop end where
-// the walk meets a unit again, so no data makes it go on. Every function here is pure.
+// tracks and as a list. A blocker that is no unit of the board is drawn by neither. Waits that form a loop end, so no
+// data makes either go on: for the columns where the walk meets a unit again, for the tracks of a unit's entry with
+// the rounds that settle the distances. Every function here is pure.
 import { select } from "../../elements/actions.js";
 import { Card, Group, Tab, Tag, Text } from "../../elements/elements.js";
 import { Arrow } from "../../elements/marks.js";
@@ -337,7 +338,8 @@ function nodesOf(board) {
  * @param {string} key  the part's
  * @param {Model.Row} row
  * @param {Model.Board} board
- * @returns {Types.BoardElement | undefined}  undefined on an issue's board, and for a Row that is no unit
+ * @returns {Types.BoardElement | undefined}  for a unit nothing waits on, one sentence that says so; undefined on an
+ *   issue's board, and for a Row that is no unit
  */
 export function waitsPart(key, row, board) {
   if (!board.model.tracking || row.unit === undefined) {

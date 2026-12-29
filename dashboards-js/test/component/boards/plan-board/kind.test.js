@@ -111,7 +111,7 @@ describe("src/boards/plan-board/kind.js", () => {
           ["tab/landing-order", "Landing Order"],
         ],
       );
-      // Run record stands last, where a unit's run or filing day is recorded.
+      // Run record stands last, here where a unit's filing day is recorded.
       const unit = { issue: 5, dates: { created: "2027-01-02" } };
       const recorded = treeOf([planData({ kind: "tracking", ...spans, rows: [{ id: "a", unit }] })]);
       assert.deepEqual(validate(recorded), []);

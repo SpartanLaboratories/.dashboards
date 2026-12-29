@@ -447,8 +447,9 @@ function chosenIn(lines) {
 }
 
 /**
- * The inspector's entries of the folders and of the files of the change, each once: a folder with its size, its lines
- * by kind, whose it is and the Rows it reaches; a file with its lines and its kind, whose it is and the Rows.
+ * The inspector's entries of the folders and of the files of the change that something on the board chooses, each
+ * once: a folder with its size, its lines by kind, whose it is and the Rows it reaches; a file with its lines and its
+ * kind, whose it is and the Rows.
  * @param {Model.Board} board
  * @returns {readonly Types.InspectorEntry[]}  the folders, then the files; none where no lines are recorded
  */

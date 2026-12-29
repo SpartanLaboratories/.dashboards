@@ -208,7 +208,9 @@ function builtTile({ model, standing }) {
  * @param {Review} review
  * @param {{ readonly route?: string | undefined; readonly over: boolean }} args  the route that answers the review,
  *   which is not read from the review itself, and whether its run landed, merged or was cancelled
- * @returns {keyof typeof REVIEW_RESULTS}  none for a review left running on a run that is over
+ * @returns {keyof typeof REVIEW_RESULTS}  pass for an approved one; for one that asked for changes, minor where all it
+ *   found is minor or it was answered on the spot, else other; none for a review left running on a run that is over;
+ *   running for one under way, and for a verdict that is left out or unknown, on a run that is over too
  */
 export function resultOf(review, { route, over }) {
   const verdict = verdictIn(review, over);

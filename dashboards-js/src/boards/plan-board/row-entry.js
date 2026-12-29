@@ -46,7 +46,7 @@ import { rowClassesPart } from "./tests-tab.js";
 /** @import { Dependency } from "../types.js" */
 /** @import { Hold } from "../dependencies.js" */
 /** @import * as Model from "./types.js" */
-/** @typedef {readonly (Types.BoardElement | undefined)[]} Parts */
+/** @typedef {readonly (Types.BoardElement | undefined)[]} Parts  the parts of an entry, undefined for one left out */
 
 //region Parts
 /**

@@ -271,10 +271,11 @@ const readRuns = listOf(
 );
 
 /**
- * The days a unit was filed and landed: its own where it holds any, and they alone; else those read of its board.
+ * The days a unit was filed and landed: its own block of days wherever that stands, one with no day in it too, and
+ * that alone; else those read of its board.
  * @param {NonNullable<Model.BoardUnit["dates"]> | undefined} dates  the unit's own
  * @param {Model.Reading | undefined} reading  what is read of its board
- * @returns {Model.BoardUnit["dates"]}  undefined where neither holds a day
+ * @returns {Model.BoardUnit["dates"]}  undefined where it has no block of its own and none was read of its board
  */
 function daysOf(dates, reading) {
   if (dates !== undefined) {

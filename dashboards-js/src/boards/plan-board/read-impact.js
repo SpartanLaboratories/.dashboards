@@ -131,14 +131,20 @@ const readMoves = listOf(
   ),
 );
 
-/** @type {Reader<Model.Seam["implementations"][number]>} */
+/**
+ * Reads a class that supplies an interface or an abstract class. One with no name is left out.
+ * @type {Reader<Model.Seam["implementations"][number]>}
+ */
 const readImplementation = made(
   objectOf({ name: readText, nested: readFlag, isNew: readFlag }),
   ({ name, nested = false, isNew = false }) =>
     name === undefined ? undefined : Object.freeze({ name, nested, isNew }),
 );
 
-/** @type {Reader<Model.Seam>} */
+/**
+ * Reads a new interface or abstract class of a dump. One with no name is left out.
+ * @type {Reader<Model.Seam>}
+ */
 const readSeam = made(
   objectOf({
     name: readText,
@@ -189,7 +195,8 @@ const readDump = made(
 );
 
 /**
- * Reads what the ABI dumps say. A block with no list of dumps reads as none; an empty list is a record of no dump.
+ * Reads what the ABI dumps say. A block with no list of dumps reads as none; an empty list is a record of no dump. A
+ * new interface of a dump with no name is left out, and so is an implementation of one with no name.
  * @type {Reader<Model.AbiDumps>}
  */
 const readDumps = made(
@@ -201,7 +208,8 @@ const readDumps = made(
 //region The block
 /**
  * Reads the consequences of a change. A value that is no object is a field-type, and so is each field of another JSON
- * type than its own; a count below 0 or not whole is a field-form.
+ * type than its own; a count below 0 or not whole is a field-form. A new interface of a dump with no name is left out,
+ * and so is an implementation of one with no name.
  * @type {Reader<Model.Impact>}
  */
 export const readImpact = made(

@@ -1,7 +1,8 @@
 // The Context at the foot of an issue's board: the parent's roadmap item that the board is, the roadmap, the
 // follow-ups and related issues, the trail, the plans and documents, and the notes, a Card each, and the Legends of
-// what the Cards drew. No line of it chooses anything: a number opens GitHub, a title its board and a file itself, as
-// everywhere on the board. Every function here is pure.
+// what the Cards drew. No line of it chooses anything: a number beside a title opens GitHub, one that stands alone the
+// issue's board where the data names one, a title its board and a file itself, as everywhere on the board. Every
+// function here is pure.
 import { Card, CodeLabel, Group, Label, Panel, Tag, Text } from "../../elements/elements.js";
 import { grid } from "../../elements/placements.js";
 import { closedWord } from "../dependencies.js";
@@ -142,7 +143,7 @@ function itemState({ state, stateReason }) {
 
 /**
  * An item of a roadmap as one line: its issue and its title, its state, and on the item that is this board that it
- * is, with the section of the roadmap it stands under.
+ * is, with the section of the roadmap it stands under where its data gives a reference to it.
  * @param {string} key
  * @param {Model.RoadmapItem} item
  * @param {Model.Board} board
@@ -170,8 +171,8 @@ function itemLine(key, item, board) {
 /**
  * The Card of the parent's roadmap item that this board is.
  * @param {Model.Board} board
- * @returns {Types.CardElement | undefined}  undefined on an issue's board, and where the roadmap names no item with
- *   this issue's number and no other repository
+ * @returns {Types.CardElement | undefined}  undefined on an issue's board, with no roadmap, and where the roadmap names
+ *   no item with this issue's number and no other repository
  */
 function itemCard(board) {
   const { model, place } = board;
@@ -292,8 +293,8 @@ function roadmapCard(board) {
 //region Follow-ups and related issues
 /**
  * The Card of the follow-ups and the related issues: a line each, one with an issue by its issue and title, else one
- * with a name by that name and that it is not filed, else by its place in the data's list; then its note. One named
- * twice stands once.
+ * with a name by that name and that it is not filed, else by its number among the follow-ups read, which leave out an
+ * entry of the data that holds neither an issue, a name nor a note; then its note. One named twice stands once.
  * @param {Model.Board} board
  * @returns {Types.CardElement}
  */
@@ -406,7 +407,7 @@ function trailOf({ milestones, trail }) {
 }
 
 /**
- * The Card of the trail: a line for each event, its moment, its phase, its words and its reference.
+ * The Card of the trail: a line for each event, its moment, its phase, its words, its note and its reference.
  * @param {Model.Board} board
  * @returns {Types.CardElement}
  */

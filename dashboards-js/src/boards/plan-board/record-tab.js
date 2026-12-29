@@ -320,8 +320,8 @@ function clockGroups({ nested, own }, board) {
 }
 
 /**
- * The day the board shows: the latest among its run's last update, its run's start and the last updates of its units'
- * mirrors; with none of them, the day of its landing.
+ * The day the board shows: the latest among its run's last update, the start of the step its run stands at and the
+ * last updates of its units' mirrors; with none of them, the day of its landing.
  * @param {Model.PlanBoard} model
  * @returns {number | undefined}  the day's number; undefined where none of them names a day
  */
@@ -336,7 +336,8 @@ function boardDay({ asBuilt, rows, run }) {
  * The units filed and landed, as the figure counts them: a unit with an issue each, in the order of the Rows.
  * @param {readonly FiledRow[]} units  those with an issue
  * @param {Model.Board} board
- * @returns {readonly FlowItem[]}  one that is dropped, deferred or left for later is closed, out of the figure
+ * @returns {readonly FlowItem[]}  one that has landed by its state, or has a recorded day of its landing whatever its
+ *   state, is landed; one that is dropped, deferred or left for later is closed, out of the figure
  */
 function flowItems(units, board) {
   const { standing } = board;

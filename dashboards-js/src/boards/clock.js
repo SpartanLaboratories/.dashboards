@@ -35,8 +35,8 @@ const PAD_SECONDS = 15 * 60;
  * }} ClockItem
  */
 /**
- * The items that stand together on the clock: key, what follows clock/<window>/ in the key of its heading, and what
- * its runs are told by; heading, the words over its runs, left out for a group with none; and its items.
+ * The items that stand together on the clock: key, what follows clock/<window>/ in the key of its heading; heading,
+ * the words over its runs, left out for a group with none; and its items.
  * @typedef {{
  *   readonly key: string;
  *   readonly heading?: string | undefined;
@@ -67,7 +67,8 @@ const PAD_SECONDS = 15 * 60;
 /**
  * When a run with no timed visit landed.
  * @param {Pick<ClockItem, "run" | "landed">} item
- * @returns {number | undefined}  whole seconds from 1970, noon for a day alone; undefined where it is not recorded
+ * @returns {number | undefined}  the merge its record holds where that names a day, else the day the item landed, in
+ *   whole seconds from 1970, noon for a day alone; undefined where neither names a day
  */
 export function landedAt({ run, landed }) {
   return timeOf(run?.merged, NOON) ?? timeOf(landed, NOON);
@@ -114,7 +115,8 @@ function peakOf(runs) {
  *   readonly runs: readonly ClockRun[];
  *   readonly unplaced: number;
  *   readonly peak: { readonly count: number; readonly at: number };
- * }}  unplaced, how many have neither a timed visit nor a landing day; peak, the most at work at once and when
+ * }}  unplaced, how many have neither a timed visit nor a landing day; peak, the most at work at once and when, a
+ *   count of 0 at 0 where no run has a visit of some length
  */
 export function clockRuns(groups) {
   let unplaced = 0;
@@ -145,7 +147,7 @@ export function clockRuns(groups) {
  */
 
 /**
- * The windows of the clock, the one of the most at once last.
+ * The windows of the clock, the one of the most at once last, where two runs or more were at work at once.
  * @param {ReturnType<typeof clockRuns>} args  the runs of the clock, at least one, which gives runs and peak
  * @returns {readonly Window[]}
  */
@@ -395,7 +397,8 @@ function clockLegend(runs, isCut) {
  * @param {readonly ClockGroup[]} groups  in the board's order, each with the items that are to be placed
  * @param {Place} place
  * @param {ClockSetting} setting
- * @returns {BoardElement}  a Group of one line of words where no run can be placed
+ * @returns {BoardElement}  a Group of one line of words where no run can be placed; a run with no step times and no
+ *   landing is left out and counted in a caption, or in those words
  */
 export function clockOf(groups, place, { lede, none, opensOnMost }) {
   const clock = clockRuns(groups);

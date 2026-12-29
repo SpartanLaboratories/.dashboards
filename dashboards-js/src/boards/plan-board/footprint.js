@@ -221,7 +221,8 @@ const DASH = /\s+[—–-]\s+/u;
 // White space.
 //language=RegExp
 const WHITE_SPACE = /\s+/u;
-// What follows a reference's last colon, the number of a line: a colon and, to the end, no slash.
+// From the first colon after a reference's last slash to the end, the number of a line, and of a column where one
+// follows: a colon and, to the end, no slash.
 //language=RegExp
 const AFTER_COLON = /:[^/]*$/u;
 // A leading ./ of a path.
@@ -238,8 +239,9 @@ const ANY_FOLDER = Object.freeze(["...", "…", "."]);
 
 /**
  * The references an entry of a gap's evidence gives: of what stands before its first dash between white space, cut at
- * each ';', the first word of each piece, without what follows its last ':' and holds no '/', and without a leading
- * ./; where that does not begin with '#', ends in a point and letters or digits, and is no address of the web.
+ * each ';', the first word of each piece, without what stands from its first ':' that no '/' follows, the number of a
+ * line and of a column, and without a leading ./; where that does not begin with '#', ends in a point and letters or
+ * digits, and is no address of the web.
  * @param {string} evidence
  * @returns {readonly string[]}
  */

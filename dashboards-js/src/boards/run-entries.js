@@ -34,7 +34,8 @@ import { counted, joined, percentOf, spanWords } from "./words.js";
 
 //region A run
 /**
- * The line of a run's landing.
+ * The line of a run's landing: when it landed or, for work that has landed with neither a day nor a merge recorded,
+ * that its landing day is not recorded, and, where its record counts them, how many Rows the run had.
  * @param {string} key
  * @param {RunItem} item
  * @returns {BoardElement | undefined}  undefined for work that has not landed and records no day or merge of it

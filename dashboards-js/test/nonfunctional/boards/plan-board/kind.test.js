@@ -11,7 +11,7 @@ import { ODD, RULES, changed, leads, placesOf } from "../support.js";
 
 /** @import { Tree } from "../../../../src/elements/types.js" */
 
-//region Data that holds every field
+//region Data that holds every field of the header, Design, Timeline and the run
 const AT = "2031-03-01T08:00:00Z";
 const LATER = "2031-03-01T09:00:00Z";
 const ROUND = { started: AT, finished: LATER, report: "One found.", result: "sent back", reopened: "One more came." };
@@ -112,7 +112,10 @@ const STATEMENT = {
   excerpt: { ref: "plan.md#21-the-reader", heading: "2.1 The reader", paragraph: "It reads a file once." },
 };
 
-/** An issue's board that holds every field but those of a visit, of a unit and of a unit's mirror. */
+/**
+ * An issue's board that holds every field of the header, Design, Timeline and the run, but those of a visit, of a unit
+ * and of a unit's mirror.
+ */
 const ISSUE_BOARD = {
   schema: "plan-board/1",
   repo: "o/r",
@@ -257,7 +260,10 @@ const ISSUE_BOARD = {
   },
 };
 
-/** A tracking issue's board that holds every field of a visit, of a unit and, in its unit's live, of a mirror. */
+/**
+ * A tracking issue's board that holds, of the fields of the header, Design, Timeline and the run, every one of a
+ * visit, of a unit and, in its unit's live, of a mirror.
+ */
 const TRACKING_BOARD = {
   schema: "plan-board/1",
   repo: "o/r",

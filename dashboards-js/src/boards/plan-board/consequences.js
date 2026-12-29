@@ -20,7 +20,7 @@ import { stepTitle } from "./steps.js";
 /** @import * as Types from "../../elements/types.js" */
 /** @import { Look } from "../looks.js" */
 /** @import * as Model from "./types.js" */
-/** @typedef {keyof Model.Weighed["sections"]} Section */
+/** @typedef {keyof Model.Weighed["sections"]} Section  a section of the consequences, by its name */
 
 //region What an entry says
 /** What stands for the system of a red or yellow Card that has none. */
@@ -54,7 +54,7 @@ export function compatPill(key, compat, looks) {
 /**
  * The look of a downstream effect.
  * @param {Model.Party} entry
- * @returns {Look | undefined}  undefined for none, and for one no table knows
+ * @returns {Look | undefined}  undefined for an effect that is left out, and for one no table knows
  */
 export function effectLook({ effect }) {
   const name = known(EFFECTS, effect);
@@ -65,8 +65,8 @@ export function effectLook({ effect }) {
  * The look of what a party must change: a required change reads as one that breaks where the entry is breaking.
  * @param {Model.Adaptation} entry
  * @param {Model.Compatibility} compat  the entry's
- * @returns {Look | undefined}  undefined for none, and for a need no table knows, breaking among them: it is a look of
- *   the board and no name of the data
+ * @returns {Look | undefined}  undefined for a need that is left out, for one no table knows, and for breaking, which
+ *   is a look of the board and no name of the data
  */
 export function needLook({ need }, compat) {
   const name = known(NEEDS, need);
@@ -175,7 +175,8 @@ export function sourceLine(key, words, source, { refs }) {
  * The box of words that says there are no consequences to draw: none recorded yet; or, of those recorded, that the
  * data says there are none, that no version moves, or that the four lists are empty.
  * @param {Model.Board} board
- * @returns {Types.CardElement | undefined}  undefined where an entry stands and a version may move
+ * @returns {Types.CardElement | undefined}  undefined where an entry stands, a version may move and the
+ *   data does not say there are none
  */
 function noneBox(board) {
   const { model, place, standing, weighed } = board;
@@ -477,7 +478,7 @@ export function consequenceEntries(board) {
 
 /**
  * A unit's own consequences, in its Row's entry on a tracking issue's board that records consequences: its summary,
- * the release it takes, its versions in the architecture, and where they are from.
+ * or that it is not recorded yet, the release it takes, its versions in the architecture, and where they are from.
  * @param {string} key
  * @param {Model.Row} row
  * @param {Model.Board} board

@@ -28,7 +28,7 @@ import { joined, spanWords } from "./words.js";
 //region Time
 /**
  * A run's visits in the order of their starts, then of their ends.
- * @param {Run | undefined} run
+ * @param {Run | undefined} run  undefined for a run with no record, which reads as one with no visit
  * @returns {readonly Visit[]}
  */
 export function visitsOf(run) {
@@ -37,7 +37,7 @@ export function visitsOf(run) {
 
 /**
  * A run's active time: the sum of its visits' lengths.
- * @param {Run | undefined} run
+ * @param {Run | undefined} run  undefined for a run with no record, which reads as one with no visit
  * @returns {number}  whole seconds
  */
 export function activeSeconds(run) {
@@ -46,7 +46,7 @@ export function activeSeconds(run) {
 
 /**
  * A run's active time by kind of work.
- * @param {Run | undefined} run
+ * @param {Run | undefined} run  undefined for a run with no record, which reads as one with no visit
  * @returns {readonly (readonly [WorkKind, number])[]}  each kind its visits have with its whole seconds, in the kinds'
  *   order
  */
@@ -63,7 +63,7 @@ export function timeByKind(run) {
  * The time a moment stands at among others, by its stamp, else by its day.
  * @param {Moment | undefined} moment
  * @param {number} second  the second of its day that a moment with a day alone stands at
- * @returns {number | undefined}  whole seconds from 1970; undefined for a moment that names no day
+ * @returns {number | undefined}  whole seconds from 1970; undefined for none, and for a moment that names no day
  */
 export function timeOf(moment, second) {
   return moment?.seconds ?? (moment?.day === undefined ? undefined : moment.day * DAY_SECONDS + second);
@@ -71,7 +71,7 @@ export function timeOf(moment, second) {
 
 /**
  * A run's active time in words, with `so far` after it for a run still under way.
- * @param {Run | undefined} run
+ * @param {Run | undefined} run  undefined for a run with no record, which reads as one with no visit
  * @param {boolean} isOpen  whether the run is still under way
  * @returns {string}  such as 3 h 5 min active
  */
@@ -128,7 +128,8 @@ export function slotsOf(reviews, lookOf, key) {
 }
 
 /**
- * A run's Quality Reviews: a slot each, what each found, and their counts one after the other.
+ * A run's Quality Reviews: a slot each, what each found, and, where more than one has its findings counted, the
+ * counts one after the other, a ? for one that is not counted.
  * @param {Run} args  the run, which gives qa
  * @param {(review: Review) => ReviewLook} lookOf  how the board reads a review
  * @param {string} key  the key the elements stand below

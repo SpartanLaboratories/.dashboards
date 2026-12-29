@@ -226,7 +226,9 @@ function headRow(stages, board) {
 
 /**
  * A Row against the stages: a Cell for each stage that touches it, and for no other, which chooses the Row at that
- * stage with the Row and the stage; and last how the Row was built, with how many stages touch it, or why none does.
+ * stage with the Row and the stage; and last how the Row was built, with how many stages touch it, or why none does:
+ * that stands for a Row to be built and for one left for later; beside the state of any other Row no stage touches,
+ * a dropped or deferred one, nothing stands.
  * @param {Model.Row} row
  * @param {readonly Staged[]} stages
  * @param {Model.Board} board

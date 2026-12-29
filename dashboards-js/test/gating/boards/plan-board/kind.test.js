@@ -2,9 +2,9 @@
 // makes the expected document of it and refuses data at fault; each expected document is valid and in the writer's
 // form, the boards it opens are named by keys of the contract's form, the files it opens stand in the board's
 // repository, and each key it chooses has its entry in the inspector; the expected documents together show every state
-// the kind's tables hold; the Legends of a display explain what it draws, and nothing else; each board has its Tabs
-// in their order, with the Context first in its footer; and the two further boards show each case that real boards
-// brought, at its element.
+// the kind's tables hold; the Legends of a display explain what it draws, and nothing else, but for the Tabs Timeline
+// and Run record, whose Legends the component cases hold; each board has its Tabs in their order, with the Context
+// first in its footer; and the two further boards show each case that real boards brought, at its element.
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { BLOCKED, BUILDS, HOLDS, LOCALITIES } from "../../../../src/boards/dependencies.js";
@@ -141,8 +141,8 @@ const BESIDE = new RegExp(
   ].join("|"),
   "gu",
 );
-// The key of a Row or of a Card that stands in its system's colour: an option on Decisions, a Row as built, a change
-// of the consequences and a unit's changes on Final state, and a unit on Landing Order.
+// The key of a Row or of a Card that stands in its system's colour: an option on Decisions, a Row as built on Final
+// state, and a unit on Landing Order.
 //language=RegExp
 const IN_SYSTEM_TONE = new RegExp(
   [
@@ -616,8 +616,8 @@ const TABS = Object.freeze([
   ["other-owner/example-parts/docs/plans/3-parts-form", "", ISSUE, "Added 0, Amended 0, Relevant 0, Other 0"],
 ]);
 
-//language=RegExp
 // A Tab's words with a count after them: the words, then the count.
+//language=RegExp
 const COUNTED_TAB = /^(.*?)(?: \d+)?$/u;
 
 /**
@@ -910,7 +910,8 @@ describe("src/boards/plan-board/kind.js, on the fixture boards", () => {
   });
 
   it("explains in a Legend each look a display draws, and no other", () => {
-    // Each display, and how many of the eighteen boards have it; a display is walked to where another begins.
+    // Each display but the Tabs Timeline and Run record, whose Legends the component cases hold, and how many of the
+    // eighteen boards have it; a display is walked to where another begins.
     const displays = new Map([
       ["wip", 0],
       ["tab/design", 0],

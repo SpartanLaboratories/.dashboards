@@ -1,7 +1,7 @@
 // The types of the issue board: the model of an issue's data, what a run and its history hold, a Row, the consequences,
 // the test classes and the lines by folder, and what is derived from them once for several displays. Types alone: the
 // module exports no value. Every value of a model is frozen. A field the data leaves out is left out here too, and a
-// list it leaves out is empty.
+// list it leaves out is empty, but for `other` of the tests and `runs` of a unit, which stay left out.
 
 /** @import { WorkKind } from "../names.js" */
 /** @import { Place } from "../parts.js" */
@@ -880,7 +880,8 @@
  */
 /**
  * An entry of the consequences as it is drawn: its section, its number in the data's list from 1, the name it goes by,
- * how compatible it is, and the board's system of its slug.
+ * Entry and its number where the data gives none, and Step and its number for a step of the conversion, which has no
+ * system, how compatible it is, and the board's system of its slug.
  * @typedef {{
  *   readonly section: keyof Weighed["sections"];
  *   readonly n: number;

@@ -1,6 +1,7 @@
 // The Tab Decisions of an issue's board: every option of every Row by the verdict it got, behind a filter that holds
 // one Tab for all of them and one for each verdict some option has, so that every selection stands in the document.
-// Every function here is pure.
+// An option whose verdict is left out, or is one no table knows, stands under the Tab for all alone. Every function
+// here is pure.
 import { select } from "../../elements/actions.js";
 import { CodeLabel, Group, Row, Tab, Text } from "../../elements/elements.js";
 import { known, namesOf } from "../looks.js";
@@ -15,7 +16,9 @@ import { OPTION_STATES } from "./states.js";
 /** @import * as Model from "./types.js" */
 
 /**
- * An option with the Row it stands in and the verdict its data names, where a table knows it.
+ * An option with the Row it stands in and the verdict its data names, where a table knows it: undefined for a verdict
+ * that is left out or that no table knows. The option then stands under the Tab for all alone, though its Pill reads
+ * declined.
  * @typedef {{
  *   readonly row: Model.Row;
  *   readonly option: Model.Option;
@@ -59,7 +62,7 @@ function optionRow(tab, { option, row }, { model, place, refs }) {
 }
 
 /**
- * The Tab Decisions.
+ * The Tab Decisions, with one line of words in place of the filter where no option is recorded.
  * @param {Model.Board} board
  * @returns {Types.TabElement}
  */

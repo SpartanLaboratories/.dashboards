@@ -61,7 +61,8 @@ const CLOSED = Object.freeze(["abandoned", "not-planned", "duplicate"]);
  * What the figure of issues filed and landed counts of some Rows.
  * @param {readonly Row[]} rows
  * @returns {readonly FlowItem[]}  an item per Row, in their order: filed on the day its issue was created, landed on
- *   its landing's day, and closed for a closed Row and for one that is cancelled, not planned or a duplicate
+ *   its landing's day, and closed for a closed Row and for one that is cancelled, not planned or a duplicate; only a
+ *   Row of the status landed counts as landed, and a merged one counts as open still
  */
 export function flowItems(rows) {
   return rows.map((row) => {

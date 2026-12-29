@@ -166,7 +166,7 @@ function textsOf(drawn, kind) {
 //endregion
 
 //region Entries
-/** @typedef {readonly Types.GroupElement[]} Entries */
+/** @typedef {readonly Types.GroupElement[]} Entries  the entries of a Legend */
 
 /**
  * The entries of the states of a table that are drawn, in its order.
@@ -342,7 +342,7 @@ const HEAD_CELL = /^design\/head\//u;
 
 /**
  * The entries for the marks of what is at work, held and up next, on a column's head too, and of a verdict being
- * written.
+ * written. Among the Rows by stage the entries are other ones, of a stage's column by the Cells that carry its mark.
  * @param {string} key
  * @param {Display} display
  * @returns {Entries}
@@ -654,17 +654,22 @@ function dumpEntries(key, { drawn }) {
   ];
 }
 
-// The key of a new interface's Row, and of what one holds.
+// The key of a new interface's Row.
 //language=RegExp
 const SEAM_ROW = /\/seams\/seam\/[^/]+$/u;
+// The name of a class that supplies one.
 //language=RegExp
 const SEAM_SUPPLIED = /\/seams\/seam\/[^/]+\/supplied\/\d+\/name$/u;
+// The Tag new of a supplied implementation the change added.
 //language=RegExp
 const SEAM_NEW = /\/seams\/seam\/[^/]+\/supplied\/\d+\/new$/u;
+// A member that takes or returns one.
 //language=RegExp
 const SEAM_TAKEN = /\/seams\/seam\/[^/]+\/taken\/\d+$/u;
+// The gate of one.
 //language=RegExp
 const SEAM_GATE = /\/seams\/seam\/[^/]+\/what\/gate$/u;
+// The gap of one.
 //language=RegExp
 const SEAM_GAP = /\/seams\/seam\/[^/]+\/what\/gap$/u;
 
@@ -914,7 +919,8 @@ const LEGENDS = Object.freeze({
  * The Legends of a display, each where it has an entry.
  * @param {string} key  the key each one's name follows
  * @param {readonly Types.BoardElement[]} elements  what the display drew
- * @param {readonly string[]} names  the Legends the display asks for, in their order
+ * @param {readonly string[]} names  the Legends the display asks for, in their order; one that no Legend has is passed
+ *   over
  * @param {Context} context  the board, and what else the display hands for its Legends
  * @returns {readonly Types.LegendElement[]}
  */

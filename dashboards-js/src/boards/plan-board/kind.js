@@ -1,9 +1,10 @@
 // The issue board as a kind of board: it makes the data of an issue's board, plan.json of the schema plan-board/1, into
 // the tree a renderer draws, or gives what is wrong with the data. It draws the header with the run; the Tabs Design,
-// Timeline, Decisions, As built and Tests, and on a tracking issue's board Landing Order and, where a unit has a run or
-// a filing day, Run record; the inspector; the systems' Legend; and a footer that begins with the Context. The HTML
-// board's Tab Source is not among them. It is pure: the same data gives the same tree wherever the code runs, and it
-// changes nothing of its argument and throws for no JSON value.
+// Timeline, Decisions, As built and Tests, and on a tracking issue's board Landing Order and, where a landed run is
+// recorded, a run has a timed visit or a unit the figure counts has a filing day, Run record; the inspector; the
+// systems' Legend; and a footer that begins with the Context. The HTML board's Tab Source is not among them. It is
+// pure: the same data gives the same tree wherever the code runs, and it changes nothing of its argument and throws
+// for no JSON value.
 import { boardElements } from "../../elements/board.js";
 import { success } from "../../kinds/outcome.js";
 import { repoName } from "../links.js";

@@ -262,7 +262,8 @@ export function unitChoice(key, row, board) {
 }
 
 /**
- * The pull request and the merge a unit landed by, and the issues that landed together with it.
+ * The pull request and the merge a unit landed by, where that is a commit's hash, and the issues that landed together
+ * with it.
  * @param {string} key
  * @param {Model.Row} row
  * @param {Model.Board} board

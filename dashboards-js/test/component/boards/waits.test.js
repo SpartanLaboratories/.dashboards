@@ -124,6 +124,7 @@ describe("src/boards/waits.js", () => {
       });
       assert.deepEqual(at("k/orbit/#2", tree).marks, [{ kind: "Arrow", to: "k/orbit/#5" }]);
       assert.equal(at("k/orbit/#6", tree).marks, undefined);
+      // A tone that is the element's own when none is written is left out, so the dashed one carries its state alone.
       assert.deepEqual(at("k/orbit/#4", tree), {
         kind: "Chip",
         key: "k/orbit/#4",
@@ -132,7 +133,6 @@ describe("src/boards/waits.js", () => {
         action: { kind: "select", keys: ["o/r#4"] },
         text: "#4",
       });
-      // A tone that is the element's own when none is written is left out, so the dashed one carries its state alone.
       // The list: the nearest first, those of a track in the nodes' order.
       const rows = keys(tree).filter((key) => key.startsWith("k/list/"));
       assert.deepEqual(rows, ["k/list/#2", "k/list/#3", "k/list/#6", "k/list/#4", "k/list/#5"]);

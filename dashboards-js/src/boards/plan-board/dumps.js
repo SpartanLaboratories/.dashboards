@@ -1,8 +1,9 @@
 // What the ABI dumps say of a change, drawn at the head of the API changes: on an issue's board each dump that
-// changed, with its figures, a Bar of its members, what the check of removals finds, the new types an API entry
-// names, and its new interfaces and abstract classes; on a tracking issue's board the classes after each unit's merge.
-// Here stand too the two Badges of an API entry's tiers and the inspector's entry of a new interface. A dump, and an
-// interface of one, is drawn once, the first that names it. Every function here is pure.
+// changed, with its figures, a Bar of its members, what the check of removals finds, how many of its new types an API
+// entry names, and which none does, and its new interfaces and abstract classes; on a tracking issue's board the
+// classes after each unit's merge. Here stand too the two Badges of an API entry's tiers and the inspector's entry of
+// a new interface. A dump, and an interface of one, is drawn once, the first that names it. Every function here is
+// pure.
 import { select } from "../../elements/actions.js";
 import { Badge, Bar, Card, CodeLabel, Group, Row, Tag, Text } from "../../elements/elements.js";
 import { wrap } from "../../elements/placements.js";
@@ -129,9 +130,9 @@ function kindWords(kind) {
 /**
  * The key the new interface an API entry names is chosen by: the first, over the dumps that changed, whose API entry
  * it is.
- * @param {Model.WeighedEntry} weighed  an API entry
+ * @param {Model.WeighedEntry} weighed  an entry of the consequences
  * @param {Model.Board} board
- * @returns {string | undefined}  undefined for an entry that is no new interface's
+ * @returns {string | undefined}  undefined for one that is no API entry, or no new interface's
  */
 export function seamNamedBy(weighed, board) {
   for (const dump of dumpsOf(board)) {
@@ -312,7 +313,8 @@ function membersIn(moves) {
 
 /**
  * A dump that changed, as a Card: its figures, what moved, the Bar of its members, its new classes by kind, the
- * check, the new types an entry names, and its new interfaces and abstract classes.
+ * check, how many of its new types an API entry names, and which none does, and its new interfaces and abstract
+ * classes.
  * @param {string} root  the key of the dumps
  * @param {Drawn} dump
  * @param {ReadonlySet<string>} named  the types the API entries name
@@ -405,7 +407,8 @@ function dumpCard(root, dump, named, board) {
 
 //region The dumps of an issue's board
 /**
- * The ABI dumps of an issue's board that records consequences.
+ * The ABI dumps of an issue's board that records consequences, or one sentence in their place: on a board that has
+ * landed with no record, that their change is not recorded, and for a record of no dump, that this repository has none.
  * @param {string} key
  * @param {Model.Board} board
  * @returns {readonly Types.BoardElement[]}  none on a tracking issue's board, with no consequences, and before the

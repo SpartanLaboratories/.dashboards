@@ -112,8 +112,9 @@ function identityOf(item, unit) {
 }
 
 /**
- * A class's short name and its folder: of a name that is a file's, what follows its last '/', the folder its path's
- * where the path is a file's too; of a qualified one, what follows its last point; else the name, with no folder.
+ * A class's short name and its folder: of a name that is a file's, what follows its last '/', its folder its path's
+ * where the path is a file's too, else the name's own, where it has one; of a qualified one, what follows its last
+ * point; else the name, with no folder.
  * @param {Model.TestClass} item
  * @returns {{ readonly short: string; readonly folder?: string }}
  */

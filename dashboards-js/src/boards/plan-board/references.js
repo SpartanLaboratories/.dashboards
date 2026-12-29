@@ -173,7 +173,7 @@ export function isCommit(address) {
  * @param {string} key
  * @param {string | undefined} address
  * @param {References} refs  where a relative address is read from
- * @param {string} [label]  the words of a link and of a file, in place of the address
+ * @param {string} [label]  the words of a link, of a file and of a folder, in place of the address
  * @returns {readonly BoardElement[]}  one element, or two for a file that text follows; none for no address and
  *   for words that hold nothing
  */

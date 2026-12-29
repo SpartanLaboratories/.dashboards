@@ -45,8 +45,9 @@ import { counted } from "./words.js";
  */
 /**
  * What waits on a node: dist, how many waits away each node stands, the node itself at 0; via, the node each waits
- * through; deepest, the most waits away; count, how many nodes wait; and loop, whether the waits form one, so that the
- * distances are no longest chains.
+ * through; deepest, the most waits away; count, how many nodes wait; and loop, whether the nodes that wait on it form
+ * a loop among themselves, so that the distances are no longest chains. A loop through the node itself ends at it and
+ * is not told.
  * @typedef {{
  *   readonly dist: ReadonlyMap<string, number>;
  *   readonly via: ReadonlyMap<string, string>;
@@ -99,7 +100,8 @@ export function waitsGraph(nodes) {
  * @param {WaitsGraph} args  the waits, which gives up
  * @param {string} centre  the node's key
  * @returns {Reach}  each waiting node's distance from it and the node it is reached through, the greatest distance,
- *   how many wait, and whether the waits form a loop
+ *   how many wait, and whether the nodes that wait on it form a loop among themselves; a loop through the centre ends
+ *   at it and is not told
  */
 export function reach({ up }, centre) {
   const seen = new Set([centre]);

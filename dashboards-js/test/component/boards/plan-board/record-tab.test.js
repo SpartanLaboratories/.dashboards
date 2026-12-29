@@ -208,7 +208,8 @@ describe("src/boards/plan-board/record-tab.js", () => {
     assert.equal(until({ wip: { updated: "2027-01-04T10:00:00Z" } }), `${last}6 Jan 2027`);
     // No day of the board at all.
     assert.equal(until({}), `${last}6 Jan 2027`);
-    // The board's day is the latest of its run's last update, its run's start and its units' mirrors' last updates.
+    // The board's day is the latest of its run's last update, the start of the step its run stands at and its
+    // units' mirrors' last updates.
     assert.equal(until({ wip: { updated: "2027-01-04", since: "2027-01-09" } }), `${board}9 Jan 2027`);
     const mirrored = [...rows, { id: "b", unit: { issue: 6, live: { step: "plan", updated: "2027-01-10" } } }];
     assert.equal(until({ rows: mirrored, wip: { updated: "2027-01-08" } }), `${board}10 Jan 2027`);
@@ -365,6 +366,8 @@ describe("src/boards/plan-board/record-tab.js", () => {
     assert.deepEqual(
       elementsOf(at("record/scale", tab))
         .map(({ key }) => key)
+        // The key of a group itself, the board's own or a unit's, and not of what it holds.
+        //language=RegExp
         .filter((key) => /^record\/shares\/group\/(?:own|units\/[^/]+)$/u.test(key)),
       ["record/shares/group/units/e", "record/shares/group/own"],
     );
@@ -517,6 +520,8 @@ describe("src/boards/plan-board/record-tab.js", () => {
     );
     const legend = lines(at("record/legend", tab));
     assert.deepEqual(
+      // An entry that begins with a glyph and the word of a review's result.
+      //language=RegExp
       legend.filter((words) => /^. (?:passed|minor|other|running|no verdict)/u.test(words)),
       [
         "✓ passed: a review's result, by its Quality Review number",

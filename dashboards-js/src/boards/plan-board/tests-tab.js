@@ -32,7 +32,7 @@ import { TEST_RESULTS } from "./states.js";
 
 /** @import * as Types from "../../elements/types.js" */
 /** @import * as Model from "./types.js" */
-/** @typedef {"added" | "amended" | "relevant"} List */
+/** @typedef {"added" | "amended" | "relevant"} List  a list of classes */
 
 /** The lists of classes, in the order of their Tabs, each with its word. */
 const LISTS = Object.freeze(/** @type {const} */ ({ added: "Added", amended: "Amended", relevant: "Relevant" }));
@@ -344,7 +344,7 @@ function listTab(list, board) {
 /**
  * The Tab of every other test: by module, a Cell for each test set the module counts and one for their sum; on a
  * tracking issue's board unit by unit, under the unit's name. A test that is counted only is never run for the
- * change, which a Pill says.
+ * change, which a Pill says; where nothing is counted a sentence stands in the Pill's place.
  * @param {Model.Board} board
  * @returns {Types.TabElement}
  */
@@ -515,7 +515,8 @@ function unlinkedPart(key, board) {
 
 /**
  * The Tab By Row: each Row, or each unit, against the test sets of the classes linked to it, the classes linked to no
- * Row, and how many classes and Rows are linked.
+ * Row, and how many of the classes are linked, and of the units, or of the Rows of the group Code where there are any.
+ * Where no class is linked a sentence stands in place of the Rows.
  * @param {Model.Board} board
  * @returns {Types.TabElement | undefined}  undefined where no class is recorded
  */
@@ -529,6 +530,8 @@ function byRowTab(board) {
   const key = "tests/by-row";
   const linked = each.filter((one) => one.linked.length > 0);
   const groups = rowGroups(board);
+  // On an issue's board the Rows of the group Code alone are counted: a class tests code, so a Row of another group
+  // has no class to be linked to.
   const scope = tracking ? unitsOf(board) : model.rows.filter(({ group }) => group === "Code");
   const reached = scope.filter((row) => linkedTo(row, classes).length > 0).length;
   const none = tracking

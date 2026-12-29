@@ -9,7 +9,7 @@ import { systemOf } from "../systems.js";
 import { eachOnce, isLandedState, rowState } from "./standing.js";
 
 /** @import * as Model from "./types.js" */
-/** @typedef {keyof Model.Weighed["sections"]} Section */
+/** @typedef {keyof Model.Weighed["sections"]} Section  a section of the consequences, by its name */
 
 //region The sections
 /**
@@ -124,7 +124,7 @@ const BUMPS = Object.freeze({
 /**
  * The release of some consequences, where the board knows its bump.
  * @param {Model.Release | undefined} release
- * @returns {Model.KnownRelease | undefined}
+ * @returns {Model.KnownRelease | undefined}  undefined for no release, and for one whose bump no table knows
  */
 export function knownRelease(release) {
   const bump = known(BUMPS, release?.bump);
@@ -160,7 +160,8 @@ export function releaseWords(release, short) {
 
 //region What the consequences come to
 /**
- * The entries of one section as they are drawn.
+ * The entries of one section as they are drawn: each goes by the name its data gives, by Entry and its number where
+ * the data gives none, and by Step and its number where it is a step of the conversion, which has no system.
  * @param {Section} section
  * @param {Model.PlanBoard} model
  * @param {Model.Impact} impact
@@ -229,7 +230,9 @@ function reconciliationOf(impact, standing, chain) {
 }
 
 /**
- * What a board's consequences come to.
+ * What a board's consequences come to. A change that says that nothing changed, or that says nothing, is left out,
+ * its number counted all the same; so are a unit's consequences that name no unit of the board, and of two of one unit
+ * the first stands.
  * @param {Model.PlanBoard} model
  * @param {Model.Standing} standing
  * @param {Model.UnitChain} [chain]  the units of a tracking board

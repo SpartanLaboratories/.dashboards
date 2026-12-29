@@ -47,8 +47,10 @@ function modules(root = BOARDS, path = "") {
  */
 function foldersOf(text, url) {
   const specifiers = [
+    // A from with the specifier in quotes after it.
     //language=RegExp
     ...text.matchAll(/\bfrom\s*(["'])([^"'\n]*)\1/gu),
+    // An import with no from, bare or called, with its specifier in quotes.
     //language=RegExp
     ...text.matchAll(/\bimport\s*\(?\s*(["'`])([^"'`\n]*)\1/gu),
   ].map((match) => /** @type {string} */ (match[2]));
@@ -83,8 +85,10 @@ function faultsOf(files, allowed) {
  * @returns {readonly string[]}
  */
 function namesIn(list, side) {
+  // A brace or a comma, which parts the entries.
   //language=RegExp
   const entries = list.split(/[{},]/u).map((entry) => entry.trim());
+  // The as of an entry, between white space.
   //language=RegExp
   return entries.flatMap((entry) => entry.split(/\s+as\s+/u).at(side) || []);
 }
@@ -97,26 +101,34 @@ function namesIn(list, side) {
  * @returns {boolean}
  */
 function givesOn(text) {
+  // An export that names the module it is from: of all, under a name too, or of a list, of types too.
   //language=RegExp
   if (/\bexport\s*(?:\*(?:\s*as\s+[\w$]+)?|(?:type\s*)?\{[^}]*\})\s*from\b/u.test(text)) {
     return true;
   }
+  // A block comment, to its first end.
   //language=RegExp
   const code = text.replace(/\/\*[\s\S]*?\*\//gu, " ");
+  // An import list, from the start of a line or a ';' to its from: what stands between import and from.
   //language=RegExp
   const lists = [...code.matchAll(/(?:^|;)\s*import\b([^"'`;]*?)\bfrom\b/gmu)];
   const imported = new Set(lists.flatMap(([, list = ""]) => namesIn(list, -1)));
+  // A list that begins with a namespace: a star, as and its name.
   //language=RegExp
   const spaces = new Set(lists.flatMap(([, list = ""]) => /^\s*\*\s*as\s+([\w$]+)/u.exec(list)?.[1] ?? []));
   const exported = [
+    // An export list with no word before its braces: what stands between them.
     //language=RegExp
     ...[...code.matchAll(/\bexport\s*\{([^}]*)\}/gu)].flatMap(([, list = ""]) => namesIn(list, 0)),
+    // An export as the default, or of a name declared with const, let or var, whose whole value is one name, in
+    // parentheses or not, up to a ';', a ',' or the end of a line: the name.
     //language=RegExp
     ...[
       ...code.matchAll(/\bexport\s+(?:default\b|(?:const|let|var)\s+[\w$]+\s*=)[\s(]*([\w$]+)[\s)]*(?:[;,]|$)/gmu),
     ].map(([, name = ""]) => name),
   ];
   const members = [
+    // The same export whose whole value is a member of a name: the name before the point.
     //language=RegExp
     ...code.matchAll(
       /\bexport\s+(?:default\b|(?:const|let|var)\s+[\w$]+\s*=)[\s(]*([\w$]+)\s*\.\s*[\w$]+[\s)]*(?:[;,]|$)/gmu,

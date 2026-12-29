@@ -39,7 +39,7 @@ import { boardOf } from "./models.js";
 /** @typedef {import("../../../../src/elements/types.js").BoardElement} BoardElement */
 /** @typedef {import("../../../../src/elements/types.js").Tone} Tone */
 
-/** Every Legend's name, in the order the test asks for them. */
+/** The names of the Legends the cases ask for where they name none, in that order: twelve of the Legends, not all. */
 const NAMES = [
   "run",
   "points",

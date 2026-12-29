@@ -1,7 +1,8 @@
 // The sub-Tab Who feels it of an issue's board: the downstream entries of the consequences on an Orbit round the
 // change, each on the track of the kind of party it is, the same entries as a list with what each must do, and the
-// release the change takes. Three tracks stand on every board, an empty one too, so that a track is the same one
-// everywhere. Every function here is pure.
+// release the change takes. Where a downstream entry is recorded the Orbit has its three tracks, an empty one too, so
+// that a track is the same one everywhere; where no consequences are recorded, or they hold no downstream entry, a box
+// of words stands in the Orbit's place. Every function here is pure.
 import { select } from "../../elements/actions.js";
 import { Card, Chip, Group, Orbit, Row, Tab, Text } from "../../elements/elements.js";
 import { grid } from "../../elements/placements.js";
@@ -13,7 +14,7 @@ import { consequenceKey } from "./references.js";
 
 /** @import * as Types from "../../elements/types.js" */
 /** @import * as Model from "./types.js" */
-/** @typedef {Model.WeighedEntry & { readonly entry: Model.Party }} Downstream */
+/** @typedef {Model.WeighedEntry & { readonly entry: Model.Party }} Downstream  a downstream entry, weighed */
 
 /** The tracks of the Orbit, the innermost first, each with the kinds of party that stand on it. */
 const TRACKS = Object.freeze(
@@ -59,7 +60,8 @@ function tabOf(children) {
 /**
  * The sub-Tab Who feels it.
  * @param {Model.Board} board
- * @returns {Types.TabElement}
+ * @returns {Types.TabElement}  with one Card of words in place of the Orbit where no consequences are recorded, and
+ *   where they hold no downstream entry
  */
 export function whoFeelsIt(board) {
   const { model, place, weighed } = board;

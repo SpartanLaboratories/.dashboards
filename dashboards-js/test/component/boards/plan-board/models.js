@@ -1,5 +1,7 @@
-// What the component tests of the issue board share: a data document of a few fields, its model, the problems of one
-// the reader refuses, and a JSON value with another put at a place in it. It holds no expected value.
+// What the component tests of the issue board share: a data document of a few fields, its model, the Board of it with
+// what is derived of it, a Row of one, the scopes the displays of a run are drawn from, the problems of a document the
+// reader refuses, a JSON value with another put at a place in it, and two checks: that a document reads alike with a
+// field left out, and that one is refused. It holds no expected value.
 import assert from "node:assert/strict";
 import { chainOf } from "../../../../src/boards/plan-board/chain.js";
 import { classesOf } from "../../../../src/boards/plan-board/classes.js";

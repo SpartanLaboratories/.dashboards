@@ -85,7 +85,8 @@ export const SMALL_FRAME = Object.freeze({ width: 640, height: 118, right: 570, 
  * @param {readonly FlowItem[]} items
  * @param {number} [boardDay]  the day the board shows, by its number. The flow ends on it, or on the last day recorded
  *   where that is later or boardDay is left out
- * @returns {Flow}  its days empty where no issue has a filing day
+ * @returns {Flow}  its days empty where nothing that counts has a filing day: an item closed without landing does not
+ *   count
  */
 export function flowModel(items, boardDay) {
   /** @type {Map<number, { readonly filed: FlowItem[]; readonly landed: FlowItem[] }>} */
@@ -450,7 +451,8 @@ function daysList(days, setting, place) {
  * @param {Flow} flow
  * @param {FlowSetting} setting
  * @param {Place} place  the place of its issues: one that names no repository is of the place's
- * @returns {GroupElement}  a Group of one line of words where nothing has a filing day
+ * @returns {GroupElement}  a Group of one line of words where nothing that counts has a filing day: an item closed
+ *   without landing does not count
  */
 export function flowOf(flow, setting, place) {
   const { key } = setting;

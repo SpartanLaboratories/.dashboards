@@ -108,7 +108,7 @@ const OF_ANOTHER_TYPE = {
   "tests.rowNames": [],
   "tests.rowNames.a": 5,
 };
-/** A count below 0, at each count the reader reads. */
+/** The places of the counts. */
 const COUNTS = [
   "tests.added.0.testLevel",
   "tests.added.0.tests",

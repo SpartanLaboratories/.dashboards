@@ -29,7 +29,7 @@ import { RECONCILIATIONS } from "./states.js";
 
 /** @import * as Types from "../../elements/types.js" */
 /** @import * as Model from "./types.js" */
-/** @typedef {typeof STATED[number]} Stated */
+/** @typedef {typeof STATED[number]} Stated  a state a statement of what was built is counted by */
 
 //region The statements by state
 /** The states a statement of what was built is counted by, in the order they are drawn. */
@@ -290,8 +290,8 @@ function unitsSentence(key, before, rows, after, board, planned = false) {
 }
 
 /**
- * What the initiative's own consequences changed by: a Card for each change, then what is said of the units that
- * recorded none and of those that have not recorded.
+ * What the initiative's own consequences changed by: a Card for each change, or that there was none where they are
+ * reconciled, then what is said of the units that recorded none and of those that have not recorded.
  * @param {string} key
  * @param {Model.Weighed} weighed
  * @param {Model.Board} board
@@ -333,7 +333,10 @@ function ownParts(key, weighed, board) {
   ]);
 }
 
-/** What is said of how far the consequences are reconciled, on a board that is no tracking issue's. */
+/**
+ * What is said of how far the consequences are reconciled, but on a tracking issue's board that is partly reconciled,
+ * which counts its units.
+ */
 const RECONCILED_WORDS = Object.freeze({
   "as-built": "Reconciled with the build.",
   planned: "Nothing reconciled yet: changes are recorded here as the work lands.",
