@@ -195,10 +195,10 @@ is the third follow-up below.
 
 | Follow-up | Where it lands | What it brings |
 |---|---|---|
-| Both runs of continuous integration on the change's pull request, on Linux and on Windows, and the Windows run's type check | The change's pull request, before it merges | The first run of this change on Windows: the build, the paths, and the file's bytes, whose SHA-256 each run prints |
-| The repository's state boards, which show the `elements` command and the built file as planned | The landing, which refreshes them | The state boards show the Tooling whole |
-| The organization's own org work board and the issue boards and work boards of its other repositories, run through both commands | A machine that has their checkouts, before module 1's first release, [#13][i13], at the latest. A board refused in a form that no issue names yet, or a page that is wrong, gets an issue of its own | The forms of the data shown on every real board, and not on the boards of three repositories alone (section 7) |
-| The pages that `preview` writes of real boards, looked at in a browser | By hand, before module 1's first release, [#13][i13], at the latest, with the reading of the expected documents that [#11](../11-js-plan-board-tabs/consequences.md#6-follow-ups) leaves. A page that is wrong gets an issue of its own | The pages of real boards seen to look right, and not only written with no fault found |
+| **Closed** ([issue 13][i13]): both runs of [pull request 60][pr60] passed. Both runs of continuous integration on the change's pull request, on Linux and on Windows, and the Windows run's type check | The change's pull request, before it merges | The first run of this change on Windows: the build, the paths, and the file's bytes, whose SHA-256 each run prints |
+| **Closed** ([issue 13][i13]): they show the Tooling as built. The repository's state boards, which show the `elements` command and the built file as planned | The landing, which refreshes them | The state boards show the Tooling whole |
+| **Closed** ([issue 13][i13]) for the public repositories, whose boards are all run ([the run](../13-js-first-release/final-implementation.md#the-real-boards-through-both-commands)). The private repositories' boards are [#13's follow-up](../13-js-first-release/consequences.md#6-follow-ups). The organization's own org work board and the issue boards and work boards of its other repositories, run through both commands | A machine that has their checkouts, before module 1's first release, [#13][i13], at the latest. A board refused in a form that no issue names yet, or a page that is wrong, gets an issue of its own | The forms of the data shown on every real board, and not on the boards of three repositories alone (section 7) |
+| **Closed** ([issue 13][i13]) for the public repositories: every page opened in two browsers, a few of them looked at whole or in part, and what was wrong has issues of its own. The private repositories' are [#13's follow-up](../13-js-first-release/consequences.md#6-follow-ups). The pages that `preview` writes of real boards, looked at in a browser | By hand, before module 1's first release, [#13][i13], at the latest, with the reading of the expected documents that [#11](../11-js-plan-board-tabs/consequences.md#6-follow-ups) leaves. A page that is wrong gets an issue of its own | The pages of real boards seen to look right, and not only written with no fault found |
 | The built file attached to a release | [#13][i13] | The file a consumer takes, at a version and with a hash |
 | The dashboards skill takes the file: its scripts' rules on the boards' data become calls into it | The design's follow-up F2, in the skill's repository, after the first release | One source for the boards' data rules |
 
@@ -209,8 +209,8 @@ later change or a user can run into:
 
 | Gap | What holds it instead | What a break looks like |
 |---|---|---|
-| The built file in a checkout is as old as its last build: `dist/` is ignored and nothing makes the file anew. Between releases its first line gives one version, `0.1.0-SNAPSHOT`, whatever the source was | The build is quick and prints the SHA-256, which tells two files apart; continuous integration makes its own | A person runs last week's file, and a board is drawn as the kinds had it then |
-| The boards of the organization's other repositories, and its own org work board, are not run through the kinds | The boards at hand, of three repositories, and the fixture boards; a refusal names the rule and the place (section 6) | A real board holds a form that no board at hand has, and `elements` refuses it |
+| **Noted 2026-12-29 ([issue 13][i13]):** the first line says `0.1.0` from this change on, released or not. The built file in a checkout is as old as its last build: `dist/` is ignored and nothing makes the file anew. Between releases its first line gives one version, `0.1.0-SNAPSHOT`, whatever the source was | The build is quick and prints the SHA-256, which tells two files apart; continuous integration makes its own | A person runs last week's file, and a board is drawn as the kinds had it then |
+| **Noted 2026-12-29 ([issue 13][i13]):** the public repositories' are run, the private ones' are not. The boards of the organization's other repositories, and its own org work board, are not run through the kinds | The boards at hand, of three repositories, and the fixture boards; a refusal names the rule and the place (section 6) | A real board holds a form that no board at hand has, and `elements` refuses it |
 | Of the real boards in a private repository only counts and the rules that refused are on record | Whoever has that repository can run them again | A board there is refused for a reason its rule alone does not tell, and the record does not say so |
 | The command `dashboards` after an install is started once, by hand, on Linux. No test installs the package, and none starts it by that name on Windows, where npm writes the command that starts it | The gating test of the manifest, for `bin` and the file's first line; on Linux the program started by its own first line | An install on Windows gives a command that does not start, and every test passes |
 | One run does not always print every fault of a work board's data: issues nested deeper than 32 levels are looked for only in a repository's data that has no other fault ([the plan's requirement 2](plan.md#requirements)) | The other faults are printed together, and the run after they are mended prints the nesting. Nothing is written until none is left | A person mends all that was printed, and the next run prints one fault more |
@@ -237,7 +237,8 @@ shown.
   again from its data; a mark that tells whose a document is would be the contract's to add.
 - **A3, Windows behaves as Linux does for the build, the program's first line and the paths: not shown yet.** The
   Windows run on the change's pull request is the first to show it (section 6). If that run fails, the builder or the
-  test changes before the change lands.
+  test changes before the change lands. **Noted 2026-12-29 ([issue 13][i13]):** it holds: both runs of [pull request
+  60][pr60] passed, and the Windows run printed the same bytes as the Linux run.
 - **A4, the program's name `dashboards` meets no other command on a machine that installs it: stands.** It met none in
   the one install made ([`final-implementation.md`, The other runs by
   hand](final-implementation.md#the-other-runs-by-hand)). Of two commands of one name the first on the path runs. Should
@@ -273,3 +274,4 @@ them: the look at the pages of real boards in a browser.
 [i53]: https://github.com/SpartanLaboratories/.dashboards/issues/53
 [i54]: https://github.com/SpartanLaboratories/.dashboards/issues/54
 [i55]: https://github.com/SpartanLaboratories/.dashboards/issues/55
+[pr60]: https://github.com/SpartanLaboratories/.dashboards/pull/60

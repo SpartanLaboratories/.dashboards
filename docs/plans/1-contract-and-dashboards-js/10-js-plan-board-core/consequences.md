@@ -232,7 +232,7 @@ what binds each later unit:
 | The same board in Kotlin | [#20][i20] and [#21][i21] | The board made where no JavaScript runs, held to the same documents |
 | This board's Source Tab, its data file as text, once the Source Tab's form as elements is settled for every board | The design's follow-up F7 | The one Tab of the skill's board that no unit draws |
 | The words and rules of this board from one source, for the skill's scripts and templates and for this kind | The design's follow-ups F2 to F4 | The two copies end (section 7) |
-| **Noted 2026-12-29 ([issue 12][i12]):** run on the boards at hand; the rest stays open. The kind run on the issue boards of the organization's other repositories | [#12][i12], whose `elements` command makes the document of any data file it is given | The forms of the data shown on more files than this repository's own and the skill's four (section 7) |
+| **Closed** ([issue 13][i13]) for the public repositories, whose issue boards are run; the one form refused is [issue 62][i62]. The private repositories' boards are [#13's follow-up](../13-js-first-release/consequences.md#6-follow-ups). **Noted 2026-12-29 ([issue 12][i12]):** run on the boards at hand; the rest stays open. The kind run on the issue boards of the organization's other repositories | [#12][i12], whose `elements` command makes the document of any data file it is given | The forms of the data shown on more files than this repository's own and the skill's four (section 7) |
 | The clause of the skill's guidance on this package's kinds, which names two, the repository work board's and the org work board's (section 5) | The skill's repository, once this kind lands | The clause names each of the three kinds, and the template it goes with |
 | Which issues landed together, said on the two work boards ([issue 52][i52]): at the skill's commit `8fd3dc6` their templates say it in a Row's state, and the kinds `work-board` and `org-work-board` do not | This repository, a change of its own: the two kinds, their fixture boards and expected documents. What this kind draws of it, `landedTogether`, can move up to `src/boards/` then | The document of a work board names the issues that its HTML board names |
 | A Row of a live repository work board whose issue's board stands on the default branch and in no checkout ([issue 53][i53]). The skill keeps a copy of such a board below `docs/plans/.live/default/`, so the Row's address begins `default/docs/plans/`; `repositoryPath` (`src/boards/links.js`) takes that for a folder below `docs/plans/`, and the Row opens a key that no index holds | This repository, a change of its own: `docs/plans/.live/default/` read as the repository's root, as `docs/plans/.live/view/` is read as `docs/plans/` | The Row opens the board of its issue, which this kind draws |
@@ -352,6 +352,7 @@ board shows, and the copies of what an element holds.
 [i53]: https://github.com/SpartanLaboratories/.dashboards/issues/53
 [i54]: https://github.com/SpartanLaboratories/.dashboards/issues/54
 [i55]: https://github.com/SpartanLaboratories/.dashboards/issues/55
+[i62]: https://github.com/SpartanLaboratories/.dashboards/issues/62
 [i69]: https://github.com/SpartanLaboratories/.dashboards/issues/69
 [i73]: https://github.com/SpartanLaboratories/.dashboards/issues/73
 [i74]: https://github.com/SpartanLaboratories/.dashboards/issues/74

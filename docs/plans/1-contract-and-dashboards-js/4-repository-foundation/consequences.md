@@ -77,6 +77,8 @@ later unit, as built:
 - **[#13][i13] `js-first-release`:** the version line in `dashboards-js/package.json`, the tag
   `dashboards-js-<version>`, the CHANGELOG's section `## [dashboards-js 0.1.0] - <date>`, and `"private": true`. The
   gating test's version form accepts `0.1.0`. Node 22 leaves maintenance on 2027-04-30 (section 6).
+  **Noted 2026-12-29 ([issue 13][i13]):** the form takes plain versions alone from this change on, and the lock
+  file's gating test holds its two copies to the manifest's.
 - **[#14][i14] `gradle-build`:** extends `.gitignore` with Gradle's and Kotlin's outputs by lines that do not catch
   `dashboards-js/bin/`, and rewords the file's closing comment, which names the change that adds the Gradle build, once
   those lines are there; takes `.gitattributes` (`gradlew` with LF, and the Windows command scripts stored with LF and
@@ -107,7 +109,7 @@ later unit, as built:
 |---|---|---|
 | **Closed** ([pull request 37][pr37]; section 8). The workflow's first two runs, `dashboards-js (Linux)` and `dashboards-js (Windows)`, both passing, the Windows run's install and type check among their steps | The change's pull request, before it merges | Acceptance 3 of [`plan.md`](plan.md#requirements) shown, and assumptions P2, P4, P5 and P6 settled; what a failed run, another check name or no run at all calls for is in section 8 |
 | The repository settings `CONTRIBUTING.md` names to apply: the ruleset on `main` requiring the two checks, branches up to date, no force push and no deletion; head branches deleted on merge; the branch-update button; Actions, if it was turned off | The repository's settings, by hand, once the workflow has reported its two checks | Continuous integration that gates every merge to `main` |
-| Node 22 leaves maintenance on 2027-04-30: the floor moves to the Node 24 line, `engines.node` and the manifest's gating test's floor with it, `@types/node` to the 24 line, and both runs to that floor | A change of its own; [#13][i13] plans how it stands to module 1's first release if that lands later | Module 1 on a maintained Node line |
+| **Noted 2026-12-29 ([issue 13][i13]):** module 1's first version keeps the floor 22.12.0; the move is a change with a version of its own after it, before 2027-04-30. Node 22 leaves maintenance on 2027-04-30: the floor moves to the Node 24 line, `engines.node` and the manifest's gating test's floor with it, `@types/node` to the 24 line, and both runs to that floor | A change of its own; [#13][i13] plans how it stands to module 1's first release if that lands later | Module 1 on a maintained Node line |
 | A TypeScript release after 7.1.2, or another `@types/node` | A change of its own, the manifest and the lock file together, from a tree with no `node_modules`; for a TypeScript release, the two lists of checks in the gating test of `tsconfig.json`, and the comment above the second, which names 7.1.2 and `alwaysStrict`, compared with the release's `tsc --all` in the same change | The check on the newer compiler, with whatever its new errors ask, and its new checks held as the present ones are |
 | A run of the test sets on a newer Node line | A later unit whose code wants one, as a further matrix entry | The newer line covered, with the two check names unchanged |
 | `CONTRIBUTING.md`'s line for the Kotlin library gives way to the build framework's own values | The design's follow-up F13, after the framework's issues 17 and 21 | One place for the library's version |

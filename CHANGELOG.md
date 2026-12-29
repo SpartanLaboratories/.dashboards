@@ -11,25 +11,39 @@ organization's [versioning rule](https://github.com/SpartanLaboratories/.github/
 
 ### Added
 
+- `.github/workflows/post-footer.yml`, through which the organization's shared workflow removes the Claude Code footer
+  from the descriptions of this repository's issues and pull requests.
+
+## [dashboards-js 0.1.0] - 2026-12-29
+
+The first version of module 1: the abstractions of dashboards in JavaScript, three kinds of board, two commands, and one
+file that carries all of it. A release of it is that file, `dashboards-js.cjs`, made by `npm run build`; it needs Node
+22.12.0 or a later release and nothing beside it, and nothing goes to npm. It reads and writes `board-elements/1`
+documents, and its kinds of board read `work-board/1`, `org-work-board/1` and `/2`, and `plan-board/1`. All of it is
+Experimental, as the contract is: before `1.0.0`, a breaking change is a feature release.
+
+### Added
+
 - The repository's foundation: the README, `CONTRIBUTING.md` with the four version lines, the commands and the
-  repository settings to apply, `.gitignore`, `.gitattributes` and `.editorconfig`; `dashboards-js` as an empty,
-  private package at `0.1.0-SNAPSHOT`, its six test-set folders run by Node's test runner, and gating tests of its
+  repository settings to apply, `.gitignore`, `.gitattributes` and `.editorconfig`; `dashboards-js` as a private
+  package with no dependency at run time, its six test-set folders run by Node's test runner, and gating tests of its
   manifest, its lock file and its type check's configuration; its type check, TypeScript 7.1.2 with `@types/node`
   22.20.8 over the package's JSDoc; continuous integration, `.github/workflows/ci.yml`, with the job `dashboards-js`
   in two runs, Linux and Windows, at Node 22.12.0; `contract/` and `docs/` with their READMEs.
 - The contract, in `contract/`: the JSON Schemas `board-elements/1`, `board-index/1` and `board-tokens/1`, in JSON
   Schema 2020-12; the boards' tones, text roles and states as `contract/tokens/tokens.json`; valid, invalid and newer
-  documents for each schema, each held to its record, and the fixture boards' index, which lists no board yet; a pinned
-  copy of SpartanUI's vocabulary for the check of the element kinds; and the tests that hold them, in the gating set
-  and, against a SpartanUI checkout beside this repository's, in the integration set. `dashboards-js` gains Ajv
-  8.20.0, pinned exactly, as the development dependency its tests import, and continuous integration installs from
-  the lock file before the test sets in both runs.
+  documents for each schema, each held to its record, and the fixture boards' index; a pinned copy of SpartanUI's
+  vocabulary for the check of the element kinds; and the tests that hold them, in the gating set and, against a
+  SpartanUI checkout beside this repository's, in the integration set. Its stamp refuses a time that names no instant:
+  a month or a day that does not exist, 29 February of a year that is not a leap year, an hour of 24, and a minute or a
+  second of 60. `dashboards-js` gains Ajv 8.20.0, pinned exactly, as the development dependency its tests import, and
+  continuous integration installs from the lock file before the test sets in both runs.
 - Elements and Board kinds in `dashboards-js`: one constructor for each of the 31 kinds of element, the 7 marks, the 7
   actions and the 4 placements and one for the top level, each returning a frozen plain value in the writer's form;
   `validate`, which reads a `board-elements/1` document as a reader of the contract reads it and returns every problem,
-  each by its keyword or rule and its place; the registry of board kinds, an immutable value shipped with none, which
-  finds a data document's kind by the schema it names; the package's one entry point, which also exports the JSDoc types
-  of a tree, of a problem and of the registry; and tests of them on the contract's documents. A string too long for the
+  each by its keyword or rule and its place; the registry of board kinds, an immutable value, which finds a data
+  document's kind by the schema it names; the package's one entry point, which also exports the JSDoc types of a tree,
+  of a problem and of the registry; and tests of them on the contract's documents. A string too long for the
   JavaScript engine to test against one of the schema's patterns is refused as one the pattern does not take. The
   contract gains twelve invalid documents: six for a time that names no instant, one for a tone that is no string, and
   five for an element of a kind a reader does not know with no usable key.
@@ -60,8 +74,6 @@ organization's [versioning rule](https://github.com/SpartanLaboratories/.github/
   fixture boards, their index's entries and their expected documents: the dashboards skill's four, copied with every
   name made up, and twelve for what those never show. It names two more forms of selection key, an option and a section
   of a document.
-- `.github/workflows/post-footer.yml`, through which the organization's shared workflow removes the Claude Code footer
-  from the descriptions of this repository's issues and pull requests.
 - The other Tabs of the issue board in `dashboards-js`: Decisions; As built, with Final state, Who feels it,
   Consequences and How it was built; Tests; and on a tracking issue's board Landing Order and Run record, its units'
   landed runs side by side, their runs on one clock, and the units filed and landed. The board's Context stands at its
@@ -76,11 +88,9 @@ organization's [versioning rule](https://github.com/SpartanLaboratories/.github/
   `dist/dashboards-js.cjs`, all of module 1 as one CommonJS file for Node, made from the source by `npm run build` with
   nothing installed, which runs as the program does and can be required; the program's name `dashboards`, by the
   manifest's `bin`; and a step in both runs of continuous integration that makes the file.
-
-### Changed
-
-- The contract's stamp now refuses a time that names no instant: a month or a day that does not exist, 29 February of
-  a year that is not a leap year, an hour of 24, and a minute or a second of 60.
+- How `dashboards-js` is released, in `CONTRIBUTING.md`: by hand, from a commit on `main`, as the one built file with
+  its size and its SHA-256 in the release's notes. The manifest's gating test refuses a version with `-SNAPSHOT`, and
+  the lock file's holds both its copies of the version to the manifest's.
 
 ### Fixed
 

@@ -90,7 +90,7 @@ their first unit on. Neither starts the other.
 - The tests of the fixture boards read them once, in `test/gating/boards/support.js`. An expected document is written by
   `node test/gating/boards/write-expected.js`, run from `dashboards-js/`, then drawn with the preview and read through
   in a browser before it is committed. Only where no browser is at hand may that reading wait, until before the
-  package's first release at the latest: the document is then read through as text before it is committed, and the
+  package's next release at the latest: the document is then read through as text before it is committed, and the
   record of the change names it among the readings still owed.
 - The test sets are `gating`, `component`, `integration`, `deterministic`, `e2e` and `nonfunctional`. uat is an
   assessment, not a test the runner runs, and has no folder.
@@ -202,27 +202,67 @@ has failed already. No test reads the workflow: a change to it keeps the rules b
 
 ## Versioning
 
-The repository has four version lines. Each is set in one place, and the artifacts of a line share its version:
+The repository has four version lines. Each is set where the table says, and the artifacts of a line share its version:
 
 | Line | Where it is set | Shared by |
 |---|---|---|
-| `dashboards-js` | `version` in `dashboards-js/package.json` | `dashboards-js` alone |
+| `dashboards-js` | `version` in `dashboards-js/package.json`, which `dashboards-js/package-lock.json` repeats in two places | `dashboards-js` alone |
 | the Kotlin library | the build scripts of `dashboards-core` and `dashboards-desktop`, one value in both, until the organization's build framework holds the values a library's modules share (follow-up F13 of the design) | `dashboards-core` and `dashboards-desktop` |
 | the Compose applications | the build scripts of `app-compose`, `app-compose-desktop`, `app-compose-web` and `app-compose-server`, one value in all four | those four projects |
 | the desktop application drawn with SpartanUI | the build script of `app-spartan-desktop` | `app-spartan-desktop` alone |
 
 The modules of the last three lines are named as their own work will create them: none exists yet.
 
-- Each line is at `0.1.0-SNAPSHOT` until its first release, as `0.1.0`. Before `1.0.0`, a breaking change is a feature
-  release, as SpartanGraphics reads 0.x, until a deliberate `1.0.0`.
+- Each line is at `0.1.0-SNAPSHOT` until the change that prepares its first release sets `0.1.0`. Before `1.0.0`, a
+  breaking change is a feature release, as SpartanGraphics reads 0.x, until a deliberate `1.0.0`.
+- `npm version <version> --no-git-tag-version`, run from `dashboards-js/`, sets the version of `dashboards-js` in all
+  three places. `npm ci` says nothing where they differ; the lock file's gating test fails.
+- The version of `dashboards-js` moves with the change that a consumer sees, as it lands, and never carries `-SNAPSHOT`
+  again. A change that lands while the version set is not released yet moves none: it is released with that version, and
+  its entry goes into that version's section of `CHANGELOG.md`.
 - A release is tagged `dashboards-js-<version>`, `dashboards-core-<version>`, `dashboards-desktop-<version>`,
   `app-compose-<version>` or `app-spartan-desktop-<version>`.
 - A fix to `dashboards-js` moves MinorChange and never takes a trailing letter, which npm would read as a pre-release
-  ordered below the plain version. The manifest's gating test refuses one.
+  ordered below the plain version, as it reads `-SNAPSHOT`. The manifest's gating test refuses both.
 - A `build:`, `ci:`, `docs:` or `test:` change moves no version.
 - The contract has no line of its own: a schema's major is its version. A change to it moves the version of each
   module whose consumer would see a difference.
 - Each module version has its own section of `CHANGELOG.md`.
+
+## Releasing `dashboards-js`
+
+No workflow makes a release, and landing a change makes none: the maintainer makes it by hand, with an account that may
+push a tag and make a release. It is made from the merge commit on `main` of the last change to `dashboards-js/`, once
+both runs of continuous integration have passed on that commit. Each of them prints the size and the SHA-256 of the file
+in its step `Built file`.
+
+1. Check that commit out clean, and from its `dashboards-js/` run `npm ci`, `npm test`, `npm run typecheck` and
+   `npm run build`, which prints the same size and SHA-256. Where one differs, stop.
+2. Tag the commit with an annotated tag, and push the tag alone:
+
+   ```sh
+   git tag -a dashboards-js-<version> <commit> -m "dashboards-js-<version>"
+   git push origin dashboards-js-<version>
+   ```
+
+3. From the same folder, make the release. Its notes are the version's section of `CHANGELOG.md`, then the file's size
+   and SHA-256, the commit and the defects known at the release:
+
+   ```sh
+   gh release create dashboards-js-<version> dist/dashboards-js.cjs --verify-tag --title "dashboards-js-<version>" --notes-file <file>
+   ```
+
+4. Download the file into an empty folder and compare its size and its SHA-256 with the notes:
+
+   ```sh
+   gh release download dashboards-js-<version> --pattern dashboards-js.cjs --dir <folder>
+   ```
+
+   Where one differs, delete the release, keep the tag and do step 3 again. Once the repository's releases are
+   immutable, the tag of a deleted one cannot be used again: the next version is released instead.
+
+A tag that is pushed is never moved, and a file that step 4 has found right is never replaced: what a release has wrong,
+the next version mends.
 
 ## Repository settings
 

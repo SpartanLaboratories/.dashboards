@@ -149,8 +149,8 @@ later unit is pinned to the architecture's slice. The values fixed at each seam 
 | The repository's state boards, which show `dashboards-js` with two systems and no command | The landing, which refreshes them | The state boards show the Preview system and the first command of the Tooling system |
 | **Closed** ([issue 8][i8]): the three expected documents, read through in the preview. The first expected document read through in the preview | [#8][i8] | A document seen before it is committed |
 | **Closed** ([issue 12][i12]). The `elements` command beside `preview`, and the one built file with the page's script unchanged | [#12][i12] | A data file's document written, and the tool as one file |
-| The preview checked in Firefox and in Safari, where neither is at hand when this lands | The first change to the preview on a machine that has them; the first release, [#13][i13], at the latest | The page shown in the two browsers it was not run in ([`plan.md`, Assumptions](plan.md#assumptions), A1) |
-| Three parts of the check by hand, not seen in Edge or Chrome: a reload that keeps the checkbox ticked, the print preview's own window, the page having been printed to PDF, and a contrast theme of the system itself, forced colours having been seen by the browsers' own switch ([`final-implementation.md`, The browser checks](final-implementation.md#the-browser-checks)) | The next check of the preview by hand | Steps 4, 5 and 6 of the check seen whole |
+| **Noted 2026-12-29 ([issue 13][i13]):** the eight steps pass in Firefox 155 and in WebKit 26.6, the engine of Safari ([the readings](../13-js-first-release/final-implementation.md#the-preview-in-firefox-and-webkit)); Safari itself stays open. The preview checked in Firefox and in Safari, where neither is at hand when this lands | The first change to the preview on a machine that has them; the first release, [#13][i13], at the latest | The page shown in the two browsers it was not run in ([`plan.md`, Assumptions](plan.md#assumptions), A1) |
+| **Noted 2026-12-29 ([issue 13][i13]):** the reload that keeps the checkbox ticked is seen in Firefox; WebKit's reload, made by a script, cleared it. The print preview's window and a contrast theme of the system stay open. Three parts of the check by hand, not seen in Edge or Chrome: a reload that keeps the checkbox ticked, the print preview's own window, the page having been printed to PDF, and a contrast theme of the system itself, forced colours having been seen by the browsers' own switch ([`final-implementation.md`, The browser checks](final-implementation.md#the-browser-checks)) | The next check of the preview by hand | Steps 4, 5 and 6 of the check seen whole |
 
 ## 7. Known gaps
 
@@ -160,7 +160,7 @@ limits the plan accepts, among them a connector that runs over a box and a write
 
 | Gap | What holds it instead | What a break looks like |
 |---|---|---|
-| The page in Firefox and in Safari, neither of which was run: that they lay it out as Edge and Chrome do rests on the specifications and on the engines' source | The follow-up of section 6; each connector stands in words and each Orbit in a list, whatever the browser draws | In one of the two a line ends beside its box, or an Orbit's items leave their circles, while every test passes |
+| **Noted 2026-12-29 ([issue 13][i13]):** run in Firefox and in WebKit, where every line ends on its box and every Orbit's items stand on their circles; Safari itself has not been run. The page in Firefox and in Safari, neither of which was run: that they lay it out as Edge and Chrome do rests on the specifications and on the engines' source | The follow-up of section 6; each connector stands in words and each Orbit in a list, whatever the browser draws | In one of the two a line ends beside its box, or an Orbit's items leave their circles, while every test passes |
 | How any browser lays the page out, moves it and prints it, since none runs in a test set ([`plan.md`, What cannot be automated](plan.md#what-cannot-be-automated)) | The tests that read the stylesheet's rules and those that run the page's script on a stand-in for a browser; the eight steps of `CONTRIBUTING.md`, by hand, after each change to the styles, the script or the markup | A change passes every test, and a line ends off its box or a box has lost its edge |
 | The README's section on the command and the steps of `CONTRIBUTING.md`, which no test reads | The README's command, run once as written ([`final-implementation.md`, Measurements](final-implementation.md#measurements)); the steps, done as written | An option or a file is renamed, the two still name the old one, and every test passes |
 | A part of a bar with a share of 0, of which nothing is drawn: a Tracer's line ends on the bar's strip where the part would stand, 16 to 198 px from the words that name the part in the bars measured | The part's words under the strip, with its value and its share; the Tracer's words at its own element, which name the part | A line that seems to come from the part beside it |
@@ -185,7 +185,8 @@ built file is [#12][i12]'s.
 
 - **A1, Firefox and Safari lay the page out as Chrome and Edge do: to be shown.** Neither was run (section 7). Edge 159
   and Chrome 159 gave the same outcome at every step of the check
-  ([`final-implementation.md`, The browser checks](final-implementation.md#the-browser-checks)).
+  ([`final-implementation.md`, The browser checks](final-implementation.md#the-browser-checks)). **Noted
+  2026-12-29 ([issue 13][i13]):** Firefox and WebKit, the engine of Safari, gave it too; Safari itself stays open.
 - **A2, a browser of 2024 or later: held** in Edge 159 and Chrome 159. No older one was run. With the rules that need
   `:has()` made void in the two, a Group that a line joins is as wide as the page and has its faint edge there, on which
   the line ends, as the plan says.
@@ -200,7 +201,8 @@ built file is [#12][i12]'s.
 - **A5, a document reaches the preview as `JSON.parse` or the constructors make it: held** by the command, the one
   caller of `previewPage`, which only parses. Another caller has [#41][i41] to mind.
 - **A6, the page is opened from disk or from a server with no stricter policy of its own: held** from disk, in both
-  browsers. No server was tried.
+  browsers. No server was tried. **Noted 2026-12-29 ([issue 13][i13]):** in Firefox and WebKit the pages were served
+  by a local server, and every step passed.
 - **A7, no other program's file begins with `PAGE_START`: as assumed.** No such file is known, and no test looks for
   one.
 
