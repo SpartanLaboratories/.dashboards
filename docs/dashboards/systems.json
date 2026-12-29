@@ -8,13 +8,13 @@
       "kind": "repo",
       "parent": null,
       "status": "built",
-      "function": "One repository for dashboards, apart from any one way of drawing them: the contract as data and, of dashboards-js, Elements, Board kinds, the Preview, the Tooling with its first command and the Board definitions of a repository's work board, an organization's and an issue's, are built; the other modules' code is planned.",
+      "function": "One repository for dashboards, apart from any one way of drawing them: the contract as data and, of dashboards-js, Elements, Board kinds, the Preview, the Tooling with its two commands and its one built file, and the Board definitions of a repository's work board, an organization's and an issue's, are built; the other modules' code is planned.",
       "paths": [
         "."
       ],
       "version": null,
-      "asIs": {"ref": "feat/issue-11-js-plan-board-tabs", "sha": "b2b1fc4", "date": "2026-12-29T00:41:36Z"},
-      "lastAmended": {"issue": 11, "sha": "b2b1fc4"},
+      "asIs": {"ref": "feat/issue-12-js-tooling", "sha": "0a0f9b1", "date": "2026-12-29T07:09:08Z"},
+      "lastAmended": {"issue": 12, "sha": "0a0f9b1"},
       "board": "index.html",
       "dsl": "workspace.dsl",
       "partPaths": {
@@ -45,7 +45,8 @@
         ],
         "repo.js.tooling": [
           "dashboards-js/src/cli/",
-          "dashboards-js/bin/"
+          "dashboards-js/bin/",
+          "dashboards-js/scripts/"
         ]
       }
     },
@@ -55,7 +56,7 @@
       "kind": "system",
       "parent": null,
       "status": "built",
-      "function": "Module 1: the abstractions of dashboards in JavaScript; built so far are Elements and Board kinds behind one entry point, the definitions of the three kinds of board, which its registry holds, and the Preview, reached by the Tooling's preview command, in a private package whose six test sets hold the contract too.",
+      "function": "Module 1: the abstractions of dashboards in JavaScript; built so far are Elements and Board kinds behind one entry point, the definitions of the three kinds of board, which its registry holds, the Preview, and the Tooling, whose two commands run them and whose build makes the package into one file, in a private package whose six test sets hold the contract too.",
       "paths": [
         "dashboards-js/"
       ],
@@ -67,8 +68,8 @@
       "c4": {
         "workspace.dsl": "repo.js"
       },
-      "asIs": {"ref": "feat/issue-9-js-org-work-board", "sha": "f68a562", "date": "2026-12-26T05:29:20Z"},
-      "lastAmended": {"issue": 9, "sha": "f68a562"}
+      "asIs": {"ref": "feat/issue-12-js-tooling", "sha": "0a0f9b1", "date": "2026-12-29T07:09:08Z"},
+      "lastAmended": {"issue": 12, "sha": "0a0f9b1"}
     },
     {
       "slug": "contract",
@@ -170,10 +171,11 @@
       "kind": "system",
       "parent": "dashboards-js",
       "status": "built",
-      "function": "Runs the module's systems from the command line: its preview command is built; its elements command and the one built file of module 1 are planned.",
+      "function": "Runs the module's systems from the command line: its elements command makes a board's data into its document, its preview command draws a document, and its build makes the one built file that carries all of module 1.",
       "paths": [
         "dashboards-js/src/cli/",
-        "dashboards-js/bin/"
+        "dashboards-js/bin/",
+        "dashboards-js/scripts/"
       ],
       "version": "0.1.0-SNAPSHOT",
       "plannedBy": {
@@ -186,8 +188,8 @@
         "dashboards-js-tooling/workspace.dsl": "repo.tooling",
         "workspace.dsl": "repo.js.tooling"
       },
-      "asIs": {"ref": "feat/issue-7-js-preview", "sha": "7aa0eee", "date": "2026-12-25T09:06:57Z"},
-      "lastAmended": {"issue": 7, "sha": "7aa0eee"}
+      "asIs": {"ref": "feat/issue-12-js-tooling", "sha": "0a0f9b1", "date": "2026-12-29T07:09:08Z"},
+      "lastAmended": {"issue": 12, "sha": "0a0f9b1"}
     },
     {
       "slug": "dashboards-js-board-definitions",
