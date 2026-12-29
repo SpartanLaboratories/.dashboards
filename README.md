@@ -24,7 +24,7 @@ tests that hold them. Modules 2 to 4 are planned, and each waits for something:
 
 | Module | Folders | What it is | State |
 |---|---|---|---|
-| 1 | `dashboards-js/` | a JavaScript module that holds the abstractions of dashboards: what a dashboard is, apart from any one way of drawing it | Elements, Board kinds and Preview built; three kinds of board, the repository work board, the org work board and the issue board, whose Tabs Design and Timeline are built |
+| 1 | `dashboards-js/` | a JavaScript module that holds the abstractions of dashboards: what a dashboard is, apart from any one way of drawing it | Elements, Board kinds and Preview built; three kinds of board, the repository work board, the org work board and the issue board, all but its Tab Source |
 | 2 | `dashboards-core/`, `dashboards-desktop/` | a Kotlin library that holds the same abstractions for Kotlin code, and everything the Kotlin applications share that draws nothing | planned |
 | 3 | `app-compose/`, `app-compose-desktop/`, `app-compose-web/`, `app-compose-server/` | a rewrite from the ground up, in Kotlin with Compose Multiplatform, for the web and the desktop | planned |
 | 4 | `app-spartan-desktop/` | a desktop application that displays the dashboards locally, drawn with SpartanUI | planned |
@@ -174,9 +174,14 @@ repository's own file.
 The kind `plan-board` reads an issue board's data file, `plan.json` (schema `plan-board/1`), of an issue, of a tracking
 issue or of a roadmap, and makes its `board-elements/1` document: the header; the run, with its StepBar, the step it is
 at and each finished step in a Tab of its own; the Tab `Design`, a Row for each part of the change with its gap, what
-was weighed, the verdict and what was built; the Tab `Timeline`, with the time each step took and five Tiles; for a
-tracking issue a Row for each unit, their chain and a Card for each unit at work; and an inspector entry for each Row,
-option and section of a document. Its other Tabs are planned. From `dashboards-js/`, this module runs as written:
+was weighed, the verdict and what was built; the Tab `Timeline`, with the time each step took and five Tiles; the Tab
+`Decisions`, every option by the verdict it got; the Tab `As built`, with what was built and every difference from the
+plan, who feels it, its consequences, and how it was built, stage by stage and folder by folder; and the Tab `Tests`,
+the test classes by what the change did to them and by Row. A tracking issue's board has a Row for each unit, their
+chain, a Card for each unit at work, the Tab `Landing Order` and, once a unit has a run or a filing day, the Tab `Run
+record`. The board's Context stands at its foot, with the roadmap, the follow-ups, the trail, the documents and the
+notes, and the inspector has an entry for everything that can be chosen. The HTML board's Tab `Source` has no
+counterpart here. From `dashboards-js/`, this module runs as written:
 
 ```js
 import { readFileSync } from "node:fs";
@@ -186,7 +191,8 @@ const file = "../contract/fixtures/boards/example-owner/example-repo/docs/plans/
 const data = JSON.parse(readFileSync(file, "utf8"));
 const outcome = boardKindOfDocument(boardKinds, data)?.makeTree([data]);
 if (outcome?.success) {
-  console.log(outcome.value.tabs?.map((tab) => tab.text)); // [ 'Design', 'Timeline' ]
+  console.log(outcome.value.tabs?.map((tab) => tab.text)); // [ 'Design', 'Timeline', 'Decisions', 'As built',
+  // 'Tests', 'Landing Order', 'Run record' ]
 } else {
   console.log(outcome?.problems ?? "no kind of board reads this document");
 }
