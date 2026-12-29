@@ -1,11 +1,11 @@
 {
   "schema": "work-board/1",
   "repo": "SpartanLaboratories/.dashboards",
-  "generated": "2026-12-29T17:55:56Z",
+  "generated": "2026-12-29T19:02:24Z",
   "asOf": "2026-12-29",
   "tree": {
     "ref": "main",
-    "sha": "a2e0643"
+    "sha": "ce7f533"
   },
   "links": {
     "repoBoard": "../dashboards/index.html"
@@ -74,6 +74,12 @@
       "issue": 1,
       "title": "The contract and dashboards-js: the repository, the contract and module 1 up to its first release",
       "board": "1-contract-and-dashboards-js/dashboard.html"
+    },
+    {
+      "key": "other",
+      "issue": null,
+      "title": "Other runs, oldest first",
+      "board": null
     }
   ],
   "rows": [
@@ -90,9 +96,9 @@
       "branch": null,
       "system": null,
       "step": "implementation",
-      "detail": "8 of 10 units landed; #12 complete, awaiting its landing; #13 up next.",
+      "detail": "9 of 10 units landed; #13 up next.",
       "since": "2026-12-20T01:34:57Z",
-      "updated": "2026-12-29T07:24:18Z",
+      "updated": "2026-12-29T08:57:06Z",
       "qa": [],
       "qaMax": 3,
       "status": "building",
@@ -100,33 +106,23 @@
       "landed": null,
       "reconciliation": {
         "state": "partial",
-        "landed": 8,
+        "landed": 9,
         "total": 10
       },
       "active": false,
       "chain": {
         "total": 10,
-        "landed": 8,
+        "landed": 9,
         "dropped": 0,
         "deferred": 0,
         "left": 0,
         "planned": false,
         "done": false,
-        "current": [
-          {
-            "issue": 12,
-            "slug": "js-tooling",
-            "step": "document"
-          }
-        ],
+        "current": [],
         "next": {
           "issue": 13,
           "slug": "js-first-release",
-          "blockedBy": [
-            {
-              "issue": 12
-            }
-          ]
+          "blockedBy": []
         },
         "units": [
           {
@@ -181,7 +177,7 @@
             "n": 9,
             "issue": 12,
             "name": "The tooling and the built file",
-            "state": "current"
+            "state": "done"
           },
           {
             "n": 10,
@@ -2628,12 +2624,12 @@
       ],
       "board": "1-contract-and-dashboards-js/12-js-tooling/dashboard.html",
       "folder": "1-contract-and-dashboards-js/12-js-tooling/",
-      "branch": "feat/issue-12-js-tooling",
+      "branch": null,
       "system": "dashboards-js-tooling",
-      "step": "document",
-      "detail": "Document: 6 of 6 stages done; every stage done.",
-      "since": "2026-12-29T07:21:07Z",
-      "updated": "2026-12-29T08:44:23Z",
+      "step": "landed",
+      "detail": "Landed in PR #60.",
+      "since": "2026-12-29T08:59:37Z",
+      "updated": "2026-12-29T08:59:37Z",
       "qa": [
         {
           "pass": 1,
@@ -2683,15 +2679,20 @@
         }
       ],
       "qaMax": 3,
-      "status": "complete",
+      "status": "landed",
       "fixOf": null,
-      "landed": null,
+      "landed": {
+        "pr": 60,
+        "merge": "1e91d67a1d01e0b56abce23344921b6120c3c7b8",
+        "version": null,
+        "date": "2026-12-29"
+      },
       "reconciliation": {
-        "state": "partial",
+        "state": "as-built",
         "landed": null,
         "total": null
       },
-      "active": true,
+      "active": false,
       "systemName": "Tooling",
       "run": {
         "visits": [
@@ -2802,15 +2803,41 @@
             "from": "2026-12-29T07:21:07Z",
             "to": "2026-12-29T07:21:07Z",
             "ms": 0
+          },
+          {
+            "step": "document",
+            "label": "Document",
+            "family": "landing",
+            "shade": 0,
+            "from": "2026-12-29T07:21:07Z",
+            "to": "2026-12-29T08:47:58Z",
+            "ms": 5211000
+          },
+          {
+            "step": "landing",
+            "label": "Landing",
+            "family": "landing",
+            "shade": 50,
+            "from": "2026-12-29T08:47:58Z",
+            "to": "2026-12-29T08:48:42Z",
+            "ms": 44000
+          },
+          {
+            "step": "merge",
+            "label": "Merge",
+            "family": "landing",
+            "shade": 100,
+            "from": "2026-12-29T08:48:42Z",
+            "to": "2026-12-29T08:52:30Z",
+            "ms": 228000
           }
         ],
-        "activeMs": 13714000,
+        "activeMs": 19197000,
         "untimed": 1,
         "rows": 11,
         "asBuilt": {
           "amended": 4,
-          "as-planned": 4,
-          "pending": 3
+          "as-planned": 7
         },
         "qa": [
           {
@@ -2845,7 +2872,7 @@
           }
         ],
         "sized": "2026-12-29T03:28:03Z",
-        "merged": null
+        "merged": "2026-12-29T08:52:30Z"
       },
       "group": "1",
       "order": 9
@@ -2928,15 +2955,130 @@
       "reconciliation": null,
       "active": false,
       "next": true,
-      "blockedBy": [
-        {
-          "issue": 12
-        }
-      ],
+      "blockedBy": [],
       "systemName": "dashboards-js",
       "run": null,
       "group": "1",
       "order": 10
+    },
+    {
+      "issue": 69,
+      "title": "Some words of the issue boards' kind say what the data does not",
+      "state": "OPEN",
+      "created": "2026-12-29",
+      "parent": null,
+      "waitsOn": [],
+      "blocks": [],
+      "board": "69-board-words/dashboard.html",
+      "folder": "69-board-words/",
+      "branch": "fix/issue-69-board-words",
+      "system": "dashboards-js-board-definitions",
+      "step": "document",
+      "detail": "Document: 5 of 6 stages done; Document commit current.",
+      "since": "2026-12-29T18:28:30Z",
+      "updated": "2026-12-29T18:59:30Z",
+      "qa": [
+        {
+          "pass": 1,
+          "verdict": "changes-requested",
+          "date": "2026-12-29",
+          "at": "2026-12-29T18:25:15Z",
+          "findings": {
+            "test": 1,
+            "code": 3
+          },
+          "severity": {
+            "minor": 4,
+            "other": 0
+          },
+          "route": "on-the-spot",
+          "note": "Nothing is wrong on any example board. Of 1,488 tests 1,487 pass, and one is skipped: the case of a path in Windows' long form. Changes requested, with four minor findings, all answered on the spot: one in the tests and three counted as code. In the tests: no case held three details of the rule on `not yet`, and three assertions hold them now. Counted as code: a tracking board whose data names no steps can say `not recorded` of a later step at its landing, which is kept and named in the plan as a risk; the CHANGELOG and the note in the plan of #11 said too much of a dropped unit, and now say that the Landing Order still draws what depends on it; and the plan named the wrong test as the one skipped.",
+          "inPlace": "fixed"
+        }
+      ],
+      "qaMax": 3,
+      "status": "building",
+      "fixOf": null,
+      "landed": null,
+      "reconciliation": {
+        "state": "partial",
+        "landed": null,
+        "total": null
+      },
+      "active": true,
+      "systemName": "Board definitions",
+      "run": {
+        "visits": [
+          {
+            "step": "plan",
+            "label": "Plan",
+            "family": "planning",
+            "shade": 100,
+            "from": "2026-12-29T17:30:28Z",
+            "to": "2026-12-29T18:07:20Z",
+            "ms": 2212000
+          },
+          {
+            "step": "branch",
+            "label": "Branch",
+            "family": "build",
+            "shade": 0,
+            "from": "2026-12-29T18:07:20Z",
+            "to": "2026-12-29T18:07:52Z",
+            "ms": 32000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-12-29T18:07:52Z",
+            "to": "2026-12-29T18:17:30Z",
+            "ms": 578000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 1",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-29T18:17:30Z",
+            "to": "2026-12-29T18:25:15Z",
+            "ms": 465000
+          },
+          {
+            "step": "remediation",
+            "label": "Correction",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-29T18:25:15Z",
+            "to": "2026-12-29T18:28:30Z",
+            "ms": 195000
+          }
+        ],
+        "activeMs": 3482000,
+        "untimed": 1,
+        "rows": 8,
+        "asBuilt": {
+          "as-planned": 6,
+          "amended": 2
+        },
+        "qa": [
+          {
+            "pass": 1,
+            "verdict": "changes-requested",
+            "at": "2026-12-29T18:25:15Z",
+            "findings": {
+              "test": 1,
+              "code": 3
+            },
+            "route": "on-the-spot"
+          }
+        ],
+        "sized": "2026-12-29T17:30:28Z",
+        "merged": null
+      },
+      "group": "other",
+      "order": 0
     }
   ],
   "roadmap": [
@@ -3135,6 +3277,20 @@
     }
   ],
   "unscheduled": [
+    {
+      "issue": 74,
+      "title": "Words of a finished issue board still say \"yet\" of what will not come",
+      "labels": [],
+      "created": "2026-12-29",
+      "system": "dashboards-js-board-definitions"
+    },
+    {
+      "issue": 73,
+      "title": "A unit read as landed from its own repository is still listed as a blocker",
+      "labels": [],
+      "created": "2026-12-29",
+      "system": "dashboards-js-board-definitions"
+    },
     {
       "issue": 71,
       "title": "The org work board links a repository's name to GitHub, not to its work board",

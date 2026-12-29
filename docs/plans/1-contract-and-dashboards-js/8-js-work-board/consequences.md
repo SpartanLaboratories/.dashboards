@@ -185,6 +185,7 @@ pinned to the architecture's slice. What passes at each seam is in
 | The clock's axis in the reader's own zone: its hour marks, its midnights and the names of its days | The Compose renderer, [#25][i25] and [#26][i26], which holds each piece's start and end as a time | The hour of the day on the axis, as the HTML board shows it |
 | **Closed** ([issue 11][i11]): the issue board's other Tabs, and two more fixture boards. **Noted 2026-12-27 ([issue 10][i10]):** the issue and tracking boards' sixteen are added. **Noted 2026-12-26 ([issue 9][i9]):** the org work board's is added. The other kinds of board, each with its fixture board | [#9][i9] to [#11][i11] | The registry complete, and every board held to an expected document |
 | The processor of the machine these measurements were made on, which gives wrong values now and then, its first core above all; found beside this unit and no part of it ([`plan.md`, Risks & edge cases](plan.md#risks--edge-cases)) | The machine: a check and a repair of its processor; no code of this repository | A failing run there, and a document written there, that need no second look |
+| **Noted 2026-12-29 ([issue 69][i69]):** the words of a visit that a window cuts, held in each Kotlin work board by a case of its own, since no expected document of a work board cuts one | [#18][i18] and [#19][i19] | A Kotlin clock that gives such a visit its whole length alone fails a case, where every expected document passes it |
 
 ## 7. Known gaps
 
@@ -193,7 +194,7 @@ them, is in its [Risks & edge cases](plan.md#risks--edge-cases) and holds as it 
 
 | Gap | What holds it instead | What a break looks like |
 |---|---|---|
-| The skill's template and this kind say the same words, and nothing ties the two: the words, glyphs and rules are ported from the template at one commit | The clause in the skill's guidance (section 5); the read-through beside the HTML board of the same data ([`plan.md`, The expected documents](plan.md#the-expected-documents)) | A state gains a word in the template, and the HTML board and the tree name one Row differently |
+| **Noted 2026-12-29 ([issue 69][i69]):** they now differ where a visit that a clock's window cuts reads `<part> of <whole> in this window` ([what was built](../../69-board-words/final-implementation.md)). The skill's template and this kind say the same words, and nothing ties the two: the words, glyphs and rules are ported from the template at one commit | The clause in the skill's guidance (section 5); the read-through beside the HTML board of the same data ([`plan.md`, The expected documents](plan.md#the-expected-documents)) | A state gains a word in the template, and the HTML board and the tree name one Row differently |
 | The data's forms against the generator that writes them: no schema states the shape of `board.json`, and the kind refuses a whole board for one read field of another form | A problem names the field, its rule and its place; a field the kind does not read is ignored, whatever it holds; the forms were counted in the data at hand ([`plan.md`, Current state](plan.md#current-state)) | The generator writes a number as a string, and the board makes no tree, though its HTML still draws |
 | A rule of the data that none of the three fixture boards exercises, which the two languages may read differently. Three are known, each a departure of the build from the plan: [an odd backtick](final-implementation.md#d2-an-odd-backtick), [the Legend's entry for a review not used](final-implementation.md#d7-the-legends-entry-for-a-review-not-used) and [the line of a run with no recorded times](final-implementation.md#d8-the-line-of-a-run-with-no-recorded-times) | The third board, made for the cases the skill's two never show; the case that asks for every known state in an expected document; each kind's own component tests | The two languages draw one real board differently while both equal every expected document |
 | Faulty data: no document of the contract holds what a kind gives for it, its rule ids and places among it | The component tests of this kind and its case that damages the data at every place, in JavaScript alone | The Kotlin kind draws a board that this one refuses, and every test of both passes |
@@ -235,6 +236,7 @@ are written percent-encoded.
 [i15]: https://github.com/SpartanLaboratories/.dashboards/issues/15
 [i16]: https://github.com/SpartanLaboratories/.dashboards/issues/16
 [i18]: https://github.com/SpartanLaboratories/.dashboards/issues/18
+[i19]: https://github.com/SpartanLaboratories/.dashboards/issues/19
 [i22]: https://github.com/SpartanLaboratories/.dashboards/issues/22
 [i25]: https://github.com/SpartanLaboratories/.dashboards/issues/25
 [i26]: https://github.com/SpartanLaboratories/.dashboards/issues/26
@@ -243,4 +245,5 @@ are written percent-encoded.
 [i41]: https://github.com/SpartanLaboratories/.dashboards/issues/41
 [i42]: https://github.com/SpartanLaboratories/.dashboards/issues/42
 [i43]: https://github.com/SpartanLaboratories/.dashboards/issues/43
+[i69]: https://github.com/SpartanLaboratories/.dashboards/issues/69
 [pr46]: https://github.com/SpartanLaboratories/.dashboards/pull/46

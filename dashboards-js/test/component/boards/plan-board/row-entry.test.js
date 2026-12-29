@@ -241,7 +241,7 @@ describe("src/boards/plan-board/row-entry.js", () => {
           live: { step: "plan", branch: "feat/b" },
         },
       },
-      { id: "c", unit: { n: 3 } },
+      { id: "c", unit: { n: 3, blockedBy: [8] } },
       {
         id: "d",
         unit: { issue: 8, slug: "four", folder: "../8-d/", board: "../8-d/dashboard.html" },
@@ -263,6 +263,12 @@ describe("src/boards/plan-board/row-entry.js", () => {
     const unnumbered = entryOf(fields, "o/r#8");
     assert.deepEqual(unnumbered.lines("about/row/d/built/unit/name"), ["#8 four"]);
     assert.equal(unnumbered.has("about/row/d/built/unit/folder"), false);
+    // A dropped unit holds nothing up, though one is recorded as waiting on it, and no merge of it is to come.
+    assert.equal(unnumbered.has("about/row/d/built/unit/holds"), false);
+    assert.equal(
+      unnumbered.words("about/row/d/built/dump"),
+      "ABI dump at its merge Not recorded: the unit was dropped.",
+    );
     assert.equal(entryOf(fields, "o/r#9").has("about/row/e/built/unit/branch"), false);
   });
 

@@ -5984,7 +5984,7 @@
                     },
                     {
                       "key": "tile/reviews/bar/2",
-                      "text": "Quality Review 2: minor findings only",
+                      "text": "Quality Review 2: minor findings only, or an on-the-spot fix",
                       "tone": "warning"
                     }
                   ]
@@ -6008,7 +6008,7 @@
                         {
                           "kind": "Text",
                           "key": "tile/reviews/legend/minor/words",
-                          "text": "~ minor findings only",
+                          "text": "~ minor findings only, or an on-the-spot fix",
                           "role": "label"
                         }
                       ]

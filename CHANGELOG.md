@@ -81,3 +81,13 @@ organization's [versioning rule](https://github.com/SpartanLaboratories/.github/
 
 - The contract's stamp now refuses a time that names no instant: a month or a day that does not exist, 29 February of
   a year that is not a leap year, an hour of 24, and a minute or a second of 60.
+
+### Fixed
+
+- Words of the issue boards' documents that said what their data does not. A part of a Bar that is what stayed of the
+  base reads `kept from the base`, not `at the base`. A Tile with no visit of its steps reads `not recorded`, not
+  `not yet`, once the run is past them or over, or has none of them. A review that came to minor findings, or that is
+  fixed on the spot, reads `minor findings only, or an on-the-spot fix`. A unit that was dropped is no longer listed as
+  blocking the next one, its own entry draws no `blocks`, and it is not said to record its dumps when it lands; the
+  Landing Order still draws what depends on it as recorded. On the runs' clock, of every kind of board that draws one,
+  a visit that a window cuts says how much of it stands in the window.

@@ -513,9 +513,9 @@ describe("src/boards/plan-board/legends.js", () => {
       [`${tiers}; closed: nothing can implement it; not stated ?: none recorded`],
     );
     assert.deepEqual(entries("tiers", [badge("x/release", "version · no version moves")]), []);
-    // dumps: a Box per part of a dump's Bar, by its tone, and the checks drawn. The members at the base are written
-    // with no tone: the part's is its Bar's, and the Bar's neutral.
-    const base = { key: "consequences/dumps/dump/a/bar/base", value: 3, text: "3 at the base" };
+    // dumps: a Box per part of a dump's Bar, by its tone, and the checks drawn. The members kept from the base are
+    // written with no tone: the part's is its Bar's, and the Bar's neutral.
+    const base = { key: "consequences/dumps/dump/a/bar/base", value: 3, text: "3 kept from the base" };
     const added = {
       key: "consequences/dumps/dump/a/bar/added",
       value: 2,
@@ -531,9 +531,9 @@ describe("src/boards/plan-board/legends.js", () => {
     const dumpBar = (/** @type {readonly import("../../../../src/elements/types.js").Part[]} */ parts) =>
       Bar({ key: "consequences/dumps/dump/a/bar", parts });
     assert.deepEqual(dumpBar([base]).parts, [base]);
-    assert.deepEqual(entries("dumps", [dumpBar([base])]), ["members at the base"]);
+    assert.deepEqual(entries("dumps", [dumpBar([base])]), ["members kept from the base"]);
     assert.deepEqual(entries("dumps", [dumpBar([base, removed, added]), pill("✓", "nothing removed", "good")]), [
-      "members at the base",
+      "members kept from the base",
       "members added",
       "members removed",
       "✓ nothing removed, the dump lost no class or member",
@@ -555,13 +555,13 @@ describe("src/boards/plan-board/legends.js", () => {
     const mergeBar = Bar({
       key: "consequences/merges/unit/a/bar",
       parts: [
-        { key: "consequences/merges/unit/a/bar/base", value: 3, text: "3 at the unit's base" },
+        { key: "consequences/merges/unit/a/bar/base", value: 3, text: "3 kept from the unit's base" },
         { key: "consequences/merges/unit/a/bar/added", value: 2, text: "2 added", tone: "good" },
         { key: "consequences/merges/unit/a/bar/rest", value: 4, tone: "background" },
       ],
     });
     assert.deepEqual(entries("merges", [mergeBar]), [
-      "classes at the unit's base",
+      "classes kept from the unit's base",
       "classes its merge added",
       "one scale over all the units, the longest setting it",
     ]);

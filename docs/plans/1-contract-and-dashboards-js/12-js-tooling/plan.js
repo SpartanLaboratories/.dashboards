@@ -10,7 +10,7 @@ window.dashboardLive&&window.dashboardLive("plan",
   "title": "The tooling and the built file",
   "issueTitle": "The tooling and the built file",
   "function": "The command line of `dashboards-js` gains its second command, `elements`, which turns one board's data file into its `board-elements/1` document and refuses an option it does not know. The package gains the one self-contained file that carries all of module 1, built from its own source, which a consumer can run or `require`. It is unit 9 of #1 and lands after #8.",
-  "status": "building",
+  "status": "built",
   "sized": "2026-12-29T03:28:03Z",
   "parent": {
     "issue": 1,
@@ -23,7 +23,826 @@ window.dashboardLive&&window.dashboardLive("plan",
     "sha": "b65e83a3050db62e4a8888bd3b4b689331ee3958",
     "date": "2026-12-28"
   },
-  "asBuilt": null,
+  "asBuilt": {
+    "sha": "1e91d67a1d01e0b56abce23344921b6120c3c7b8",
+    "merge": "1e91d67a1d01e0b56abce23344921b6120c3c7b8",
+    "pr": 60,
+    "date": "2026-12-29",
+    "at": "2026-12-29T08:52:30Z",
+    "footprint": {
+      "computed": {
+        "base": "13740e9",
+        "merge": "1e91d67",
+        "from": "git diff --numstat --no-renames"
+      },
+      "totals": {
+        "files": 66,
+        "add": 39944,
+        "del": 14377,
+        "byKind": {
+          "code": {
+            "files": 10,
+            "add": 351,
+            "del": 16
+          },
+          "tests": {
+            "files": 13,
+            "add": 960,
+            "del": 33
+          },
+          "build": {
+            "files": 4,
+            "add": 16,
+            "del": 4
+          },
+          "documents": {
+            "files": 15,
+            "add": 5880,
+            "del": 46
+          },
+          "boards": {
+            "files": 24,
+            "add": 32737,
+            "del": 14278
+          }
+        }
+      },
+      "tree": [
+        {
+          "path": "docs/",
+          "files": 36,
+          "add": 38509,
+          "del": 14285,
+          "kinds": {
+            "documents": 5779,
+            "boards": 47015
+          },
+          "system": null,
+          "children": [
+            {
+              "path": "docs/plans/",
+              "files": 27,
+              "add": 37347,
+              "del": 13821,
+              "kinds": {
+                "documents": 5779,
+                "boards": 45389
+              },
+              "system": null,
+              "children": [
+                {
+                  "path": "docs/plans/1-contract-and-dashboards-js/",
+                  "files": 24,
+                  "add": 36423,
+                  "del": 13659,
+                  "kinds": {
+                    "documents": 5779,
+                    "boards": 44303
+                  },
+                  "system": null,
+                  "children": [
+                    {
+                      "path": "docs/plans/1-contract-and-dashboards-js/12-js-tooling/",
+                      "files": 8,
+                      "add": 21627,
+                      "del": 0,
+                      "kinds": {
+                        "documents": 5756,
+                        "boards": 15871
+                      },
+                      "system": null
+                    },
+                    {
+                      "path": "docs/plans/1-contract-and-dashboards-js/11-js-plan-board-tabs/",
+                      "files": 4,
+                      "add": 5768,
+                      "del": 2717,
+                      "kinds": {
+                        "documents": 2,
+                        "boards": 8483
+                      },
+                      "system": null
+                    },
+                    {
+                      "path": "docs/plans/1-contract-and-dashboards-js/10-js-plan-board-core/",
+                      "files": 4,
+                      "add": 2420,
+                      "del": 2249,
+                      "kinds": {
+                        "documents": 2,
+                        "boards": 4667
+                      },
+                      "system": null
+                    },
+                    {
+                      "path": "docs/plans/1-contract-and-dashboards-js/7-js-preview/",
+                      "files": 1,
+                      "add": 7,
+                      "del": 3,
+                      "kinds": {
+                        "documents": 10
+                      },
+                      "system": null
+                    },
+                    {
+                      "path": "docs/plans/1-contract-and-dashboards-js/6-js-elements/",
+                      "files": 1,
+                      "add": 1,
+                      "del": 1,
+                      "kinds": {
+                        "documents": 2
+                      },
+                      "system": null
+                    },
+                    {
+                      "path": "docs/plans/1-contract-and-dashboards-js/8-js-work-board/",
+                      "files": 1,
+                      "add": 2,
+                      "del": 0,
+                      "kinds": {
+                        "documents": 2
+                      },
+                      "system": null
+                    },
+                    {
+                      "path": "docs/plans/1-contract-and-dashboards-js/9-js-org-work-board/",
+                      "files": 1,
+                      "add": 1,
+                      "del": 1,
+                      "kinds": {
+                        "documents": 2
+                      },
+                      "system": null
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "path": "docs/dashboards/",
+              "files": 9,
+              "add": 1162,
+              "del": 464,
+              "kinds": {
+                "boards": 1626
+              },
+              "system": null,
+              "children": [
+                {
+                  "path": "docs/dashboards/dashboards-js-tooling/",
+                  "files": 4,
+                  "add": 928,
+                  "del": 310,
+                  "kinds": {
+                    "boards": 1238
+                  },
+                  "system": null
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "path": "dashboards-js/",
+          "files": 25,
+          "add": 1319,
+          "del": 50,
+          "kinds": {
+            "code": 367,
+            "tests": 993,
+            "build": 9
+          },
+          "system": null,
+          "systems": 2,
+          "children": [
+            {
+              "path": "dashboards-js/test/",
+              "files": 13,
+              "add": 960,
+              "del": 33,
+              "kinds": {
+                "tests": 993
+              },
+              "system": "dashboards-js",
+              "children": [
+                {
+                  "path": "dashboards-js/test/component/",
+                  "files": 3,
+                  "add": 332,
+                  "del": 1,
+                  "kinds": {
+                    "tests": 333
+                  },
+                  "system": "dashboards-js",
+                  "children": [
+                    {
+                      "path": "dashboards-js/test/component/scripts/",
+                      "files": 1,
+                      "add": 302,
+                      "del": 0,
+                      "kinds": {
+                        "tests": 302
+                      },
+                      "system": "dashboards-js"
+                    },
+                    {
+                      "path": "dashboards-js/test/component/cli/",
+                      "files": 2,
+                      "add": 30,
+                      "del": 1,
+                      "kinds": {
+                        "tests": 31
+                      },
+                      "system": "dashboards-js"
+                    }
+                  ]
+                },
+                {
+                  "path": "dashboards-js/test/integration/",
+                  "files": 2,
+                  "add": 239,
+                  "del": 0,
+                  "kinds": {
+                    "tests": 239
+                  },
+                  "system": "dashboards-js",
+                  "children": [
+                    {
+                      "path": "dashboards-js/test/integration/cli/",
+                      "files": 2,
+                      "add": 239,
+                      "del": 0,
+                      "kinds": {
+                        "tests": 239
+                      },
+                      "system": "dashboards-js"
+                    }
+                  ]
+                },
+                {
+                  "path": "dashboards-js/test/e2e/",
+                  "files": 2,
+                  "add": 210,
+                  "del": 1,
+                  "kinds": {
+                    "tests": 211
+                  },
+                  "system": "dashboards-js",
+                  "children": [
+                    {
+                      "path": "dashboards-js/test/e2e/scripts/",
+                      "files": 1,
+                      "add": 170,
+                      "del": 0,
+                      "kinds": {
+                        "tests": 170
+                      },
+                      "system": "dashboards-js"
+                    },
+                    {
+                      "path": "dashboards-js/test/e2e/bin/",
+                      "files": 1,
+                      "add": 40,
+                      "del": 1,
+                      "kinds": {
+                        "tests": 41
+                      },
+                      "system": "dashboards-js"
+                    }
+                  ]
+                },
+                {
+                  "path": "dashboards-js/test/gating/",
+                  "files": 5,
+                  "add": 150,
+                  "del": 31,
+                  "kinds": {
+                    "tests": 181
+                  },
+                  "system": "dashboards-js",
+                  "children": [
+                    {
+                      "path": "dashboards-js/test/gating/scripts/",
+                      "files": 1,
+                      "add": 30,
+                      "del": 0,
+                      "kinds": {
+                        "tests": 30
+                      },
+                      "system": "dashboards-js"
+                    },
+                    {
+                      "path": "dashboards-js/test/gating/cli/",
+                      "files": 1,
+                      "add": 19,
+                      "del": 3,
+                      "kinds": {
+                        "tests": 22
+                      },
+                      "system": "dashboards-js"
+                    }
+                  ]
+                },
+                {
+                  "path": "dashboards-js/test/deterministic/",
+                  "files": 1,
+                  "add": 29,
+                  "del": 0,
+                  "kinds": {
+                    "tests": 29
+                  },
+                  "system": "dashboards-js",
+                  "children": [
+                    {
+                      "path": "dashboards-js/test/deterministic/scripts/",
+                      "files": 1,
+                      "add": 29,
+                      "del": 0,
+                      "kinds": {
+                        "tests": 29
+                      },
+                      "system": "dashboards-js"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "path": "dashboards-js/scripts/",
+              "files": 2,
+              "add": 235,
+              "del": 0,
+              "kinds": {
+                "code": 235
+              },
+              "system": "dashboards-js-tooling"
+            },
+            {
+              "path": "dashboards-js/src/",
+              "files": 6,
+              "add": 114,
+              "del": 15,
+              "kinds": {
+                "code": 129
+              },
+              "system": "dashboards-js-tooling",
+              "children": [
+                {
+                  "path": "dashboards-js/src/cli/",
+                  "files": 6,
+                  "add": 114,
+                  "del": 15,
+                  "kinds": {
+                    "code": 129
+                  },
+                  "system": "dashboards-js-tooling"
+                }
+              ]
+            },
+            {
+              "path": "dashboards-js/bin/",
+              "files": 1,
+              "add": 1,
+              "del": 0,
+              "kinds": {
+                "code": 1
+              },
+              "system": "dashboards-js-tooling"
+            }
+          ]
+        },
+        {
+          "path": ".github/",
+          "files": 1,
+          "add": 6,
+          "del": 3,
+          "kinds": {
+            "build": 9
+          },
+          "system": null,
+          "children": [
+            {
+              "path": ".github/workflows/",
+              "files": 1,
+              "add": 6,
+              "del": 3,
+              "kinds": {
+                "build": 9
+              },
+              "system": null
+            }
+          ]
+        }
+      ],
+      "largest": [
+        {
+          "path": "docs/plans/1-contract-and-dashboards-js/12-js-tooling/dashboard.html",
+          "add": 9104,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-contract-and-dashboards-js/dashboard.html",
+          "add": 2198,
+          "del": 2896,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-contract-and-dashboards-js/plan.js",
+          "add": 2198,
+          "del": 2896,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-contract-and-dashboards-js/plan.json",
+          "add": 2198,
+          "del": 2896,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-contract-and-dashboards-js/12-js-tooling/plan.js",
+          "add": 3385,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-contract-and-dashboards-js/12-js-tooling/plan.json",
+          "add": 3382,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-contract-and-dashboards-js/11-js-plan-board-tabs/dashboard.html",
+          "add": 1923,
+          "del": 906,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-contract-and-dashboards-js/11-js-plan-board-tabs/plan.js",
+          "add": 1922,
+          "del": 905,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-contract-and-dashboards-js/11-js-plan-board-tabs/plan.json",
+          "add": 1922,
+          "del": 905,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-contract-and-dashboards-js/12-js-tooling/plan.md",
+          "add": 2014,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-contract-and-dashboards-js/12-js-tooling/superseded/plan-2026-12-29-2.md",
+          "add": 1909,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-contract-and-dashboards-js/10-js-plan-board-core/dashboard.html",
+          "add": 807,
+          "del": 750,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-contract-and-dashboards-js/10-js-plan-board-core/plan.js",
+          "add": 806,
+          "del": 749,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-contract-and-dashboards-js/10-js-plan-board-core/plan.json",
+          "add": 806,
+          "del": 749,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-contract-and-dashboards-js/12-js-tooling/superseded/plan-2026-12-29.md",
+          "add": 1332,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/dashboards-js-tooling/index.html",
+          "add": 464,
+          "del": 155,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/dashboards-js-tooling/content.json",
+          "add": 430,
+          "del": 131,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/board.js",
+          "add": 308,
+          "del": 54,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/board.json",
+          "add": 308,
+          "del": 54,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/index.html",
+          "add": 308,
+          "del": 54,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "dashboards-js/test/component/scripts/built-file.test.js",
+          "add": 302,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "dashboards-js"
+        },
+        {
+          "path": "docs/plans/1-contract-and-dashboards-js/12-js-tooling/consequences.md",
+          "add": 275,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-contract-and-dashboards-js/12-js-tooling/final-implementation.md",
+          "add": 226,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "dashboards-js/scripts/built-file.js",
+          "add": 212,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "dashboards-js-tooling"
+        },
+        {
+          "path": "dashboards-js/test/integration/cli/elements.test.js",
+          "add": 208,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "dashboards-js"
+        },
+        {
+          "path": "docs/dashboards/index.html",
+          "add": 117,
+          "del": 77,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "dashboards-js/test/e2e/scripts/build.test.js",
+          "add": 170,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "dashboards-js"
+        },
+        {
+          "path": "docs/dashboards/content.json",
+          "add": 88,
+          "del": 53,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "dashboards-js/src/cli/elements.js",
+          "add": 91,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "dashboards-js-tooling"
+        },
+        {
+          "path": "README.md",
+          "add": 67,
+          "del": 23,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "dashboards-js/test/gating/src.test.js",
+          "add": 58,
+          "del": 13,
+          "bin": false,
+          "kind": "tests",
+          "system": "dashboards-js"
+        },
+        {
+          "path": "CONTRIBUTING.md",
+          "add": 35,
+          "del": 16,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/dashboards-js-tooling/workspace.dsl",
+          "add": 30,
+          "del": 20,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "dashboards-js/test/e2e/bin/dashboards.test.js",
+          "add": 40,
+          "del": 1,
+          "bin": false,
+          "kind": "tests",
+          "system": "dashboards-js"
+        },
+        {
+          "path": "dashboards-js/test/gating/package.test.js",
+          "add": 31,
+          "del": 3,
+          "bin": false,
+          "kind": "tests",
+          "system": "dashboards-js"
+        },
+        {
+          "path": "dashboards-js/test/integration/cli/files.test.js",
+          "add": 31,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "dashboards-js"
+        },
+        {
+          "path": "dashboards-js/test/gating/scripts/built-file.test.js",
+          "add": 30,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "dashboards-js"
+        },
+        {
+          "path": "dashboards-js/test/deterministic/scripts/built-file.test.js",
+          "add": 29,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "dashboards-js"
+        },
+        {
+          "path": "dashboards-js/test/gating/tsconfig.test.js",
+          "add": 12,
+          "del": 12,
+          "bin": false,
+          "kind": "tests",
+          "system": "dashboards-js"
+        },
+        {
+          "path": "docs/dashboards/systems.json",
+          "add": 13,
+          "del": 11,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "dashboards-js/scripts/build.js",
+          "add": 23,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "dashboards-js-tooling"
+        },
+        {
+          "path": "dashboards-js/test/gating/cli/run.test.js",
+          "add": 19,
+          "del": 3,
+          "bin": false,
+          "kind": "tests",
+          "system": "dashboards-js"
+        },
+        {
+          "path": "dashboards-js/test/component/cli/problems.test.js",
+          "add": 21,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "dashboards-js"
+        },
+        {
+          "path": "docs/dashboards/workspace.dsl",
+          "add": 12,
+          "del": 9,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "dashboards-js/src/cli/preview.js",
+          "add": 4,
+          "del": 11,
+          "bin": false,
+          "kind": "code",
+          "system": "dashboards-js-tooling"
+        },
+        {
+          "path": "dashboards-js/src/cli/problems.js",
+          "add": 13,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "dashboards-js-tooling"
+        },
+        {
+          "path": "dashboards-js/test/component/cli/run.test.js",
+          "add": 9,
+          "del": 1,
+          "bin": false,
+          "kind": "tests",
+          "system": "dashboards-js"
+        },
+        {
+          "path": "docs/plans/1-contract-and-dashboards-js/7-js-preview/consequences.md",
+          "add": 7,
+          "del": 3,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": ".github/workflows/ci.yml",
+          "add": 6,
+          "del": 3,
+          "bin": false,
+          "kind": "build",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/dashboards-js-tooling/state.json",
+          "add": 4,
+          "del": 4,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        }
+      ],
+      "rest": {
+        "files": 16,
+        "add": 37,
+        "del": 14
+      }
+    }
+  },
   "systems": [
     {
       "slug": "dashboards-js-tooling",
@@ -43,10 +862,10 @@ window.dashboardLive&&window.dashboardLive("plan",
     }
   ],
   "wip": {
-    "step": "document",
-    "since": "2026-12-29T07:21:07Z",
-    "updated": "2026-12-29T08:44:23Z",
-    "detail": "Document: 6 of 6 stages done; every stage done.",
+    "step": "landed",
+    "since": "2026-12-29T08:59:37Z",
+    "updated": "2026-12-29T08:59:37Z",
+    "detail": "Landed in PR #60.",
     "steps": [
       "sizing",
       "interview",
@@ -61,9 +880,7 @@ window.dashboardLive&&window.dashboardLive("plan",
       "merge",
       "landed"
     ],
-    "current": [
-      "built"
-    ],
+    "current": [],
     "questions": [],
     "research": null,
     "interview": [
@@ -287,9 +1104,8 @@ window.dashboardLive&&window.dashboardLive("plan",
     "remediation": null,
     "open": [],
     "event": {
-      "name": "document",
-      "at": "2026-12-29T08:44:23Z",
-      "note": "6 of 6 stages done"
+      "name": "landed",
+      "at": "2026-12-29T08:59:37Z"
     },
     "history": {
       "sizing": [
@@ -867,6 +1683,97 @@ window.dashboardLive&&window.dashboardLive("plan",
             }
           ]
         }
+      ],
+      "document": [
+        {
+          "since": "2026-12-29T07:21:07Z",
+          "ended": "2026-12-29T08:47:58Z",
+          "endedBy": "landing",
+          "to": "landing",
+          "event": {
+            "name": "document",
+            "at": "2026-12-29T08:44:23Z",
+            "note": "6 of 6 stages done"
+          },
+          "detail": "Document: 6 of 6 stages done; every stage done.",
+          "document": {
+            "tasks": [
+              {
+                "id": "documentation-review",
+                "name": "Documentation review",
+                "state": "done",
+                "started": "2026-12-29T07:21:07Z",
+                "finished": "2026-12-29T07:32:08Z",
+                "report": "The review of the code's comments gave 18 findings: 17 are being applied, all in comments, and one is not taken, because the text it asks a JSON hint for is no whole JSON text."
+              },
+              {
+                "id": "reconcile-documentation",
+                "name": "Reconcile documentation",
+                "state": "done",
+                "started": "2026-12-29T07:32:08Z",
+                "finished": "2026-12-29T07:51:28Z",
+                "report": "Only comments changed in the code. Some of them stand in the built file, which is now 1,284,327 bytes, SHA-256 6f9de7da9aab025675659f2600d25a00b6f82dd2355fb5257f28e07af4658076, the same bytes from Node 22.24.0 and 22.12.0. The full suite passes: 1,485 of 1,486 tests, one skipped, which only Windows runs. The run over the real boards was made again with the new file, with the same results: 58 of 60 made and drawn, the same two refused by the same rules."
+              },
+              {
+                "id": "reconcile-plan",
+                "name": "Reconcile plan",
+                "state": "done",
+                "started": "2026-12-29T07:51:28Z",
+                "finished": "2026-12-29T08:25:35Z",
+                "report": "The as-built record is whole: all acceptance items at hand are met, and the two runs of continuous integration are read on the pull request. Its four deviations are of comments, or follow from them. Every open point is a deviation, a known gap or a follow-up."
+              },
+              {
+                "id": "readme-changelog",
+                "name": "README and CHANGELOG",
+                "state": "done",
+                "started": "2026-12-29T08:25:35Z",
+                "finished": "2026-12-29T08:26:57Z",
+                "report": "README and CHANGELOG are true of what was built, and every command they give was run as written. One sentence of CONTRIBUTING.md now names all three things the built file changes in a module's text."
+              },
+              {
+                "id": "state-boards",
+                "name": "State boards",
+                "state": "done",
+                "started": "2026-12-29T08:26:57Z",
+                "finished": "2026-12-29T08:41:12Z"
+              },
+              {
+                "id": "document-landing",
+                "name": "Document commit",
+                "state": "done",
+                "started": "2026-12-29T08:41:12Z",
+                "finished": "2026-12-29T08:44:23Z"
+              }
+            ]
+          }
+        }
+      ],
+      "landing": [
+        {
+          "since": "2026-12-29T08:47:58Z",
+          "ended": "2026-12-29T08:48:42Z",
+          "endedBy": "merge",
+          "to": "merge",
+          "event": {
+            "name": "landing",
+            "at": "2026-12-29T08:47:58Z",
+            "note": "land accepted"
+          },
+          "detail": "Landing: the land accepted; the branch carries the code, the version bump, the reconciled documents and the state boards."
+        }
+      ],
+      "merge": [
+        {
+          "since": "2026-12-29T08:48:42Z",
+          "ended": "2026-12-29T08:59:37Z",
+          "endedBy": "landed",
+          "to": "landed",
+          "event": {
+            "name": "landed",
+            "at": "2026-12-29T08:57:06Z"
+          },
+          "detail": "Landed in PR #60."
+        }
       ]
     },
     "next": null,
@@ -1013,6 +1920,13 @@ window.dashboardLive&&window.dashboardLive("plan",
       "date": "2026-12-29",
       "ref": "plan.md#design",
       "note": "what this unit's plan and its two questions weighed beside the design's own choices: what the command may write over, the document's form, and the built file's form, name and place"
+    },
+    {
+      "column": "built",
+      "label": "Merged",
+      "date": "2026-12-29",
+      "ref": "PR #60",
+      "note": "merged as 1e91d67"
     }
   ],
   "trail": [
@@ -1170,6 +2084,22 @@ window.dashboardLive&&window.dashboardLive("plan",
       "date": "2026-12-29",
       "column": "built",
       "label": "Document: every stage done"
+    },
+    {
+      "date": "2026-12-29",
+      "column": "built",
+      "label": "Landing: the land accepted"
+    },
+    {
+      "date": "2026-12-29",
+      "column": "built",
+      "label": "Merge: merging it"
+    },
+    {
+      "date": "2026-12-29",
+      "column": "built",
+      "label": "Landed in PR #60, merge 1e91d67",
+      "ref": "PR #60"
     }
   ],
   "rows": [
@@ -1228,54 +2158,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "wins": "For a kind whose board has more than one data file: it needs a second form of the command line."
         }
       ],
-      "asBuilt": {
-        "state": "amended",
-        "statements": [
-          {
-            "text": "`src/cli/elements.js` reads one board's data file, finds the kind of board by the schema the data names, and writes the board's `board-elements/1` document. All 23 fixture boards gave their expected documents. Its comment also says that it blocks until the files are read and written.",
-            "state": "amended",
-            "ref": "final-implementation.md#d1-the-comments-on-what-a-command-throws-and-that-it-blocks",
-            "excerpt": {
-              "ref": "final-implementation.md#d1-the-comments-on-what-a-command-throws-and-that-it-blocks",
-              "heading": "D1. The comments on what a command throws, and that it blocks",
-              "paragraph": "Plan: File-by-file changes, which gives the comments of `src/cli/elements.js` and names the edits of `run.js` and `preview.js`; and S4, by which `src/cli/command.js` does not change. · Built: four comments of `dashboards-js/src/cli/` say more, and no code changes with them. · In `command.js`, of the type `Command`: \"run throws for a defect of the program, and for a text to write that is longer than the longest string.\" In `run.js`, of `run`: \"for a defect of the program, and for a document or a page longer than the longest string.\" Each had \"for a defect of the program alone.\" · In …",
-              "hash": "5d25f00ace54"
-            }
-          },
-          {
-            "text": "Data with a fault wrote nothing, and the faults its kind found were printed together, each by its rule and its place. A repository work board nested deeper than 32 levels is told of that alone, and only once nothing else in its data is at fault.",
-            "state": "as-planned"
-          },
-          {
-            "text": "`validate` checks the document before the file is opened. A document that breaks the contract is not written, and the command calls it a fault of the program and not of the data.",
-            "state": "as-planned"
-          },
-          {
-            "state": "as-planned",
-            "ref": "final-implementation.md#the-other-runs-by-hand",
-            "text": "`package.json` names the program `dashboards` in `bin`. `bin/dashboards.js` is committed as a file that may be executed, with the first line that starts it with Node. Installed by its path on Linux, the command `dashboards` printed the usage.",
-            "excerpt": {
-              "ref": "final-implementation.md#the-other-runs-by-hand",
-              "heading": "The other runs by hand",
-              "paragraph": "What no test runs, save the workflow, made with the same built file on the same day and host, Node 22.24.0 with npm 10.9.9:",
-              "hash": "05309cc92484"
-            }
-          },
-          {
-            "text": "The README calls the command line Experimental.",
-            "state": "as-planned"
-          }
-        ],
-        "changes": [
-          {
-            "what": "Four comments of `src/cli/` say more, and no code changes with them: those of `command.js` and `run.js`, that a run also throws for a text longer than the longest string; those of `elements.js` and `preview.js`, that the command blocks until the files are read and written.",
-            "why": "A text that long ends either command in a `RangeError` and is no defect of the program, so \"for a defect of the program alone\" was untrue. A function that reads and writes files documents that it blocks.",
-            "when": "Document",
-            "ref": "b03fe97",
-            "link": "final-implementation.md#d1-the-comments-on-what-a-command-throws-and-that-it-blocks"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -1383,6 +2265,54 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md, The elements command and The program and its name",
         "link": "plan.md#the-elements-command"
+      },
+      "asBuilt": {
+        "state": "amended",
+        "statements": [
+          {
+            "text": "`src/cli/elements.js` reads one board's data file, finds the kind of board by the schema the data names, and writes the board's `board-elements/1` document. All 23 fixture boards gave their expected documents. Its comment also says that it blocks until the files are read and written.",
+            "state": "amended",
+            "ref": "final-implementation.md#d1-the-comments-on-what-a-command-throws-and-that-it-blocks",
+            "excerpt": {
+              "ref": "final-implementation.md#d1-the-comments-on-what-a-command-throws-and-that-it-blocks",
+              "heading": "D1. The comments on what a command throws, and that it blocks",
+              "paragraph": "Plan: File-by-file changes, which gives the comments of `src/cli/elements.js` and names the edits of `run.js` and `preview.js`; and S4, by which `src/cli/command.js` does not change. · Built: four comments of `dashboards-js/src/cli/` say more, and no code changes with them. · In `command.js`, of the type `Command`: \"run throws for a defect of the program, and for a text to write that is longer than the longest string.\" In `run.js`, of `run`: \"for a defect of the program, and for a document or a page longer than the longest string.\" Each had \"for a defect of the program alone.\" · In …",
+              "hash": "5d25f00ace54"
+            }
+          },
+          {
+            "text": "Data with a fault wrote nothing, and the faults its kind found were printed together, each by its rule and its place. A repository work board nested deeper than 32 levels is told of that alone, and only once nothing else in its data is at fault.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`validate` checks the document before the file is opened. A document that breaks the contract is not written, and the command calls it a fault of the program and not of the data.",
+            "state": "as-planned"
+          },
+          {
+            "state": "as-planned",
+            "ref": "final-implementation.md#the-other-runs-by-hand",
+            "text": "`package.json` names the program `dashboards` in `bin`. `bin/dashboards.js` is committed as a file that may be executed, with the first line that starts it with Node. Installed by its path on Linux, the command `dashboards` printed the usage.",
+            "excerpt": {
+              "ref": "final-implementation.md#the-other-runs-by-hand",
+              "heading": "The other runs by hand",
+              "paragraph": "What no test runs, save the workflow, made with the same built file on the same day and host, Node 22.24.0 with npm 10.9.9:",
+              "hash": "05309cc92484"
+            }
+          },
+          {
+            "text": "The README calls the command line Experimental.",
+            "state": "as-planned"
+          }
+        ],
+        "changes": [
+          {
+            "what": "Four comments of `src/cli/` say more, and no code changes with them: those of `command.js` and `run.js`, that a run also throws for a text longer than the longest string; those of `elements.js` and `preview.js`, that the command blocks until the files are read and written.",
+            "why": "A text that long ends either command in a `RangeError` and is no defect of the program, so \"for a defect of the program alone\" was untrue. A function that reads and writes files documents that it blocks.",
+            "when": "Document",
+            "ref": "b03fe97",
+            "link": "final-implementation.md#d1-the-comments-on-what-a-command-throws-and-that-it-blocks"
+          }
+        ]
       }
     },
     {
@@ -1453,27 +2383,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "plan.md#non-goals"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "statements": [
-          {
-            "text": "Each of the 23 fixture boards' documents was written as one line of JSON with a final line feed, in UTF-8 with no byte order mark.",
-            "state": "as-planned"
-          },
-          {
-            "text": "`replaceFile` writes a new file, or replaces one that begins with `{\"schema\":\"board-elements/1\",`. A longer and a shorter document were each replaced whole. A symbolic link is followed, and the file it names is held to the same rule.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The data file, an expected document, a page, an empty file and a folder, each given as `--out`, were left as they were, with exit code 1. So were three other files on one line: a board's data, a document of a later major, and one that holds its schema alone. A pipe is refused too.",
-            "state": "as-planned"
-          },
-          {
-            "text": "Nothing in `contract/` or `test/gating/boards/` changed, so the expected documents and `write-expected.js` stand as they were.",
-            "state": "as-planned"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -1544,6 +2453,27 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md, The document written, and which files it may replace",
         "link": "plan.md#the-document-written-and-which-files-it-may-replace"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "statements": [
+          {
+            "text": "Each of the 23 fixture boards' documents was written as one line of JSON with a final line feed, in UTF-8 with no byte order mark.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`replaceFile` writes a new file, or replaces one that begins with `{\"schema\":\"board-elements/1\",`. A longer and a shorter document were each replaced whole. A symbolic link is followed, and the file it names is held to the same rule.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The data file, an expected document, a page, an empty file and a folder, each given as `--out`, were left as they were, with exit code 1. So were three other files on one line: a board's data, a document of a later major, and one that holds its schema alone. A pipe is refused too.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Nothing in `contract/` or `test/gating/boards/` changed, so the expected documents and `write-expected.js` stand as they were.",
+            "state": "as-planned"
+          }
+        ]
       }
     },
     {
@@ -1581,19 +2511,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "../7-js-preview/plan.md#interfaces-with-sibling-units"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "statements": [
-          {
-            "state": "as-planned",
-            "text": "`elements` reads its line with `readArguments`, as `preview` does. An unknown option, no data file or two, and `--out` missing, empty or given twice each gave exit code 2, the reason and the usage, with nothing written."
-          },
-          {
-            "state": "as-planned",
-            "text": "`arguments.js` did not change: it reads a line with Node's `parseArgs`, and no port of the skill's parser was made."
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -1640,6 +2557,19 @@ window.dashboardLive&&window.dashboardLive("plan",
         "risks": [],
         "source": "plan.md, The command line refused",
         "link": "plan.md#the-command-line-refused"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "statements": [
+          {
+            "state": "as-planned",
+            "text": "`elements` reads its line with `readArguments`, as `preview` does. An unknown option, no data file or two, and `--out` missing, empty or given twice each gave exit code 2, the reason and the usage, with nothing written."
+          },
+          {
+            "state": "as-planned",
+            "text": "`arguments.js` did not change: it reads a line with Node's `parseArgs`, and no port of the skill's parser was made."
+          }
+        ]
       }
     },
     {
@@ -1710,88 +2640,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "plan.md#the-built-file"
         }
       ],
-      "asBuilt": {
-        "state": "amended",
-        "statements": [
-          {
-            "text": "`scripts/build.js` makes `dashboards-js/dist/dashboards-js.cjs`, one CommonJS file with all of module 1 in it: 1,284,327 bytes, SHA-256 `6f9de7da9aab025675659f2600d25a00b6f82dd2355fb5257f28e07af4658076`.",
-            "state": "amended",
-            "ref": "final-implementation.md#d4-the-built-files-size-and-sha-256",
-            "excerpt": {
-              "ref": "final-implementation.md#d4-the-built-files-size-and-sha-256",
-              "heading": "D4. The built file's size and SHA-256",
-              "paragraph": "Plan: Edits to the code at `3706632`, \"After them\": the build prints 1284109 bytes and the SHA-256 `d5fc5b4a9977526c43138631c2261fc241c5e7b9c3b74b909737dc66daf5146c`, and another size or hash means that the source is not the one those edits leave. · Built: 218 bytes more, and the SHA-256 at the head of this record. · Why: the file holds the comments of `src/` and `bin/`, and the four of D1 are 218 bytes longer: 61 in `command.js`, 55 in `run.js`, and 51 each in `elements.js` and `preview.js`. The source as the plan's edits leave it still gives the plan's size and hash, and the plan speaks of …",
-              "hash": "74a3af4601f0"
-            }
-          },
-          {
-            "text": "Made from a copy with nothing installed, with the same bytes each time, and the same from Node 22.12.0 and 22.24.0. A source it cannot be made from is refused, and the former file stands. The builder's comments name the three things it changes in a module's text, and the errors it gives for a manifest at fault.",
-            "state": "amended",
-            "ref": "final-implementation.md#d2-the-builders-comments-and-its-errors-for-a-manifest-at-fault",
-            "excerpt": {
-              "ref": "final-implementation.md#d2-the-builders-comments-and-its-errors-for-a-manifest-at-fault",
-              "heading": "D2. The builder's comments, and its errors for a manifest at fault",
-              "paragraph": "Plan: `scripts/built-file.js`, new, whose opening comment has each module's text go in \"in a function of its own, with nothing changed but its imports and its exports\"; and the comment of `builtFile` there, with Error handling and logging, by which it throws an `Error` that names the file. · Built: the plan's code with other comments. · The opening comment gives each module \"a scope of its own, a function's or, for the program, a block's\", and names three things that are changed in its text: its imports and its exports; each CRLF, which becomes a line feed; and a first line that begins `#!`, …",
-              "hash": "a19d3bc07a84"
-            }
-          },
-          {
-            "text": "Git ignores `dashboards-js/dist/`, and `tsconfig.json` reads `src/`, `bin/`, `scripts/` and `test/` alone, which its test now holds.",
-            "state": "as-planned"
-          },
-          {
-            "text": "Required, the file gave the entry point's names and no others, frozen, and an import by name gave them too.",
-            "state": "as-planned"
-          },
-          {
-            "text": "Alone in a folder, the file ran both commands: for one board of each kind the document and the page were the source's, byte for byte. Required, it made the documents of all 23 fixture boards.",
-            "state": "as-planned"
-          },
-          {
-            "text": "Its first line names the package and its version, `0.1.0-SNAPSHOT`, read from `package.json`.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The README calls the file Experimental.",
-            "state": "as-planned"
-          },
-          {
-            "text": "At its top level the file declares only `$modules` and `$require`, and a module's function declares nothing that the module does not. An export named like a global leaves the global as it is in every other module, a name passed on is given and not declared, and a default import is refused by its file and its line. Where a name is passed on, an empty statement stands on the statement's lines, so that the statements above and below stay apart, also where no semicolon ends the first.",
-            "state": "as-planned"
-          }
-        ],
-        "summary": null,
-        "changes": [
-          {
-            "what": "The builder's opening comment names three things that are changed in a module's text: its imports and exports, each CRLF, which becomes a line feed, and a first line that begins `#!`, which is left empty. The plan's comment names the first alone.",
-            "why": "The plan's own section on the built file has all three.",
-            "when": "Document",
-            "ref": "d9d10da",
-            "link": "final-implementation.md#d2-the-builders-comments-and-its-errors-for-a-manifest-at-fault"
-          },
-          {
-            "what": "The comment of `builtFile` tells a module at fault, whose error names its file, from a manifest at fault, whose `SyntaxError` or `TypeError` does not.",
-            "why": "The manifest is no module, and Node's own errors for one at fault name no file.",
-            "when": "Document",
-            "ref": "d9d10da",
-            "link": "final-implementation.md#d2-the-builders-comments-and-its-errors-for-a-manifest-at-fault"
-          },
-          {
-            "what": "Two regions, `One module` and `The whole file`, group the functions of `scripts/built-file.js`.",
-            "why": "A long file is grouped by regions.",
-            "when": "Document",
-            "ref": "b03fe97",
-            "link": "final-implementation.md#d2-the-builders-comments-and-its-errors-for-a-manifest-at-fault"
-          },
-          {
-            "what": "The file is 1,284,327 bytes, 218 more than the 1,284,109 the plan gives, and has another SHA-256.",
-            "why": "The file holds the comments of `src/` and `bin/`, and four of them are longer.",
-            "when": "Document",
-            "ref": "b03fe97",
-            "link": "final-implementation.md#d4-the-built-files-size-and-sha-256"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -1931,6 +2779,88 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md, The built file and Making the built file",
         "link": "plan.md#the-built-file"
+      },
+      "asBuilt": {
+        "state": "amended",
+        "statements": [
+          {
+            "text": "`scripts/build.js` makes `dashboards-js/dist/dashboards-js.cjs`, one CommonJS file with all of module 1 in it: 1,284,327 bytes, SHA-256 `6f9de7da9aab025675659f2600d25a00b6f82dd2355fb5257f28e07af4658076`.",
+            "state": "amended",
+            "ref": "final-implementation.md#d4-the-built-files-size-and-sha-256",
+            "excerpt": {
+              "ref": "final-implementation.md#d4-the-built-files-size-and-sha-256",
+              "heading": "D4. The built file's size and SHA-256",
+              "paragraph": "Plan: Edits to the code at `3706632`, \"After them\": the build prints 1284109 bytes and the SHA-256 `d5fc5b4a9977526c43138631c2261fc241c5e7b9c3b74b909737dc66daf5146c`, and another size or hash means that the source is not the one those edits leave. · Built: 218 bytes more, and the SHA-256 at the head of this record. · Why: the file holds the comments of `src/` and `bin/`, and the four of D1 are 218 bytes longer: 61 in `command.js`, 55 in `run.js`, and 51 each in `elements.js` and `preview.js`. The source as the plan's edits leave it still gives the plan's size and hash, and the plan speaks of …",
+              "hash": "74a3af4601f0"
+            }
+          },
+          {
+            "text": "Made from a copy with nothing installed, with the same bytes each time, and the same from Node 22.12.0 and 22.24.0. A source it cannot be made from is refused, and the former file stands. The builder's comments name the three things it changes in a module's text, and the errors it gives for a manifest at fault.",
+            "state": "amended",
+            "ref": "final-implementation.md#d2-the-builders-comments-and-its-errors-for-a-manifest-at-fault",
+            "excerpt": {
+              "ref": "final-implementation.md#d2-the-builders-comments-and-its-errors-for-a-manifest-at-fault",
+              "heading": "D2. The builder's comments, and its errors for a manifest at fault",
+              "paragraph": "Plan: `scripts/built-file.js`, new, whose opening comment has each module's text go in \"in a function of its own, with nothing changed but its imports and its exports\"; and the comment of `builtFile` there, with Error handling and logging, by which it throws an `Error` that names the file. · Built: the plan's code with other comments. · The opening comment gives each module \"a scope of its own, a function's or, for the program, a block's\", and names three things that are changed in its text: its imports and its exports; each CRLF, which becomes a line feed; and a first line that begins `#!`, …",
+              "hash": "a19d3bc07a84"
+            }
+          },
+          {
+            "text": "Git ignores `dashboards-js/dist/`, and `tsconfig.json` reads `src/`, `bin/`, `scripts/` and `test/` alone, which its test now holds.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Required, the file gave the entry point's names and no others, frozen, and an import by name gave them too.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Alone in a folder, the file ran both commands: for one board of each kind the document and the page were the source's, byte for byte. Required, it made the documents of all 23 fixture boards.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Its first line names the package and its version, `0.1.0-SNAPSHOT`, read from `package.json`.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The README calls the file Experimental.",
+            "state": "as-planned"
+          },
+          {
+            "text": "At its top level the file declares only `$modules` and `$require`, and a module's function declares nothing that the module does not. An export named like a global leaves the global as it is in every other module, a name passed on is given and not declared, and a default import is refused by its file and its line. Where a name is passed on, an empty statement stands on the statement's lines, so that the statements above and below stay apart, also where no semicolon ends the first.",
+            "state": "as-planned"
+          }
+        ],
+        "summary": null,
+        "changes": [
+          {
+            "what": "The builder's opening comment names three things that are changed in a module's text: its imports and exports, each CRLF, which becomes a line feed, and a first line that begins `#!`, which is left empty. The plan's comment names the first alone.",
+            "why": "The plan's own section on the built file has all three.",
+            "when": "Document",
+            "ref": "d9d10da",
+            "link": "final-implementation.md#d2-the-builders-comments-and-its-errors-for-a-manifest-at-fault"
+          },
+          {
+            "what": "The comment of `builtFile` tells a module at fault, whose error names its file, from a manifest at fault, whose `SyntaxError` or `TypeError` does not.",
+            "why": "The manifest is no module, and Node's own errors for one at fault name no file.",
+            "when": "Document",
+            "ref": "d9d10da",
+            "link": "final-implementation.md#d2-the-builders-comments-and-its-errors-for-a-manifest-at-fault"
+          },
+          {
+            "what": "Two regions, `One module` and `The whole file`, group the functions of `scripts/built-file.js`.",
+            "why": "A long file is grouped by regions.",
+            "when": "Document",
+            "ref": "b03fe97",
+            "link": "final-implementation.md#d2-the-builders-comments-and-its-errors-for-a-manifest-at-fault"
+          },
+          {
+            "what": "The file is 1,284,327 bytes, 218 more than the 1,284,109 the plan gives, and has another SHA-256.",
+            "why": "The file holds the comments of `src/` and `bin/`, and four of them are longer.",
+            "when": "Document",
+            "ref": "b03fe97",
+            "link": "final-implementation.md#d4-the-built-files-size-and-sha-256"
+          }
+        ]
       }
     },
     {
@@ -1960,19 +2890,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "../7-js-preview/consequences.md#4-sibling-units"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "statements": [
-          {
-            "state": "as-planned",
-            "text": "The text of `pageScript` stands whole in the built file, and `page-script.js` did not change."
-          },
-          {
-            "state": "as-planned",
-            "text": "The gating set finds the script's text in the built file, and the e2e set compares the page of one board of each kind with the source's, byte for byte."
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -2027,6 +2944,19 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md, The page's script kept",
         "link": "plan.md#the-pages-script-kept"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "statements": [
+          {
+            "state": "as-planned",
+            "text": "The text of `pageScript` stands whole in the built file, and `page-script.js` did not change."
+          },
+          {
+            "state": "as-planned",
+            "text": "The gating set finds the script's text in the built file, and the e2e set compares the page of one board of each kind with the source's, byte for byte."
+          }
+        ]
       }
     },
     {
@@ -2066,58 +2996,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "plan.md#cases"
         }
       ],
-      "asBuilt": {
-        "state": "amended",
-        "summary": null,
-        "statements": [
-          {
-            "text": "From a copy with nothing installed, Node alone made the built file.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The test sets run after `npm ci`. The whole suite passed on Linux with the source's last comments, 1,485 of 1,486 tests; the one skipped runs on Windows alone. Six test files are new and seven changed, and each planted change failed in every test file the plan names for it. Seven of the test files have further comments.",
-            "state": "amended",
-            "ref": "final-implementation.md#d3-the-comments-of-seven-tests-and-of-the-workflow",
-            "excerpt": {
-              "ref": "final-implementation.md#d3-the-comments-of-seven-tests-and-of-the-workflow",
-              "heading": "D3. The comments of seven tests and of the workflow",
-              "paragraph": "Plan: Documentation impact, \"Level 1 parts\", which names the comments the change brings; and `.github/workflows/ci.yml`, which gives the step `Built file` and its comment. · Built: · In the workflow, the comment above `strategy` begins: \"A failure of one run does not cancel the other, so both checks report, save where a newer push cancels the whole workflow run.\" It began: \"Both runs always finish, so both checks always report.\" · Seven files under `dashboards-js/test/` have further comments, of what an expression, a number or a limit is for, or the hint `//language=` on an expression, a …",
-              "hash": "7043e10226f8"
-            }
-          },
-          {
-            "text": "Both runs of continuous integration have a step that makes the built file after the test sets, under the same two check names. Neither has run it yet: they run on the change's pull request, the first of this change on Windows. The workflow's comment now says when the two checks do not both report.",
-            "state": "amended",
-            "ref": "final-implementation.md#d3-the-comments-of-seven-tests-and-of-the-workflow",
-            "excerpt": {
-              "ref": "final-implementation.md#d3-the-comments-of-seven-tests-and-of-the-workflow",
-              "heading": "D3. The comments of seven tests and of the workflow",
-              "paragraph": "Plan: Documentation impact, \"Level 1 parts\", which names the comments the change brings; and `.github/workflows/ci.yml`, which gives the step `Built file` and its comment. · Built: · In the workflow, the comment above `strategy` begins: \"A failure of one run does not cancel the other, so both checks report, save where a newer push cancels the whole workflow run.\" It began: \"Both runs always finish, so both checks always report.\" · Seven files under `dashboards-js/test/` have further comments, of what an expression, a number or a limit is for, or the hint `//language=` on an expression, a …",
-              "hash": "7043e10226f8"
-            }
-          },
-          {
-            "text": "Every one of the 23 fixture boards' documents was the expected one, from the source in the integration set and from the built file in the e2e set.",
-            "state": "as-planned"
-          }
-        ],
-        "changes": [
-          {
-            "what": "Seven test files have further comments, of what an expression, a number or a limit is for, or the hint of the language a text is written in. `src.test.js` has four regions as well.",
-            "why": "The documentation rules ask for them of a regular expression, of a number whose reason does not show, of a text in another language and of a long file.",
-            "when": "Document",
-            "ref": "d9d10da",
-            "link": "final-implementation.md#d3-the-comments-of-seven-tests-and-of-the-workflow"
-          },
-          {
-            "what": "The workflow's comment says that both checks report, save where a newer push cancels the whole run. It said that both always report.",
-            "why": "The workflow cancels a pull request's run where a newer push comes.",
-            "when": "Document",
-            "ref": "b03fe97",
-            "link": "final-implementation.md#d3-the-comments-of-seven-tests-and-of-the-workflow"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -2205,6 +3083,58 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md, Test plan and Making the built file",
         "link": "plan.md#test-plan"
+      },
+      "asBuilt": {
+        "state": "amended",
+        "summary": null,
+        "statements": [
+          {
+            "text": "From a copy with nothing installed, Node alone made the built file.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The test sets run after `npm ci`. The whole suite passed on Linux with the source's last comments, 1,485 of 1,486 tests; the one skipped runs on Windows alone. Six test files are new and seven changed, and each planted change failed in every test file the plan names for it. Seven of the test files have further comments.",
+            "state": "amended",
+            "ref": "final-implementation.md#d3-the-comments-of-seven-tests-and-of-the-workflow",
+            "excerpt": {
+              "ref": "final-implementation.md#d3-the-comments-of-seven-tests-and-of-the-workflow",
+              "heading": "D3. The comments of seven tests and of the workflow",
+              "paragraph": "Plan: Documentation impact, \"Level 1 parts\", which names the comments the change brings; and `.github/workflows/ci.yml`, which gives the step `Built file` and its comment. · Built: · In the workflow, the comment above `strategy` begins: \"A failure of one run does not cancel the other, so both checks report, save where a newer push cancels the whole workflow run.\" It began: \"Both runs always finish, so both checks always report.\" · Seven files under `dashboards-js/test/` have further comments, of what an expression, a number or a limit is for, or the hint `//language=` on an expression, a …",
+              "hash": "7043e10226f8"
+            }
+          },
+          {
+            "text": "Both runs of continuous integration have a step that makes the built file after the test sets, under the same two check names. Neither has run it yet: they run on the change's pull request, the first of this change on Windows. The workflow's comment now says when the two checks do not both report.",
+            "state": "amended",
+            "ref": "final-implementation.md#d3-the-comments-of-seven-tests-and-of-the-workflow",
+            "excerpt": {
+              "ref": "final-implementation.md#d3-the-comments-of-seven-tests-and-of-the-workflow",
+              "heading": "D3. The comments of seven tests and of the workflow",
+              "paragraph": "Plan: Documentation impact, \"Level 1 parts\", which names the comments the change brings; and `.github/workflows/ci.yml`, which gives the step `Built file` and its comment. · Built: · In the workflow, the comment above `strategy` begins: \"A failure of one run does not cancel the other, so both checks report, save where a newer push cancels the whole workflow run.\" It began: \"Both runs always finish, so both checks always report.\" · Seven files under `dashboards-js/test/` have further comments, of what an expression, a number or a limit is for, or the hint `//language=` on an expression, a …",
+              "hash": "7043e10226f8"
+            }
+          },
+          {
+            "text": "Every one of the 23 fixture boards' documents was the expected one, from the source in the integration set and from the built file in the e2e set.",
+            "state": "as-planned"
+          }
+        ],
+        "changes": [
+          {
+            "what": "Seven test files have further comments, of what an expression, a number or a limit is for, or the hint of the language a text is written in. `src.test.js` has four regions as well.",
+            "why": "The documentation rules ask for them of a regular expression, of a number whose reason does not show, of a text in another language and of a long file.",
+            "when": "Document",
+            "ref": "d9d10da",
+            "link": "final-implementation.md#d3-the-comments-of-seven-tests-and-of-the-workflow"
+          },
+          {
+            "what": "The workflow's comment says that both checks report, save where a newer push cancels the whole run. It said that both always report.",
+            "why": "The workflow cancels a pull request's run where a newer push comes.",
+            "when": "Document",
+            "ref": "b03fe97",
+            "link": "final-implementation.md#d3-the-comments-of-seven-tests-and-of-the-workflow"
+          }
+        ]
       }
     },
     {
@@ -2234,56 +3164,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "chosen": true
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "statements": [
-          {
-            "text": "Both commands were run over the 60 board data files at hand, last with the built file as it now stands, 1,284,327 bytes, and 58 gave a document and a page: all 10 of this repository, both of the organization's rules repository, and 46 of the 48 a private repository keeps. The pages were not looked at in a browser.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#the-run-over-real-boards",
-            "excerpt": {
-              "ref": "final-implementation.md#the-run-over-real-boards",
-              "heading": "The run over real boards",
-              "paragraph": "The run the plan asks for, made on 2026-12-29 on Linux with Node 22.24.0, by the built file (1,284,327 bytes, SHA-256 `6f9de7da9aab025675659f2600d25a00b6f82dd2355fb5257f28e07af4658076`), alone in a temporary folder outside every checkout, which is deleted since.",
-              "hash": "c93f67f25478"
-            }
-          },
-          {
-            "text": "The organization's own org work board and the boards of its other repositories were not at hand, and stay a follow-up.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#the-run-over-real-boards",
-            "excerpt": {
-              "ref": "final-implementation.md#the-run-over-real-boards",
-              "heading": "The run over real boards",
-              "paragraph": "The run the plan asks for, made on 2026-12-29 on Linux with Node 22.24.0, by the built file (1,284,327 bytes, SHA-256 `6f9de7da9aab025675659f2600d25a00b6f82dd2355fb5257f28e07af4658076`), alone in a temporary folder outside every checkout, which is deleted since.",
-              "hash": "c93f67f25478"
-            }
-          },
-          {
-            "text": "Two of the private repository's files, one issue board and one repository work board, were refused by the rules `field-form` and `entry-once`, as many and by the same rules as before the change.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#the-run-over-real-boards",
-            "excerpt": {
-              "ref": "final-implementation.md#the-run-over-real-boards",
-              "heading": "The run over real boards",
-              "paragraph": "The run the plan asks for, made on 2026-12-29 on Linux with Node 22.24.0, by the built file (1,284,327 bytes, SHA-256 `6f9de7da9aab025675659f2600d25a00b6f82dd2355fb5257f28e07af4658076`), alone in a temporary folder outside every checkout, which is deleted since.",
-              "hash": "c93f67f25478"
-            }
-          },
-          {
-            "text": "No document made broke the contract, and the run found no defect in a kind of board.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#the-run-over-real-boards",
-            "excerpt": {
-              "ref": "final-implementation.md#the-run-over-real-boards",
-              "heading": "The run over real boards",
-              "paragraph": "The run the plan asks for, made on 2026-12-29 on Linux with Node 22.24.0, by the built file (1,284,327 bytes, SHA-256 `6f9de7da9aab025675659f2600d25a00b6f82dd2355fb5257f28e07af4658076`), alone in a temporary folder outside every checkout, which is deleted since.",
-              "hash": "c93f67f25478"
-            }
-          }
-        ],
-        "summary": null
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -2367,6 +3247,56 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md, The run over real boards",
         "link": "plan.md#the-run-over-real-boards"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "statements": [
+          {
+            "text": "Both commands were run over the 60 board data files at hand, last with the built file as it now stands, 1,284,327 bytes, and 58 gave a document and a page: all 10 of this repository, both of the organization's rules repository, and 46 of the 48 a private repository keeps. The pages were not looked at in a browser.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#the-run-over-real-boards",
+            "excerpt": {
+              "ref": "final-implementation.md#the-run-over-real-boards",
+              "heading": "The run over real boards",
+              "paragraph": "The run the plan asks for, made on 2026-12-29 on Linux with Node 22.24.0, by the built file (1,284,327 bytes, SHA-256 `6f9de7da9aab025675659f2600d25a00b6f82dd2355fb5257f28e07af4658076`), alone in a temporary folder outside every checkout, which is deleted since.",
+              "hash": "c93f67f25478"
+            }
+          },
+          {
+            "text": "The organization's own org work board and the boards of its other repositories were not at hand, and stay a follow-up.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#the-run-over-real-boards",
+            "excerpt": {
+              "ref": "final-implementation.md#the-run-over-real-boards",
+              "heading": "The run over real boards",
+              "paragraph": "The run the plan asks for, made on 2026-12-29 on Linux with Node 22.24.0, by the built file (1,284,327 bytes, SHA-256 `6f9de7da9aab025675659f2600d25a00b6f82dd2355fb5257f28e07af4658076`), alone in a temporary folder outside every checkout, which is deleted since.",
+              "hash": "c93f67f25478"
+            }
+          },
+          {
+            "text": "Two of the private repository's files, one issue board and one repository work board, were refused by the rules `field-form` and `entry-once`, as many and by the same rules as before the change.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#the-run-over-real-boards",
+            "excerpt": {
+              "ref": "final-implementation.md#the-run-over-real-boards",
+              "heading": "The run over real boards",
+              "paragraph": "The run the plan asks for, made on 2026-12-29 on Linux with Node 22.24.0, by the built file (1,284,327 bytes, SHA-256 `6f9de7da9aab025675659f2600d25a00b6f82dd2355fb5257f28e07af4658076`), alone in a temporary folder outside every checkout, which is deleted since.",
+              "hash": "c93f67f25478"
+            }
+          },
+          {
+            "text": "No document made broke the contract, and the run found no defect in a kind of board.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#the-run-over-real-boards",
+            "excerpt": {
+              "ref": "final-implementation.md#the-run-over-real-boards",
+              "heading": "The run over real boards",
+              "paragraph": "The run the plan asks for, made on 2026-12-29 on Linux with Node 22.24.0, by the built file (1,284,327 bytes, SHA-256 `6f9de7da9aab025675659f2600d25a00b6f82dd2355fb5257f28e07af4658076`), alone in a temporary folder outside every checkout, which is deleted since.",
+              "hash": "c93f67f25478"
+            }
+          }
+        ],
+        "summary": null
       }
     },
     {
@@ -2404,58 +3334,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "plan.md#the-program-and-its-name"
         }
       ],
-      "asBuilt": {
-        "state": "amended",
-        "summary": null,
-        "statements": [
-          {
-            "text": "The README has a section on the `elements` command, \"Making a board's document\", and one on the built file, \"The one built file\". Their commands, each run as written, gave what the README says.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#the-other-runs-by-hand",
-            "excerpt": {
-              "ref": "final-implementation.md#the-other-runs-by-hand",
-              "heading": "The other runs by hand",
-              "paragraph": "What no test runs, save the workflow, made with the same built file on the same day and host, Node 22.24.0 with npm 10.9.9:",
-              "hash": "05309cc92484"
-            }
-          },
-          {
-            "text": "`CONTRIBUTING.md` gives the three forms of import and export that the built file is made from, and says what `scripts/` holds. Its sentence on the built file names three things that change in a module's text, where the plan names the imports and exports alone.",
-            "state": "amended",
-            "ref": "final-implementation.md#d2-the-builders-comments-and-its-errors-for-a-manifest-at-fault",
-            "excerpt": {
-              "ref": "final-implementation.md#d2-the-builders-comments-and-its-errors-for-a-manifest-at-fault",
-              "heading": "D2. The builder's comments, and its errors for a manifest at fault",
-              "paragraph": "Plan: `scripts/built-file.js`, new, whose opening comment has each module's text go in \"in a function of its own, with nothing changed but its imports and its exports\"; and the comment of `builtFile` there, with Error handling and logging, by which it throws an `Error` that names the file. · Built: the plan's code with other comments. · The opening comment gives each module \"a scope of its own, a function's or, for the program, a block's\", and names three things that are changed in its text: its imports and its exports; each CRLF, which becomes a line feed; and a first line that begins `#!`, …",
-              "hash": "a19d3bc07a84"
-            }
-          },
-          {
-            "text": "The CHANGELOG has one bullet on the Tooling, under `Unreleased`.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#what-was-built",
-            "excerpt": {
-              "ref": "final-implementation.md#what-was-built",
-              "heading": "What was built",
-              "paragraph": "Every file of File-by-file changes, with the code, words and cases the plan gives, save what Deviations names.",
-              "hash": "1ec301f50cd2"
-            }
-          },
-          {
-            "text": "The design's first acceptance has a dated note, and the records of #6 to #11 have eight notes and closed marks, each beside the statement it is about. No earlier statement was removed or reworded.",
-            "state": "as-planned"
-          }
-        ],
-        "changes": [
-          {
-            "what": "One sentence of `CONTRIBUTING.md` names all three things the built file changes in a module's text, where the plan has \"its imports and exports aside\".",
-            "why": "It says what the builder's opening comment says.",
-            "when": "Document",
-            "ref": "92e84e9",
-            "link": "final-implementation.md#d2-the-builders-comments-and-its-errors-for-a-manifest-at-fault"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -2561,6 +3439,58 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md, Documentation impact",
         "link": "plan.md#documentation-impact"
+      },
+      "asBuilt": {
+        "state": "amended",
+        "summary": null,
+        "statements": [
+          {
+            "text": "The README has a section on the `elements` command, \"Making a board's document\", and one on the built file, \"The one built file\". Their commands, each run as written, gave what the README says.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#the-other-runs-by-hand",
+            "excerpt": {
+              "ref": "final-implementation.md#the-other-runs-by-hand",
+              "heading": "The other runs by hand",
+              "paragraph": "What no test runs, save the workflow, made with the same built file on the same day and host, Node 22.24.0 with npm 10.9.9:",
+              "hash": "05309cc92484"
+            }
+          },
+          {
+            "text": "`CONTRIBUTING.md` gives the three forms of import and export that the built file is made from, and says what `scripts/` holds. Its sentence on the built file names three things that change in a module's text, where the plan names the imports and exports alone.",
+            "state": "amended",
+            "ref": "final-implementation.md#d2-the-builders-comments-and-its-errors-for-a-manifest-at-fault",
+            "excerpt": {
+              "ref": "final-implementation.md#d2-the-builders-comments-and-its-errors-for-a-manifest-at-fault",
+              "heading": "D2. The builder's comments, and its errors for a manifest at fault",
+              "paragraph": "Plan: `scripts/built-file.js`, new, whose opening comment has each module's text go in \"in a function of its own, with nothing changed but its imports and its exports\"; and the comment of `builtFile` there, with Error handling and logging, by which it throws an `Error` that names the file. · Built: the plan's code with other comments. · The opening comment gives each module \"a scope of its own, a function's or, for the program, a block's\", and names three things that are changed in its text: its imports and its exports; each CRLF, which becomes a line feed; and a first line that begins `#!`, …",
+              "hash": "a19d3bc07a84"
+            }
+          },
+          {
+            "text": "The CHANGELOG has one bullet on the Tooling, under `Unreleased`.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#what-was-built",
+            "excerpt": {
+              "ref": "final-implementation.md#what-was-built",
+              "heading": "What was built",
+              "paragraph": "Every file of File-by-file changes, with the code, words and cases the plan gives, save what Deviations names.",
+              "hash": "1ec301f50cd2"
+            }
+          },
+          {
+            "text": "The design's first acceptance has a dated note, and the records of #6 to #11 have eight notes and closed marks, each beside the statement it is about. No earlier statement was removed or reworded.",
+            "state": "as-planned"
+          }
+        ],
+        "changes": [
+          {
+            "what": "One sentence of `CONTRIBUTING.md` names all three things the built file changes in a module's text, where the plan has \"its imports and exports aside\".",
+            "why": "It says what the builder's opening comment says.",
+            "when": "Document",
+            "ref": "92e84e9",
+            "link": "final-implementation.md#d2-the-builders-comments-and-its-errors-for-a-manifest-at-fault"
+          }
+        ]
       }
     },
     {
@@ -2589,9 +3519,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "../architecture.md#11-decomposition"
         }
       ],
-      "asBuilt": {
-        "state": "pending"
-      },
       "verdict": {
         "kind": "leave",
         "statements": [
@@ -2624,6 +3551,33 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md, Non-goals and Interfaces with sibling units; `consequences.md` §4",
         "link": "plan.md#interfaces-with-sibling-units"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "statements": [
+          {
+            "state": "as-planned",
+            "text": "The built file was neither committed nor released: Git ignores `dashboards-js/dist/`, and the repository has no release. #13 attaches the file to module 1's first release.",
+            "ref": "consequences.md#4-sibling-units",
+            "excerpt": {
+              "ref": "consequences.md#4-sibling-units",
+              "heading": "4. Sibling units",
+              "paragraph": "Eight siblings have landed, [#4][i4] to [#11][i11], and this unit is pinned to their files as built; every later unit is pinned to the architecture's slice. What passes at each seam is in `plan.md`; what binds each later unit:",
+              "hash": "d15d47ef2a8f"
+            }
+          },
+          {
+            "state": "as-planned",
+            "text": "`dashboards-js` stayed private at `0.1.0-SNAPSHOT`, and no version moved.",
+            "ref": "consequences.md#1-published-artifacts",
+            "excerpt": {
+              "ref": "consequences.md#1-published-artifacts",
+              "heading": "1. Published artifacts",
+              "paragraph": "None. `dashboards-js` stays `\"private\": true` at `0.1.0-SNAPSHOT`: nothing goes to npm, no version moves, and no tag or release is made. The package gains no exported name, no exported path and no dependency. Its manifest gains the script `build` and a `bin` field, by which an install of the package gives the command `dashboards`.",
+              "hash": "f3b508c89b6b"
+            }
+          }
+        ]
       }
     },
     {
@@ -2660,9 +3614,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "../architecture.md#10-alternatives-considered"
         }
       ],
-      "asBuilt": {
-        "state": "pending"
-      },
       "verdict": {
         "kind": "leave",
         "statements": [
@@ -2695,6 +3646,33 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md, Sequencing & follow-ups; `consequences.md` §4",
         "link": "plan.md#sequencing--follow-ups"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "statements": [
+          {
+            "state": "as-planned",
+            "text": "The dashboards skill does not use the built file yet. It takes it with the design's follow-up F2, in the skill's own repository, after the first release.",
+            "ref": "consequences.md#6-follow-ups",
+            "excerpt": {
+              "ref": "consequences.md#6-follow-ups",
+              "heading": "6. Follow-ups",
+              "paragraph": "Closed by this change:",
+              "hash": "98c18b771771"
+            }
+          },
+          {
+            "state": "as-planned",
+            "text": "What it will take is as the plan has it: one file with nothing beside it, run or required, its exit codes settled and its exports frozen, copied at a named version and checked by the SHA-256 the build prints.",
+            "ref": "consequences.md#4-sibling-units",
+            "excerpt": {
+              "ref": "consequences.md#4-sibling-units",
+              "heading": "4. Sibling units",
+              "paragraph": "Eight siblings have landed, [#4][i4] to [#11][i11], and this unit is pinned to their files as built; every later unit is pinned to the architecture's slice. What passes at each seam is in `plan.md`; what binds each later unit:",
+              "hash": "d15d47ef2a8f"
+            }
+          }
+        ]
       }
     },
     {
@@ -2730,9 +3708,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "../architecture.md#10-alternatives-considered"
         }
       ],
-      "asBuilt": {
-        "state": "pending"
-      },
       "verdict": {
         "kind": "leave",
         "statements": [
@@ -2763,11 +3738,38 @@ window.dashboardLive&&window.dashboardLive("plan",
         "risks": [],
         "source": "plan.md, Non-goals; `../architecture.md` §4",
         "link": "plan.md#non-goals"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "statements": [
+          {
+            "state": "as-planned",
+            "text": "Nothing that finds, watches or serves boards was built. Finding a checkout's boards is #22's.",
+            "ref": "consequences.md#4-sibling-units",
+            "excerpt": {
+              "ref": "consequences.md#4-sibling-units",
+              "heading": "4. Sibling units",
+              "paragraph": "Eight siblings have landed, [#4][i4] to [#11][i11], and this unit is pinned to their files as built; every later unit is pinned to the architecture's slice. What passes at each seam is in `plan.md`; what binds each later unit:",
+              "hash": "d15d47ef2a8f"
+            }
+          },
+          {
+            "state": "as-planned",
+            "text": "`elements` reads the one data file it is given. A script that wants the documents of all the boards of a checkout runs it once for each data file.",
+            "ref": "consequences.md#4-sibling-units",
+            "excerpt": {
+              "ref": "consequences.md#4-sibling-units",
+              "heading": "4. Sibling units",
+              "paragraph": "Eight siblings have landed, [#4][i4] to [#11][i11], and this unit is pinned to their files as built; every later unit is pinned to the architecture's slice. What passes at each seam is in `plan.md`; what binds each later unit:",
+              "hash": "d15d47ef2a8f"
+            }
+          }
+        ]
       }
     }
   ],
   "impact": {
-    "basis": "plan",
+    "basis": "as-built",
     "none": null,
     "summary": "`dashboards-js` gains the command `elements`, the program's name `dashboards` and the one file that carries all of module 1. Both surfaces are new and Experimental. Nothing is published and no version moves: a checkout makes the file on demand, and #13's release is the first to carry it. From here on a module of the package keeps to three forms of import and export.",
     "release": {
@@ -2902,8 +3904,28 @@ window.dashboardLive&&window.dashboardLive("plan",
         "why": "The consequences were held against the build once more.",
         "when": "Document step: reconciling the consequences",
         "link": "consequences.md#7-known-gaps"
+      },
+      {
+        "what": "The follow-up on continuous integration is met: both runs on the change's pull request, on Linux and on Windows at Node 22.12.0, passed before the merge, and each made the built file with the same size and SHA-256 as the record's.",
+        "why": "The change had not yet run on Windows, so that the build, the paths and the file's bytes are the same there was still to be shown.",
+        "when": "#12 landing",
+        "link": "consequences.md#6-follow-ups"
+      },
+      {
+        "what": "The follow-up on the state boards is met: they show the Tooling with the `elements` command and the built file.",
+        "why": "They drew both as planned until the Document step brought them up to the build.",
+        "when": "#12 landing",
+        "link": "consequences.md#6-follow-ups"
       }
-    ]
+    ],
+    "dump": {
+      "computed": {
+        "base": "13740e9",
+        "merge": "1e91d67",
+        "from": "git"
+      },
+      "dumps": []
+    }
   },
   "tests": {
     "base": "b65e83a",
@@ -3249,14 +4271,6 @@ window.dashboardLive&&window.dashboardLive("plan",
     ]
   },
   "followUps": [
-    {
-      "name": "Both runs of continuous integration on the change's pull request",
-      "note": "Before it merges: the first run of this change on Windows, with the build, the paths, the file's bytes and the type check."
-    },
-    {
-      "name": "The repository's state boards, which show the command and the built file as planned",
-      "note": "Refreshed at the landing: the Tooling whole."
-    },
     {
       "name": "The organization's own org work board and the boards of its other repositories, run through both commands",
       "note": "On a machine that has their checkouts, before #13 at the latest. A form refused that no issue names yet gets an issue of its own."

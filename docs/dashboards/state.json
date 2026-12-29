@@ -1,8 +1,8 @@
 {
   "slug": "dashboards",
   "version": null,
-  "asIs": {"ref": "feat/issue-12-js-tooling", "sha": "0a0f9b1", "date": "2026-12-29T07:09:08Z"},
-  "lastAmended": {"issue": 12, "title": "The tooling and the built file", "sha": "0a0f9b1"},
-  "written": {"sha": "0a0f9b1a6bda92eebef8714155a0df646953ce0a"},
-  "consumers": {"computed": {"sha": "0a0f9b1", "from": "git and the sibling checkouts"}, "checkedAt": "2026-12-29T08:39:16Z", "scanned": {"read": 12, "noCheckout": 1, "noCheckoutPublic": [".scripts"]}, "systems": []}
+  "asIs": {"ref": "fix/issue-69-board-words", "sha": "f7a385e", "date": "2026-12-29T18:25:09Z"},
+  "lastAmended": {"issue": 69, "title": "Some words of the issue boards' kind say what the data does not", "sha": "f7a385e"},
+  "written": {"sha": "f7a385efd71ff5ef4add645147859fc227bb7586"},
+  "consumers": {"computed": {"sha": "f7a385e", "from": "git and the sibling checkouts"}, "checkedAt": "2026-12-29T18:54:27Z", "scanned": {"read": 13, "noCheckout": 0, "noCheckoutPublic": []}, "systems": []}
 }

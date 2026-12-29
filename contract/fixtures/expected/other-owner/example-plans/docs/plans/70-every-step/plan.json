@@ -452,15 +452,6 @@
                     "href": "https://github.com/other-owner/example-plans/issues/86"
                   },
                   "text": "#86"
-                },
-                {
-                  "kind": "Chip",
-                  "key": "header/chain/progress/next/blocked/#89",
-                  "action": {
-                    "kind": "openLink",
-                    "href": "https://github.com/other-owner/example-plans/issues/89"
-                  },
-                  "text": "#89"
                 }
               ]
             },
@@ -16559,15 +16550,6 @@
                             "href": "https://github.com/other-owner/example-plans/issues/86"
                           },
                           "text": "#86"
-                        },
-                        {
-                          "kind": "Chip",
-                          "key": "design/row/next/built/next/blocked/#89",
-                          "action": {
-                            "kind": "openLink",
-                            "href": "https://github.com/other-owner/example-plans/issues/89"
-                          },
-                          "text": "#89"
                         }
                       ]
                     },
@@ -20490,15 +20472,6 @@
                                 "href": "https://github.com/other-owner/example-plans/issues/86"
                               },
                               "text": "#86"
-                            },
-                            {
-                              "kind": "Chip",
-                              "key": "final/shown/all/row/next/next/blocked/#89",
-                              "action": {
-                                "kind": "openLink",
-                                "href": "https://github.com/other-owner/example-plans/issues/89"
-                              },
-                              "text": "#89"
                             }
                           ]
                         },
@@ -22609,15 +22582,6 @@
                                 "href": "https://github.com/other-owner/example-plans/issues/86"
                               },
                               "text": "#86"
-                            },
-                            {
-                              "kind": "Chip",
-                              "key": "final/shown/pending/row/next/next/blocked/#89",
-                              "action": {
-                                "kind": "openLink",
-                                "href": "https://github.com/other-owner/example-plans/issues/89"
-                              },
-                              "text": "#89"
                             }
                           ]
                         },
@@ -37035,69 +36999,6 @@
                   ]
                 },
                 {
-                  "kind": "Group",
-                  "key": "about/row/dropped/built/unit/holds",
-                  "children": [
-                    {
-                      "kind": "Label",
-                      "key": "about/row/dropped/built/unit/holds/label",
-                      "text": "blocks · enables"
-                    },
-                    {
-                      "kind": "Group",
-                      "key": "about/row/dropped/built/unit/holds/#88",
-                      "place": {
-                        "kind": "wrap"
-                      },
-                      "children": [
-                        {
-                          "kind": "Chip",
-                          "key": "about/row/dropped/built/unit/holds/#88/number",
-                          "action": {
-                            "kind": "openLink",
-                            "href": "https://github.com/other-owner/example-plans/issues/88"
-                          },
-                          "text": "#88"
-                        },
-                        {
-                          "kind": "Pill",
-                          "key": "about/row/dropped/built/unit/holds/#88/hold",
-                          "tone": "warning",
-                          "text": "blocks",
-                          "glyph": "⊘"
-                        }
-                      ]
-                    }
-                  ]
-                },
-                {
-                  "kind": "Legend",
-                  "key": "about/row/dropped/built/unit/legend",
-                  "text": "Dependencies",
-                  "children": [
-                    {
-                      "kind": "Group",
-                      "key": "about/row/dropped/built/unit/legend/hold-blocks",
-                      "place": {
-                        "kind": "wrap"
-                      },
-                      "children": [
-                        {
-                          "kind": "Box",
-                          "key": "about/row/dropped/built/unit/legend/hold-blocks/sample",
-                          "tone": "warning"
-                        },
-                        {
-                          "kind": "Text",
-                          "key": "about/row/dropped/built/unit/legend/hold-blocks/words",
-                          "text": "⊘ blocks, this issue is still open: it holds these issues up",
-                          "role": "label"
-                        }
-                      ]
-                    }
-                  ]
-                },
-                {
                   "kind": "Text",
                   "key": "about/row/dropped/built/unit/folder",
                   "text": "no plan folder yet"
@@ -37116,7 +37017,7 @@
                 {
                   "kind": "Text",
                   "key": "about/row/dropped/built/dump/words",
-                  "text": "Not recorded yet: it is recorded when the unit lands."
+                  "text": "Not recorded: the unit was dropped."
                 }
               ]
             }

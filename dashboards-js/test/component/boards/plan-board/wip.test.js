@@ -221,6 +221,13 @@ describe("src/boards/plan-board/wip.js", () => {
       "Not started: it starts once its blockers have landed.",
     ]);
     assert.deepEqual(lines(at("wip/next", tracking({ next: "b" })))[2], "Not started.");
+    // A blocker that was dropped is not one the unit waits for.
+    const gone = [
+      { id: "a", unit: { n: 1, issue: 5, slug: "one" }, asBuilt: { state: "dropped" } },
+      { id: "b", unit: { n: 2, issue: 6, slug: "two", blockedBy: [5] } },
+    ];
+    const freed = panel({ step: "implementation", next: "b" }, { kind: "tracking", rows: gone });
+    assert.deepEqual(lines(at("wip/next", freed)), ["#6 two", "UP NEXT", "Not started."]);
     assert.deepEqual(parts(tracking({ next: "b", current: ["a.asBuilt"] })), ["wip/phase", "wip/unit/a", "wip/next"]);
     const mirrored = tracking({ next: "b", current: ["a.asBuilt"] }, { live: { step: "plan" } });
     assert.deepEqual(parts(mirrored), ["wip/phase", "wip/unit/a"]);
