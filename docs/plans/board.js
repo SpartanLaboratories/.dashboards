@@ -3,11 +3,11 @@ window.dashboardLive&&window.dashboardLive("board",
 {
   "schema": "work-board/1",
   "repo": "SpartanLaboratories/.dashboards",
-  "generated": "2026-12-29T19:18:22Z",
+  "generated": "2026-12-29T20:06:57Z",
   "asOf": "2026-12-29",
   "tree": {
     "ref": "main",
-    "sha": "9ada63b"
+    "sha": "dd72ca7"
   },
   "links": {
     "repoBoard": "../dashboards/index.html"
@@ -3280,6 +3280,55 @@ window.dashboardLive&&window.dashboardLive("board",
     }
   ],
   "unscheduled": [
+    {
+      "issue": 83,
+      "title": "A Row's evidence written as a short path is said to stand under the plan's own folder",
+      "labels": [],
+      "created": "2026-12-29",
+      "system": "dashboards-js-board-definitions"
+    },
+    {
+      "issue": 82,
+      "title": "Small things the issue boards' documents leave out or say loosely, against their HTML boards",
+      "labels": [],
+      "created": "2026-12-29",
+      "system": "dashboards-js-board-definitions"
+    },
+    {
+      "issue": 81,
+      "title": "The Timeline's Legend leaves out the kinds of work whose steps have no time, though their tones are drawn",
+      "labels": [],
+      "created": "2026-12-29",
+      "system": "dashboards-js-board-definitions"
+    },
+    {
+      "issue": 80,
+      "title": "A bar's part cannot say that it is planned, so what is still to come is drawn as solid as what is done",
+      "labels": [],
+      "created": "2026-12-29",
+      "system": "contract"
+    },
+    {
+      "issue": 79,
+      "title": "The preview shows raw keys as words, cuts a step's first letter and leaves holes after a Chip",
+      "labels": [],
+      "created": "2026-12-29",
+      "system": "dashboards-js-preview"
+    },
+    {
+      "issue": 78,
+      "title": "One wide drawing makes the whole preview page wider than the window",
+      "labels": [],
+      "created": "2026-12-29",
+      "system": "dashboards-js-preview"
+    },
+    {
+      "issue": 77,
+      "title": "The preview's Arrow between two neighbours runs across the words of the one it points at",
+      "labels": [],
+      "created": "2026-12-29",
+      "system": "dashboards-js-preview"
+    },
     {
       "issue": 74,
       "title": "Words of a finished issue board still say \"yet\" of what will not come",
