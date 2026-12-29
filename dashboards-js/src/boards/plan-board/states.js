@@ -164,10 +164,10 @@ export const RUN_KINDS = table({
   cancelled: { glyph: "✕", word: "run cancelled", tone: "critical", meaning: "the unit's run was abandoned" },
 });
 
-/** What a review came to, by its verdict and the severity of its findings. */
+/** What a review came to, by its verdict, the severity of its findings and the route that answers it. */
 export const REVIEW_RESULTS = table({
   pass: { glyph: "✓", word: "passed", tone: "good" },
-  minor: { glyph: "~", word: "minor findings only", tone: "warning" },
+  minor: { glyph: "~", word: "minor findings only, or an on-the-spot fix", tone: "warning" },
   other: { glyph: "✕", word: "other findings", tone: "critical" },
   running: { glyph: "…", word: "running", tone: "accent" },
   none: { glyph: "–", word: "no verdict recorded", tone: "neutral" },

@@ -219,6 +219,19 @@ function piecesOf(runs, window) {
 }
 
 /**
+ * How long a visit was, as its part of a bar says it: its whole length and, where the window cuts it, how much of that
+ * stands in the window.
+ * @param {Visit} args  the visit, which gives from and to
+ * @param {number} inside  its seconds inside the window
+ * @returns {string}  such as 2 h, or 1 h of 2 h in this window; the whole length alone where both read alike
+ */
+function lengthWords({ from, to }, inside) {
+  const whole = spanWords(to - from);
+  const part = spanWords(inside);
+  return part === whole ? whole : `${part} of ${whole} in this window`;
+}
+
+/**
  * The parts of a run's bar in a window: its visits, each where it stands on the clock, and the blanks between them.
  * @param {ClockRun} args  the run, one with a visit in the window, which gives visits
  * @param {Window} window
@@ -252,7 +265,7 @@ function barParts({ visits }, window, pieces, key) {
     parts.push({
       key: `${key}/${visitIdentity(visit)}`,
       value: until - end,
-      text: `${visitWords(visit)}: ${spanWords(visit.to - visit.from)}`,
+      text: `${visitWords(visit)}: ${lengthWords(visit, to - from)}`,
       tone: workTone(visit.family, visit.shade),
     });
     end = until;

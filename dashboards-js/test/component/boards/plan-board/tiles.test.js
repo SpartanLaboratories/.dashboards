@@ -207,16 +207,28 @@ describe("src/boards/plan-board/tiles.js", () => {
     assert.equal(bar.max, 7);
     assert.deepEqual(bar.slots, [
       { key: "tile/reviews/bar/1", text: "Quality Review 1: other findings", tone: "critical" },
-      { key: "tile/reviews/bar/2", text: "Quality Review 2: minor findings only", tone: "warning" },
-      { key: "tile/reviews/bar/3", text: "Quality Review 3: minor findings only", tone: "warning" },
+      {
+        key: "tile/reviews/bar/2",
+        text: "Quality Review 2: minor findings only, or an on-the-spot fix",
+        tone: "warning",
+      },
+      {
+        key: "tile/reviews/bar/3",
+        text: "Quality Review 3: minor findings only, or an on-the-spot fix",
+        tone: "warning",
+      },
       { key: "tile/reviews/bar/4", text: "Quality Review 4: passed", tone: "good" },
       { key: "tile/reviews/bar/5", text: "Quality Review 5: other findings", tone: "critical" },
-      { key: "tile/reviews/bar/6", text: "Quality Review 6: minor findings only", tone: "warning" },
+      {
+        key: "tile/reviews/bar/6",
+        text: "Quality Review 6: minor findings only, or an on-the-spot fix",
+        tone: "warning",
+      },
       { key: "tile/reviews/bar/7", text: "Quality Review 7: running", tone: "accent" },
     ]);
     assert.deepEqual(lines(partOf(tile, "legend")), [
       "✓ passed",
-      "~ minor findings only",
+      "~ minor findings only, or an on-the-spot fix",
       "✕ other findings",
       "… running",
     ]);
@@ -275,7 +287,7 @@ describe("src/boards/plan-board/tiles.js", () => {
       return bar?.kind === "SlotBar" ? (bar.slots ?? []).map(({ text }) => text) : [];
     };
     assert.deepEqual(slot({ remediation: { pass: 1, route: "on-the-spot" } }), [
-      "Quality Review 1: minor findings only",
+      "Quality Review 1: minor findings only, or an on-the-spot fix",
     ]);
     assert.deepEqual(slot({ remediation: { pass: 1, route: "full" } }), ["Quality Review 1: other findings"]);
     // With no fix, other findings.
@@ -306,7 +318,7 @@ describe("src/boards/plan-board/tiles.js", () => {
     ]);
     const fixed = [{ pass: 1, verdict: "changes-requested", route: "on-the-spot", findings: { code: 2 } }];
     assert.deepEqual(shown({ wip: { step: "landed", qa: fixed } }), [
-      ["Quality Review 1: minor findings only"],
+      ["Quality Review 1: minor findings only, or an on-the-spot fix"],
       "Quality Review 1: changes requested, ✎ fixed in place · no additional review · 2 findings (2 code)",
     ]);
   });
@@ -330,9 +342,38 @@ describe("src/boards/plan-board/tiles.js", () => {
     assert.equal(verdicts.to.startsWith("tile/timeline/visit/plan/"), true);
     const built = tileIn("built", fields);
     assert.equal(built.marks, undefined);
-    assert.equal(lines(built).at(-1), "Branch + Implementation · not yet");
+    assert.equal(lines(built).at(-1), "Branch + Implementation · not recorded");
     const reviews = tileIn("reviews", { ...fields, kind: "tracking" });
     assert.equal(reviews.marks, undefined);
     assert.equal(lines(reviews).at(-1), "no step of its own: no tracer");
+  });
+
+  it("says not yet of a step still to come, and not recorded of one the run is past or has not", () => {
+    const steps = ["sizing", "plan", "branch", "implementation", "qa", "landed"];
+    /** @param {object} wip @param {object} [fields] @param {string} [name] */
+    const none = (wip, fields = {}, name = "built") =>
+      lines(tileIn(name, { wip: { steps, ...wip }, ...fields })).at(-1);
+    const toCome = "Branch + Implementation · not yet";
+    const gone = "Branch + Implementation · not recorded";
+    // Not started, before the steps, and halted short of them: still to come.
+    assert.equal(none({}, { status: "planned" }), toCome);
+    assert.equal(none({ step: "plan" }), toCome);
+    assert.equal(none({ step: "halted", resume: "plan" }), toCome);
+    // A step the run's list holds is still to come while the run is before it: the verdicts' Plan before the run
+    // starts, and the built Tile's Implementation, whose Branch the list leaves out, while the run is at Plan.
+    const short = ["plan", "implementation", "qa"];
+    assert.equal(none({ steps: short }, { status: "planned" }, "verdicts"), "Plan · not yet");
+    assert.equal(none({ steps: short, step: "plan" }), toCome);
+    // A step the run's list does not hold, before the run has started.
+    assert.equal(none({}, { status: "planned" }, "options"), "Research · not recorded");
+    // Past them, halted past them, and on a run that is over: none will come.
+    assert.equal(none({ step: "qa" }), gone);
+    assert.equal(none({ step: "halted", resume: "qa" }), gone);
+    assert.equal(none({ step: "landed" }), gone);
+    assert.equal(none({ step: "plan" }, { status: "built" }), gone);
+    assert.equal(none({ step: "cancelled" }), gone);
+    assert.equal(none({ step: "plan" }, { status: "abandoned" }), gone);
+    // A step the run does not have never comes.
+    assert.equal(none({ step: "plan" }, {}, "options"), "Research · not recorded");
   });
 });

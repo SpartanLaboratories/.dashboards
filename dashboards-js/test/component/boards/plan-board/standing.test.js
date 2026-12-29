@@ -381,20 +381,25 @@ describe("src/boards/plan-board/standing.js", () => {
     );
   });
 
-  it("keeps the blockers not landed, each once", () => {
+  it("keeps the blockers that are still to land, each once", () => {
     const board = boardOf(
       tracking({
         rows: [
-          { id: "a", unit: { blockedBy: [{ unit: 2 }, 6, { unit: 3 }, 9, 9] } },
+          { id: "a", unit: { blockedBy: [{ unit: 2 }, 6, { unit: 3 }, { unit: 4 }, { unit: 5 }, 9, 9] } },
           { id: "b", unit: { n: 2, issue: 6 } },
           { id: "c", unit: { n: 3 }, ...built("amended") },
+          { id: "d", unit: { n: 4 }, ...built("dropped") },
+          { id: "e", unit: { n: 5 }, ...built("deferred") },
         ],
       }),
     );
+    // Landed and dropped: neither is still to land. A deferred unit's work may still land, elsewhere or
+    // later, so the unit is still waited on.
     assert.deepEqual(
       openBlockers(rowIn(board), board).map(({ named, row }) => [named, row?.id]),
       [
         [{ issue: 6 }, "b"],
+        [{ slug: "e", unit: 5 }, "e"],
         [{ issue: 9 }, undefined],
       ],
     );

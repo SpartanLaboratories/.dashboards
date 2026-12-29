@@ -800,7 +800,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
     {"id": "threads", "label": "Threads", "value": "0 of its own", "note": "every call runs on the caller's thread"},
     {"id": "contracts", "label": "Contracts", "value": "1 schema", "note": "board-elements/1 · 8 rules beyond it"},
     {"id": "tests", "label": "Tests", "value": "31 files", "note": "141 cases across 4 test sets"},
-    {"id": "open-issues", "label": "Open issues", "value": "2", "note": "none a bug"}
+    {"id": "open-issues", "label": "Open issues", "value": "3", "note": "none labelled a bug"}
   ],
   "sides": {"server": "constructors", "client": "validation", "wire": "shared by both", "consumer": "the caller's code", "external": "another system"},
   "tabs": [
@@ -1808,7 +1808,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
     {
       "id": "roadmap",
       "title": "Roadmap",
-      "sub": "1 item · 2026-12-22",
+      "sub": "1 item · 2026-12-29",
       "body": [
         {
           "id": "roadmap",
@@ -1820,18 +1820,18 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
               "repo": "SpartanLaboratories/.dashboards",
               "title": "[The contract and dashboards-js: the repository, the contract and module 1 up to its first release](board:1) {small|tracking issue · its units in landing order}",
               "chain": {
-                "landed": 2,
+                "landed": 9,
                 "total": 10,
                 "units": [
                   {"name": "The repository and the JavaScript package", "state": "done"},
                   {"name": "The contract", "state": "done"},
-                  {"name": "Elements and the board-kind registry, in JavaScript", "state": "current"},
-                  {"name": "The plain HTML preview", "state": "todo"},
-                  {"name": "The repository work board's JavaScript definition", "state": "todo"},
-                  {"name": "The org work board's JavaScript definition", "state": "todo"},
-                  {"name": "The issue and tracking boards in JavaScript: the board itself", "state": "todo"},
-                  {"name": "The issue and tracking boards in JavaScript: the remaining Tabs", "state": "todo"},
-                  {"name": "The tooling and the built file", "state": "todo"},
+                  {"name": "Elements and the board-kind registry, in JavaScript", "state": "done"},
+                  {"name": "The plain HTML preview", "state": "done"},
+                  {"name": "The repository work board's JavaScript definition", "state": "done"},
+                  {"name": "The org work board's JavaScript definition", "state": "done"},
+                  {"name": "The issue and tracking boards in JavaScript: the board itself", "state": "done"},
+                  {"name": "The issue and tracking boards in JavaScript: the remaining Tabs", "state": "done"},
+                  {"name": "The tooling and the built file", "state": "done"},
                   {"name": "Module 1's first release", "state": "todo"}
                 ]
               },
@@ -1848,7 +1848,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
                       "title": "Elements and the board-kind registry, in JavaScript",
                       "board": true,
                       "note": "its branch is what this board shows",
-                      "badges": [{"id": "open", "text": "open"}]
+                      "badges": [{"id": "closed", "text": "closed"}]
                     },
                     {
                       "id": "dashboards-13",
@@ -1864,7 +1864,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
                 {
                   "id": "two-its-units-are-landed",
                   "kind": "text",
-                  "text": "Two of its units are landed: the package this code stands in ([#4](issue:4)) and the contract it is held to ([#5](issue:5)). The six others build on this system: the preview draws what it builds ([#7](issue:7)), the kinds of board make their elements with it ([#8](issue:8), [#9](issue:9), [#10](issue:10), [#11](issue:11)), and the tooling writes and checks its documents ([#12](issue:12)).",
+                  "text": "Nine of its units are landed. Before this one came the package this code stands in ([#4](issue:4)) and the contract it is held to ([#5](issue:5)). The six after it build on this system: the preview draws what it builds ([#7](issue:7)), the kinds of board make their elements with it ([#8](issue:8), [#9](issue:9), [#10](issue:10), [#11](issue:11)), and the tooling writes and checks its documents ([#12](issue:12)).",
                   "role": "more"
                 }
               ]
@@ -1876,13 +1876,31 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
     {
       "id": "unscheduled-issues",
       "title": "Unscheduled issues",
-      "sub": "0 open · 2026-12-22",
+      "sub": "2 open touch this system · 2026-12-29",
       "body": [
         {
-          "id": "none-every-open-issue-repository",
-          "kind": "text",
-          "text": "None: every open issue of the repository belongs to one of its three tracking issues.",
-          "role": "remark"
+          "id": "issues",
+          "kind": "issues",
+          "rows": [
+            {
+              "id": "dashboards-41",
+              "issue": 41,
+              "repo": "SpartanLaboratories/.dashboards",
+              "title": "The JavaScript validation reads inherited properties in its one-element rules",
+              "board": true,
+              "note": "the rules within one element read a property added to `Object.prototype` as the element's own",
+              "badges": [{"id": "open", "text": "open"}]
+            },
+            {
+              "id": "dashboards-42",
+              "issue": 42,
+              "repo": "SpartanLaboratories/.dashboards",
+              "title": "Validating deeply nested elements that share a key costs time and memory with the square of the depth",
+              "board": true,
+              "note": "`validate`, whose keys hold every key above them",
+              "badges": [{"id": "open", "text": "open"}]
+            }
+          ]
         }
       ]
     },
@@ -1927,7 +1945,13 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
       "1": "at:docs/plans/1-contract-and-dashboards-js",
       "4": "at:docs/plans/1-contract-and-dashboards-js/4-repository-foundation",
       "5": "at:docs/plans/1-contract-and-dashboards-js/5-contract",
-      "6": "at:docs/plans/1-contract-and-dashboards-js/6-js-elements"
+      "6": "at:docs/plans/1-contract-and-dashboards-js/6-js-elements",
+      "7": "at:docs/plans/1-contract-and-dashboards-js/7-js-preview",
+      "8": "at:docs/plans/1-contract-and-dashboards-js/8-js-work-board",
+      "9": "at:docs/plans/1-contract-and-dashboards-js/9-js-org-work-board",
+      "10": "at:docs/plans/1-contract-and-dashboards-js/10-js-plan-board-core",
+      "11": "at:docs/plans/1-contract-and-dashboards-js/11-js-plan-board-tabs",
+      "12": "at:docs/plans/1-contract-and-dashboards-js/12-js-tooling"
     }
   },
   "record": ["divergences from the template: none"]

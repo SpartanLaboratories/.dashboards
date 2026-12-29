@@ -487,15 +487,17 @@ export function unitsNamed(references, board) {
 }
 
 /**
- * What a unit waits on that has not landed, each once.
+ * What a unit still waits on, each once: a unit of the board that has landed, or was dropped and so never will, is left
+ * out. A reference to a unit the board does not hold stays in, as nothing says that it has landed.
  * @param {Model.Row} row
  * @param {Model.Board} board
  * @returns {readonly Model.Resolved[]}
  */
 export function openBlockers(row, board) {
-  return unitsNamed(row.unit?.blockedBy ?? [], board).filter(
-    ({ row: blocker }) => blocker === undefined || !isLandedState(rowState(blocker, board.standing)),
-  );
+  return unitsNamed(row.unit?.blockedBy ?? [], board).filter(({ row: blocker }) => {
+    const state = blocker === undefined ? undefined : rowState(blocker, board.standing);
+    return state === undefined || (state !== "dropped" && !isLandedState(state));
+  });
 }
 
 /**

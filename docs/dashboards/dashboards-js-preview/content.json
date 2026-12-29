@@ -22,7 +22,7 @@
     {"id": "exports", "label": "Exports", "value": "0", "note": "none reachable by the package's name"},
     {"id": "threads", "label": "Threads", "value": "0 of its own", "note": "the caller's, then the page's in a browser"},
     {"id": "tests", "label": "Tests", "value": "20 files", "note": "235 cases across 4 test sets"},
-    {"id": "open-issues", "label": "Open issues", "value": "7", "note": "none a bug"}
+    {"id": "open-issues", "label": "Open issues", "value": "6", "note": "none labelled a bug"}
   ],
   "sides": {
     "server": "the page's text, drawn in Node",
@@ -966,7 +966,7 @@
     {
       "id": "roadmap",
       "title": "Roadmap",
-      "sub": "1 item · 2026-12-25",
+      "sub": "1 item · 2026-12-29",
       "body": [
         {
           "id": "roadmap",
@@ -978,18 +978,18 @@
               "repo": "SpartanLaboratories/.dashboards",
               "title": "[The contract and dashboards-js: the repository, the contract and module 1 up to its first release](board:1) {small|tracking issue · its units in landing order}",
               "chain": {
-                "landed": 3,
+                "landed": 9,
                 "total": 10,
                 "units": [
                   {"name": "The repository and the JavaScript package", "state": "done"},
                   {"name": "The contract", "state": "done"},
                   {"name": "Elements and the board-kind registry, in JavaScript", "state": "done"},
-                  {"name": "The plain HTML preview", "state": "current"},
-                  {"name": "The repository work board's JavaScript definition", "state": "todo"},
-                  {"name": "The org work board's JavaScript definition", "state": "todo"},
-                  {"name": "The issue and tracking boards in JavaScript: the board itself", "state": "todo"},
-                  {"name": "The issue and tracking boards in JavaScript: the remaining Tabs", "state": "todo"},
-                  {"name": "The tooling and the built file", "state": "todo"},
+                  {"name": "The plain HTML preview", "state": "done"},
+                  {"name": "The repository work board's JavaScript definition", "state": "done"},
+                  {"name": "The org work board's JavaScript definition", "state": "done"},
+                  {"name": "The issue and tracking boards in JavaScript: the board itself", "state": "done"},
+                  {"name": "The issue and tracking boards in JavaScript: the remaining Tabs", "state": "done"},
+                  {"name": "The tooling and the built file", "state": "done"},
                   {"name": "Module 1's first release", "state": "todo"}
                 ]
               },
@@ -1006,7 +1006,7 @@
                       "title": "The plain HTML preview",
                       "board": true,
                       "note": "its branch is what this board shows",
-                      "badges": [{"id": "open", "text": "open"}]
+                      "badges": [{"id": "closed", "text": "closed"}]
                     },
                     {
                       "id": "dashboards-8",
@@ -1014,8 +1014,8 @@
                       "repo": "SpartanLaboratories/.dashboards",
                       "title": "The repository work board's JavaScript definition",
                       "board": true,
-                      "note": "reads its expected document through in the preview before it is committed",
-                      "badges": [{"id": "open", "text": "open"}]
+                      "note": "its expected documents were read through in the preview",
+                      "badges": [{"id": "closed", "text": "closed"}]
                     },
                     {
                       "id": "dashboards-12",
@@ -1024,7 +1024,7 @@
                       "title": "The tooling and the built file",
                       "board": true,
                       "note": "carries the page's script in the one built file, its text unchanged",
-                      "badges": [{"id": "open", "text": "open"}]
+                      "badges": [{"id": "closed", "text": "closed"}]
                     },
                     {
                       "id": "dashboards-13",
@@ -1040,7 +1040,7 @@
                 {
                   "id": "other-units",
                   "kind": "text",
-                  "text": "Three of its units are landed: the package this code stands in ([#4](issue:4)), the contract it draws ([#5](issue:5)) and the elements it reads ([#6](issue:6)). The other kinds of board read their documents through in it as #8 does ([#9](issue:9), [#10](issue:10), [#11](issue:11)).",
+                  "text": "Nine of its units are landed. Before this one came the package this code stands in ([#4](issue:4)), the contract it draws ([#5](issue:5)) and the elements it reads ([#6](issue:6)); after it the other kinds of board, whose documents it draws ([#9](issue:9), [#10](issue:10), [#11](issue:11)).",
                   "role": "more"
                 }
               ]
@@ -1052,13 +1052,58 @@
     {
       "id": "unscheduled-issues",
       "title": "Unscheduled issues",
-      "sub": "0 open touch this system · 2026-12-25",
+      "sub": "5 open touch this system · 2026-12-29",
       "body": [
         {
-          "id": "none-touches-this-system",
-          "kind": "text",
-          "text": "None of the repository's four unscheduled open issues touches this system.",
-          "role": "remark"
+          "id": "issues",
+          "kind": "issues",
+          "rows": [
+            {
+              "id": "dashboards-63",
+              "issue": 63,
+              "repo": "SpartanLaboratories/.dashboards",
+              "title": "The preview's figure of issues filed and landed is covered by the words of its points",
+              "board": true,
+              "note": "the words of an action stand on a canvas, over those of its neighbours",
+              "badges": [{"id": "open", "text": "open"}]
+            },
+            {
+              "id": "dashboards-65",
+              "issue": 65,
+              "repo": "SpartanLaboratories/.dashboards",
+              "title": "The preview squeezes a list beside a wide drawing until it cannot be read",
+              "board": true,
+              "note": "a column of a display is never narrower than what it holds",
+              "badges": [{"id": "open", "text": "open"}]
+            },
+            {
+              "id": "dashboards-66",
+              "issue": 66,
+              "repo": "SpartanLaboratories/.dashboards",
+              "title": "The preview writes the texts of Tracers over one another on the Timeline Tab",
+              "board": true,
+              "note": "the texts of Tracers with different ends are not kept apart",
+              "badges": [{"id": "open", "text": "open"}]
+            },
+            {
+              "id": "dashboards-67",
+              "issue": 67,
+              "repo": "SpartanLaboratories/.dashboards",
+              "title": "The preview draws bars of one scale at different widths, so a tracking board's units cannot be compared",
+              "board": true,
+              "note": "a bar is as wide as the Cell that holds it",
+              "badges": [{"id": "open", "text": "open"}]
+            },
+            {
+              "id": "dashboards-68",
+              "issue": 68,
+              "repo": "SpartanLaboratories/.dashboards",
+              "title": "The preview writes a bar's values twice, and the run clock's durations as bare seconds",
+              "board": true,
+              "note": "a part's value is written after its text; the clock's own texts are the Board definitions' to give",
+              "badges": [{"id": "open", "text": "open"}]
+            }
+          ]
         }
       ]
     },
@@ -1098,7 +1143,12 @@
       "4": "at:docs/plans/1-contract-and-dashboards-js/4-repository-foundation",
       "5": "at:docs/plans/1-contract-and-dashboards-js/5-contract",
       "6": "at:docs/plans/1-contract-and-dashboards-js/6-js-elements",
-      "7": "at:docs/plans/1-contract-and-dashboards-js/7-js-preview"
+      "7": "at:docs/plans/1-contract-and-dashboards-js/7-js-preview",
+      "8": "at:docs/plans/1-contract-and-dashboards-js/8-js-work-board",
+      "9": "at:docs/plans/1-contract-and-dashboards-js/9-js-org-work-board",
+      "10": "at:docs/plans/1-contract-and-dashboards-js/10-js-plan-board-core",
+      "11": "at:docs/plans/1-contract-and-dashboards-js/11-js-plan-board-tabs",
+      "12": "at:docs/plans/1-contract-and-dashboards-js/12-js-tooling"
     }
   },
   "record": ["divergences from the template: none"]

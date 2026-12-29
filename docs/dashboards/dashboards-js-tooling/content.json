@@ -22,7 +22,7 @@
     {"id": "exit-codes", "label": "Exit codes", "value": "3", "note": "0 done · 1 a file · 2 the command line"},
     {"id": "threads", "label": "Threads", "value": "0 of its own", "note": "one process a run, all of it synchronous"},
     {"id": "tests", "label": "Tests", "value": "18 files", "note": "91 cases across 5 test sets"},
-    {"id": "open-issues", "label": "Open issues", "value": "2", "note": "none a bug"}
+    {"id": "open-issues", "label": "Open issues", "value": "1", "note": "none labelled a bug"}
   ],
   "sides": {"server": "the command line", "client": "the commands", "wire": "the files", "consumer": "a person at a terminal", "external": "another system"},
   "tabs": [
@@ -1131,7 +1131,7 @@
               "repo": "SpartanLaboratories/.dashboards",
               "title": "[The contract and dashboards-js: the repository, the contract and module 1 up to its first release](board:1) {small|tracking issue · its units in landing order}",
               "chain": {
-                "landed": 8,
+                "landed": 9,
                 "total": 10,
                 "units": [
                   {"name": "The repository and the JavaScript package", "state": "done"},
@@ -1142,7 +1142,7 @@
                   {"name": "The org work board's JavaScript definition", "state": "done"},
                   {"name": "The issue and tracking boards in JavaScript: the board itself", "state": "done"},
                   {"name": "The issue and tracking boards in JavaScript: the remaining Tabs", "state": "done"},
-                  {"name": "The tooling and the built file", "state": "current"},
+                  {"name": "The tooling and the built file", "state": "done"},
                   {"name": "Module 1's first release", "state": "todo"}
                 ]
               },
@@ -1168,7 +1168,7 @@
                       "title": "The tooling and the built file",
                       "board": true,
                       "note": "its branch is what this board shows",
-                      "badges": [{"id": "open", "text": "open"}]
+                      "badges": [{"id": "closed", "text": "closed"}]
                     },
                     {
                       "id": "dashboards-13",
@@ -1184,7 +1184,7 @@
                 {
                   "id": "other-units",
                   "kind": "text",
-                  "text": "Eight of its units are landed. Before [#7](issue:7) came the package this code stands in ([#4](issue:4)), the contract ([#5](issue:5)) and the elements it validates ([#6](issue:6)); after it the kinds of board whose documents the `elements` command writes ([#8](issue:8), [#9](issue:9), [#10](issue:10), [#11](issue:11)).",
+                  "text": "Nine of its units are landed. Before [#7](issue:7) came the package this code stands in ([#4](issue:4)), the contract ([#5](issue:5)) and the elements it validates ([#6](issue:6)); after it the kinds of board whose documents the `elements` command writes ([#8](issue:8), [#9](issue:9), [#10](issue:10), [#11](issue:11)).",
                   "role": "more"
                 }
               ]
@@ -1201,7 +1201,7 @@
         {
           "id": "none-touches-this-system",
           "kind": "text",
-          "text": "None of the repository's ten unscheduled open issues is of this system's code. Two are of the validation both commands run ([#41](issue:41), [#42](issue:42)), and six of the kinds of board, whose faults a document `elements` writes has until they are repaired there ([#49](issue:49), [#50](issue:50), [#52](issue:52), [#53](issue:53), [#54](issue:54), [#55](issue:55)).",
+          "text": "None of the repository's twenty unscheduled open issues is of this system's code. Two are of the validation both commands run ([#41](issue:41), [#42](issue:42)). Eleven are of the kinds of board, whose faults a document `elements` writes has until they are repaired there ([#49](issue:49), [#50](issue:50), [#52](issue:52), [#53](issue:53), [#54](issue:54), [#55](issue:55), [#62](issue:62), [#69](issue:69), [#71](issue:71), [#73](issue:73), [#74](issue:74)), and five are of the Preview, whose faults a page `preview` writes has until then ([#63](issue:63), [#65](issue:65), [#66](issue:66), [#67](issue:67), [#68](issue:68)).",
           "role": "remark"
         }
       ]
@@ -1254,7 +1254,8 @@
       "9": "at:docs/plans/1-contract-and-dashboards-js/9-js-org-work-board",
       "10": "at:docs/plans/1-contract-and-dashboards-js/10-js-plan-board-core",
       "11": "at:docs/plans/1-contract-and-dashboards-js/11-js-plan-board-tabs",
-      "12": "at:docs/plans/1-contract-and-dashboards-js/12-js-tooling"
+      "12": "at:docs/plans/1-contract-and-dashboards-js/12-js-tooling",
+      "69": "at:docs/plans/69-board-words"
     }
   },
   "record": ["divergences from the template: none"]

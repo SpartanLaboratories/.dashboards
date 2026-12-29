@@ -22,7 +22,7 @@
     {"id": "threads", "label": "Threads", "value": "0 of its own", "note": "every call runs on the caller's thread"},
     {"id": "kinds-shipped", "label": "Kinds shipped", "value": "3 of 3 ids", "note": "work-board, org-work-board, plan-board"},
     {"id": "tests", "label": "Tests", "value": "9 files", "note": "28 cases across 3 test sets"},
-    {"id": "open-issues", "label": "Open issues", "value": "4", "note": "none a bug"}
+    {"id": "open-issues", "label": "Open issues", "value": "1", "note": "none labelled a bug"}
   ],
   "sides": {"server": "the registry", "client": "a kind's outcome", "wire": "shared by both", "consumer": "the caller's code", "external": "another system"},
   "tabs": [
@@ -832,7 +832,7 @@
     {
       "id": "roadmap",
       "title": "Roadmap",
-      "sub": "1 item · 2026-12-27",
+      "sub": "1 item · 2026-12-29",
       "body": [
         {
           "id": "roadmap",
@@ -844,7 +844,7 @@
               "repo": "SpartanLaboratories/.dashboards",
               "title": "[The contract and dashboards-js: the repository, the contract and module 1 up to its first release](board:1) {small|tracking issue · its units in landing order}",
               "chain": {
-                "landed": 6,
+                "landed": 9,
                 "total": 10,
                 "units": [
                   {"name": "The repository and the JavaScript package", "state": "done"},
@@ -853,9 +853,9 @@
                   {"name": "The plain HTML preview", "state": "done"},
                   {"name": "The repository work board's JavaScript definition", "state": "done"},
                   {"name": "The org work board's JavaScript definition", "state": "done"},
-                  {"name": "The issue and tracking boards in JavaScript: the board itself", "state": "current"},
-                  {"name": "The issue and tracking boards in JavaScript: the remaining Tabs", "state": "todo"},
-                  {"name": "The tooling and the built file", "state": "todo"},
+                  {"name": "The issue and tracking boards in JavaScript: the board itself", "state": "done"},
+                  {"name": "The issue and tracking boards in JavaScript: the remaining Tabs", "state": "done"},
+                  {"name": "The tooling and the built file", "state": "done"},
                   {"name": "Module 1's first release", "state": "todo"}
                 ]
               },
@@ -872,7 +872,7 @@
                       "title": "The issue and tracking boards in JavaScript: the board itself",
                       "board": true,
                       "note": "adds the third shipped kind, plan-board; its branch is what this board shows",
-                      "badges": [{"id": "open", "text": "open"}]
+                      "badges": [{"id": "closed", "text": "closed"}]
                     },
                     {
                       "id": "dashboards-11",
@@ -881,7 +881,7 @@
                       "title": "The issue and tracking boards in JavaScript: the remaining Tabs",
                       "board": true,
                       "note": "adds plan-board's remaining Tabs",
-                      "badges": [{"id": "open", "text": "open"}]
+                      "badges": [{"id": "closed", "text": "closed"}]
                     },
                     {
                       "id": "dashboards-12",
@@ -890,7 +890,7 @@
                       "title": "The tooling and the built file",
                       "board": true,
                       "note": "its elements command finds the kind of a file's data here",
-                      "badges": [{"id": "open", "text": "open"}]
+                      "badges": [{"id": "closed", "text": "closed"}]
                     },
                     {
                       "id": "dashboards-13",
@@ -906,7 +906,7 @@
                 {
                   "id": "other-units",
                   "kind": "text",
-                  "text": "Six of its units are landed: the package this code stands in ([#4](issue:4)), the contract that names the ids ([#5](issue:5)), the registry itself ([#6](issue:6)), the preview ([#7](issue:7)) and the first two shipped kinds, the repository work board's ([#8](issue:8)) and the org work board's ([#9](issue:9)).",
+                  "text": "Nine of its units are landed. Those not listed above are the package this code stands in ([#4](issue:4)), the contract that names the ids ([#5](issue:5)), the registry itself ([#6](issue:6)), the preview ([#7](issue:7)) and the first two shipped kinds, the repository work board's ([#8](issue:8)) and the org work board's ([#9](issue:9)).",
                   "role": "more"
                 }
               ]
@@ -918,12 +918,12 @@
     {
       "id": "unscheduled-issues",
       "title": "Unscheduled issues",
-      "sub": "0 open touch this system · 2026-12-27",
+      "sub": "0 open touch this system · 2026-12-29",
       "body": [
         {
           "id": "none-touches-this-system",
           "kind": "text",
-          "text": "None of the repository's ten unscheduled open issues touches this system.",
+          "text": "None of the repository's twenty unscheduled open issues touches this system.",
           "role": "remark"
         }
       ]
@@ -988,7 +988,9 @@
       "7": "at:docs/plans/1-contract-and-dashboards-js/7-js-preview",
       "8": "at:docs/plans/1-contract-and-dashboards-js/8-js-work-board",
       "9": "at:docs/plans/1-contract-and-dashboards-js/9-js-org-work-board",
-      "10": "at:docs/plans/1-contract-and-dashboards-js/10-js-plan-board-core"
+      "10": "at:docs/plans/1-contract-and-dashboards-js/10-js-plan-board-core",
+      "11": "at:docs/plans/1-contract-and-dashboards-js/11-js-plan-board-tabs",
+      "12": "at:docs/plans/1-contract-and-dashboards-js/12-js-tooling"
     }
   },
   "record": ["divergences from the template: none"]

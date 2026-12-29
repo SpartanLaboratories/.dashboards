@@ -13,8 +13,8 @@
         "."
       ],
       "version": null,
-      "asIs": {"ref": "feat/issue-12-js-tooling", "sha": "0a0f9b1", "date": "2026-12-29T07:09:08Z"},
-      "lastAmended": {"issue": 12, "sha": "0a0f9b1"},
+      "asIs": {"ref": "fix/issue-69-board-words", "sha": "f7a385e", "date": "2026-12-29T18:25:09Z"},
+      "lastAmended": {"issue": 69, "sha": "f7a385e"},
       "board": "index.html",
       "dsl": "workspace.dsl",
       "partPaths": {
@@ -91,7 +91,7 @@
       },
       "c4": {
         "workspace.dsl": "repo.contract"
-      }, "asIs": {"ref": "feat/issue-11-js-plan-board-tabs", "sha": "b2b1fc4", "date": "2026-12-29T00:41:36Z"}, "lastAmended": {"issue": 11, "sha": "b2b1fc4"}
+      }, "asIs": {"ref": "fix/issue-69-board-words", "sha": "f7a385e", "date": "2026-12-29T18:25:09Z"}, "lastAmended": {"issue": 69, "sha": "f7a385e"}
     },
     {
       "slug": "dashboards-js-elements",
@@ -212,8 +212,8 @@
         "dashboards-js-board-definitions/workspace.dsl": "repo.boards",
         "workspace.dsl": "repo.js.boards"
       },
-      "asIs": {"ref": "feat/issue-11-js-plan-board-tabs", "sha": "b2b1fc4", "date": "2026-12-29T00:41:36Z"},
-      "lastAmended": {"issue": 11, "sha": "b2b1fc4"}
+      "asIs": {"ref": "fix/issue-69-board-words", "sha": "f7a385e", "date": "2026-12-29T18:25:09Z"},
+      "lastAmended": {"issue": 69, "sha": "f7a385e"}
     }
   ]
 }

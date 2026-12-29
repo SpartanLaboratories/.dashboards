@@ -1842,8 +1842,8 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
   "wip": {
     "step": "implementation",
     "since": "2026-12-20T01:34:57Z",
-    "updated": "2026-12-29T07:24:18Z",
-    "detail": "8 of 10 units landed; #12 complete, awaiting its landing; #13 up next.",
+    "updated": "2026-12-29T08:57:06Z",
+    "detail": "9 of 10 units landed; #13 up next.",
     "steps": [
       "sizing",
       "interview",
@@ -1856,9 +1856,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "implementation",
       "landed"
     ],
-    "current": [
-      "js-tooling.built"
-    ],
+    "current": [],
     "questions": [],
     "research": null,
     "interview": [],
@@ -2014,6 +2012,11 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "date": "2026-12-29",
       "column": "built",
       "label": "#11 landed"
+    },
+    {
+      "date": "2026-12-29",
+      "column": "built",
+      "label": "#12 landed"
     }
   ],
   "rows": [
@@ -10709,7 +10712,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         "board": "12-js-tooling/dashboard.html",
         "dates": {
           "created": "2026-12-20",
-          "landed": null
+          "landed": "2026-12-29"
         },
         "tests": {
           "base": "b65e83a",
@@ -10997,960 +11000,6 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
             "tests": "The tests, and the file built in continuous integration"
           }
         },
-        "live": {
-          "step": "document",
-          "since": "2026-12-29T07:21:07Z",
-          "updated": "2026-12-29T08:44:23Z",
-          "detail": "Document: 6 of 6 stages done; every stage done.",
-          "steps": [
-            "sizing",
-            "interview",
-            "research",
-            "plan",
-            "branch",
-            "implementation",
-            "qa",
-            "remediation",
-            "document",
-            "landing",
-            "merge",
-            "landed"
-          ],
-          "waitingOn": null,
-          "resume": null,
-          "qa": [
-            {
-              "pass": 1,
-              "verdict": "changes-requested",
-              "date": "2026-12-29",
-              "at": "2026-12-29T05:28:20Z",
-              "findings": {
-                "test": 4,
-                "code": 5
-              },
-              "severity": {
-                "minor": 1,
-                "other": 8
-              },
-              "route": "re-plan-then-remediation",
-              "note": "Of 1,479 tests 1,478 pass, and one is skipped, which only Windows runs. Nothing is wrong for the source as it stands. Changes requested, with nine findings: four in the tests, three in the code, and two in the documents, which are counted here as code. In the tests: no case gives `elements` a one-line data file of another schema as its output, so a weaker overwrite rule would pass; the built file's comments and its strict mode are held by no test; the test of the type check would let the built file's folder in; and the plan names tests for a pipe and a symbolic link that are not there. In the code that makes the built file: an export of the entry point named like a global would replace that global in every module; a name that a module passes on from another becomes a name of its own; and a default import of one of Node's modules is undefined. In the documents: a repository work board nested too deep does not give every problem at once, and the CHANGELOG says more of the overwrite rule than it does. The plan is corrected first, then the fixes are made."
-            },
-            {
-              "pass": 2,
-              "verdict": "changes-requested",
-              "date": "2026-12-29",
-              "at": "2026-12-29T06:40:11Z",
-              "findings": {
-                "test": 0,
-                "code": 1
-              },
-              "severity": {
-                "minor": 0,
-                "other": 1
-              },
-              "route": "re-plan-then-remediation",
-              "note": "All nine findings of the first review are closed, and all 45 planted faults are caught. Of 1,485 tests 1,484 pass, and one is skipped, which only Windows runs. Changes requested, with one new finding, of low severity, in the code that makes the built file: where a module passes a name on, the file keeps the statement's lines and drops its semicolon, so a line above with no semicolon can join a line below that begins with a bracket or a template. No module of today's source does so. The plan is corrected first, then the builder, and the built file's SHA-256 and its run over the real boards are then to be made again."
-            },
-            {
-              "pass": 3,
-              "verdict": "approved",
-              "date": "2026-12-29",
-              "at": "2026-12-29T07:21:07Z",
-              "findings": {
-                "test": 0,
-                "code": 0
-              },
-              "severity": {
-                "minor": 0,
-                "other": 0
-              }
-            }
-          ],
-          "qaMax": 3,
-          "status": "building",
-          "branch": "feat/issue-12-js-tooling",
-          "event": {
-            "name": "document",
-            "at": "2026-12-29T08:44:23Z",
-            "note": "6 of 6 stages done"
-          },
-          "interview": [
-            {
-              "text": "Which existing files may the elements command write over?",
-              "options": [
-                "Only a new file; an existing one is always refused",
-                "A new file, or one that begins exactly as this command's files begin",
-                "Any file that reads as a board's document, however it is laid out",
-                "Any file"
-              ],
-              "answer": "A new file, or one that begins exactly as this command's files begin.",
-              "asked": "2026-12-29T03:55:28Z",
-              "answered": "2026-12-29T03:59:58Z"
-            },
-            {
-              "text": "What is the built file called, and where is it written?",
-              "options": [
-                "dashboards-js/dist/dashboards-js.cjs, named as the module",
-                "dashboards-js/dist/dashboards.cjs, named as the command",
-                "dashboards-js/dist/dashboards-js-<version>.cjs, with the version in the name"
-              ],
-              "answer": "dashboards-js/dist/dashboards-js.cjs, named as the module.",
-              "asked": "2026-12-29T03:55:28Z",
-              "answered": "2026-12-29T03:59:58Z"
-            }
-          ],
-          "plan": {
-            "state": "re-pass",
-            "from": "qa",
-            "pass": 2,
-            "since": "2026-12-29T06:40:11Z"
-          },
-          "stages": [
-            {
-              "id": "S1",
-              "name": "The elements command",
-              "state": "done",
-              "rows": [
-                "elements-command",
-                "document-written",
-                "option-refusal",
-                "tests"
-              ],
-              "brief": "A board's data made into its document from the command line, written to a new file or over one of the command's own, and the program given a name to be installed under",
-              "kind": "work",
-              "steps": [
-                {
-                  "id": "problems",
-                  "name": "The line that prints a problem",
-                  "state": "done",
-                  "finished": "2026-12-29T05:05:24Z"
-                },
-                {
-                  "id": "elements",
-                  "name": "The command and its tests",
-                  "state": "done",
-                  "finished": "2026-12-29T05:06:07Z"
-                },
-                {
-                  "id": "program",
-                  "name": "The program's name and first line",
-                  "state": "done",
-                  "finished": "2026-12-29T05:06:29Z"
-                }
-              ],
-              "ref": "plan.md#s1--the-elements-command",
-              "started": "2026-12-29T05:04:47Z",
-              "finished": "2026-12-29T05:06:38Z",
-              "report": "The program has a second command, elements, which makes one board's data into its board-elements/1 document on one line, prints every fault of the data at once and writes nothing for data that has one, and replaces only a file that begins as its own documents do. All 23 fixture boards give their expected documents. The line that prints a problem is shared by both commands, and the package names its program dashboards, whose file can be started by its own first line. The tests of the command line, the manifest and the program pass on Linux with Node 22.24.0, 68 of 69 with one that only Windows runs, and the type check passes."
-            },
-            {
-              "id": "S2",
-              "name": "The one built file",
-              "state": "done",
-              "rows": [
-                "built-file",
-                "page-script-kept",
-                "tests"
-              ],
-              "brief": "All of module 1 in one file, made from the source with Node alone, shown to give what the source gives, and made in continuous integration",
-              "kind": "work",
-              "steps": [
-                {
-                  "id": "text",
-                  "name": "The text of the file",
-                  "state": "done",
-                  "finished": "2026-12-29T05:07:17Z"
-                },
-                {
-                  "id": "build",
-                  "name": "The file made and compared with the source",
-                  "state": "done",
-                  "finished": "2026-12-29T05:08:03Z"
-                },
-                {
-                  "id": "guards",
-                  "name": "The manifest, the type check and the rule on imports",
-                  "state": "done",
-                  "finished": "2026-12-29T05:08:33Z"
-                },
-                {
-                  "id": "integration",
-                  "name": "The step in continuous integration",
-                  "state": "done",
-                  "finished": "2026-12-29T05:08:48Z"
-                }
-              ],
-              "ref": "plan.md#s2--the-one-built-file",
-              "started": "2026-12-29T05:06:38Z",
-              "finished": "2026-12-29T05:08:48Z",
-              "report": "All of module 1 is made into one file, dashboards-js/dist/dashboards-js.cjs, from the source with Node alone: 1,280,433 bytes, SHA-256 d57cab29ea6893a34b2d59f66a3dba29b8cd391bae132c6c9f3f130ceff77400. Alone in a folder it gives the documents of all 23 fixture boards, the pages of one board of each kind and the entry point's names as the source does, with nothing on standard error; a source it cannot be made from is refused and the former file stands. The manifest has its build script, the type check reads scripts/, no file of src/ or bin/ may import dynamically, and both runs of continuous integration have a step that makes the file, which no run has taken yet. The new tests, the changed guards and the type check pass on Linux with Node 22.24.0."
-            },
-            {
-              "id": "S3",
-              "name": "The documents",
-              "state": "done",
-              "rows": [
-                "documents"
-              ],
-              "brief": "What the change adds, said where a reader looks for it",
-              "kind": "work",
-              "steps": [
-                {
-                  "id": "readme",
-                  "name": "The README",
-                  "state": "done",
-                  "finished": "2026-12-29T05:09:28Z"
-                },
-                {
-                  "id": "contributing",
-                  "name": "CONTRIBUTING.md",
-                  "state": "done",
-                  "finished": "2026-12-29T05:09:28Z"
-                },
-                {
-                  "id": "changelog",
-                  "name": "The CHANGELOG",
-                  "state": "done",
-                  "finished": "2026-12-29T05:09:28Z"
-                },
-                {
-                  "id": "landed",
-                  "name": "Notes in the earlier records",
-                  "state": "done",
-                  "finished": "2026-12-29T08:25:27Z"
-                }
-              ],
-              "ref": "plan.md#s3--the-documents",
-              "started": "2026-12-29T05:08:48Z",
-              "finished": "2026-12-29T08:25:27Z",
-              "report": "The nine dated notes and closed marks stand in the design and in the records of units #6 to #11, each beside the statement it is about, and no earlier statement is removed or reworded."
-            },
-            {
-              "id": "S4",
-              "name": "The checks",
-              "state": "done",
-              "rows": [],
-              "brief": "The whole change shown to hold",
-              "kind": "check",
-              "steps": [
-                {
-                  "id": "clean",
-                  "name": "A clean copy",
-                  "state": "done",
-                  "finished": "2026-12-29T05:09:55Z"
-                },
-                {
-                  "id": "planted",
-                  "name": "Each case seen failing once",
-                  "state": "done",
-                  "finished": "2026-12-29T05:10:52Z"
-                },
-                {
-                  "id": "wording",
-                  "name": "Words, links and what must not change",
-                  "state": "done",
-                  "finished": "2026-12-29T05:12:14Z"
-                }
-              ],
-              "ref": "plan.md#s4--the-checks",
-              "finished": "2026-12-29T05:12:14Z",
-              "report": "A copy with nothing installed makes the built file with Node 22.12.0 alone, twice with the same bytes, and Node 22.24.0 makes the same: 1,280,433 bytes, SHA-256 d57cab29ea6893a34b2d59f66a3dba29b8cd391bae132c6c9f3f130ceff77400. After the install, the suites that exercise the change pass at both releases, 111 of 112 each with one that only Windows runs, and the type check passes. Each of the eighteen planted changes fails the tests the plan names for it. The wording scan finds nothing, every relative link and anchor resolves, only the built file is ignored, and what must not change has not. The README's new commands run as written, and an install by path gives the command dashboards and leaves the checkout as it was. Nothing was run on Windows. Of the documents, the notes in the earlier records are still to be made.",
-              "result": "passed"
-            },
-            {
-              "id": "S5",
-              "name": "The boards at hand",
-              "state": "done",
-              "rows": [
-                "real-boards"
-              ],
-              "brief": "Both commands run over every board's data file that can be reached, and what is found recorded",
-              "kind": "check",
-              "steps": [
-                {
-                  "id": "public",
-                  "name": "The boards of the public repositories",
-                  "state": "done",
-                  "finished": "2026-12-29T05:11:36Z"
-                },
-                {
-                  "id": "private",
-                  "name": "The data a private repository keeps",
-                  "state": "done",
-                  "finished": "2026-12-29T05:11:49Z"
-                },
-                {
-                  "id": "record",
-                  "name": "What was found",
-                  "state": "done",
-                  "finished": "2026-12-29T05:12:51Z"
-                }
-              ],
-              "ref": "plan.md#s5--the-boards-at-hand",
-              "finished": "2026-12-29T05:12:51Z",
-              "report": "Both commands were run with the built file over the 60 board data files at hand. 58 give a document and a page: all 10 of this repository, both of the organization's rules repository, and 46 of the 48 a private repository keeps. The two refused, one issue board and one repository work board, are refused by the rules field-form and entry-once, as many and by the same rules as before the change. No document made broke the contract, so no defect in a kind of board was found. The pages were not looked at in a browser. The organization's own org work board and the boards of its other repositories are not at hand and stay a follow-up. Of the documents, the notes in the earlier records are still to be made.",
-              "result": "passed"
-            }
-          ],
-          "document": {
-            "tasks": [
-              {
-                "id": "documentation-review",
-                "name": "Documentation review",
-                "state": "done",
-                "started": "2026-12-29T07:21:07Z",
-                "finished": "2026-12-29T07:32:08Z",
-                "report": "The review of the code's comments gave 18 findings: 17 are being applied, all in comments, and one is not taken, because the text it asks a JSON hint for is no whole JSON text."
-              },
-              {
-                "id": "reconcile-documentation",
-                "name": "Reconcile documentation",
-                "state": "done",
-                "started": "2026-12-29T07:32:08Z",
-                "finished": "2026-12-29T07:51:28Z",
-                "report": "Only comments changed in the code. Some of them stand in the built file, which is now 1,284,327 bytes, SHA-256 6f9de7da9aab025675659f2600d25a00b6f82dd2355fb5257f28e07af4658076, the same bytes from Node 22.24.0 and 22.12.0. The full suite passes: 1,485 of 1,486 tests, one skipped, which only Windows runs. The run over the real boards was made again with the new file, with the same results: 58 of 60 made and drawn, the same two refused by the same rules."
-              },
-              {
-                "id": "reconcile-plan",
-                "name": "Reconcile plan",
-                "state": "done",
-                "started": "2026-12-29T07:51:28Z",
-                "finished": "2026-12-29T08:25:35Z",
-                "report": "The as-built record is whole: all acceptance items at hand are met, and the two runs of continuous integration are read on the pull request. Its four deviations are of comments, or follow from them. Every open point is a deviation, a known gap or a follow-up."
-              },
-              {
-                "id": "readme-changelog",
-                "name": "README and CHANGELOG",
-                "state": "done",
-                "started": "2026-12-29T08:25:35Z",
-                "finished": "2026-12-29T08:26:57Z",
-                "report": "README and CHANGELOG are true of what was built, and every command they give was run as written. One sentence of CONTRIBUTING.md now names all three things the built file changes in a module's text."
-              },
-              {
-                "id": "state-boards",
-                "name": "State boards",
-                "state": "done",
-                "started": "2026-12-29T08:26:57Z",
-                "finished": "2026-12-29T08:41:12Z"
-              },
-              {
-                "id": "document-landing",
-                "name": "Document commit",
-                "state": "done",
-                "started": "2026-12-29T08:41:12Z",
-                "finished": "2026-12-29T08:44:23Z"
-              }
-            ]
-          },
-          "history": {
-            "sizing": [
-              {
-                "since": null,
-                "ended": "2026-12-29T03:28:03Z",
-                "endedBy": "sized",
-                "to": "interview"
-              }
-            ],
-            "interview": [
-              {
-                "since": "2026-12-29T03:28:03Z",
-                "ended": "2026-12-29T03:55:28Z",
-                "endedBy": "halted",
-                "to": "interview",
-                "event": {
-                  "name": "sized",
-                  "at": "2026-12-29T03:28:03Z"
-                },
-                "detail": "The elements command and the one built file are sized as work inside the Tooling alone; planning starts from the design's slice for this unit.",
-                "interview": [
-                  {
-                    "text": "Which existing files may the elements command write over?",
-                    "options": [
-                      "Only a new file; an existing one is always refused",
-                      "A new file, or one that begins exactly as this command's files begin",
-                      "Any file that reads as a board's document, however it is laid out",
-                      "Any file"
-                    ],
-                    "answer": "A new file, or one that begins exactly as this command's files begin.",
-                    "asked": "2026-12-29T03:55:28Z",
-                    "answered": "2026-12-29T03:59:58Z"
-                  },
-                  {
-                    "text": "What is the built file called, and where is it written?",
-                    "options": [
-                      "dashboards-js/dist/dashboards-js.cjs, named as the module",
-                      "dashboards-js/dist/dashboards.cjs, named as the command",
-                      "dashboards-js/dist/dashboards-js-<version>.cjs, with the version in the name"
-                    ],
-                    "answer": "dashboards-js/dist/dashboards-js.cjs, named as the module.",
-                    "asked": "2026-12-29T03:55:28Z",
-                    "answered": "2026-12-29T03:59:58Z"
-                  }
-                ],
-                "held": true
-              },
-              {
-                "since": "2026-12-29T03:59:58Z",
-                "ended": "2026-12-29T04:00:36Z",
-                "endedBy": "researched",
-                "to": "plan",
-                "event": {
-                  "name": "resumed",
-                  "at": "2026-12-29T03:59:58Z"
-                },
-                "detail": "The elements command writes a new file, or replaces one that begins exactly as its own files begin; the built file is dashboards-js/dist/dashboards-js.cjs.",
-                "interview": [
-                  {
-                    "text": "Which existing files may the elements command write over?",
-                    "options": [
-                      "Only a new file; an existing one is always refused",
-                      "A new file, or one that begins exactly as this command's files begin",
-                      "Any file that reads as a board's document, however it is laid out",
-                      "Any file"
-                    ],
-                    "answer": "A new file, or one that begins exactly as this command's files begin.",
-                    "asked": "2026-12-29T03:55:28Z",
-                    "answered": "2026-12-29T03:59:58Z"
-                  },
-                  {
-                    "text": "What is the built file called, and where is it written?",
-                    "options": [
-                      "dashboards-js/dist/dashboards-js.cjs, named as the module",
-                      "dashboards-js/dist/dashboards.cjs, named as the command",
-                      "dashboards-js/dist/dashboards-js-<version>.cjs, with the version in the name"
-                    ],
-                    "answer": "dashboards-js/dist/dashboards-js.cjs, named as the module.",
-                    "asked": "2026-12-29T03:55:28Z",
-                    "answered": "2026-12-29T03:59:58Z"
-                  }
-                ]
-              }
-            ],
-            "plan": [
-              {
-                "since": "2026-12-29T04:00:36Z",
-                "ended": "2026-12-29T05:03:01Z",
-                "endedBy": "plan-accepted",
-                "to": "branch",
-                "event": {
-                  "name": "plan-stage",
-                  "at": "2026-12-29T05:01:18Z"
-                },
-                "detail": "What the change does to its surroundings is written: nothing is published, two surfaces are new and both are Experimental, two follow-ups of earlier units close, five are left, and nine known gaps are recorded.",
-                "plan": {
-                  "state": "re-pass",
-                  "from": "parent",
-                  "since": "2026-12-29T04:00:36Z",
-                  "stages": [
-                    {
-                      "id": "re-pass",
-                      "state": "done",
-                      "started": "2026-12-29T04:00:36Z",
-                      "finished": "2026-12-29T04:30:12Z",
-                      "report": "The design holds against the code as the earlier units built it, and two choices are settled: elements writes over nothing but a document of its own, known by how it begins, and the built file is dashboards-js/dist/dashboards-js.cjs, made on demand and kept out of git."
-                    },
-                    {
-                      "id": "write",
-                      "state": "done",
-                      "started": "2026-12-29T04:30:12Z",
-                      "finished": "2026-12-29T04:39:03Z",
-                      "report": "The plan is drafted: the elements command, the one built file and how it is made, their tests, the documents and the run over the boards at hand, in three stages of work and two of checks."
-                    },
-                    {
-                      "id": "check",
-                      "state": "done",
-                      "started": "2026-12-29T04:39:03Z",
-                      "finished": "2026-12-29T04:49:15Z",
-                      "report": "The plan holds: its code, taken from the plan's own text, passes the type check and the guards, makes the one file with the same bytes each time, and gives every answer the tests are to hold; the check corrected the rule on imports, the README's words on the built file and a few facts, and has the guard of the imports read each file once.",
-                      "result": "accepted"
-                    },
-                    {
-                      "id": "consequences",
-                      "state": "done",
-                      "started": "2026-12-29T04:49:15Z",
-                      "finished": "2026-12-29T05:01:18Z",
-                      "report": "What the change does to its surroundings is written: nothing is published, two surfaces are new and both are Experimental, two follow-ups of earlier units close, five are left, and nine known gaps are recorded."
-                    },
-                    {
-                      "id": "report",
-                      "state": "done",
-                      "started": "2026-12-29T05:01:18Z",
-                      "finished": "2026-12-29T05:03:01Z",
-                      "report": "The plan is complete and leaves nothing open: the elements command as a second command beside preview, and one CommonJS file made from the package's own source with Node alone."
-                    }
-                  ]
-                }
-              }
-            ],
-            "branch": [
-              {
-                "since": "2026-12-29T05:03:01Z",
-                "ended": "2026-12-29T05:04:47Z",
-                "endedBy": "branch-cut",
-                "to": "implementation",
-                "event": {
-                  "name": "plan-accepted",
-                  "at": "2026-12-29T05:03:01Z"
-                },
-                "detail": "The plan is complete and leaves nothing open: the elements command as a second command beside preview, and one CommonJS file made from the package's own source with Node alone.",
-                "branch": "feat/issue-12-js-tooling"
-              }
-            ],
-            "implementation": [
-              {
-                "since": "2026-12-29T05:04:47Z",
-                "ended": "2026-12-29T05:15:44Z",
-                "endedBy": "qa-pass",
-                "to": "qa",
-                "event": {
-                  "name": "implementation-stage",
-                  "at": "2026-12-29T05:12:51Z",
-                  "note": "S5 reported done; S3 current"
-                },
-                "detail": "Both commands were run with the built file over the 60 board data files at hand. 58 give a document and a page: all 10 of this repository, both of the organization's rules repository, and 46 of the 48 a private repository keeps. The two refused, one issue board and one repository work board, are refused by the rules field-form and entry-once, as many and by the same rules as before the change. No document made broke the contract, so no defect in a kind of board was found. The pages were not looked at in a browser. The organization's own org work board and the boards of its other repositories are not at hand and stay a follow-up. Of the documents, the notes in the earlier records are still to be made.",
-                "stages": [
-                  {
-                    "id": "S1",
-                    "name": "The elements command",
-                    "state": "done",
-                    "rows": [
-                      "elements-command",
-                      "document-written",
-                      "option-refusal",
-                      "tests"
-                    ],
-                    "brief": "A board's data made into its document from the command line, written to a new file or over one of the command's own, and the program given a name to be installed under",
-                    "kind": "work",
-                    "steps": [
-                      {
-                        "id": "problems",
-                        "name": "The line that prints a problem",
-                        "state": "done",
-                        "finished": "2026-12-29T05:05:24Z"
-                      },
-                      {
-                        "id": "elements",
-                        "name": "The command and its tests",
-                        "state": "done",
-                        "finished": "2026-12-29T05:06:07Z"
-                      },
-                      {
-                        "id": "program",
-                        "name": "The program's name and first line",
-                        "state": "done",
-                        "finished": "2026-12-29T05:06:29Z"
-                      }
-                    ],
-                    "ref": "plan.md#s1--the-elements-command",
-                    "started": "2026-12-29T05:04:47Z",
-                    "finished": "2026-12-29T05:06:38Z",
-                    "report": "The program has a second command, elements, which makes one board's data into its board-elements/1 document on one line, prints every fault of the data at once and writes nothing for data that has one, and replaces only a file that begins as its own documents do. All 23 fixture boards give their expected documents. The line that prints a problem is shared by both commands, and the package names its program dashboards, whose file can be started by its own first line. The tests of the command line, the manifest and the program pass on Linux with Node 22.24.0, 68 of 69 with one that only Windows runs, and the type check passes."
-                  },
-                  {
-                    "id": "S2",
-                    "name": "The one built file",
-                    "state": "done",
-                    "rows": [
-                      "built-file",
-                      "page-script-kept",
-                      "tests"
-                    ],
-                    "brief": "All of module 1 in one file, made from the source with Node alone, shown to give what the source gives, and made in continuous integration",
-                    "kind": "work",
-                    "steps": [
-                      {
-                        "id": "text",
-                        "name": "The text of the file",
-                        "state": "done",
-                        "finished": "2026-12-29T05:07:17Z"
-                      },
-                      {
-                        "id": "build",
-                        "name": "The file made and compared with the source",
-                        "state": "done",
-                        "finished": "2026-12-29T05:08:03Z"
-                      },
-                      {
-                        "id": "guards",
-                        "name": "The manifest, the type check and the rule on imports",
-                        "state": "done",
-                        "finished": "2026-12-29T05:08:33Z"
-                      },
-                      {
-                        "id": "integration",
-                        "name": "The step in continuous integration",
-                        "state": "done",
-                        "finished": "2026-12-29T05:08:48Z"
-                      }
-                    ],
-                    "ref": "plan.md#s2--the-one-built-file",
-                    "started": "2026-12-29T05:06:38Z",
-                    "finished": "2026-12-29T05:08:48Z",
-                    "report": "All of module 1 is made into one file, dashboards-js/dist/dashboards-js.cjs, from the source with Node alone: 1,280,433 bytes, SHA-256 d57cab29ea6893a34b2d59f66a3dba29b8cd391bae132c6c9f3f130ceff77400. Alone in a folder it gives the documents of all 23 fixture boards, the pages of one board of each kind and the entry point's names as the source does, with nothing on standard error; a source it cannot be made from is refused and the former file stands. The manifest has its build script, the type check reads scripts/, no file of src/ or bin/ may import dynamically, and both runs of continuous integration have a step that makes the file, which no run has taken yet. The new tests, the changed guards and the type check pass on Linux with Node 22.24.0."
-                  },
-                  {
-                    "id": "S3",
-                    "name": "The documents",
-                    "state": "current",
-                    "rows": [
-                      "documents"
-                    ],
-                    "brief": "What the change adds, said where a reader looks for it",
-                    "kind": "work",
-                    "steps": [
-                      {
-                        "id": "readme",
-                        "name": "The README",
-                        "state": "done",
-                        "finished": "2026-12-29T05:09:28Z"
-                      },
-                      {
-                        "id": "contributing",
-                        "name": "CONTRIBUTING.md",
-                        "state": "done",
-                        "finished": "2026-12-29T05:09:28Z"
-                      },
-                      {
-                        "id": "changelog",
-                        "name": "The CHANGELOG",
-                        "state": "done",
-                        "finished": "2026-12-29T05:09:28Z"
-                      },
-                      {
-                        "id": "landed",
-                        "name": "Notes in the earlier records"
-                      }
-                    ],
-                    "ref": "plan.md#s3--the-documents",
-                    "started": "2026-12-29T05:08:48Z"
-                  },
-                  {
-                    "id": "S4",
-                    "name": "The checks",
-                    "state": "done",
-                    "rows": [],
-                    "brief": "The whole change shown to hold",
-                    "kind": "check",
-                    "steps": [
-                      {
-                        "id": "clean",
-                        "name": "A clean copy",
-                        "state": "done",
-                        "finished": "2026-12-29T05:09:55Z"
-                      },
-                      {
-                        "id": "planted",
-                        "name": "Each case seen failing once",
-                        "state": "done",
-                        "finished": "2026-12-29T05:10:52Z"
-                      },
-                      {
-                        "id": "wording",
-                        "name": "Words, links and what must not change",
-                        "state": "done",
-                        "finished": "2026-12-29T05:12:14Z"
-                      }
-                    ],
-                    "ref": "plan.md#s4--the-checks",
-                    "finished": "2026-12-29T05:12:14Z",
-                    "report": "A copy with nothing installed makes the built file with Node 22.12.0 alone, twice with the same bytes, and Node 22.24.0 makes the same: 1,280,433 bytes, SHA-256 d57cab29ea6893a34b2d59f66a3dba29b8cd391bae132c6c9f3f130ceff77400. After the install, the suites that exercise the change pass at both releases, 111 of 112 each with one that only Windows runs, and the type check passes. Each of the eighteen planted changes fails the tests the plan names for it. The wording scan finds nothing, every relative link and anchor resolves, only the built file is ignored, and what must not change has not. The README's new commands run as written, and an install by path gives the command dashboards and leaves the checkout as it was. Nothing was run on Windows. Of the documents, the notes in the earlier records are still to be made.",
-                    "result": "passed"
-                  },
-                  {
-                    "id": "S5",
-                    "name": "The boards at hand",
-                    "state": "done",
-                    "rows": [
-                      "real-boards"
-                    ],
-                    "brief": "Both commands run over every board's data file that can be reached, and what is found recorded",
-                    "kind": "check",
-                    "steps": [
-                      {
-                        "id": "public",
-                        "name": "The boards of the public repositories",
-                        "state": "done",
-                        "finished": "2026-12-29T05:11:36Z"
-                      },
-                      {
-                        "id": "private",
-                        "name": "The data a private repository keeps",
-                        "state": "done",
-                        "finished": "2026-12-29T05:11:49Z"
-                      },
-                      {
-                        "id": "record",
-                        "name": "What was found",
-                        "state": "done",
-                        "finished": "2026-12-29T05:12:51Z"
-                      }
-                    ],
-                    "ref": "plan.md#s5--the-boards-at-hand",
-                    "finished": "2026-12-29T05:12:51Z",
-                    "report": "Both commands were run with the built file over the 60 board data files at hand. 58 give a document and a page: all 10 of this repository, both of the organization's rules repository, and 46 of the 48 a private repository keeps. The two refused, one issue board and one repository work board, are refused by the rules field-form and entry-once, as many and by the same rules as before the change. No document made broke the contract, so no defect in a kind of board was found. The pages were not looked at in a browser. The organization's own org work board and the boards of its other repositories are not at hand and stay a follow-up. Of the documents, the notes in the earlier records are still to be made.",
-                    "result": "passed"
-                  }
-                ]
-              }
-            ],
-            "qa": [
-              {
-                "since": "2026-12-29T05:15:44Z",
-                "ended": "2026-12-29T05:28:20Z",
-                "endedBy": "qa-pass",
-                "to": "remediation",
-                "event": {
-                  "name": "qa-pass",
-                  "at": "2026-12-29T05:15:44Z",
-                  "note": "Quality Review 1: running"
-                },
-                "detail": "Quality Review 1 running.",
-                "qa": [
-                  {
-                    "pass": 1,
-                    "verdict": "changes-requested",
-                    "date": "2026-12-29",
-                    "at": "2026-12-29T05:28:20Z",
-                    "findings": {
-                      "test": 4,
-                      "code": 5
-                    },
-                    "severity": {
-                      "minor": 1,
-                      "other": 8
-                    },
-                    "route": "re-plan-then-remediation",
-                    "note": "Of 1,479 tests 1,478 pass, and one is skipped, which only Windows runs. Nothing is wrong for the source as it stands. Changes requested, with nine findings: four in the tests, three in the code, and two in the documents, which are counted here as code. In the tests: no case gives `elements` a one-line data file of another schema as its output, so a weaker overwrite rule would pass; the built file's comments and its strict mode are held by no test; the test of the type check would let the built file's folder in; and the plan names tests for a pipe and a symbolic link that are not there. In the code that makes the built file: an export of the entry point named like a global would replace that global in every module; a name that a module passes on from another becomes a name of its own; and a default import of one of Node's modules is undefined. In the documents: a repository work board nested too deep does not give every problem at once, and the CHANGELOG says more of the overwrite rule than it does. The plan is corrected first, then the fixes are made."
-                  }
-                ]
-              },
-              {
-                "since": "2026-12-29T06:29:16Z",
-                "ended": "2026-12-29T06:40:11Z",
-                "endedBy": "qa-pass",
-                "to": "remediation",
-                "event": {
-                  "name": "qa-pass",
-                  "at": "2026-12-29T06:29:16Z",
-                  "note": "Quality Review 2: running"
-                },
-                "detail": "Quality Review 2 running.",
-                "qa": [
-                  {
-                    "pass": 2,
-                    "verdict": "changes-requested",
-                    "date": "2026-12-29",
-                    "at": "2026-12-29T06:40:11Z",
-                    "findings": {
-                      "test": 0,
-                      "code": 1
-                    },
-                    "severity": {
-                      "minor": 0,
-                      "other": 1
-                    },
-                    "route": "re-plan-then-remediation",
-                    "note": "All nine findings of the first review are closed, and all 45 planted faults are caught. Of 1,485 tests 1,484 pass, and one is skipped, which only Windows runs. Changes requested, with one new finding, of low severity, in the code that makes the built file: where a module passes a name on, the file keeps the statement's lines and drops its semicolon, so a line above with no semicolon can join a line below that begins with a bracket or a template. No module of today's source does so. The plan is corrected first, then the builder, and the built file's SHA-256 and its run over the real boards are then to be made again."
-                  }
-                ]
-              },
-              {
-                "since": "2026-12-29T07:09:10Z",
-                "ended": "2026-12-29T07:21:07Z",
-                "endedBy": "document",
-                "to": "document",
-                "event": {
-                  "name": "qa-pass",
-                  "at": "2026-12-29T07:09:10Z",
-                  "note": "Quality Review 3: running"
-                },
-                "detail": "Quality Review 3 running.",
-                "qa": [
-                  {
-                    "pass": 3,
-                    "verdict": "running",
-                    "date": "2026-12-29",
-                    "at": "2026-12-29T07:09:10Z",
-                    "findings": {}
-                  }
-                ]
-              },
-              {
-                "since": null,
-                "ended": "2026-12-29T07:21:07Z",
-                "endedBy": "qa-pass",
-                "to": "document",
-                "event": {
-                  "name": "document",
-                  "at": "2026-12-29T07:21:07Z",
-                  "note": "0 of 6 stages done"
-                },
-                "qa": [
-                  {
-                    "pass": 3,
-                    "verdict": "approved",
-                    "date": "2026-12-29",
-                    "at": "2026-12-29T07:21:07Z",
-                    "findings": {
-                      "test": 0,
-                      "code": 0
-                    },
-                    "severity": {
-                      "minor": 0,
-                      "other": 0
-                    }
-                  }
-                ]
-              }
-            ],
-            "remediation": [
-              {
-                "since": "2026-12-29T05:28:20Z",
-                "ended": "2026-12-29T06:29:16Z",
-                "endedBy": "qa-pass",
-                "to": "qa",
-                "event": {
-                  "name": "implementation-stage",
-                  "at": "2026-12-29T06:29:16Z",
-                  "note": "2 of 3 stages done; the next current"
-                },
-                "detail": "Every finding of the first review is answered as the corrected plan says, with no deviation. The built file is 1,284,099 bytes, SHA-256 b2b37b6f4c3eb9b16da6b45ef7ceadb5acb6eca8f956b6d2252d375f0ed2d0f2, the same bytes from Node 22.12.0 and 22.24.0. The full suite passes: 1,484 of 1,485 tests, one skipped, which only Windows runs. Each planted change fails in every test file the plan names for it. The run over the real boards was made again with the new file: 58 of 60 made and drawn, the same two refused by the same rules. Not run: Windows, and the workflow's new step.",
-                "remediation": {
-                  "pass": 1,
-                  "route": "re-plan-then-remediation",
-                  "steps": [
-                    {
-                      "id": "re-pass",
-                      "name": "Plan re-pass for Quality Review 1's findings",
-                      "state": "done",
-                      "finished": "2026-12-29T06:23:55Z",
-                      "report": "The plan is corrected for every finding of the first review, and its fixes were tried on a copy: a name in the built file means what it means in the source, a default import is refused by its file and its line, the documents say of the faults and of the overwrite rule what the commands do, and the tests hold each of these, a pipe and a symbolic link among them. The built file's size and SHA-256 change, so the run over the real boards is made again."
-                    },
-                    {
-                      "id": "fixes",
-                      "name": "Fixes for Quality Review 1's findings",
-                      "state": "done",
-                      "started": "2026-12-29T06:23:55Z",
-                      "finished": "2026-12-29T06:29:16Z",
-                      "report": "Every finding of the first review is answered as the corrected plan says, with no deviation. The built file is 1,284,099 bytes, SHA-256 b2b37b6f4c3eb9b16da6b45ef7ceadb5acb6eca8f956b6d2252d375f0ed2d0f2, the same bytes from Node 22.12.0 and 22.24.0. The full suite passes: 1,484 of 1,485 tests, one skipped, which only Windows runs. Each planted change fails in every test file the plan names for it. The run over the real boards was made again with the new file: 58 of 60 made and drawn, the same two refused by the same rules. Not run: Windows, and the workflow's new step."
-                    },
-                    {
-                      "id": "review",
-                      "name": "Quality Review 2",
-                      "state": "current",
-                      "started": "2026-12-29T06:29:16Z"
-                    }
-                  ]
-                },
-                "qa": [
-                  {
-                    "pass": 1,
-                    "verdict": "changes-requested",
-                    "date": "2026-12-29",
-                    "at": "2026-12-29T05:28:20Z",
-                    "findings": {
-                      "test": 4,
-                      "code": 5
-                    },
-                    "severity": {
-                      "minor": 1,
-                      "other": 8
-                    },
-                    "route": "re-plan-then-remediation",
-                    "note": "Of 1,479 tests 1,478 pass, and one is skipped, which only Windows runs. Nothing is wrong for the source as it stands. Changes requested, with nine findings: four in the tests, three in the code, and two in the documents, which are counted here as code. In the tests: no case gives `elements` a one-line data file of another schema as its output, so a weaker overwrite rule would pass; the built file's comments and its strict mode are held by no test; the test of the type check would let the built file's folder in; and the plan names tests for a pipe and a symbolic link that are not there. In the code that makes the built file: an export of the entry point named like a global would replace that global in every module; a name that a module passes on from another becomes a name of its own; and a default import of one of Node's modules is undefined. In the documents: a repository work board nested too deep does not give every problem at once, and the CHANGELOG says more of the overwrite rule than it does. The plan is corrected first, then the fixes are made."
-                  }
-                ]
-              },
-              {
-                "since": "2026-12-29T06:40:11Z",
-                "ended": "2026-12-29T07:09:10Z",
-                "endedBy": "qa-pass",
-                "to": "qa",
-                "event": {
-                  "name": "implementation-stage",
-                  "at": "2026-12-29T07:09:10Z",
-                  "note": "2 of 3 stages done; the next current"
-                },
-                "detail": "Where a module passes a name on, the built file now keeps an empty statement on the statement's lines, and a new case holds it. The built file is 1,284,109 bytes, SHA-256 d5fc5b4a9977526c43138631c2261fc241c5e7b9c3b74b909737dc66daf5146c, the same bytes from Node 22.12.0 and 22.24.0. The full suite passes: 1,485 of 1,486 tests, one skipped, which only Windows runs. The run over the real boards was made again with the new file: 58 of 60 made and drawn, the same two refused by the same rules. No deviation. Not run: Windows, and the workflow's new step.",
-                "remediation": {
-                  "pass": 2,
-                  "route": "re-plan-then-remediation",
-                  "steps": [
-                    {
-                      "id": "re-pass",
-                      "name": "Plan re-pass for Quality Review 2's findings",
-                      "state": "done",
-                      "finished": "2026-12-29T07:05:44Z",
-                      "report": "The plan is corrected: where a module passes a name on, an empty statement stands on the statement's lines, so the code above and below stays apart. Tried on a copy, no other rewriting the build makes opens the same gap. The built file grows by ten semicolons, so its SHA-256 and its run over the real boards are made again."
-                    },
-                    {
-                      "id": "fixes",
-                      "name": "Fixes for Quality Review 2's findings",
-                      "state": "done",
-                      "started": "2026-12-29T07:05:44Z",
-                      "finished": "2026-12-29T07:09:10Z",
-                      "report": "Where a module passes a name on, the built file now keeps an empty statement on the statement's lines, and a new case holds it. The built file is 1,284,109 bytes, SHA-256 d5fc5b4a9977526c43138631c2261fc241c5e7b9c3b74b909737dc66daf5146c, the same bytes from Node 22.12.0 and 22.24.0. The full suite passes: 1,485 of 1,486 tests, one skipped, which only Windows runs. The run over the real boards was made again with the new file: 58 of 60 made and drawn, the same two refused by the same rules. No deviation. Not run: Windows, and the workflow's new step."
-                    },
-                    {
-                      "id": "review",
-                      "name": "Quality Review 3",
-                      "state": "current",
-                      "started": "2026-12-29T07:09:10Z"
-                    }
-                  ]
-                },
-                "qa": [
-                  {
-                    "pass": 2,
-                    "verdict": "changes-requested",
-                    "date": "2026-12-29",
-                    "at": "2026-12-29T06:40:11Z",
-                    "findings": {
-                      "test": 0,
-                      "code": 1
-                    },
-                    "severity": {
-                      "minor": 0,
-                      "other": 1
-                    },
-                    "route": "re-plan-then-remediation",
-                    "note": "All nine findings of the first review are closed, and all 45 planted faults are caught. Of 1,485 tests 1,484 pass, and one is skipped, which only Windows runs. Changes requested, with one new finding, of low severity, in the code that makes the built file: where a module passes a name on, the file keeps the statement's lines and drops its semicolon, so a line above with no semicolon can join a line below that begins with a bracket or a template. No module of today's source does so. The plan is corrected first, then the builder, and the built file's SHA-256 and its run over the real boards are then to be made again."
-                  }
-                ]
-              }
-            ]
-          },
-          "rowNames": {
-            "elements-command": "The `elements` command",
-            "document-written": "The document as the command writes it",
-            "option-refusal": "The refusal of an option it does not know",
-            "built-file": "The one built file",
-            "page-script-kept": "The page's script inside the built file",
-            "tests": "The tests, and the file built in continuous integration",
-            "real-boards": "The kinds run over the organization's own boards",
-            "documents": "The README and the CHANGELOG"
-          },
-          "recon": {
-            "research": {
-              "reconstructed": true,
-              "ended": "2026-12-29",
-              "trail": [
-                {
-                  "date": "2026-12-29",
-                  "label": "Nothing to research; the plan next"
-                }
-              ],
-              "milestones": [
-                {
-                  "date": "2026-12-29",
-                  "label": "Gap from the design",
-                  "ref": "../architecture.md#62-module-1-dashboards-js",
-                  "note": "unit 9's gaps, from the design's module 1, its account of the skill and its decomposition, and what the landings of #4 to #11 leave this unit"
-                }
-              ]
-            }
-          }
-        },
         "run": {
           "visits": [
             {
@@ -12060,15 +11109,41 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
               "from": "2026-12-29T07:21:07Z",
               "to": "2026-12-29T07:21:07Z",
               "ms": 0
+            },
+            {
+              "step": "document",
+              "label": "Document",
+              "family": "landing",
+              "shade": 0,
+              "from": "2026-12-29T07:21:07Z",
+              "to": "2026-12-29T08:47:58Z",
+              "ms": 5211000
+            },
+            {
+              "step": "landing",
+              "label": "Landing",
+              "family": "landing",
+              "shade": 50,
+              "from": "2026-12-29T08:47:58Z",
+              "to": "2026-12-29T08:48:42Z",
+              "ms": 44000
+            },
+            {
+              "step": "merge",
+              "label": "Merge",
+              "family": "landing",
+              "shade": 100,
+              "from": "2026-12-29T08:48:42Z",
+              "to": "2026-12-29T08:52:30Z",
+              "ms": 228000
             }
           ],
-          "activeMs": 13714000,
+          "activeMs": 19197000,
           "untimed": 1,
           "rows": 11,
           "asBuilt": {
             "amended": 4,
-            "as-planned": 4,
-            "pending": 3
+            "as-planned": 7
           },
           "qa": [
             {
@@ -12103,7 +11178,36 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
             }
           ],
           "sized": "2026-12-29T03:28:03Z",
-          "merged": null
+          "merged": "2026-12-29T08:52:30Z"
+        },
+        "dump": {
+          "merge": "1e91d67",
+          "dumps": 0,
+          "changed": false,
+          "lines": [
+            0,
+            0
+          ],
+          "classes": [
+            0,
+            0
+          ],
+          "members": [
+            0,
+            0
+          ],
+          "added": {
+            "classes": 0,
+            "members": 0
+          },
+          "removed": {
+            "classes": 0,
+            "members": 0
+          }
+        },
+        "landing": {
+          "pr": 60,
+          "merge": "1e91d67a1d01e0b56abce23344921b6120c3c7b8"
         }
       },
       "gap": {
@@ -12180,8 +11284,8 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         ]
       },
       "asBuilt": {
-        "state": "complete",
-        "summary": "#12's run: the review approved; it is not merged yet."
+        "state": "landed",
+        "summary": "#12 landed through PR #60 as 1e91d67: in `dashboards-js`, the `elements` command, which makes a board's data into its document, the program's name `dashboards`, and the build that makes the one file carrying all of module 1, `dashboards-js/dist/dashboards-js.cjs`, with Node alone. Both surfaces are Experimental. Nothing is published and no version moves."
       }
     },
     {
@@ -12594,14 +11698,34 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       },
       {
         "unit": "js-tooling",
-        "basis": "plan",
-        "summary": "The Tooling whole, planned: the `elements` command, which makes a board's data into its document, the program's name `dashboards`, and the one built file, `dashboards-js/dist/dashboards-js.cjs`, made on demand from the package's own source with Node alone. Both surfaces are new and Experimental, and the contract does not change. #13 attaches the file to the first release and has the boards that are not at hand here run by then; the dashboards skill takes the file later, with F2. Nothing is published and no version moves.",
+        "basis": "as-built",
+        "summary": "The Tooling whole, as built: the `elements` command, which makes a board's data into its document, the program's name `dashboards`, and the one built file, `dashboards-js/dist/dashboards-js.cjs`, made on demand from the package's own source with Node alone, with the same bytes on Linux and on Windows. Both surfaces are new and Experimental, and the contract did not change. A module of the package keeps to three forms of import and export from here on. #13 attaches the file to the first release; before it, the boards that were not at hand are run and the pages of real boards looked at in a browser. The dashboards skill takes the file later, with F2. Nothing is published and no version moves.",
         "release": {
           "bump": "none",
           "nothingPublished": true
         },
         "source": "12-js-tooling/consequences.md",
-        "link": "12-js-tooling/consequences.md#1-published-artifacts"
+        "link": "12-js-tooling/consequences.md#1-published-artifacts",
+        "changes": [
+          {
+            "what": "The first release (#13) also waits for a look, in a browser, at the pages `preview` writes of real boards.",
+            "why": "The run over the real boards wrote the pages with no fault found, and nobody has looked at them.",
+            "when": "Document step: reconciling the consequences",
+            "ref": "12-js-tooling/consequences.md#6-follow-ups"
+          },
+          {
+            "what": "Two known gaps more: one run does not always print every fault of a work board's data, and a program that ends in a `//` comment with no line feed after it cannot be built.",
+            "why": "The consequences were held against the build once more.",
+            "when": "Document step: reconciling the consequences",
+            "ref": "12-js-tooling/consequences.md#7-known-gaps"
+          },
+          {
+            "what": "Two follow-ups are met: both runs of continuous integration passed at Node 22.12.0, on Linux and on Windows, before the merge, each making the same built file, and the state boards show the Tooling with the command and the built file.",
+            "why": "Both were still to come when the consequences were reconciled.",
+            "when": "#12 landing",
+            "ref": "12-js-tooling/consequences.md#6-follow-ups"
+          }
+        ]
       }
     ],
     "changes": [
@@ -12660,6 +11784,13 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         "none": true,
         "why": "#11 publishes nothing and moves no version, and the initiative's own consequences are not recorded yet; what it leaves for the later units is in its entry under Units.",
         "ref": "11-js-plan-board-tabs/consequences.md#4-sibling-units"
+      },
+      {
+        "unit": "js-tooling",
+        "when": "#12 landing",
+        "none": true,
+        "why": "#12 publishes nothing and moves no version, and the initiative's own consequences are not recorded yet; what it leaves for the later units is in its entry under Units.",
+        "ref": "12-js-tooling/consequences.md#4-sibling-units"
       }
     ]
   },
@@ -13080,7 +12211,11 @@ function stmtsHtml(r,col){ const x=col==="verdict"?r.verdict:r.asBuilt, all=stmt
   if(!all.some(stmtOk)) return "";
   const items=all.map((s,i)=>stmtOk(s)?`<li>${col==="built"&&STATES[s.state]?pill(STATES[s.state]):""}${col==="built"&&num?`<span class="n">${i+1}.</span>`:""}<span>${rich(s.text)}${stmtRef(s,r.id,col,i)}</span></li>`:"").join("");
   return col==="built"?`<ol class="stmts marked${num?" num":""}">${items}</ol>`:num?`<ol class="stmts">${items}</ol>`:`<ul class="stmts">${items}</ul>`; }
-const storedState=r=>{ const st=(r.asBuilt&&STATES[r.asBuilt.state])?r.asBuilt.state:"pending"; return ["dropped","deferred","complete","landed"].includes(st)?st:statementOutcome(r)||st; };
+/* The recorded state: the outcome the statements derive, else the stored one; dropped, deferred, complete and landed as stored. A row a later
+   stage reopened after its outcome (partially-built stored beside its statements, with its summary) is partially built until its outcome is
+   written again; a landed board, which has no row before its outcome, reads its statements. lib.js reopenedRow() and recordedState(). */
+const storedState=r=>{ const b=r.asBuilt||{}, st=STATES[b.state]?b.state:"pending", o=statementOutcome(r);
+  if(["dropped","deferred","complete","landed"].includes(st)||(o&&!LANDED&&st==="partially-built"&&typeof b.summary==="string"&&b.summary.trim())) return st; return o||st; };
 function stagedState(r){ if(LANDED||STOPPED) return null; const st=storedState(r); if(["dropped","deferred","complete","landed"].includes(st)) return null;
   if(TRACKING) return r.unit&&st==="pending"&&rowActive(r)?"in-progress":null;
   const sg=(Array.isArray(WIP.stages)?WIP.stages:[]).filter(x=>x&&Array.isArray(x.rows)&&x.rows.includes(r.id)); if(!sg.length) return null;
@@ -13095,7 +12230,7 @@ const verdictOf=r=>{ const v=r.verdict||{}; return stmtsOf(v).length||(typeof v.
    (pending, as planned or amended: left alone, perhaps pinned harder) is not built, so the tile and the chain leave it out of both
    figures and name it beside them. One that column 4 records built after all (deviated; a unit complete or landed) counts as built
    again; a dropped or deferred one keeps its own state. plan/scripts/lib.js leftForLater() is the same rule for the scripts. */
-const leftForLater=r=>verdictOf(r)==="leave"&&!["deviated","dropped","deferred","complete","landed"].includes(stateOf(r));
+const leftForLater=r=>verdictOf(r)==="leave"&&statementOutcome(r)!=="deviated"&&!["deviated","dropped","deferred","complete","landed"].includes(stateOf(r));
 const pill=(def,extra,word)=>`<span class="verdict-pill ${def.cls}${def.dash?" dashed":""}${def.hollow?" hollow":""}"><i aria-hidden="true">${def.g}</i>${esc(word||def.label)}${extra||""}</span>`;
 const badge=(st,extra)=>pill(STATES[st]||STATES.pending,extra);
 /* An option's effective verdict: a deferred option settled by an as-built change takes the settlement's colour. */

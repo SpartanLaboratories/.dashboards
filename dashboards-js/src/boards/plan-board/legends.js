@@ -627,7 +627,7 @@ function barTones(drawn, below) {
  * The entries for the parts of the Bars below a key, each by its tone.
  * @param {string} key
  * @param {ReadonlySet<Types.Tone>} tones
- * @param {readonly [string, string, string]} words  what the parts at the base, added and removed are
+ * @param {readonly [string, string, string]} words  what the parts kept from the base, added and removed are
  * @returns {Entries}
  */
 function barEntries(key, tones, [base, added, removed]) {
@@ -649,7 +649,7 @@ function barEntries(key, tones, [base, added, removed]) {
 function dumpEntries(key, { drawn }) {
   const tones = barTones(drawn, "consequences/dumps/");
   return [
-    ...barEntries(key, tones, ["members at the base", "members added", "members removed"]),
+    ...barEntries(key, tones, ["members kept from the base", "members added", "members removed"]),
     ...statesDrawn(key, DUMP_CHECKS, drawn),
   ];
 }
@@ -708,7 +708,11 @@ function seamEntries(key, { drawn }) {
 function mergeEntries(key, { drawn }) {
   const tones = barTones(drawn, "consequences/merges/");
   return [
-    ...barEntries(key, tones, ["classes at the unit's base", "classes its merge added", "classes its merge removed"]),
+    ...barEntries(key, tones, [
+      "classes kept from the unit's base",
+      "classes its merge added",
+      "classes its merge removed",
+    ]),
     ...wordEntries(key, [["scale", tones.size > 0, "one scale over all the units, the longest setting it"]]),
   ];
 }
