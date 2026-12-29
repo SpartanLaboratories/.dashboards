@@ -1,11 +1,11 @@
 {
   "schema": "work-board/1",
   "repo": "SpartanLaboratories/.dashboards",
-  "generated": "2026-12-29T09:02:05Z",
+  "generated": "2026-12-29T15:03:18Z",
   "asOf": "2026-12-29",
   "tree": {
     "ref": "main",
-    "sha": "1e91d67"
+    "sha": "ea616cf"
   },
   "links": {
     "repoBoard": "../dashboards/index.html"
@@ -50,6 +50,14 @@
       "top": "dashboards-js",
       "status": "built",
       "board": "docs/dashboards/dashboards-js-tooling/index.html"
+    },
+    {
+      "slug": "dashboards-js-preview",
+      "name": "Preview",
+      "slot": 1,
+      "top": "dashboards-js",
+      "status": "built",
+      "board": "docs/dashboards/dashboards-js-preview/index.html"
     },
     {
       "slug": "dashboards-js-elements",
@@ -3127,6 +3135,20 @@
     }
   ],
   "unscheduled": [
+    {
+      "issue": 63,
+      "title": "The preview's figure of issues filed and landed is covered by the words of its points",
+      "labels": [],
+      "created": "2026-12-29",
+      "system": "dashboards-js-preview"
+    },
+    {
+      "issue": 62,
+      "title": "The issue board's kind refuses a unit's need of a unit that is not filed yet",
+      "labels": [],
+      "created": "2026-12-29",
+      "system": "dashboards-js-board-definitions"
+    },
     {
       "issue": 55,
       "title": "The issue boards' kind does not read the work outside a tracking board that a unit waits for",
