@@ -89,10 +89,11 @@ versions alone from this change on. Of the later units:
   [real boards' pages](final-implementation.md#the-real-boards-through-both-commands).
 - **[#43][i43]**, open, an addition to the design: a repository keeps its boards' data, and a released version draws
   them. `0.1.0` is the first version it can name.
-- **Outside this repository:** the organization's CHANGELOG rule changes before this lands
-  ([`plan.md`, A1](plan.md#assumptions)). The organization's release process does not know a module that is released as
-  files; the design [places that change](../architecture.md#12-risks-at-the-systems-level) in the dashboards skill's
-  repository, and until it is made a release is made by hand.
+- **Outside this repository:** the organization's CHANGELOG rule changed on 2026-12-29, before this lands: a module
+  released only as files on a release has its sections ([`plan.md`, A1](plan.md#assumptions)). The organization's
+  release process does not know a module that is released as files; the design [places that
+  change](../architecture.md#12-risks-at-the-systems-level) in the dashboards skill's repository, and until it is made
+  a release is made by hand.
 
 ## 6. Follow-ups
 
@@ -111,6 +112,7 @@ versions alone from this change on. Of the later units:
 | Follow-up | Where it lands | What it brings |
 |---|---|---|
 | Both runs of continuous integration on the change's pull request, on Linux and on Windows, the size and SHA-256 of the built file that each prints, and the Windows run's type check | The change's pull request, before it merges | [Acceptance](final-implementation.md#acceptance) 1 and 5 shown whole: every test on Windows too and on Node 22.12.0, the package's floor, and the file's bytes alike on both systems |
+| Whether a change that lands after this one and before `0.1.0` is released is part of `0.1.0`, with its entry in that section, or moves the version | The maintainer decides. If it joins, the organization's CHANGELOG rule says so first, then [`CONTRIBUTING.md`](../../../../CONTRIBUTING.md#versioning) | Until then the entry of a change that moves no version goes under `## [Unreleased]` |
 | The release of `0.1.0` and its record | By hand after the landing, when the maintainer says so and with issue 69's change in it ([`plan.md`, The release](plan.md#the-release)); a documents change then records it and closes the issue | The file at a version, with a hash, for a consumer to take |
 | The state boards' version and what they say of a release | With the landing, and again after the release | State boards that say what is so |
 | A file that a web page can load, asked for by `SpartanLaboratories/OrganizationPage#131` | A version of its own after `0.1.0` | A board's document made in the browser. The one built file is for Node |
@@ -142,7 +144,9 @@ later change or a consumer can run into:
 
 What follows if one of the plan's [assumptions](plan.md#assumptions) is false stands beside it there. What shows each:
 
-- **A1, the CHANGELOG rule:** its text on the day this lands.
+- **A1, the CHANGELOG rule:** held in part. The [rule][rule], as it stands since 2026-12-29, counts a module released
+  only as files on a release of the repository as published, so `0.1.0` has its section. It does not say that a later
+  entry may join the section of a version still to be released: that is a [follow-up](#6-follow-ups).
 - **A2, `0.1.0` is the first version released:** the tag and the releases looked for before the release.
 - **A3, the same bytes on the maintainer's computer:** the build from the clean checkout, before the tag.
 - **A4, an account that may push a tag and make a release:** the release itself.
@@ -193,3 +197,4 @@ The plan's [follow-ups](plan.md#sequencing--follow-ups) stand in section 6.
 [i88]: https://github.com/SpartanLaboratories/.dashboards/issues/88
 [i89]: https://github.com/SpartanLaboratories/.dashboards/issues/89
 [pr75]: https://github.com/SpartanLaboratories/.dashboards/pull/75
+[rule]: https://github.com/SpartanLaboratories/.github/blob/6bb3312/policy/documentation/readme-changelog.md

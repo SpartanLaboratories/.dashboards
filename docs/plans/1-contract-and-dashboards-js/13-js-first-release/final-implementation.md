@@ -174,6 +174,9 @@ None in what the code or the tests do. In the comments, the checks and the docum
   empty key is, which its code does not show.
 - **The real boards are 110, not the [plan's 109](plan.md#current-state),** and 108 are taken, not 107: they were run as
   they stood on the day.
+- **`CONTRIBUTING.md` leaves open what [the plan](plan.md#the-version) settles:** whether a change that lands before
+  `0.1.0` is released joins it. The organization's CHANGELOG rule does not allow such an entry in a section that has
+  landed, so it goes under `## [Unreleased]` until that is decided ([follow-ups](consequences.md#6-follow-ups)).
 - **The CHANGELOG** also holds issue 69's entry, under `### Fixed` of the `0.1.0` section, moved there by hand as the
   plan's [risks](plan.md#risks--edge-cases) foresee.
 - **The nineteen documents were not each read whole by eye,** as [the plan asks](plan.md#the-checks-and-their-record).

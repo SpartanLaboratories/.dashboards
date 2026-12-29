@@ -218,8 +218,8 @@ The modules of the last three lines are named as their own work will create them
 - `npm version <version> --no-git-tag-version`, run from `dashboards-js/`, sets the version of `dashboards-js` in all
   three places. `npm ci` says nothing where they differ; the lock file's gating test fails.
 - The version of `dashboards-js` moves with the change that a consumer sees, as it lands, and never carries `-SNAPSHOT`
-  again. A change that lands while the version set is not released yet moves none: it is released with that version, and
-  its entry goes into that version's section of `CHANGELOG.md`.
+  again. Whether a change that lands while the version set is not released yet moves it or is released with it is not
+  decided. Until it is, the entry of one that moves no version goes under `## [Unreleased]` in `CHANGELOG.md`.
 - A release is tagged `dashboards-js-<version>`, `dashboards-core-<version>`, `dashboards-desktop-<version>`,
   `app-compose-<version>` or `app-spartan-desktop-<version>`.
 - A fix to `dashboards-js` moves MinorChange and never takes a trailing letter, which npm would read as a pre-release
