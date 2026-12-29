@@ -766,6 +766,8 @@ diff --git a/dashboards-js/test/gating/boards/plan-board/kind.test.js b/dashboar
 
 ## Considerations
 
+Both are settled as recommended, (a), on 2026-12-29: the first by the run, the second by the user.
+
 1. **A dump's members Bar has the words of item 1.** `dumpCard` (`dumps.js:329-332`) writes `<n> at the base` for less
    than the base held, and its Legend `members at the base`: `232 at the base` beside `233 → 236`, `89 at the base`
    beside `82 → 120`. The issue names the classes after each merge alone. (a) Correct both here; (b) file the members
