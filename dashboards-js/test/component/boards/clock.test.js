@@ -171,9 +171,44 @@ describe("src/boards/clock.js", () => {
     assert.deepEqual("parts" in bar && bar.parts[1], {
       key: "clock/days14/#2/on-the-clock/bar/implementation/2027-01-09T23:00:00Z",
       value: 3600,
-      text: "implementation: 2 h",
+      text: "implementation: 1 h of 2 h in this window",
       tone: "work-build-b",
     });
+    // The whole record cuts it nowhere.
+    const whole = at("clock/all/#2/on-the-clock/bar", clock);
+    assert.deepEqual("parts" in whole && whole.parts.flatMap(({ text }) => text ?? []), ["implementation: 2 h"]);
+  });
+
+  it("says of a visit the window cuts how much of it stands in the window", () => {
+    // Runs 1 and 2 are the first at work at once: the window of the most at once is from noon of the 9th to noon of the
+    // 11th.
+    const clock = clockFor([
+      run(1, [visit("2027-01-10T10:00:00Z", "2027-01-10T11:00:00Z")]),
+      run(2, [visit("2027-01-10T10:30:00Z", "2027-01-10T11:30:00Z")]),
+      // Begins before the window.
+      run(3, [visit("2027-01-09T11:00:00Z", "2027-01-09T13:00:00Z")]),
+      // Ends after it.
+      run(4, [visit("2027-01-11T11:30:00Z", "2027-01-11T14:00:00Z")]),
+      // Ends 20 seconds after it: what stands inside reads as the whole does.
+      run(5, [visit("2027-01-11T11:00:00Z", "2027-01-11T12:00:20Z")]),
+    ]);
+    /** @param {string} window @param {number} issue */
+    const words = (window, issue) => {
+      const bar = at(`clock/${window}/#${issue}/on-the-clock/bar`, clock);
+      return "parts" in bar ? bar.parts.flatMap(({ text }) => text ?? []) : [];
+    };
+    assert.deepEqual(
+      [3, 4, 5].flatMap((issue) => words("most", issue)),
+      [
+        "implementation: 1 h of 2 h in this window",
+        "implementation: 30 min of 2 h 30 min in this window",
+        "implementation: 1 h",
+      ],
+    );
+    assert.deepEqual(
+      [3, 4].flatMap((issue) => words("all", issue)),
+      ["implementation: 2 h", "implementation: 2 h 30 min"],
+    );
   });
 
   it("joins what 90 minutes or less part, and lays the pieces end to end", () => {

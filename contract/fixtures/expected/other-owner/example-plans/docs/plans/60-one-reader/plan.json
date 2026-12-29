@@ -231,20 +231,6 @@
                   "kind": "Text",
                   "key": "header/chain/progress/next/words",
                   "text": "up next"
-                },
-                {
-                  "kind": "Text",
-                  "key": "header/chain/progress/next/blocked",
-                  "text": "blocked by"
-                },
-                {
-                  "kind": "Chip",
-                  "key": "header/chain/progress/next/blocked/other-owner/example-parts#10",
-                  "action": {
-                    "kind": "openBoard",
-                    "board": "other-owner/example-parts/docs/plans/10-old-parts/plan.json"
-                  },
-                  "text": "example-parts#10"
                 }
               ]
             },
@@ -2820,29 +2806,13 @@
                   "kind": "Tag",
                   "key": "wip/next/line/tag",
                   "text": "UP NEXT"
-                },
-                {
-                  "kind": "Pill",
-                  "key": "wip/next/line/blocked",
-                  "tone": "warning",
-                  "text": "blocked by",
-                  "glyph": "⊘"
-                },
-                {
-                  "kind": "Chip",
-                  "key": "wip/next/line/blocked/other-owner/example-parts#10",
-                  "action": {
-                    "kind": "openBoard",
-                    "board": "other-owner/example-parts/docs/plans/10-old-parts/plan.json"
-                  },
-                  "text": "example-parts#10"
                 }
               ]
             },
             {
               "kind": "Text",
               "key": "wip/next/words",
-              "text": "Not started: it starts once its blockers have landed."
+              "text": "Not started."
             }
           ]
         },
@@ -3079,26 +3049,6 @@
                   "kind": "Text",
                   "key": "wip/legend/dependencies/locality-external/words",
                   "text": "↗ external · name, a dependency's locality: outside both organizations, named by its owner",
-                  "role": "label"
-                }
-              ]
-            },
-            {
-              "kind": "Group",
-              "key": "wip/legend/dependencies/blocked",
-              "place": {
-                "kind": "wrap"
-              },
-              "children": [
-                {
-                  "kind": "Box",
-                  "key": "wip/legend/dependencies/blocked/sample",
-                  "tone": "warning"
-                },
-                {
-                  "kind": "Text",
-                  "key": "wip/legend/dependencies/blocked/words",
-                  "text": "⊘ blocked by #n, a blocker of the next unit has not landed",
                   "role": "label"
                 }
               ]
@@ -6134,22 +6084,6 @@
                           "kind": "Tag",
                           "key": "design/row/one-reader/built/next/tag",
                           "text": "UP NEXT"
-                        },
-                        {
-                          "kind": "Pill",
-                          "key": "design/row/one-reader/built/next/blocked",
-                          "tone": "warning",
-                          "text": "blocked by",
-                          "glyph": "⊘"
-                        },
-                        {
-                          "kind": "Chip",
-                          "key": "design/row/one-reader/built/next/blocked/other-owner/example-parts#10",
-                          "action": {
-                            "kind": "openBoard",
-                            "board": "other-owner/example-parts/docs/plans/10-old-parts/plan.json"
-                          },
-                          "text": "example-parts#10"
                         }
                       ]
                     },
@@ -6893,33 +6827,6 @@
                   "kind": "Text",
                   "key": "design/legend/kinds/verdict/words",
                   "text": "build: the verdict's kind",
-                  "role": "label"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "kind": "Legend",
-          "key": "design/legend/dependencies",
-          "text": "Dependencies",
-          "children": [
-            {
-              "kind": "Group",
-              "key": "design/legend/dependencies/blocked",
-              "place": {
-                "kind": "wrap"
-              },
-              "children": [
-                {
-                  "kind": "Box",
-                  "key": "design/legend/dependencies/blocked/sample",
-                  "tone": "warning"
-                },
-                {
-                  "kind": "Text",
-                  "key": "design/legend/dependencies/blocked/words",
-                  "text": "⊘ blocked by #n, a blocker of the next unit has not landed",
                   "role": "label"
                 }
               ]
@@ -9662,22 +9569,6 @@
                               "kind": "Tag",
                               "key": "final/shown/all/row/one-reader/next/tag",
                               "text": "UP NEXT"
-                            },
-                            {
-                              "kind": "Pill",
-                              "key": "final/shown/all/row/one-reader/next/blocked",
-                              "tone": "warning",
-                              "text": "blocked by",
-                              "glyph": "⊘"
-                            },
-                            {
-                              "kind": "Chip",
-                              "key": "final/shown/all/row/one-reader/next/blocked/other-owner/example-parts#10",
-                              "action": {
-                                "kind": "openBoard",
-                                "board": "other-owner/example-parts/docs/plans/10-old-parts/plan.json"
-                              },
-                              "text": "example-parts#10"
                             }
                           ]
                         },
@@ -11019,22 +10910,6 @@
                               "kind": "Tag",
                               "key": "final/shown/pending/row/one-reader/next/tag",
                               "text": "UP NEXT"
-                            },
-                            {
-                              "kind": "Pill",
-                              "key": "final/shown/pending/row/one-reader/next/blocked",
-                              "tone": "warning",
-                              "text": "blocked by",
-                              "glyph": "⊘"
-                            },
-                            {
-                              "kind": "Chip",
-                              "key": "final/shown/pending/row/one-reader/next/blocked/other-owner/example-parts#10",
-                              "action": {
-                                "kind": "openBoard",
-                                "board": "other-owner/example-parts/docs/plans/10-old-parts/plan.json"
-                              },
-                              "text": "example-parts#10"
                             }
                           ]
                         },
@@ -11496,33 +11371,6 @@
                       "kind": "Text",
                       "key": "final/legend/states/pending/words",
                       "text": "… pending, not built yet",
-                      "role": "label"
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "kind": "Legend",
-              "key": "final/legend/dependencies",
-              "text": "Dependencies",
-              "children": [
-                {
-                  "kind": "Group",
-                  "key": "final/legend/dependencies/blocked",
-                  "place": {
-                    "kind": "wrap"
-                  },
-                  "children": [
-                    {
-                      "kind": "Box",
-                      "key": "final/legend/dependencies/blocked/sample",
-                      "tone": "warning"
-                    },
-                    {
-                      "kind": "Text",
-                      "key": "final/legend/dependencies/blocked/words",
-                      "text": "⊘ blocked by #n, a blocker of the next unit has not landed",
                       "role": "label"
                     }
                   ]
@@ -17911,69 +17759,6 @@
                   ]
                 },
                 {
-                  "kind": "Group",
-                  "key": "about/row/old-parts/built/unit/holds",
-                  "children": [
-                    {
-                      "kind": "Label",
-                      "key": "about/row/old-parts/built/unit/holds/label",
-                      "text": "blocks · enables"
-                    },
-                    {
-                      "kind": "Group",
-                      "key": "about/row/old-parts/built/unit/holds/other-owner/example-books#12",
-                      "place": {
-                        "kind": "wrap"
-                      },
-                      "children": [
-                        {
-                          "kind": "Chip",
-                          "key": "about/row/old-parts/built/unit/holds/other-owner/example-books#12/number",
-                          "action": {
-                            "kind": "openBoard",
-                            "board": "other-owner/example-books/docs/plans/12-one-reader/plan.json"
-                          },
-                          "text": "example-books#12"
-                        },
-                        {
-                          "kind": "Pill",
-                          "key": "about/row/old-parts/built/unit/holds/other-owner/example-books#12/hold",
-                          "tone": "warning",
-                          "text": "blocks",
-                          "glyph": "⊘"
-                        }
-                      ]
-                    }
-                  ]
-                },
-                {
-                  "kind": "Legend",
-                  "key": "about/row/old-parts/built/unit/legend",
-                  "text": "Dependencies",
-                  "children": [
-                    {
-                      "kind": "Group",
-                      "key": "about/row/old-parts/built/unit/legend/hold-blocks",
-                      "place": {
-                        "kind": "wrap"
-                      },
-                      "children": [
-                        {
-                          "kind": "Box",
-                          "key": "about/row/old-parts/built/unit/legend/hold-blocks/sample",
-                          "tone": "warning"
-                        },
-                        {
-                          "kind": "Text",
-                          "key": "about/row/old-parts/built/unit/legend/hold-blocks/words",
-                          "text": "⊘ blocks, this issue is still open: it holds these issues up",
-                          "role": "label"
-                        }
-                      ]
-                    }
-                  ]
-                },
-                {
                   "kind": "Text",
                   "key": "about/row/old-parts/built/unit/folder",
                   "text": "no plan folder yet"
@@ -17992,7 +17777,7 @@
                 {
                   "kind": "Text",
                   "key": "about/row/old-parts/built/dump/words",
-                  "text": "Not recorded yet: it is recorded when the unit lands."
+                  "text": "Not recorded: the unit was dropped."
                 }
               ]
             }
@@ -18416,7 +18201,7 @@
                 {
                   "kind": "Text",
                   "key": "about/row/parts-twice/built/dump/words",
-                  "text": "Not recorded yet: it is recorded when the unit lands."
+                  "text": "Not recorded: the unit was dropped."
                 }
               ]
             }
@@ -18620,7 +18405,7 @@
                 {
                   "kind": "Text",
                   "key": "about/row/parts-again/built/dump/words",
-                  "text": "Not recorded yet: it is recorded when the unit lands."
+                  "text": "Not recorded: the unit was dropped."
                 }
               ]
             }

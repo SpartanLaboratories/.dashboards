@@ -3020,7 +3020,7 @@
                 {
                   "kind": "Text",
                   "key": "tile/options/tracer",
-                  "text": "Research · not yet",
+                  "text": "Research · not recorded",
                   "role": "caption"
                 }
               ]
@@ -3078,7 +3078,7 @@
                 {
                   "kind": "Text",
                   "key": "tile/verdicts/tracer",
-                  "text": "Plan · not yet",
+                  "text": "Plan · not recorded",
                   "role": "caption"
                 }
               ]
@@ -3170,7 +3170,7 @@
                   "slots": [
                     {
                       "key": "tile/reviews/bar/1",
-                      "text": "Quality Review 1: minor findings only",
+                      "text": "Quality Review 1: minor findings only, or an on-the-spot fix",
                       "tone": "warning"
                     }
                   ]
@@ -3194,7 +3194,7 @@
                         {
                           "kind": "Text",
                           "key": "tile/reviews/legend/minor/words",
-                          "text": "~ minor findings only",
+                          "text": "~ minor findings only, or an on-the-spot fix",
                           "role": "label"
                         }
                       ]

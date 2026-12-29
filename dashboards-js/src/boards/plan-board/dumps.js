@@ -329,7 +329,7 @@ function dumpCard(root, dump, named, board) {
   const base = Math.max(0, before.members + membersIn(moved.in) - membersIn(moved.out) - members.removed);
   /** @type {readonly Types.Part[]} */
   const parts = [
-    { key: `${key}/bar/base`, value: base, text: `${base} at the base`, tone: /** @type {const} */ ("neutral") },
+    { key: `${key}/bar/base`, value: base, text: `${base} kept from the base`, tone: /** @type {const} */ ("neutral") },
     {
       key: `${key}/bar/removed`,
       value: members.removed,
@@ -511,7 +511,7 @@ function mergeParts({ added, classes: [before], removed }) {
   const base = Math.max(0, before - removed.classes);
   /** @type {readonly (readonly [string, number, Types.Tone, string])[]} */
   const parts = [
-    ["base", base, "neutral", `${base} at the unit's base`],
+    ["base", base, "neutral", `${base} kept from the unit's base`],
     ["removed", removed.classes, "critical", `${removed.classes} removed`],
     ["added", added.classes, "good", `${added.classes} added`],
   ];

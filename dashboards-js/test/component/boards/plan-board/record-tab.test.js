@@ -494,7 +494,7 @@ describe("src/boards/plan-board/record-tab.js", () => {
     const over = [
       "Quality Review 1: no verdict recorded",
       // The route is the review's own: a unit's record has no fixes to look for one in.
-      "Quality Review 2: minor findings only · findings not recorded",
+      "Quality Review 2: minor findings only, or an on-the-spot fix · findings not recorded",
       "Quality Review 3: other findings · findings not recorded",
       "Quality Review 4: passed · findings not recorded",
     ];
@@ -525,7 +525,7 @@ describe("src/boards/plan-board/record-tab.js", () => {
       legend.filter((words) => /^. (?:passed|minor|other|running|no verdict)/u.test(words)),
       [
         "✓ passed: a review's result, by its Quality Review number",
-        "~ minor findings only: a review's result, by its Quality Review number",
+        "~ minor findings only, or an on-the-spot fix: a review's result, by its Quality Review number",
         "✕ other findings: a review's result, by its Quality Review number",
         "– no verdict recorded: a review recorded as running on a landed run: no verdict on record",
       ],

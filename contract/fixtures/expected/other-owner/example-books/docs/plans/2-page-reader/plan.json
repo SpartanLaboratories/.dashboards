@@ -7505,7 +7505,7 @@
                             {
                               "key": "consequences/merges/unit/reader-check/bar/base",
                               "value": 5,
-                              "text": "5 at the unit's base"
+                              "text": "5 kept from the unit's base"
                             },
                             {
                               "key": "consequences/merges/unit/reader-check/bar/removed",
@@ -7574,7 +7574,7 @@
                             {
                               "key": "consequences/merges/unit/reader-words/bar/base",
                               "value": 8,
-                              "text": "8 at the unit's base"
+                              "text": "8 kept from the unit's base"
                             },
                             {
                               "key": "consequences/merges/unit/reader-words/bar/rest",
@@ -8228,7 +8228,7 @@
                     {
                       "kind": "Text",
                       "key": "consequences/legend/merges/base/words",
-                      "text": "classes at the unit's base",
+                      "text": "classes kept from the unit's base",
                       "role": "label"
                     }
                   ]
@@ -10665,7 +10665,7 @@
                           "slots": [
                             {
                               "key": "record/shares/#13/reviews/bar/1",
-                              "text": "Quality Review 1: minor findings only",
+                              "text": "Quality Review 1: minor findings only, or an on-the-spot fix",
                               "tone": "warning"
                             }
                           ]
@@ -11345,7 +11345,7 @@
                           "slots": [
                             {
                               "key": "record/hours/#13/reviews/bar/1",
-                              "text": "Quality Review 1: minor findings only",
+                              "text": "Quality Review 1: minor findings only, or an on-the-spot fix",
                               "tone": "warning"
                             }
                           ]
@@ -12113,7 +12113,7 @@
                 {
                   "kind": "Text",
                   "key": "record/legend/verdict-minor/words",
-                  "text": "~ minor findings only: a review's result, by its Quality Review number",
+                  "text": "~ minor findings only, or an on-the-spot fix: a review's result, by its Quality Review number",
                   "role": "label"
                 }
               ]
@@ -13538,7 +13538,7 @@
                                 {
                                   "key": "clock/most/#13/on-the-clock/bar/implementation/2027-03-11T07:30:00Z",
                                   "value": 0,
-                                  "text": "Implementation: 4 h 30 min",
+                                  "text": "Implementation: under 1 min of 4 h 30 min in this window",
                                   "tone": "work-build-b"
                                 },
                                 {
@@ -13656,7 +13656,7 @@
                                 {
                                   "key": "clock/most/#15/on-the-clock/bar/qa/2027-03-13T11:30:00Z",
                                   "value": 1800,
-                                  "text": "Quality Review 2: 40 min",
+                                  "text": "Quality Review 2: 30 min of 40 min in this window",
                                   "tone": "work-checking-a"
                                 },
                                 {
@@ -13795,7 +13795,7 @@
                                 {
                                   "key": "clock/most/#24/on-the-clock/bar/implementation/2027-03-13T08:40:00Z",
                                   "value": 12000,
-                                  "text": "Implementation: 7 h 30 min",
+                                  "text": "Implementation: 3 h 20 min of 7 h 30 min in this window",
                                   "tone": "work-build-b"
                                 },
                                 {
@@ -16610,7 +16610,7 @@
               "slots": [
                 {
                   "key": "about/row/reader-core/record/reviews/bar/1",
-                  "text": "Quality Review 1: minor findings only",
+                  "text": "Quality Review 1: minor findings only, or an on-the-spot fix",
                   "tone": "warning"
                 }
               ]
@@ -16618,7 +16618,7 @@
             {
               "kind": "Text",
               "key": "about/row/reader-core/record/reviews/1",
-              "text": "Quality Review 1: minor findings only · 2 findings (2 minor; 1 documentation, 1 test)"
+              "text": "Quality Review 1: minor findings only, or an on-the-spot fix · 2 findings (2 minor; 1 documentation, 1 test)"
             }
           ]
         }

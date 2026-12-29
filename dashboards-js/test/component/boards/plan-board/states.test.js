@@ -106,7 +106,7 @@ describe("src/boards/plan-board/states.js", () => {
     ]);
     assert.deepEqual(written(REVIEW_RESULTS), [
       "pass: ✓ passed, good",
-      "minor: ~ minor findings only, warning",
+      "minor: ~ minor findings only, or an on-the-spot fix, warning",
       "other: ✕ other findings, critical",
       "running: … running, accent",
       "none: – no verdict recorded, neutral",

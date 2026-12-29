@@ -1885,6 +1885,17 @@ the first drawing; arrow keys, focus and tooltips; the zone of a time.
 - `Its run, as its board records it` stands in a unit's entry whichever Tab is shown, as does `What waits on it`: an entry
   does not depend on the Tab a reader is on.
 
+> **Noted 2026-12-29 ([issue 69](https://github.com/SpartanLaboratories/.dashboards/issues/69)):** more is said
+> otherwise, each so that the words say what the data does. A dump's members that stayed of the base are
+> `members kept from the base`, where the template says `members at the base`. A Tile whose steps have no visit says
+> `not recorded` once the run is past them or over, or has none of them, where the template says `not yet`. A review's
+> slot says `minor findings only, or an on-the-spot fix`, where the template says `minor findings only`. A dropped unit
+> is not listed among what blocks the next one, and its own entry draws no `blocks` and says
+> `Not recorded: the unit was dropped.`, where the template draws it as blocking and as still to land; the Landing Order
+> draws what depends on it as recorded, as the template does. A visit that the clock's window cuts says
+> `<part> of <whole> in this window`, where the template writes the visit's times and whole length. The HTML board's
+> template follows in a change of its own for `not yet` and `minor findings only`; until then the two differ.
+
 ### The fixture boards
 
 Eighteen boards of this kind stand after the change: the sixteen of #10, by [the numbers its plan gives

@@ -720,7 +720,12 @@ const REAL_CASES = Object.freeze([
   },
   // The route of a review that the run's fix does not answer.
   { board: PARTS, at: "tile/reviews/bar/1", says: "Quality Review 1: other findings", tone: "critical" },
-  { board: PARTS, at: "tile/reviews/bar/2", says: "Quality Review 2: minor findings only", tone: "warning" },
+  {
+    board: PARTS,
+    at: "tile/reviews/bar/2",
+    says: "Quality Review 2: minor findings only, or an on-the-spot fix",
+    tone: "warning",
+  },
   // An interview that recorded no question.
   {
     board: PARTS,

@@ -138,7 +138,7 @@ describe("src/boards/plan-board/dumps.js", () => {
     const bar = at(`${card}/bar`, ...elements);
     // The members at the base, 20, with the 7 that moved in, without the 3 that moved out, less the 4 removed.
     assert.deepEqual(bar.kind === "Bar" ? bar.parts : [], [
-      { key: `${card}/bar/base`, value: 20, text: "20 at the base" },
+      { key: `${card}/bar/base`, value: 20, text: "20 kept from the base" },
       { key: `${card}/bar/removed`, value: 4, text: "4 removed", tone: "critical" },
       { key: `${card}/bar/added`, value: 5, text: "5 added", tone: "good" },
     ]);
@@ -574,17 +574,17 @@ describe("src/boards/plan-board/dumps.js", () => {
     };
     // One scale over every unit drawn: the longest Bar sets it, and has nothing left over.
     assert.deepEqual(parts("c"), [
-      { key: `${key}/unit/c/bar/base`, value: 11, text: "11 at the unit's base" },
+      { key: `${key}/unit/c/bar/base`, value: 11, text: "11 kept from the unit's base" },
       { key: `${key}/unit/c/bar/removed`, value: 1, text: "1 removed", tone: "critical" },
       { key: `${key}/unit/c/bar/added`, value: 4, text: "4 added", tone: "good" },
     ]);
     assert.deepEqual(parts("a"), [
-      { key: `${key}/unit/a/bar/base`, value: 10, text: "10 at the unit's base" },
+      { key: `${key}/unit/a/bar/base`, value: 10, text: "10 kept from the unit's base" },
       { key: `${key}/unit/a/bar/added`, value: 2, text: "2 added", tone: "good" },
       { key: `${key}/unit/a/bar/rest`, value: 4, tone: "background" },
     ]);
     assert.deepEqual(parts("b"), [
-      { key: `${key}/unit/b/bar/base`, value: 12, text: "12 at the unit's base" },
+      { key: `${key}/unit/b/bar/base`, value: 12, text: "12 kept from the unit's base" },
       { key: `${key}/unit/b/bar/rest`, value: 4, tone: "background" },
     ]);
     // An issue's board draws none.

@@ -21,6 +21,7 @@ import {
   verdictKind,
 } from "./standing.js";
 import { OPTION_STATES, REVIEW_RESULTS } from "./states.js";
+import { stepsOf } from "./steps.js";
 import { timedWords } from "./timeline.js";
 
 /** @import * as Types from "../../elements/types.js" */
@@ -290,6 +291,20 @@ function reviewsTile({ model, standing }) {
 //endregion
 
 //region The Tiles
+/**
+ * What stands for the time of a Tile's steps where no visit of any of them is recorded.
+ * @param {Model.Board} board
+ * @param {readonly string[]} steps  those the Tile is traced to
+ * @returns {string}  not yet, while the run goes on and one of the steps is at or after the one it stands at; else not
+ *   recorded
+ */
+function untracedWords({ model, standing }, steps) {
+  const order = stepsOf(model.run);
+  const at = Math.max(0, order.indexOf(standing.step ?? ""));
+  const isOver = standing.landed || standing.stopped;
+  return !isOver && steps.some((step) => order.indexOf(step) >= at) ? "not yet" : "not recorded";
+}
+
 /** @type {Readonly<Record<string, (board: Model.Board) => Said>>} */
 const TILES = Object.freeze({
   rows: rowsTile,
@@ -314,7 +329,7 @@ export function kpiTiles(board, tracings) {
       tracing === undefined || to === undefined
         ? []
         : [Tracer({ to, ...(tone === undefined ? {} : { tone }), text: `${words} · ${timedWords(tracing)}` })];
-    const none = steps.length === 0 ? "no step of its own: no tracer" : `${words} · not yet`;
+    const none = steps.length === 0 ? "no step of its own: no tracer" : `${words} · ${untracedWords(board, steps)}`;
     const untraced = captionOf(`tile/${name}/tracer`, marks.length === 0 ? none : undefined);
     return tileOf(name, text, figure, note, [...more, untraced], marks);
   });

@@ -344,7 +344,7 @@ change: no command, dependency or shape of the project changes.
 diff --git a/CHANGELOG.md b/CHANGELOG.md
 --- a/CHANGELOG.md
 +++ b/CHANGELOG.md
-@@ -81,3 +81,12 @@ organization's [versioning rule](https://github.com/SpartanLaboratories/.github/
+@@ -81,3 +81,13 @@ organization's [versioning rule](https://github.com/SpartanLaboratories/.github/
  
  - The contract's stamp now refuses a time that names no instant: a month or a day that does not exist, 29 February of
    a year that is not a leap year, an hour of 24, and a minute or a second of 60.
@@ -354,16 +354,17 @@ diff --git a/CHANGELOG.md b/CHANGELOG.md
 +- Words of the issue boards' documents that said what their data does not. A part of a Bar that is what stayed of the
 +  base reads `kept from the base`, not `at the base`. A Tile with no visit of its steps reads `not recorded`, not
 +  `not yet`, once the run is past them or over, or has none of them. A review that came to minor findings, or that is
-+  fixed on the spot, reads `minor findings only, or an on-the-spot fix`. A unit that was dropped no longer blocks the
-+  next one, draws no `blocks`, and is not said to record its dumps when it lands. On the runs' clock, of every kind of
-+  board that draws one, a visit that a window cuts says how much of it stands in the window.
++  fixed on the spot, reads `minor findings only, or an on-the-spot fix`. A unit that was dropped is no longer listed as
++  blocking the next one, its own entry draws no `blocks`, and it is not said to record its dumps when it lands; the
++  Landing Order still draws what depends on it as recorded. On the runs' clock, of every kind of board that draws one,
++  a visit that a window cuts says how much of it stands in the window.
 ```
 
 ```diff
 diff --git a/docs/plans/1-contract-and-dashboards-js/11-js-plan-board-tabs/plan.md b/docs/plans/1-contract-and-dashboards-js/11-js-plan-board-tabs/plan.md
 --- a/docs/plans/1-contract-and-dashboards-js/11-js-plan-board-tabs/plan.md
 +++ b/docs/plans/1-contract-and-dashboards-js/11-js-plan-board-tabs/plan.md
-@@ -1885,6 +1885,16 @@ the first drawing; arrow keys, focus and tooltips; the zone of a time.
+@@ -1885,6 +1885,17 @@ the first drawing; arrow keys, focus and tooltips; the zone of a time.
  - `Its run, as its board records it` stands in a unit's entry whichever Tab is shown, as does `What waits on it`: an entry
    does not depend on the Tab a reader is on.
  
@@ -372,8 +373,9 @@ diff --git a/docs/plans/1-contract-and-dashboards-js/11-js-plan-board-tabs/plan.
 +> `members kept from the base`, where the template says `members at the base`. A Tile whose steps have no visit says
 +> `not recorded` once the run is past them or over, or has none of them, where the template says `not yet`. A review's
 +> slot says `minor findings only, or an on-the-spot fix`, where the template says `minor findings only`. A dropped unit
-+> is not among what blocks the next one, draws no `blocks`, and says `Not recorded: the unit was dropped.`, where the
-+> template draws it as blocking and as still to land. A visit that the clock's window cuts says
++> is not listed among what blocks the next one, and its own entry draws no `blocks` and says
++> `Not recorded: the unit was dropped.`, where the template draws it as blocking and as still to land; the Landing Order
++> draws what depends on it as recorded, as the template does. A visit that the clock's window cuts says
 +> `<part> of <whole> in this window`, where the template writes the visit's times and whole length. The HTML board's
 +> template follows in a change of its own for `not yet` and `minor findings only`; until then the two differ.
 +
@@ -400,7 +402,9 @@ Every case below fails at `a2e0643` and passes with the fix (16 cases; all paths
 | gating | `boards/plan-board/kind.test.js` | shows each case that real boards brought | the slot `tile/reviews/bar/2` |
 
 Run `npm run test:component` and `npm run test:gating` while working, then `npm test` and `npm run typecheck`. With the
-fix: 1488 tests, 1487 passing, 1 skipped (the integration case that needs a SpartanUI checkout).
+fix: 1488 tests, 1487 passing, 1 skipped (the integration case of a path in Windows' long form). As built, the new case of
+`tiles.test.js` holds three assertions more than the diff below, which the quality review asked for: the step a run is
+about to take, a run whose list holds one of a Tile's two steps, and a step the list does not hold before the run starts.
 
 ```diff
 diff --git a/dashboards-js/test/component/boards/clock.test.js b/dashboards-js/test/component/boards/clock.test.js
@@ -749,7 +753,11 @@ diff --git a/dashboards-js/test/gating/boards/plan-board/kind.test.js b/dashboar
 
 ## Risks
 
-- A run at a step that its own list of steps does not name reads `not yet`, as today.
+- A run at a step that its own list of steps does not name reads `not yet`, as today, and so does one that is halted or
+  escalated with neither the step it goes back to nor its last one recorded.
+- A tracking board whose data names no steps takes the order of an issue's run, here as in its steps line and its
+  Timeline. At its landing, a Tile of a later step then reads `not recorded`. Every fixture board of the kind names its
+  steps.
 - The result's word is longer. It wraps in a Tile's Legend and reads well in the preview.
 - A dropped unit's entry no longer lists the units that record it under `blocks · enables`; `What waits on it` still
   does.

@@ -258,7 +258,9 @@ function unitFacts(key, row, unit, board) {
   /** @type {Hold} */
   const hold = isLanded ? "enables" : "blocks";
   const waitsOn = dependenciesOf(unit, board);
-  const held = heldUnits(row, board).map(nameOfUnit);
+  // A dropped unit holds nothing up: it will never land. What waited on it shows it as dropped under depends on.
+  const isDropped = rowState(row, board.standing) === "dropped";
+  const held = isDropped ? [] : heldUnits(row, board).map(nameOfUnit);
   const drawn = { waitsOn, holds: new Set(held.length === 0 ? [] : [hold]), blocked: false };
   const branch = isLanded ? undefined : (unit.branch ?? unitScope(row, key, board)?.run.branch);
   const folder = unit.folder === undefined ? [] : referenceOf(`${key}/folder/ref`, unit.folder, board.refs);
@@ -317,9 +319,12 @@ function unitRun(key, row, board) {
 function unitDump(key, row, { dump, named }, board) {
   const words = "ABI dump at its merge";
   if (dump === undefined) {
-    const text = isLandedState(rowState(row, board.standing))
-      ? "Not recorded for this unit."
-      : "Not recorded yet: it is recorded when the unit lands.";
+    const state = rowState(row, board.standing);
+    const notLanded =
+      state === "dropped"
+        ? "Not recorded: the unit was dropped."
+        : "Not recorded yet: it is recorded when the unit lands.";
+    const text = isLandedState(state) ? "Not recorded for this unit." : notLanded;
     return headed(key, words, [Text({ key: `${key}/words`, text })]);
   }
   const { dumps, merge } = dump;

@@ -1826,7 +1826,7 @@
                 {
                   "kind": "Text",
                   "key": "tile/rows/tracer",
-                  "text": "Sizing + Research · not yet",
+                  "text": "Sizing + Research · not recorded",
                   "role": "caption"
                 }
               ]
@@ -1884,7 +1884,7 @@
                 {
                   "kind": "Text",
                   "key": "tile/options/tracer",
-                  "text": "Research + Architecture · not yet",
+                  "text": "Research + Architecture · not recorded",
                   "role": "caption"
                 }
               ]
@@ -1942,7 +1942,7 @@
                 {
                   "kind": "Text",
                   "key": "tile/verdicts/tracer",
-                  "text": "Architecture · not yet",
+                  "text": "Architecture · not recorded",
                   "role": "caption"
                 }
               ]

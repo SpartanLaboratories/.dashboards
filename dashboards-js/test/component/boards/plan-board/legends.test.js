@@ -531,9 +531,9 @@ describe("src/boards/plan-board/legends.js", () => {
     const dumpBar = (/** @type {readonly import("../../../../src/elements/types.js").Part[]} */ parts) =>
       Bar({ key: "consequences/dumps/dump/a/bar", parts });
     assert.deepEqual(dumpBar([base]).parts, [base]);
-    assert.deepEqual(entries("dumps", [dumpBar([base])]), ["members at the base"]);
+    assert.deepEqual(entries("dumps", [dumpBar([base])]), ["members kept from the base"]);
     assert.deepEqual(entries("dumps", [dumpBar([base, removed, added]), pill("✓", "nothing removed", "good")]), [
-      "members at the base",
+      "members kept from the base",
       "members added",
       "members removed",
       "✓ nothing removed, the dump lost no class or member",
@@ -561,7 +561,7 @@ describe("src/boards/plan-board/legends.js", () => {
       ],
     });
     assert.deepEqual(entries("merges", [mergeBar]), [
-      "classes at the unit's base",
+      "classes kept from the unit's base",
       "classes its merge added",
       "one scale over all the units, the longest setting it",
     ]);

@@ -10329,7 +10329,7 @@
                 {
                   "kind": "Text",
                   "key": "tile/built/tracer",
-                  "text": "Branch + Implementation · not yet",
+                  "text": "Branch + Implementation · not recorded",
                   "role": "caption"
                 }
               ]
@@ -29243,7 +29243,7 @@
                         {
                           "key": "consequences/dumps/dump/example-link%002Fapi%002Fexample-link.api/bar/base",
                           "value": 232,
-                          "text": "232 at the base"
+                          "text": "232 kept from the base"
                         },
                         {
                           "key": "consequences/dumps/dump/example-link%002Fapi%002Fexample-link.api/bar/removed",
@@ -30133,7 +30133,7 @@
                     {
                       "kind": "Text",
                       "key": "consequences/legend/dumps/base/words",
-                      "text": "members at the base",
+                      "text": "members kept from the base",
                       "role": "label"
                     }
                   ]
