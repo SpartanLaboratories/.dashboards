@@ -60,8 +60,8 @@ function namesIn(list) {
 
 /**
  * A module in the built file's form. What it imports from another is a const of the same names on the same lines. What
- * it passes on from another it does not declare, as in the source, and the statement leaves its lines empty. The word
- * export before a declaration goes. All else stands as it is, on the line it had. Pure but for what valueOf does.
+ * it passes on from another it does not declare, as in the source: an empty statement stands on the same lines. The
+ * word export before a declaration goes. All else stands as it is, on the line it had. Pure but for what valueOf does.
  * @param {string} path  the module's path, for a refusal
  * @param {string} text  its text, its lines ended by line feeds
  * @param {(specifier: string, asked: readonly string[]) => string} valueOf  the code whose value is the module a
@@ -86,7 +86,8 @@ function builtModule(path, text, valueOf) {
       const taken = namesIn(list);
       const value = valueOf(specifier, taken.map(({ exported }) => exported));
       if (word === "export") {
-        code += "\n".repeat(whole.split("\n").length - 1);
+        // The semicolon stays: without it, a statement above that ends in none would join the one below.
+        code += `;${"\n".repeat(whole.split("\n").length - 1)}`;
         for (const { exported, local } of taken) {
           names.set(local, `${value}.${exported}`);
         }

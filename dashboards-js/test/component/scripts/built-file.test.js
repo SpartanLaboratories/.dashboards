@@ -46,7 +46,7 @@ const one = sep;
 return { one };
 })();
 $modules["src/index.js"] = (function () {
-
+;
 
 return { one: $modules["src/a.js"].one };
 })();
@@ -159,8 +159,18 @@ describe("scripts/built-file.js", () => {
       "src/b.js": 'export const Number = "own";\nexport const base = 40;\n',
     });
     assert.deepEqual({ ...moduleOf(text).exports }, { Number: "own", base: 40, one: 41, start: 40 });
-    // The five lines of the statement stay, empty.
-    assert.ok(text.includes('const { base } = $modules["src/b.js"];\n\n\n\n\n\nconst one ='), text);
+    // An empty statement stands on the five lines.
+    assert.ok(text.includes('const { base } = $modules["src/b.js"];\n;\n\n\n\n\nconst one ='), text);
+  });
+
+  it("keeps the statements above and below a name passed on apart, where no semicolon ends the first", () => {
+    const files = {
+      ...LEAST,
+      "src/a.js": 'export const one = Number\nexport { b } from "./b.js";\n("1")\n',
+      "src/b.js": "export const b = 2;\n",
+    };
+    // The two joined would call it: Number("1").
+    assert.equal(moduleOf(builtOf(files)).exports["one"], Number);
   });
 
   it("takes a name of any letters, and one that is the word as itself", () => {
