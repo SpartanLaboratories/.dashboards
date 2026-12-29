@@ -324,8 +324,8 @@ function membersIn(moves) {
 function dumpCard(root, dump, named, board) {
   const key = dump.path === undefined ? `${root}/dump-at/${dump.n}` : `${root}/dump/${keyPart(dump.path)}`;
   const { after, before, classes, members, moved } = dump;
-  // The members at the base, with what moved in and without what moved out, less those removed: a class that moved
-  // is neither added nor removed.
+  // The members kept from the base, with what moved in and without what moved out, less those removed: a class that
+  // moved is neither added nor removed.
   const base = Math.max(0, before.members + membersIn(moved.in) - membersIn(moved.out) - members.removed);
   /** @type {readonly Types.Part[]} */
   const parts = [
@@ -502,7 +502,8 @@ export function dumpsPart(key, board) {
 
 //region The classes after each unit's merge
 /**
- * The parts of a unit's Bar: the classes at its base less those its merge removed, those removed, and those added.
+ * The parts of a unit's Bar: the classes kept from its base, which are those at it less those its merge removed; the
+ * classes its merge removed; and the classes its merge added.
  * @param {Model.Dump} dump
  * @returns {readonly (readonly [string, number, Types.Tone, string])[]}  each its name, its value, its tone and its
  *   words; one of 0 left out
@@ -605,7 +606,7 @@ export function mergesPart(key, board) {
     });
   const unrecorded = units.filter(({ row, unit }) => unit.dump === undefined && isLanded(row));
   const without = units.filter(({ unit }) => unit.dump?.dumps === 0);
-  // Those that will never land are not still to land: a unit dropped, deferred or left for later.
+  // Left out of those still to land: a unit this plan will not land, which is one dropped, deferred or left for later.
   const toLand = units.filter(({ row, unit }) => {
     const state = rowState(row, standing);
     const isOut = state === "dropped" || state === "deferred" || isLeftForLater(row, standing);

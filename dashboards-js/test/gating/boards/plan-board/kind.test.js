@@ -718,8 +718,9 @@ const REAL_CASES = Object.freeze([
     at: "tile/timeline/visit/research/2027-03-08T07:50:00Z/start/at",
     says: "2027-03-08T07:50:00Z",
   },
-  // The route of a review that the run's fix does not answer.
+  // A review that the run's fix does not answer: its route is the full one.
   { board: PARTS, at: "tile/reviews/bar/1", says: "Quality Review 1: other findings", tone: "critical" },
+  // A review whose findings the run fixed on the spot.
   {
     board: PARTS,
     at: "tile/reviews/bar/2",

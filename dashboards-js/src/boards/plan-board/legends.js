@@ -627,7 +627,7 @@ function barTones(drawn, below) {
  * The entries for the parts of the Bars below a key, each by its tone.
  * @param {string} key
  * @param {ReadonlySet<Types.Tone>} tones
- * @param {readonly [string, string, string]} words  what the parts kept of the base, added and removed are
+ * @param {readonly [string, string, string]} words  what the parts kept from the base, added and removed are
  * @returns {Entries}
  */
 function barEntries(key, tones, [base, added, removed]) {

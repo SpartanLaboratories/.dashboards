@@ -393,7 +393,8 @@ describe("src/boards/plan-board/standing.js", () => {
         ],
       }),
     );
-    // Landed and dropped: neither is still to land. A deferred unit's work has moved, and it still holds.
+    // Landed and dropped: neither is still to land. A deferred unit's work may still land, elsewhere or
+    // later, so the unit is still waited on.
     assert.deepEqual(
       openBlockers(rowIn(board), board).map(({ named, row }) => [named, row?.id]),
       [

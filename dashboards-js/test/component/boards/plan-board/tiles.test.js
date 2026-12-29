@@ -359,7 +359,8 @@ describe("src/boards/plan-board/tiles.js", () => {
     assert.equal(none({}, { status: "planned" }), toCome);
     assert.equal(none({ step: "plan" }), toCome);
     assert.equal(none({ step: "halted", resume: "plan" }), toCome);
-    // The first step of a run not started, and a run whose list holds one of the Tile's two steps.
+    // A step the run's list holds is still to come while the run is before it: the verdicts' Plan before the run
+    // starts, and the built Tile's Implementation, whose Branch the list leaves out, while the run is at Plan.
     const short = ["plan", "implementation", "qa"];
     assert.equal(none({ steps: short }, { status: "planned" }, "verdicts"), "Plan · not yet");
     assert.equal(none({ steps: short, step: "plan" }), toCome);

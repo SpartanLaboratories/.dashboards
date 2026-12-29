@@ -488,7 +488,7 @@ export function unitsNamed(references, board) {
 
 /**
  * What a unit still waits on, each once: a unit of the board that has landed, or was dropped and so never will, is left
- * out.
+ * out. A reference to a unit the board does not hold stays in, as nothing says that it has landed.
  * @param {Model.Row} row
  * @param {Model.Board} board
  * @returns {readonly Model.Resolved[]}

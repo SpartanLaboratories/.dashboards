@@ -300,6 +300,7 @@ function reviewsTile({ model, standing }) {
  */
 function untracedWords({ model, standing }, steps) {
   const order = stepsOf(model.run);
+  // A run with no step, or with one its list does not hold, stands before the first step.
   const at = Math.max(0, order.indexOf(standing.step ?? ""));
   const isOver = standing.landed || standing.stopped;
   return !isOver && steps.some((step) => order.indexOf(step) >= at) ? "not yet" : "not recorded";

@@ -258,7 +258,8 @@ function unitFacts(key, row, unit, board) {
   /** @type {Hold} */
   const hold = isLanded ? "enables" : "blocks";
   const waitsOn = dependenciesOf(unit, board);
-  // A dropped unit holds nothing up: it will never land. What waited on it shows it as dropped under depends on.
+  // A dropped unit holds nothing up, since it will never land: its own entry draws no blocks. A unit that waits on it
+  // still lists it, as dropped, under depends on.
   const isDropped = rowState(row, board.standing) === "dropped";
   const held = isDropped ? [] : heldUnits(row, board).map(nameOfUnit);
   const drawn = { waitsOn, holds: new Set(held.length === 0 ? [] : [hold]), blocked: false };

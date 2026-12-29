@@ -180,8 +180,8 @@ describe("src/boards/clock.js", () => {
   });
 
   it("says of a visit the window cuts how much of it stands in the window", () => {
-    // Runs 1 and 2 are the first at work at once: the window of the most at once is from noon of the 9th to noon of the
-    // 11th.
+    // Runs 1 and 2 are at work at once on the 10th, as are runs 4 and 5 on the 11th. The first such moment is the peak,
+    // so the window of the most at once is from noon of the 9th to noon of the 11th.
     const clock = clockFor([
       run(1, [visit("2027-01-10T10:00:00Z", "2027-01-10T11:00:00Z")]),
       run(2, [visit("2027-01-10T10:30:00Z", "2027-01-10T11:30:00Z")]),

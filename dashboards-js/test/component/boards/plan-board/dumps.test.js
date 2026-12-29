@@ -118,7 +118,7 @@ describe("src/boards/plan-board/dumps.js", () => {
     ]);
   });
 
-  it("counts a class that moved neither as added nor as removed, its members at the base", () => {
+  it("counts a class that moved neither as added nor as removed, its members kept from the base", () => {
     const moved = {
       in: [{ path: "api/b.api", classes: 2, members: 7 }],
       out: [{ path: "api/c.api", classes: 1, members: 3 }],
@@ -136,7 +136,7 @@ describe("src/boards/plan-board/dumps.js", () => {
       "2 classes moved in, 1 class moved out: not counted as added or removed.",
     );
     const bar = at(`${card}/bar`, ...elements);
-    // The members at the base, 20, with the 7 that moved in, without the 3 that moved out, less the 4 removed.
+    // The members kept from the base, 20, with the 7 that moved in, without the 3 that moved out, less the 4 removed.
     assert.deepEqual(bar.kind === "Bar" ? bar.parts : [], [
       { key: `${card}/bar/base`, value: 20, text: "20 kept from the base" },
       { key: `${card}/bar/removed`, value: 4, text: "4 removed", tone: "critical" },
