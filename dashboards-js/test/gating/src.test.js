@@ -1,6 +1,7 @@
-// Guards the code of src/ and bin/. No file of either imports a package: each import, static or dynamic, is relative or
-// names one of Node's own modules. The folders of src/ that are pure are held further: each JavaScript file in them
-// imports only files of src/, by a relative specifier that ends in .js, and names nothing that reaches outside the
+// Guards the code of src/, bin/ and scripts/. No file of the three imports a package: each import, static or dynamic,
+// is relative or names one of Node's own modules. No file of src/ or bin/ imports dynamically, since the built file
+// holds only what is imported statically. The folders of src/ that are pure are held further: each JavaScript file in
+// them imports only files of src/, by a relative specifier that ends in .js, and names nothing that reaches outside the
 // package's own code: no Node module, no file, no clock, no randomness, no network and no timer, save for the
 // allowances below, each for one file and one thing. The words are searched in the code with its comments taken out, as
 // whole words, so that a name such as validate or update is no find. The program of bin/ is held to set its exit code
@@ -14,6 +15,7 @@ import { fileURLToPath } from "node:url";
 const PURE_FOLDERS = ["boards", "elements", "kinds", "preview"];
 const SRC = new URL("../../src/", import.meta.url);
 const BIN = new URL("../../bin/", import.meta.url);
+const SCRIPTS = new URL("../../scripts/", import.meta.url);
 
 /**
  * What one file of a pure folder may do beyond the rule: import one module, or name one word.
@@ -147,6 +149,24 @@ function withoutComments(text) {
 }
 
 /**
+ * The code of each file read so far, by the file's address.
+ * @type {Map<string, string>}
+ */
+const codes = new Map();
+
+/**
+ * A file's code with its comments taken out, which takes some time and is done once for each file, however many cases
+ * read it.
+ * @param {URL} file
+ * @returns {string}
+ */
+function codeOf(file) {
+  const code = codes.get(file.href) ?? withoutComments(readFileSync(file, "utf8"));
+  codes.set(file.href, code);
+  return code;
+}
+
+/**
  * The specifiers a module's code imports or re-exports from, statically and dynamically.
  * @param {string} code  the code, with its comments taken out
  * @returns {{ readonly fixed: readonly string[]; readonly dynamic: readonly string[] }}  the static specifiers, and
@@ -220,8 +240,8 @@ function allowancesOf(file) {
 }
 
 /**
- * The faults of a module's imports against the rule for every file of src/ and bin/: each specifier that is neither
- * relative nor one of Node's own modules, and each dynamic import that names no fixed module.
+ * The faults of a module's imports against the rule for every file of src/, bin/ and scripts/: each specifier that is
+ * neither relative nor one of Node's own modules, and each dynamic import that names no fixed module.
  * @param {string} code  its code, with its comments taken out
  * @returns {readonly string[]}
  */
@@ -246,13 +266,13 @@ describe("src/", () => {
   });
 
   it("imports only files of src/, each by a relative specifier that ends in .js", () => {
-    const faults = files.flatMap((file) => importFaults(file, withoutComments(readFileSync(file, "utf8"))));
+    const faults = files.flatMap((file) => importFaults(file, codeOf(file)));
     assert.deepEqual(faults, [], "pure code imports only files of src/");
   });
 
   it("uses each of its allowances", () => {
     for (const { file, imports, names } of ALLOWANCES) {
-      const code = withoutComments(readFileSync(new URL(file, SRC), "utf8"));
+      const code = codeOf(new URL(file, SRC));
       if (imports !== undefined) {
         assert.ok(specifiersOf(code).fixed.includes(imports), `${file} imports ${imports}`);
       }
@@ -263,11 +283,12 @@ describe("src/", () => {
     }
   });
 
-  it("imports no package, in any file of src/ or bin/", () => {
-    const all = [SRC, BIN].filter((folder) => existsSync(folder)).flatMap((folder) => filesIn(folder));
+  it("imports no package, in any file of src/, bin/ or scripts/", () => {
+    const all = [SRC, BIN, SCRIPTS].filter((folder) => existsSync(folder)).flatMap((folder) => filesIn(folder));
     assert.ok(all.length > files.length, "the files of src/ outside the pure folders are among them");
+    assert.ok(all.some((file) => file.href.startsWith(SCRIPTS.href)), "a file of scripts/ is among them");
     const faults = all.flatMap((file) => {
-      const code = withoutComments(readFileSync(file, "utf8"));
+      const code = codeOf(file);
       return packageFaults(code).map((name) => `${fileURLToPath(file)} imports ${name}`);
     });
     assert.deepEqual(faults, []);
@@ -275,8 +296,17 @@ describe("src/", () => {
     assert.deepEqual(packageFaults(mixed), ["ajv", "ajv/x.js", "b"]);
   });
 
+  const statically = "the built file holds what is imported statically";
+  it(`imports nothing dynamically, in any file of src/ or bin/: ${statically}`, () => {
+    const faults = [SRC, BIN].flatMap(filesIn).flatMap((file) => {
+      const { dynamic } = specifiersOf(codeOf(file));
+      return dynamic.map((argument) => `${fileURLToPath(file)} imports ${argument} dynamically`);
+    });
+    assert.deepEqual(faults, []);
+  });
+
   it("sets the exit code of the program in bin/, and never ends the process there", () => {
-    const code = withoutComments(readFileSync(new URL("dashboards.js", BIN), "utf8"));
+    const code = codeOf(new URL("dashboards.js", BIN));
     //language=RegExp
     assert.match(code, /\bprocess\.exitCode = outcome\.code;/u);
     // The word alone, so that process.exit is found by whatever way it is reached; exitCode is another word.
@@ -304,7 +334,7 @@ describe("src/", () => {
     /** @type {string[]} */
     const faults = [];
     for (const file of files) {
-      const code = withoutComments(readFileSync(file, "utf8"));
+      const code = codeOf(file);
       for (const word of FORBIDDEN) {
         const found = word.exec(code);
         if (found !== null && !allowancesOf(file).some(({ names }) => names === found[0])) {

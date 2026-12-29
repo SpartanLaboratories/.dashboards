@@ -1,6 +1,7 @@
-// Guards the package's manifest against what the design states for module 1, its one entry point, the layout of test/
-// (the six sets' folders, no other folder, and no test file directly in test/), each set's script, the script that runs
-// all six, and the type check's script. It reads the files as they are in the tree, so it runs with nothing installed.
+// Guards the package's manifest against what the design states for module 1, its one entry point, the name of its
+// program, the layout of test/ (the six sets' folders, no other folder, and no test file directly in test/), each set's
+// script, the script that runs all six, the type check's script and the build's. It reads the files as they are in the
+// tree, so it runs with nothing installed.
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
 import { describe, it } from "node:test";
@@ -12,6 +13,7 @@ import { describe, it } from "node:test";
  * @property {string} [version]
  * @property {string} [type]
  * @property {unknown} [exports]
+ * @property {Readonly<Record<string, string>>} [bin]
  * @property {boolean} [private]
  * @property {Readonly<Record<string, string>>} [engines]
  * @property {Readonly<Record<string, string>>} [scripts]
@@ -44,6 +46,20 @@ describe("package.json", () => {
       { ".": "./src/index.js" },
       'the package\'s one entry point is src/index.js, and no other file is reachable: exports is { ".": ' +
         `"./src/index.js" }, and package.json has: ${JSON.stringify(manifest.exports)}`,
+    );
+  });
+
+  it("names the program dashboards", () => {
+    assert.deepEqual(
+      manifest.bin,
+      { dashboards: "bin/dashboards.js" },
+      'an install of the package gives the command dashboards, and no other: bin is { "dashboards": ' +
+        `"bin/dashboards.js" }, and package.json has: ${JSON.stringify(manifest.bin)}`,
+    );
+    const program = readFileSync(new URL("../../bin/dashboards.js", import.meta.url), "utf8");
+    assert.ok(
+      program.startsWith("#!/usr/bin/env node\n"),
+      "a file that bin names begins with #!/usr/bin/env node, or it is started without Node",
     );
   });
 
@@ -152,6 +168,16 @@ describe("package.json", () => {
       "tsc -p .",
       "the type check runs as tsconfig.json sets it, with no option on its command line: the script typecheck is " +
         `tsc -p ., and package.json has: ${typecheck === undefined ? "no typecheck script" : typecheck}`,
+    );
+  });
+
+  it("builds the one file with Node alone", () => {
+    const build = manifest.scripts?.["build"];
+    assert.equal(
+      build,
+      "node scripts/build.js",
+      "the built file is made from the source by scripts/build.js, with Node and nothing installed: the script build " +
+        `is node scripts/build.js, and package.json has: ${build === undefined ? "no build script" : build}`,
     );
   });
 });

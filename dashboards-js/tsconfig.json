@@ -18,5 +18,5 @@
     "types": ["node"],
     "skipLibCheck": true
   },
-  "include": ["src/**/*.js", "bin/**/*.js", "test/**/*.js"]
+  "include": ["src/**/*.js", "bin/**/*.js", "scripts/**/*.js", "test/**/*.js"]
 }

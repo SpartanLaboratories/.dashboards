@@ -1,3 +1,4 @@
+#!/usr/bin/env node
 // The program of the package's commands: node dashboards-js/bin/dashboards.js <command>. It runs the command line,
 // writes what the command returns and sets the exit code. It does not end the process itself, so that what it writes
 // reaches a pipe whole.

@@ -1,7 +1,7 @@
 // Guards the settings of tsconfig.json that keep the type check whole: every setting in the file itself, in one
-// compilerOptions object, every .js file of src/, bin/ and test/ read and checked, strictly, with each of its checks
-// on, nothing emitted and the Node type definitions loaded. It holds those settings by name and no other. It reads the
-// file as it is in the tree, so it runs with nothing installed.
+// compilerOptions object, every .js file of src/, bin/, scripts/ and test/ read and checked, strictly, with each of its
+// checks on, nothing emitted and the Node type definitions loaded. It holds those settings by name and no other. It
+// reads the file as it is in the tree, so it runs with nothing installed.
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { describe, it } from "node:test";
@@ -49,7 +49,7 @@ describe("tsconfig.json", () => {
     );
   });
 
-  it("checks the JavaScript of src/, bin/ and test/", () => {
+  it("checks the JavaScript of src/, bin/, scripts/ and test/", () => {
     /** @type {string[]} */
     const faults = [];
     for (const option of ["allowJs", "checkJs"]) {
@@ -58,7 +58,7 @@ describe("tsconfig.json", () => {
       }
     }
     const include = config.include ?? [];
-    for (const glob of ["src/**/*.js", "bin/**/*.js", "test/**/*.js"]) {
+    for (const glob of ["src/**/*.js", "bin/**/*.js", "scripts/**/*.js", "test/**/*.js"]) {
       if (!include.includes(glob)) {
         faults.push(`include lacks ${glob}`);
       }
@@ -69,7 +69,7 @@ describe("tsconfig.json", () => {
     assert.deepEqual(
       faults,
       [],
-      "the type check reads and checks every .js file of src/, bin/ and test/, and tsconfig.json has: " +
+      "the type check reads and checks every .js file of src/, bin/, scripts/ and test/, and tsconfig.json has: " +
         faults.join("; "),
     );
   });
@@ -127,7 +127,7 @@ describe("tsconfig.json", () => {
     assert.equal(
       options["noEmit"],
       true,
-      "nothing of module 1 is compiled or emitted, the check is the only output: noEmit is true",
+      "the type check emits nothing: the built file is made from the source by scripts/build.js, and noEmit is true",
     );
   });
 

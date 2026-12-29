@@ -1,6 +1,7 @@
 // The program's commands, and the choice of one by its name, the command line's first word. What follows the name is
 // the command's own to read.
 import { done, lineRefused } from "./command.js";
+import { elementsCommand } from "./elements.js";
 import { previewCommand } from "./preview.js";
 
 /** @import { Command, CommandResult } from "./command.js" */
@@ -9,7 +10,7 @@ import { previewCommand } from "./preview.js";
  * Every command of the program, in the order its usage names them. Frozen.
  * @type {readonly Command[]}
  */
-export const COMMANDS = Object.freeze([previewCommand]);
+export const COMMANDS = Object.freeze([elementsCommand, previewCommand]);
 
 /**
  * Runs a command line: the command its first word names, given the rest, or the program's usage for --help or -h in

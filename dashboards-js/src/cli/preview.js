@@ -5,8 +5,9 @@ import { PAGE_START, previewPage } from "../preview/page.js";
 import { readArguments } from "./arguments.js";
 import { done, fileRefused, lineRefused } from "./command.js";
 import { readJsonFile, replaceFile } from "./files.js";
+import { problemLine } from "./problems.js";
 
-/** @import { Problem, Tree } from "../elements/types.js" */
+/** @import { Tree } from "../elements/types.js" */
 /** @import { Command, CommandResult } from "./command.js" */
 
 // The usage after the program's name, the line that states it, and what the help says after that line.
@@ -16,15 +17,6 @@ const ABOUT = Object.freeze([
   "draws a board-elements/1 document as one HTML file to look at",
   "--out <page>  the file to write: a new one, or a page this command wrote before, which it replaces",
 ]);
-
-/**
- * A problem of a document, as one line.
- * @param {Problem} problem
- * @returns {string}
- */
-function problemLine({ keyword, rule, at, message }) {
-  return `  ${keyword ?? rule} at ${at === "" ? "the document" : at}: ${message}`;
-}
 
 /**
  * Reads the document, validates it and writes its page.

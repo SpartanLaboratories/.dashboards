@@ -4,10 +4,11 @@ import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { delimiter, dirname, join } from "node:path";
 import { after, describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
 import { PAGE_START } from "../../../src/preview/page.js";
+import { fixtureBoards } from "../../gating/boards/support.js";
 import { contractUrl } from "../../gating/contract/support.js";
 
 const PROGRAM = fileURLToPath(new URL("../../../bin/dashboards.js", import.meta.url));
@@ -40,6 +41,25 @@ describe("bin/dashboards.js", () => {
     });
     const page = readFileSync(join(folder, "page.html"), "utf8");
     assert.ok(page.startsWith(PAGE_START) && page.endsWith("</html>\n"));
+  });
+
+  it("makes a board's data into its document, and draws that document", () => {
+    const [board] = fixtureBoards("work-board");
+    assert.ok(board !== undefined);
+    const data = fileURLToPath(contractUrl(`fixtures/boards/${board.key}`));
+    assert.deepEqual(program("elements", data, "--out", "document.json"), {
+      code: 0,
+      out: "wrote document.json\n",
+      err: "",
+    });
+    const text = readFileSync(join(folder, "document.json"), "utf8");
+    assert.ok(text === `${JSON.stringify(JSON.parse(board.expectedText()))}\n`, "the expected document on one line");
+    assert.deepEqual(program("preview", "document.json", "--out", "board.html"), {
+      code: 0,
+      out: "wrote board.html\n",
+      err: "",
+    });
+    assert.ok(readFileSync(join(folder, "board.html"), "utf8").startsWith(PAGE_START));
   });
 
   it("ends with 1 for a document with problems", () => {
@@ -82,5 +102,20 @@ describe("bin/dashboards.js", () => {
     const { code, out, err } = program("--help");
     assert.deepEqual([code, err], [0, ""]);
     assert.ok(out.startsWith("usage: dashboards <command>\n"));
+  });
+
+  const skip =
+    process.platform === "win32" &&
+    "Windows reads no first line of a script: npm starts the program there by a command it writes";
+  it("runs by its own first line, a file that may be executed", { skip }, () => {
+    const path = `${dirname(process.execPath)}${delimiter}${process.env["PATH"] ?? ""}`;
+    const { status, stdout, stderr, error } = spawnSync(PROGRAM, ["--help"], {
+      cwd: folder,
+      encoding: "utf8",
+      env: { ...process.env, PATH: path },
+    });
+    assert.equal(error, undefined);
+    assert.deepEqual([status, stderr], [0, ""]);
+    assert.ok(stdout.startsWith("usage: dashboards <command>\n"));
   });
 });

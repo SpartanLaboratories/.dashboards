@@ -98,7 +98,7 @@ function beginsWith(handle, start) {
  * Any other file that is there, a device, a pipe and a folder among them, is left as it is, byte for byte. The file
  * that is checked is the one that is written, whatever its path comes to name meanwhile. On Windows a path with a colon
  * after its drive names a stream inside a file, and is refused. It blocks until the file is written.
- * A write that fails part-way, as on a full disk, leaves what it wrote so far, with the rest of the page that was there
+ * A write that fails part-way, as on a full disk, leaves what it wrote so far, with the rest of the file that was there
  * after it where that one was longer.
  * @param {string} path
  * @param {string} text

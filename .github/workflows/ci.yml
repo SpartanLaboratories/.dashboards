@@ -73,6 +73,9 @@ jobs:
         run: npm ci
       - name: Test sets
         run: npm test
+      # The built file is made on both systems: that it can be is shown here, and what it does is held by the test sets.
+      - name: Built file
+        run: npm run build
       # The type check runs whatever the tests' outcome, so a failing test and a type error both report, and only after
       # an install that succeeded.
       - name: Type check
