@@ -1,8 +1,8 @@
 {
   "slug": "dashboards",
   "version": null,
-  "asIs": {"ref": "fix/issue-69-board-words", "sha": "f7a385e", "date": "2026-12-29T18:25:09Z"},
-  "lastAmended": {"issue": 69, "title": "Some words of the issue boards' kind say what the data does not", "sha": "f7a385e"},
-  "written": {"sha": "f7a385efd71ff5ef4add645147859fc227bb7586"},
-  "consumers": {"computed": {"sha": "f7a385e", "from": "git and the sibling checkouts"}, "checkedAt": "2026-12-29T18:54:27Z", "scanned": {"read": 13, "noCheckout": 0, "noCheckoutPublic": []}, "systems": []}
+  "asIs": {"ref": "feat/issue-13-js-first-release", "sha": "0dd3d82", "date": "2026-12-29T20:39:59Z"},
+  "lastAmended": {"issue": 13, "title": "Module 1's first release", "sha": "0dd3d82"},
+  "written": {"sha": "0dd3d82c73c50a5edaedbaae233d06cd4b14c5d7"},
+  "consumers": {"computed": {"sha": "0dd3d82", "from": "git and the sibling checkouts"}, "checkedAt": "2026-12-29T21:22:09Z", "scanned": {"read": 13, "noCheckout": 0, "noCheckoutPublic": []}, "systems": []}
 }

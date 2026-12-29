@@ -795,12 +795,12 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
     ]
   },
   "figures": [
-    {"id": "source", "label": "Source", "value": "15 files", "note": "2,286 lines · src/preview/"},
+    {"id": "source", "label": "Source", "value": "15 files", "note": "2,343 lines · src/preview/"},
     {"id": "kinds-drawn", "label": "Kinds drawn", "value": "31 of 31", "note": "one drawer each · one line for any other"},
     {"id": "exports", "label": "Exports", "value": "0", "note": "none reachable by the package's name"},
     {"id": "threads", "label": "Threads", "value": "0 of its own", "note": "the caller's, then the page's in a browser"},
     {"id": "tests", "label": "Tests", "value": "20 files", "note": "235 cases across 4 test sets"},
-    {"id": "open-issues", "label": "Open issues", "value": "6", "note": "none labelled a bug"}
+    {"id": "open-issues", "label": "Open issues", "value": "11", "note": "none labelled a bug"}
   ],
   "sides": {
     "server": "the page's text, drawn in Node",
@@ -1628,6 +1628,22 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             {
               "id": "gap-a-part-of-a-bar",
               "text": "{gap|A part of a bar with a share of 0 has nothing drawn, so a Tracer to it ends on the strip beside other parts; its words still name it.}"
+            },
+            {
+              "id": "gap-words-over-words",
+              "text": "{gap|On the pages of real boards some words are covered: those of a figure's points lie over one another, so do the texts of Tracers on a Timeline, and an Arrow between two neighbours runs across the words of the one it points at.}"
+            },
+            {
+              "id": "gap-width",
+              "text": "{gap|One wide drawing makes the whole page wider than the window, and squeezes a list beside it until it cannot be read.}"
+            },
+            {
+              "id": "gap-bars",
+              "text": "{gap|Bars of one scale are drawn at different widths, so their lengths cannot be compared; a bar's values are written twice, and a run clock's durations as bare seconds.}"
+            },
+            {
+              "id": "gap-small",
+              "text": "{gap|What a mark joins is named by its raw key where it has no text; a long step's first letter is cut; a Chip with a note leaves a hole after it; and an Orbit's numbers stand off their circle where an item has a line below it.}"
             }
           ]
         }
@@ -1670,7 +1686,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
         {
           "id": "under-preview",
           "kind": "text",
-          "text": "Under `test/<set>/preview/`. The gating set draws every valid and every newer document of the contract. {gap|No browser runs in a test set: how one lays out, moves and prints a page is checked by hand, by the eight steps of `CONTRIBUTING.md`.}"
+          "text": "Under `test/<set>/preview/`. The gating set draws every valid and every newer document of the contract. {gap|No browser runs in a test set: how one lays out, moves and prints a page is checked outside them, by the eight steps of `CONTRIBUTING.md`.}"
         }
       ]
     },
@@ -1682,11 +1698,11 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
           "id": "list",
           "kind": "list",
           "items": [
-            {"id": "n0-1-0-snapshot-with-the", "text": "`0.1.0-SNAPSHOT`, with the package; private, nothing released."},
+            {"id": "version", "text": "`0.1.0`, with the package; private, not released yet."},
             {"id": "draws-board-elements-1-a-newer", "text": "Draws `board-elements/1`, a newer document of it by the contract's rule for versions."},
             {
               "id": "a-page-needs-a-browser-of",
-              "text": "A page needs a browser of 2024 or later. Checked by hand in Edge 159 and Chrome 159 on Windows. {gap|Firefox and Safari were not run.}"
+              "text": "A page needs a browser of 2024 or later. Checked by hand in Edge 159 and Chrome 159 on Windows, and by a script in Firefox 155 and WebKit 26.6, where every step passed but one: WebKit's reload, made by the script, cleared the checkbox's tick. {gap|Safari itself was not seen, nor, in those two, the browser's own page zoom and text size, the print preview's window and a contrast theme of the system.}"
             },
             {"id": "checked-a-gating-test-holds-its", "text": "Checked: a gating test holds its 43 tones equal to the contract's."}
           ]
@@ -1768,7 +1784,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
                   {"name": "The issue and tracking boards in JavaScript: the board itself", "state": "done"},
                   {"name": "The issue and tracking boards in JavaScript: the remaining Tabs", "state": "done"},
                   {"name": "The tooling and the built file", "state": "done"},
-                  {"name": "Module 1's first release", "state": "todo"}
+                  {"name": "Module 1's first release", "state": "current"}
                 ]
               },
               "badges": [{"id": "open", "text": "open"}],
@@ -1783,7 +1799,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
                       "repo": "SpartanLaboratories/.dashboards",
                       "title": "The plain HTML preview",
                       "board": true,
-                      "note": "its branch is what this board shows",
+                      "note": "built the Preview and the command that reaches it",
                       "badges": [{"id": "closed", "text": "closed"}]
                     },
                     {
@@ -1810,7 +1826,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
                       "repo": "SpartanLaboratories/.dashboards",
                       "title": "Module 1's first release",
                       "board": true,
-                      "note": "the preview seen in Firefox and Safari by then at the latest",
+                      "note": "ran its eight steps in Firefox and WebKit and looked at its pages of real boards, in part; its branch is what this board shows",
                       "badges": [{"id": "open", "text": "open"}]
                     }
                   ]
@@ -1830,7 +1846,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
     {
       "id": "unscheduled-issues",
       "title": "Unscheduled issues",
-      "sub": "5 open touch this system · 2026-12-29",
+      "sub": "10 open touch this system · 2026-12-29",
       "body": [
         {
           "id": "issues",
@@ -1880,6 +1896,51 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
               "board": true,
               "note": "a part's value is written after its text; the clock's own texts are the Board definitions' to give",
               "badges": [{"id": "open", "text": "open"}]
+            },
+            {
+              "id": "dashboards-77",
+              "issue": 77,
+              "repo": "SpartanLaboratories/.dashboards",
+              "title": "The preview's Arrow between two neighbours runs across the words of the one it points at",
+              "board": true,
+              "note": "where less than 24 px are free between the two, the Arrow does not end on the facing edge",
+              "badges": [{"id": "open", "text": "open"}]
+            },
+            {
+              "id": "dashboards-78",
+              "issue": 78,
+              "repo": "SpartanLaboratories/.dashboards",
+              "title": "One wide drawing makes the whole preview page wider than the window",
+              "board": true,
+              "note": "62 of the 108 pages made of real boards are wider than a window of 1,280 px",
+              "badges": [{"id": "open", "text": "open"}]
+            },
+            {
+              "id": "dashboards-79",
+              "issue": 79,
+              "repo": "SpartanLaboratories/.dashboards",
+              "title": "The preview shows raw keys as words, cuts a step's first letter and leaves holes after a Chip",
+              "board": true,
+              "note": "three small faults of the page; everything can still be read",
+              "badges": [{"id": "open", "text": "open"}]
+            },
+            {
+              "id": "dashboards-80",
+              "issue": 80,
+              "repo": "SpartanLaboratories/.dashboards",
+              "title": "A bar's part cannot say that it is planned, so what is still to come is drawn as solid as what is done",
+              "board": true,
+              "note": "in part: it draws such a part as solid as the document gives it; the field is the contract's to add",
+              "badges": [{"id": "open", "text": "open"}]
+            },
+            {
+              "id": "dashboards-89",
+              "issue": 89,
+              "repo": "SpartanLaboratories/.dashboards",
+              "title": "In the preview an Orbit's numbers stand off their circle where an item has a line of its choice below it",
+              "board": true,
+              "note": "on the Tab Who feels it of an issue board; of looks alone",
+              "badges": [{"id": "open", "text": "open"}]
             }
           ]
         }
@@ -1901,10 +1962,14 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
               "id": "n7-plan-as-built-consequences",
               "text": "[#7 plan](file:docs/plans/1-contract-and-dashboards-js/7-js-preview/plan.md) · [as built](file:docs/plans/1-contract-and-dashboards-js/7-js-preview/final-implementation.md) · [consequences](file:docs/plans/1-contract-and-dashboards-js/7-js-preview/consequences.md) — the change file by file, what it built and measured, the known gaps and the follow-ups"
             },
+            {
+              "id": "n13-plan-as-built-consequences",
+              "text": "[#13 plan](file:docs/plans/1-contract-and-dashboards-js/13-js-first-release/plan.md) · [as built](file:docs/plans/1-contract-and-dashboards-js/13-js-first-release/final-implementation.md) · [consequences](file:docs/plans/1-contract-and-dashboards-js/13-js-first-release/consequences.md) — the version `0.1.0`, the pages read before it and what of them was not seen"
+            },
             {"id": "contributing", "text": "[CONTRIBUTING](file:CONTRIBUTING.md) — the eight steps that check a page in a browser"},
             {"id": "readme", "text": "[README](file:README.md) — looking at a document"},
             {"id": "workspace-dsl", "text": "`workspace.dsl` — the C4 model beside this board; the C4 tab is rendered from it"},
-            {"id": "issue-board", "text": "Issue board that shaped the system: [#7](issue:7)"},
+            {"id": "issue-board", "text": "Issue boards that shaped the system: [#7](issue:7), [#13](issue:13)"},
             {"id": "repository-work-board", "text": "[Repository work board](work-board:) — every planning and development run in the repository"}
           ]
         }
@@ -1926,7 +1991,8 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
       "9": "at:docs/plans/1-contract-and-dashboards-js/9-js-org-work-board",
       "10": "at:docs/plans/1-contract-and-dashboards-js/10-js-plan-board-core",
       "11": "at:docs/plans/1-contract-and-dashboards-js/11-js-plan-board-tabs",
-      "12": "at:docs/plans/1-contract-and-dashboards-js/12-js-tooling"
+      "12": "at:docs/plans/1-contract-and-dashboards-js/12-js-tooling",
+      "13": "at:docs/plans/1-contract-and-dashboards-js/13-js-first-release"
     }
   },
   "record": ["divergences from the template: none"]
@@ -1938,11 +2004,11 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
 <script type="application/json" id="state">
 {
   "slug": "dashboards-js-preview",
-  "version": "0.1.0-SNAPSHOT",
-  "asIs": {"ref": "feat/issue-7-js-preview", "sha": "7aa0eee", "date": "2026-12-25T09:06:57Z"},
-  "lastAmended": {"issue": 7, "title": "The plain HTML preview", "sha": "7aa0eee"},
-  "written": {"sha": "7aa0eeeb48ef9aecc107b2ee8d8405aaf732b5da"},
-  "consumers": {"computed": {"sha": "7aa0eee", "from": "git and the sibling checkouts"}, "checkedAt": "2026-12-25T17:12:05Z", "inside": [{"slug": "dashboards-js-tooling", "element": "repo.tooling", "status": "built", "rel": "Draws a validated document with"}, {"slug": "dashboards-js-tooling", "element": "repo.tooling", "status": "built", "rel": "Prints through"}, {"slug": "dashboards-js", "element": "repo.js.sets", "status": "built", "rel": "Tests, 235 cases"}, {"slug": "dashboards-js", "element": "repo.js.typecheck", "status": "built", "rel": "Checks the JSDoc of"}, {"slug": "dashboards-js-tooling", "element": "repo.js.tooling", "status": "built", "rel": "Draws the page with, and prints through"}], "artifact": null, "org": [{"repo": "WebTools", "sha": "bf50b40", "found": []}, {"repo": "KotlinBottools", "sha": "29de98e", "found": []}, {"repo": "SpartanGraphics", "sha": "209dc49", "found": []}, {"repo": "SpartanUI", "sha": "a461d4e", "found": []}, {"repo": "GeneralTools", "sha": "c196d1a", "found": []}, {"repo": "SpartanLabsBuildFramework", "sha": "5ef76dd", "found": []}, {"repo": "OrganizationPage", "sha": "d14d78a", "found": []}, {"repo": "MyGameTools", "sha": "30e3109", "found": []}, {"repo": "MyGameServer", "sha": "ac3135e", "found": []}], "outside": [{"kind": "person", "name": "Person at a terminal", "rel": "Opens a page that runs"}], "scanned": {"read": 9, "noCheckout": 4, "noCheckoutPublic": ["MagicBot", ".scripts", "MyGameClient", "RivenFell"]}}
+  "version": "0.1.0",
+  "asIs": {"ref": "feat/issue-13-js-first-release", "sha": "0dd3d82", "date": "2026-12-29T20:39:59Z"},
+  "lastAmended": {"issue": 13, "title": "Module 1's first release", "sha": "0dd3d82"},
+  "written": {"sha": "0dd3d82c73c50a5edaedbaae233d06cd4b14c5d7"},
+  "consumers": {"computed": {"sha": "0dd3d82", "from": "git and the sibling checkouts"}, "checkedAt": "2026-12-29T21:22:09Z", "inside": [{"slug": "dashboards-js-tooling", "element": "repo.tooling", "status": "built", "rel": "Draws a validated document with"}, {"slug": "dashboards-js-tooling", "element": "repo.tooling", "status": "built", "rel": "Prints through"}, {"slug": "dashboards-js", "element": "repo.js.sets", "status": "built", "rel": "Tests, 235 cases"}, {"slug": "dashboards-js", "element": "repo.js.typecheck", "status": "built", "rel": "Checks the JSDoc of"}, {"slug": "dashboards-js-tooling", "element": "repo.js.tooling", "status": "built", "rel": "Draws the page with, and prints through"}], "artifact": null, "org": [{"repo": "WebTools", "sha": "07f872d", "found": []}, {"repo": "KotlinBottools", "sha": "c354f1b", "found": []}, {"repo": "SpartanGraphics", "sha": "e8b11c3", "found": []}, {"repo": "SpartanUI", "sha": "a461d4e", "found": []}, {"repo": "GeneralTools", "sha": "45bca42", "found": []}, {"repo": "SpartanLabsBuildFramework", "sha": "0debb56", "found": []}, {"repo": "MagicBot", "sha": "9cdcc59", "found": []}, {"repo": "OrganizationPage", "sha": "02b6a7f", "found": []}, {"repo": ".scripts", "sha": "c94a8c5", "found": []}, {"repo": "MyGameTools", "sha": "85cdfcb", "found": []}, {"repo": "MyGameServer", "sha": "ac3135e", "found": []}, {"repo": "MyGameClient", "sha": "02974ac", "found": []}, {"repo": "RivenFell", "sha": "b414068", "found": []}], "outside": [{"kind": "person", "name": "Person at a terminal", "rel": "Opens a page that runs"}], "scanned": {"read": 13, "noCheckout": 0, "noCheckoutPublic": []}}
 }
 </script>
 
@@ -1950,7 +2016,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
      and the C4 tab is parsed from this text at load, so what the tab shows is what the file says. -->
 <script type="text/plain" id="dsl">
 // dashboards-js-preview — C4 model as code (Structurizr DSL). Source of truth for the structure shown on the board beside it.
-// As-is at .dashboards feat/issue-7-js-preview 7aa0eee (2026-12-25), the Preview inside dashboards-js 0.1.0-SNAPSHOT (private, unreleased). Code is authoritative on any conflict.
+// As-is at .dashboards feat/issue-13-js-first-release 0dd3d82 (2026-12-29), the Preview inside dashboards-js 0.1.0 (private, unreleased). Code is authoritative on any conflict.
 workspace ".dashboards" "One repository for dashboards, apart from any one way of drawing them; the Preview is part of its JavaScript package, dashboards-js." {
 
     !identifiers hierarchical

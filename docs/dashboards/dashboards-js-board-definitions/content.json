@@ -17,12 +17,12 @@
     ]
   },
   "figures": [
-    {"id": "source", "label": "Source", "value": "90 files", "note": "27,440 lines · src/boards/"},
+    {"id": "source", "label": "Source", "value": "90 files", "note": "27,443 lines · src/boards/"},
     {"id": "kinds-built", "label": "Kinds built", "value": "3 of 3", "note": "work-board, org-work-board, plan-board · plan-board all but its Tab Source"},
     {"id": "exports", "label": "Exports", "value": "0", "note": "reached as a kind of boardKinds"},
     {"id": "threads", "label": "Threads", "value": "0 of its own", "note": "every call runs on the caller's thread"},
     {"id": "tests", "label": "Tests", "value": "120 files", "note": "916 cases across 5 test sets"},
-    {"id": "open-issues", "label": "Open issues", "value": "14", "note": "1 labelled a bug"}
+    {"id": "open-issues", "label": "Open issues", "value": "20", "note": "1 labelled a bug"}
   ],
   "sides": {
     "server": "the data, read and reckoned",
@@ -1505,7 +1505,20 @@
               "id": "gap-yet",
               "text": "{gap|Some words of an issue board that is over, or of a dropped unit's entry, still say `yet` of what will not come. On a tracking board whose data names no steps, a Tile can say `not recorded` of a step still to come.}"
             },
-            {"id": "gap-repository-name", "text": "{gap|On the org work board a repository's name opens its page on GitHub, not its work board.}"}
+            {"id": "gap-repository-name", "text": "{gap|On the org work board a repository's name opens its page on GitHub, not its work board.}"},
+            {
+              "id": "gap-evidence",
+              "text": "{gap|A Row's evidence written as a short path, or as code with a line number, is said to stand in the folder of the board's own plan; the second keeps a lone backtick too.}"
+            },
+            {"id": "gap-markdown", "text": "{gap|Links and bold of the data's Markdown, and some of its backticks, are shown as characters.}"},
+            {
+              "id": "gap-legend",
+              "text": "{gap|The Legend of the Timeline's Tile leaves out a kind of work whose steps have no recorded time, though its tone is drawn.}"
+            },
+            {
+              "id": "gap-loose",
+              "text": "{gap|Some things the HTML boards say are left out or said loosely, and some words read false on real data, such as a count given as one of a limit it has passed.}"
+            }
           ]
         }
       ]
@@ -1525,7 +1538,7 @@
             },
             {
               "id": "experimental",
-              "text": "The keys, the words and the rule ids of `workBoard`, `orgWorkBoard` and `planBoard` are Experimental until the first release."
+              "text": "The keys, the words and the rule ids of `workBoard`, `orgWorkBoard` and `planBoard` are Experimental: before `1.0.0` a breaking change is a feature release."
             }
           ]
         }
@@ -1551,7 +1564,7 @@
         {
           "id": "under-boards",
           "kind": "text",
-          "text": "Under `test/<set>/boards/`, and `test/gating/folders.test.js`, which holds which folder may import from which. The deterministic set holds each of the twenty-three fixture boards' trees to its expected document of the contract; a gating test holds a repository's tree on an org work board equal to the one its own board has. {gap|An expected document is the code's own output, read through by a person: a wrong word in it is held as right. The issue boards' eighteen were read as text since their other Tabs joined, and twelve of them in a browser too, at each place where a word was corrected. No document of the contract shows what faulty data gives, and the Legends of the Timeline Tab and of Run record are held by component tests alone.}"
+          "text": "Under `test/<set>/boards/`, and `test/gating/folders.test.js`, which holds which folder may import from which. The deterministic set holds each of the twenty-three fixture boards' trees to its expected document of the contract; a gating test holds a repository's tree on an org work board equal to the one its own board has. {gap|An expected document is the code's own output, read through by a person: a wrong word in it is held as right. The issue boards' eighteen were looked at in pictures beside the HTML boards of the same data, and a script compared the texts of their Tabs; their inspector's entries were compared with none. No document of the contract shows what faulty data gives, and the Legends of the Timeline Tab and of Run record are held by component tests alone.}"
         }
       ]
     },
@@ -1563,14 +1576,14 @@
           "id": "list",
           "kind": "list",
           "items": [
-            {"id": "snapshot", "text": "`0.1.0-SNAPSHOT`, with the package; private, nothing released."},
+            {"id": "version", "text": "`0.1.0`, with the package; private, not released yet."},
             {
               "id": "reads",
               "text": "`workBoard` reads `work-board/1`, `orgWorkBoard` reads `org-work-board/1` and `/2` alike, `planBoard` reads `plan-board/1`; data of another major finds no kind. Each writes `board-elements/1`."
             },
             {
               "id": "gap-form",
-              "text": "{gap|No schema states the form of a board's data, `board.json` or `plan.json`: a definition holds the fields it reads to the forms their writer gives them, and a change there is found when a board is refused. An organization's own data was read through `orgWorkBoard` by hand alone; the tests read the contract's fixture boards.}"
+              "text": "{gap|No schema states the form of a board's data, `board.json` or `plan.json`: a definition holds the fields it reads to the forms their writer gives them, and a change there is found when a board is refused. Real boards were run through the definitions by hand alone, 110 of them, of which two were refused; the tests read the contract's fixture boards.}"
             },
             {
               "id": "gap-words",
@@ -1646,7 +1659,7 @@
                   {"name": "The issue and tracking boards in JavaScript: the board itself", "state": "done"},
                   {"name": "The issue and tracking boards in JavaScript: the remaining Tabs", "state": "done"},
                   {"name": "The tooling and the built file", "state": "done"},
-                  {"name": "Module 1's first release", "state": "todo"}
+                  {"name": "Module 1's first release", "state": "current"}
                 ]
               },
               "badges": [{"id": "open", "text": "open"}],
@@ -1679,7 +1692,7 @@
                       "repo": "SpartanLaboratories/.dashboards",
                       "title": "Module 1's first release",
                       "board": true,
-                      "note": "the first release that ships a kind",
+                      "note": "the first version that holds these kinds; ran them over real boards; its branch is what this board shows",
                       "badges": [{"id": "open", "text": "open"}]
                     }
                   ]
@@ -1699,7 +1712,7 @@
     {
       "id": "unscheduled-issues",
       "title": "Unscheduled issues",
-      "sub": "13 open touch this system · 2026-12-29",
+      "sub": "19 open touch this system · 2026-12-29",
       "body": [
         {
           "id": "issues",
@@ -1787,15 +1800,6 @@
               "badges": [{"id": "open", "text": "open"}]
             },
             {
-              "id": "dashboards-69",
-              "issue": 69,
-              "repo": "SpartanLaboratories/.dashboards",
-              "title": "Some words of the issue boards' kind say what the data does not",
-              "board": true,
-              "note": "its branch is what this board shows",
-              "badges": [{"id": "open", "text": "open"}]
-            },
-            {
               "id": "dashboards-71",
               "issue": 71,
               "repo": "SpartanLaboratories/.dashboards",
@@ -1820,6 +1824,69 @@
               "title": "Words of a finished issue board still say \"yet\" of what will not come",
               "board": true,
               "note": "on a board that landed or was given up, and on a dropped unit's entry",
+              "badges": [{"id": "open", "text": "open"}]
+            },
+            {
+              "id": "dashboards-80",
+              "issue": 80,
+              "repo": "SpartanLaboratories/.dashboards",
+              "title": "A bar's part cannot say that it is planned, so what is still to come is drawn as solid as what is done",
+              "board": true,
+              "note": "in part: the looks of a state are given to a Pill and a Legend, never to a bar's part, which has no place for them",
+              "badges": [{"id": "open", "text": "open"}]
+            },
+            {
+              "id": "dashboards-81",
+              "issue": 81,
+              "repo": "SpartanLaboratories/.dashboards",
+              "title": "The Timeline's Legend leaves out the kinds of work whose steps have no time, though their tones are drawn",
+              "board": true,
+              "note": "the Timeline's Tile of an issue board",
+              "badges": [{"id": "open", "text": "open"}]
+            },
+            {
+              "id": "dashboards-82",
+              "issue": 82,
+              "repo": "SpartanLaboratories/.dashboards",
+              "title": "Small things the issue boards' documents leave out or say loosely, against their HTML boards",
+              "board": true,
+              "note": "ten things left out or said loosely, and seven said otherwise with nothing lost",
+              "badges": [{"id": "open", "text": "open"}]
+            },
+            {
+              "id": "dashboards-83",
+              "issue": 83,
+              "repo": "SpartanLaboratories/.dashboards",
+              "title": "A Row's evidence written as a short path is said to stand under the plan's own folder",
+              "board": true,
+              "note": "in the inspector's entry of a Row; the HTML board says the same",
+              "badges": [{"id": "open", "text": "open"}]
+            },
+            {
+              "id": "dashboards-85",
+              "issue": 85,
+              "repo": "SpartanLaboratories/.dashboards",
+              "title": "A Row's evidence written as code with a line number keeps a lone backtick and is placed in the wrong folder",
+              "board": true,
+              "note": "814 such references on 55 real boards; no fixture board has the form",
+              "badges": [{"id": "open", "text": "open"}]
+            },
+            {
+              "id": "dashboards-86",
+              "issue": 86,
+              "repo": "SpartanLaboratories/.dashboards",
+              "title": "The issue boards' kind shows backticks, links and bold of the data's Markdown as characters",
+              "board": true,
+              "note": "a follow-up with no issue, what stands after a file in a source, links and bold",
+              "badges": [{"id": "open", "text": "open"}]
+            },
+            {
+              "id": "dashboards-87",
+              "issue": 87,
+              "repo": "SpartanLaboratories/.dashboards",
+              "title": "Words of the boards that read false or unclear on real boards' data",
+              "board": true,
+              "note": "eight wordings that read false or unclear on the pages of real boards",
               "badges": [{"id": "open", "text": "open"}]
             }
           ]
@@ -1858,12 +1925,16 @@
               "id": "n69-plan-as-built",
               "text": "[#69 plan](file:docs/plans/69-board-words/plan.md) · [as built](file:docs/plans/69-board-words/final-implementation.md) — five wordings corrected to what the data says, one of them on the clock of every kind of board, with twelve expected documents"
             },
+            {
+              "id": "n13-plan-as-built-consequences",
+              "text": "[#13 plan](file:docs/plans/1-contract-and-dashboards-js/13-js-first-release/plan.md) · [as built](file:docs/plans/1-contract-and-dashboards-js/13-js-first-release/final-implementation.md) · [consequences](file:docs/plans/1-contract-and-dashboards-js/13-js-first-release/consequences.md) — the version `0.1.0`, the expected documents read before it and the 110 real boards run through the kinds"
+            },
             {"id": "readme", "text": "[README](file:README.md) — a board's data made into its tree, as an example that runs"},
             {"id": "contract-readme", "text": "[The contract's README](file:contract/README.md) — the fixture boards and their expected documents"},
             {"id": "workspace-dsl", "text": "`workspace.dsl` — the C4 model beside this board; the C4 tab is rendered from it"},
             {
               "id": "issue-board",
-              "text": "Issue boards that shaped the system: [#8](issue:8), [#9](issue:9), [#10](issue:10), [#11](issue:11), [#69](issue:69)"
+              "text": "Issue boards that shaped the system: [#8](issue:8), [#9](issue:9), [#10](issue:10), [#11](issue:11), [#69](issue:69), [#13](issue:13)"
             },
             {"id": "repository-work-board", "text": "[Repository work board](work-board:) — every planning and development run in the repository"}
           ]
@@ -1887,6 +1958,7 @@
       "10": "at:docs/plans/1-contract-and-dashboards-js/10-js-plan-board-core",
       "11": "at:docs/plans/1-contract-and-dashboards-js/11-js-plan-board-tabs",
       "12": "at:docs/plans/1-contract-and-dashboards-js/12-js-tooling",
+      "13": "at:docs/plans/1-contract-and-dashboards-js/13-js-first-release",
       "69": "at:docs/plans/69-board-words"
     }
   },

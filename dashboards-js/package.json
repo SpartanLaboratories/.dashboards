@@ -1,6 +1,6 @@
 {
   "name": "@spartanlaboratories/dashboards",
-  "version": "0.1.0-SNAPSHOT",
+  "version": "0.1.0",
   "description": "The abstractions of dashboards, apart from any one way of drawing them, in JavaScript",
   "license": "Apache-2.0",
   "private": true,

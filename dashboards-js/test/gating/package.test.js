@@ -91,15 +91,15 @@ describe("package.json", () => {
   it("has a version of the line's form", () => {
     const version = manifest.version;
     assert.ok(version !== undefined, "package.json has no version");
-    // Accepts three numbers with no leading zero, alone or followed by -SNAPSHOT: 0.1.0-SNAPSHOT, 0.1.0, 1.12.3.
-    // Refuses everything else, a trailing letter among it: 0.1.0a, 0.1.0-a, 0.1, 01.0.0, v0.1.0.
+    // Accepts three numbers with no leading zero: 0.1.0, 1.12.3. Refuses everything else, -SNAPSHOT and a trailing
+    // letter among it: 0.1.0-SNAPSHOT, 0.1.0a, 0.1.0-a, 0.1, 01.0.0, v0.1.0.
     //language=RegExp
-    const lineForm = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(-SNAPSHOT)?$/;
+    const lineForm = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/;
     assert.match(
       version,
       lineForm,
-      "a version is X.Y.Z-SNAPSHOT before the first release and X.Y.Z after, with no trailing letter, " +
-        `which npm would order below the plain version, and package.json has: ${version}`,
+      "a version is X.Y.Z, with no -SNAPSHOT and no trailing letter, either of which npm would order below the " +
+        `plain version, and package.json has: ${version}`,
     );
   });
 

@@ -3,11 +3,11 @@ window.dashboardLive&&window.dashboardLive("board",
 {
   "schema": "work-board/1",
   "repo": "SpartanLaboratories/.dashboards",
-  "generated": "2026-12-29T20:06:57Z",
+  "generated": "2026-12-29T21:25:36Z",
   "asOf": "2026-12-29",
   "tree": {
     "ref": "main",
-    "sha": "dd72ca7"
+    "sha": "b17eeb1"
   },
   "links": {
     "repoBoard": "../dashboards/index.html"
@@ -98,9 +98,9 @@ window.dashboardLive&&window.dashboardLive("board",
       "branch": null,
       "system": null,
       "step": "implementation",
-      "detail": "9 of 10 units landed; #13 up next.",
+      "detail": "9 of 10 units landed; #13 complete, awaiting its landing.",
       "since": "2026-12-20T01:34:57Z",
-      "updated": "2026-12-29T08:57:06Z",
+      "updated": "2026-12-29T20:35:21Z",
       "qa": [],
       "qaMax": 3,
       "status": "building",
@@ -120,12 +120,14 @@ window.dashboardLive&&window.dashboardLive("board",
         "left": 0,
         "planned": false,
         "done": false,
-        "current": [],
-        "next": {
-          "issue": 13,
-          "slug": "js-first-release",
-          "blockedBy": []
-        },
+        "current": [
+          {
+            "issue": 13,
+            "slug": "js-first-release",
+            "step": "document"
+          }
+        ],
+        "next": null,
         "units": [
           {
             "n": 1,
@@ -185,7 +187,7 @@ window.dashboardLive&&window.dashboardLive("board",
             "n": 10,
             "issue": 13,
             "name": "Module 1's first release",
-            "state": "todo"
+            "state": "current"
           }
         ]
       },
@@ -2944,22 +2946,193 @@ window.dashboardLive&&window.dashboardLive("board",
         }
       ],
       "blocks": [],
-      "board": null,
-      "folder": null,
-      "branch": null,
-      "system": "dashboards-js",
-      "step": null,
-      "detail": "Filed as #13; its run has not started.",
-      "qa": [],
-      "qaMax": null,
-      "status": "next",
+      "board": "1-contract-and-dashboards-js/13-js-first-release/dashboard.html",
+      "folder": "1-contract-and-dashboards-js/13-js-first-release/",
+      "branch": "feat/issue-13-js-first-release",
+      "system": "dashboards-js-tooling",
+      "step": "document",
+      "detail": "Document: 5 of 6 stages done; Document commit current.",
+      "since": "2026-12-29T20:35:21Z",
+      "updated": "2026-12-29T21:24:59Z",
+      "qa": [
+        {
+          "pass": 1,
+          "verdict": "changes-requested",
+          "date": "2026-12-29",
+          "at": "2026-12-29T20:14:04Z",
+          "findings": {},
+          "severity": {
+            "minor": 3,
+            "other": 1
+          },
+          "route": "remediation",
+          "note": "The code and the tests pass. Changes requested, with four findings, three of them minor, all in the records: they said that the pages of the real boards were looked at, where only the tops of three were, and three smaller statements of what was read were too strong. The answer is the looking itself and the records put right; no file under `dashboards-js/` changes, so the built file's size and SHA-256 stand."
+        },
+        {
+          "pass": 2,
+          "verdict": "changes-requested",
+          "date": "2026-12-29",
+          "at": "2026-12-29T20:34:19Z",
+          "findings": {
+            "code": 7
+          },
+          "severity": {
+            "minor": 3,
+            "other": 4
+          },
+          "route": "remediation",
+          "note": "The code, the tests and the figures hold. Changes requested, with seven findings, three of them minor: wordings that still said more than the evidence. The look at the real boards had left out one work board's sheet and the head of the Tab Final state; the rest are loose words, two of them in the texts of #85 and #89, which stay as they are for now. The answer is a look at the parts left out, 133 pictures more with nothing new found, and the records held to the evidence. Only documents change."
+        },
+        {
+          "pass": 3,
+          "verdict": "approved",
+          "date": "2026-12-29",
+          "at": "2026-12-29T20:35:21Z",
+          "findings": {},
+          "note": "Approved: the records say no more than the evidence supports, and nothing outside the documents changed since Quality Review 1. Two loose wordings are left, both in the texts of issues and not in the records: #85 counts 106 boards where 108 were taken, and #89 says that every real board with an Orbit shows its fault."
+        }
+      ],
+      "qaMax": 3,
+      "status": "complete",
+      "fixOf": null,
       "landed": null,
-      "reconciliation": null,
-      "active": false,
-      "next": true,
-      "blockedBy": [],
-      "systemName": "dashboards-js",
-      "run": null,
+      "reconciliation": {
+        "state": "partial",
+        "landed": null,
+        "total": null
+      },
+      "active": true,
+      "systemName": "Tooling",
+      "run": {
+        "visits": [
+          {
+            "step": "interview",
+            "label": "Interview",
+            "family": "planning",
+            "shade": 33,
+            "from": "2026-12-29T16:02:25Z",
+            "to": "2026-12-29T17:07:04Z",
+            "ms": 3879000
+          },
+          {
+            "step": "research",
+            "label": "Research",
+            "family": "planning",
+            "shade": 67,
+            "from": "2026-12-29T17:07:04Z",
+            "to": "2026-12-29T17:07:04Z",
+            "ms": 0
+          },
+          {
+            "step": "plan",
+            "label": "Plan",
+            "family": "planning",
+            "shade": 100,
+            "from": "2026-12-29T17:07:04Z",
+            "to": "2026-12-29T17:45:13Z",
+            "ms": 2289000
+          },
+          {
+            "step": "branch",
+            "label": "Branch",
+            "family": "build",
+            "shade": 0,
+            "from": "2026-12-29T17:45:13Z",
+            "to": "2026-12-29T19:24:50Z",
+            "ms": 5977000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-12-29T19:24:50Z",
+            "to": "2026-12-29T20:06:14Z",
+            "ms": 2484000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 1",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-29T20:06:14Z",
+            "to": "2026-12-29T20:14:04Z",
+            "ms": 470000
+          },
+          {
+            "step": "remediation",
+            "label": "Correction",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-29T20:14:04Z",
+            "to": "2026-12-29T20:31:03Z",
+            "ms": 1019000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 2",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-29T20:31:03Z",
+            "to": "2026-12-29T20:34:19Z",
+            "ms": 196000
+          },
+          {
+            "step": "remediation",
+            "label": "Correction of Quality Review 2",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-29T20:34:19Z",
+            "to": "2026-12-29T20:34:27Z",
+            "ms": 8000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 3",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-29T20:34:27Z",
+            "to": "2026-12-29T20:35:21Z",
+            "ms": 54000
+          }
+        ],
+        "activeMs": 16376000,
+        "untimed": 1,
+        "rows": 9,
+        "asBuilt": {
+          "as-planned": 3,
+          "amended": 2,
+          "partially-built": 2,
+          "pending": 2
+        },
+        "qa": [
+          {
+            "pass": 1,
+            "verdict": "changes-requested",
+            "at": "2026-12-29T20:14:04Z",
+            "findings": {},
+            "route": "remediation"
+          },
+          {
+            "pass": 2,
+            "verdict": "changes-requested",
+            "at": "2026-12-29T20:34:19Z",
+            "findings": {
+              "code": 7
+            },
+            "route": "remediation"
+          },
+          {
+            "pass": 3,
+            "verdict": "approved",
+            "at": "2026-12-29T20:35:21Z",
+            "findings": {},
+            "route": null
+          }
+        ],
+        "sized": "2026-12-29T16:02:25Z",
+        "merged": null
+      },
       "group": "1",
       "order": 10
     },
@@ -2974,12 +3147,12 @@ window.dashboardLive&&window.dashboardLive("board",
       "blocks": [],
       "board": "69-board-words/dashboard.html",
       "folder": "69-board-words/",
-      "branch": "fix/issue-69-board-words",
+      "branch": null,
       "system": "dashboards-js-board-definitions",
-      "step": "document",
-      "detail": "Document: 6 of 6 stages done; every stage done.",
-      "since": "2026-12-29T18:28:30Z",
-      "updated": "2026-12-29T19:04:04Z",
+      "step": "landed",
+      "detail": "Landed in PR #75.",
+      "since": "2026-12-29T19:15:41Z",
+      "updated": "2026-12-29T19:15:41Z",
       "qa": [
         {
           "pass": 1,
@@ -3000,15 +3173,20 @@ window.dashboardLive&&window.dashboardLive("board",
         }
       ],
       "qaMax": 3,
-      "status": "building",
+      "status": "landed",
       "fixOf": null,
-      "landed": null,
+      "landed": {
+        "pr": 75,
+        "merge": "9ada63b361331e73b5d8c55160a49ee975e09c14",
+        "version": null,
+        "date": "2026-12-29"
+      },
       "reconciliation": {
-        "state": "partial",
+        "state": "as-built",
         "landed": null,
         "total": null
       },
-      "active": true,
+      "active": false,
       "systemName": "Board definitions",
       "run": {
         "visits": [
@@ -3056,9 +3234,36 @@ window.dashboardLive&&window.dashboardLive("board",
             "from": "2026-12-29T18:25:15Z",
             "to": "2026-12-29T18:28:30Z",
             "ms": 195000
+          },
+          {
+            "step": "document",
+            "label": "Document",
+            "family": "landing",
+            "shade": 0,
+            "from": "2026-12-29T18:28:30Z",
+            "to": "2026-12-29T19:06:21Z",
+            "ms": 2271000
+          },
+          {
+            "step": "landing",
+            "label": "Landing",
+            "family": "landing",
+            "shade": 50,
+            "from": "2026-12-29T19:06:21Z",
+            "to": "2026-12-29T19:06:54Z",
+            "ms": 33000
+          },
+          {
+            "step": "merge",
+            "label": "Merge",
+            "family": "landing",
+            "shade": 100,
+            "from": "2026-12-29T19:06:54Z",
+            "to": "2026-12-29T19:11:47Z",
+            "ms": 293000
           }
         ],
-        "activeMs": 3482000,
+        "activeMs": 6079000,
         "untimed": 1,
         "rows": 8,
         "asBuilt": {
@@ -3078,7 +3283,7 @@ window.dashboardLive&&window.dashboardLive("board",
           }
         ],
         "sized": "2026-12-29T17:30:28Z",
-        "merged": null
+        "merged": "2026-12-29T19:11:47Z"
       },
       "group": "other",
       "order": 0
@@ -3280,6 +3485,41 @@ window.dashboardLive&&window.dashboardLive("board",
     }
   ],
   "unscheduled": [
+    {
+      "issue": 89,
+      "title": "In the preview an Orbit's numbers stand off their circle where an item has a line of its choice below it",
+      "labels": [],
+      "created": "2026-12-29",
+      "system": "dashboards-js-preview"
+    },
+    {
+      "issue": 88,
+      "title": "Four real boards have paths longer than the contract's 160 characters of a document key",
+      "labels": [],
+      "created": "2026-12-29",
+      "system": "contract"
+    },
+    {
+      "issue": 87,
+      "title": "Words of the boards that read false or unclear on real boards' data",
+      "labels": [],
+      "created": "2026-12-29",
+      "system": "dashboards-js-board-definitions"
+    },
+    {
+      "issue": 86,
+      "title": "The issue boards' kind shows backticks, links and bold of the data's Markdown as characters",
+      "labels": [],
+      "created": "2026-12-29",
+      "system": "dashboards-js-board-definitions"
+    },
+    {
+      "issue": 85,
+      "title": "A Row's evidence written as code with a line number keeps a lone backtick and is placed in the wrong folder",
+      "labels": [],
+      "created": "2026-12-29",
+      "system": "dashboards-js-board-definitions"
+    },
     {
       "issue": 83,
       "title": "A Row's evidence written as a short path is said to stand under the plan's own folder",

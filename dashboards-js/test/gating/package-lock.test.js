@@ -1,5 +1,5 @@
-// Guards the package's lock file against a lost compiler package. It reads the file as it is in the tree, so it runs
-// with nothing installed.
+// Guards the package's lock file against a lost compiler package and against a version that is not the manifest's. It
+// reads the files as they are in the tree, so it runs with nothing installed.
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { describe, it } from "node:test";
@@ -12,15 +12,29 @@ import { describe, it } from "node:test";
  */
 
 /**
- * The part of package-lock.json the case reads.
+ * The part of package-lock.json the cases read.
  * @typedef {object} LockFile
+ * @property {string} [version]
  * @property {Readonly<Record<string, LockEntry>>} packages
  */
 
+/** @type {LockFile} */
+const lock = JSON.parse(readFileSync(new URL("../../package-lock.json", import.meta.url), "utf8"));
+
 describe("package-lock.json", () => {
+  it("carries the manifest's version in both its places", () => {
+    /** @type {{ version?: string }} */
+    const manifest = JSON.parse(readFileSync(new URL("../../package.json", import.meta.url), "utf8"));
+    // The entry under the empty key is the package itself; every other key is a path under node_modules.
+    assert.deepEqual(
+      [lock.version, lock.packages[""]?.version],
+      [manifest.version, manifest.version],
+      "package-lock.json repeats the package's version in two places, and npm ci says nothing where they differ from " +
+        "package.json: set all three with npm version <version> --no-git-tag-version (CONTRIBUTING.md, Versioning)",
+    );
+  });
+
   it("lists the TypeScript compiler of every system", () => {
-    /** @type {LockFile} */
-    const lock = JSON.parse(readFileSync(new URL("../../package-lock.json", import.meta.url), "utf8"));
     const remedy =
       "regenerate package-lock.json from a tree with no node_modules and with optional dependencies included " +
       "(CONTRIBUTING.md, the lock file)";

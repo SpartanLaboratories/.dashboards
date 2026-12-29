@@ -13,8 +13,8 @@
         "."
       ],
       "version": null,
-      "asIs": {"ref": "fix/issue-69-board-words", "sha": "f7a385e", "date": "2026-12-29T18:25:09Z"},
-      "lastAmended": {"issue": 69, "sha": "f7a385e"},
+      "asIs": {"ref": "feat/issue-13-js-first-release", "sha": "0dd3d82", "date": "2026-12-29T20:39:59Z"},
+      "lastAmended": {"issue": 13, "sha": "0dd3d82"},
       "board": "index.html",
       "dsl": "workspace.dsl",
       "partPaths": {
@@ -60,7 +60,7 @@
       "paths": [
         "dashboards-js/"
       ],
-      "version": "0.1.0-SNAPSHOT",
+      "version": "0.1.0",
       "plannedBy": {
         "issue": 1,
         "architecture": "docs/plans/1-contract-and-dashboards-js/architecture.md"
@@ -68,8 +68,8 @@
       "c4": {
         "workspace.dsl": "repo.js"
       },
-      "asIs": {"ref": "feat/issue-12-js-tooling", "sha": "0a0f9b1", "date": "2026-12-29T07:09:08Z"},
-      "lastAmended": {"issue": 12, "sha": "0a0f9b1"}
+      "asIs": {"ref": "feat/issue-13-js-first-release", "sha": "0dd3d82", "date": "2026-12-29T20:39:59Z"},
+      "lastAmended": {"issue": 13, "sha": "0dd3d82"}
     },
     {
       "slug": "contract",
@@ -103,7 +103,7 @@
       "paths": [
         "dashboards-js/src/elements/"
       ],
-      "version": "0.1.0-SNAPSHOT",
+      "version": "0.1.0",
       "plannedBy": {
         "issue": 1,
         "architecture": "docs/plans/1-contract-and-dashboards-js/architecture.md"
@@ -114,8 +114,8 @@
         "dashboards-js-elements/workspace.dsl": "repo.elements",
         "workspace.dsl": "repo.js.elements"
       },
-      "asIs": {"ref": "feat/issue-6-js-elements", "sha": "0752932", "date": "2026-12-22T17:43:25Z"},
-      "lastAmended": {"issue": 6, "sha": "0752932"}
+      "asIs": {"ref": "feat/issue-13-js-first-release", "sha": "0dd3d82", "date": "2026-12-29T20:39:59Z"},
+      "lastAmended": {"issue": 13, "sha": "0dd3d82"}
     },
     {
       "slug": "dashboards-js-board-kinds",
@@ -127,7 +127,7 @@
       "paths": [
         "dashboards-js/src/kinds/"
       ],
-      "version": "0.1.0-SNAPSHOT",
+      "version": "0.1.0",
       "plannedBy": {
         "issue": 1,
         "architecture": "docs/plans/1-contract-and-dashboards-js/architecture.md"
@@ -138,8 +138,8 @@
         "dashboards-js-board-kinds/workspace.dsl": "repo.kinds",
         "workspace.dsl": "repo.js.kinds"
       },
-      "asIs": {"ref": "feat/issue-10-js-plan-board-core", "sha": "8dff0e3", "date": "2026-12-27T14:46:26Z"},
-      "lastAmended": {"issue": 10, "sha": "8dff0e3"}
+      "asIs": {"ref": "feat/issue-13-js-first-release", "sha": "0dd3d82", "date": "2026-12-29T20:39:59Z"},
+      "lastAmended": {"issue": 13, "sha": "0dd3d82"}
     },
     {
       "slug": "dashboards-js-preview",
@@ -151,7 +151,7 @@
       "paths": [
         "dashboards-js/src/preview/"
       ],
-      "version": "0.1.0-SNAPSHOT",
+      "version": "0.1.0",
       "plannedBy": {
         "issue": 1,
         "architecture": "docs/plans/1-contract-and-dashboards-js/architecture.md"
@@ -162,8 +162,8 @@
         "dashboards-js-preview/workspace.dsl": "repo.preview",
         "workspace.dsl": "repo.js.preview"
       },
-      "asIs": {"ref": "feat/issue-7-js-preview", "sha": "7aa0eee", "date": "2026-12-25T09:06:57Z"},
-      "lastAmended": {"issue": 7, "sha": "7aa0eee"}
+      "asIs": {"ref": "feat/issue-13-js-first-release", "sha": "0dd3d82", "date": "2026-12-29T20:39:59Z"},
+      "lastAmended": {"issue": 13, "sha": "0dd3d82"}
     },
     {
       "slug": "dashboards-js-tooling",
@@ -177,7 +177,7 @@
         "dashboards-js/bin/",
         "dashboards-js/scripts/"
       ],
-      "version": "0.1.0-SNAPSHOT",
+      "version": "0.1.0",
       "plannedBy": {
         "issue": 1,
         "architecture": "docs/plans/1-contract-and-dashboards-js/architecture.md"
@@ -188,8 +188,8 @@
         "dashboards-js-tooling/workspace.dsl": "repo.tooling",
         "workspace.dsl": "repo.js.tooling"
       },
-      "asIs": {"ref": "feat/issue-12-js-tooling", "sha": "0a0f9b1", "date": "2026-12-29T07:09:08Z"},
-      "lastAmended": {"issue": 12, "sha": "0a0f9b1"}
+      "asIs": {"ref": "feat/issue-13-js-first-release", "sha": "0dd3d82", "date": "2026-12-29T20:39:59Z"},
+      "lastAmended": {"issue": 13, "sha": "0dd3d82"}
     },
     {
       "slug": "dashboards-js-board-definitions",
@@ -201,7 +201,7 @@
       "paths": [
         "dashboards-js/src/boards/"
       ],
-      "version": "0.1.0-SNAPSHOT",
+      "version": "0.1.0",
       "plannedBy": {
         "issue": 1,
         "architecture": "docs/plans/1-contract-and-dashboards-js/architecture.md"
@@ -212,8 +212,8 @@
         "dashboards-js-board-definitions/workspace.dsl": "repo.boards",
         "workspace.dsl": "repo.js.boards"
       },
-      "asIs": {"ref": "fix/issue-69-board-words", "sha": "f7a385e", "date": "2026-12-29T18:25:09Z"},
-      "lastAmended": {"issue": 69, "sha": "f7a385e"}
+      "asIs": {"ref": "feat/issue-13-js-first-release", "sha": "0dd3d82", "date": "2026-12-29T20:39:59Z"},
+      "lastAmended": {"issue": 13, "sha": "0dd3d82"}
     }
   ]
 }

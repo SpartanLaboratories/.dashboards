@@ -9,14 +9,14 @@ is what every module is held to.
 
 ## Status
 
-Nothing is released. `dashboards-js` is at `0.1.0-SNAPSHOT` and holds the Elements, Board kinds, Preview and Tooling
-systems, the `elements` and `preview` commands, the build of the one file that carries all of it, and three kinds of
-board, the repository work board, the org work board and the issue board, which a tracking issue's board is too: its
-test sets, its type check and its continuous integration exist. The contract's schemas, token sets and the documents
-every module is tested against are in [`contract/`](contract/README.md), with the tests that hold them. Modules 2 to 4
-are planned, and each waits for something:
+`dashboards-js` is at `0.1.0`, its first version. It holds the Elements, Board kinds, Preview and Tooling systems, the
+`elements` and `preview` commands, the build of the one file that carries all of it, and three kinds of board: the
+repository work board, the org work board and the issue board, which a tracking issue's board is too. A version is
+released once the repository's [releases page](https://github.com/SpartanLaboratories/.dashboards/releases) has it
+([The one built file](#the-one-built-file)). The contract's schemas, token sets and the documents every module is tested
+against are in [`contract/`](contract/README.md), with the tests that hold them. Modules 2 to 4 are planned, and each
+waits for something:
 
-- module 1 waits for nothing outside the repository;
 - modules 2 and 3 wait for the organization's build framework,
   [SpartanLabsBuildFramework](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework);
 - module 4 waits for the build framework and for SpartanUI and SpartanGraphics.
@@ -96,7 +96,10 @@ field, and `validate` gives `pattern` at it. `addBoardKind` throws a `TypeError`
 is not of a kind's form, an id the registry already holds or a schema name another kind already reads; `boardKindById`
 and `boardKindOfDocument` answer `undefined` where they find no kind.
 
-The package is private, at `0.1.0-SNAPSHOT`, and not yet released; the contract it writes is Experimental.
+The package is private: it stands on no package registry, and a release of it is
+[its one built file](#the-one-built-file). It reads and writes `board-elements/1` documents, and its kinds of board read
+`work-board/1`, `org-work-board/1` and `/2`, and `plan-board/1`. All of it is Experimental, as the contract is: before
+`1.0.0`, a breaking change is a feature release.
 
 ## Making a board's document
 
@@ -153,6 +156,17 @@ node -e "const { boardKinds } = require('./dist/dashboards-js.cjs'); console.log
 
 Its first line names the version it was made of, and the build prints its size and its SHA-256, by which a copy is
 checked. The file is Experimental.
+
+A release of `dashboards-js` is this file, attached to the release `dashboards-js-<version>` on the repository's
+[releases page](https://github.com/SpartanLaboratories/.dashboards/releases), whose notes give its size and its SHA-256.
+Nothing goes to npm. In the folder a copy was saved to, this prints the copy's:
+
+```sh
+node -e "const file = require('node:fs').readFileSync('dashboards-js.cjs'); console.log(file.length, require('node:crypto').createHash('sha256').update(file).digest('hex'))"
+```
+
+A version that the page does not have is not released. A file made from a checkout names the version of its
+`package.json` all the same, released or not, so it is the SHA-256 that tells the two apart.
 
 An install of the package from a checkout, by its path, gives the program the name `dashboards`.
 
