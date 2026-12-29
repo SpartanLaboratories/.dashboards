@@ -27,9 +27,9 @@ export or stored value changes. The preview is not touched (#63 and #65 to #68 a
 
 Follow-ups, none of them in this change:
 
-- `openBlockers` still lists a unit that is read as landed from its own repository, which `heldBy` leaves out.
+- `openBlockers` still lists a unit that is read as landed from its own repository, which `heldBy` leaves out (#73).
 - Other `yet` words stand on boards that are over: `no Quality Review yet`, `Not yet written.`, `No options recorded
-  yet.`, `No dated events yet.`, and on a dropped unit's entry `Not recorded yet.` and `no plan folder yet`.
+  yet.`, `No dated events yet.`, and on a dropped unit's entry `Not recorded yet.` and `no plan folder yet` (#74).
 
 ## Root cause
 
@@ -198,7 +198,8 @@ for later stay blockers: their work may still land, elsewhere or later.
 - `openBlockers` leaves a dropped unit out, as `heldBy` does. Its four callers change with it: `chain.js:54` (the
   header's `up next` line), `wip.js:336` (the Card up next, which then reads `Not started.`), `final-state.js:164` and
   `design.js:195` (the next unit's Row).
-- A dropped unit's own entry draws no `blocks · enables` and says `Not recorded: the unit was dropped.` of its dumps.
+- A dropped unit's own entry says the same: it draws no `blocks · enables` and says `Not recorded: the unit was
+  dropped.` of its dumps.
 - Unchanged: `depends on` in `row-entry.js` already says `✕ dropped`. `landing-order.js` draws the dependency as
   recorded: the unit's Card says `✕ dropped`, its Arrow's words (`its blocker has not landed`) stay true, and
   `What waits on it` lists the units that record it.
@@ -344,7 +345,7 @@ change: no command, dependency or shape of the project changes.
 diff --git a/CHANGELOG.md b/CHANGELOG.md
 --- a/CHANGELOG.md
 +++ b/CHANGELOG.md
-@@ -81,3 +81,13 @@ organization's [versioning rule](https://github.com/SpartanLaboratories/.github/
+@@ -81,3 +81,12 @@ organization's [versioning rule](https://github.com/SpartanLaboratories/.github/
  
  - The contract's stamp now refuses a time that names no instant: a month or a day that does not exist, 29 February of
    a year that is not a leap year, an hour of 24, and a minute or a second of 60.
@@ -354,17 +355,16 @@ diff --git a/CHANGELOG.md b/CHANGELOG.md
 +- Words of the issue boards' documents that said what their data does not. A part of a Bar that is what stayed of the
 +  base reads `kept from the base`, not `at the base`. A Tile with no visit of its steps reads `not recorded`, not
 +  `not yet`, once the run is past them or over, or has none of them. A review that came to minor findings, or that is
-+  fixed on the spot, reads `minor findings only, or an on-the-spot fix`. A unit that was dropped is no longer listed as
-+  blocking the next one, its own entry draws no `blocks`, and it is not said to record its dumps when it lands; the
-+  Landing Order still draws what depends on it as recorded. On the runs' clock, of every kind of board that draws one,
-+  a visit that a window cuts says how much of it stands in the window.
++  fixed on the spot, reads `minor findings only, or an on-the-spot fix`. A unit that was dropped no longer blocks the
++  next one, draws no `blocks`, and is not said to record its dumps when it lands. On the runs' clock, of every kind of
++  board that draws one, a visit that a window cuts says how much of it stands in the window.
 ```
 
 ```diff
 diff --git a/docs/plans/1-contract-and-dashboards-js/11-js-plan-board-tabs/plan.md b/docs/plans/1-contract-and-dashboards-js/11-js-plan-board-tabs/plan.md
 --- a/docs/plans/1-contract-and-dashboards-js/11-js-plan-board-tabs/plan.md
 +++ b/docs/plans/1-contract-and-dashboards-js/11-js-plan-board-tabs/plan.md
-@@ -1885,6 +1885,17 @@ the first drawing; arrow keys, focus and tooltips; the zone of a time.
+@@ -1885,6 +1885,16 @@ the first drawing; arrow keys, focus and tooltips; the zone of a time.
  - `Its run, as its board records it` stands in a unit's entry whichever Tab is shown, as does `What waits on it`: an entry
    does not depend on the Tab a reader is on.
  
@@ -373,9 +373,8 @@ diff --git a/docs/plans/1-contract-and-dashboards-js/11-js-plan-board-tabs/plan.
 +> `members kept from the base`, where the template says `members at the base`. A Tile whose steps have no visit says
 +> `not recorded` once the run is past them or over, or has none of them, where the template says `not yet`. A review's
 +> slot says `minor findings only, or an on-the-spot fix`, where the template says `minor findings only`. A dropped unit
-+> is not listed among what blocks the next one, and its own entry draws no `blocks` and says
-+> `Not recorded: the unit was dropped.`, where the template draws it as blocking and as still to land; the Landing Order
-+> draws what depends on it as recorded, as the template does. A visit that the clock's window cuts says
++> is not among what blocks the next one, draws no `blocks`, and says `Not recorded: the unit was dropped.`, where the
++> template draws it as blocking and as still to land. A visit that the clock's window cuts says
 +> `<part> of <whole> in this window`, where the template writes the visit's times and whole length. The HTML board's
 +> template follows in a change of its own for `not yet` and `minor findings only`; until then the two differ.
 +
@@ -402,9 +401,7 @@ Every case below fails at `a2e0643` and passes with the fix (16 cases; all paths
 | gating | `boards/plan-board/kind.test.js` | shows each case that real boards brought | the slot `tile/reviews/bar/2` |
 
 Run `npm run test:component` and `npm run test:gating` while working, then `npm test` and `npm run typecheck`. With the
-fix: 1488 tests, 1487 passing, 1 skipped (the integration case of a path in Windows' long form). As built, the new case of
-`tiles.test.js` holds three assertions more than the diff below, which the quality review asked for: the step a run is
-about to take, a run whose list holds one of a Tile's two steps, and a step the list does not hold before the run starts.
+fix: 1488 tests, 1487 passing, 1 skipped (the integration case of a path in Windows' long form, which only Windows has).
 
 ```diff
 diff --git a/dashboards-js/test/component/boards/clock.test.js b/dashboards-js/test/component/boards/clock.test.js
@@ -753,11 +750,7 @@ diff --git a/dashboards-js/test/gating/boards/plan-board/kind.test.js b/dashboar
 
 ## Risks
 
-- A run at a step that its own list of steps does not name reads `not yet`, as today, and so does one that is halted or
-  escalated with neither the step it goes back to nor its last one recorded.
-- A tracking board whose data names no steps takes the order of an issue's run, here as in its steps line and its
-  Timeline. At its landing, a Tile of a later step then reads `not recorded`. Every fixture board of the kind names its
-  steps.
+- A run at a step that its own list of steps does not name reads `not yet`, as today.
 - The result's word is longer. It wraps in a Tile's Legend and reads well in the preview.
 - A dropped unit's entry no longer lists the units that record it under `blocks · enables`; `What waits on it` still
   does.
@@ -769,22 +762,9 @@ diff --git a/dashboards-js/test/gating/boards/plan-board/kind.test.js b/dashboar
 
 - On `fix/issue-69-board-words`: one `fix(dashboards-js):` commit of the code, the tests and the expected documents, the
   plan, the CHANGELOG entry and the note with it. A pull request into `main`, before #13's release. No version, no tag.
-- At the Document step the `consequences.md` of #8, #10 and #11 note what this fix makes no longer current, with a link
-  here, and take its follow-ups.
+- The `consequences.md` of #8 to #11 note what this fix makes no longer current, with a link here, and take its
+  follow-ups.
 
 ## Considerations
 
-Both are settled as recommended, (a), on 2026-12-29: the first by the run, the second by the user.
-
-1. **A dump's members Bar has the words of item 1.** `dumpCard` (`dumps.js:329-332`) writes `<n> at the base` for less
-   than the base held, and its Legend `members at the base`: `232 at the base` beside `233 → 236`, `89 at the base`
-   beside `82 → 120`. The issue names the classes after each merge alone. (a) Correct both here; (b) file the members
-   apart. Recommendation: (a): the same file, words and fix. The diffs above hold it. Under (b) leave out the `dumpCard`
-   and `dumpEntries` hunks, their two test changes and their words in the CHANGELOG and the note; the first and third
-   documents of the table then change two lines fewer each.
-2. **A dropped unit's own entry reads as one to land.** `row-entry.js:261` draws `blocks` ("this issue is still open: it
-   holds these issues up") for the units that record it, and `:320-322` says its dumps are recorded when it lands. The
-   issue names `openBlockers` alone. (a) Correct both here; (b) leave them. Recommendation: (a): else the next unit is
-   blocked by nothing while the dropped unit's entry says it blocks it. The diffs above hold it. Under (b) leave out the
-   two `row-entry` diffs and their words in the CHANGELOG and the note; the last two documents of the table change
-   +1 −153 and +0 −36.
+None.
