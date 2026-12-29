@@ -118,6 +118,30 @@ describe("src/boards/plan-board/history.js", () => {
     assert.deepEqual(recordedOf(units, "sub-issues").units, { done: 2, total: 3 });
     assert.deepEqual(recordedOf(units, "boards").units, { done: 1, total: 3 });
     assert.equal(recordedOf(modelOf({ kind: "tracking", rows: [{ id: "a" }] }), "boards").units, undefined);
+    // A board that records no branch names none.
+    assert.equal(recordedOf(units, "branch").branch, undefined);
+  });
+
+  it("places a line of the trail by its label alone, whatever its phase", () => {
+    const model = modelOf({
+      trail: [
+        { date: "2026-10-02T10:00:00Z", label: "Research started: `one`", column: "verdict" },
+        { date: "2026-10-03", label: "Nothing of a step", column: "verdict" },
+        { date: "2026-10-04", label: "Plan accepted", column: "built" },
+      ],
+      milestones: [{ date: "2026-10-05", label: "Nothing of a step", column: "verdict" }],
+      wip: { step: "landed" },
+    });
+    /** @param {string} step */
+    const labels = (step) => recordedOf(model, step).trail.map(({ label }) => label);
+    assert.deepEqual(labels("research"), ["Research started: `one`"]);
+    assert.deepEqual(labels("plan"), ["Plan accepted"]);
+    assert.deepEqual(labels("landing"), []);
+    assert.deepEqual(
+      recordedOf(model, "plan").milestones.map(({ label }) => label),
+      ["Nothing of a step"],
+    );
+    assert.equal(model.trail[0]?.phase, "verdict");
   });
 
   it("reads the stages the trail tells", () => {

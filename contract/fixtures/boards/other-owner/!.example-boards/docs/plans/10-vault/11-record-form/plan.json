@@ -51,7 +51,451 @@
         "since": "2027-02-26T14:05:00Z",
         "source": "arrival"
       }
-    ]
+    ],
+    "footprint": {
+      "computed": {
+        "base": "1a2b3c4",
+        "merge": "6f7a8b9",
+        "from": "git diff --numstat --no-renames"
+      },
+      "totals": {
+        "files": 26,
+        "add": 4245,
+        "del": 126,
+        "byKind": {
+          "code": {
+            "files": 5,
+            "add": 216,
+            "del": 56
+          },
+          "tests": {
+            "files": 5,
+            "add": 260,
+            "del": 8
+          },
+          "dump": {
+            "files": 5,
+            "add": 86,
+            "del": 57
+          },
+          "build": {
+            "files": 2,
+            "add": 3,
+            "del": 2
+          },
+          "documents": {
+            "files": 6,
+            "add": 299,
+            "del": 3
+          },
+          "boards": {
+            "files": 3,
+            "add": 3381,
+            "del": 0
+          }
+        }
+      },
+      "tree": [
+        {
+          "path": "docs/",
+          "files": 7,
+          "add": 3665,
+          "del": 0,
+          "kinds": {
+            "documents": 284,
+            "boards": 3381
+          },
+          "system": null,
+          "children": [
+            {
+              "path": "docs/plans/",
+              "files": 6,
+              "add": 3665,
+              "del": 0,
+              "kinds": {
+                "documents": 284,
+                "boards": 3381
+              },
+              "system": null,
+              "children": [
+                {
+                  "path": "docs/plans/10-vault/",
+                  "files": 6,
+                  "add": 3665,
+                  "del": 0,
+                  "kinds": {
+                    "documents": 284,
+                    "boards": 3381
+                  },
+                  "system": null,
+                  "children": [
+                    {
+                      "path": "docs/plans/10-vault/11-record-form/",
+                      "files": 6,
+                      "add": 3665,
+                      "del": 0,
+                      "kinds": {
+                        "documents": 284,
+                        "boards": 3381
+                      },
+                      "system": null
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "path": "docs/images/",
+              "files": 1,
+              "add": 0,
+              "del": 0,
+              "kinds": {
+                "documents": 0
+              },
+              "system": null
+            }
+          ]
+        },
+        {
+          "path": "vault/",
+          "files": 10,
+          "add": 479,
+          "del": 77,
+          "kinds": {
+            "code": 272,
+            "tests": 211,
+            "dump": 69,
+            "build": 4
+          },
+          "system": null,
+          "systems": 2,
+          "children": [
+            {
+              "path": "vault/src/",
+              "files": 8,
+              "add": 419,
+              "del": 64,
+              "kinds": {
+                "code": 272,
+                "tests": 211
+              },
+              "system": null,
+              "systems": 2,
+              "children": [
+                {
+                  "path": "vault/src/main/",
+                  "files": 5,
+                  "add": 216,
+                  "del": 56,
+                  "kinds": {
+                    "code": 272
+                  },
+                  "system": null,
+                  "systems": 2,
+                  "children": [
+                    {
+                      "path": "vault/src/main/record/",
+                      "files": 4,
+                      "add": 199,
+                      "del": 25,
+                      "kinds": {
+                        "code": 224
+                      },
+                      "system": "vault-index"
+                    },
+                    {
+                      "path": "vault/src/main/read/",
+                      "files": 1,
+                      "add": 17,
+                      "del": 31,
+                      "kinds": {
+                        "code": 48
+                      },
+                      "system": "vault"
+                    }
+                  ]
+                },
+                {
+                  "path": "vault/src/test/",
+                  "files": 3,
+                  "add": 203,
+                  "del": 8,
+                  "kinds": {
+                    "tests": 211
+                  },
+                  "system": null,
+                  "systems": 2,
+                  "children": [
+                    {
+                      "path": "vault/src/test/record/",
+                      "files": 2,
+                      "add": 168,
+                      "del": 6,
+                      "kinds": {
+                        "tests": 174
+                      },
+                      "system": "vault-index"
+                    },
+                    {
+                      "path": "vault/src/test/read/",
+                      "files": 1,
+                      "add": 35,
+                      "del": 2,
+                      "kinds": {
+                        "tests": 37
+                      },
+                      "system": "vault"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "path": "vault/api/",
+              "files": 1,
+              "add": 58,
+              "del": 11,
+              "kinds": {
+                "dump": 69
+              },
+              "system": "vault-index"
+            }
+          ]
+        },
+        {
+          "path": "tools/",
+          "files": 3,
+          "add": 57,
+          "del": 6,
+          "kinds": {
+            "tests": 57,
+            "dump": 6
+          },
+          "system": null,
+          "children": [
+            {
+              "path": "tools/test/",
+              "files": 2,
+              "add": 57,
+              "del": 0,
+              "kinds": {
+                "tests": 57
+              },
+              "system": null,
+              "children": [
+                {
+                  "path": "tools/test/component/",
+                  "files": 1,
+                  "add": 31,
+                  "del": 0,
+                  "kinds": {
+                    "tests": 31
+                  },
+                  "system": null
+                },
+                {
+                  "path": "tools/test/gating/",
+                  "files": 1,
+                  "add": 26,
+                  "del": 0,
+                  "kinds": {
+                    "tests": 26
+                  },
+                  "system": null
+                }
+              ]
+            },
+            {
+              "path": "tools/api/",
+              "files": 1,
+              "add": 0,
+              "del": 6,
+              "kinds": {
+                "dump": 6
+              },
+              "system": null
+            }
+          ]
+        },
+        {
+          "path": "reader/",
+          "files": 1,
+          "add": 0,
+          "del": 40,
+          "kinds": {
+            "dump": 40
+          },
+          "system": "reader",
+          "children": [
+            {
+              "path": "reader/api/",
+              "files": 1,
+              "add": 0,
+              "del": 40,
+              "kinds": {
+                "dump": 40
+              },
+              "system": "reader"
+            }
+          ]
+        },
+        {
+          "path": "vault-form/",
+          "files": 1,
+          "add": 22,
+          "del": 0,
+          "kinds": {
+            "dump": 22
+          },
+          "system": "vault-index",
+          "children": [
+            {
+              "path": "vault-form/api/",
+              "files": 1,
+              "add": 22,
+              "del": 0,
+              "kinds": {
+                "dump": 22
+              },
+              "system": "vault-index"
+            }
+          ]
+        },
+        {
+          "path": "vault-check/",
+          "files": 1,
+          "add": 6,
+          "del": 0,
+          "kinds": {
+            "dump": 6
+          },
+          "system": null,
+          "children": [
+            {
+              "path": "vault-check/api/",
+              "files": 1,
+              "add": 6,
+              "del": 0,
+              "kinds": {
+                "dump": 6
+              },
+              "system": null
+            }
+          ]
+        }
+      ],
+      "largest": [
+        {
+          "path": "docs/plans/10-vault/11-record-form/dashboard.html",
+          "add": 2100,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/10-vault/11-record-form/plan.js",
+          "add": 641,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/10-vault/11-record-form/plan.json",
+          "add": 640,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/10-vault/11-record-form/plan.md",
+          "add": 180,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "vault/src/test/record/FormTest.txt",
+          "add": 120,
+          "del": 6,
+          "bin": false,
+          "kind": "tests",
+          "system": "vault-index"
+        },
+        {
+          "path": "vault/src/main/record/Form.txt",
+          "add": 96,
+          "del": 12,
+          "bin": false,
+          "kind": "code",
+          "system": "vault-index"
+        },
+        {
+          "path": "docs/plans/10-vault/11-record-form/final-implementation.md",
+          "add": 70,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "vault/api/vault.api",
+          "add": 58,
+          "del": 11,
+          "bin": false,
+          "kind": "dump",
+          "system": "vault-index"
+        },
+        {
+          "path": "vault/src/main/read/Reader.txt",
+          "add": 17,
+          "del": 31,
+          "bin": false,
+          "kind": "code",
+          "system": "vault"
+        },
+        {
+          "path": "vault/src/test/record/KeyTest.txt",
+          "add": 48,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "vault-index"
+        },
+        {
+          "path": "vault/src/main/record/Key.txt",
+          "add": 38,
+          "del": 9,
+          "bin": false,
+          "kind": "code",
+          "system": "vault-index"
+        },
+        {
+          "path": "vault/src/main/record/Length.txt",
+          "add": 44,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "vault-index"
+        },
+        {
+          "path": "docs/images/record.png",
+          "add": 0,
+          "del": 0,
+          "bin": true,
+          "kind": "documents",
+          "system": null
+        }
+      ],
+      "rest": {
+        "files": 13,
+        "add": 193,
+        "del": 57
+      }
+    }
   },
   "systems": [
     {
@@ -66,7 +510,9 @@
     "boards": {},
     "pages": {
       "vault-index": "../../../dashboards/vault-index/index.html"
-    }
+    },
+    "repoBoard": "../../../dashboards/index.html",
+    "workBoard": "../../index.html"
   },
   "issueBoards": {
     "12": "../12-index/dashboard.html"
@@ -119,6 +565,14 @@
     {
       "label": "What was built",
       "path": "final-implementation.md"
+    },
+    {
+      "label": "What it asks of others",
+      "path": "impact.md",
+      "note": "Who sees the change, and what each must do."
+    },
+    {
+      "label": "A letter to the translators"
     }
   ],
   "rows": [
@@ -841,5 +1295,656 @@
         }
       ]
     }
+  },
+  "impact": {
+    "basis": "as-built",
+    "summary": "A record has one form: its length stands before its text, so that a text of two lines is one record.",
+    "none": null,
+    "release": {
+      "bump": "feat",
+      "version": "vault 0.2.0",
+      "rides": "0.2.0",
+      "note": "The branch sets `0.2.0` once, for all of its units."
+    },
+    "downstream": [
+      {
+        "who": "Programs that write a vault",
+        "kind": "consumer",
+        "system": "vault-index",
+        "effect": "additive",
+        "summary": "They may hand over a text of several lines.",
+        "link": "impact.md#1-who-sees-it"
+      },
+      {
+        "who": "Programs that split a vault's file at its lines",
+        "kind": "consumer",
+        "system": null,
+        "effect": "behaviour",
+        "compat": "breaking",
+        "summary": "A record may hold a line's end, so a split cuts it.",
+        "link": "impact.md#1-who-sees-it"
+      },
+      {
+        "who": "The index of a vault",
+        "kind": "system",
+        "system": "vault-index",
+        "effect": "behaviour",
+        "compat": "compatible",
+        "summary": "It is made again once, since every record stands at another place."
+      },
+      {
+        "who": "`com.example:vault`",
+        "kind": "artifact",
+        "system": "vault-index",
+        "effect": "additive",
+        "summary": "Gains the form of a record."
+      },
+      {
+        "who": "`other-owner/example-app`",
+        "kind": "repository",
+        "system": null,
+        "effect": "none",
+        "summary": "Reads through the vault and never the file."
+      },
+      {
+        "who": "People who mend a vault by hand",
+        "kind": "operator",
+        "system": null,
+        "effect": "breaking",
+        "summary": "A length written wrong hides what follows it.",
+        "link": "impact.md#1-who-sees-it"
+      },
+      {
+        "who": "The translators of the guide",
+        "kind": "translator",
+        "system": null,
+        "effect": "none",
+        "summary": "One paragraph is new."
+      }
+    ],
+    "adaptation": [
+      {
+        "who": "Programs that split a vault's file at its lines",
+        "need": "required",
+        "system": null,
+        "compat": "breaking",
+        "summary": "Read records through the vault.",
+        "link": "impact.md#2-what-each-must-do"
+      },
+      {
+        "who": "Programs that write a vault",
+        "need": "none",
+        "system": "vault-index",
+        "summary": "Nothing: the older call stands."
+      }
+    ],
+    "api": [
+      {
+        "surface": "`RecordForm`, the form of a record",
+        "change": "added",
+        "tier": "stable-core",
+        "extendTier": "supported-extension",
+        "system": "vault-index",
+        "summary": "`@SubclassOptInRequired(RecordExtension::class)` guards a form of one's own.",
+        "link": "impact.md#3-the-surface"
+      },
+      {
+        "surface": "`RecordKey`, a record's own number",
+        "change": "added",
+        "tier": "supported-extension",
+        "compat": "notable",
+        "system": "vault-index",
+        "summary": "A key made from the text no longer compares."
+      },
+      {
+        "surface": "`RecordMark` and `Vault.form`",
+        "change": "added",
+        "tier": "stable-core",
+        "extendTier": "closed",
+        "system": "vault-index",
+        "summary": "Where a reader stopped, and the form a vault has."
+      },
+      {
+        "surface": "`Vault.read`",
+        "change": "changed",
+        "tier": "stable-core",
+        "extendTier": "closed",
+        "system": "vault-index",
+        "summary": "Returns a text with its line ends."
+      }
+    ],
+    "conversion": [
+      {
+        "what": "Read a vault's records through `Vault.read`, not line by line.",
+        "compat": "notable",
+        "link": "impact.md#4-moving-over"
+      },
+      {
+        "what": "Write a file of the first form again with `vault mend`."
+      }
+    ],
+    "changes": [
+      {
+        "what": "The programs that split the file were not in the plan",
+        "why": "One was found by the first review",
+        "when": "Quality Review 1",
+        "ref": "PR #51",
+        "entry": "downstream.1"
+      },
+      {
+        "what": "The index is made again once",
+        "why": "Every record moved",
+        "when": "Stage S1",
+        "system": "vault-index"
+      }
+    ],
+    "source": "impact.md",
+    "link": "impact.md",
+    "dump": {
+      "computed": {
+        "base": "1a2b3c4",
+        "merge": "6f7a8b9",
+        "from": "git"
+      },
+      "dumps": [
+        {
+          "path": "vault/api/vault.api",
+          "module": "vault",
+          "changed": true,
+          "before": {
+            "lines": 188,
+            "classes": 14,
+            "members": 82
+          },
+          "after": {
+            "lines": 235,
+            "classes": 22,
+            "members": 120
+          },
+          "classes": {
+            "added": [
+              "FormKt",
+              "Length",
+              "RecordForm",
+              "RecordForm$Text",
+              "RecordKey",
+              "RecordMark",
+              "Written"
+            ],
+            "removed": [
+              "LineEnd"
+            ]
+          },
+          "members": {
+            "added": 31,
+            "removed": [
+              "LineEnd public fun <init> ()V",
+              "Vault public fun lines ()Ljava/util/List;"
+            ]
+          },
+          "addedKinds": {
+            "interface": 1,
+            "abstract": 1,
+            "open": 1,
+            "final": 2,
+            "annotation": 1,
+            "nested": 1
+          },
+          "seams": [
+            {
+              "name": "RecordForm",
+              "kind": "interface",
+              "members": 2,
+              "implementations": [
+                {
+                  "name": "RecordForm.Text",
+                  "nested": true,
+                  "isNew": true
+                }
+              ],
+              "takenBy": [
+                "Vault.write"
+              ],
+              "returnedBy": [
+                "Vault.form"
+              ]
+            },
+            {
+              "name": "RecordKey",
+              "kind": "abstract",
+              "members": 3,
+              "implementations": [],
+              "takenBy": [],
+              "returnedBy": []
+            }
+          ],
+          "moved": {
+            "in": [
+              {
+                "path": "reader/api/reader.api",
+                "classes": 2,
+                "members": 9
+              }
+            ],
+            "out": []
+          }
+        },
+        {
+          "path": "vault-form/api/vault-form.api",
+          "module": "vault-form",
+          "changed": true,
+          "before": null,
+          "after": {
+            "lines": 22,
+            "classes": 3,
+            "members": 11
+          },
+          "classes": {
+            "added": [
+              "PlainText",
+              "TextForm",
+              "TextFormKt"
+            ],
+            "removed": []
+          },
+          "members": {
+            "added": 11,
+            "removed": []
+          },
+          "addedKinds": {
+            "interface": 1,
+            "final": 2
+          },
+          "seams": [
+            {
+              "name": "TextForm",
+              "kind": "interface",
+              "members": 2,
+              "implementations": [
+                {
+                  "name": "PlainText",
+                  "nested": false,
+                  "isNew": true
+                }
+              ],
+              "takenBy": [],
+              "returnedBy": [
+                "TextFormKt.formOf"
+              ]
+            }
+          ]
+        },
+        {
+          "path": "reader/api/reader.api",
+          "module": "reader",
+          "changed": false,
+          "before": {
+            "lines": 160,
+            "classes": 19,
+            "members": 88
+          },
+          "after": {
+            "lines": 120,
+            "classes": 17,
+            "members": 79
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": [],
+          "moved": {
+            "in": [],
+            "out": [
+              {
+                "path": "vault/api/vault.api",
+                "classes": 2,
+                "members": 9
+              }
+            ]
+          }
+        },
+        {
+          "path": "tools/api/tools.api",
+          "module": "tools",
+          "changed": false,
+          "before": {
+            "lines": 40,
+            "classes": 5,
+            "members": 21
+          },
+          "after": {
+            "lines": 34,
+            "classes": 4,
+            "members": 18
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": [],
+          "moved": {
+            "in": [],
+            "out": [
+              {
+                "path": "vault-check/api/vault-check.api",
+                "classes": 1,
+                "members": 3
+              }
+            ]
+          }
+        },
+        {
+          "path": "vault-check/api/vault-check.api",
+          "module": "vault-check",
+          "changed": false,
+          "before": {
+            "lines": 12,
+            "classes": 2,
+            "members": 4
+          },
+          "after": {
+            "lines": 18,
+            "classes": 3,
+            "members": 7
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": [],
+          "moved": {
+            "in": [
+              {
+                "path": "tools/api/tools.api",
+                "classes": 1,
+                "members": 3
+              }
+            ],
+            "out": []
+          }
+        },
+        {
+          "path": "site/api/site.api",
+          "module": "site",
+          "changed": false,
+          "before": {
+            "lines": 61,
+            "classes": 7,
+            "members": 33
+          },
+          "after": {
+            "lines": 61,
+            "classes": 7,
+            "members": 33
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        }
+      ]
+    }
+  },
+  "tests": {
+    "base": "feat/issue-10-vault",
+    "updated": "2027-02-26T13:50:00Z",
+    "added": [
+      {
+        "class": "vault.record.FormTest",
+        "module": "vault",
+        "testSet": "gating",
+        "path": "vault/src/test/record/FormTest.txt",
+        "tests": 9,
+        "rows": [
+          "record-form"
+        ],
+        "stage": "S2",
+        "result": {
+          "state": "passed",
+          "passed": 9,
+          "pass": 2,
+          "at": "2027-02-26T13:50:00Z",
+          "note": "Run again once the end of a record was checked."
+        }
+      },
+      {
+        "class": "vault.record.KeyTest",
+        "module": "vault",
+        "testSet": "component",
+        "path": "vault/src/test/record/KeyTest.txt",
+        "tests": 5,
+        "rows": [
+          "record-key",
+          "old-key"
+        ],
+        "stage": "S2",
+        "result": {
+          "passed": 4,
+          "failed": 0,
+          "skipped": 1,
+          "pass": 2,
+          "at": "2027-02-26T13:50:00Z"
+        }
+      },
+      {
+        "class": "vault.read.ReadTwiceTest",
+        "module": "vault",
+        "testLevel": "4a",
+        "path": "vault/src/test/read/ReadTwiceTest.txt",
+        "tests": 2,
+        "rows": [
+          "record-form",
+          "record-mark"
+        ],
+        "stage": "S2",
+        "result": {
+          "state": "passed",
+          "passed": 2,
+          "pass": 2
+        }
+      },
+      {
+        "class": "form.test.js",
+        "module": "tools",
+        "testSet": "gating",
+        "path": "tools/test/gating/form.test.js",
+        "tests": 3,
+        "rows": [
+          "record-tests"
+        ],
+        "result": {
+          "state": "passed",
+          "passed": 3,
+          "pass": 2
+        }
+      },
+      {
+        "class": "form.test.js",
+        "module": "tools",
+        "testSet": "component",
+        "path": "tools/test/component/form.test.js",
+        "tests": 4,
+        "rows": [
+          "record-tests"
+        ],
+        "result": {
+          "state": "passed",
+          "passed": 4,
+          "pass": 2
+        }
+      },
+      {
+        "class": "MarkTest",
+        "module": "vault",
+        "testSet": "gating",
+        "tests": 0,
+        "rows": [
+          "record-mark"
+        ],
+        "result": {
+          "state": "skipped"
+        }
+      },
+      {
+        "class": "MarkTest",
+        "module": "vault",
+        "testSet": "component",
+        "rows": [
+          "record-mark"
+        ],
+        "result": {
+          "state": "passed"
+        }
+      },
+      {
+        "class": "vault.record.OldFormTest",
+        "module": "vault",
+        "tests": 1,
+        "rows": [
+          "old-form"
+        ],
+        "result": {
+          "state": "passed",
+          "passed": 1,
+          "pass": 2
+        }
+      }
+    ],
+    "amended": [],
+    "relevant": [
+      {
+        "class": "vault.record.FormTest",
+        "module": "vault",
+        "testSet": "gating",
+        "path": "vault/src/test/record/FormTest.txt",
+        "tests": 9,
+        "rows": [
+          "record-form"
+        ],
+        "result": {
+          "state": "passed",
+          "passed": 9,
+          "pass": 2
+        }
+      }
+    ],
+    "other": null
+  },
+  "roadmap": {
+    "issue": 10,
+    "title": "Vault: keep every record once",
+    "asOf": "2027-03-12T08:15:00Z",
+    "items": [
+      {
+        "issue": 11,
+        "title": "Vault: the record's form",
+        "state": "closed",
+        "ref": "../roadmap.md#1-the-records-form",
+        "section": "The record's form"
+      },
+      {
+        "issue": 12,
+        "title": "Vault: the index",
+        "state": "open"
+      },
+      {
+        "issue": 13,
+        "title": "Vault: writing",
+        "state": "open"
+      },
+      {
+        "issue": 14,
+        "title": "Vault: compaction",
+        "state": "open"
+      },
+      {
+        "issue": 15,
+        "title": "Vault: export",
+        "state": "open"
+      },
+      {
+        "issue": 16,
+        "title": "Vault: the old importer's format",
+        "state": "closed",
+        "stateReason": "not_planned"
+      },
+      {
+        "issue": 32,
+        "title": "Document the vault",
+        "state": "open"
+      },
+      {
+        "issue": 33,
+        "title": "A second index",
+        "state": "closed",
+        "stateReason": "not_planned"
+      },
+      {
+        "issue": 34,
+        "title": "Name the record's parts",
+        "state": "closed"
+      },
+      {
+        "issue": 5,
+        "repo": "other-owner/example-lib",
+        "title": "Give the record a checksum",
+        "state": "open"
+      }
+    ]
+  },
+  "followUps": [
+    {
+      "issue": 34,
+      "title": "Name the record's parts",
+      "note": "It landed together with this issue."
+    },
+    {
+      "issue": 5,
+      "repo": "other-owner/example-lib",
+      "title": "Give the record a checksum",
+      "note": "A length says where a record ends, and not that it is whole."
+    },
+    {
+      "name": "mend-in-place",
+      "note": "Mend a vault's file without a second copy."
+    }
+  ],
+  "notes": {
+    "first form": "A record of the first form ends at its line's end.",
+    "paths": [
+      "`record` stands for `vault/src/main/record`.",
+      "Line numbers are those of the baseline."
+    ],
+    "corrections": [
+      {
+        "what": "The guide named the sign that was declined.",
+        "when": "2027-02-26T14:30:00Z"
+      },
+      {
+        "what": "The first example held two records."
+      }
+    ]
   }
 }

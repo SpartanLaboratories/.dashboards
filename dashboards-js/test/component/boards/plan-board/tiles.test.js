@@ -2,7 +2,7 @@
 // and its Tracer, or why it has none.
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { kpiTiles } from "../../../../src/boards/plan-board/tiles.js";
+import { kpiTiles, resultOf } from "../../../../src/boards/plan-board/tiles.js";
 import { timelineOf, tracingsOf } from "../../../../src/boards/plan-board/timeline.js";
 import { at, elementsOf, lines, wordsOf } from "../trees.js";
 import { boardOf } from "./models.js";
@@ -232,6 +232,54 @@ describe("src/boards/plan-board/tiles.js", () => {
     ]);
     const one = tileIn("reviews", { wip: { step: "document", qa: qa.slice(2, 4) } });
     assert.equal(wordsOf(at("tile/reviews", one)).includes("pass by pass"), false);
+  });
+
+  it("reads how a review ended by the route it is handed", () => {
+    const refused = { pass: 1, verdict: "changes-requested", findings: [], severity: [] };
+    /** @param {string} [route] @param {object} [more]  of the review */
+    const ended = (route, more = {}) => resultOf({ ...refused, ...more }, { route, over: false });
+    // Changes requested: answered on the spot, minor findings only; by any other route, or none, other findings.
+    assert.deepEqual(
+      ["on-the-spot", "full", "odd", undefined].map((route) => ended(route)),
+      ["minor", "other", "other", "other"],
+    );
+    // The route is the one handed, whatever the review's own says.
+    assert.equal(ended(undefined, { route: "on-the-spot" }), "other");
+    assert.equal(ended("on-the-spot", { route: "full" }), "minor");
+    // Findings that are all minor read so by any route.
+    assert.equal(ended("full", { severity: [["minor", 2]] }), "minor");
+    assert.equal(
+      ended("full", {
+        severity: [
+          ["minor", 2],
+          ["other", 1],
+        ],
+      }),
+      "other",
+    );
+    // A review left running: none on a run that is over, running on one that goes on; an approved one passed.
+    const running = { ...refused, verdict: "running" };
+    assert.deepEqual(
+      [true, false].map((over) => resultOf(running, { route: "on-the-spot", over })),
+      ["none", "running"],
+    );
+    assert.equal(resultOf({ ...refused, verdict: "approved" }, { route: undefined, over: true }), "pass");
+  });
+
+  it("takes a review's route from the fix that answers it", () => {
+    // A review with no route of its own and no finding by its severity.
+    const qa = [{ pass: 1, verdict: "changes-requested" }];
+    /** @param {object} wip */
+    const slot = (wip) => {
+      const bar = partOf(tileIn("reviews", { wip: { step: "remediation", qa, ...wip } }), "bar");
+      return bar?.kind === "SlotBar" ? (bar.slots ?? []).map(({ text }) => text) : [];
+    };
+    assert.deepEqual(slot({ remediation: { pass: 1, route: "on-the-spot" } }), [
+      "Quality Review 1: minor findings only",
+    ]);
+    assert.deepEqual(slot({ remediation: { pass: 1, route: "full" } }), ["Quality Review 1: other findings"]);
+    // With no fix, other findings.
+    assert.deepEqual(slot({}), ["Quality Review 1: other findings"]);
   });
 
   it("shows a review that runs, that has no verdict and that is fixed in place", () => {

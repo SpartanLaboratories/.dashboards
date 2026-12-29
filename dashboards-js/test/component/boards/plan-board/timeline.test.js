@@ -204,6 +204,16 @@ describe("src/boards/plan-board/timeline.js", () => {
     const later = { sizing: [{ since: at("09:00") }], plan: [{ since: at("10:30"), ended: at("12:00") }] };
     const ended = { asBuilt: { approx: [{ step: "sizing", ended: at("11:00"), source: "arrival" }] } };
     assert.deepEqual(visits({ ...wip, history: later }, ended)[0], ["Sizing", "09:00 exact", "11:00 approx", 7200]);
+    // Two approximate bounds out of order: neither holds the other.
+    const both = { sizing: [{ since: at("09:00") }], plan: [{ ended: at("12:00") }] };
+    const crossed = [
+      { step: "sizing", ended: at("11:00"), source: "arrival" },
+      { step: "plan", since: at("10:30"), source: "arrival" },
+    ];
+    assert.deepEqual(visits({ ...wip, steps: ["sizing", "plan"], history: both }, { asBuilt: { approx: crossed } }), [
+      ["Sizing", "09:00 exact", "11:00 approx", 7200],
+      ["Plan", "10:30 approx", "12:00 exact", 5400],
+    ]);
   });
 
   it("says a step was under way by its first commit", () => {

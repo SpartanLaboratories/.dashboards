@@ -96,10 +96,21 @@ export const readMilestones = listOf(
 );
 
 /**
- * Reads the trail of a board or of a run's mirror. A value that is no list is a field-type.
+ * Reads the trail of a run's mirror, which holds no phase. A value that is no list is a field-type.
  * @type {Reader<readonly Model.TrailLine[]>}
  */
 export const readTrail = listOf(objectOf({ date: readMoment, label: readText, ref: readText }));
+
+/**
+ * Reads the board's own trail, the column of each line held as its phase: a line is placed by its label alone, and one
+ * that held a column would be placed by it, as a milestone is. A value that is no list is a field-type.
+ * @type {Reader<readonly Model.PhasedLine[]>}
+ */
+export const readPhasedTrail = listOf(
+  made(objectOf({ date: readMoment, label: readText, ref: readText, column: readText }), ({ column, ...line }) =>
+    Object.freeze({ ...line, ...(column === undefined ? {} : { phase: column }) }),
+  ),
+);
 //endregion
 
 //region Questions and points

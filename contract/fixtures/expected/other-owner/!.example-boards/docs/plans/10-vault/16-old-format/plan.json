@@ -1544,6 +1544,1094 @@
           ]
         }
       ]
+    },
+    {
+      "kind": "Tab",
+      "key": "tab/decisions",
+      "text": "Decisions",
+      "children": [
+        {
+          "kind": "Text",
+          "key": "decisions/lede",
+          "text": "Declined options stay on record: a later plan argues against them before reopening a question."
+        },
+        {
+          "kind": "Group",
+          "key": "decisions/shown",
+          "children": [
+            {
+              "kind": "Tab",
+              "key": "decisions/shown/all",
+              "text": "all 1",
+              "children": [
+                {
+                  "kind": "Row",
+                  "key": "decisions/shown/all/option/old-records/reader",
+                  "subject": "option:old-records/reader",
+                  "action": {
+                    "kind": "select",
+                    "keys": [
+                      "option:old-records/reader"
+                    ]
+                  },
+                  "text": "A reader of its own",
+                  "children": [
+                    {
+                      "kind": "Cell",
+                      "key": "decisions/shown/all/option/old-records/reader/row",
+                      "text": "Row",
+                      "children": [
+                        {
+                          "kind": "Text",
+                          "key": "decisions/shown/all/option/old-records/reader/row/name",
+                          "text": "Records of the old form"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Cell",
+                      "key": "decisions/shown/all/option/old-records/reader/option",
+                      "text": "Option",
+                      "children": [
+                        {
+                          "kind": "Group",
+                          "key": "decisions/shown/all/option/old-records/reader/option/name",
+                          "place": {
+                            "kind": "wrap"
+                          },
+                          "children": [
+                            {
+                              "kind": "Text",
+                              "key": "decisions/shown/all/option/old-records/reader/option/name/1",
+                              "text": "A reader of its own"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Cell",
+                      "key": "decisions/shown/all/option/old-records/reader/verdict",
+                      "text": "Verdict",
+                      "children": [
+                        {
+                          "kind": "Pill",
+                          "key": "decisions/shown/all/option/old-records/reader/verdict/pill",
+                          "tone": "good",
+                          "text": "accepted",
+                          "glyph": "✓"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Cell",
+                      "key": "decisions/shown/all/option/old-records/reader/why",
+                      "text": "Why",
+                      "children": [
+                        {
+                          "kind": "Group",
+                          "key": "decisions/shown/all/option/old-records/reader/why/text",
+                          "place": {
+                            "kind": "wrap"
+                          },
+                          "children": [
+                            {
+                              "kind": "Text",
+                              "key": "decisions/shown/all/option/old-records/reader/why/text/1",
+                              "text": "The two forms share nothing."
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "Tab",
+              "key": "decisions/shown/accepted",
+              "text": "accepted 1",
+              "children": [
+                {
+                  "kind": "Row",
+                  "key": "decisions/shown/accepted/option/old-records/reader",
+                  "subject": "option:old-records/reader",
+                  "action": {
+                    "kind": "select",
+                    "keys": [
+                      "option:old-records/reader"
+                    ]
+                  },
+                  "text": "A reader of its own",
+                  "children": [
+                    {
+                      "kind": "Cell",
+                      "key": "decisions/shown/accepted/option/old-records/reader/row",
+                      "text": "Row",
+                      "children": [
+                        {
+                          "kind": "Text",
+                          "key": "decisions/shown/accepted/option/old-records/reader/row/name",
+                          "text": "Records of the old form"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Cell",
+                      "key": "decisions/shown/accepted/option/old-records/reader/option",
+                      "text": "Option",
+                      "children": [
+                        {
+                          "kind": "Group",
+                          "key": "decisions/shown/accepted/option/old-records/reader/option/name",
+                          "place": {
+                            "kind": "wrap"
+                          },
+                          "children": [
+                            {
+                              "kind": "Text",
+                              "key": "decisions/shown/accepted/option/old-records/reader/option/name/1",
+                              "text": "A reader of its own"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Cell",
+                      "key": "decisions/shown/accepted/option/old-records/reader/verdict",
+                      "text": "Verdict",
+                      "children": [
+                        {
+                          "kind": "Pill",
+                          "key": "decisions/shown/accepted/option/old-records/reader/verdict/pill",
+                          "tone": "good",
+                          "text": "accepted",
+                          "glyph": "✓"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Cell",
+                      "key": "decisions/shown/accepted/option/old-records/reader/why",
+                      "text": "Why",
+                      "children": [
+                        {
+                          "kind": "Group",
+                          "key": "decisions/shown/accepted/option/old-records/reader/why/text",
+                          "place": {
+                            "kind": "wrap"
+                          },
+                          "children": [
+                            {
+                              "kind": "Text",
+                              "key": "decisions/shown/accepted/option/old-records/reader/why/text/1",
+                              "text": "The two forms share nothing."
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "Legend",
+          "key": "decisions/legend/systems",
+          "text": "Systems",
+          "children": [
+            {
+              "kind": "Group",
+              "key": "decisions/legend/systems/neutral",
+              "place": {
+                "kind": "wrap"
+              },
+              "children": [
+                {
+                  "kind": "Box",
+                  "key": "decisions/legend/systems/neutral/sample"
+                },
+                {
+                  "kind": "Text",
+                  "key": "decisions/legend/systems/neutral/words",
+                  "text": "no system colour",
+                  "role": "label"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "Legend",
+          "key": "decisions/legend/options",
+          "text": "Options",
+          "children": [
+            {
+              "kind": "Group",
+              "key": "decisions/legend/options/accepted",
+              "place": {
+                "kind": "wrap"
+              },
+              "children": [
+                {
+                  "kind": "Box",
+                  "key": "decisions/legend/options/accepted/sample",
+                  "tone": "good"
+                },
+                {
+                  "kind": "Text",
+                  "key": "decisions/legend/options/accepted/words",
+                  "text": "✓ accepted, the option the verdict took",
+                  "role": "label"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "Tab",
+      "key": "tab/as-built",
+      "text": "As built",
+      "children": [
+        {
+          "kind": "Tab",
+          "key": "tab/as-built/final",
+          "text": "Final state",
+          "children": [
+            {
+              "kind": "Text",
+              "key": "final/lede",
+              "text": "The verdict is never edited to match what was built: every difference lives here."
+            },
+            {
+              "kind": "Group",
+              "key": "final/shown",
+              "children": [
+                {
+                  "kind": "Tab",
+                  "key": "final/shown/all",
+                  "text": "all 2",
+                  "children": [
+                    {
+                      "kind": "Card",
+                      "key": "final/shown/all/row/old-records",
+                      "subject": "row:old-records",
+                      "action": {
+                        "kind": "select",
+                        "keys": [
+                          "row:old-records"
+                        ]
+                      },
+                      "text": "Records of the old form",
+                      "children": [
+                        {
+                          "kind": "Group",
+                          "key": "final/shown/all/row/old-records/state",
+                          "place": {
+                            "kind": "wrap"
+                          },
+                          "children": [
+                            {
+                              "kind": "Pill",
+                              "key": "final/shown/all/row/old-records/state/pill",
+                              "tone": "critical",
+                              "text": "dropped",
+                              "glyph": "✕"
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "Group",
+                          "key": "final/shown/all/row/old-records/text",
+                          "place": {
+                            "kind": "wrap"
+                          },
+                          "children": [
+                            {
+                              "kind": "Text",
+                              "key": "final/shown/all/row/old-records/text/1",
+                              "text": "Not built: nothing writes the old form any more."
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Card",
+                      "key": "final/shown/all/row/old-dates",
+                      "subject": "row:old-dates",
+                      "action": {
+                        "kind": "select",
+                        "keys": [
+                          "row:old-dates"
+                        ]
+                      },
+                      "text": "Dates with no zone",
+                      "children": [
+                        {
+                          "kind": "Group",
+                          "key": "final/shown/all/row/old-dates/state",
+                          "place": {
+                            "kind": "wrap"
+                          },
+                          "children": [
+                            {
+                              "kind": "Pill",
+                              "key": "final/shown/all/row/old-dates/state/pill",
+                              "tone": "critical",
+                              "text": "dropped",
+                              "glyph": "✕"
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "Group",
+                          "key": "final/shown/all/row/old-dates/text",
+                          "place": {
+                            "kind": "wrap"
+                          },
+                          "children": [
+                            {
+                              "kind": "Text",
+                              "key": "final/shown/all/row/old-dates/text/1",
+                              "text": "Not built, with the reader."
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "Tab",
+                  "key": "final/shown/dropped",
+                  "text": "dropped 2",
+                  "children": [
+                    {
+                      "kind": "Card",
+                      "key": "final/shown/dropped/row/old-records",
+                      "subject": "row:old-records",
+                      "action": {
+                        "kind": "select",
+                        "keys": [
+                          "row:old-records"
+                        ]
+                      },
+                      "text": "Records of the old form",
+                      "children": [
+                        {
+                          "kind": "Group",
+                          "key": "final/shown/dropped/row/old-records/state",
+                          "place": {
+                            "kind": "wrap"
+                          },
+                          "children": [
+                            {
+                              "kind": "Pill",
+                              "key": "final/shown/dropped/row/old-records/state/pill",
+                              "tone": "critical",
+                              "text": "dropped",
+                              "glyph": "✕"
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "Group",
+                          "key": "final/shown/dropped/row/old-records/text",
+                          "place": {
+                            "kind": "wrap"
+                          },
+                          "children": [
+                            {
+                              "kind": "Text",
+                              "key": "final/shown/dropped/row/old-records/text/1",
+                              "text": "Not built: nothing writes the old form any more."
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Card",
+                      "key": "final/shown/dropped/row/old-dates",
+                      "subject": "row:old-dates",
+                      "action": {
+                        "kind": "select",
+                        "keys": [
+                          "row:old-dates"
+                        ]
+                      },
+                      "text": "Dates with no zone",
+                      "children": [
+                        {
+                          "kind": "Group",
+                          "key": "final/shown/dropped/row/old-dates/state",
+                          "place": {
+                            "kind": "wrap"
+                          },
+                          "children": [
+                            {
+                              "kind": "Pill",
+                              "key": "final/shown/dropped/row/old-dates/state/pill",
+                              "tone": "critical",
+                              "text": "dropped",
+                              "glyph": "✕"
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "Group",
+                          "key": "final/shown/dropped/row/old-dates/text",
+                          "place": {
+                            "kind": "wrap"
+                          },
+                          "children": [
+                            {
+                              "kind": "Text",
+                              "key": "final/shown/dropped/row/old-dates/text/1",
+                              "text": "Not built, with the reader."
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "Legend",
+              "key": "final/legend/systems",
+              "text": "Systems",
+              "children": [
+                {
+                  "kind": "Group",
+                  "key": "final/legend/systems/neutral",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Box",
+                      "key": "final/legend/systems/neutral/sample"
+                    },
+                    {
+                      "kind": "Text",
+                      "key": "final/legend/systems/neutral/words",
+                      "text": "no system colour",
+                      "role": "label"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "Legend",
+              "key": "final/legend/states",
+              "text": "States",
+              "children": [
+                {
+                  "kind": "Group",
+                  "key": "final/legend/states/dropped",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Box",
+                      "key": "final/legend/states/dropped/sample",
+                      "tone": "critical"
+                    },
+                    {
+                      "kind": "Text",
+                      "key": "final/legend/states/dropped/words",
+                      "text": "✕ dropped, not built, with the reason",
+                      "role": "label"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "Tab",
+          "key": "tab/as-built/who",
+          "text": "Who feels it",
+          "children": [
+            {
+              "kind": "Card",
+              "key": "who/none",
+              "text": "No downstream impact recorded yet.",
+              "children": [
+                {
+                  "kind": "Text",
+                  "key": "who/none/words",
+                  "text": "Filled from consequences.md when the plan is accepted, as Consequences is."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "Tab",
+          "key": "tab/as-built/consequences",
+          "text": "Consequences",
+          "children": [
+            {
+              "kind": "Text",
+              "key": "consequences/lede",
+              "text": "The change's impact as best known now. How it differed from the plan is under Final state."
+            },
+            {
+              "kind": "Card",
+              "key": "consequences/none",
+              "text": "No downstream impact recorded yet.",
+              "children": [
+                {
+                  "kind": "Text",
+                  "key": "consequences/none/source",
+                  "text": "Source: nothing written so far (the run is at Cancelled)."
+                },
+                {
+                  "kind": "Text",
+                  "key": "consequences/none/words",
+                  "text": "This Tab is filled from consequences.md, and plan.md where it states API or migration facts, when the plan is accepted, and reconciled from final-implementation.md at the landing."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "Tab",
+          "key": "tab/as-built/how-built",
+          "text": "How it was built",
+          "children": [
+            {
+              "kind": "Text",
+              "key": "how-built/lede",
+              "text": "Each Row against the implementation stages that build it."
+            },
+            {
+              "kind": "Group",
+              "key": "how-built/facts",
+              "place": {
+                "kind": "wrap"
+              },
+              "children": [
+                {
+                  "kind": "Text",
+                  "key": "how-built/facts/size",
+                  "text": "3 stages × 2 Rows"
+                },
+                {
+                  "kind": "Text",
+                  "key": "how-built/facts/several",
+                  "text": "1 Row built across two stages or more"
+                },
+                {
+                  "kind": "Text",
+                  "key": "how-built/facts/none",
+                  "text": "every Row to be built is named by a stage"
+                }
+              ]
+            },
+            {
+              "kind": "Group",
+              "key": "how-built/rows",
+              "children": [
+                {
+                  "kind": "Row",
+                  "key": "how-built/head",
+                  "text": "Row",
+                  "children": [
+                    {
+                      "kind": "Cell",
+                      "key": "how-built/head/stage/S1",
+                      "subject": "stage:S1",
+                      "action": {
+                        "kind": "select",
+                        "keys": [
+                          "stage:S1"
+                        ]
+                      },
+                      "text": "S1",
+                      "children": [
+                        {
+                          "kind": "Text",
+                          "key": "how-built/head/stage/S1/name",
+                          "text": "The reader",
+                          "role": "caption"
+                        },
+                        {
+                          "kind": "Group",
+                          "key": "how-built/head/stage/S1/line",
+                          "place": {
+                            "kind": "wrap"
+                          },
+                          "children": [
+                            {
+                              "kind": "Pill",
+                              "key": "how-built/head/stage/S1/line/state",
+                              "tone": "strong-neutral",
+                              "text": "done",
+                              "glyph": "✓"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Cell",
+                      "key": "how-built/head/stage/S2",
+                      "subject": "stage:S2",
+                      "action": {
+                        "kind": "select",
+                        "keys": [
+                          "stage:S2"
+                        ]
+                      },
+                      "text": "S2",
+                      "children": [
+                        {
+                          "kind": "Text",
+                          "key": "how-built/head/stage/S2/name",
+                          "text": "Dates with no zone",
+                          "role": "caption"
+                        },
+                        {
+                          "kind": "Group",
+                          "key": "how-built/head/stage/S2/line",
+                          "place": {
+                            "kind": "wrap"
+                          },
+                          "children": [
+                            {
+                              "kind": "Pill",
+                              "key": "how-built/head/stage/S2/line/state",
+                              "state": "planned",
+                              "text": "not finished when the run ended",
+                              "glyph": "…"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Cell",
+                      "key": "how-built/head/stage/S3",
+                      "subject": "stage:S3",
+                      "action": {
+                        "kind": "select",
+                        "keys": [
+                          "stage:S3"
+                        ]
+                      },
+                      "text": "S3",
+                      "children": [
+                        {
+                          "kind": "Text",
+                          "key": "how-built/head/stage/S3/name",
+                          "text": "The check",
+                          "role": "caption"
+                        },
+                        {
+                          "kind": "Group",
+                          "key": "how-built/head/stage/S3/line",
+                          "place": {
+                            "kind": "wrap"
+                          },
+                          "children": [
+                            {
+                              "kind": "Tag",
+                              "key": "how-built/head/stage/S3/line/kind",
+                              "text": "check"
+                            },
+                            {
+                              "kind": "Pill",
+                              "key": "how-built/head/stage/S3/line/state",
+                              "state": "planned",
+                              "text": "not finished when the run ended",
+                              "glyph": "…"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "Text",
+                  "key": "how-built/group/Code",
+                  "text": "Code · 2 Rows",
+                  "role": "heading"
+                },
+                {
+                  "kind": "Row",
+                  "key": "how-built/row/old-records",
+                  "subject": "row:old-records",
+                  "action": {
+                    "kind": "select",
+                    "keys": [
+                      "row:old-records"
+                    ]
+                  },
+                  "text": "Records of the old form",
+                  "children": [
+                    {
+                      "kind": "Cell",
+                      "key": "how-built/row/old-records/stage/S1",
+                      "tone": "strong-neutral",
+                      "subject": "cell:old-records/S1",
+                      "action": {
+                        "kind": "select",
+                        "keys": [
+                          "cell:old-records/S1",
+                          "row:old-records",
+                          "stage:S1"
+                        ]
+                      },
+                      "text": "S1",
+                      "children": [
+                        {
+                          "kind": "Pill",
+                          "key": "how-built/row/old-records/stage/S1/state",
+                          "tone": "strong-neutral",
+                          "text": "done",
+                          "glyph": "✓"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Cell",
+                      "key": "how-built/row/old-records/end",
+                      "text": "As built",
+                      "children": [
+                        {
+                          "kind": "Pill",
+                          "key": "how-built/row/old-records/end/state",
+                          "tone": "critical",
+                          "text": "dropped",
+                          "glyph": "✕"
+                        },
+                        {
+                          "kind": "Text",
+                          "key": "how-built/row/old-records/end/count",
+                          "text": "1 stage",
+                          "role": "caption"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "Row",
+                  "key": "how-built/row/old-dates",
+                  "subject": "row:old-dates",
+                  "action": {
+                    "kind": "select",
+                    "keys": [
+                      "row:old-dates"
+                    ]
+                  },
+                  "text": "Dates with no zone",
+                  "children": [
+                    {
+                      "kind": "Cell",
+                      "key": "how-built/row/old-dates/stage/S1",
+                      "tone": "strong-neutral",
+                      "subject": "cell:old-dates/S1",
+                      "action": {
+                        "kind": "select",
+                        "keys": [
+                          "cell:old-dates/S1",
+                          "row:old-dates",
+                          "stage:S1"
+                        ]
+                      },
+                      "text": "S1",
+                      "children": [
+                        {
+                          "kind": "Pill",
+                          "key": "how-built/row/old-dates/stage/S1/state",
+                          "tone": "strong-neutral",
+                          "text": "done",
+                          "glyph": "✓"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Cell",
+                      "key": "how-built/row/old-dates/stage/S2",
+                      "state": "planned",
+                      "subject": "cell:old-dates/S2",
+                      "action": {
+                        "kind": "select",
+                        "keys": [
+                          "cell:old-dates/S2",
+                          "row:old-dates",
+                          "stage:S2"
+                        ]
+                      },
+                      "text": "S2",
+                      "children": [
+                        {
+                          "kind": "Pill",
+                          "key": "how-built/row/old-dates/stage/S2/state",
+                          "state": "planned",
+                          "text": "not finished when the run ended",
+                          "glyph": "…"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Cell",
+                      "key": "how-built/row/old-dates/end",
+                      "text": "As built",
+                      "children": [
+                        {
+                          "kind": "Pill",
+                          "key": "how-built/row/old-dates/end/state",
+                          "tone": "critical",
+                          "text": "dropped",
+                          "glyph": "✕"
+                        },
+                        {
+                          "kind": "Text",
+                          "key": "how-built/row/old-dates/end/count",
+                          "text": "2 stages",
+                          "role": "caption"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "Legend",
+              "key": "how-built/legend/systems",
+              "text": "Systems",
+              "children": [
+                {
+                  "kind": "Group",
+                  "key": "how-built/legend/systems/neutral",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Box",
+                      "key": "how-built/legend/systems/neutral/sample"
+                    },
+                    {
+                      "kind": "Text",
+                      "key": "how-built/legend/systems/neutral/words",
+                      "text": "no system colour",
+                      "role": "label"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "Legend",
+              "key": "how-built/legend/stages",
+              "text": "Stages",
+              "children": [
+                {
+                  "kind": "Group",
+                  "key": "how-built/legend/stages/done",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Box",
+                      "key": "how-built/legend/stages/done/sample",
+                      "tone": "strong-neutral"
+                    },
+                    {
+                      "kind": "Text",
+                      "key": "how-built/legend/stages/done/words",
+                      "text": "✓ done, a work stage finished (a check with no result recorded reads so too)",
+                      "role": "label"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Group",
+                  "key": "how-built/legend/stages/stopped",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Box",
+                      "key": "how-built/legend/stages/stopped/sample",
+                      "state": "planned"
+                    },
+                    {
+                      "kind": "Text",
+                      "key": "how-built/legend/stages/stopped/words",
+                      "text": "… not finished when the run ended, a stage not finished when the run ended",
+                      "role": "label"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "Legend",
+              "key": "how-built/legend/states",
+              "text": "States",
+              "children": [
+                {
+                  "kind": "Group",
+                  "key": "how-built/legend/states/dropped",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Box",
+                      "key": "how-built/legend/states/dropped/sample",
+                      "tone": "critical"
+                    },
+                    {
+                      "kind": "Text",
+                      "key": "how-built/legend/states/dropped/words",
+                      "text": "✕ dropped, not built, with the reason",
+                      "role": "label"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "Legend",
+              "key": "how-built/legend/matrix",
+              "text": "The Rows against the stages",
+              "children": [
+                {
+                  "kind": "Group",
+                  "key": "how-built/legend/matrix/empty",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Text",
+                      "key": "how-built/legend/matrix/empty/words",
+                      "text": "no Cell of a stage in a Row: the stage does not touch it",
+                      "role": "label"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Group",
+                  "key": "how-built/legend/matrix/count",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Text",
+                      "key": "how-built/legend/matrix/count/words",
+                      "text": "<n> stages, how many touch the Row",
+                      "role": "label"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "Panel",
+              "key": "how-built/lines",
+              "text": "The lines this change touched",
+              "children": [
+                {
+                  "kind": "Text",
+                  "key": "how-built/lines/none",
+                  "text": "Not recorded: the lines this change touched, folder by folder, were not read at its landing."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "Tab",
+      "key": "tab/tests",
+      "text": "Tests",
+      "children": [
+        {
+          "kind": "Text",
+          "key": "tests/lede",
+          "text": "What the change adds, amends and runs, by test set."
+        },
+        {
+          "kind": "Group",
+          "key": "tests/lists",
+          "children": [
+            {
+              "kind": "Tab",
+              "key": "tab/tests/added",
+              "text": "Added 0",
+              "children": [
+                {
+                  "kind": "Text",
+                  "key": "tests/added/none",
+                  "text": "No tests recorded on this board."
+                }
+              ]
+            },
+            {
+              "kind": "Tab",
+              "key": "tab/tests/amended",
+              "text": "Amended 0",
+              "children": [
+                {
+                  "kind": "Text",
+                  "key": "tests/amended/none",
+                  "text": "No tests recorded on this board."
+                }
+              ]
+            },
+            {
+              "kind": "Tab",
+              "key": "tab/tests/relevant",
+              "text": "Relevant 0",
+              "children": [
+                {
+                  "kind": "Text",
+                  "key": "tests/relevant/none",
+                  "text": "No tests recorded on this board."
+                }
+              ]
+            },
+            {
+              "kind": "Tab",
+              "key": "tab/tests/other",
+              "text": "Other 0",
+              "children": [
+                {
+                  "kind": "Text",
+                  "key": "tests/other/none",
+                  "text": "No tests recorded on this board."
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ],
   "inspector": [
@@ -1688,6 +2776,42 @@
               ]
             }
           ]
+        },
+        {
+          "kind": "Disclosure",
+          "key": "about/row/old-records/stages",
+          "text": "Its stages · 1",
+          "open": true,
+          "children": [
+            {
+              "kind": "Group",
+              "key": "about/row/old-records/stages/stage/S1",
+              "place": {
+                "kind": "wrap"
+              },
+              "children": [
+                {
+                  "kind": "Pill",
+                  "key": "about/row/old-records/stages/stage/S1/state",
+                  "tone": "strong-neutral",
+                  "text": "done",
+                  "glyph": "✓"
+                },
+                {
+                  "kind": "Text",
+                  "key": "about/row/old-records/stages/stage/S1/name",
+                  "subject": "stage:S1",
+                  "action": {
+                    "kind": "select",
+                    "keys": [
+                      "stage:S1"
+                    ]
+                  },
+                  "text": "The reader"
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -1809,6 +2933,70 @@
               ]
             }
           ]
+        },
+        {
+          "kind": "Disclosure",
+          "key": "about/row/old-dates/stages",
+          "text": "Its stages · 2",
+          "open": true,
+          "children": [
+            {
+              "kind": "Group",
+              "key": "about/row/old-dates/stages/stage/S1",
+              "place": {
+                "kind": "wrap"
+              },
+              "children": [
+                {
+                  "kind": "Pill",
+                  "key": "about/row/old-dates/stages/stage/S1/state",
+                  "tone": "strong-neutral",
+                  "text": "done",
+                  "glyph": "✓"
+                },
+                {
+                  "kind": "Text",
+                  "key": "about/row/old-dates/stages/stage/S1/name",
+                  "subject": "stage:S1",
+                  "action": {
+                    "kind": "select",
+                    "keys": [
+                      "stage:S1"
+                    ]
+                  },
+                  "text": "The reader"
+                }
+              ]
+            },
+            {
+              "kind": "Group",
+              "key": "about/row/old-dates/stages/stage/S2",
+              "place": {
+                "kind": "wrap"
+              },
+              "children": [
+                {
+                  "kind": "Pill",
+                  "key": "about/row/old-dates/stages/stage/S2/state",
+                  "state": "planned",
+                  "text": "not finished when the run ended",
+                  "glyph": "…"
+                },
+                {
+                  "kind": "Text",
+                  "key": "about/row/old-dates/stages/stage/S2/name",
+                  "subject": "stage:S2",
+                  "action": {
+                    "kind": "select",
+                    "keys": [
+                      "stage:S2"
+                    ]
+                  },
+                  "text": "Dates with no zone"
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -1870,6 +3058,497 @@
           ]
         }
       ]
+    },
+    {
+      "subject": "stage:S1",
+      "text": "The reader",
+      "children": [
+        {
+          "kind": "Group",
+          "key": "about/stage/S1/line",
+          "place": {
+            "kind": "wrap"
+          },
+          "children": [
+            {
+              "kind": "Label",
+              "key": "about/stage/S1/line/name",
+              "text": "Stage S1"
+            },
+            {
+              "kind": "Pill",
+              "key": "about/stage/S1/line/state",
+              "tone": "strong-neutral",
+              "text": "done",
+              "glyph": "✓"
+            }
+          ]
+        },
+        {
+          "kind": "Group",
+          "key": "about/stage/S1/report",
+          "children": [
+            {
+              "kind": "Label",
+              "key": "about/stage/S1/report/label",
+              "text": "At its end"
+            },
+            {
+              "kind": "Group",
+              "key": "about/stage/S1/report/text",
+              "place": {
+                "kind": "wrap"
+              },
+              "children": [
+                {
+                  "kind": "Text",
+                  "key": "about/stage/S1/report/text/1",
+                  "text": "A file of the old form is read."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "Group",
+          "key": "about/stage/S1/started",
+          "place": {
+            "kind": "wrap"
+          },
+          "children": [
+            {
+              "kind": "Label",
+              "key": "about/stage/S1/started/label",
+              "text": "started"
+            },
+            {
+              "kind": "Text",
+              "key": "about/stage/S1/started/date",
+              "time": "2027-01-29T10:00:00Z"
+            }
+          ]
+        },
+        {
+          "kind": "Group",
+          "key": "about/stage/S1/finished",
+          "place": {
+            "kind": "wrap"
+          },
+          "children": [
+            {
+              "kind": "Label",
+              "key": "about/stage/S1/finished/label",
+              "text": "finished"
+            },
+            {
+              "kind": "Text",
+              "key": "about/stage/S1/finished/date",
+              "time": "2027-01-29T10:55:00Z"
+            }
+          ]
+        },
+        {
+          "kind": "Group",
+          "key": "about/stage/S1/rows",
+          "children": [
+            {
+              "kind": "Label",
+              "key": "about/stage/S1/rows/label",
+              "text": "Touched 2 Rows"
+            },
+            {
+              "kind": "Group",
+              "key": "about/stage/S1/rows/row/old-records",
+              "place": {
+                "kind": "wrap"
+              },
+              "children": [
+                {
+                  "kind": "Pill",
+                  "key": "about/stage/S1/rows/row/old-records/state",
+                  "tone": "critical",
+                  "text": "dropped",
+                  "glyph": "✕"
+                },
+                {
+                  "kind": "Text",
+                  "key": "about/stage/S1/rows/row/old-records/name",
+                  "subject": "row:old-records",
+                  "action": {
+                    "kind": "select",
+                    "keys": [
+                      "row:old-records"
+                    ]
+                  },
+                  "text": "Records of the old form"
+                }
+              ]
+            },
+            {
+              "kind": "Group",
+              "key": "about/stage/S1/rows/row/old-dates",
+              "place": {
+                "kind": "wrap"
+              },
+              "children": [
+                {
+                  "kind": "Pill",
+                  "key": "about/stage/S1/rows/row/old-dates/state",
+                  "tone": "critical",
+                  "text": "dropped",
+                  "glyph": "✕"
+                },
+                {
+                  "kind": "Text",
+                  "key": "about/stage/S1/rows/row/old-dates/name",
+                  "subject": "row:old-dates",
+                  "action": {
+                    "kind": "select",
+                    "keys": [
+                      "row:old-dates"
+                    ]
+                  },
+                  "text": "Dates with no zone"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "subject": "stage:S2",
+      "text": "Dates with no zone",
+      "children": [
+        {
+          "kind": "Group",
+          "key": "about/stage/S2/line",
+          "place": {
+            "kind": "wrap"
+          },
+          "children": [
+            {
+              "kind": "Label",
+              "key": "about/stage/S2/line/name",
+              "text": "Stage S2"
+            },
+            {
+              "kind": "Pill",
+              "key": "about/stage/S2/line/state",
+              "state": "planned",
+              "text": "not finished when the run ended",
+              "glyph": "…"
+            }
+          ]
+        },
+        {
+          "kind": "Group",
+          "key": "about/stage/S2/started",
+          "place": {
+            "kind": "wrap"
+          },
+          "children": [
+            {
+              "kind": "Label",
+              "key": "about/stage/S2/started/label",
+              "text": "started"
+            },
+            {
+              "kind": "Text",
+              "key": "about/stage/S2/started/date",
+              "time": "2027-01-29T10:55:00Z"
+            }
+          ]
+        },
+        {
+          "kind": "Group",
+          "key": "about/stage/S2/rows",
+          "children": [
+            {
+              "kind": "Label",
+              "key": "about/stage/S2/rows/label",
+              "text": "Touches 1 Row"
+            },
+            {
+              "kind": "Group",
+              "key": "about/stage/S2/rows/row/old-dates",
+              "place": {
+                "kind": "wrap"
+              },
+              "children": [
+                {
+                  "kind": "Pill",
+                  "key": "about/stage/S2/rows/row/old-dates/state",
+                  "tone": "critical",
+                  "text": "dropped",
+                  "glyph": "✕"
+                },
+                {
+                  "kind": "Text",
+                  "key": "about/stage/S2/rows/row/old-dates/name",
+                  "subject": "row:old-dates",
+                  "action": {
+                    "kind": "select",
+                    "keys": [
+                      "row:old-dates"
+                    ]
+                  },
+                  "text": "Dates with no zone"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "subject": "stage:S3",
+      "text": "The check",
+      "children": [
+        {
+          "kind": "Group",
+          "key": "about/stage/S3/line",
+          "place": {
+            "kind": "wrap"
+          },
+          "children": [
+            {
+              "kind": "Label",
+              "key": "about/stage/S3/line/name",
+              "text": "Stage S3"
+            },
+            {
+              "kind": "Tag",
+              "key": "about/stage/S3/line/kind",
+              "text": "check"
+            },
+            {
+              "kind": "Pill",
+              "key": "about/stage/S3/line/state",
+              "state": "planned",
+              "text": "not finished when the run ended",
+              "glyph": "…"
+            }
+          ]
+        },
+        {
+          "kind": "Group",
+          "key": "about/stage/S3/rows",
+          "children": [
+            {
+              "kind": "Label",
+              "key": "about/stage/S3/rows/label",
+              "text": "Will touch 0 Rows"
+            },
+            {
+              "kind": "Text",
+              "key": "about/stage/S3/rows/none",
+              "text": "No Row named."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "subject": "cell:old-records/S1",
+      "text": "Records of the old form · stage S1",
+      "children": [
+        {
+          "kind": "Pill",
+          "key": "about/cell/old-records/S1/state",
+          "tone": "strong-neutral",
+          "text": "done",
+          "glyph": "✓"
+        },
+        {
+          "kind": "Text",
+          "key": "about/cell/old-records/S1/words",
+          "text": "Stage S1 worked on this Row and is finished."
+        },
+        {
+          "kind": "Group",
+          "key": "about/cell/old-records/S1/stage",
+          "place": {
+            "kind": "wrap"
+          },
+          "children": [
+            {
+              "kind": "Text",
+              "key": "about/cell/old-records/S1/stage/name",
+              "subject": "stage:S1",
+              "action": {
+                "kind": "select",
+                "keys": [
+                  "stage:S1"
+                ]
+              },
+              "text": "The reader"
+            }
+          ]
+        },
+        {
+          "kind": "Group",
+          "key": "about/cell/old-records/S1/row",
+          "place": {
+            "kind": "wrap"
+          },
+          "children": [
+            {
+              "kind": "Pill",
+              "key": "about/cell/old-records/S1/row/state",
+              "tone": "critical",
+              "text": "dropped",
+              "glyph": "✕"
+            },
+            {
+              "kind": "Text",
+              "key": "about/cell/old-records/S1/row/name",
+              "subject": "row:old-records",
+              "action": {
+                "kind": "select",
+                "keys": [
+                  "row:old-records"
+                ]
+              },
+              "text": "Records of the old form"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "subject": "cell:old-dates/S1",
+      "text": "Dates with no zone · stage S1",
+      "children": [
+        {
+          "kind": "Pill",
+          "key": "about/cell/old-dates/S1/state",
+          "tone": "strong-neutral",
+          "text": "done",
+          "glyph": "✓"
+        },
+        {
+          "kind": "Text",
+          "key": "about/cell/old-dates/S1/words",
+          "text": "Stage S1 worked on this Row and is finished."
+        },
+        {
+          "kind": "Group",
+          "key": "about/cell/old-dates/S1/stage",
+          "place": {
+            "kind": "wrap"
+          },
+          "children": [
+            {
+              "kind": "Text",
+              "key": "about/cell/old-dates/S1/stage/name",
+              "subject": "stage:S1",
+              "action": {
+                "kind": "select",
+                "keys": [
+                  "stage:S1"
+                ]
+              },
+              "text": "The reader"
+            }
+          ]
+        },
+        {
+          "kind": "Group",
+          "key": "about/cell/old-dates/S1/row",
+          "place": {
+            "kind": "wrap"
+          },
+          "children": [
+            {
+              "kind": "Pill",
+              "key": "about/cell/old-dates/S1/row/state",
+              "tone": "critical",
+              "text": "dropped",
+              "glyph": "✕"
+            },
+            {
+              "kind": "Text",
+              "key": "about/cell/old-dates/S1/row/name",
+              "subject": "row:old-dates",
+              "action": {
+                "kind": "select",
+                "keys": [
+                  "row:old-dates"
+                ]
+              },
+              "text": "Dates with no zone"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "subject": "cell:old-dates/S2",
+      "text": "Dates with no zone · stage S2",
+      "children": [
+        {
+          "kind": "Pill",
+          "key": "about/cell/old-dates/S2/state",
+          "state": "planned",
+          "text": "not finished when the run ended",
+          "glyph": "…"
+        },
+        {
+          "kind": "Text",
+          "key": "about/cell/old-dates/S2/words",
+          "text": "Stage S2 was to work on this Row; it was not finished when the run ended."
+        },
+        {
+          "kind": "Group",
+          "key": "about/cell/old-dates/S2/stage",
+          "place": {
+            "kind": "wrap"
+          },
+          "children": [
+            {
+              "kind": "Text",
+              "key": "about/cell/old-dates/S2/stage/name",
+              "subject": "stage:S2",
+              "action": {
+                "kind": "select",
+                "keys": [
+                  "stage:S2"
+                ]
+              },
+              "text": "Dates with no zone"
+            }
+          ]
+        },
+        {
+          "kind": "Group",
+          "key": "about/cell/old-dates/S2/row",
+          "place": {
+            "kind": "wrap"
+          },
+          "children": [
+            {
+              "kind": "Pill",
+              "key": "about/cell/old-dates/S2/row/state",
+              "tone": "critical",
+              "text": "dropped",
+              "glyph": "✕"
+            },
+            {
+              "kind": "Text",
+              "key": "about/cell/old-dates/S2/row/name",
+              "subject": "row:old-dates",
+              "action": {
+                "kind": "select",
+                "keys": [
+                  "row:old-dates"
+                ]
+              },
+              "text": "Dates with no zone"
+            }
+          ]
+        }
+      ]
     }
   ],
   "legends": [
@@ -1920,6 +3599,181 @@
     }
   ],
   "footer": [
+    {
+      "kind": "Panel",
+      "key": "context",
+      "text": "Context",
+      "children": [
+        {
+          "kind": "Group",
+          "key": "context/cards",
+          "place": {
+            "kind": "grid",
+            "columns": 3
+          },
+          "children": [
+            {
+              "kind": "Card",
+              "key": "context/roadmap",
+              "text": "Roadmap",
+              "children": [
+                {
+                  "kind": "Group",
+                  "key": "context/roadmap/words",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Text",
+                      "key": "context/roadmap/words/before",
+                      "text": "#16 is a unit of the tracking issue"
+                    },
+                    {
+                      "kind": "Chip",
+                      "key": "context/roadmap/words/parent",
+                      "action": {
+                        "kind": "openBoard",
+                        "board": "other-owner/!.example-boards/docs/plans/10-vault/plan.json"
+                      },
+                      "text": "#10"
+                    },
+                    {
+                      "kind": "Text",
+                      "key": "context/roadmap/words/middle",
+                      "text": ": its tracking board lists its roadmap item and units, and the"
+                    },
+                    {
+                      "kind": "Text",
+                      "key": "context/roadmap/words/work-board",
+                      "action": {
+                        "kind": "openBoard",
+                        "board": "other-owner/!.example-boards/docs/plans/board.json"
+                      },
+                      "text": "repository work board"
+                    },
+                    {
+                      "kind": "Text",
+                      "key": "context/roadmap/words/after",
+                      "text": "the roadmap."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "Card",
+              "key": "context/follow-ups",
+              "text": "Follow-ups and related issues",
+              "children": [
+                {
+                  "kind": "Group",
+                  "key": "context/follow-ups/count",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Text",
+                      "key": "context/follow-ups/count/words",
+                      "text": "0",
+                      "role": "caption"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Text",
+                  "key": "context/follow-ups/none",
+                  "text": "None recorded."
+                }
+              ]
+            },
+            {
+              "kind": "Card",
+              "key": "context/trail",
+              "text": "Trail",
+              "children": [
+                {
+                  "kind": "Group",
+                  "key": "context/trail/count",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Text",
+                      "key": "context/trail/count/words",
+                      "text": "0 events",
+                      "role": "caption"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Text",
+                  "key": "context/trail/none",
+                  "text": "No dated events yet."
+                }
+              ]
+            },
+            {
+              "kind": "Card",
+              "key": "context/documents",
+              "text": "Plans and documents",
+              "children": [
+                {
+                  "kind": "Group",
+                  "key": "context/documents/work-board",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Text",
+                      "key": "context/documents/work-board/name",
+                      "action": {
+                        "kind": "openBoard",
+                        "board": "other-owner/!.example-boards/docs/plans/board.json"
+                      },
+                      "text": "Repository work board"
+                    },
+                    {
+                      "kind": "Text",
+                      "key": "context/documents/work-board/words",
+                      "text": "every run in the repository",
+                      "role": "caption"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Group",
+                  "key": "context/documents/state-board",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Text",
+                      "key": "context/documents/state-board/name",
+                      "action": {
+                        "kind": "openFile",
+                        "path": "docs/dashboards/index.html"
+                      },
+                      "text": "Repository state board"
+                    },
+                    {
+                      "kind": "Text",
+                      "key": "context/documents/state-board/words",
+                      "text": "the repository as built",
+                      "role": "caption"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
     {
       "kind": "Group",
       "key": "footer/line",

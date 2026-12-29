@@ -16,6 +16,7 @@ import {
   onceBy,
   onceOf,
   otherThan,
+  pairsOf,
   present,
   problemsOf,
   readDocument,
@@ -318,6 +319,29 @@ describe("src/boards/reading.js", () => {
     assert.deepEqual(reading(namedOf(readText), { "a b": 1 }), { read: [], faults: ["field-form at a b"] });
     assert.deepEqual(reading(namedOf(readText), []), { read: undefined, faults: ["field-type at "] });
     assert.deepEqual(reading(namedOf(readText), { a: 1 }), { read: [], faults: ["field-type at a"] });
+  });
+
+  it("reads an object's entries as pairs in the order of their names, and refuses no name", () => {
+    const { read, faults } = reading(pairsOf(countFrom(0)), { b: 1, "a/c": 2, "#": 3, "a b": 4, " ": 5 });
+    assert.deepEqual(read, [["#", 3], ["a b", 4], ["a/c", 2], ["b", 1]]);
+    assert.deepEqual(faults, []);
+    assert.ok(Object.isFrozen(read) && read?.every(Object.isFrozen));
+    assert.deepEqual(reading(pairsOf(countFrom(0)), [1]), { read: undefined, faults: ["field-type at "] });
+    assert.deepEqual(reading(pairsOf(countFrom(0)), "a"), { read: undefined, faults: ["field-type at "] });
+    /** @type {Gathered[]} */
+    const found = [];
+    pairsOf(readText)([1], [], found);
+    assert.deepEqual(found, [
+      { rule: "field-type", path: [], message: "must be an object. Received an instance of Array" },
+    ]);
+    assert.deepEqual(reading(pairsOf(countFrom(0)), { "a b": "1", "c/d": -1, e: null, "": "x", "\t": [] }), {
+      read: [],
+      faults: ["field-type at a b", "field-form at c/d"],
+    });
+    assert.deepEqual(reading(pairsOf(readText), {}), { read: [], faults: [] });
+    for (const absent of [undefined, null, "", "  "]) {
+      assert.deepEqual(reading(pairsOf(readText), absent), { read: undefined, faults: [] });
+    }
   });
 
   it("reads plain values that each stand once", () => {

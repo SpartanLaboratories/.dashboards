@@ -1,7 +1,7 @@
 // Where the addresses of an issue's board lead and what is written for each: the boards of the issues it names, the
-// references of its Rows and of a unit's mirror, the keys its Rows, options and sections are chosen by, the page of a
-// system, and the files of a Row nested by their folders. An address that leads nowhere in the repository keeps its
-// words and opens nothing. Every function here is pure.
+// references of its Rows and of a unit's mirror, the keys its Rows, options and sections are chosen by and those of
+// what the further Tabs choose, the page of a system, and the files of a Row nested by their folders. An address that
+// leads nowhere in the repository keeps its words and opens nothing. Every function here is pure.
 import { openLink } from "../../elements/actions.js";
 import { Chip, CodeLabel, Text } from "../../elements/elements.js";
 import { matches } from "../../elements/patterns.js";
@@ -16,7 +16,7 @@ import {
   pullUrl,
   selectionKey,
 } from "../links.js";
-import { issueChip, kept, proseGroup } from "../parts.js";
+import { issueChip, keyPart, kept, proseGroup } from "../parts.js";
 
 /** @import { Action, BoardElement } from "../../elements/types.js" */
 /** @import { Place } from "../parts.js" */
@@ -258,6 +258,106 @@ export function sectionKey(address, refs) {
   return path !== undefined && matches("path", path)
     ? `section:${path}${anchor === "" ? "" : `#${anchor}`}`
     : undefined;
+}
+
+/**
+ * The key the statements of one as-built state are chosen by.
+ * @param {string} state  the state's name
+ * @returns {string}
+ */
+export function statementsKey(state) {
+  return `statements:${state}`;
+}
+
+/**
+ * What a stage of an implementation is known by: its id, or, for one with none, its place among the stages after at/,
+ * which no id is, since an id holds no '/'.
+ * @param {string | undefined} id
+ * @param {number} place  from 1
+ * @returns {string}
+ */
+function stageIdentity(id, place) {
+  return id ?? `at/${place}`;
+}
+
+/**
+ * The key a stage of an implementation is chosen by.
+ * @param {string | undefined} id  the stage's id
+ * @param {number} place  its place among the stages, from 1
+ * @returns {string}
+ */
+export function stageKey(id, place) {
+  return `stage:${stageIdentity(id, place)}`;
+}
+
+/**
+ * The key a Row at a stage is chosen by.
+ * @param {Row} row
+ * @param {string | undefined} id  the stage's id
+ * @param {number} place  the stage's place among the stages, from 1
+ * @returns {string}
+ */
+export function cellKey(row, id, place) {
+  return `cell:${row.id}/${stageIdentity(id, place)}`;
+}
+
+/**
+ * The key the test classes of one test set linked to a Row, or to a unit, are chosen by.
+ * @param {Row} row
+ * @param {string} set  the set's name; none for no test set
+ * @returns {string}
+ */
+export function linkedKey(row, set) {
+  return `tests:${row.id}/${set}`;
+}
+
+/**
+ * The key a test class is chosen by.
+ * @param {string} list  the list it stands in: added, amended or relevant
+ * @param {string} identity  what it is known by, as its element keys hold it
+ * @returns {string}
+ */
+export function classKey(list, identity) {
+  return `test:${list}/${identity}`;
+}
+
+/**
+ * The key an entry of the consequences is chosen by.
+ * @param {string} section  its section's name
+ * @param {number} n  its number in the data's order, from 1
+ * @returns {string}
+ */
+export function consequenceKey(section, n) {
+  return `consequence:${section}/${n}`;
+}
+
+/**
+ * The key an interface or an abstract class new in an ABI dump is chosen by.
+ * @param {string | undefined} path  the dump's
+ * @param {number} place  the dump's place among the dumps, from 1, which stands after at/ for a dump with no path
+ * @param {string} name  the interface's or the class's
+ * @returns {string}  the path and the name as an element's key holds free text, so that no path is at/ and a number
+ */
+export function seamKey(path, place, name) {
+  return `seam:${path === undefined ? `at/${place}` : keyPart(path)}/${keyPart(name)}`;
+}
+
+/**
+ * The key a folder the change touched is chosen by.
+ * @param {string} path  as the data writes it; ./ for the files at the root
+ * @returns {string}
+ */
+export function folderKey(path) {
+  return `folder:${path}`;
+}
+
+/**
+ * The key a file the change touched is chosen by.
+ * @param {string} path  as the data writes it
+ * @returns {string}
+ */
+export function fileKey(path) {
+  return `file:${path}`;
 }
 //endregion
 

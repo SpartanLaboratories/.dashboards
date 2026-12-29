@@ -97,7 +97,7 @@
           "documents": [
             {
               "key": "other-owner/!.example-boards/docs/plans/10-vault/11-record-form/plan.json",
-              "revision": "ca5ccc395d209cbc1c5331c9ce833cda180d27201159653c913dd1aad2e9f1a9",
+              "revision": "f0c4b9b55b8900eaece428d150d4e54ce1c2c25fd2a26bc4f0529d3079e61d29",
               "file": "file:///home/example/.example-boards/docs/plans/10-vault/11-record-form/plan.json"
             }
           ],
@@ -109,7 +109,7 @@
           "documents": [
             {
               "key": "other-owner/!.example-boards/docs/plans/10-vault/12-index/plan.json",
-              "revision": "3a5b3731ca06847e337a84d26ef7dfb7a4d129e8d7f86bc28e03963f4e5ba493",
+              "revision": "859310e1116888ba10d1c35f2e0ccfd27dc6f4f978d85abb8378fd94e948225d",
               "file": "file:///home/example/.example-boards/docs/plans/.live/view/10-vault/12-index/plan.json"
             }
           ],
@@ -122,7 +122,7 @@
           "documents": [
             {
               "key": "other-owner/!.example-boards/docs/plans/10-vault/13-writing/plan.json",
-              "revision": "6f9b68672910f14fd407ff7448742c2fe38fbc95879143e59fbd0613b35800d0",
+              "revision": "1e201081296194684fb4296214599f6c1c80b32e605ab93f5855df9da487c9d7",
               "file": "file:///home/example/.example-boards/docs/plans/10-vault/13-writing/plan.json"
             }
           ],
@@ -146,7 +146,7 @@
           "documents": [
             {
               "key": "other-owner/!.example-boards/docs/plans/10-vault/15-export/plan.json",
-              "revision": "d2dc16564e2cf5c6e4bd2f2b0911aa866b71d93538544ddf96c7e8238b44dcca",
+              "revision": "f79f1bcbee0e7d7c0cf7e04799c8c76519faba435c9c3234391a619054eba0d3",
               "file": "file:///home/example/.example-boards/docs/plans/10-vault/15-export/plan.json"
             }
           ],
@@ -158,7 +158,7 @@
           "documents": [
             {
               "key": "other-owner/!.example-boards/docs/plans/10-vault/16-old-format/plan.json",
-              "revision": "fa3f9eb3ab16ad6123e6ee9ba5c19e6649c85cc2f94f9a6f0e8acda9e54344d6",
+              "revision": "affd68aa6a5fa763c31ca8ddfc68ae494aeee3d9af6c722980f06e3cf11fe004",
               "file": "file:///home/example/.example-boards/docs/plans/10-vault/16-old-format/plan.json"
             }
           ],
@@ -182,7 +182,7 @@
           "documents": [
             {
               "key": "other-owner/!.example-boards/docs/plans/18-reader-cache/plan.json",
-              "revision": "53b30eb4293f0c43724448c4cf21e5b2443b2b77e7dc5699578ead602aff97c9",
+              "revision": "31c2a47dff92f7267640484175c13f06bf8a442067a4d5583cea5c8d2ed8fcac",
               "file": "file:///home/example/.example-boards/docs/plans/18-reader-cache/plan.json"
             }
           ],
@@ -268,7 +268,7 @@
           "documents": [
             {
               "key": "other-owner/example-plans/docs/plans/60-one-reader/plan.json",
-              "revision": "409618e63170844273ffab9b75236d7070bb7cdcf4c899e4f0fd6990578995e6",
+              "revision": "8b8fd80a98bd46744a3fc3bcc30c08ea10bf5d3a0175f6b77546f2b16f09a9f9",
               "file": "file:///home/example/example-plans/docs/plans/60-one-reader/plan.json"
             }
           ],
@@ -280,7 +280,7 @@
           "documents": [
             {
               "key": "other-owner/example-plans/docs/plans/61-list-order/plan.json",
-              "revision": "ab6f175865047a10146f8d1094e056263aca0a9c00799ab2f7cbf380c21d7328",
+              "revision": "e23df8b82d20e86741c45d9c93073bae9c1841c65349dfb5c38f2320ce542435",
               "file": "file:///home/example/example-plans/docs/plans/61-list-order/plan.json"
             }
           ],
@@ -292,11 +292,47 @@
           "documents": [
             {
               "key": "other-owner/example-plans/docs/plans/70-every-step/plan.json",
-              "revision": "47c6e14ba90077dcc586290c1f22184efa90d5719845dcd3432d468b92d01d18",
+              "revision": "c5a18b83c97ed020604d76ed19e6c8b7627c02b4d779bca3f8baedcfa87212bf",
               "file": "file:///home/example/example-plans/docs/plans/70-every-step/plan.json"
             }
           ],
           "html": "file:///home/example/example-plans/docs/plans/70-every-step/dashboard.html"
+        }
+      ]
+    },
+    {
+      "owner": "other-owner",
+      "name": "example-books",
+      "boards": [
+        {
+          "kind": "plan-board",
+          "title": "example-books · #2 issue board",
+          "documents": [
+            {
+              "key": "other-owner/example-books/docs/plans/2-page-reader/plan.json",
+              "revision": "aa268da66ea69eddc4483588e714c023cfefe0e6c98085ca02dac6a49c9b0a21",
+              "file": "file:///home/example/example-books/docs/plans/2-page-reader/plan.json"
+            }
+          ],
+          "html": "file:///home/example/example-books/docs/plans/2-page-reader/dashboard.html"
+        }
+      ]
+    },
+    {
+      "owner": "other-owner",
+      "name": "example-parts",
+      "boards": [
+        {
+          "kind": "plan-board",
+          "title": "example-parts · #3 issue board",
+          "documents": [
+            {
+              "key": "other-owner/example-parts/docs/plans/3-parts-form/plan.json",
+              "revision": "aeb9272ec109ef50aefd89ddf63382f8faef717660fa676db76957bd036a7efc",
+              "file": "file:///home/example/example-parts/docs/plans/3-parts-form/plan.json"
+            }
+          ],
+          "html": "file:///home/example/example-parts/docs/plans/3-parts-form/dashboard.html"
         }
       ]
     }

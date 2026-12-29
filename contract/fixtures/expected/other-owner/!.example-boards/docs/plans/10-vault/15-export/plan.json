@@ -2581,6 +2581,1570 @@
           ]
         }
       ]
+    },
+    {
+      "kind": "Tab",
+      "key": "tab/decisions",
+      "text": "Decisions",
+      "children": [
+        {
+          "kind": "Text",
+          "key": "decisions/lede",
+          "text": "Declined options stay on record: a later plan argues against them before reopening a question."
+        },
+        {
+          "kind": "Group",
+          "key": "decisions/shown",
+          "children": [
+            {
+              "kind": "Tab",
+              "key": "decisions/shown/all",
+              "text": "all 2",
+              "children": [
+                {
+                  "kind": "Row",
+                  "key": "decisions/shown/all/option/export-file/plain-text",
+                  "subject": "option:export-file/plain-text",
+                  "action": {
+                    "kind": "select",
+                    "keys": [
+                      "option:export-file/plain-text"
+                    ]
+                  },
+                  "text": "Plain text, a line per record",
+                  "children": [
+                    {
+                      "kind": "Cell",
+                      "key": "decisions/shown/all/option/export-file/plain-text/row",
+                      "text": "Row",
+                      "children": [
+                        {
+                          "kind": "Text",
+                          "key": "decisions/shown/all/option/export-file/plain-text/row/name",
+                          "text": "The exported file"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Cell",
+                      "key": "decisions/shown/all/option/export-file/plain-text/option",
+                      "text": "Option",
+                      "children": [
+                        {
+                          "kind": "Group",
+                          "key": "decisions/shown/all/option/export-file/plain-text/option/name",
+                          "place": {
+                            "kind": "wrap"
+                          },
+                          "children": [
+                            {
+                              "kind": "Text",
+                              "key": "decisions/shown/all/option/export-file/plain-text/option/name/1",
+                              "text": "Plain text, a line per record"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Cell",
+                      "key": "decisions/shown/all/option/export-file/plain-text/verdict",
+                      "text": "Verdict",
+                      "children": [
+                        {
+                          "kind": "Pill",
+                          "key": "decisions/shown/all/option/export-file/plain-text/verdict/pill",
+                          "tone": "good",
+                          "text": "accepted",
+                          "glyph": "✓"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Cell",
+                      "key": "decisions/shown/all/option/export-file/plain-text/why",
+                      "text": "Why",
+                      "children": [
+                        {
+                          "kind": "Group",
+                          "key": "decisions/shown/all/option/export-file/plain-text/why/text",
+                          "place": {
+                            "kind": "wrap"
+                          },
+                          "children": [
+                            {
+                              "kind": "Text",
+                              "key": "decisions/shown/all/option/export-file/plain-text/why/text/1",
+                              "text": "Every tool reads it."
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "Row",
+                  "key": "decisions/shown/all/option/export-guide/later",
+                  "subject": "option:export-guide/later",
+                  "action": {
+                    "kind": "select",
+                    "keys": [
+                      "option:export-guide/later"
+                    ]
+                  },
+                  "text": "Write it once the form is settled",
+                  "children": [
+                    {
+                      "kind": "Cell",
+                      "key": "decisions/shown/all/option/export-guide/later/row",
+                      "text": "Row",
+                      "children": [
+                        {
+                          "kind": "Text",
+                          "key": "decisions/shown/all/option/export-guide/later/row/name",
+                          "text": "A guide to the file"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Cell",
+                      "key": "decisions/shown/all/option/export-guide/later/option",
+                      "text": "Option",
+                      "children": [
+                        {
+                          "kind": "Group",
+                          "key": "decisions/shown/all/option/export-guide/later/option/name",
+                          "place": {
+                            "kind": "wrap"
+                          },
+                          "children": [
+                            {
+                              "kind": "Text",
+                              "key": "decisions/shown/all/option/export-guide/later/option/name/1",
+                              "text": "Write it once the form is settled"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Cell",
+                      "key": "decisions/shown/all/option/export-guide/later/verdict",
+                      "text": "Verdict",
+                      "children": [
+                        {
+                          "kind": "Pill",
+                          "key": "decisions/shown/all/option/export-guide/later/verdict/pill",
+                          "tone": "warning",
+                          "state": "planned",
+                          "text": "deferred",
+                          "glyph": "◌"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Cell",
+                      "key": "decisions/shown/all/option/export-guide/later/why",
+                      "text": "Why",
+                      "children": [
+                        {
+                          "kind": "Group",
+                          "key": "decisions/shown/all/option/export-guide/later/why/text",
+                          "place": {
+                            "kind": "wrap"
+                          },
+                          "children": [
+                            {
+                              "kind": "Text",
+                              "key": "decisions/shown/all/option/export-guide/later/why/text/1",
+                              "text": "The form may still change."
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "Tab",
+              "key": "decisions/shown/accepted",
+              "text": "accepted 1",
+              "children": [
+                {
+                  "kind": "Row",
+                  "key": "decisions/shown/accepted/option/export-file/plain-text",
+                  "subject": "option:export-file/plain-text",
+                  "action": {
+                    "kind": "select",
+                    "keys": [
+                      "option:export-file/plain-text"
+                    ]
+                  },
+                  "text": "Plain text, a line per record",
+                  "children": [
+                    {
+                      "kind": "Cell",
+                      "key": "decisions/shown/accepted/option/export-file/plain-text/row",
+                      "text": "Row",
+                      "children": [
+                        {
+                          "kind": "Text",
+                          "key": "decisions/shown/accepted/option/export-file/plain-text/row/name",
+                          "text": "The exported file"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Cell",
+                      "key": "decisions/shown/accepted/option/export-file/plain-text/option",
+                      "text": "Option",
+                      "children": [
+                        {
+                          "kind": "Group",
+                          "key": "decisions/shown/accepted/option/export-file/plain-text/option/name",
+                          "place": {
+                            "kind": "wrap"
+                          },
+                          "children": [
+                            {
+                              "kind": "Text",
+                              "key": "decisions/shown/accepted/option/export-file/plain-text/option/name/1",
+                              "text": "Plain text, a line per record"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Cell",
+                      "key": "decisions/shown/accepted/option/export-file/plain-text/verdict",
+                      "text": "Verdict",
+                      "children": [
+                        {
+                          "kind": "Pill",
+                          "key": "decisions/shown/accepted/option/export-file/plain-text/verdict/pill",
+                          "tone": "good",
+                          "text": "accepted",
+                          "glyph": "✓"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Cell",
+                      "key": "decisions/shown/accepted/option/export-file/plain-text/why",
+                      "text": "Why",
+                      "children": [
+                        {
+                          "kind": "Group",
+                          "key": "decisions/shown/accepted/option/export-file/plain-text/why/text",
+                          "place": {
+                            "kind": "wrap"
+                          },
+                          "children": [
+                            {
+                              "kind": "Text",
+                              "key": "decisions/shown/accepted/option/export-file/plain-text/why/text/1",
+                              "text": "Every tool reads it."
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "Tab",
+              "key": "decisions/shown/deferred",
+              "text": "deferred 1",
+              "children": [
+                {
+                  "kind": "Row",
+                  "key": "decisions/shown/deferred/option/export-guide/later",
+                  "subject": "option:export-guide/later",
+                  "action": {
+                    "kind": "select",
+                    "keys": [
+                      "option:export-guide/later"
+                    ]
+                  },
+                  "text": "Write it once the form is settled",
+                  "children": [
+                    {
+                      "kind": "Cell",
+                      "key": "decisions/shown/deferred/option/export-guide/later/row",
+                      "text": "Row",
+                      "children": [
+                        {
+                          "kind": "Text",
+                          "key": "decisions/shown/deferred/option/export-guide/later/row/name",
+                          "text": "A guide to the file"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Cell",
+                      "key": "decisions/shown/deferred/option/export-guide/later/option",
+                      "text": "Option",
+                      "children": [
+                        {
+                          "kind": "Group",
+                          "key": "decisions/shown/deferred/option/export-guide/later/option/name",
+                          "place": {
+                            "kind": "wrap"
+                          },
+                          "children": [
+                            {
+                              "kind": "Text",
+                              "key": "decisions/shown/deferred/option/export-guide/later/option/name/1",
+                              "text": "Write it once the form is settled"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Cell",
+                      "key": "decisions/shown/deferred/option/export-guide/later/verdict",
+                      "text": "Verdict",
+                      "children": [
+                        {
+                          "kind": "Pill",
+                          "key": "decisions/shown/deferred/option/export-guide/later/verdict/pill",
+                          "tone": "warning",
+                          "state": "planned",
+                          "text": "deferred",
+                          "glyph": "◌"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Cell",
+                      "key": "decisions/shown/deferred/option/export-guide/later/why",
+                      "text": "Why",
+                      "children": [
+                        {
+                          "kind": "Group",
+                          "key": "decisions/shown/deferred/option/export-guide/later/why/text",
+                          "place": {
+                            "kind": "wrap"
+                          },
+                          "children": [
+                            {
+                              "kind": "Text",
+                              "key": "decisions/shown/deferred/option/export-guide/later/why/text/1",
+                              "text": "The form may still change."
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "Legend",
+          "key": "decisions/legend/systems",
+          "text": "Systems",
+          "children": [
+            {
+              "kind": "Group",
+              "key": "decisions/legend/systems/neutral",
+              "place": {
+                "kind": "wrap"
+              },
+              "children": [
+                {
+                  "kind": "Box",
+                  "key": "decisions/legend/systems/neutral/sample"
+                },
+                {
+                  "kind": "Text",
+                  "key": "decisions/legend/systems/neutral/words",
+                  "text": "no system colour",
+                  "role": "label"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "Legend",
+          "key": "decisions/legend/options",
+          "text": "Options",
+          "children": [
+            {
+              "kind": "Group",
+              "key": "decisions/legend/options/accepted",
+              "place": {
+                "kind": "wrap"
+              },
+              "children": [
+                {
+                  "kind": "Box",
+                  "key": "decisions/legend/options/accepted/sample",
+                  "tone": "good"
+                },
+                {
+                  "kind": "Text",
+                  "key": "decisions/legend/options/accepted/words",
+                  "text": "✓ accepted, the option the verdict took",
+                  "role": "label"
+                }
+              ]
+            },
+            {
+              "kind": "Group",
+              "key": "decisions/legend/options/deferred",
+              "place": {
+                "kind": "wrap"
+              },
+              "children": [
+                {
+                  "kind": "Box",
+                  "key": "decisions/legend/options/deferred/sample",
+                  "tone": "warning",
+                  "state": "planned"
+                },
+                {
+                  "kind": "Text",
+                  "key": "decisions/legend/options/deferred/words",
+                  "text": "◌ deferred, left open at plan time, settled in column 4",
+                  "role": "label"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "Tab",
+      "key": "tab/as-built",
+      "text": "As built",
+      "children": [
+        {
+          "kind": "Tab",
+          "key": "tab/as-built/final",
+          "text": "Final state",
+          "children": [
+            {
+              "kind": "Text",
+              "key": "final/lede",
+              "text": "The verdict is never edited to match what was built: every difference lives here."
+            },
+            {
+              "kind": "Group",
+              "key": "final/shown",
+              "marks": [
+                {
+                  "kind": "Ring",
+                  "tone": "accent"
+                }
+              ],
+              "children": [
+                {
+                  "kind": "Tab",
+                  "key": "final/shown/all",
+                  "text": "all 2",
+                  "children": [
+                    {
+                      "kind": "Card",
+                      "key": "final/shown/all/row/export-file",
+                      "subject": "row:export-file",
+                      "action": {
+                        "kind": "select",
+                        "keys": [
+                          "row:export-file"
+                        ]
+                      },
+                      "text": "The exported file",
+                      "children": [
+                        {
+                          "kind": "Group",
+                          "key": "final/shown/all/row/export-file/state",
+                          "place": {
+                            "kind": "wrap"
+                          },
+                          "children": [
+                            {
+                              "kind": "Pill",
+                              "key": "final/shown/all/row/export-file/state/pill",
+                              "tone": "good",
+                              "text": "as planned",
+                              "glyph": "✓"
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "Group",
+                          "key": "final/shown/all/row/export-file/where",
+                          "place": {
+                            "kind": "wrap"
+                          },
+                          "children": [
+                            {
+                              "kind": "CodeLabel",
+                              "key": "final/shown/all/row/export-file/where/1",
+                              "text": "export/"
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "Group",
+                          "key": "final/shown/all/row/export-file/text",
+                          "place": {
+                            "kind": "wrap"
+                          },
+                          "children": [
+                            {
+                              "kind": "Text",
+                              "key": "final/shown/all/row/export-file/text/1",
+                              "text": "The file is written as planned."
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "Group",
+                          "key": "final/shown/all/row/export-file/facts",
+                          "place": {
+                            "kind": "wrap"
+                          },
+                          "children": [
+                            {
+                              "kind": "Group",
+                              "key": "final/shown/all/row/export-file/facts/commits",
+                              "place": {
+                                "kind": "wrap"
+                              },
+                              "children": [
+                                {
+                                  "kind": "Label",
+                                  "key": "final/shown/all/row/export-file/facts/commits/label",
+                                  "text": "commits"
+                                },
+                                {
+                                  "kind": "CodeLabel",
+                                  "key": "final/shown/all/row/export-file/facts/commits/1",
+                                  "action": {
+                                    "kind": "openLink",
+                                    "href": "https://github.com/other-owner/.example-boards/commit/5e6f7a8"
+                                  },
+                                  "text": "5e6f7a8"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Card",
+                      "key": "final/shown/all/row/export-guide",
+                      "state": "planned",
+                      "subject": "row:export-guide",
+                      "action": {
+                        "kind": "select",
+                        "keys": [
+                          "row:export-guide"
+                        ]
+                      },
+                      "text": "A guide to the file",
+                      "children": [
+                        {
+                          "kind": "Group",
+                          "key": "final/shown/all/row/export-guide/state",
+                          "place": {
+                            "kind": "wrap"
+                          },
+                          "children": [
+                            {
+                              "kind": "Pill",
+                              "key": "final/shown/all/row/export-guide/state/pill",
+                              "state": "planned",
+                              "text": "pending",
+                              "glyph": "…"
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "Text",
+                          "key": "final/shown/all/row/export-guide/text",
+                          "text": "Not built yet."
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "Tab",
+                  "key": "final/shown/as-planned",
+                  "text": "as planned 1",
+                  "children": [
+                    {
+                      "kind": "Card",
+                      "key": "final/shown/as-planned/row/export-file",
+                      "subject": "row:export-file",
+                      "action": {
+                        "kind": "select",
+                        "keys": [
+                          "row:export-file"
+                        ]
+                      },
+                      "text": "The exported file",
+                      "children": [
+                        {
+                          "kind": "Group",
+                          "key": "final/shown/as-planned/row/export-file/state",
+                          "place": {
+                            "kind": "wrap"
+                          },
+                          "children": [
+                            {
+                              "kind": "Pill",
+                              "key": "final/shown/as-planned/row/export-file/state/pill",
+                              "tone": "good",
+                              "text": "as planned",
+                              "glyph": "✓"
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "Group",
+                          "key": "final/shown/as-planned/row/export-file/where",
+                          "place": {
+                            "kind": "wrap"
+                          },
+                          "children": [
+                            {
+                              "kind": "CodeLabel",
+                              "key": "final/shown/as-planned/row/export-file/where/1",
+                              "text": "export/"
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "Group",
+                          "key": "final/shown/as-planned/row/export-file/text",
+                          "place": {
+                            "kind": "wrap"
+                          },
+                          "children": [
+                            {
+                              "kind": "Text",
+                              "key": "final/shown/as-planned/row/export-file/text/1",
+                              "text": "The file is written as planned."
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "Group",
+                          "key": "final/shown/as-planned/row/export-file/facts",
+                          "place": {
+                            "kind": "wrap"
+                          },
+                          "children": [
+                            {
+                              "kind": "Group",
+                              "key": "final/shown/as-planned/row/export-file/facts/commits",
+                              "place": {
+                                "kind": "wrap"
+                              },
+                              "children": [
+                                {
+                                  "kind": "Label",
+                                  "key": "final/shown/as-planned/row/export-file/facts/commits/label",
+                                  "text": "commits"
+                                },
+                                {
+                                  "kind": "CodeLabel",
+                                  "key": "final/shown/as-planned/row/export-file/facts/commits/1",
+                                  "action": {
+                                    "kind": "openLink",
+                                    "href": "https://github.com/other-owner/.example-boards/commit/5e6f7a8"
+                                  },
+                                  "text": "5e6f7a8"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "Tab",
+                  "key": "final/shown/pending",
+                  "text": "pending 1",
+                  "children": [
+                    {
+                      "kind": "Card",
+                      "key": "final/shown/pending/row/export-guide",
+                      "state": "planned",
+                      "subject": "row:export-guide",
+                      "action": {
+                        "kind": "select",
+                        "keys": [
+                          "row:export-guide"
+                        ]
+                      },
+                      "text": "A guide to the file",
+                      "children": [
+                        {
+                          "kind": "Group",
+                          "key": "final/shown/pending/row/export-guide/state",
+                          "place": {
+                            "kind": "wrap"
+                          },
+                          "children": [
+                            {
+                              "kind": "Pill",
+                              "key": "final/shown/pending/row/export-guide/state/pill",
+                              "state": "planned",
+                              "text": "pending",
+                              "glyph": "…"
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "Text",
+                          "key": "final/shown/pending/row/export-guide/text",
+                          "text": "Not built yet."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "Panel",
+              "key": "final/changes",
+              "text": "Consequences: changes from the plan · 0",
+              "children": [
+                {
+                  "kind": "Text",
+                  "key": "final/changes/lede",
+                  "text": "How the consequences differed from the plan; Consequences shows them as they now stand."
+                },
+                {
+                  "kind": "Group",
+                  "key": "final/changes/state",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Pill",
+                      "key": "final/changes/state/pill",
+                      "state": "planned",
+                      "text": "planned",
+                      "glyph": "…"
+                    },
+                    {
+                      "kind": "Text",
+                      "key": "final/changes/state/words",
+                      "text": "Nothing reconciled yet: changes are recorded here as the work lands."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "Legend",
+              "key": "final/legend/systems",
+              "text": "Systems",
+              "children": [
+                {
+                  "kind": "Group",
+                  "key": "final/legend/systems/neutral",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Box",
+                      "key": "final/legend/systems/neutral/sample"
+                    },
+                    {
+                      "kind": "Text",
+                      "key": "final/legend/systems/neutral/words",
+                      "text": "no system colour",
+                      "role": "label"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "Legend",
+              "key": "final/legend/reconciliation",
+              "text": "The consequences",
+              "children": [
+                {
+                  "kind": "Group",
+                  "key": "final/legend/reconciliation/planned",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Box",
+                      "key": "final/legend/reconciliation/planned/sample",
+                      "state": "planned"
+                    },
+                    {
+                      "kind": "Text",
+                      "key": "final/legend/reconciliation/planned/words",
+                      "text": "… planned, impact planned: the plan's, nothing reconciled yet",
+                      "role": "label"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "Legend",
+              "key": "final/legend/states",
+              "text": "States",
+              "children": [
+                {
+                  "kind": "Group",
+                  "key": "final/legend/states/as-planned",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Box",
+                      "key": "final/legend/states/as-planned/sample",
+                      "tone": "good"
+                    },
+                    {
+                      "kind": "Text",
+                      "key": "final/legend/states/as-planned/words",
+                      "text": "✓ as planned, built as the verdict says",
+                      "role": "label"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Group",
+                  "key": "final/legend/states/pending",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Box",
+                      "key": "final/legend/states/pending/sample",
+                      "state": "planned"
+                    },
+                    {
+                      "kind": "Text",
+                      "key": "final/legend/states/pending/words",
+                      "text": "… pending, not built yet",
+                      "role": "label"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "Legend",
+              "key": "final/legend/marks",
+              "text": "Marks",
+              "children": [
+                {
+                  "kind": "Group",
+                  "key": "final/legend/marks/held",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Box",
+                      "key": "final/legend/marks/held/sample",
+                      "marks": [
+                        {
+                          "kind": "Ring",
+                          "tone": "accent"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Text",
+                      "key": "final/legend/marks/held/words",
+                      "text": "Ring alone, still: being worked on, paused while the run waits on you",
+                      "role": "label"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "Tab",
+          "key": "tab/as-built/who",
+          "text": "Who feels it",
+          "children": [
+            {
+              "kind": "Card",
+              "key": "who/none",
+              "text": "No downstream entry recorded.",
+              "children": [
+                {
+                  "kind": "Group",
+                  "key": "who/none/words",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Text",
+                      "key": "who/none/words/1",
+                      "text": "Nobody reads the exported file but the person who asked for it."
+                    }
+                  ]
+                },
+                {
+                  "kind": "Group",
+                  "key": "who/none/source",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Text",
+                      "key": "who/none/source/label",
+                      "text": "Source"
+                    },
+                    {
+                      "kind": "CodeLabel",
+                      "key": "who/none/source/ref",
+                      "action": {
+                        "kind": "openFile",
+                        "path": "docs/plans/10-vault/15-export/plan.md"
+                      },
+                      "text": "plan.md"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "Tab",
+          "key": "tab/as-built/consequences",
+          "text": "Consequences",
+          "children": [
+            {
+              "kind": "Text",
+              "key": "consequences/lede",
+              "text": "The change's impact as best known now. How it differed from the plan is under Final state."
+            },
+            {
+              "kind": "Group",
+              "key": "consequences/head",
+              "place": {
+                "kind": "wrap"
+              },
+              "children": [
+                {
+                  "kind": "Group",
+                  "key": "consequences/head/source",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Label",
+                      "key": "consequences/head/source/label",
+                      "text": "source"
+                    },
+                    {
+                      "kind": "CodeLabel",
+                      "key": "consequences/head/source/ref",
+                      "action": {
+                        "kind": "openFile",
+                        "path": "docs/plans/10-vault/15-export/plan.md"
+                      },
+                      "text": "plan.md"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Group",
+                  "key": "consequences/head/link",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Label",
+                      "key": "consequences/head/link/label",
+                      "text": "detail"
+                    },
+                    {
+                      "kind": "CodeLabel",
+                      "key": "consequences/head/link/ref",
+                      "action": {
+                        "kind": "openFile",
+                        "path": "docs/plans/10-vault/15-export/plan.md"
+                      },
+                      "text": "plan.md#4-consequences"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "Card",
+              "key": "consequences/none",
+              "text": "No downstream impact recorded.",
+              "children": [
+                {
+                  "kind": "Group",
+                  "key": "consequences/none/none",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Text",
+                      "key": "consequences/none/none/1",
+                      "text": "Nobody reads the exported file but the person who asked for it."
+                    }
+                  ]
+                },
+                {
+                  "kind": "Group",
+                  "key": "consequences/none/source",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Text",
+                      "key": "consequences/none/source/label",
+                      "text": "Source:"
+                    },
+                    {
+                      "kind": "CodeLabel",
+                      "key": "consequences/none/source/ref",
+                      "action": {
+                        "kind": "openFile",
+                        "path": "docs/plans/10-vault/15-export/plan.md"
+                      },
+                      "text": "plan.md"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "Panel",
+              "key": "consequences/downstream",
+              "text": "Downstream effects · 0",
+              "children": [
+                {
+                  "kind": "Text",
+                  "key": "consequences/downstream/question",
+                  "text": "Who or what downstream is affected: consumers, other systems and repositories, published artifacts.",
+                  "role": "caption"
+                },
+                {
+                  "kind": "Text",
+                  "key": "consequences/downstream/none",
+                  "text": "None recorded."
+                }
+              ]
+            },
+            {
+              "kind": "Panel",
+              "key": "consequences/adaptation",
+              "text": "Adaptation requirements · 0",
+              "children": [
+                {
+                  "kind": "Text",
+                  "key": "consequences/adaptation/question",
+                  "text": "What a consumer or another system must change to adopt it.",
+                  "role": "caption"
+                },
+                {
+                  "kind": "Text",
+                  "key": "consequences/adaptation/none",
+                  "text": "None recorded."
+                }
+              ]
+            },
+            {
+              "kind": "Panel",
+              "key": "consequences/api",
+              "text": "API changes · 0",
+              "children": [
+                {
+                  "kind": "Text",
+                  "key": "consequences/api/question",
+                  "text": "Public surface added, changed, deprecated or removed, with its stability tier where known.",
+                  "role": "caption"
+                },
+                {
+                  "kind": "Text",
+                  "key": "consequences/api/none",
+                  "text": "None recorded."
+                }
+              ]
+            },
+            {
+              "kind": "Panel",
+              "key": "consequences/conversion",
+              "text": "Conversion steps · 0",
+              "children": [
+                {
+                  "kind": "Text",
+                  "key": "consequences/conversion/question",
+                  "text": "The ordered migration steps a consumer follows.",
+                  "role": "caption"
+                },
+                {
+                  "kind": "Text",
+                  "key": "consequences/conversion/none",
+                  "text": "None recorded."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "Tab",
+          "key": "tab/as-built/how-built",
+          "text": "How it was built",
+          "children": [
+            {
+              "kind": "Text",
+              "key": "how-built/lede",
+              "text": "Each Row against the implementation stages that build it."
+            },
+            {
+              "kind": "Group",
+              "key": "how-built/facts",
+              "place": {
+                "kind": "wrap"
+              },
+              "children": [
+                {
+                  "kind": "Text",
+                  "key": "how-built/facts/size",
+                  "text": "1 stage × 2 Rows"
+                },
+                {
+                  "kind": "Text",
+                  "key": "how-built/facts/several",
+                  "text": "0 Rows built across two stages or more"
+                },
+                {
+                  "kind": "Text",
+                  "key": "how-built/facts/none",
+                  "text": "every Row to be built is named by a stage"
+                }
+              ]
+            },
+            {
+              "kind": "Group",
+              "key": "how-built/rows",
+              "children": [
+                {
+                  "kind": "Row",
+                  "key": "how-built/head",
+                  "text": "Row",
+                  "children": [
+                    {
+                      "kind": "Cell",
+                      "key": "how-built/head/stage/S1",
+                      "subject": "stage:S1",
+                      "action": {
+                        "kind": "select",
+                        "keys": [
+                          "stage:S1"
+                        ]
+                      },
+                      "text": "S1",
+                      "children": [
+                        {
+                          "kind": "Text",
+                          "key": "how-built/head/stage/S1/name",
+                          "text": "The file",
+                          "role": "caption"
+                        },
+                        {
+                          "kind": "Group",
+                          "key": "how-built/head/stage/S1/line",
+                          "place": {
+                            "kind": "wrap"
+                          },
+                          "children": [
+                            {
+                              "kind": "Pill",
+                              "key": "how-built/head/stage/S1/line/state",
+                              "tone": "strong-neutral",
+                              "text": "done",
+                              "glyph": "✓"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "Text",
+                  "key": "how-built/group/Code",
+                  "text": "Code · 1 Row",
+                  "role": "heading"
+                },
+                {
+                  "kind": "Row",
+                  "key": "how-built/row/export-file",
+                  "subject": "row:export-file",
+                  "action": {
+                    "kind": "select",
+                    "keys": [
+                      "row:export-file"
+                    ]
+                  },
+                  "text": "The exported file",
+                  "children": [
+                    {
+                      "kind": "Cell",
+                      "key": "how-built/row/export-file/stage/S1",
+                      "tone": "strong-neutral",
+                      "subject": "cell:export-file/S1",
+                      "action": {
+                        "kind": "select",
+                        "keys": [
+                          "cell:export-file/S1",
+                          "row:export-file",
+                          "stage:S1"
+                        ]
+                      },
+                      "text": "S1",
+                      "children": [
+                        {
+                          "kind": "Pill",
+                          "key": "how-built/row/export-file/stage/S1/state",
+                          "tone": "strong-neutral",
+                          "text": "done",
+                          "glyph": "✓"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Cell",
+                      "key": "how-built/row/export-file/end",
+                      "text": "As built",
+                      "children": [
+                        {
+                          "kind": "Pill",
+                          "key": "how-built/row/export-file/end/state",
+                          "tone": "good",
+                          "text": "as planned",
+                          "glyph": "✓"
+                        },
+                        {
+                          "kind": "Text",
+                          "key": "how-built/row/export-file/end/count",
+                          "text": "1 stage",
+                          "role": "caption"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "Text",
+                  "key": "how-built/group/Documents",
+                  "text": "Documents · 1 Row",
+                  "role": "heading"
+                },
+                {
+                  "kind": "Row",
+                  "key": "how-built/row/export-guide",
+                  "subject": "row:export-guide",
+                  "action": {
+                    "kind": "select",
+                    "keys": [
+                      "row:export-guide"
+                    ]
+                  },
+                  "text": "A guide to the file",
+                  "children": [
+                    {
+                      "kind": "Cell",
+                      "key": "how-built/row/export-guide/end",
+                      "text": "As built",
+                      "children": [
+                        {
+                          "kind": "Pill",
+                          "key": "how-built/row/export-guide/end/state",
+                          "state": "planned",
+                          "text": "pending",
+                          "glyph": "…"
+                        },
+                        {
+                          "kind": "Tag",
+                          "key": "how-built/row/export-guide/end/left",
+                          "text": "left for later"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "Legend",
+              "key": "how-built/legend/systems",
+              "text": "Systems",
+              "children": [
+                {
+                  "kind": "Group",
+                  "key": "how-built/legend/systems/neutral",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Box",
+                      "key": "how-built/legend/systems/neutral/sample"
+                    },
+                    {
+                      "kind": "Text",
+                      "key": "how-built/legend/systems/neutral/words",
+                      "text": "no system colour",
+                      "role": "label"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "Legend",
+              "key": "how-built/legend/stages",
+              "text": "Stages",
+              "children": [
+                {
+                  "kind": "Group",
+                  "key": "how-built/legend/stages/done",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Box",
+                      "key": "how-built/legend/stages/done/sample",
+                      "tone": "strong-neutral"
+                    },
+                    {
+                      "kind": "Text",
+                      "key": "how-built/legend/stages/done/words",
+                      "text": "✓ done, a work stage finished (a check with no result recorded reads so too)",
+                      "role": "label"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "Legend",
+              "key": "how-built/legend/states",
+              "text": "States",
+              "children": [
+                {
+                  "kind": "Group",
+                  "key": "how-built/legend/states/as-planned",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Box",
+                      "key": "how-built/legend/states/as-planned/sample",
+                      "tone": "good"
+                    },
+                    {
+                      "kind": "Text",
+                      "key": "how-built/legend/states/as-planned/words",
+                      "text": "✓ as planned, built as the verdict says",
+                      "role": "label"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Group",
+                  "key": "how-built/legend/states/pending",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Box",
+                      "key": "how-built/legend/states/pending/sample",
+                      "state": "planned"
+                    },
+                    {
+                      "kind": "Text",
+                      "key": "how-built/legend/states/pending/words",
+                      "text": "… pending, not built yet",
+                      "role": "label"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "Legend",
+              "key": "how-built/legend/matrix",
+              "text": "The Rows against the stages",
+              "children": [
+                {
+                  "kind": "Group",
+                  "key": "how-built/legend/matrix/empty",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Text",
+                      "key": "how-built/legend/matrix/empty/words",
+                      "text": "no Cell of a stage in a Row: the stage does not touch it",
+                      "role": "label"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Group",
+                  "key": "how-built/legend/matrix/count",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Text",
+                      "key": "how-built/legend/matrix/count/words",
+                      "text": "<n> stages, how many touch the Row",
+                      "role": "label"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Group",
+                  "key": "how-built/legend/matrix/left",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Text",
+                      "key": "how-built/legend/matrix/left/words",
+                      "text": "left for later, a Row its verdict leaves as is",
+                      "role": "label"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "Panel",
+              "key": "how-built/lines",
+              "text": "The lines this change touched",
+              "children": [
+                {
+                  "kind": "Text",
+                  "key": "how-built/lines/none",
+                  "text": "The lines this change touches, folder by folder, are read from git when it lands."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "Tab",
+      "key": "tab/tests",
+      "text": "Tests",
+      "children": [
+        {
+          "kind": "Text",
+          "key": "tests/lede",
+          "text": "What the change adds, amends and runs, by test set."
+        },
+        {
+          "kind": "Group",
+          "key": "tests/lists",
+          "children": [
+            {
+              "kind": "Tab",
+              "key": "tab/tests/added",
+              "text": "Added 0",
+              "children": [
+                {
+                  "kind": "Text",
+                  "key": "tests/added/none",
+                  "text": "No test class added on the branch yet: Added grows with each implementation stage, from the branch's diff against its base."
+                }
+              ]
+            },
+            {
+              "kind": "Tab",
+              "key": "tab/tests/amended",
+              "text": "Amended 0",
+              "children": [
+                {
+                  "kind": "Text",
+                  "key": "tests/amended/none",
+                  "text": "No existing test class changed on the branch yet: Amended grows with each implementation stage, from the same diff."
+                }
+              ]
+            },
+            {
+              "kind": "Tab",
+              "key": "tab/tests/relevant",
+              "text": "Relevant 0",
+              "children": [
+                {
+                  "kind": "Text",
+                  "key": "tests/relevant/none",
+                  "text": "Nothing recorded yet: Relevant arrives with each review, the tests it ran beyond Added and Amended."
+                }
+              ]
+            },
+            {
+              "kind": "Tab",
+              "key": "tab/tests/other",
+              "text": "Other 0",
+              "children": [
+                {
+                  "kind": "Text",
+                  "key": "tests/other/none",
+                  "text": "Not counted yet: every other test, per module and test set, is counted with the review."
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ],
   "inspector": [
@@ -2888,6 +4452,42 @@
               ]
             }
           ]
+        },
+        {
+          "kind": "Disclosure",
+          "key": "about/row/export-file/stages",
+          "text": "Its stages · 1",
+          "open": true,
+          "children": [
+            {
+              "kind": "Group",
+              "key": "about/row/export-file/stages/stage/S1",
+              "place": {
+                "kind": "wrap"
+              },
+              "children": [
+                {
+                  "kind": "Pill",
+                  "key": "about/row/export-file/stages/stage/S1/state",
+                  "tone": "strong-neutral",
+                  "text": "done",
+                  "glyph": "✓"
+                },
+                {
+                  "kind": "Text",
+                  "key": "about/row/export-file/stages/stage/S1/name",
+                  "subject": "stage:S1",
+                  "action": {
+                    "kind": "select",
+                    "keys": [
+                      "stage:S1"
+                    ]
+                  },
+                  "text": "The file"
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -3025,6 +4625,19 @@
               "text": "Not built yet."
             }
           ]
+        },
+        {
+          "kind": "Disclosure",
+          "key": "about/row/export-guide/stages",
+          "text": "Its stages · 0",
+          "open": true,
+          "children": [
+            {
+              "kind": "Text",
+              "key": "about/row/export-guide/stages/none",
+              "text": "Left for later: its verdict leaves it as is."
+            }
+          ]
         }
       ]
     },
@@ -3146,6 +4759,202 @@
           ]
         }
       ]
+    },
+    {
+      "subject": "stage:S1",
+      "text": "The file",
+      "children": [
+        {
+          "kind": "Group",
+          "key": "about/stage/S1/line",
+          "place": {
+            "kind": "wrap"
+          },
+          "children": [
+            {
+              "kind": "Label",
+              "key": "about/stage/S1/line/name",
+              "text": "Stage S1"
+            },
+            {
+              "kind": "Pill",
+              "key": "about/stage/S1/line/state",
+              "tone": "strong-neutral",
+              "text": "done",
+              "glyph": "✓"
+            }
+          ]
+        },
+        {
+          "kind": "Group",
+          "key": "about/stage/S1/report",
+          "children": [
+            {
+              "kind": "Label",
+              "key": "about/stage/S1/report/label",
+              "text": "At its end"
+            },
+            {
+              "kind": "Group",
+              "key": "about/stage/S1/report/text",
+              "place": {
+                "kind": "wrap"
+              },
+              "children": [
+                {
+                  "kind": "Text",
+                  "key": "about/stage/S1/report/text/1",
+                  "text": "The file is written and its test passes."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "Group",
+          "key": "about/stage/S1/started",
+          "place": {
+            "kind": "wrap"
+          },
+          "children": [
+            {
+              "kind": "Label",
+              "key": "about/stage/S1/started/label",
+              "text": "started"
+            },
+            {
+              "kind": "Text",
+              "key": "about/stage/S1/started/date",
+              "time": "2027-03-11T09:00:00Z"
+            }
+          ]
+        },
+        {
+          "kind": "Group",
+          "key": "about/stage/S1/finished",
+          "place": {
+            "kind": "wrap"
+          },
+          "children": [
+            {
+              "kind": "Label",
+              "key": "about/stage/S1/finished/label",
+              "text": "finished"
+            },
+            {
+              "kind": "Text",
+              "key": "about/stage/S1/finished/date",
+              "time": "2027-03-11T14:00:00Z"
+            }
+          ]
+        },
+        {
+          "kind": "Group",
+          "key": "about/stage/S1/rows",
+          "children": [
+            {
+              "kind": "Label",
+              "key": "about/stage/S1/rows/label",
+              "text": "Touched 1 Row"
+            },
+            {
+              "kind": "Group",
+              "key": "about/stage/S1/rows/row/export-file",
+              "place": {
+                "kind": "wrap"
+              },
+              "children": [
+                {
+                  "kind": "Pill",
+                  "key": "about/stage/S1/rows/row/export-file/state",
+                  "tone": "good",
+                  "text": "as planned",
+                  "glyph": "✓"
+                },
+                {
+                  "kind": "Text",
+                  "key": "about/stage/S1/rows/row/export-file/name",
+                  "subject": "row:export-file",
+                  "action": {
+                    "kind": "select",
+                    "keys": [
+                      "row:export-file"
+                    ]
+                  },
+                  "text": "The exported file"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "subject": "cell:export-file/S1",
+      "text": "The exported file · stage S1",
+      "children": [
+        {
+          "kind": "Pill",
+          "key": "about/cell/export-file/S1/state",
+          "tone": "strong-neutral",
+          "text": "done",
+          "glyph": "✓"
+        },
+        {
+          "kind": "Text",
+          "key": "about/cell/export-file/S1/words",
+          "text": "Stage S1 worked on this Row and is finished."
+        },
+        {
+          "kind": "Group",
+          "key": "about/cell/export-file/S1/stage",
+          "place": {
+            "kind": "wrap"
+          },
+          "children": [
+            {
+              "kind": "Text",
+              "key": "about/cell/export-file/S1/stage/name",
+              "subject": "stage:S1",
+              "action": {
+                "kind": "select",
+                "keys": [
+                  "stage:S1"
+                ]
+              },
+              "text": "The file"
+            }
+          ]
+        },
+        {
+          "kind": "Group",
+          "key": "about/cell/export-file/S1/row",
+          "place": {
+            "kind": "wrap"
+          },
+          "children": [
+            {
+              "kind": "Pill",
+              "key": "about/cell/export-file/S1/row/state",
+              "tone": "good",
+              "text": "as planned",
+              "glyph": "✓"
+            },
+            {
+              "kind": "Text",
+              "key": "about/cell/export-file/S1/row/name",
+              "subject": "row:export-file",
+              "action": {
+                "kind": "select",
+                "keys": [
+                  "row:export-file"
+                ]
+              },
+              "text": "The exported file"
+            }
+          ]
+        }
+      ]
     }
   ],
   "legends": [
@@ -3177,6 +4986,329 @@
     }
   ],
   "footer": [
+    {
+      "kind": "Panel",
+      "key": "context",
+      "text": "Context",
+      "children": [
+        {
+          "kind": "Group",
+          "key": "context/cards",
+          "place": {
+            "kind": "grid",
+            "columns": 3
+          },
+          "children": [
+            {
+              "kind": "Card",
+              "key": "context/roadmap",
+              "text": "Roadmap",
+              "children": [
+                {
+                  "kind": "Group",
+                  "key": "context/roadmap/words",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Text",
+                      "key": "context/roadmap/words/before",
+                      "text": "#15 is a unit of the tracking issue"
+                    },
+                    {
+                      "kind": "Chip",
+                      "key": "context/roadmap/words/parent",
+                      "action": {
+                        "kind": "openBoard",
+                        "board": "other-owner/!.example-boards/docs/plans/10-vault/plan.json"
+                      },
+                      "text": "#10"
+                    },
+                    {
+                      "kind": "Text",
+                      "key": "context/roadmap/words/middle",
+                      "text": ": its tracking board lists its roadmap item and units, and the"
+                    },
+                    {
+                      "kind": "Text",
+                      "key": "context/roadmap/words/work-board",
+                      "action": {
+                        "kind": "openBoard",
+                        "board": "other-owner/!.example-boards/docs/plans/board.json"
+                      },
+                      "text": "repository work board"
+                    },
+                    {
+                      "kind": "Text",
+                      "key": "context/roadmap/words/after",
+                      "text": "the roadmap."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "Card",
+              "key": "context/follow-ups",
+              "text": "Follow-ups and related issues",
+              "children": [
+                {
+                  "kind": "Group",
+                  "key": "context/follow-ups/count",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Text",
+                      "key": "context/follow-ups/count/words",
+                      "text": "0",
+                      "role": "caption"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Text",
+                  "key": "context/follow-ups/none",
+                  "text": "None recorded."
+                }
+              ]
+            },
+            {
+              "kind": "Card",
+              "key": "context/trail",
+              "text": "Trail",
+              "children": [
+                {
+                  "kind": "Group",
+                  "key": "context/trail/count",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Text",
+                      "key": "context/trail/count/words",
+                      "text": "4 events",
+                      "role": "caption"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Group",
+                  "key": "context/trail/line/1",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Text",
+                      "key": "context/trail/line/1/at",
+                      "time": "2027-03-10T15:10:00Z"
+                    },
+                    {
+                      "kind": "Group",
+                      "key": "context/trail/line/1/label",
+                      "place": {
+                        "kind": "wrap"
+                      },
+                      "children": [
+                        {
+                          "kind": "Text",
+                          "key": "context/trail/line/1/label/1",
+                          "text": "Run started"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "Group",
+                  "key": "context/trail/line/2",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Text",
+                      "key": "context/trail/line/2/at",
+                      "time": "2027-03-10T17:30:00Z"
+                    },
+                    {
+                      "kind": "Group",
+                      "key": "context/trail/line/2/label",
+                      "place": {
+                        "kind": "wrap"
+                      },
+                      "children": [
+                        {
+                          "kind": "Text",
+                          "key": "context/trail/line/2/label/1",
+                          "text": "Plan accepted"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "CodeLabel",
+                      "key": "context/trail/line/2/ref",
+                      "action": {
+                        "kind": "openFile",
+                        "path": "docs/plans/10-vault/15-export/plan.md"
+                      },
+                      "text": "plan.md"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Group",
+                  "key": "context/trail/line/3",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Text",
+                      "key": "context/trail/line/3/at",
+                      "time": "2027-03-11T08:00:00Z"
+                    },
+                    {
+                      "kind": "Group",
+                      "key": "context/trail/line/3/label",
+                      "place": {
+                        "kind": "wrap"
+                      },
+                      "children": [
+                        {
+                          "kind": "Text",
+                          "key": "context/trail/line/3/label/1",
+                          "text": "Branch cut:"
+                        },
+                        {
+                          "kind": "CodeLabel",
+                          "key": "context/trail/line/3/label/2",
+                          "text": "feat/issue-15-export"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "Group",
+                  "key": "context/trail/line/4",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Text",
+                      "key": "context/trail/line/4/at",
+                      "time": "2027-03-11T14:00:00Z"
+                    },
+                    {
+                      "kind": "Group",
+                      "key": "context/trail/line/4/label",
+                      "place": {
+                        "kind": "wrap"
+                      },
+                      "children": [
+                        {
+                          "kind": "Text",
+                          "key": "context/trail/line/4/label/1",
+                          "text": "S1 done"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "CodeLabel",
+                      "key": "context/trail/line/4/ref",
+                      "action": {
+                        "kind": "openLink",
+                        "href": "https://github.com/other-owner/.example-boards/commit/5e6f7a8"
+                      },
+                      "text": "5e6f7a8"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "Card",
+              "key": "context/documents",
+              "text": "Plans and documents",
+              "children": [
+                {
+                  "kind": "Group",
+                  "key": "context/documents/document/1",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "CodeLabel",
+                      "key": "context/documents/document/1/ref",
+                      "action": {
+                        "kind": "openFile",
+                        "path": "docs/plans/10-vault/15-export/plan.md"
+                      },
+                      "text": "The plan"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Group",
+                  "key": "context/documents/work-board",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Text",
+                      "key": "context/documents/work-board/name",
+                      "action": {
+                        "kind": "openBoard",
+                        "board": "other-owner/!.example-boards/docs/plans/board.json"
+                      },
+                      "text": "Repository work board"
+                    },
+                    {
+                      "kind": "Text",
+                      "key": "context/documents/work-board/words",
+                      "text": "every run in the repository",
+                      "role": "caption"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Group",
+                  "key": "context/documents/state-board",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Text",
+                      "key": "context/documents/state-board/name",
+                      "action": {
+                        "kind": "openFile",
+                        "path": "docs/dashboards/index.html"
+                      },
+                      "text": "Repository state board"
+                    },
+                    {
+                      "kind": "Text",
+                      "key": "context/documents/state-board/words",
+                      "text": "the repository as built",
+                      "role": "caption"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
     {
       "kind": "Group",
       "key": "footer/line",

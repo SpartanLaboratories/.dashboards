@@ -1,0 +1,669 @@
+{
+  "$comment": "A made-up board of an issue that has landed, whose record leaves out here and there what other boards say.",
+  "schema": "plan-board/1",
+  "repo": "other-owner/example-parts",
+  "issue": 3,
+  "slug": "3-parts-form",
+  "folder": "docs/plans/3-parts-form",
+  "kind": "issue",
+  "status": "built",
+  "branch": "feat/issue-3-parts-form",
+  "title": "The form of a part",
+  "issueTitle": "A part of a page has two forms",
+  "function": "Gives a part one form, with a # before its number, so that one reader reads every page.",
+  "sized": "2027-03-08T07:10:00Z",
+  "baseline": {
+    "ref": "main",
+    "sha": "4b5c6d7",
+    "date": "2027-03-08"
+  },
+  "asBuilt": {
+    "sha": "5c6d7e8",
+    "pr": 4,
+    "merge": "5c6d7e8",
+    "version": "0.4.0",
+    "date": "2027-03-09",
+    "at": "2027-03-09T15:10:00Z",
+    "commits": [
+      {
+        "sha": "9a0b1c2",
+        "at": "2027-03-08T08:05:00Z",
+        "step": "research"
+      }
+    ]
+  },
+  "systems": [
+    {
+      "slug": "parts",
+      "name": "Parts",
+      "slot": 9,
+      "status": "built"
+    }
+  ],
+  "issueBoards": {},
+  "milestones": [
+    {
+      "column": "gap",
+      "label": "The gaps named",
+      "date": "2027-03-08T07:50:00Z"
+    },
+    {
+      "column": "verdict",
+      "label": "Plan accepted",
+      "date": "2027-03-08T13:00:00Z",
+      "ref": "plan.md"
+    },
+    {
+      "column": "built",
+      "label": "Merged",
+      "date": "2027-03-09T15:10:00Z",
+      "ref": "PR #4"
+    }
+  ],
+  "trail": [
+    {
+      "date": "2027-03-08T07:50:00Z",
+      "label": "Research started: `two-forms`"
+    },
+    {
+      "date": "2027-03-08T09:20:00Z",
+      "label": "Research returned: `two-forms`",
+      "ref": "research/two-forms.md"
+    },
+    {
+      "date": "2027-03-08T10:30:00Z",
+      "label": "Halted at Plan: whether the older form stays"
+    },
+    {
+      "date": "2027-03-08T16:35:00Z",
+      "label": "Run not running for 35 minutes"
+    },
+    {
+      "date": "2027-03-09T13:20:00Z",
+      "label": "Halted during the Document step: which form the guide shows"
+    },
+    {
+      "date": "2027-03-09T13:50:00Z",
+      "label": "Resumed at Document"
+    },
+    {
+      "date": "2027-03-09T14:30:00Z",
+      "label": "Document: the guide shows one form"
+    }
+  ],
+  "documents": [
+    {
+      "label": "The plan",
+      "path": "plan.md"
+    },
+    {
+      "label": "What was built",
+      "path": "final-implementation.md"
+    }
+  ],
+  "rows": [
+    {
+      "id": "one-form",
+      "name": "The one form",
+      "system": "parts",
+      "where": "src/part",
+      "gap": {
+        "kind": "duplicated",
+        "summary": "A part stands as a list or as a line, as pages/cover/title#2 does.",
+        "evidence": [
+          "src/part/list.js:20",
+          "src/part/line.js:6"
+        ]
+      },
+      "options": [
+        {
+          "id": "line",
+          "name": "The line for every part",
+          "verdict": "accepted",
+          "why": "A reader takes it in one step."
+        },
+        {
+          "id": "both",
+          "name": "Both, named by a mark",
+          "verdict": "declined",
+          "why": "Every reader would ask first."
+        }
+      ],
+      "verdict": {
+        "kind": "build",
+        "statements": [
+          {
+            "text": "Write every part as a line.",
+            "ref": "plan.md#21-the-line",
+            "label": "2.1"
+          }
+        ]
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "statements": [
+          {
+            "text": "Every part is a line.",
+            "state": "as-planned"
+          }
+        ],
+        "commits": [
+          "5c6d7e8"
+        ]
+      }
+    },
+    {
+      "id": "old-lists",
+      "name": "Lists written before",
+      "system": "parts",
+      "where": "src/part",
+      "gap": {
+        "kind": "unverified",
+        "summary": "Nobody knows which pages still hold lists."
+      },
+      "options": [],
+      "verdict": {
+        "kind": "build",
+        "summary": "Read a list as the lines it holds."
+      },
+      "asBuilt": {
+        "state": "amended",
+        "summary": "A list reads as its lines, and an empty one as none.",
+        "changes": [
+          {
+            "what": "An empty list reads as no part",
+            "why": "One page holds an empty list",
+            "when": "Quality Review 1",
+            "ref": "PR #4"
+          }
+        ]
+      }
+    },
+    {
+      "id": "form-guide",
+      "name": "The guide",
+      "system": "parts",
+      "where": "docs",
+      "gap": {
+        "kind": "missing",
+        "summary": "The guide shows both forms."
+      },
+      "options": [],
+      "verdict": {
+        "kind": "build",
+        "summary": "Show the line alone."
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "summary": "The guide shows the line alone."
+      }
+    }
+  ],
+  "impact": {
+    "basis": "as-built",
+    "summary": "A part has one form, and a list written before reads as its lines.",
+    "none": null,
+    "release": {
+      "bump": "feat",
+      "version": "parts 0.4.0"
+    },
+    "downstream": [
+      {
+        "who": "Readers of a page",
+        "kind": "consumer",
+        "system": "parts",
+        "effect": "additive",
+        "summary": "They read one form in place of two.",
+        "link": "plan.md#4-consequences"
+      },
+      {
+        "who": "`other-owner/example-books`",
+        "kind": "repository",
+        "system": null,
+        "effect": "additive",
+        "summary": "Its shared reader needs the one form."
+      }
+    ],
+    "adaptation": [
+      {
+        "who": "Readers of a page",
+        "need": "none",
+        "system": "parts",
+        "summary": "A list still reads."
+      }
+    ],
+    "api": [],
+    "conversion": [],
+    "changes": [],
+    "source": "plan.md",
+    "link": "plan.md#4-consequences",
+    "dump": {
+      "computed": {
+        "base": "4b5c6d7",
+        "merge": "5c6d7e8",
+        "from": "git"
+      },
+      "dumps": []
+    }
+  },
+  "wip": {
+    "step": "landed",
+    "since": "2027-03-09T15:10:00Z",
+    "updated": "2027-03-09T15:10:00Z",
+    "detail": "Every part has one form.",
+    "steps": [
+      "sizing",
+      "interview",
+      "research",
+      "plan",
+      "branch",
+      "implementation",
+      "qa",
+      "remediation",
+      "document",
+      "landing",
+      "merge",
+      "landed"
+    ],
+    "current": [],
+    "stages": [
+      {
+        "id": "S1",
+        "name": "The line",
+        "state": "done",
+        "rows": [
+          "one-form"
+        ],
+        "started": "2027-03-08T13:05:00Z",
+        "finished": "2027-03-08T16:00:00Z",
+        "report": "Parts are written as lines."
+      },
+      {
+        "id": "S2",
+        "name": "Older lists",
+        "state": "done",
+        "rows": [
+          "old-lists"
+        ],
+        "started": "2027-03-09T07:30:00Z",
+        "finished": "2027-03-09T09:10:00Z",
+        "report": "A list reads as its lines."
+      },
+      {
+        "id": "S3",
+        "name": "The guide",
+        "state": "todo",
+        "rows": [
+          "form-guide"
+        ],
+        "brief": "Left for the Document step.",
+        "steps": [
+          {
+            "id": "examples",
+            "name": "The examples"
+          }
+        ]
+      },
+      {
+        "id": "S4",
+        "name": "Every page read",
+        "kind": "check",
+        "state": "done",
+        "result": "passed",
+        "rows": [
+          "one-form",
+          "old-lists"
+        ],
+        "started": "2027-03-09T09:10:00Z",
+        "finished": "2027-03-09T09:30:00Z",
+        "report": "Every page reads as before."
+      }
+    ],
+    "event": {
+      "name": "landed",
+      "at": "2027-03-09T15:10:00Z"
+    },
+    "qa": [
+      {
+        "pass": 1,
+        "verdict": "changes-requested",
+        "at": "2027-03-09T10:30:00Z",
+        "findings": {
+          "code": 2,
+          "test": 1
+        },
+        "severity": {
+          "minor": 1,
+          "other": 2
+        },
+        "note": "An empty list was read as one part."
+      },
+      {
+        "pass": 2,
+        "verdict": "changes-requested",
+        "at": "2027-03-09T12:30:00Z",
+        "route": "on-the-spot",
+        "findings": {
+          "documentation": 1
+        },
+        "severity": {
+          "minor": 1
+        }
+      }
+    ],
+    "qaMax": 3,
+    "remediation": {
+      "pass": 2,
+      "route": "on-the-spot",
+      "steps": [
+        {
+          "id": "fixes",
+          "name": "Minor fixes for Quality Review 2, made on the spot",
+          "state": "done"
+        }
+      ]
+    },
+    "open": [
+      {
+        "text": "Pages of other repositories may still hold lists.",
+        "raised": "research"
+      },
+      {
+        "text": "The longest line a reader takes is not stated.",
+        "raised": "plan-accepted",
+        "ref": "plan.md#21-the-line"
+      },
+      {
+        "text": "The name of the older form is not settled.",
+        "raised": "plan-stage"
+      }
+    ],
+    "waits": [
+      {
+        "step": "plan",
+        "since": "2027-03-08T10:30:00Z",
+        "ended": "2027-03-08T11:15:00Z",
+        "by": "halted"
+      }
+    ],
+    "outages": [],
+    "history": {
+      "sizing": [
+        {
+          "since": "2027-03-08T07:00:00Z",
+          "ended": "2027-03-08T07:10:00Z",
+          "endedBy": "sized",
+          "to": "interview"
+        }
+      ],
+      "interview": [
+        {
+          "since": "2027-03-08T07:10:00Z",
+          "ended": "2027-03-08T07:50:00Z",
+          "endedBy": "research-planning",
+          "to": "research",
+          "interview": []
+        }
+      ],
+      "research": [
+        {
+          "since": "2027-03-08T07:50:00Z",
+          "ended": "2027-03-08T09:30:00Z",
+          "endedBy": "research-complete",
+          "to": "plan",
+          "questions": [
+            {
+              "question": "two-forms",
+              "rows": [
+                "one-form",
+                "old-lists"
+              ],
+              "findings": "research/two-forms.md",
+              "state": "complete",
+              "started": "2027-03-08T07:55:00Z",
+              "returned": "2027-03-08T09:20:00Z"
+            }
+          ]
+        }
+      ],
+      "plan": [
+        {
+          "since": "2027-03-08T09:30:00Z",
+          "ended": "2027-03-08T10:30:00Z",
+          "endedBy": "halted",
+          "held": true,
+          "to": "halted",
+          "asked": [
+            {
+              "step": "plan",
+              "text": "Does the older form stay readable?",
+              "options": [
+                "Read it as lines.",
+                "Refuse it."
+              ],
+              "asked": "2027-03-08T10:30:00Z",
+              "answered": "2027-03-08T11:15:00Z"
+            }
+          ]
+        },
+        {
+          "since": null,
+          "ended": "2027-03-08T13:00:00Z",
+          "endedBy": "plan-accepted",
+          "to": "branch",
+          "plan": {
+            "state": "writing",
+            "stages": [
+              {
+                "id": "write",
+                "state": "done",
+                "started": "2027-03-08T09:30:00Z",
+                "finished": "2027-03-08T11:40:00Z",
+                "report": "The plan names every place a part is written."
+              },
+              {
+                "id": "check",
+                "state": "done",
+                "started": "2027-03-08T12:20:00Z",
+                "finished": "2027-03-08T12:45:00Z",
+                "report": "Empty lists are covered.",
+                "result": "accepted",
+                "rounds": [
+                  {
+                    "started": "2027-03-08T11:40:00Z",
+                    "finished": "2027-03-08T12:00:00Z",
+                    "report": "The plan covers the issue.",
+                    "result": "accepted"
+                  }
+                ],
+                "reopened": "A page with an empty list was found after the check."
+              },
+              {
+                "id": "consequences",
+                "state": "done",
+                "started": "2027-03-08T12:45:00Z",
+                "finished": "2027-03-08T12:52:00Z",
+                "report": "Readers of the older form are named."
+              },
+              {
+                "id": "report",
+                "state": "done",
+                "started": "2027-03-08T12:52:00Z",
+                "finished": "2027-03-08T13:00:00Z",
+                "report": "The plan was accepted."
+              }
+            ]
+          }
+        }
+      ],
+      "branch": [
+        {
+          "since": null,
+          "ended": "2027-03-08T13:05:00Z",
+          "endedBy": "branch-cut",
+          "to": "implementation",
+          "branch": "feat/issue-3-parts-form"
+        }
+      ],
+      "implementation": [
+        {
+          "since": "2027-03-08T13:05:00Z",
+          "ended": "2027-03-09T09:30:00Z",
+          "endedBy": "qa-pass",
+          "to": "qa",
+          "stages": [
+            {
+              "id": "S1",
+              "name": "The line",
+              "state": "done",
+              "rows": [
+                "one-form"
+              ],
+              "started": "2027-03-08T13:05:00Z",
+              "finished": "2027-03-08T16:00:00Z",
+              "report": "Parts are written as lines."
+            },
+            {
+              "id": "S2",
+              "name": "Older lists",
+              "state": "done",
+              "rows": [
+                "old-lists"
+              ],
+              "started": "2027-03-09T07:30:00Z",
+              "finished": "2027-03-09T09:30:00Z",
+              "report": "A list reads as its lines."
+            },
+            {
+              "id": "S3",
+              "name": "The guide",
+              "state": "todo",
+              "rows": [
+                "form-guide"
+              ],
+              "brief": "Left for the Document step.",
+              "steps": [
+                {
+                  "id": "examples",
+                  "name": "The examples"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "qa": [
+        {
+          "since": "2027-03-09T09:30:00Z",
+          "ended": "2027-03-09T10:30:00Z",
+          "endedBy": "qa-pass",
+          "to": "remediation",
+          "qa": [
+            {
+              "pass": 1,
+              "verdict": "changes-requested",
+              "at": "2027-03-09T10:30:00Z",
+              "findings": {
+                "code": 2,
+                "test": 1
+              },
+              "severity": {
+                "minor": 1,
+                "other": 2
+              }
+            }
+          ]
+        },
+        {
+          "since": "2027-03-09T11:40:00Z",
+          "ended": "2027-03-09T12:30:00Z",
+          "endedBy": "qa-pass",
+          "to": "remediation",
+          "qa": [
+            {
+              "pass": 2,
+              "verdict": "changes-requested",
+              "at": "2027-03-09T12:30:00Z",
+              "route": "on-the-spot",
+              "findings": {
+                "documentation": 1
+              },
+              "severity": {
+                "minor": 1
+              }
+            }
+          ]
+        }
+      ],
+      "remediation": [
+        {
+          "since": "2027-03-09T10:30:00Z",
+          "ended": "2027-03-09T11:40:00Z",
+          "endedBy": "qa-pass",
+          "to": "qa",
+          "qa": [
+            {
+              "pass": 1,
+              "verdict": "changes-requested",
+              "at": "2027-03-09T10:30:00Z",
+              "findings": {
+                "code": 2,
+                "test": 1
+              },
+              "severity": {
+                "minor": 1,
+                "other": 2
+              }
+            }
+          ],
+          "remediation": {
+            "pass": 1
+          }
+        },
+        {
+          "since": "2027-03-09T12:30:00Z",
+          "ended": "2027-03-09T13:00:00Z",
+          "endedBy": "document",
+          "to": "document",
+          "remediation": {
+            "pass": 2,
+            "route": "on-the-spot",
+            "steps": [
+              {
+                "id": "fixes",
+                "name": "Minor fixes for Quality Review 2, made on the spot",
+                "state": "done",
+                "finished": "2027-03-09T13:00:00Z"
+              }
+            ]
+          }
+        }
+      ],
+      "landing": [
+        {
+          "since": "2027-03-09T14:40:00Z",
+          "ended": "2027-03-09T15:00:00Z",
+          "endedBy": "landing",
+          "to": "merge"
+        }
+      ],
+      "merge": [
+        {
+          "since": "2027-03-09T15:00:00Z",
+          "ended": "2027-03-09T15:10:00Z",
+          "endedBy": "merge",
+          "to": "landed",
+          "event": {
+            "name": "merge",
+            "at": "2027-03-09T15:10:00Z",
+            "note": "Merged into main"
+          }
+        }
+      ]
+    },
+    "blockers": {
+      "waitsOn": [],
+      "blocks": []
+    }
+  }
+}

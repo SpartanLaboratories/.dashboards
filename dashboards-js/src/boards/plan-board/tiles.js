@@ -24,6 +24,7 @@ import { OPTION_STATES, REVIEW_RESULTS } from "./states.js";
 import { timedWords } from "./timeline.js";
 
 /** @import * as Types from "../../elements/types.js" */
+/** @import { Review } from "../types.js" */
 /** @import * as Model from "./types.js" */
 /** @typedef {readonly (Types.BoardElement | undefined)[]} Parts */
 
@@ -204,12 +205,12 @@ function builtTile({ model, standing }) {
 //region Quality Reviews
 /**
  * How a review ended, as its slot shows it.
- * @param {Model.Run} run
- * @param {Model.RunReview} review
- * @param {boolean} over  whether the run landed or was cancelled
- * @returns {keyof typeof REVIEW_RESULTS}
+ * @param {Review} review
+ * @param {{ readonly route?: string | undefined; readonly over: boolean }} args  the route that answers the review,
+ *   which is not read from the review itself, and whether its run landed, merged or was cancelled
+ * @returns {keyof typeof REVIEW_RESULTS}  none for a review left running on a run that is over
  */
-function resultOf(run, review, over) {
+export function resultOf(review, { route, over }) {
   const verdict = verdictIn(review, over);
   switch (verdict) {
     case "approved":
@@ -217,7 +218,7 @@ function resultOf(run, review, over) {
     case "changes-requested": {
       const found = review.severity.filter(([, count]) => count > 0);
       const isMinor = found.length > 0 && found.every(([name]) => name === "minor");
-      return isMinor || routeOf(run, review.pass) === "on-the-spot" ? "minor" : "other";
+      return isMinor || route === "on-the-spot" ? "minor" : "other";
     }
     default:
       return verdict;
@@ -235,7 +236,7 @@ function reviewsTile({ model, standing }) {
   const reviews = reviewsShown(run, over).map((review) => ({
     review,
     verdict: verdictIn(review, over),
-    result: resultOf(run, review, over),
+    result: resultOf(review, { route: routeOf(run, review.pass), over }),
   }));
   const { qaMax = 0 } = run;
   const max = Math.max(reviews.length, qaMax === 0 ? SLOTS : qaMax);

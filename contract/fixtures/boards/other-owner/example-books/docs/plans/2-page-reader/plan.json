@@ -1,0 +1,1021 @@
+{
+  "$comment": "A made-up tracking issue whose units land into its own branch, at its Document step, with one unit filed late.",
+  "schema": "plan-board/1",
+  "repo": "other-owner/example-books",
+  "issue": 2,
+  "slug": "2-page-reader",
+  "folder": "docs/plans/2-page-reader",
+  "kind": "tracking",
+  "status": "building",
+  "branch": "feat/issue-2-page-reader",
+  "title": "A page's reader",
+  "issueTitle": "Three pages read their parts in three ways",
+  "function": "Reads the parts of every page in one way, in the order the page gives them.",
+  "sized": "2027-03-09T13:00:00Z",
+  "baseline": {
+    "ref": "main",
+    "sha": "7c8d9e0",
+    "date": "2027-03-09"
+  },
+  "asBuilt": null,
+  "systems": [
+    {
+      "slug": "books",
+      "name": "Books",
+      "top": "Books",
+      "slot": 8,
+      "status": "built"
+    },
+    {
+      "slug": "books-tools",
+      "name": "tools",
+      "top": "Internal Tooling",
+      "status": "built"
+    }
+  ],
+  "issueBoards": {},
+  "milestones": [
+    {
+      "column": "gap",
+      "label": "The gaps named",
+      "date": "2027-03-09T13:40:00Z"
+    },
+    {
+      "column": "considered",
+      "label": "The ways weighed",
+      "date": "2027-03-10T09:30:00Z",
+      "ref": "architecture.md"
+    },
+    {
+      "column": "verdict",
+      "label": "The units settled",
+      "date": "2027-03-10T11:00:00Z",
+      "ref": "architecture.md#3-the-units"
+    }
+  ],
+  "trail": [
+    {
+      "date": "2027-03-09T13:00:00Z",
+      "label": "Sized: a tracking issue of three units"
+    },
+    {
+      "date": "2027-03-10T11:20:00Z",
+      "label": "3 of 3 units filed as sub-issues",
+      "column": "verdict"
+    },
+    {
+      "date": "2027-03-12T10:15:00Z",
+      "label": "Filed late: the reader's messages"
+    },
+    {
+      "date": "2027-03-16T08:40:00Z",
+      "label": "Filed late: the letters' page, which no unit reads"
+    }
+  ],
+  "documents": [
+    {
+      "label": "The architecture",
+      "path": "architecture.md",
+      "note": "The three units and what each reads."
+    }
+  ],
+  "rows": [
+    {
+      "id": "reader-core",
+      "group": "The reader",
+      "name": "The reader of a page",
+      "system": "books",
+      "where": "src/reader",
+      "gap": {
+        "kind": "duplicated",
+        "summary": "Three pages have readers of their own.",
+        "evidence": [
+          "src/list/read.js:12",
+          "src/cover/read.js:8"
+        ]
+      },
+      "options": [
+        {
+          "id": "one-reader",
+          "name": "One reader for every page",
+          "verdict": "accepted",
+          "why": "A part has one form since `0.4.0` of the parts."
+        },
+        {
+          "id": "reader-each",
+          "name": "A reader for each page",
+          "verdict": "declined",
+          "why": "Three readers find three orders."
+        }
+      ],
+      "verdict": {
+        "kind": "build",
+        "statements": [
+          {
+            "text": "Read a page's parts in the order the page gives them.",
+            "ref": "architecture.md#2-the-reader",
+            "label": "2"
+          }
+        ]
+      },
+      "asBuilt": {
+        "state": "landed",
+        "summary": "One reader reads the parts of a page in their order.",
+        "commits": [
+          "b1c2d3e"
+        ]
+      },
+      "unit": {
+        "n": 1,
+        "slug": "reader-core",
+        "issue": 13,
+        "blockedBy": [],
+        "versions": "0.6.0",
+        "folder": "13-reader-core",
+        "board": "13-reader-core/dashboard.html",
+        "landing": {
+          "pr": 14,
+          "merge": "b1c2d3e",
+          "into": "feat/issue-2-page-reader"
+        },
+        "dates": {
+          "created": "2027-03-10",
+          "landed": "2027-03-11"
+        },
+        "dump": {
+          "merge": "b1c2d3e",
+          "dumps": 0,
+          "changed": false,
+          "lines": [
+            0,
+            0
+          ],
+          "classes": [
+            0,
+            0
+          ],
+          "members": [
+            0,
+            0
+          ],
+          "added": {
+            "classes": 0,
+            "members": 0
+          },
+          "removed": {
+            "classes": 0,
+            "members": 0
+          }
+        },
+        "run": {
+          "visits": [
+            {
+              "step": "sizing",
+              "label": "Sizing",
+              "family": "planning",
+              "shade": 0,
+              "from": "2027-03-10T12:00:00Z",
+              "to": "2027-03-10T12:10:00Z",
+              "ms": 600000
+            },
+            {
+              "step": "interview",
+              "label": "Interview",
+              "family": "planning",
+              "shade": 25,
+              "from": "2027-03-10T12:10:00Z",
+              "to": "2027-03-10T12:30:00Z",
+              "ms": 1200000
+            },
+            {
+              "step": "plan",
+              "label": "Plan",
+              "family": "planning",
+              "shade": 100,
+              "from": "2027-03-10T12:30:00Z",
+              "to": "2027-03-10T15:00:00Z",
+              "ms": 9000000
+            },
+            {
+              "step": "branch",
+              "label": "Branch",
+              "family": "build",
+              "shade": 0,
+              "from": "2027-03-10T15:00:00Z",
+              "to": "2027-03-10T15:05:00Z",
+              "ms": 300000
+            },
+            {
+              "step": "implementation",
+              "label": "Implementation",
+              "family": "build",
+              "shade": 100,
+              "from": "2027-03-11T07:30:00Z",
+              "to": "2027-03-11T12:00:00Z",
+              "ms": 16200000
+            },
+            {
+              "step": "qa",
+              "label": "Quality Review 1",
+              "family": "checking",
+              "shade": 0,
+              "from": "2027-03-11T12:00:00Z",
+              "to": "2027-03-11T12:50:00Z",
+              "ms": 3000000
+            },
+            {
+              "step": "remediation",
+              "label": "Correction",
+              "family": "checking",
+              "shade": 100,
+              "from": "2027-03-11T12:50:00Z",
+              "to": "2027-03-11T13:20:00Z",
+              "ms": 1800000
+            },
+            {
+              "step": "document",
+              "label": "Document",
+              "family": "landing",
+              "shade": 0,
+              "from": "2027-03-11T13:20:00Z",
+              "to": "2027-03-11T14:00:00Z",
+              "ms": 2400000
+            },
+            {
+              "step": "merge",
+              "label": "Merge",
+              "family": "landing",
+              "shade": 100,
+              "from": "2027-03-11T14:50:00Z",
+              "to": "2027-03-11T15:00:00Z",
+              "ms": 600000
+            }
+          ],
+          "activeMs": 35100000,
+          "untimed": 0,
+          "rows": 6,
+          "asBuilt": {
+            "as-planned": 4,
+            "amended": 1,
+            "deferred": 1
+          },
+          "qa": [
+            {
+              "pass": 1,
+              "verdict": "changes-requested",
+              "at": "2027-03-11T12:50:00Z",
+              "route": "on-the-spot",
+              "findings": {
+                "documentation": 1,
+                "test": 1
+              },
+              "severity": {
+                "minor": 2
+              }
+            }
+          ],
+          "sized": "2027-03-10T12:10:00Z",
+          "merged": "2027-03-11T15:00:00Z"
+        },
+        "tests": {
+          "base": "feat/issue-2-page-reader",
+          "updated": "2027-03-11T12:50:00Z",
+          "added": [
+            {
+              "class": "books.reader.OrderTest",
+              "module": "books",
+              "testSet": "gating",
+              "path": "src/test/reader/OrderTest.txt",
+              "tests": 8,
+              "rows": [
+                "part-order"
+              ],
+              "stage": "S1",
+              "result": {
+                "state": "passed",
+                "passed": 8,
+                "pass": 1,
+                "at": "2027-03-11T12:40:00Z"
+              }
+            },
+            {
+              "class": "books.reader.TwoFormsTest",
+              "module": "books",
+              "testSet": "component",
+              "path": "src/test/reader/TwoFormsTest.txt",
+              "tests": 3,
+              "rows": [
+                "part-order",
+                "older-parts"
+              ],
+              "stage": "S2",
+              "result": {
+                "state": "passed",
+                "passed": 2,
+                "skipped": 1,
+                "pass": 1,
+                "at": "2027-03-11T12:40:00Z"
+              }
+            }
+          ],
+          "amended": [],
+          "relevant": [],
+          "other": {
+            "byModule": {
+              "books": {
+                "gating": 11,
+                "component": 24
+              }
+            }
+          },
+          "rowNames": {
+            "part-order": "The order of the parts",
+            "older-parts": "Parts of the older form"
+          }
+        }
+      }
+    },
+    {
+      "id": "reader-pages",
+      "group": "The pages",
+      "name": "The list and the cover",
+      "system": "books",
+      "where": "src/list, src/cover",
+      "gap": {
+        "kind": "duplicated",
+        "summary": "The two pages keep their own readers."
+      },
+      "options": [],
+      "verdict": {
+        "kind": "build",
+        "summary": "Take the shared reader on the list and the cover."
+      },
+      "asBuilt": {
+        "state": "landed",
+        "summary": "The two pages read through the shared reader.",
+        "commits": [
+          "c2d3e4f"
+        ]
+      },
+      "unit": {
+        "n": 2,
+        "slug": "reader-pages",
+        "issue": 15,
+        "blockedBy": [
+          13
+        ],
+        "folder": "15-reader-pages",
+        "board": "15-reader-pages/dashboard.html",
+        "landing": {
+          "pr": 16,
+          "merge": "c2d3e4f",
+          "into": "feat/issue-2-page-reader"
+        },
+        "dates": {
+          "created": "2027-03-10",
+          "landed": "2027-03-13"
+        },
+        "run": {
+          "visits": [
+            {
+              "step": "plan",
+              "label": "Plan",
+              "family": "planning",
+              "shade": 100,
+              "from": "2027-03-12T08:00:00Z",
+              "to": "2027-03-12T09:20:00Z",
+              "ms": 4800000
+            },
+            {
+              "step": "implementation",
+              "label": "Implementation",
+              "family": "build",
+              "shade": 100,
+              "from": "2027-03-12T09:30:00Z",
+              "to": "2027-03-12T15:30:00Z",
+              "ms": 21600000
+            },
+            {
+              "step": "qa",
+              "label": "Quality Review 1",
+              "family": "checking",
+              "shade": 0,
+              "from": "2027-03-13T08:00:00Z",
+              "to": "2027-03-13T09:00:00Z",
+              "ms": 3600000
+            },
+            {
+              "step": "remediation",
+              "label": "Correction",
+              "family": "checking",
+              "shade": 100,
+              "from": "2027-03-13T09:00:00Z",
+              "to": "2027-03-13T11:30:00Z",
+              "ms": 9000000
+            },
+            {
+              "step": "qa",
+              "label": "Quality Review 2",
+              "family": "checking",
+              "shade": 0,
+              "from": "2027-03-13T11:30:00Z",
+              "to": "2027-03-13T12:10:00Z",
+              "ms": 2400000
+            },
+            {
+              "step": "merge",
+              "label": "Merge",
+              "family": "landing",
+              "shade": 100,
+              "from": "2027-03-13T13:50:00Z",
+              "to": "2027-03-13T14:00:00Z",
+              "ms": 600000
+            }
+          ],
+          "activeMs": 42000000,
+          "untimed": 2,
+          "rows": 4,
+          "asBuilt": {
+            "as-planned": 3,
+            "deviated": 1
+          },
+          "qa": [
+            {
+              "pass": 1,
+              "verdict": "changes-requested",
+              "at": "2027-03-13T09:00:00Z",
+              "route": "remediation",
+              "findings": {
+                "code": 3
+              },
+              "severity": {
+                "minor": 1,
+                "other": 2
+              }
+            },
+            {
+              "pass": 2,
+              "verdict": "running"
+            }
+          ],
+          "merged": "2027-03-13T14:00:00Z"
+        },
+        "tests": {
+          "base": "feat/issue-2-page-reader",
+          "updated": "2027-03-13T12:10:00Z",
+          "added": [],
+          "amended": [
+            {
+              "class": "books.list.ListTest",
+              "module": "books",
+              "testLevel": 2,
+              "path": "src/test/list/ListTest.txt",
+              "tests": 12,
+              "rows": [
+                "list-reads"
+              ],
+              "stage": "S1",
+              "result": {
+                "state": "passed",
+                "passed": 12,
+                "pass": 2,
+                "at": "2027-03-13T12:00:00Z"
+              }
+            }
+          ],
+          "relevant": [
+            {
+              "class": "books.cover.CoverTest",
+              "module": "books",
+              "testLevel": 2,
+              "path": "src/test/cover/CoverTest.txt",
+              "tests": 6,
+              "rows": [],
+              "result": {
+                "state": "passed",
+                "passed": 6,
+                "pass": 2,
+                "at": "2027-03-13T12:00:00Z"
+              }
+            }
+          ],
+          "rowNames": {
+            "list-reads": "The list reads through the reader"
+          }
+        },
+        "dump": {
+          "merge": "c2d3e4f",
+          "dumps": 1,
+          "changed": true,
+          "lines": [
+            0,
+            48
+          ],
+          "classes": [
+            0,
+            5
+          ],
+          "members": [
+            0,
+            26
+          ],
+          "added": {
+            "classes": 5,
+            "members": 26
+          },
+          "removed": {
+            "classes": 0,
+            "members": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "reader-check",
+      "group": "The tools",
+      "name": "The check of a page's order",
+      "system": "books-tools",
+      "where": "tools/order",
+      "gap": {
+        "kind": "missing",
+        "summary": "Nothing says when a page loses its order."
+      },
+      "options": [],
+      "verdict": {
+        "kind": "build",
+        "summary": "Read every page and compare its order with the page's own."
+      },
+      "asBuilt": {
+        "state": "landed",
+        "summary": "The check reads every page and names the first part out of place.",
+        "commits": [
+          "d3e4f5a"
+        ]
+      },
+      "unit": {
+        "n": 3,
+        "slug": "reader-check",
+        "issue": 17,
+        "blockedBy": [
+          13
+        ],
+        "landing": {
+          "pr": 18,
+          "merge": "d3e4f5a",
+          "into": "feat/issue-2-page-reader"
+        },
+        "dates": {
+          "created": "2027-03-10",
+          "landed": "2027-03-14"
+        },
+        "runs": [
+          {
+            "issue": 23,
+            "run": {
+              "visits": [
+                {
+                  "step": "plan",
+                  "label": "Plan",
+                  "family": "planning",
+                  "shade": 100,
+                  "from": "2027-03-12T10:00:00Z",
+                  "to": "2027-03-12T11:00:00Z",
+                  "ms": 3600000
+                },
+                {
+                  "step": "implementation",
+                  "label": "Implementation",
+                  "family": "build",
+                  "shade": 100,
+                  "from": "2027-03-12T12:00:00Z",
+                  "to": "2027-03-12T15:00:00Z",
+                  "ms": 10800000
+                },
+                {
+                  "step": "qa",
+                  "label": "Quality Review 1",
+                  "family": "checking",
+                  "shade": 0,
+                  "from": "2027-03-12T15:00:00Z",
+                  "to": "2027-03-12T15:30:00Z",
+                  "ms": 1800000
+                }
+              ],
+              "activeMs": 16200000,
+              "untimed": 1,
+              "rows": 2,
+              "asBuilt": {
+                "as-planned": 2
+              },
+              "qa": [
+                {
+                  "pass": 1,
+                  "verdict": "approved",
+                  "at": "2027-03-12T15:30:00Z",
+                  "findings": {
+                    "code": 0
+                  }
+                }
+              ],
+              "merged": "2027-03-12T16:00:00Z"
+            }
+          },
+          {
+            "issue": 24,
+            "run": {
+              "visits": [
+                {
+                  "step": "plan",
+                  "label": "Plan",
+                  "family": "planning",
+                  "shade": 100,
+                  "from": "2027-03-13T08:00:00Z",
+                  "to": "2027-03-13T08:40:00Z",
+                  "ms": 2400000
+                },
+                {
+                  "step": "implementation",
+                  "label": "Implementation",
+                  "family": "build",
+                  "shade": 100,
+                  "from": "2027-03-13T08:40:00Z",
+                  "to": "2027-03-13T16:10:00Z",
+                  "ms": 27000000
+                },
+                {
+                  "step": "qa",
+                  "label": "Quality Review 1",
+                  "family": "checking",
+                  "shade": 0,
+                  "from": "2027-03-14T08:00:00Z",
+                  "to": "2027-03-14T08:50:00Z",
+                  "ms": 3000000
+                }
+              ],
+              "activeMs": 32400000,
+              "untimed": 0,
+              "rows": 3,
+              "asBuilt": {
+                "as-planned": 1,
+                "amended": 2
+              },
+              "qa": [
+                {
+                  "pass": 1,
+                  "verdict": "approved",
+                  "at": "2027-03-14T08:50:00Z",
+                  "findings": {
+                    "documentation": 1
+                  },
+                  "severity": {
+                    "minor": 1
+                  }
+                }
+              ],
+              "merged": "2027-03-14T10:00:00Z"
+            }
+          }
+        ],
+        "dump": {
+          "merge": "d3e4f5a",
+          "dumps": 2,
+          "changed": true,
+          "lines": [
+            55,
+            71
+          ],
+          "classes": [
+            6,
+            8
+          ],
+          "members": [
+            30,
+            37
+          ],
+          "added": {
+            "classes": 3,
+            "members": 9
+          },
+          "removed": {
+            "classes": 1,
+            "members": 2
+          }
+        }
+      }
+    },
+    {
+      "id": "reader-words",
+      "group": "The reader",
+      "name": "The reader's messages",
+      "system": "books",
+      "where": "src/reader",
+      "gap": {
+        "kind": "partial",
+        "summary": "A page that cannot be read says no more than that."
+      },
+      "options": [],
+      "verdict": {
+        "kind": "build",
+        "summary": "Name the part and the line at which the reading stopped."
+      },
+      "asBuilt": {
+        "state": "landed",
+        "summary": "Every message names the part and the line.",
+        "commits": [
+          "e4f5a6b"
+        ]
+      },
+      "unit": {
+        "n": 4,
+        "slug": "reader-words",
+        "issue": 19,
+        "blockedBy": [
+          13
+        ],
+        "folder": "19-reader-words",
+        "board": "19-reader-words/dashboard.html",
+        "landing": {
+          "pr": 20,
+          "merge": "e4f5a6b",
+          "into": "feat/issue-2-page-reader"
+        },
+        "dates": {
+          "created": "2027-03-12",
+          "landed": null
+        },
+        "dump": {
+          "merge": "e4f5a6b",
+          "dumps": 2,
+          "changed": false,
+          "lines": [
+            71,
+            71
+          ],
+          "classes": [
+            8,
+            8
+          ],
+          "members": [
+            37,
+            37
+          ],
+          "added": {
+            "classes": 0,
+            "members": 0
+          },
+          "removed": {
+            "classes": 0,
+            "members": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "letters-page",
+      "group": "The pages",
+      "name": "The letters' page",
+      "system": "books",
+      "where": "src/letters",
+      "gap": {
+        "kind": "missing",
+        "summary": "The letters' page was not among the three.",
+        "evidence": [
+          "src/letters/read.js:4"
+        ]
+      },
+      "options": [],
+      "verdict": {
+        "kind": "build",
+        "summary": "Take the shared reader on the letters' page too."
+      },
+      "asBuilt": {
+        "state": "pending"
+      },
+      "unit": {
+        "n": 5,
+        "slug": "letters-page",
+        "issue": 21,
+        "blockedBy": [
+          13,
+          15
+        ],
+        "dates": {
+          "created": "2027-03-16",
+          "landed": null
+        }
+      }
+    }
+  ],
+  "impact": {
+    "basis": "plan",
+    "summary": "Every page gives its parts in the order it holds them.",
+    "none": null,
+    "release": {
+      "bump": "feat",
+      "version": "books 0.6.0"
+    },
+    "downstream": [
+      {
+        "who": "Pages made from a list",
+        "kind": "consumer",
+        "system": "books",
+        "effect": "behaviour",
+        "summary": "A part that stood out of its place moves to it.",
+        "link": "architecture.md#4-who-sees-it"
+      },
+      {
+        "who": "People who write pages",
+        "kind": "operator",
+        "system": null,
+        "effect": "additive",
+        "summary": "The check names the first part out of place."
+      }
+    ],
+    "adaptation": [
+      {
+        "who": "Pages made from a list",
+        "need": "optional",
+        "system": "books",
+        "summary": "Drop an order of their own."
+      }
+    ],
+    "api": [
+      {
+        "surface": "`PageReader`",
+        "change": "added",
+        "tier": "stable-core",
+        "extendTier": "closed",
+        "system": "books",
+        "summary": "Reads a page's parts."
+      }
+    ],
+    "conversion": [],
+    "changes": [
+      {
+        "unit": "reader-core",
+        "none": true
+      },
+      {
+        "what": "The cover keeps its first part in front",
+        "why": "Its page names it so",
+        "when": "#15 landing",
+        "ref": "PR #16",
+        "unit": "reader-pages",
+        "entry": "downstream.0"
+      }
+    ],
+    "units": [
+      {
+        "unit": "reader-core",
+        "basis": "as-built",
+        "summary": "Adds the reader, and nothing uses it yet.",
+        "release": {
+          "bump": "none",
+          "version": null
+        },
+        "compat": null,
+        "source": "13-reader-core/impact.md",
+        "link": "13-reader-core/impact.md",
+        "changes": []
+      },
+      {
+        "unit": "reader-pages",
+        "basis": "as-built",
+        "summary": "The list and the cover change their order where it was wrong.",
+        "release": {
+          "bump": "feat",
+          "version": "books 0.6.0"
+        },
+        "compat": "notable",
+        "source": "15-reader-pages/impact.md",
+        "link": "15-reader-pages/impact.md",
+        "changes": [
+          {
+            "what": "The cover keeps its first part in front",
+            "why": "Its page names it so",
+            "when": "Stage S2",
+            "ref": "PR #16"
+          }
+        ]
+      }
+    ],
+    "source": "architecture.md",
+    "link": "architecture.md#4-who-sees-it"
+  },
+  "wip": {
+    "step": "document",
+    "since": "2027-03-16T08:30:00Z",
+    "updated": "2027-03-16T09:10:00Z",
+    "detail": "The guide is brought up to the four units that have landed.",
+    "steps": [
+      "sizing",
+      "interview",
+      "research",
+      "architecture",
+      "sub-issues",
+      "implementation",
+      "document",
+      "landing",
+      "merge",
+      "landed"
+    ],
+    "line": {
+      "name": "one-branch",
+      "into": "feat/issue-2-page-reader"
+    },
+    "current": [],
+    "next": "letters-page",
+    "document": {
+      "tasks": [
+        {
+          "id": "reconcile-documents",
+          "name": "The architecture and the build",
+          "state": "done",
+          "started": "2027-03-16T08:30:00Z",
+          "finished": "2027-03-16T08:55:00Z",
+          "report": "The architecture names what each unit reads."
+        },
+        {
+          "id": "readme-changelog",
+          "name": "The README and the CHANGELOG",
+          "state": "current",
+          "started": "2027-03-16T08:55:00Z"
+        },
+        {
+          "id": "state-boards",
+          "name": "The state boards",
+          "state": "todo"
+        }
+      ]
+    },
+    "event": {
+      "name": "document",
+      "at": "2027-03-16T08:55:00Z",
+      "note": "The architecture follows the build"
+    },
+    "waits": [],
+    "outages": [],
+    "history": {
+      "sizing": [
+        {
+          "since": "2027-03-09T12:50:00Z",
+          "ended": "2027-03-09T13:00:00Z",
+          "endedBy": "sized",
+          "to": "interview"
+        }
+      ],
+      "interview": [
+        {
+          "since": "2027-03-09T13:00:00Z",
+          "ended": "2027-03-09T13:20:00Z",
+          "endedBy": "research-planning",
+          "to": "research",
+          "interview": [
+            {
+              "text": "Do the units land one by one?",
+              "options": [
+                "Each into the default branch.",
+                "Into one branch."
+              ],
+              "answer": "Into one branch.",
+              "asked": "2027-03-09T13:05:00Z",
+              "answered": "2027-03-09T13:18:00Z"
+            }
+          ]
+        }
+      ],
+      "research": [
+        {
+          "since": "2027-03-09T13:20:00Z",
+          "ended": "2027-03-09T13:40:00Z",
+          "endedBy": "research-complete",
+          "to": "architecture",
+          "research": {
+            "phase": "complete",
+            "nothing": true
+          }
+        }
+      ],
+      "architecture": [
+        {
+          "since": "2027-03-09T13:40:00Z",
+          "ended": "2027-03-10T11:00:00Z",
+          "endedBy": "plan-accepted",
+          "to": "sub-issues"
+        }
+      ],
+      "implementation": [
+        {
+          "since": "2027-03-10T11:20:00Z",
+          "ended": "2027-03-16T08:30:00Z",
+          "endedBy": "unit-landed",
+          "to": "document"
+        }
+      ]
+    },
+    "blockers": {
+      "waitsOn": [],
+      "blocks": []
+    }
+  }
+}

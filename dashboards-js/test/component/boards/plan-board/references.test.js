@@ -1,14 +1,23 @@
 // Holds src/boards/plan-board/references.js: where the addresses of an issue's board lead, what is written for each,
-// the keys that choose a Row, an option and a section, and the tree of a Row's files.
+// the keys that choose a Row, an option, a section and what the further Tabs choose, and the tree of a Row's files.
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import {
+  cellKey,
+  classKey,
+  consequenceKey,
+  fileKey,
   fileTree,
+  folderKey,
+  linkedKey,
   optionKey,
   placeOf,
   referenceOf,
   rowKey,
+  seamKey,
   sectionKey,
+  stageKey,
+  statementsKey,
   systemAction,
   unitReferences,
 } from "../../../../src/boards/plan-board/references.js";
@@ -53,6 +62,8 @@ describe("src/boards/plan-board/references.js", () => {
     assert.deepEqual(reference(pull), [`Text k o/r/pull/3 → ${pull}`]);
     assert.deepEqual(reference(pull, "the pull request"), [`Text k the pull request → ${pull}`]);
     assert.deepEqual(reference("http://e.example/x"), ["Text k http://e.example/x → http://e.example/x"]);
+    // GitHub's own address: nothing is left of it without its beginning, so it stands whole.
+    assert.deepEqual(reference("https://github.com/"), ["Text k https://github.com/ → https://github.com/"]);
     assert.deepEqual(reference("plan.md#2-x"), ["CodeLabel k plan.md#2-x → file docs/plans/1-a/plan.md"]);
     assert.deepEqual(reference("plan.md#2-x", "plan.md › X"), [
       "CodeLabel k plan.md › X → file docs/plans/1-a/plan.md",
@@ -207,5 +218,27 @@ describe("src/boards/plan-board/references.js", () => {
       "file z.txt (z.txt) 1",
     ]);
     assert.deepEqual(tree("", "/", " "), []);
+  });
+
+  it("makes each new form of selection key", () => {
+    const row = rowIn(boardOf({ rows: [{ id: "a" }] }));
+    assert.equal(statementsKey("as-planned"), "statements:as-planned");
+    assert.equal(stageKey("S1", 3), "stage:S1");
+    assert.equal(stageKey(undefined, 3), "stage:at/3");
+    assert.equal(stageKey("3", 2), "stage:3");
+    assert.notEqual(stageKey("2", 1), stageKey(undefined, 2));
+    assert.equal(cellKey(row, "S1", 3), "cell:a/S1");
+    assert.equal(cellKey(row, undefined, 3), "cell:a/at/3");
+    assert.equal(linkedKey(row, "component"), "tests:a/component");
+    assert.equal(linkedKey(row, "none"), "tests:a/none");
+    assert.equal(classKey("added", "core/o.r.ATest/"), "test:added/core/o.r.ATest/");
+    assert.equal(classKey("relevant", "a/%0020/x%0023/"), "test:relevant/a/%0020/x%0023/");
+    assert.equal(consequenceKey("api", 2), "consequence:api/2");
+    assert.equal(seamKey("api/a.api", 3, "o.r.Port"), "seam:api%002Fa.api/o.r.Port");
+    assert.equal(seamKey(undefined, 3, "a b/c#d%e"), "seam:at/3/a%0020b%002Fc%0023d%0025e");
+    assert.equal(seamKey("at/3", 1, "Port"), "seam:at%002F3/Port");
+    assert.equal(folderKey("src/a b/"), "folder:src/a b/");
+    assert.equal(folderKey("./"), "folder:./");
+    assert.equal(fileKey("src/a#b %c.js"), "file:src/a#b %c.js");
   });
 });

@@ -4573,6 +4573,1669 @@
           ]
         }
       ]
+    },
+    {
+      "kind": "Tab",
+      "key": "tab/decisions",
+      "text": "Decisions",
+      "children": [
+        {
+          "kind": "Text",
+          "key": "decisions/lede",
+          "text": "Declined options stay on record: a later plan argues against them before reopening a question."
+        },
+        {
+          "kind": "Group",
+          "key": "decisions/shown",
+          "children": [
+            {
+              "kind": "Tab",
+              "key": "decisions/shown/all",
+              "text": "all 4",
+              "children": [
+                {
+                  "kind": "Row",
+                  "key": "decisions/shown/all/option/read-once/after-the-record",
+                  "subject": "option:read-once/after-the-record",
+                  "action": {
+                    "kind": "select",
+                    "keys": [
+                      "option:read-once/after-the-record"
+                    ]
+                  },
+                  "text": "Go on after the last record",
+                  "children": [
+                    {
+                      "kind": "Cell",
+                      "key": "decisions/shown/all/option/read-once/after-the-record/row",
+                      "text": "Row",
+                      "children": [
+                        {
+                          "kind": "Text",
+                          "key": "decisions/shown/all/option/read-once/after-the-record/row/name",
+                          "text": "Where reading goes on"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Cell",
+                      "key": "decisions/shown/all/option/read-once/after-the-record/option",
+                      "text": "Option",
+                      "children": [
+                        {
+                          "kind": "Group",
+                          "key": "decisions/shown/all/option/read-once/after-the-record/option/name",
+                          "place": {
+                            "kind": "wrap"
+                          },
+                          "children": [
+                            {
+                              "kind": "Text",
+                              "key": "decisions/shown/all/option/read-once/after-the-record/option/name/1",
+                              "text": "Go on after the last record"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Cell",
+                      "key": "decisions/shown/all/option/read-once/after-the-record/verdict",
+                      "text": "Verdict",
+                      "children": [
+                        {
+                          "kind": "Pill",
+                          "key": "decisions/shown/all/option/read-once/after-the-record/verdict/pill",
+                          "tone": "good",
+                          "text": "accepted",
+                          "glyph": "✓"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Cell",
+                      "key": "decisions/shown/all/option/read-once/after-the-record/why",
+                      "text": "Why",
+                      "children": [
+                        {
+                          "kind": "Group",
+                          "key": "decisions/shown/all/option/read-once/after-the-record/why/text",
+                          "place": {
+                            "kind": "wrap"
+                          },
+                          "children": [
+                            {
+                              "kind": "Text",
+                              "key": "decisions/shown/all/option/read-once/after-the-record/why/text/1",
+                              "text": "Its length is known."
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "Row",
+                  "key": "decisions/shown/all/option/read-once/skip-alike",
+                  "subject": "option:read-once/skip-alike",
+                  "action": {
+                    "kind": "select",
+                    "keys": [
+                      "option:read-once/skip-alike"
+                    ]
+                  },
+                  "text": "Leave out a record read before",
+                  "children": [
+                    {
+                      "kind": "Cell",
+                      "key": "decisions/shown/all/option/read-once/skip-alike/row",
+                      "text": "Row",
+                      "children": [
+                        {
+                          "kind": "Text",
+                          "key": "decisions/shown/all/option/read-once/skip-alike/row/name",
+                          "text": "Where reading goes on"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Cell",
+                      "key": "decisions/shown/all/option/read-once/skip-alike/option",
+                      "text": "Option",
+                      "children": [
+                        {
+                          "kind": "Group",
+                          "key": "decisions/shown/all/option/read-once/skip-alike/option/name",
+                          "place": {
+                            "kind": "wrap"
+                          },
+                          "children": [
+                            {
+                              "kind": "Text",
+                              "key": "decisions/shown/all/option/read-once/skip-alike/option/name/1",
+                              "text": "Leave out a record read before"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Cell",
+                      "key": "decisions/shown/all/option/read-once/skip-alike/verdict",
+                      "text": "Verdict",
+                      "children": [
+                        {
+                          "kind": "Pill",
+                          "key": "decisions/shown/all/option/read-once/skip-alike/verdict/pill",
+                          "tone": "critical",
+                          "text": "declined",
+                          "glyph": "✕"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Cell",
+                      "key": "decisions/shown/all/option/read-once/skip-alike/why",
+                      "text": "Why",
+                      "children": [
+                        {
+                          "kind": "Group",
+                          "key": "decisions/shown/all/option/read-once/skip-alike/why/text",
+                          "place": {
+                            "kind": "wrap"
+                          },
+                          "children": [
+                            {
+                              "kind": "Text",
+                              "key": "decisions/shown/all/option/read-once/skip-alike/why/text/1",
+                              "text": "Two records may be alike."
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "Row",
+                  "key": "decisions/shown/all/option/read-mark/end-of-record",
+                  "subject": "option:read-mark/end-of-record",
+                  "action": {
+                    "kind": "select",
+                    "keys": [
+                      "option:read-mark/end-of-record"
+                    ]
+                  },
+                  "text": "Mark where a record ends",
+                  "children": [
+                    {
+                      "kind": "Cell",
+                      "key": "decisions/shown/all/option/read-mark/end-of-record/row",
+                      "text": "Row",
+                      "children": [
+                        {
+                          "kind": "Text",
+                          "key": "decisions/shown/all/option/read-mark/end-of-record/row/name",
+                          "text": "The mark of what was read"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Cell",
+                      "key": "decisions/shown/all/option/read-mark/end-of-record/option",
+                      "text": "Option",
+                      "children": [
+                        {
+                          "kind": "Group",
+                          "key": "decisions/shown/all/option/read-mark/end-of-record/option/name",
+                          "place": {
+                            "kind": "wrap"
+                          },
+                          "children": [
+                            {
+                              "kind": "Text",
+                              "key": "decisions/shown/all/option/read-mark/end-of-record/option/name/1",
+                              "text": "Mark where a record ends"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Cell",
+                      "key": "decisions/shown/all/option/read-mark/end-of-record/verdict",
+                      "text": "Verdict",
+                      "children": [
+                        {
+                          "kind": "Pill",
+                          "key": "decisions/shown/all/option/read-mark/end-of-record/verdict/pill",
+                          "tone": "good",
+                          "text": "accepted",
+                          "glyph": "✓"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Cell",
+                      "key": "decisions/shown/all/option/read-mark/end-of-record/why",
+                      "text": "Why",
+                      "children": [
+                        {
+                          "kind": "Group",
+                          "key": "decisions/shown/all/option/read-mark/end-of-record/why/text",
+                          "place": {
+                            "kind": "wrap"
+                          },
+                          "children": [
+                            {
+                              "kind": "Text",
+                              "key": "decisions/shown/all/option/read-mark/end-of-record/why/text/1",
+                              "text": "Nothing is worked out twice."
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "Row",
+                  "key": "decisions/shown/all/option/keep-mark/beside-the-file",
+                  "subject": "option:keep-mark/beside-the-file",
+                  "action": {
+                    "kind": "select",
+                    "keys": [
+                      "option:keep-mark/beside-the-file"
+                    ]
+                  },
+                  "text": "Write the mark beside the file",
+                  "children": [
+                    {
+                      "kind": "Cell",
+                      "key": "decisions/shown/all/option/keep-mark/beside-the-file/row",
+                      "text": "Row",
+                      "children": [
+                        {
+                          "kind": "Text",
+                          "key": "decisions/shown/all/option/keep-mark/beside-the-file/row/name",
+                          "text": "The mark after a stop"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Cell",
+                      "key": "decisions/shown/all/option/keep-mark/beside-the-file/option",
+                      "text": "Option",
+                      "children": [
+                        {
+                          "kind": "Group",
+                          "key": "decisions/shown/all/option/keep-mark/beside-the-file/option/name",
+                          "place": {
+                            "kind": "wrap"
+                          },
+                          "children": [
+                            {
+                              "kind": "Text",
+                              "key": "decisions/shown/all/option/keep-mark/beside-the-file/option/name/1",
+                              "text": "Write the mark beside the file"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Cell",
+                      "key": "decisions/shown/all/option/keep-mark/beside-the-file/verdict",
+                      "text": "Verdict",
+                      "children": [
+                        {
+                          "kind": "Pill",
+                          "key": "decisions/shown/all/option/keep-mark/beside-the-file/verdict/pill",
+                          "tone": "good",
+                          "text": "accepted",
+                          "glyph": "✓"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Cell",
+                      "key": "decisions/shown/all/option/keep-mark/beside-the-file/why",
+                      "text": "Why",
+                      "children": [
+                        {
+                          "kind": "Group",
+                          "key": "decisions/shown/all/option/keep-mark/beside-the-file/why/text",
+                          "place": {
+                            "kind": "wrap"
+                          },
+                          "children": [
+                            {
+                              "kind": "Text",
+                              "key": "decisions/shown/all/option/keep-mark/beside-the-file/why/text/1",
+                              "text": "The next reader finds it."
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "Tab",
+              "key": "decisions/shown/accepted",
+              "text": "accepted 3",
+              "children": [
+                {
+                  "kind": "Row",
+                  "key": "decisions/shown/accepted/option/read-once/after-the-record",
+                  "subject": "option:read-once/after-the-record",
+                  "action": {
+                    "kind": "select",
+                    "keys": [
+                      "option:read-once/after-the-record"
+                    ]
+                  },
+                  "text": "Go on after the last record",
+                  "children": [
+                    {
+                      "kind": "Cell",
+                      "key": "decisions/shown/accepted/option/read-once/after-the-record/row",
+                      "text": "Row",
+                      "children": [
+                        {
+                          "kind": "Text",
+                          "key": "decisions/shown/accepted/option/read-once/after-the-record/row/name",
+                          "text": "Where reading goes on"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Cell",
+                      "key": "decisions/shown/accepted/option/read-once/after-the-record/option",
+                      "text": "Option",
+                      "children": [
+                        {
+                          "kind": "Group",
+                          "key": "decisions/shown/accepted/option/read-once/after-the-record/option/name",
+                          "place": {
+                            "kind": "wrap"
+                          },
+                          "children": [
+                            {
+                              "kind": "Text",
+                              "key": "decisions/shown/accepted/option/read-once/after-the-record/option/name/1",
+                              "text": "Go on after the last record"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Cell",
+                      "key": "decisions/shown/accepted/option/read-once/after-the-record/verdict",
+                      "text": "Verdict",
+                      "children": [
+                        {
+                          "kind": "Pill",
+                          "key": "decisions/shown/accepted/option/read-once/after-the-record/verdict/pill",
+                          "tone": "good",
+                          "text": "accepted",
+                          "glyph": "✓"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Cell",
+                      "key": "decisions/shown/accepted/option/read-once/after-the-record/why",
+                      "text": "Why",
+                      "children": [
+                        {
+                          "kind": "Group",
+                          "key": "decisions/shown/accepted/option/read-once/after-the-record/why/text",
+                          "place": {
+                            "kind": "wrap"
+                          },
+                          "children": [
+                            {
+                              "kind": "Text",
+                              "key": "decisions/shown/accepted/option/read-once/after-the-record/why/text/1",
+                              "text": "Its length is known."
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "Row",
+                  "key": "decisions/shown/accepted/option/read-mark/end-of-record",
+                  "subject": "option:read-mark/end-of-record",
+                  "action": {
+                    "kind": "select",
+                    "keys": [
+                      "option:read-mark/end-of-record"
+                    ]
+                  },
+                  "text": "Mark where a record ends",
+                  "children": [
+                    {
+                      "kind": "Cell",
+                      "key": "decisions/shown/accepted/option/read-mark/end-of-record/row",
+                      "text": "Row",
+                      "children": [
+                        {
+                          "kind": "Text",
+                          "key": "decisions/shown/accepted/option/read-mark/end-of-record/row/name",
+                          "text": "The mark of what was read"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Cell",
+                      "key": "decisions/shown/accepted/option/read-mark/end-of-record/option",
+                      "text": "Option",
+                      "children": [
+                        {
+                          "kind": "Group",
+                          "key": "decisions/shown/accepted/option/read-mark/end-of-record/option/name",
+                          "place": {
+                            "kind": "wrap"
+                          },
+                          "children": [
+                            {
+                              "kind": "Text",
+                              "key": "decisions/shown/accepted/option/read-mark/end-of-record/option/name/1",
+                              "text": "Mark where a record ends"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Cell",
+                      "key": "decisions/shown/accepted/option/read-mark/end-of-record/verdict",
+                      "text": "Verdict",
+                      "children": [
+                        {
+                          "kind": "Pill",
+                          "key": "decisions/shown/accepted/option/read-mark/end-of-record/verdict/pill",
+                          "tone": "good",
+                          "text": "accepted",
+                          "glyph": "✓"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Cell",
+                      "key": "decisions/shown/accepted/option/read-mark/end-of-record/why",
+                      "text": "Why",
+                      "children": [
+                        {
+                          "kind": "Group",
+                          "key": "decisions/shown/accepted/option/read-mark/end-of-record/why/text",
+                          "place": {
+                            "kind": "wrap"
+                          },
+                          "children": [
+                            {
+                              "kind": "Text",
+                              "key": "decisions/shown/accepted/option/read-mark/end-of-record/why/text/1",
+                              "text": "Nothing is worked out twice."
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "Row",
+                  "key": "decisions/shown/accepted/option/keep-mark/beside-the-file",
+                  "subject": "option:keep-mark/beside-the-file",
+                  "action": {
+                    "kind": "select",
+                    "keys": [
+                      "option:keep-mark/beside-the-file"
+                    ]
+                  },
+                  "text": "Write the mark beside the file",
+                  "children": [
+                    {
+                      "kind": "Cell",
+                      "key": "decisions/shown/accepted/option/keep-mark/beside-the-file/row",
+                      "text": "Row",
+                      "children": [
+                        {
+                          "kind": "Text",
+                          "key": "decisions/shown/accepted/option/keep-mark/beside-the-file/row/name",
+                          "text": "The mark after a stop"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Cell",
+                      "key": "decisions/shown/accepted/option/keep-mark/beside-the-file/option",
+                      "text": "Option",
+                      "children": [
+                        {
+                          "kind": "Group",
+                          "key": "decisions/shown/accepted/option/keep-mark/beside-the-file/option/name",
+                          "place": {
+                            "kind": "wrap"
+                          },
+                          "children": [
+                            {
+                              "kind": "Text",
+                              "key": "decisions/shown/accepted/option/keep-mark/beside-the-file/option/name/1",
+                              "text": "Write the mark beside the file"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Cell",
+                      "key": "decisions/shown/accepted/option/keep-mark/beside-the-file/verdict",
+                      "text": "Verdict",
+                      "children": [
+                        {
+                          "kind": "Pill",
+                          "key": "decisions/shown/accepted/option/keep-mark/beside-the-file/verdict/pill",
+                          "tone": "good",
+                          "text": "accepted",
+                          "glyph": "✓"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Cell",
+                      "key": "decisions/shown/accepted/option/keep-mark/beside-the-file/why",
+                      "text": "Why",
+                      "children": [
+                        {
+                          "kind": "Group",
+                          "key": "decisions/shown/accepted/option/keep-mark/beside-the-file/why/text",
+                          "place": {
+                            "kind": "wrap"
+                          },
+                          "children": [
+                            {
+                              "kind": "Text",
+                              "key": "decisions/shown/accepted/option/keep-mark/beside-the-file/why/text/1",
+                              "text": "The next reader finds it."
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "Tab",
+              "key": "decisions/shown/declined",
+              "text": "declined 1",
+              "children": [
+                {
+                  "kind": "Row",
+                  "key": "decisions/shown/declined/option/read-once/skip-alike",
+                  "subject": "option:read-once/skip-alike",
+                  "action": {
+                    "kind": "select",
+                    "keys": [
+                      "option:read-once/skip-alike"
+                    ]
+                  },
+                  "text": "Leave out a record read before",
+                  "children": [
+                    {
+                      "kind": "Cell",
+                      "key": "decisions/shown/declined/option/read-once/skip-alike/row",
+                      "text": "Row",
+                      "children": [
+                        {
+                          "kind": "Text",
+                          "key": "decisions/shown/declined/option/read-once/skip-alike/row/name",
+                          "text": "Where reading goes on"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Cell",
+                      "key": "decisions/shown/declined/option/read-once/skip-alike/option",
+                      "text": "Option",
+                      "children": [
+                        {
+                          "kind": "Group",
+                          "key": "decisions/shown/declined/option/read-once/skip-alike/option/name",
+                          "place": {
+                            "kind": "wrap"
+                          },
+                          "children": [
+                            {
+                              "kind": "Text",
+                              "key": "decisions/shown/declined/option/read-once/skip-alike/option/name/1",
+                              "text": "Leave out a record read before"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Cell",
+                      "key": "decisions/shown/declined/option/read-once/skip-alike/verdict",
+                      "text": "Verdict",
+                      "children": [
+                        {
+                          "kind": "Pill",
+                          "key": "decisions/shown/declined/option/read-once/skip-alike/verdict/pill",
+                          "tone": "critical",
+                          "text": "declined",
+                          "glyph": "✕"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Cell",
+                      "key": "decisions/shown/declined/option/read-once/skip-alike/why",
+                      "text": "Why",
+                      "children": [
+                        {
+                          "kind": "Group",
+                          "key": "decisions/shown/declined/option/read-once/skip-alike/why/text",
+                          "place": {
+                            "kind": "wrap"
+                          },
+                          "children": [
+                            {
+                              "kind": "Text",
+                              "key": "decisions/shown/declined/option/read-once/skip-alike/why/text/1",
+                              "text": "Two records may be alike."
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "Legend",
+          "key": "decisions/legend/systems",
+          "text": "Systems",
+          "children": [
+            {
+              "kind": "Group",
+              "key": "decisions/legend/systems/neutral",
+              "place": {
+                "kind": "wrap"
+              },
+              "children": [
+                {
+                  "kind": "Box",
+                  "key": "decisions/legend/systems/neutral/sample"
+                },
+                {
+                  "kind": "Text",
+                  "key": "decisions/legend/systems/neutral/words",
+                  "text": "no system colour",
+                  "role": "label"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "Legend",
+          "key": "decisions/legend/options",
+          "text": "Options",
+          "children": [
+            {
+              "kind": "Group",
+              "key": "decisions/legend/options/accepted",
+              "place": {
+                "kind": "wrap"
+              },
+              "children": [
+                {
+                  "kind": "Box",
+                  "key": "decisions/legend/options/accepted/sample",
+                  "tone": "good"
+                },
+                {
+                  "kind": "Text",
+                  "key": "decisions/legend/options/accepted/words",
+                  "text": "✓ accepted, the option the verdict took",
+                  "role": "label"
+                }
+              ]
+            },
+            {
+              "kind": "Group",
+              "key": "decisions/legend/options/declined",
+              "place": {
+                "kind": "wrap"
+              },
+              "children": [
+                {
+                  "kind": "Box",
+                  "key": "decisions/legend/options/declined/sample",
+                  "tone": "critical"
+                },
+                {
+                  "kind": "Text",
+                  "key": "decisions/legend/options/declined/words",
+                  "text": "✕ declined, ruled out, with the trade-off",
+                  "role": "label"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "Tab",
+      "key": "tab/as-built",
+      "text": "As built",
+      "children": [
+        {
+          "kind": "Tab",
+          "key": "tab/as-built/final",
+          "text": "Final state",
+          "children": [
+            {
+              "kind": "Text",
+              "key": "final/lede",
+              "text": "The verdict is never edited to match what was built: every difference lives here."
+            },
+            {
+              "kind": "Group",
+              "key": "final/shown",
+              "children": [
+                {
+                  "kind": "Tab",
+                  "key": "final/shown/all",
+                  "text": "all 8",
+                  "children": [
+                    {
+                      "kind": "Card",
+                      "key": "final/shown/all/row/read-once",
+                      "state": "planned",
+                      "subject": "row:read-once",
+                      "action": {
+                        "kind": "select",
+                        "keys": [
+                          "row:read-once"
+                        ]
+                      },
+                      "text": "Where reading goes on",
+                      "children": [
+                        {
+                          "kind": "Group",
+                          "key": "final/shown/all/row/read-once/state",
+                          "place": {
+                            "kind": "wrap"
+                          },
+                          "children": [
+                            {
+                              "kind": "Pill",
+                              "key": "final/shown/all/row/read-once/state/pill",
+                              "state": "planned",
+                              "text": "pending",
+                              "glyph": "…"
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "Group",
+                          "key": "final/shown/all/row/read-once/where",
+                          "place": {
+                            "kind": "wrap"
+                          },
+                          "children": [
+                            {
+                              "kind": "CodeLabel",
+                              "key": "final/shown/all/row/read-once/where/1",
+                              "text": "Reader.next()"
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "Text",
+                          "key": "final/shown/all/row/read-once/text",
+                          "text": "Not built yet."
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Card",
+                      "key": "final/shown/all/row/read-mark",
+                      "state": "planned",
+                      "subject": "row:read-mark",
+                      "action": {
+                        "kind": "select",
+                        "keys": [
+                          "row:read-mark"
+                        ]
+                      },
+                      "text": "The mark of what was read",
+                      "children": [
+                        {
+                          "kind": "Group",
+                          "key": "final/shown/all/row/read-mark/state",
+                          "place": {
+                            "kind": "wrap"
+                          },
+                          "children": [
+                            {
+                              "kind": "Pill",
+                              "key": "final/shown/all/row/read-mark/state/pill",
+                              "state": "planned",
+                              "text": "pending",
+                              "glyph": "…"
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "Group",
+                          "key": "final/shown/all/row/read-mark/where",
+                          "place": {
+                            "kind": "wrap"
+                          },
+                          "children": [
+                            {
+                              "kind": "CodeLabel",
+                              "key": "final/shown/all/row/read-mark/where/1",
+                              "text": "Reader.mark"
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "Text",
+                          "key": "final/shown/all/row/read-mark/text",
+                          "text": "Not built yet."
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Card",
+                      "key": "final/shown/all/row/keep-mark",
+                      "state": "planned",
+                      "subject": "row:keep-mark",
+                      "action": {
+                        "kind": "select",
+                        "keys": [
+                          "row:keep-mark"
+                        ]
+                      },
+                      "text": "The mark after a stop",
+                      "children": [
+                        {
+                          "kind": "Group",
+                          "key": "final/shown/all/row/keep-mark/state",
+                          "place": {
+                            "kind": "wrap"
+                          },
+                          "children": [
+                            {
+                              "kind": "Pill",
+                              "key": "final/shown/all/row/keep-mark/state/pill",
+                              "state": "planned",
+                              "text": "pending",
+                              "glyph": "…"
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "Group",
+                          "key": "final/shown/all/row/keep-mark/where",
+                          "place": {
+                            "kind": "wrap"
+                          },
+                          "children": [
+                            {
+                              "kind": "CodeLabel",
+                              "key": "final/shown/all/row/keep-mark/where/1",
+                              "text": "Reader.close()"
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "Text",
+                          "key": "final/shown/all/row/keep-mark/text",
+                          "text": "Not built yet."
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Card",
+                      "key": "final/shown/all/row/reader-tests",
+                      "state": "planned",
+                      "subject": "row:reader-tests",
+                      "action": {
+                        "kind": "select",
+                        "keys": [
+                          "row:reader-tests"
+                        ]
+                      },
+                      "text": "Tests of a file that grows",
+                      "children": [
+                        {
+                          "kind": "Group",
+                          "key": "final/shown/all/row/reader-tests/state",
+                          "place": {
+                            "kind": "wrap"
+                          },
+                          "children": [
+                            {
+                              "kind": "Pill",
+                              "key": "final/shown/all/row/reader-tests/state/pill",
+                              "state": "planned",
+                              "text": "pending",
+                              "glyph": "…"
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "Text",
+                          "key": "final/shown/all/row/reader-tests/text",
+                          "text": "Not built yet."
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Card",
+                      "key": "final/shown/all/row/count-tests",
+                      "state": "planned",
+                      "subject": "row:count-tests",
+                      "action": {
+                        "kind": "select",
+                        "keys": [
+                          "row:count-tests"
+                        ]
+                      },
+                      "text": "Tests of the count",
+                      "children": [
+                        {
+                          "kind": "Group",
+                          "key": "final/shown/all/row/count-tests/state",
+                          "place": {
+                            "kind": "wrap"
+                          },
+                          "children": [
+                            {
+                              "kind": "Pill",
+                              "key": "final/shown/all/row/count-tests/state/pill",
+                              "state": "planned",
+                              "text": "pending",
+                              "glyph": "…"
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "Text",
+                          "key": "final/shown/all/row/count-tests/text",
+                          "text": "Not built yet."
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Card",
+                      "key": "final/shown/all/row/guide",
+                      "state": "planned",
+                      "subject": "row:guide",
+                      "action": {
+                        "kind": "select",
+                        "keys": [
+                          "row:guide"
+                        ]
+                      },
+                      "text": "The guide to reading",
+                      "children": [
+                        {
+                          "kind": "Group",
+                          "key": "final/shown/all/row/guide/state",
+                          "place": {
+                            "kind": "wrap"
+                          },
+                          "children": [
+                            {
+                              "kind": "Pill",
+                              "key": "final/shown/all/row/guide/state/pill",
+                              "state": "planned",
+                              "text": "pending",
+                              "glyph": "…"
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "Text",
+                          "key": "final/shown/all/row/guide/text",
+                          "text": "Not built yet."
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Card",
+                      "key": "final/shown/all/row/version",
+                      "state": "planned",
+                      "subject": "row:version",
+                      "action": {
+                        "kind": "select",
+                        "keys": [
+                          "row:version"
+                        ]
+                      },
+                      "text": "The next version",
+                      "children": [
+                        {
+                          "kind": "Group",
+                          "key": "final/shown/all/row/version/state",
+                          "place": {
+                            "kind": "wrap"
+                          },
+                          "children": [
+                            {
+                              "kind": "Pill",
+                              "key": "final/shown/all/row/version/state/pill",
+                              "state": "planned",
+                              "text": "pending",
+                              "glyph": "…"
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "Text",
+                          "key": "final/shown/all/row/version/text",
+                          "text": "Not built yet."
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Card",
+                      "key": "final/shown/all/row/old-reader",
+                      "state": "planned",
+                      "subject": "row:old-reader",
+                      "action": {
+                        "kind": "select",
+                        "keys": [
+                          "row:old-reader"
+                        ]
+                      },
+                      "text": "The older reader",
+                      "children": [
+                        {
+                          "kind": "Group",
+                          "key": "final/shown/all/row/old-reader/state",
+                          "place": {
+                            "kind": "wrap"
+                          },
+                          "children": [
+                            {
+                              "kind": "Pill",
+                              "key": "final/shown/all/row/old-reader/state/pill",
+                              "state": "planned",
+                              "text": "pending",
+                              "glyph": "…"
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "Text",
+                          "key": "final/shown/all/row/old-reader/text",
+                          "text": "Not built yet."
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "Tab",
+                  "key": "final/shown/pending",
+                  "text": "pending 8",
+                  "children": [
+                    {
+                      "kind": "Card",
+                      "key": "final/shown/pending/row/read-once",
+                      "state": "planned",
+                      "subject": "row:read-once",
+                      "action": {
+                        "kind": "select",
+                        "keys": [
+                          "row:read-once"
+                        ]
+                      },
+                      "text": "Where reading goes on",
+                      "children": [
+                        {
+                          "kind": "Group",
+                          "key": "final/shown/pending/row/read-once/state",
+                          "place": {
+                            "kind": "wrap"
+                          },
+                          "children": [
+                            {
+                              "kind": "Pill",
+                              "key": "final/shown/pending/row/read-once/state/pill",
+                              "state": "planned",
+                              "text": "pending",
+                              "glyph": "…"
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "Group",
+                          "key": "final/shown/pending/row/read-once/where",
+                          "place": {
+                            "kind": "wrap"
+                          },
+                          "children": [
+                            {
+                              "kind": "CodeLabel",
+                              "key": "final/shown/pending/row/read-once/where/1",
+                              "text": "Reader.next()"
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "Text",
+                          "key": "final/shown/pending/row/read-once/text",
+                          "text": "Not built yet."
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Card",
+                      "key": "final/shown/pending/row/read-mark",
+                      "state": "planned",
+                      "subject": "row:read-mark",
+                      "action": {
+                        "kind": "select",
+                        "keys": [
+                          "row:read-mark"
+                        ]
+                      },
+                      "text": "The mark of what was read",
+                      "children": [
+                        {
+                          "kind": "Group",
+                          "key": "final/shown/pending/row/read-mark/state",
+                          "place": {
+                            "kind": "wrap"
+                          },
+                          "children": [
+                            {
+                              "kind": "Pill",
+                              "key": "final/shown/pending/row/read-mark/state/pill",
+                              "state": "planned",
+                              "text": "pending",
+                              "glyph": "…"
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "Group",
+                          "key": "final/shown/pending/row/read-mark/where",
+                          "place": {
+                            "kind": "wrap"
+                          },
+                          "children": [
+                            {
+                              "kind": "CodeLabel",
+                              "key": "final/shown/pending/row/read-mark/where/1",
+                              "text": "Reader.mark"
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "Text",
+                          "key": "final/shown/pending/row/read-mark/text",
+                          "text": "Not built yet."
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Card",
+                      "key": "final/shown/pending/row/keep-mark",
+                      "state": "planned",
+                      "subject": "row:keep-mark",
+                      "action": {
+                        "kind": "select",
+                        "keys": [
+                          "row:keep-mark"
+                        ]
+                      },
+                      "text": "The mark after a stop",
+                      "children": [
+                        {
+                          "kind": "Group",
+                          "key": "final/shown/pending/row/keep-mark/state",
+                          "place": {
+                            "kind": "wrap"
+                          },
+                          "children": [
+                            {
+                              "kind": "Pill",
+                              "key": "final/shown/pending/row/keep-mark/state/pill",
+                              "state": "planned",
+                              "text": "pending",
+                              "glyph": "…"
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "Group",
+                          "key": "final/shown/pending/row/keep-mark/where",
+                          "place": {
+                            "kind": "wrap"
+                          },
+                          "children": [
+                            {
+                              "kind": "CodeLabel",
+                              "key": "final/shown/pending/row/keep-mark/where/1",
+                              "text": "Reader.close()"
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "Text",
+                          "key": "final/shown/pending/row/keep-mark/text",
+                          "text": "Not built yet."
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Card",
+                      "key": "final/shown/pending/row/reader-tests",
+                      "state": "planned",
+                      "subject": "row:reader-tests",
+                      "action": {
+                        "kind": "select",
+                        "keys": [
+                          "row:reader-tests"
+                        ]
+                      },
+                      "text": "Tests of a file that grows",
+                      "children": [
+                        {
+                          "kind": "Group",
+                          "key": "final/shown/pending/row/reader-tests/state",
+                          "place": {
+                            "kind": "wrap"
+                          },
+                          "children": [
+                            {
+                              "kind": "Pill",
+                              "key": "final/shown/pending/row/reader-tests/state/pill",
+                              "state": "planned",
+                              "text": "pending",
+                              "glyph": "…"
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "Text",
+                          "key": "final/shown/pending/row/reader-tests/text",
+                          "text": "Not built yet."
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Card",
+                      "key": "final/shown/pending/row/count-tests",
+                      "state": "planned",
+                      "subject": "row:count-tests",
+                      "action": {
+                        "kind": "select",
+                        "keys": [
+                          "row:count-tests"
+                        ]
+                      },
+                      "text": "Tests of the count",
+                      "children": [
+                        {
+                          "kind": "Group",
+                          "key": "final/shown/pending/row/count-tests/state",
+                          "place": {
+                            "kind": "wrap"
+                          },
+                          "children": [
+                            {
+                              "kind": "Pill",
+                              "key": "final/shown/pending/row/count-tests/state/pill",
+                              "state": "planned",
+                              "text": "pending",
+                              "glyph": "…"
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "Text",
+                          "key": "final/shown/pending/row/count-tests/text",
+                          "text": "Not built yet."
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Card",
+                      "key": "final/shown/pending/row/guide",
+                      "state": "planned",
+                      "subject": "row:guide",
+                      "action": {
+                        "kind": "select",
+                        "keys": [
+                          "row:guide"
+                        ]
+                      },
+                      "text": "The guide to reading",
+                      "children": [
+                        {
+                          "kind": "Group",
+                          "key": "final/shown/pending/row/guide/state",
+                          "place": {
+                            "kind": "wrap"
+                          },
+                          "children": [
+                            {
+                              "kind": "Pill",
+                              "key": "final/shown/pending/row/guide/state/pill",
+                              "state": "planned",
+                              "text": "pending",
+                              "glyph": "…"
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "Text",
+                          "key": "final/shown/pending/row/guide/text",
+                          "text": "Not built yet."
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Card",
+                      "key": "final/shown/pending/row/version",
+                      "state": "planned",
+                      "subject": "row:version",
+                      "action": {
+                        "kind": "select",
+                        "keys": [
+                          "row:version"
+                        ]
+                      },
+                      "text": "The next version",
+                      "children": [
+                        {
+                          "kind": "Group",
+                          "key": "final/shown/pending/row/version/state",
+                          "place": {
+                            "kind": "wrap"
+                          },
+                          "children": [
+                            {
+                              "kind": "Pill",
+                              "key": "final/shown/pending/row/version/state/pill",
+                              "state": "planned",
+                              "text": "pending",
+                              "glyph": "…"
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "Text",
+                          "key": "final/shown/pending/row/version/text",
+                          "text": "Not built yet."
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Card",
+                      "key": "final/shown/pending/row/old-reader",
+                      "state": "planned",
+                      "subject": "row:old-reader",
+                      "action": {
+                        "kind": "select",
+                        "keys": [
+                          "row:old-reader"
+                        ]
+                      },
+                      "text": "The older reader",
+                      "children": [
+                        {
+                          "kind": "Group",
+                          "key": "final/shown/pending/row/old-reader/state",
+                          "place": {
+                            "kind": "wrap"
+                          },
+                          "children": [
+                            {
+                              "kind": "Pill",
+                              "key": "final/shown/pending/row/old-reader/state/pill",
+                              "state": "planned",
+                              "text": "pending",
+                              "glyph": "…"
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "Text",
+                          "key": "final/shown/pending/row/old-reader/text",
+                          "text": "Not built yet."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "Legend",
+              "key": "final/legend/systems",
+              "text": "Systems",
+              "children": [
+                {
+                  "kind": "Group",
+                  "key": "final/legend/systems/neutral",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Box",
+                      "key": "final/legend/systems/neutral/sample"
+                    },
+                    {
+                      "kind": "Text",
+                      "key": "final/legend/systems/neutral/words",
+                      "text": "no system colour",
+                      "role": "label"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "Legend",
+              "key": "final/legend/states",
+              "text": "States",
+              "children": [
+                {
+                  "kind": "Group",
+                  "key": "final/legend/states/pending",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Box",
+                      "key": "final/legend/states/pending/sample",
+                      "state": "planned"
+                    },
+                    {
+                      "kind": "Text",
+                      "key": "final/legend/states/pending/words",
+                      "text": "… pending, not built yet",
+                      "role": "label"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "Tab",
+          "key": "tab/as-built/who",
+          "text": "Who feels it",
+          "children": [
+            {
+              "kind": "Card",
+              "key": "who/none",
+              "text": "No downstream impact recorded yet.",
+              "children": [
+                {
+                  "kind": "Text",
+                  "key": "who/none/words",
+                  "text": "Filled from consequences.md when the plan is accepted, as Consequences is."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "Tab",
+          "key": "tab/as-built/consequences",
+          "text": "Consequences",
+          "children": [
+            {
+              "kind": "Text",
+              "key": "consequences/lede",
+              "text": "The change's impact as best known now. How it differed from the plan is under Final state."
+            },
+            {
+              "kind": "Card",
+              "key": "consequences/none",
+              "text": "No downstream impact recorded yet.",
+              "children": [
+                {
+                  "kind": "Text",
+                  "key": "consequences/none/source",
+                  "text": "Source: nothing written so far (the run is at Plan)."
+                },
+                {
+                  "kind": "Text",
+                  "key": "consequences/none/words",
+                  "text": "This Tab is filled from consequences.md, and plan.md where it states API or migration facts, when the plan is accepted, and reconciled from final-implementation.md at the landing."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "Tab",
+          "key": "tab/as-built/how-built",
+          "text": "How it was built",
+          "children": [
+            {
+              "kind": "Text",
+              "key": "how-built/lede",
+              "text": "Each Row against the implementation stages that build it."
+            },
+            {
+              "kind": "Text",
+              "key": "how-built/none",
+              "text": "No implementation stage is recorded yet: the run's stages reach the board with its stage reports, and each Row is then drawn against them here."
+            },
+            {
+              "kind": "Panel",
+              "key": "how-built/lines",
+              "text": "The lines this change touched",
+              "children": [
+                {
+                  "kind": "Text",
+                  "key": "how-built/lines/none",
+                  "text": "The lines this change touches, folder by folder, are read from git when it lands."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "Tab",
+      "key": "tab/tests",
+      "text": "Tests",
+      "children": [
+        {
+          "kind": "Text",
+          "key": "tests/lede",
+          "text": "What the change adds, amends and runs, by test set."
+        },
+        {
+          "kind": "Group",
+          "key": "tests/lists",
+          "children": [
+            {
+              "kind": "Tab",
+              "key": "tab/tests/added",
+              "text": "Added 0",
+              "children": [
+                {
+                  "kind": "Text",
+                  "key": "tests/added/none",
+                  "text": "No test class added on the branch yet: Added grows with each implementation stage, from the branch's diff against its base."
+                }
+              ]
+            },
+            {
+              "kind": "Tab",
+              "key": "tab/tests/amended",
+              "text": "Amended 0",
+              "children": [
+                {
+                  "kind": "Text",
+                  "key": "tests/amended/none",
+                  "text": "No existing test class changed on the branch yet: Amended grows with each implementation stage, from the same diff."
+                }
+              ]
+            },
+            {
+              "kind": "Tab",
+              "key": "tab/tests/relevant",
+              "text": "Relevant 0",
+              "children": [
+                {
+                  "kind": "Text",
+                  "key": "tests/relevant/none",
+                  "text": "Nothing recorded yet: Relevant arrives with each review, the tests it ran beyond Added and Amended."
+                }
+              ]
+            },
+            {
+              "kind": "Tab",
+              "key": "tab/tests/other",
+              "text": "Other 0",
+              "children": [
+                {
+                  "kind": "Text",
+                  "key": "tests/other/none",
+                  "text": "Not counted yet: every other test, per module and test set, is counted with the review."
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ],
   "inspector": [
@@ -4812,6 +6475,19 @@
               "text": "Not built yet."
             }
           ]
+        },
+        {
+          "kind": "Disclosure",
+          "key": "about/row/read-once/stages",
+          "text": "Its stages · 0",
+          "open": true,
+          "children": [
+            {
+              "kind": "Text",
+              "key": "about/row/read-once/stages/none",
+              "text": "No implementation stage is recorded yet: the run's stages reach the board with its stage reports, and each Row is then drawn against them here."
+            }
+          ]
         }
       ]
     },
@@ -4986,6 +6662,19 @@
               "kind": "Text",
               "key": "about/row/read-mark/built/text",
               "text": "Not built yet."
+            }
+          ]
+        },
+        {
+          "kind": "Disclosure",
+          "key": "about/row/read-mark/stages",
+          "text": "Its stages · 0",
+          "open": true,
+          "children": [
+            {
+              "kind": "Text",
+              "key": "about/row/read-mark/stages/none",
+              "text": "No implementation stage is recorded yet: the run's stages reach the board with its stage reports, and each Row is then drawn against them here."
             }
           ]
         }
@@ -5164,6 +6853,19 @@
               "text": "Not built yet."
             }
           ]
+        },
+        {
+          "kind": "Disclosure",
+          "key": "about/row/keep-mark/stages",
+          "text": "Its stages · 0",
+          "open": true,
+          "children": [
+            {
+              "kind": "Text",
+              "key": "about/row/keep-mark/stages/none",
+              "text": "No implementation stage is recorded yet: the run's stages reach the board with its stage reports, and each Row is then drawn against them here."
+            }
+          ]
         }
       ]
     },
@@ -5265,6 +6967,19 @@
               "kind": "Text",
               "key": "about/row/reader-tests/built/text",
               "text": "Not built yet."
+            }
+          ]
+        },
+        {
+          "kind": "Disclosure",
+          "key": "about/row/reader-tests/stages",
+          "text": "Its stages · 0",
+          "open": true,
+          "children": [
+            {
+              "kind": "Text",
+              "key": "about/row/reader-tests/stages/none",
+              "text": "No implementation stage is recorded yet: the run's stages reach the board with its stage reports, and each Row is then drawn against them here."
             }
           ]
         }
@@ -5370,6 +7085,19 @@
               "text": "Not built yet."
             }
           ]
+        },
+        {
+          "kind": "Disclosure",
+          "key": "about/row/count-tests/stages",
+          "text": "Its stages · 0",
+          "open": true,
+          "children": [
+            {
+              "kind": "Text",
+              "key": "about/row/count-tests/stages/none",
+              "text": "No implementation stage is recorded yet: the run's stages reach the board with its stage reports, and each Row is then drawn against them here."
+            }
+          ]
         }
       ]
     },
@@ -5471,6 +7199,19 @@
               "kind": "Text",
               "key": "about/row/guide/built/text",
               "text": "Not built yet."
+            }
+          ]
+        },
+        {
+          "kind": "Disclosure",
+          "key": "about/row/guide/stages",
+          "text": "Its stages · 0",
+          "open": true,
+          "children": [
+            {
+              "kind": "Text",
+              "key": "about/row/guide/stages/none",
+              "text": "No implementation stage is recorded yet: the run's stages reach the board with its stage reports, and each Row is then drawn against them here."
             }
           ]
         }
@@ -5576,6 +7317,19 @@
               "text": "Not built yet."
             }
           ]
+        },
+        {
+          "kind": "Disclosure",
+          "key": "about/row/version/stages",
+          "text": "Its stages · 0",
+          "open": true,
+          "children": [
+            {
+              "kind": "Text",
+              "key": "about/row/version/stages/none",
+              "text": "No implementation stage is recorded yet: the run's stages reach the board with its stage reports, and each Row is then drawn against them here."
+            }
+          ]
         }
       ]
     },
@@ -5677,6 +7431,19 @@
               "kind": "Text",
               "key": "about/row/old-reader/built/text",
               "text": "Not built yet."
+            }
+          ]
+        },
+        {
+          "kind": "Disclosure",
+          "key": "about/row/old-reader/stages",
+          "text": "Its stages · 0",
+          "open": true,
+          "children": [
+            {
+              "kind": "Text",
+              "key": "about/row/old-reader/stages/none",
+              "text": "No implementation stage is recorded yet: the run's stages reach the board with its stage reports, and each Row is then drawn against them here."
             }
           ]
         }
@@ -6269,6 +8036,324 @@
     }
   ],
   "footer": [
+    {
+      "kind": "Panel",
+      "key": "context",
+      "text": "Context",
+      "children": [
+        {
+          "kind": "Group",
+          "key": "context/cards",
+          "place": {
+            "kind": "grid",
+            "columns": 3
+          },
+          "children": [
+            {
+              "kind": "Card",
+              "key": "context/roadmap",
+              "text": "Roadmap",
+              "children": [
+                {
+                  "kind": "Group",
+                  "key": "context/roadmap/words",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Text",
+                      "key": "context/roadmap/words/before",
+                      "text": "No roadmap item claims #17: it has no tracking parent. The"
+                    },
+                    {
+                      "kind": "Text",
+                      "key": "context/roadmap/words/work-board",
+                      "action": {
+                        "kind": "openBoard",
+                        "board": "other-owner/!.example-boards/docs/plans/board.json"
+                      },
+                      "text": "repository work board"
+                    },
+                    {
+                      "kind": "Text",
+                      "key": "context/roadmap/words/middle",
+                      "text": "and the"
+                    },
+                    {
+                      "kind": "Text",
+                      "key": "context/roadmap/words/state-board",
+                      "action": {
+                        "kind": "openFile",
+                        "path": "docs/dashboards/index.html"
+                      },
+                      "text": "repository state board"
+                    },
+                    {
+                      "kind": "Text",
+                      "key": "context/roadmap/words/after",
+                      "text": "show the roadmap."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "Card",
+              "key": "context/follow-ups",
+              "text": "Follow-ups and related issues",
+              "children": [
+                {
+                  "kind": "Group",
+                  "key": "context/follow-ups/count",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Text",
+                      "key": "context/follow-ups/count/words",
+                      "text": "0",
+                      "role": "caption"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Text",
+                  "key": "context/follow-ups/none",
+                  "text": "None recorded."
+                }
+              ]
+            },
+            {
+              "kind": "Card",
+              "key": "context/trail",
+              "text": "Trail",
+              "children": [
+                {
+                  "kind": "Group",
+                  "key": "context/trail/count",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Text",
+                      "key": "context/trail/count/words",
+                      "text": "3 events",
+                      "role": "caption"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Group",
+                  "key": "context/trail/line/1",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Text",
+                      "key": "context/trail/line/1/at",
+                      "text": "2027-03-01"
+                    },
+                    {
+                      "kind": "Group",
+                      "key": "context/trail/line/1/label",
+                      "place": {
+                        "kind": "wrap"
+                      },
+                      "children": [
+                        {
+                          "kind": "Text",
+                          "key": "context/trail/line/1/label/1",
+                          "text": "Issue filed"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Chip",
+                      "key": "context/trail/line/1/ref",
+                      "action": {
+                        "kind": "openLink",
+                        "href": "https://github.com/other-owner/.example-boards/issues/17"
+                      },
+                      "text": "#17"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Group",
+                  "key": "context/trail/milestone/1",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Text",
+                      "key": "context/trail/milestone/1/at",
+                      "time": "2027-03-11T09:00:00Z"
+                    },
+                    {
+                      "kind": "Tag",
+                      "key": "context/trail/milestone/1/phase",
+                      "text": "GAP"
+                    },
+                    {
+                      "kind": "Group",
+                      "key": "context/trail/milestone/1/label",
+                      "place": {
+                        "kind": "wrap"
+                      },
+                      "children": [
+                        {
+                          "kind": "Text",
+                          "key": "context/trail/milestone/1/label/1",
+                          "text": "The cause found"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "CodeLabel",
+                      "key": "context/trail/milestone/1/ref",
+                      "action": {
+                        "kind": "openFile",
+                        "path": "docs/plans/17-read-twice/research/read-path.md"
+                      },
+                      "text": "research/read-path.md"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Group",
+                  "key": "context/trail/milestone/2",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Text",
+                      "key": "context/trail/milestone/2/at",
+                      "time": "2027-03-11T13:00:00Z"
+                    },
+                    {
+                      "kind": "Tag",
+                      "key": "context/trail/milestone/2/phase",
+                      "text": "CONSIDERED"
+                    },
+                    {
+                      "kind": "Group",
+                      "key": "context/trail/milestone/2/label",
+                      "place": {
+                        "kind": "wrap"
+                      },
+                      "children": [
+                        {
+                          "kind": "Text",
+                          "key": "context/trail/milestone/2/label/1",
+                          "text": "Research complete"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "Card",
+              "key": "context/documents",
+              "text": "Plans and documents",
+              "children": [
+                {
+                  "kind": "Group",
+                  "key": "context/documents/document/1",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "CodeLabel",
+                      "key": "context/documents/document/1/ref",
+                      "action": {
+                        "kind": "openFile",
+                        "path": "docs/plans/17-read-twice/plan.md"
+                      },
+                      "text": "The plan"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Group",
+                  "key": "context/documents/document/2",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "CodeLabel",
+                      "key": "context/documents/document/2/ref",
+                      "action": {
+                        "kind": "openFile",
+                        "path": "docs/plans/17-read-twice/research/README.md"
+                      },
+                      "text": "What was found"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Group",
+                  "key": "context/documents/work-board",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Text",
+                      "key": "context/documents/work-board/name",
+                      "action": {
+                        "kind": "openBoard",
+                        "board": "other-owner/!.example-boards/docs/plans/board.json"
+                      },
+                      "text": "Repository work board"
+                    },
+                    {
+                      "kind": "Text",
+                      "key": "context/documents/work-board/words",
+                      "text": "every run in the repository",
+                      "role": "caption"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Group",
+                  "key": "context/documents/state-board",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Text",
+                      "key": "context/documents/state-board/name",
+                      "action": {
+                        "kind": "openFile",
+                        "path": "docs/dashboards/index.html"
+                      },
+                      "text": "Repository state board"
+                    },
+                    {
+                      "kind": "Text",
+                      "key": "context/documents/state-board/words",
+                      "text": "the repository as built",
+                      "role": "caption"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
     {
       "kind": "Group",
       "key": "footer/line",

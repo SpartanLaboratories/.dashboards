@@ -15,21 +15,27 @@ import { stepsOf } from "./steps.js";
 const WAITING = Object.freeze(["halted", "escalated"]);
 
 /**
- * A list without its repeats, each entry at its first place.
+ * A list without its repeats, each entry at its first place: of the entries of one identity the first stands. An entry
+ * with no identity is kept, whatever stands beside it.
  * @template T
  * @param {readonly T[]} entries
- * @param {(entry: T) => string} identity
- * @returns {readonly T[]}
+ * @param {(entry: T) => string | undefined} identity
+ * @returns {readonly T[]}  frozen, in the order of the entries
  */
-function eachOnce(entries, identity) {
-  /** @type {Map<string, T>} */
-  const first = new Map();
-  for (const entry of entries) {
-    if (!first.has(identity(entry))) {
-      first.set(identity(entry), entry);
-    }
-  }
-  return Object.freeze([...first.values()]);
+export function eachOnce(entries, identity) {
+  /** @type {Set<string>} */
+  const seen = new Set();
+  return Object.freeze(
+    entries.filter((entry) => {
+      const name = identity(entry);
+      if (name === undefined) {
+        return true;
+      }
+      const isFirst = !seen.has(name);
+      seen.add(name);
+      return isFirst;
+    }),
+  );
 }
 
 //region The board

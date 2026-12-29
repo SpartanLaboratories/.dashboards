@@ -247,5 +247,38 @@
       ],
       "blocks": []
     }
+  },
+  "impact": {
+    "basis": "plan",
+    "summary": null,
+    "none": null,
+    "release": {
+      "bump": "none",
+      "version": null,
+      "nothingPublished": true,
+      "note": "Writing is used inside the vault alone."
+    },
+    "downstream": [
+      {
+        "who": "Programs that write a vault",
+        "kind": "consumer",
+        "system": "vault",
+        "effect": "none",
+        "summary": "They call what they called before."
+      }
+    ],
+    "adaptation": [
+      {
+        "who": "Programs that write a vault",
+        "need": "none",
+        "system": "vault",
+        "summary": "Nothing to change."
+      }
+    ],
+    "api": [],
+    "conversion": [],
+    "changes": [],
+    "source": "plan.md",
+    "link": "plan.md#4-consequences"
   }
 }

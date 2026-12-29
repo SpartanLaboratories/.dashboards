@@ -1,7 +1,9 @@
 // The states only an issue's board shows, each with its glyph, its word and its tone: of the board, of its run, of an
-// option, a research question, a point, a stage, a unit's run and a review's result; and the look of an option, of a
-// stage and of a unit read from another repository. Every table is frozen, its entries in the order a Legend lists
-// them, and every function here is pure.
+// option, a research question, a point, a stage, a unit's run and a review's result; how far the consequences are
+// reconciled, how compatible an entry of them is, its effect, its need and its API change, what an ABI dump's check
+// came to, how a stage ended with its run, and a test class's result; the names a word alone says, a party's kind and
+// the tiers; and the look of an option, of a stage and of a unit read from another repository. Every table is frozen,
+// its entries in the order a Legend lists them, and every function here is pure.
 import { AS_BUILT, known, namesOf, table } from "../looks.js";
 
 /** @import { Look } from "../looks.js" */
@@ -171,6 +173,139 @@ export const REVIEW_RESULTS = table({
   none: { glyph: "–", word: "no verdict recorded", tone: "neutral" },
   unused: { glyph: "…", word: "a review not used", tone: "neutral", planned: true },
 });
+
+/** How far the consequences of a change are reconciled with what was built. */
+export const RECONCILIATIONS = table({
+  planned: {
+    glyph: "…",
+    word: "planned",
+    tone: "neutral",
+    planned: true,
+    meaning: "impact planned: the plan's, nothing reconciled yet",
+  },
+  partial: {
+    glyph: "◐",
+    word: "partly reconciled",
+    tone: "warning",
+    meaning: "impact partly reconciled: changes recorded as the work lands",
+  },
+  "as-built": { glyph: "✓", word: "as built", tone: "good", meaning: "impact as built: reconciled with the build" },
+});
+
+/** How compatible an entry of the consequences is, where it is not compatible: a compatible one has no look. */
+export const COMPATIBILITIES = table({
+  breaking: { glyph: "✕", word: "breaking", tone: "critical" },
+  notable: { glyph: "⚠", word: "worth noting", tone: "warning" },
+});
+
+/** What a party downstream sees of a change. */
+export const EFFECTS = table({
+  none: { glyph: "○", word: "no change", tone: "neutral", meaning: "effect downstream" },
+  additive: { glyph: "+", word: "additive", tone: "neutral", meaning: "effect downstream" },
+  behaviour: { glyph: "~", word: "behaviour change", tone: "warning", meaning: "effect downstream" },
+  breaking: { glyph: "!", word: "breaking", tone: "critical", meaning: "effect downstream" },
+});
+
+/**
+ * How far a party must change to adopt a change. breaking is a look of the board and no name of the data: a required
+ * change whose entry is breaking.
+ */
+export const NEEDS = table({
+  none: { glyph: "○", word: "nothing to change", tone: "neutral" },
+  optional: { glyph: "◇", word: "optional change", tone: "neutral" },
+  required: { glyph: "!", word: "required change", tone: "warning", meaning: "it does not break" },
+  breaking: { glyph: "!", word: "required change", tone: "critical", meaning: "not adapting breaks it" },
+});
+
+/**
+ * What a change does to a public surface. unreleased is a look of the board and no name of the data: a removal of what
+ * no released version had.
+ */
+export const API_CHANGES = table({
+  added: { glyph: "+", word: "added", tone: "neutral", meaning: "API change" },
+  changed: { glyph: "~", word: "changed", tone: "warning", meaning: "API change" },
+  deprecated: { glyph: "⚠", word: "deprecated", tone: "warning", meaning: "API change" },
+  removed: { glyph: "✕", word: "removed", tone: "critical", meaning: "API change" },
+  unreleased: {
+    glyph: "✕",
+    word: "removed",
+    tone: "neutral",
+    meaning: "API change: no released version had it, so nothing breaks",
+  },
+});
+
+/** What the check of an ABI dump for removals came to. */
+export const DUMP_CHECKS = table({
+  kept: { glyph: "✓", word: "nothing removed", tone: "good", meaning: "the dump lost no class or member" },
+  recorded: {
+    glyph: "!",
+    word: "a recorded removal",
+    tone: "warning",
+    meaning: "the dump lost a class or member, and an API entry records it",
+  },
+  unrecorded: {
+    glyph: "✕",
+    word: "an unrecorded removal",
+    tone: "critical",
+    meaning: "the dump lost a class or member that no API entry records",
+  },
+});
+
+/** How a stage ended that its run did not finish. */
+export const STAGE_ENDS = table({
+  stopped: {
+    glyph: "…",
+    word: "not finished when the run ended",
+    tone: "neutral",
+    planned: true,
+    meaning: "a stage not finished when the run ended",
+  },
+});
+
+/**
+ * How a test class's latest run ended. untouched is a look of the board and no name of the data: a class that is
+ * counted only.
+ */
+export const TEST_RESULTS = table({
+  passed: { glyph: "✓", word: "passed", tone: "good", meaning: "its latest run passed" },
+  failed: { glyph: "✕", word: "failed", tone: "critical", meaning: "its latest run failed" },
+  skipped: { glyph: "↷", word: "skipped", tone: "neutral", meaning: "its latest run skipped it" },
+  "not-run": {
+    glyph: "…",
+    word: "not run yet",
+    tone: "neutral",
+    planned: true,
+    meaning: "no result recorded yet (pending)",
+  },
+  untouched: {
+    glyph: "⊘",
+    word: "not run: untouched by this change",
+    tone: "neutral",
+    meaning: "counted only: never run for this change",
+  },
+});
+//endregion
+
+//region Names
+/** The kinds of party a change reaches downstream, each with its word. */
+export const PARTY_KINDS = Object.freeze({
+  consumer: "consumer",
+  system: "system",
+  repository: "repository",
+  artifact: "published artifact",
+  operator: "operator",
+});
+
+/** The stability tiers of what is called, each with its word. */
+export const TIERS = Object.freeze({
+  "stable-core": "Stable Core",
+  "supported-extension": "Supported Extension",
+  experimental: "Experimental",
+  internal: "internal",
+});
+
+/** The stability tiers of what is implemented, each with its word: those of what is called, and closed. */
+export const EXTEND_TIERS = Object.freeze({ ...TIERS, closed: "closed" });
 //endregion
 
 //region Looks

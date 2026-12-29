@@ -373,6 +373,26 @@ describe("src/boards/plan-board/read-run.js", () => {
     assert.deepEqual(runFaults({ stages: [nested(33)] }), [`tree-depth at 'stages/0${"/steps/0".repeat(32)}/steps'`]);
   });
 
+  it("reads the phase of a line of the board's trail, and none of a mirror's", () => {
+    const trail = [{ date: STAMP, label: "l", ref: "r", column: "gap" }, { label: "m" }, { column: "odd" }];
+    const model = modelOf({
+      trail,
+      wip: { recon: { plan: { trail } } },
+      rows: [{ id: "a", unit: { live: { recon: { plan: { trail } } } } }],
+    });
+    const phased = [{ date: TEN, label: "l", ref: "r", phase: "gap" }, { label: "m" }, { phase: "odd" }];
+    assert.deepEqual(model.trail, phased);
+    const mirrored = [{ date: TEN, label: "l", ref: "r" }, { label: "m" }, {}];
+    assert.deepEqual(model.run.recon[0]?.[1].trail, mirrored);
+    assert.deepEqual(model.rows[0]?.unit?.live?.recon[0]?.[1].trail, mirrored);
+    assert.ok(model.trail.every(Object.isFrozen));
+    const odd = [{ column: 5 }];
+    assert.deepEqual(faultsOf(planData({ trail: odd, wip: { recon: { plan: { trail: odd } } } })), [
+      "field-type at '/trail/0/column'",
+    ]);
+    assert.deepEqual(faultsOf(planData({ trail: {} })), ["field-type at '/trail'"]);
+  });
+
   it("reads an issue's reference in its forms", () => {
     /** @param {unknown} value @param {boolean} [units] */
     const read = (value, units = true) => {

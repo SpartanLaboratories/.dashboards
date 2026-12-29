@@ -756,5 +756,180 @@
       ],
       "blocks": []
     }
+  },
+  "parent": {
+    "issue": 40,
+    "title": "Lists and pages in one order",
+    "board": "../40-one-order/dashboard.html"
+  },
+  "impact": {
+    "basis": "plan",
+    "summary": "Every list reads in one order, and a page's lists follow it.",
+    "none": null,
+    "release": {
+      "bump": "feat",
+      "version": "lists 0.1.0",
+      "unreleased": true
+    },
+    "downstream": [
+      {
+        "who": "Pages that show a list",
+        "kind": "system",
+        "system": "books",
+        "effect": "behaviour",
+        "summary": "Entries may stand in another place than today.",
+        "link": "plan.md#5-consequences"
+      },
+      {
+        "who": "People who order a list by hand",
+        "kind": "operator",
+        "system": null,
+        "effect": "additive",
+        "summary": "The tool does it for them."
+      }
+    ],
+    "adaptation": [
+      {
+        "who": "Pages that show a list",
+        "need": "required",
+        "system": "books",
+        "summary": "Take the order from `lists/order`."
+      }
+    ],
+    "api": [
+      {
+        "surface": "`ListOrder`",
+        "change": "added",
+        "tier": "experimental",
+        "extendTier": "internal",
+        "system": "lists",
+        "summary": "The one order of a list."
+      },
+      {
+        "surface": "`ListOrder.byPlace`",
+        "change": "removed",
+        "tier": "experimental",
+        "system": "lists",
+        "summary": "It stood on the branch for a day."
+      }
+    ],
+    "conversion": [
+      {
+        "what": "Give every entry of a list its number."
+      }
+    ],
+    "changes": [],
+    "source": "plan.md",
+    "link": "plan.md#5-consequences"
+  },
+  "tests": {
+    "base": "main",
+    "updated": "2027-03-12T08:00:00Z",
+    "added": [
+      {
+        "class": "lists.order.NumberTest",
+        "module": "lists",
+        "testSet": "gating",
+        "path": "lists/src/test/order/NumberTest.txt",
+        "tests": 7,
+        "stage": "S1",
+        "result": {
+          "state": "passed",
+          "passed": 7,
+          "at": "2027-03-12T07:20:00Z"
+        }
+      },
+      {
+        "class": "lists.sort.AlikeTest",
+        "module": "lists",
+        "testSet": "component",
+        "path": "lists/src/test/sort/AlikeTest.txt",
+        "tests": 5,
+        "stage": "S3",
+        "result": {
+          "state": "failed",
+          "passed": 4,
+          "failed": 1,
+          "at": "2027-03-12T07:20:00Z",
+          "note": "Two entries of one number have no order."
+        }
+      },
+      {
+        "class": "lists.sort.LongListTest",
+        "module": "lists",
+        "testSet": "nonfunctional",
+        "path": "lists/src/test/sort/LongListTest.txt",
+        "tests": 1,
+        "stage": "S3",
+        "result": {
+          "state": "skipped",
+          "skipped": 1,
+          "at": "2027-03-12T07:20:00Z"
+        }
+      },
+      {
+        "class": "lists.sort.NamesTest",
+        "module": "lists",
+        "testSet": "deterministic",
+        "path": "lists/src/test/sort/NamesTest.txt",
+        "tests": 4,
+        "stage": "S5",
+        "result": {
+          "state": "not-run"
+        }
+      }
+    ],
+    "amended": [],
+    "relevant": [
+      {
+        "class": "books.list.PageListTest",
+        "module": "books",
+        "testSet": "e2e",
+        "path": "books/src/test/list/PageListTest.txt"
+      }
+    ],
+    "other": {
+      "byModule": {
+        "tools": {
+          "gating": 3
+        },
+        "books": {
+          "gating": 4,
+          "component": {
+            "classes": 12,
+            "tests": 96
+          },
+          "smoke": 2
+        }
+      }
+    }
+  },
+  "roadmap": {
+    "issue": 40,
+    "title": "Lists and pages in one order",
+    "asOf": "2027-03-12T08:00:00Z",
+    "items": [
+      {
+        "issue": 44,
+        "title": "Order every list by hand",
+        "state": "closed",
+        "stateReason": "duplicate"
+      },
+      {
+        "issue": 61,
+        "title": "Lists: one order for every list",
+        "state": "open",
+        "ref": "../40-one-order/roadmap.md#1-lists"
+      },
+      {
+        "issue": 70,
+        "title": "A unit at every step",
+        "state": "open"
+      },
+      {
+        "issue": 62,
+        "title": "The pages' own order"
+      }
+    ]
   }
 }

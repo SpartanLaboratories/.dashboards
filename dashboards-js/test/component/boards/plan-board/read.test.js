@@ -3,7 +3,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { PLAN_BOARD_SCHEMA, readPlanBoard } from "../../../../src/boards/plan-board/read.js";
-import { FOLDER, faultsOf, modelOf, planData } from "./models.js";
+import { FOLDER, assertLeftOutAlike, assertRefused, faultsOf, messagesOf, modelOf, planData } from "./models.js";
 
 const STAMP = "2027-01-01T10:00:00Z";
 // 2027-01-01 is the 20,819th day after 1970-01-01, and 1798797600 is 10:00 of it in seconds from 1970.
@@ -50,6 +50,86 @@ const statement = {
   excerpt: { ref: "plan.md#1-a", heading: "A", paragraph: "p" },
 };
 
+/** The record of a run as the reader gives one that holds nothing. */
+const noRecord = { visits: [], untimed: 0, asBuilt: [], qa: [] };
+/** The small fields of a board and of a unit, each with every field the board reads. */
+const SMALL = {
+  roadmap: {
+    issue: 9,
+    title: "Roadmap",
+    asOf: STAMP,
+    items: [
+      { issue: 3, repo: "o/lib", title: "t", state: "OPEN", stateReason: "completed", ref: "plan.md#a", section: "S" },
+      { issue: 4, repo: "o/r" },
+    ],
+  },
+  followUps: [{ issue: 7, repo: "o/lib", title: "t", note: "n", name: "F1" }, { name: "F2" }, { note: "n" }],
+  notes: { "b note": "one", a: ["x", { what: "y", when: STAMP }] },
+  documents: [{ label: "Plan", path: "plan.md", note: "n" }, { note: "alone" }],
+  trail: [{ date: STAMP, label: "l", ref: "r", column: "gap" }],
+  links: { repoBoard: "../../dashboards/index.html", repoPage: "../../index.html", workBoard: "../index.html" },
+  rows: [
+    {
+      id: "a",
+      unit: {
+        run: { untimed: 1, rows: 2, merged: "2027-01-02" },
+        runs: [{ issue: 5, run: { untimed: 3 } }],
+        dates: { created: "2027-01-02", landed: STAMP },
+        reading: { created: STAMP, landed: { date: "2027-01-02" } },
+      },
+    },
+  ],
+};
+const UNIT = "rows.0.unit";
+/** A value of another JSON type than its field's, at each of the small fields. */
+const SMALL_OF_ANOTHER_TYPE = {
+  roadmap: 5,
+  "roadmap.issue": "9",
+  "roadmap.title": 5,
+  "roadmap.asOf": 5,
+  "roadmap.items": {},
+  "roadmap.items.0": 5,
+  "roadmap.items.0.issue": "3",
+  "roadmap.items.0.repo": 5,
+  "roadmap.items.0.title": 5,
+  "roadmap.items.0.state": 5,
+  "roadmap.items.0.stateReason": 5,
+  "roadmap.items.0.ref": 5,
+  "roadmap.items.0.section": 5,
+  followUps: {},
+  "followUps.0": 5,
+  "followUps.0.issue": "7",
+  "followUps.0.repo": 5,
+  "followUps.0.title": 5,
+  "followUps.0.note": 5,
+  "followUps.0.name": 5,
+  notes: [],
+  "notes.b note": {},
+  "notes.a": 5,
+  "notes.a.0": 5,
+  "notes.a.1": [],
+  "notes.a.1.what": 5,
+  "notes.a.1.when": 5,
+  "documents.0.note": 5,
+  "trail.0.column": 5,
+  "links.repoBoard": 5,
+  "links.repoPage": 5,
+  "links.workBoard": 5,
+  [`${UNIT}.run`]: 5,
+  [`${UNIT}.run.untimed`]: "1",
+  [`${UNIT}.runs`]: {},
+  [`${UNIT}.runs.0`]: 5,
+  [`${UNIT}.runs.0.issue`]: "5",
+  [`${UNIT}.runs.0.run`]: 5,
+  [`${UNIT}.runs.0.run.untimed`]: "3",
+  [`${UNIT}.dates`]: 5,
+  [`${UNIT}.dates.created`]: 5,
+  [`${UNIT}.dates.landed`]: 5,
+  [`${UNIT}.reading.created`]: 5,
+  [`${UNIT}.reading.landed`]: 5,
+  [`${UNIT}.reading.landed.date`]: 5,
+};
+
 /** @param {unknown} value */
 function assertFrozen(value) {
   if (typeof value === "object" && value !== null) {
@@ -80,6 +160,8 @@ describe("src/boards/plan-board/read.js", () => {
         trail: [],
         documents: [],
         rows: [],
+        followUps: [],
+        notes: [],
         run: noRun,
       },
     });
@@ -233,9 +315,11 @@ describe("src/boards/plan-board/read.js", () => {
       links: { boards: [["s", "b.html"]], pages: [["s", "p.html"]] },
       issueBoards: [[7, "../7-x/dashboard.html"]],
       milestones: [{ date: TEN, column: "gap", label: "l", ref: "r", note: "n" }],
-      trail: [{ date: TEN, label: "l", ref: "r" }],
-      documents: [{ label: "Plan", path: "plan.md" }],
+      trail: [{ date: TEN, label: "l", ref: "r", phase: "gap" }],
+      documents: [{ label: "Plan", path: "plan.md", note: "n" }],
       foundation: { considered: true },
+      followUps: [],
+      notes: [],
       run: { ...noRun, step: "plan" },
       rows: [
         {
@@ -338,7 +422,11 @@ describe("src/boards/plan-board/read.js", () => {
     assert.deepEqual(faultsOf({ schema: "plan-board/1", repo: "o/r" }), ["field-required at ''"]);
     assert.deepEqual(faults({ rows: [{ name: "A" }] }), ["field-required at '/rows/0'"]);
     assert.deepEqual(faults({ rows: [{ id: "a", options: [{}] }] }), ["field-required at '/rows/0/options/0'"]);
-    assert.deepEqual(faults({ systems: [{ name: "S" }] }), ["field-required at '/systems/0'"]);
+    // Two with no slug are two faults, and neither is told that it stands twice.
+    assert.deepEqual(faults({ systems: [{ name: "S" }, { name: "T" }] }), [
+      "field-required at '/systems/0'",
+      "field-required at '/systems/1'",
+    ]);
     assert.deepEqual(faults({ parent: { title: "p" } }), ["field-required at '/parent'"]);
     assert.deepEqual(faultsOf({ repo: "o/r", issue: 1 }), ["data-document at ''"]);
     assert.deepEqual(faultsOf({ schema: "plan-board/2" }), ["data-document at '/schema'"]);
@@ -421,21 +509,37 @@ describe("src/boards/plan-board/read.js", () => {
     const points = { open: [{ text: "p", copy: 5, shownOpen: 5 }], questions: [{ question: "q", note: 5 }] };
     const wip = { ...run, ...reviews, ...points };
     const mirror = { ...wip, recon: { plan: { reconstructed: 5 } } };
-    const reading = { status: "building", created: 5, landed: 5 };
-    const unit = { run: 5, runs: 5, tests: 5, dates: 5, entry: 5, reading, needs: [{ since: 5 }], live: mirror };
+    const reading = { status: "building", odd: 5 };
+    const record = { activeMs: 5, sized: 5 };
+    const unit = {
+      closedOutside: 5,
+      entry: 5,
+      run: record,
+      runs: [{ issue: 2, run: record, odd: 5 }],
+      tests: { base: 5, updated: 5 },
+      dates: { odd: 5 },
+      reading,
+      needs: [{ since: 5 }],
+      live: mirror,
+    };
+    const lines = { files: 1, add: 1, del: 1 };
+    const footprint = { computed: { from: 5 }, totals: { ...lines, byKind: {} }, tree: [], largest: [], rest: {} };
     const given = modelOf({
       $comment: 5,
-      impact: 5,
-      tests: 5,
-      roadmap: 5,
-      followUps: 5,
-      notes: 5,
       odd: 5,
-      documents: [{ note: 5 }],
-      links: { workBoard: 5, repoBoard: 5, repoPage: 5 },
+      impact: {
+        changes: [{ what: "w", link: 5, source: 5 }],
+        dump: { computed: { from: 5 }, dumps: [{ module: 5 }] },
+      },
+      tests: { base: 5, updated: 5 },
+      roadmap: { issue: 3, odd: 5, items: [{ issue: 4, odd: 5 }] },
+      followUps: [{ issue: 5, odd: 5 }],
+      notes: { n: [{ what: "w", retime: 5, backfill: 5, reword: 5 }] },
+      documents: [{ odd: 5 }],
+      links: { odd: 5 },
       foundation: { at: 5, function: 5 },
-      trail: [{ column: 5 }],
-      asBuilt: { footprint: 5 },
+      trail: [{ odd: 5 }],
+      asBuilt: { footprint },
       wip,
       rows: [{ id: "a", unit, verdict: { statements: [{ text: "t", excerpt: { hash: 5 } }] } }],
     });
@@ -449,16 +553,29 @@ describe("src/boards/plan-board/read.js", () => {
       questions: [{ question: "q" }],
     };
     const expected = modelOf({
+      impact: { changes: [{ what: "w" }], dump: { computed: {}, dumps: [{}] } },
+      tests: {},
+      roadmap: { issue: 3, items: [{ issue: 4 }] },
+      followUps: [{ issue: 5 }],
+      notes: { n: [{ what: "w" }] },
       documents: [{}],
       links: {},
       foundation: {},
       trail: [{}],
-      asBuilt: {},
+      asBuilt: { footprint: { totals: { ...lines, byKind: {} }, tree: [], largest: [], rest: {} } },
       wip: bare,
       rows: [
         {
           id: "a",
-          unit: { reading: { status: "building" }, needs: [{}], live: { ...bare, recon: { plan: {} } } },
+          unit: {
+            run: {},
+            runs: [{ issue: 2, run: {} }],
+            tests: {},
+            dates: {},
+            reading: { status: "building" },
+            needs: [{}],
+            live: { ...bare, recon: { plan: {} } },
+          },
           verdict: { statements: [{ text: "t", excerpt: {} }] },
         },
       ],
@@ -491,5 +608,163 @@ describe("src/boards/plan-board/read.js", () => {
       "field-required at '/rows/0'",
       "field-type at '/title'",
     ]);
+  });
+
+  it("reads each of the small fields absent, empty, of another type, of another form or unknown", () => {
+    const before = JSON.stringify(SMALL);
+    const model = modelOf(SMALL);
+    assert.deepEqual(model.roadmap, {
+      issue: 9,
+      title: "Roadmap",
+      asOf: TEN,
+      items: [
+        {
+          issue: 3,
+          repo: "o/lib",
+          title: "t",
+          state: "OPEN",
+          stateReason: "completed",
+          ref: "plan.md#a",
+          section: "S",
+        },
+        { issue: 4 },
+      ],
+    });
+    assert.deepEqual(model.followUps, [
+      { issue: 7, repo: "o/lib", title: "t", note: "n", name: "F1" },
+      { name: "F2" },
+      { note: "n" },
+    ]);
+    assert.deepEqual(model.notes, [
+      ["a", [{ what: "x" }, { what: "y", when: TEN }]],
+      ["b note", [{ what: "one" }]],
+    ]);
+    assert.deepEqual(model.documents, [{ label: "Plan", path: "plan.md", note: "n" }, { note: "alone" }]);
+    assert.deepEqual(model.trail, [{ date: TEN, label: "l", ref: "r", phase: "gap" }]);
+    assert.deepEqual(model.links, {
+      boards: [],
+      pages: [],
+      repoBoard: "../../dashboards/index.html",
+      repoPage: "../../index.html",
+      workBoard: "../index.html",
+    });
+    const unit = model.rows[0]?.unit;
+    assert.deepEqual(unit?.run, { ...noRecord, untimed: 1, rows: 2, merged: DAY });
+    assert.deepEqual(unit?.runs, [{ issue: 5, run: { ...noRecord, untimed: 3 } }]);
+    assert.deepEqual(unit?.dates, { created: DAY, landed: TEN });
+    assert.deepEqual(unit?.reading, { unread: false, created: TEN, landed: DAY });
+    assertFrozen(model);
+    assert.equal(JSON.stringify(SMALL), before);
+
+    // Absent.
+    const bare = modelOf({ links: {}, rows: [{ id: "a", unit: {} }] });
+    assert.equal(bare.roadmap, undefined);
+    assert.deepEqual(bare.followUps, []);
+    assert.deepEqual(bare.notes, []);
+    assert.deepEqual(bare.links, { boards: [], pages: [] });
+    assert.equal(modelOf({}).links, undefined);
+    assert.deepEqual(modelOf({ roadmap: { issue: 9 } }).roadmap, { issue: 9, items: [] });
+    assert.deepEqual(
+      [bare.rows[0]?.unit?.run, bare.rows[0]?.unit?.runs, bare.rows[0]?.unit?.dates, bare.rows[0]?.unit?.tests],
+      [undefined, undefined, undefined, undefined],
+    );
+
+    // Empty: null, an empty string and white space alone read as the field left out.
+    assertLeftOutAlike(SMALL, Object.keys(SMALL_OF_ANOTHER_TYPE));
+
+    // Of another type, and of another form.
+    assertRefused(SMALL, "field-type", SMALL_OF_ANOTHER_TYPE);
+    assert.deepEqual(messagesOf(planData({ notes: { a: 5, b: ["x", 5] } })), [
+      "must be a string or a list. Received type number (5)",
+      "must be a string or an object. Received type number (5)",
+    ]);
+    assertRefused(SMALL, "field-form", {
+      "roadmap.issue": 0,
+      "roadmap.items.0.issue": 1.5,
+      "roadmap.items.0.repo": "lib",
+      "followUps.0.issue": -1,
+      "followUps.0.repo": "o/lib/x",
+      [`${UNIT}.run.untimed`]: -1,
+      [`${UNIT}.runs.0.issue`]: 0,
+    });
+    const record = { visits: [{ from: STAMP, to: STAMP }], qa: [{}] };
+    assert.deepEqual(faults({ rows: [{ id: "a", unit: { run: record } }] }), [
+      "field-required at '/rows/0/unit/run/visits/0'",
+      "field-required at '/rows/0/unit/run/qa/0'",
+    ]);
+
+    // Unknown: a state and a phase no table knows, and a moment that names no day, are kept as they are written.
+    const odd = modelOf({
+      roadmap: { issue: 9, items: [{ issue: 3, state: "odd", stateReason: "odd" }] },
+      trail: [{ column: "odd" }],
+      links: { repoBoard: "https://e.example/" },
+      rows: [{ id: "a", unit: { dates: { created: "soon" } } }],
+    });
+    assert.deepEqual(odd.roadmap?.items, [{ issue: 3, state: "odd", stateReason: "odd" }]);
+    assert.deepEqual(odd.trail, [{ phase: "odd" }]);
+    assert.equal(odd.links?.repoBoard, "https://e.example/");
+    assert.deepEqual(odd.rows[0]?.unit?.dates, { created: { written: "soon" } });
+  });
+
+  it("leaves out an item, a follow-up and a note that say nothing", () => {
+    const model = modelOf({
+      roadmap: { issue: 9, items: [{ title: "t", state: "open" }, { issue: 3 }, {}] },
+      followUps: [{ title: "t" }, { repo: "o/lib", title: "t" }, {}, { issue: 2 }, { name: "n" }, { note: "n" }],
+      notes: { a: [], b: "", c: [{ when: STAMP }], d: [{ when: STAMP }, "x"], e: [" ", null, {}], f: " " },
+    });
+    assert.deepEqual(model.roadmap?.items, [{ issue: 3 }]);
+    assert.deepEqual(model.followUps, [{ issue: 2 }, { name: "n" }, { note: "n" }]);
+    assert.deepEqual(model.notes, [["d", [{ what: "x" }]]]);
+    assert.equal(modelOf({ roadmap: { title: "t", items: [{ issue: 3 }] } }).roadmap, undefined);
+    assert.deepEqual(modelOf({ followUps: [{ issue: 2, name: "n" }] }).followUps, [{ issue: 2, name: "n" }]);
+  });
+
+  it("takes a unit's own days where they stand, else those read of its board", () => {
+    const reading = { created: "2027-01-05", landed: { date: "2027-01-06" } };
+    const FIFTH = { written: "2027-01-05", day: 20823 };
+    const SIXTH = { written: "2027-01-06", day: 20824 };
+    /** @param {object} unit */
+    const days = (unit) => rowOf({ unit })?.unit?.dates;
+    assert.deepEqual(days({ dates: { created: "2027-01-02" }, reading }), { created: DAY });
+    assert.deepEqual(days({ dates: { landed: "2027-01-02" }, reading }), { landed: DAY });
+    assert.deepEqual(days({ dates: { created: "2027-01-07", landed: "2027-01-02" }, reading }), {
+      created: { written: "2027-01-07", day: 20825 },
+      landed: DAY,
+    });
+    assert.deepEqual(days({ dates: {}, reading }), {});
+    assert.deepEqual(days({ reading }), { created: FIFTH, landed: SIXTH });
+    assert.deepEqual(days({ dates: null, reading }), { created: FIFTH, landed: SIXTH });
+    assert.deepEqual(days({ reading: { created: "2027-01-05" } }), { created: FIFTH });
+    assert.deepEqual(days({ reading: { landed: { date: "2027-01-06" } } }), { landed: SIXTH });
+    assert.equal(days({ reading: { landed: {} } }), undefined);
+    assert.equal(days({}), undefined);
+    assert.deepEqual(rowOf({ unit: { dates: { created: "2027-01-02" }, reading } })?.unit?.reading, {
+      unread: false,
+      created: FIFTH,
+      landed: SIXTH,
+    });
+  });
+
+  it("tells a unit with no run from one whose units ran", () => {
+    /** @param {object} unit */
+    const ran = (unit) => {
+      const read = rowOf({ unit })?.unit;
+      return [read?.run, read?.runs];
+    };
+    const run = { untimed: 1 };
+    const record = { ...noRecord, untimed: 1 };
+    assert.deepEqual(ran({ run }), [record, undefined]);
+    assert.deepEqual(ran({ runs: [{ issue: 5, run }, { issue: 6, run: {} }] }), [
+      undefined,
+      [
+        { issue: 5, run: record },
+        { issue: 6, run: noRecord },
+      ],
+    ]);
+    assert.deepEqual(ran({ runs: [] }), [undefined, []]);
+    assert.deepEqual(ran({}), [undefined, undefined]);
+    assert.deepEqual(ran({ runs: null }), [undefined, undefined]);
+    assert.deepEqual(ran({ runs: [{ issue: 5 }, { run }, {}, null] }), [undefined, []]);
+    assert.deepEqual(ran({ run, runs: [] }), [record, []]);
   });
 });

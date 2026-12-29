@@ -4419,6 +4419,3033 @@
           ]
         }
       ]
+    },
+    {
+      "kind": "Tab",
+      "key": "tab/decisions",
+      "text": "Decisions",
+      "children": [
+        {
+          "kind": "Text",
+          "key": "decisions/lede",
+          "text": "Declined options stay on record: a later plan argues against them before reopening a question."
+        },
+        {
+          "kind": "Group",
+          "key": "decisions/shown",
+          "children": [
+            {
+              "kind": "Tab",
+              "key": "decisions/shown/all",
+              "text": "all 2",
+              "children": [
+                {
+                  "kind": "Row",
+                  "key": "decisions/shown/all/option/key-form/length-first",
+                  "tone": "system-1",
+                  "subject": "option:key-form/length-first",
+                  "action": {
+                    "kind": "select",
+                    "keys": [
+                      "option:key-form/length-first"
+                    ]
+                  },
+                  "text": "The length before each part",
+                  "children": [
+                    {
+                      "kind": "Cell",
+                      "key": "decisions/shown/all/option/key-form/length-first/row",
+                      "text": "Row",
+                      "children": [
+                        {
+                          "kind": "Text",
+                          "key": "decisions/shown/all/option/key-form/length-first/row/name",
+                          "text": "The form of a key"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Cell",
+                      "key": "decisions/shown/all/option/key-form/length-first/option",
+                      "text": "Option",
+                      "children": [
+                        {
+                          "kind": "Group",
+                          "key": "decisions/shown/all/option/key-form/length-first/option/name",
+                          "place": {
+                            "kind": "wrap"
+                          },
+                          "children": [
+                            {
+                              "kind": "Text",
+                              "key": "decisions/shown/all/option/key-form/length-first/option/name/1",
+                              "text": "The length before each part"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Cell",
+                      "key": "decisions/shown/all/option/key-form/length-first/verdict",
+                      "text": "Verdict",
+                      "children": [
+                        {
+                          "kind": "Pill",
+                          "key": "decisions/shown/all/option/key-form/length-first/verdict/pill",
+                          "tone": "good",
+                          "text": "accepted",
+                          "glyph": "✓"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Cell",
+                      "key": "decisions/shown/all/option/key-form/length-first/why",
+                      "text": "Why",
+                      "children": [
+                        {
+                          "kind": "Group",
+                          "key": "decisions/shown/all/option/key-form/length-first/why/text",
+                          "place": {
+                            "kind": "wrap"
+                          },
+                          "children": [
+                            {
+                              "kind": "Text",
+                              "key": "decisions/shown/all/option/key-form/length-first/why/text/1",
+                              "text": "No sign is kept from a key."
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "Row",
+                  "key": "decisions/shown/all/option/key-form/one-sign",
+                  "tone": "system-1",
+                  "subject": "option:key-form/one-sign",
+                  "action": {
+                    "kind": "select",
+                    "keys": [
+                      "option:key-form/one-sign"
+                    ]
+                  },
+                  "text": "One sign between the parts",
+                  "children": [
+                    {
+                      "kind": "Cell",
+                      "key": "decisions/shown/all/option/key-form/one-sign/row",
+                      "text": "Row",
+                      "children": [
+                        {
+                          "kind": "Text",
+                          "key": "decisions/shown/all/option/key-form/one-sign/row/name",
+                          "text": "The form of a key"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Cell",
+                      "key": "decisions/shown/all/option/key-form/one-sign/option",
+                      "text": "Option",
+                      "children": [
+                        {
+                          "kind": "Group",
+                          "key": "decisions/shown/all/option/key-form/one-sign/option/name",
+                          "place": {
+                            "kind": "wrap"
+                          },
+                          "children": [
+                            {
+                              "kind": "Text",
+                              "key": "decisions/shown/all/option/key-form/one-sign/option/name/1",
+                              "text": "One sign between the parts"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Cell",
+                      "key": "decisions/shown/all/option/key-form/one-sign/verdict",
+                      "text": "Verdict",
+                      "children": [
+                        {
+                          "kind": "Pill",
+                          "key": "decisions/shown/all/option/key-form/one-sign/verdict/pill",
+                          "tone": "critical",
+                          "text": "declined",
+                          "glyph": "✕"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Cell",
+                      "key": "decisions/shown/all/option/key-form/one-sign/why",
+                      "text": "Why",
+                      "children": [
+                        {
+                          "kind": "Group",
+                          "key": "decisions/shown/all/option/key-form/one-sign/why/text",
+                          "place": {
+                            "kind": "wrap"
+                          },
+                          "children": [
+                            {
+                              "kind": "Text",
+                              "key": "decisions/shown/all/option/key-form/one-sign/why/text/1",
+                              "text": "The sign could stand in a part."
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "Tab",
+              "key": "decisions/shown/accepted",
+              "text": "accepted 1",
+              "children": [
+                {
+                  "kind": "Row",
+                  "key": "decisions/shown/accepted/option/key-form/length-first",
+                  "tone": "system-1",
+                  "subject": "option:key-form/length-first",
+                  "action": {
+                    "kind": "select",
+                    "keys": [
+                      "option:key-form/length-first"
+                    ]
+                  },
+                  "text": "The length before each part",
+                  "children": [
+                    {
+                      "kind": "Cell",
+                      "key": "decisions/shown/accepted/option/key-form/length-first/row",
+                      "text": "Row",
+                      "children": [
+                        {
+                          "kind": "Text",
+                          "key": "decisions/shown/accepted/option/key-form/length-first/row/name",
+                          "text": "The form of a key"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Cell",
+                      "key": "decisions/shown/accepted/option/key-form/length-first/option",
+                      "text": "Option",
+                      "children": [
+                        {
+                          "kind": "Group",
+                          "key": "decisions/shown/accepted/option/key-form/length-first/option/name",
+                          "place": {
+                            "kind": "wrap"
+                          },
+                          "children": [
+                            {
+                              "kind": "Text",
+                              "key": "decisions/shown/accepted/option/key-form/length-first/option/name/1",
+                              "text": "The length before each part"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Cell",
+                      "key": "decisions/shown/accepted/option/key-form/length-first/verdict",
+                      "text": "Verdict",
+                      "children": [
+                        {
+                          "kind": "Pill",
+                          "key": "decisions/shown/accepted/option/key-form/length-first/verdict/pill",
+                          "tone": "good",
+                          "text": "accepted",
+                          "glyph": "✓"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Cell",
+                      "key": "decisions/shown/accepted/option/key-form/length-first/why",
+                      "text": "Why",
+                      "children": [
+                        {
+                          "kind": "Group",
+                          "key": "decisions/shown/accepted/option/key-form/length-first/why/text",
+                          "place": {
+                            "kind": "wrap"
+                          },
+                          "children": [
+                            {
+                              "kind": "Text",
+                              "key": "decisions/shown/accepted/option/key-form/length-first/why/text/1",
+                              "text": "No sign is kept from a key."
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "Tab",
+              "key": "decisions/shown/declined",
+              "text": "declined 1",
+              "children": [
+                {
+                  "kind": "Row",
+                  "key": "decisions/shown/declined/option/key-form/one-sign",
+                  "tone": "system-1",
+                  "subject": "option:key-form/one-sign",
+                  "action": {
+                    "kind": "select",
+                    "keys": [
+                      "option:key-form/one-sign"
+                    ]
+                  },
+                  "text": "One sign between the parts",
+                  "children": [
+                    {
+                      "kind": "Cell",
+                      "key": "decisions/shown/declined/option/key-form/one-sign/row",
+                      "text": "Row",
+                      "children": [
+                        {
+                          "kind": "Text",
+                          "key": "decisions/shown/declined/option/key-form/one-sign/row/name",
+                          "text": "The form of a key"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Cell",
+                      "key": "decisions/shown/declined/option/key-form/one-sign/option",
+                      "text": "Option",
+                      "children": [
+                        {
+                          "kind": "Group",
+                          "key": "decisions/shown/declined/option/key-form/one-sign/option/name",
+                          "place": {
+                            "kind": "wrap"
+                          },
+                          "children": [
+                            {
+                              "kind": "Text",
+                              "key": "decisions/shown/declined/option/key-form/one-sign/option/name/1",
+                              "text": "One sign between the parts"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Cell",
+                      "key": "decisions/shown/declined/option/key-form/one-sign/verdict",
+                      "text": "Verdict",
+                      "children": [
+                        {
+                          "kind": "Pill",
+                          "key": "decisions/shown/declined/option/key-form/one-sign/verdict/pill",
+                          "tone": "critical",
+                          "text": "declined",
+                          "glyph": "✕"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Cell",
+                      "key": "decisions/shown/declined/option/key-form/one-sign/why",
+                      "text": "Why",
+                      "children": [
+                        {
+                          "kind": "Group",
+                          "key": "decisions/shown/declined/option/key-form/one-sign/why/text",
+                          "place": {
+                            "kind": "wrap"
+                          },
+                          "children": [
+                            {
+                              "kind": "Text",
+                              "key": "decisions/shown/declined/option/key-form/one-sign/why/text/1",
+                              "text": "The sign could stand in a part."
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "Legend",
+          "key": "decisions/legend/systems",
+          "text": "Systems",
+          "children": [
+            {
+              "kind": "Group",
+              "key": "decisions/legend/systems/system-1",
+              "place": {
+                "kind": "wrap"
+              },
+              "children": [
+                {
+                  "kind": "Box",
+                  "key": "decisions/legend/systems/system-1/sample",
+                  "tone": "system-1"
+                },
+                {
+                  "kind": "Text",
+                  "key": "decisions/legend/systems/system-1/words",
+                  "text": "Vault",
+                  "role": "label"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "Legend",
+          "key": "decisions/legend/options",
+          "text": "Options",
+          "children": [
+            {
+              "kind": "Group",
+              "key": "decisions/legend/options/accepted",
+              "place": {
+                "kind": "wrap"
+              },
+              "children": [
+                {
+                  "kind": "Box",
+                  "key": "decisions/legend/options/accepted/sample",
+                  "tone": "good"
+                },
+                {
+                  "kind": "Text",
+                  "key": "decisions/legend/options/accepted/words",
+                  "text": "✓ accepted, the option the verdict took",
+                  "role": "label"
+                }
+              ]
+            },
+            {
+              "kind": "Group",
+              "key": "decisions/legend/options/declined",
+              "place": {
+                "kind": "wrap"
+              },
+              "children": [
+                {
+                  "kind": "Box",
+                  "key": "decisions/legend/options/declined/sample",
+                  "tone": "critical"
+                },
+                {
+                  "kind": "Text",
+                  "key": "decisions/legend/options/declined/words",
+                  "text": "✕ declined, ruled out, with the trade-off",
+                  "role": "label"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "Tab",
+      "key": "tab/as-built",
+      "text": "As built",
+      "children": [
+        {
+          "kind": "Tab",
+          "key": "tab/as-built/final",
+          "text": "Final state",
+          "children": [
+            {
+              "kind": "Text",
+              "key": "final/lede",
+              "text": "The verdict is never edited to match what was built: every difference lives here."
+            },
+            {
+              "kind": "Group",
+              "key": "final/shown",
+              "children": [
+                {
+                  "kind": "Tab",
+                  "key": "final/shown/all",
+                  "text": "all 5",
+                  "children": [
+                    {
+                      "kind": "Card",
+                      "key": "final/shown/all/row/key-form",
+                      "tone": "system-1",
+                      "subject": "row:key-form",
+                      "marks": [
+                        {
+                          "kind": "FullPulse",
+                          "tone": "accent"
+                        }
+                      ],
+                      "action": {
+                        "kind": "select",
+                        "keys": [
+                          "row:key-form"
+                        ]
+                      },
+                      "text": "The form of a key",
+                      "children": [
+                        {
+                          "kind": "Group",
+                          "key": "final/shown/all/row/key-form/state",
+                          "place": {
+                            "kind": "wrap"
+                          },
+                          "children": [
+                            {
+                              "kind": "Pill",
+                              "key": "final/shown/all/row/key-form/state/pill",
+                              "tone": "accent",
+                              "text": "in progress",
+                              "glyph": "▶"
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "Group",
+                          "key": "final/shown/all/row/key-form/where",
+                          "place": {
+                            "kind": "wrap"
+                          },
+                          "children": [
+                            {
+                              "kind": "CodeLabel",
+                              "key": "final/shown/all/row/key-form/where/1",
+                              "text": "index.key()"
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "Group",
+                          "key": "final/shown/all/row/key-form/text",
+                          "place": {
+                            "kind": "wrap"
+                          },
+                          "children": [
+                            {
+                              "kind": "Text",
+                              "key": "final/shown/all/row/key-form/text/1",
+                              "text": "The first form lacked the length of the last part."
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Card",
+                      "key": "final/shown/all/row/rebuild",
+                      "tone": "system-1",
+                      "subject": "row:rebuild",
+                      "marks": [
+                        {
+                          "kind": "FullPulse",
+                          "tone": "accent"
+                        }
+                      ],
+                      "action": {
+                        "kind": "select",
+                        "keys": [
+                          "row:rebuild"
+                        ]
+                      },
+                      "text": "Making the index again",
+                      "children": [
+                        {
+                          "kind": "Group",
+                          "key": "final/shown/all/row/rebuild/state",
+                          "place": {
+                            "kind": "wrap"
+                          },
+                          "children": [
+                            {
+                              "kind": "Pill",
+                              "key": "final/shown/all/row/rebuild/state/pill",
+                              "tone": "accent",
+                              "text": "in progress",
+                              "glyph": "▶"
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "Group",
+                          "key": "final/shown/all/row/rebuild/where",
+                          "place": {
+                            "kind": "wrap"
+                          },
+                          "children": [
+                            {
+                              "kind": "CodeLabel",
+                              "key": "final/shown/all/row/rebuild/where/1",
+                              "text": "index.rebuild()"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Card",
+                      "key": "final/shown/all/row/index-tests",
+                      "tone": "system-1",
+                      "state": "planned",
+                      "subject": "row:index-tests",
+                      "action": {
+                        "kind": "select",
+                        "keys": [
+                          "row:index-tests"
+                        ]
+                      },
+                      "text": "Tests of the index",
+                      "children": [
+                        {
+                          "kind": "Group",
+                          "key": "final/shown/all/row/index-tests/state",
+                          "place": {
+                            "kind": "wrap"
+                          },
+                          "children": [
+                            {
+                              "kind": "Pill",
+                              "key": "final/shown/all/row/index-tests/state/pill",
+                              "state": "planned",
+                              "text": "pending",
+                              "glyph": "…"
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "Text",
+                          "key": "final/shown/all/row/index-tests/text",
+                          "text": "Not built yet."
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Card",
+                      "key": "final/shown/all/row/index-guide",
+                      "tone": "system-1",
+                      "state": "planned",
+                      "subject": "row:index-guide",
+                      "action": {
+                        "kind": "select",
+                        "keys": [
+                          "row:index-guide"
+                        ]
+                      },
+                      "text": "The guide to the index",
+                      "children": [
+                        {
+                          "kind": "Group",
+                          "key": "final/shown/all/row/index-guide/state",
+                          "place": {
+                            "kind": "wrap"
+                          },
+                          "children": [
+                            {
+                              "kind": "Pill",
+                              "key": "final/shown/all/row/index-guide/state/pill",
+                              "state": "planned",
+                              "text": "pending",
+                              "glyph": "…"
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "Text",
+                          "key": "final/shown/all/row/index-guide/text",
+                          "text": "Not built yet."
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Card",
+                      "key": "final/shown/all/row/index-release",
+                      "tone": "system-1",
+                      "state": "planned",
+                      "subject": "row:index-release",
+                      "action": {
+                        "kind": "select",
+                        "keys": [
+                          "row:index-release"
+                        ]
+                      },
+                      "text": "The next version",
+                      "children": [
+                        {
+                          "kind": "Group",
+                          "key": "final/shown/all/row/index-release/state",
+                          "place": {
+                            "kind": "wrap"
+                          },
+                          "children": [
+                            {
+                              "kind": "Pill",
+                              "key": "final/shown/all/row/index-release/state/pill",
+                              "state": "planned",
+                              "text": "pending",
+                              "glyph": "…"
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "Text",
+                          "key": "final/shown/all/row/index-release/text",
+                          "text": "Not built yet."
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "Tab",
+                  "key": "final/shown/in-progress",
+                  "text": "in progress 2",
+                  "children": [
+                    {
+                      "kind": "Card",
+                      "key": "final/shown/in-progress/row/key-form",
+                      "tone": "system-1",
+                      "subject": "row:key-form",
+                      "marks": [
+                        {
+                          "kind": "FullPulse",
+                          "tone": "accent"
+                        }
+                      ],
+                      "action": {
+                        "kind": "select",
+                        "keys": [
+                          "row:key-form"
+                        ]
+                      },
+                      "text": "The form of a key",
+                      "children": [
+                        {
+                          "kind": "Group",
+                          "key": "final/shown/in-progress/row/key-form/state",
+                          "place": {
+                            "kind": "wrap"
+                          },
+                          "children": [
+                            {
+                              "kind": "Pill",
+                              "key": "final/shown/in-progress/row/key-form/state/pill",
+                              "tone": "accent",
+                              "text": "in progress",
+                              "glyph": "▶"
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "Group",
+                          "key": "final/shown/in-progress/row/key-form/where",
+                          "place": {
+                            "kind": "wrap"
+                          },
+                          "children": [
+                            {
+                              "kind": "CodeLabel",
+                              "key": "final/shown/in-progress/row/key-form/where/1",
+                              "text": "index.key()"
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "Group",
+                          "key": "final/shown/in-progress/row/key-form/text",
+                          "place": {
+                            "kind": "wrap"
+                          },
+                          "children": [
+                            {
+                              "kind": "Text",
+                              "key": "final/shown/in-progress/row/key-form/text/1",
+                              "text": "The first form lacked the length of the last part."
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Card",
+                      "key": "final/shown/in-progress/row/rebuild",
+                      "tone": "system-1",
+                      "subject": "row:rebuild",
+                      "marks": [
+                        {
+                          "kind": "FullPulse",
+                          "tone": "accent"
+                        }
+                      ],
+                      "action": {
+                        "kind": "select",
+                        "keys": [
+                          "row:rebuild"
+                        ]
+                      },
+                      "text": "Making the index again",
+                      "children": [
+                        {
+                          "kind": "Group",
+                          "key": "final/shown/in-progress/row/rebuild/state",
+                          "place": {
+                            "kind": "wrap"
+                          },
+                          "children": [
+                            {
+                              "kind": "Pill",
+                              "key": "final/shown/in-progress/row/rebuild/state/pill",
+                              "tone": "accent",
+                              "text": "in progress",
+                              "glyph": "▶"
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "Group",
+                          "key": "final/shown/in-progress/row/rebuild/where",
+                          "place": {
+                            "kind": "wrap"
+                          },
+                          "children": [
+                            {
+                              "kind": "CodeLabel",
+                              "key": "final/shown/in-progress/row/rebuild/where/1",
+                              "text": "index.rebuild()"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "Tab",
+                  "key": "final/shown/pending",
+                  "text": "pending 3",
+                  "children": [
+                    {
+                      "kind": "Card",
+                      "key": "final/shown/pending/row/index-tests",
+                      "tone": "system-1",
+                      "state": "planned",
+                      "subject": "row:index-tests",
+                      "action": {
+                        "kind": "select",
+                        "keys": [
+                          "row:index-tests"
+                        ]
+                      },
+                      "text": "Tests of the index",
+                      "children": [
+                        {
+                          "kind": "Group",
+                          "key": "final/shown/pending/row/index-tests/state",
+                          "place": {
+                            "kind": "wrap"
+                          },
+                          "children": [
+                            {
+                              "kind": "Pill",
+                              "key": "final/shown/pending/row/index-tests/state/pill",
+                              "state": "planned",
+                              "text": "pending",
+                              "glyph": "…"
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "Text",
+                          "key": "final/shown/pending/row/index-tests/text",
+                          "text": "Not built yet."
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Card",
+                      "key": "final/shown/pending/row/index-guide",
+                      "tone": "system-1",
+                      "state": "planned",
+                      "subject": "row:index-guide",
+                      "action": {
+                        "kind": "select",
+                        "keys": [
+                          "row:index-guide"
+                        ]
+                      },
+                      "text": "The guide to the index",
+                      "children": [
+                        {
+                          "kind": "Group",
+                          "key": "final/shown/pending/row/index-guide/state",
+                          "place": {
+                            "kind": "wrap"
+                          },
+                          "children": [
+                            {
+                              "kind": "Pill",
+                              "key": "final/shown/pending/row/index-guide/state/pill",
+                              "state": "planned",
+                              "text": "pending",
+                              "glyph": "…"
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "Text",
+                          "key": "final/shown/pending/row/index-guide/text",
+                          "text": "Not built yet."
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Card",
+                      "key": "final/shown/pending/row/index-release",
+                      "tone": "system-1",
+                      "state": "planned",
+                      "subject": "row:index-release",
+                      "action": {
+                        "kind": "select",
+                        "keys": [
+                          "row:index-release"
+                        ]
+                      },
+                      "text": "The next version",
+                      "children": [
+                        {
+                          "kind": "Group",
+                          "key": "final/shown/pending/row/index-release/state",
+                          "place": {
+                            "kind": "wrap"
+                          },
+                          "children": [
+                            {
+                              "kind": "Pill",
+                              "key": "final/shown/pending/row/index-release/state/pill",
+                              "state": "planned",
+                              "text": "pending",
+                              "glyph": "…"
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "Text",
+                          "key": "final/shown/pending/row/index-release/text",
+                          "text": "Not built yet."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "Panel",
+              "key": "final/changes",
+              "text": "Consequences: changes from the plan · 1",
+              "children": [
+                {
+                  "kind": "Text",
+                  "key": "final/changes/lede",
+                  "text": "How the consequences differed from the plan; Consequences shows them as they now stand."
+                },
+                {
+                  "kind": "Group",
+                  "key": "final/changes/state",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Pill",
+                      "key": "final/changes/state/pill",
+                      "tone": "warning",
+                      "text": "partly reconciled",
+                      "glyph": "◐"
+                    },
+                    {
+                      "kind": "Text",
+                      "key": "final/changes/state/words",
+                      "text": "So far, as implementation recorded them; the landing reconciles the rest."
+                    }
+                  ]
+                },
+                {
+                  "kind": "Group",
+                  "key": "final/changes/own",
+                  "children": [
+                    {
+                      "kind": "Card",
+                      "key": "final/changes/own/1",
+                      "tone": "system-1",
+                      "text": "Index.lines is gone",
+                      "children": [
+                        {
+                          "kind": "Group",
+                          "key": "final/changes/own/1/why",
+                          "place": {
+                            "kind": "wrap"
+                          },
+                          "children": [
+                            {
+                              "kind": "Text",
+                              "key": "final/changes/own/1/why/1",
+                              "text": "The first review found that nothing calls it"
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "Group",
+                          "key": "final/changes/own/1/facts",
+                          "place": {
+                            "kind": "wrap"
+                          },
+                          "children": [
+                            {
+                              "kind": "Text",
+                              "key": "final/changes/own/1/facts/when",
+                              "text": "Quality Review 1"
+                            },
+                            {
+                              "kind": "Text",
+                              "key": "final/changes/own/1/facts/entry",
+                              "subject": "consequence:api/2",
+                              "action": {
+                                "kind": "select",
+                                "keys": [
+                                  "consequence:api/2"
+                                ]
+                              },
+                              "text": "Consequences: API changes · Index.lines"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "Legend",
+              "key": "final/legend/systems",
+              "text": "Systems",
+              "children": [
+                {
+                  "kind": "Group",
+                  "key": "final/legend/systems/system-1",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Box",
+                      "key": "final/legend/systems/system-1/sample",
+                      "tone": "system-1"
+                    },
+                    {
+                      "kind": "Text",
+                      "key": "final/legend/systems/system-1/words",
+                      "text": "Vault",
+                      "role": "label"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "Legend",
+              "key": "final/legend/reconciliation",
+              "text": "The consequences",
+              "children": [
+                {
+                  "kind": "Group",
+                  "key": "final/legend/reconciliation/partial",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Box",
+                      "key": "final/legend/reconciliation/partial/sample",
+                      "tone": "warning"
+                    },
+                    {
+                      "kind": "Text",
+                      "key": "final/legend/reconciliation/partial/words",
+                      "text": "◐ partly reconciled, impact partly reconciled: changes recorded as the work lands",
+                      "role": "label"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "Legend",
+              "key": "final/legend/states",
+              "text": "States",
+              "children": [
+                {
+                  "kind": "Group",
+                  "key": "final/legend/states/in-progress",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Box",
+                      "key": "final/legend/states/in-progress/sample",
+                      "tone": "accent"
+                    },
+                    {
+                      "kind": "Text",
+                      "key": "final/legend/states/in-progress/words",
+                      "text": "▶ in progress, being worked on now: a stage, a Row a current stage builds, or a unit whose run is under way",
+                      "role": "label"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Group",
+                  "key": "final/legend/states/pending",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Box",
+                      "key": "final/legend/states/pending/sample",
+                      "state": "planned"
+                    },
+                    {
+                      "kind": "Text",
+                      "key": "final/legend/states/pending/words",
+                      "text": "… pending, not built yet",
+                      "role": "label"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "Legend",
+              "key": "final/legend/marks",
+              "text": "Marks",
+              "children": [
+                {
+                  "kind": "Group",
+                  "key": "final/legend/marks/active",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Box",
+                      "key": "final/legend/marks/active/sample",
+                      "marks": [
+                        {
+                          "kind": "FullPulse",
+                          "tone": "accent"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Text",
+                      "key": "final/legend/marks/active/words",
+                      "text": "FullPulse, breathing: being worked on now",
+                      "role": "label"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "Tab",
+          "key": "tab/as-built/who",
+          "text": "Who feels it",
+          "children": [
+            {
+              "kind": "Text",
+              "key": "who/lede",
+              "text": "Each party Orbit is a kind of party further from the change."
+            },
+            {
+              "kind": "Group",
+              "key": "who/summary",
+              "place": {
+                "kind": "wrap"
+              },
+              "children": [
+                {
+                  "kind": "Text",
+                  "key": "who/summary/1",
+                  "text": "A record is found by its key without reading the file."
+                }
+              ]
+            },
+            {
+              "kind": "Group",
+              "key": "who/board",
+              "place": {
+                "kind": "grid",
+                "columns": 2
+              },
+              "children": [
+                {
+                  "kind": "Group",
+                  "key": "who/reach",
+                  "children": [
+                    {
+                      "kind": "Orbit",
+                      "key": "who/orbit",
+                      "text": "#12",
+                      "children": [
+                        {
+                          "kind": "Group",
+                          "key": "who/orbit/systems",
+                          "children": []
+                        },
+                        {
+                          "kind": "Group",
+                          "key": "who/orbit/artifacts",
+                          "children": []
+                        },
+                        {
+                          "kind": "Group",
+                          "key": "who/orbit/others",
+                          "children": [
+                            {
+                              "kind": "Chip",
+                              "key": "who/orbit/others/1",
+                              "tone": "system-1",
+                              "subject": "consequence:downstream/1",
+                              "action": {
+                                "kind": "select",
+                                "keys": [
+                                  "consequence:downstream/1"
+                                ]
+                              },
+                              "text": "1"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Text",
+                      "key": "who/tracks",
+                      "text": "From the change outwards: systems; published artifacts; repositories, consumers, operators.",
+                      "role": "caption"
+                    },
+                    {
+                      "kind": "Group",
+                      "key": "who/release",
+                      "children": [
+                        {
+                          "kind": "Badge",
+                          "key": "who/release/badge",
+                          "text": "version · feat · a feature release · first release, vault-index 0.1.0"
+                        },
+                        {
+                          "kind": "Group",
+                          "key": "who/release/note",
+                          "place": {
+                            "kind": "wrap"
+                          },
+                          "children": [
+                            {
+                              "kind": "Text",
+                              "key": "who/release/note/1",
+                              "text": "The index has no release yet."
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "Group",
+                  "key": "who/list",
+                  "children": [
+                    {
+                      "kind": "Row",
+                      "key": "who/list/1",
+                      "tone": "system-1",
+                      "subject": "consequence:downstream/1",
+                      "action": {
+                        "kind": "select",
+                        "keys": [
+                          "consequence:downstream/1"
+                        ]
+                      },
+                      "text": "1 · Programs that look a record up",
+                      "children": [
+                        {
+                          "kind": "Cell",
+                          "key": "who/list/1/kind",
+                          "text": "Kind",
+                          "children": [
+                            {
+                              "kind": "Tag",
+                              "key": "who/list/1/kind/tag",
+                              "text": "consumer"
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "Cell",
+                          "key": "who/list/1/effect",
+                          "text": "Effect",
+                          "children": [
+                            {
+                              "kind": "Pill",
+                              "key": "who/list/1/effect/pill",
+                              "text": "additive",
+                              "glyph": "+"
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "Cell",
+                          "key": "who/list/1/what",
+                          "text": "What it is",
+                          "children": [
+                            {
+                              "kind": "Group",
+                              "key": "who/list/1/what/text",
+                              "place": {
+                                "kind": "wrap"
+                              },
+                              "children": [
+                                {
+                                  "kind": "CodeLabel",
+                                  "key": "who/list/1/what/text/1",
+                                  "text": "index.find()"
+                                },
+                                {
+                                  "kind": "Text",
+                                  "key": "who/list/1/what/text/2",
+                                  "text": "answers at once."
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Group",
+                      "key": "who/needs",
+                      "children": [
+                        {
+                          "kind": "Label",
+                          "key": "who/needs/label",
+                          "text": "What each must do"
+                        },
+                        {
+                          "kind": "Group",
+                          "key": "who/needs/1",
+                          "place": {
+                            "kind": "wrap"
+                          },
+                          "children": [
+                            {
+                              "kind": "Pill",
+                              "key": "who/needs/1/need",
+                              "text": "optional change",
+                              "glyph": "◇"
+                            },
+                            {
+                              "kind": "Text",
+                              "key": "who/needs/1/name",
+                              "text": "Programs that look a record up."
+                            },
+                            {
+                              "kind": "Group",
+                              "key": "who/needs/1/text",
+                              "place": {
+                                "kind": "wrap"
+                              },
+                              "children": [
+                                {
+                                  "kind": "Text",
+                                  "key": "who/needs/1/text/1",
+                                  "text": "Ask the index in place of the reader."
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "Legend",
+              "key": "who/legend/parties",
+              "text": "The Orbit",
+              "children": [
+                {
+                  "kind": "Group",
+                  "key": "who/legend/parties/centre",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Box",
+                      "key": "who/legend/parties/centre/sample",
+                      "corners": "round"
+                    },
+                    {
+                      "kind": "Text",
+                      "key": "who/legend/parties/centre/words",
+                      "text": "the change, at the centre",
+                      "role": "label"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Group",
+                  "key": "who/legend/parties/track",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Text",
+                      "key": "who/legend/parties/track/words",
+                      "text": "a party Orbit: one kind of party, further from the change outwards",
+                      "role": "label"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "Legend",
+              "key": "who/legend/systems",
+              "text": "Systems",
+              "children": [
+                {
+                  "kind": "Group",
+                  "key": "who/legend/systems/system-1",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Box",
+                      "key": "who/legend/systems/system-1/sample",
+                      "tone": "system-1"
+                    },
+                    {
+                      "kind": "Text",
+                      "key": "who/legend/systems/system-1/words",
+                      "text": "Vault",
+                      "role": "label"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "Legend",
+              "key": "who/legend/effects",
+              "text": "Effects downstream",
+              "children": [
+                {
+                  "kind": "Group",
+                  "key": "who/legend/effects/additive",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Box",
+                      "key": "who/legend/effects/additive/sample"
+                    },
+                    {
+                      "kind": "Text",
+                      "key": "who/legend/effects/additive/words",
+                      "text": "+ additive, effect downstream",
+                      "role": "label"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "Legend",
+              "key": "who/legend/needs",
+              "text": "What a consumer must change",
+              "children": [
+                {
+                  "kind": "Group",
+                  "key": "who/legend/needs/optional",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Box",
+                      "key": "who/legend/needs/optional/sample"
+                    },
+                    {
+                      "kind": "Text",
+                      "key": "who/legend/needs/optional/words",
+                      "text": "◇ optional change, what a consumer must change",
+                      "role": "label"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "Legend",
+              "key": "who/legend/release",
+              "text": "The release",
+              "children": [
+                {
+                  "kind": "Group",
+                  "key": "who/legend/release/version",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Text",
+                      "key": "who/legend/release/version/words",
+                      "text": "version · …, the release this change takes; first release, …: the change made the artifact's first release, at the version named, so there was no earlier version to move",
+                      "role": "label"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "Tab",
+          "key": "tab/as-built/consequences",
+          "text": "Consequences",
+          "children": [
+            {
+              "kind": "Text",
+              "key": "consequences/lede",
+              "text": "The change's impact as best known now. How it differed from the plan is under Final state."
+            },
+            {
+              "kind": "Group",
+              "key": "consequences/head",
+              "place": {
+                "kind": "wrap"
+              },
+              "children": [
+                {
+                  "kind": "Badge",
+                  "key": "consequences/head/release",
+                  "text": "version · feat · a feature release · first release, vault-index 0.1.0"
+                },
+                {
+                  "kind": "Group",
+                  "key": "consequences/head/note",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Text",
+                      "key": "consequences/head/note/1",
+                      "text": "The index has no release yet."
+                    }
+                  ]
+                },
+                {
+                  "kind": "Group",
+                  "key": "consequences/head/source",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Label",
+                      "key": "consequences/head/source/label",
+                      "text": "source"
+                    },
+                    {
+                      "kind": "CodeLabel",
+                      "key": "consequences/head/source/ref",
+                      "action": {
+                        "kind": "openFile",
+                        "path": "docs/plans/10-vault/12-index/plan.md"
+                      },
+                      "text": "plan.md"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Group",
+                  "key": "consequences/head/link",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Label",
+                      "key": "consequences/head/link/label",
+                      "text": "detail"
+                    },
+                    {
+                      "kind": "CodeLabel",
+                      "key": "consequences/head/link/ref",
+                      "action": {
+                        "kind": "openFile",
+                        "path": "docs/plans/10-vault/12-index/plan.md"
+                      },
+                      "text": "plan.md#4-consequences"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "Group",
+              "key": "consequences/summary",
+              "place": {
+                "kind": "wrap"
+              },
+              "children": [
+                {
+                  "kind": "Text",
+                  "key": "consequences/summary/1",
+                  "text": "A record is found by its key without reading the file."
+                }
+              ]
+            },
+            {
+              "kind": "Panel",
+              "key": "consequences/downstream",
+              "text": "Downstream effects · 1",
+              "children": [
+                {
+                  "kind": "Text",
+                  "key": "consequences/downstream/question",
+                  "text": "Who or what downstream is affected: consumers, other systems and repositories, published artifacts.",
+                  "role": "caption"
+                },
+                {
+                  "kind": "Card",
+                  "key": "consequences/downstream/1",
+                  "tone": "system-1",
+                  "subject": "consequence:downstream/1",
+                  "action": {
+                    "kind": "select",
+                    "keys": [
+                      "consequence:downstream/1"
+                    ]
+                  },
+                  "text": "Programs that look a record up",
+                  "children": [
+                    {
+                      "kind": "Group",
+                      "key": "consequences/downstream/1/line",
+                      "place": {
+                        "kind": "wrap"
+                      },
+                      "children": [
+                        {
+                          "kind": "Tag",
+                          "key": "consequences/downstream/1/line/kind",
+                          "text": "consumer"
+                        },
+                        {
+                          "kind": "Pill",
+                          "key": "consequences/downstream/1/line/effect",
+                          "text": "additive",
+                          "glyph": "+"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Group",
+                      "key": "consequences/downstream/1/text",
+                      "place": {
+                        "kind": "wrap"
+                      },
+                      "children": [
+                        {
+                          "kind": "CodeLabel",
+                          "key": "consequences/downstream/1/text/1",
+                          "text": "index.find()"
+                        },
+                        {
+                          "kind": "Text",
+                          "key": "consequences/downstream/1/text/2",
+                          "text": "answers at once."
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Group",
+                      "key": "consequences/downstream/1/link",
+                      "place": {
+                        "kind": "wrap"
+                      },
+                      "children": [
+                        {
+                          "kind": "Label",
+                          "key": "consequences/downstream/1/link/label",
+                          "text": "detail"
+                        },
+                        {
+                          "kind": "CodeLabel",
+                          "key": "consequences/downstream/1/link/ref",
+                          "action": {
+                            "kind": "openFile",
+                            "path": "docs/plans/10-vault/12-index/plan.md"
+                          },
+                          "text": "plan.md#4-consequences"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "Panel",
+              "key": "consequences/adaptation",
+              "text": "Adaptation requirements · 1",
+              "children": [
+                {
+                  "kind": "Text",
+                  "key": "consequences/adaptation/question",
+                  "text": "What a consumer or another system must change to adopt it.",
+                  "role": "caption"
+                },
+                {
+                  "kind": "Card",
+                  "key": "consequences/adaptation/1",
+                  "tone": "system-1",
+                  "subject": "consequence:adaptation/1",
+                  "action": {
+                    "kind": "select",
+                    "keys": [
+                      "consequence:adaptation/1"
+                    ]
+                  },
+                  "text": "Programs that look a record up",
+                  "children": [
+                    {
+                      "kind": "Group",
+                      "key": "consequences/adaptation/1/line",
+                      "place": {
+                        "kind": "wrap"
+                      },
+                      "children": [
+                        {
+                          "kind": "Pill",
+                          "key": "consequences/adaptation/1/line/need",
+                          "text": "optional change",
+                          "glyph": "◇"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Group",
+                      "key": "consequences/adaptation/1/text",
+                      "place": {
+                        "kind": "wrap"
+                      },
+                      "children": [
+                        {
+                          "kind": "Text",
+                          "key": "consequences/adaptation/1/text/1",
+                          "text": "Ask the index in place of the reader."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "Panel",
+              "key": "consequences/api",
+              "text": "API changes · 2",
+              "children": [
+                {
+                  "kind": "Text",
+                  "key": "consequences/api/question",
+                  "text": "Public surface added, changed, deprecated or removed, with its stability tier where known.",
+                  "role": "caption"
+                },
+                {
+                  "kind": "Card",
+                  "key": "consequences/api/1",
+                  "tone": "system-1",
+                  "subject": "consequence:api/1",
+                  "action": {
+                    "kind": "select",
+                    "keys": [
+                      "consequence:api/1"
+                    ]
+                  },
+                  "text": "Index.find",
+                  "children": [
+                    {
+                      "kind": "Group",
+                      "key": "consequences/api/1/line",
+                      "place": {
+                        "kind": "wrap"
+                      },
+                      "children": [
+                        {
+                          "kind": "Pill",
+                          "key": "consequences/api/1/line/change",
+                          "text": "added",
+                          "glyph": "+"
+                        },
+                        {
+                          "kind": "Badge",
+                          "key": "consequences/api/1/line/call",
+                          "text": "call · Experimental"
+                        },
+                        {
+                          "kind": "Badge",
+                          "key": "consequences/api/1/line/implement",
+                          "text": "implement · Experimental"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Group",
+                      "key": "consequences/api/1/text",
+                      "place": {
+                        "kind": "wrap"
+                      },
+                      "children": [
+                        {
+                          "kind": "Text",
+                          "key": "consequences/api/1/text/1",
+                          "text": "One record by its key."
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "Card",
+                  "key": "consequences/api/2",
+                  "tone": "system-1",
+                  "subject": "consequence:api/2",
+                  "action": {
+                    "kind": "select",
+                    "keys": [
+                      "consequence:api/2"
+                    ]
+                  },
+                  "text": "Index.lines",
+                  "children": [
+                    {
+                      "kind": "Group",
+                      "key": "consequences/api/2/line",
+                      "place": {
+                        "kind": "wrap"
+                      },
+                      "children": [
+                        {
+                          "kind": "Pill",
+                          "key": "consequences/api/2/line/change",
+                          "text": "removed",
+                          "glyph": "✕"
+                        },
+                        {
+                          "kind": "Badge",
+                          "key": "consequences/api/2/line/call",
+                          "text": "call · Experimental"
+                        },
+                        {
+                          "kind": "Badge",
+                          "key": "consequences/api/2/line/implement",
+                          "text": "implement · not stated ?"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Group",
+                      "key": "consequences/api/2/text",
+                      "place": {
+                        "kind": "wrap"
+                      },
+                      "children": [
+                        {
+                          "kind": "Text",
+                          "key": "consequences/api/2/text/1",
+                          "text": "It stood on the branch alone."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "Panel",
+              "key": "consequences/conversion",
+              "text": "Conversion steps · 0",
+              "children": [
+                {
+                  "kind": "Text",
+                  "key": "consequences/conversion/question",
+                  "text": "The ordered migration steps a consumer follows.",
+                  "role": "caption"
+                },
+                {
+                  "kind": "Text",
+                  "key": "consequences/conversion/none",
+                  "text": "None recorded."
+                }
+              ]
+            },
+            {
+              "kind": "Legend",
+              "key": "consequences/legend/systems",
+              "text": "Systems",
+              "children": [
+                {
+                  "kind": "Group",
+                  "key": "consequences/legend/systems/system-1",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Box",
+                      "key": "consequences/legend/systems/system-1/sample",
+                      "tone": "system-1"
+                    },
+                    {
+                      "kind": "Text",
+                      "key": "consequences/legend/systems/system-1/words",
+                      "text": "Vault",
+                      "role": "label"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "Legend",
+              "key": "consequences/legend/effects",
+              "text": "Effects downstream",
+              "children": [
+                {
+                  "kind": "Group",
+                  "key": "consequences/legend/effects/additive",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Box",
+                      "key": "consequences/legend/effects/additive/sample"
+                    },
+                    {
+                      "kind": "Text",
+                      "key": "consequences/legend/effects/additive/words",
+                      "text": "+ additive, effect downstream",
+                      "role": "label"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "Legend",
+              "key": "consequences/legend/needs",
+              "text": "What a consumer must change",
+              "children": [
+                {
+                  "kind": "Group",
+                  "key": "consequences/legend/needs/optional",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Box",
+                      "key": "consequences/legend/needs/optional/sample"
+                    },
+                    {
+                      "kind": "Text",
+                      "key": "consequences/legend/needs/optional/words",
+                      "text": "◇ optional change, what a consumer must change",
+                      "role": "label"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "Legend",
+              "key": "consequences/legend/changes",
+              "text": "API changes",
+              "children": [
+                {
+                  "kind": "Group",
+                  "key": "consequences/legend/changes/added",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Box",
+                      "key": "consequences/legend/changes/added/sample"
+                    },
+                    {
+                      "kind": "Text",
+                      "key": "consequences/legend/changes/added/words",
+                      "text": "+ added, API change",
+                      "role": "label"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Group",
+                  "key": "consequences/legend/changes/unreleased",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Box",
+                      "key": "consequences/legend/changes/unreleased/sample"
+                    },
+                    {
+                      "kind": "Text",
+                      "key": "consequences/legend/changes/unreleased/words",
+                      "text": "✕ removed, API change: no released version had it, so nothing breaks",
+                      "role": "label"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "Legend",
+              "key": "consequences/legend/release",
+              "text": "The release",
+              "children": [
+                {
+                  "kind": "Group",
+                  "key": "consequences/legend/release/version",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Text",
+                      "key": "consequences/legend/release/version/words",
+                      "text": "version · …, the release this change takes; first release, …: the change made the artifact's first release, at the version named, so there was no earlier version to move",
+                      "role": "label"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "Legend",
+              "key": "consequences/legend/tiers",
+              "text": "Stability tiers",
+              "children": [
+                {
+                  "kind": "Group",
+                  "key": "consequences/legend/tiers/tiers",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Text",
+                      "key": "consequences/legend/tiers/tiers/words",
+                      "text": "call · … and implement · …, its stability tiers, to call it and to implement or subclass it, as its API entry records them; not stated ?: none recorded",
+                      "role": "label"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "Tab",
+          "key": "tab/as-built/how-built",
+          "text": "How it was built",
+          "children": [
+            {
+              "kind": "Text",
+              "key": "how-built/lede",
+              "text": "Each Row against the implementation stages that build it."
+            },
+            {
+              "kind": "Text",
+              "key": "how-built/none",
+              "text": "No implementation stage is recorded yet: the run's stages reach the board with its stage reports, and each Row is then drawn against them here."
+            },
+            {
+              "kind": "Panel",
+              "key": "how-built/lines",
+              "text": "The lines this change touched",
+              "children": [
+                {
+                  "kind": "Text",
+                  "key": "how-built/lines/none",
+                  "text": "The lines this change touches, folder by folder, are read from git when it lands."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "Tab",
+      "key": "tab/tests",
+      "text": "Tests",
+      "children": [
+        {
+          "kind": "Text",
+          "key": "tests/lede",
+          "text": "What the change adds, amends and runs, by test set."
+        },
+        {
+          "kind": "Group",
+          "key": "tests/lists",
+          "children": [
+            {
+              "kind": "Tab",
+              "key": "tab/tests/by-row",
+              "text": "By Row",
+              "children": [
+                {
+                  "kind": "Text",
+                  "key": "tests/by-row/lede",
+                  "text": "Each Row against the test sets of the classes linked to it."
+                },
+                {
+                  "kind": "Text",
+                  "key": "tests/by-row/group/Code",
+                  "text": "Code",
+                  "role": "heading"
+                },
+                {
+                  "kind": "Row",
+                  "key": "tests/by-row/row/key-form",
+                  "tone": "system-1",
+                  "subject": "row:key-form",
+                  "action": {
+                    "kind": "select",
+                    "keys": [
+                      "row:key-form"
+                    ]
+                  },
+                  "text": "The form of a key",
+                  "children": [
+                    {
+                      "kind": "Cell",
+                      "key": "tests/by-row/row/key-form/set/gating",
+                      "tone": "test-set-gating",
+                      "subject": "tests:key-form/gating",
+                      "action": {
+                        "kind": "select",
+                        "keys": [
+                          "tests:key-form/gating"
+                        ]
+                      },
+                      "text": "gating",
+                      "children": [
+                        {
+                          "kind": "Pill",
+                          "key": "tests/by-row/row/key-form/set/gating/worst",
+                          "tone": "critical",
+                          "text": "failed",
+                          "glyph": "✕"
+                        },
+                        {
+                          "kind": "Text",
+                          "key": "tests/by-row/row/key-form/set/gating/count",
+                          "text": "2 classes · 16 tests"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Cell",
+                      "key": "tests/by-row/row/key-form/end",
+                      "text": "Linked",
+                      "children": [
+                        {
+                          "kind": "Text",
+                          "key": "tests/by-row/row/key-form/end/words",
+                          "text": "2 classes"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "Row",
+                  "key": "tests/by-row/row/rebuild",
+                  "tone": "system-1",
+                  "subject": "row:rebuild",
+                  "action": {
+                    "kind": "select",
+                    "keys": [
+                      "row:rebuild"
+                    ]
+                  },
+                  "text": "Making the index again",
+                  "children": [
+                    {
+                      "kind": "Cell",
+                      "key": "tests/by-row/row/rebuild/set/component",
+                      "tone": "test-set-component",
+                      "subject": "tests:rebuild/component",
+                      "action": {
+                        "kind": "select",
+                        "keys": [
+                          "tests:rebuild/component"
+                        ]
+                      },
+                      "text": "component",
+                      "children": [
+                        {
+                          "kind": "Pill",
+                          "key": "tests/by-row/row/rebuild/set/component/worst",
+                          "state": "planned",
+                          "text": "not run yet",
+                          "glyph": "…"
+                        },
+                        {
+                          "kind": "Text",
+                          "key": "tests/by-row/row/rebuild/set/component/count",
+                          "text": "1 class · 3 tests"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Cell",
+                      "key": "tests/by-row/row/rebuild/end",
+                      "text": "Linked",
+                      "children": [
+                        {
+                          "kind": "Text",
+                          "key": "tests/by-row/row/rebuild/end/words",
+                          "text": "1 class"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "Text",
+                  "key": "tests/by-row/group/Tests",
+                  "text": "Tests",
+                  "role": "heading"
+                },
+                {
+                  "kind": "Row",
+                  "key": "tests/by-row/row/index-tests",
+                  "tone": "system-1",
+                  "subject": "row:index-tests",
+                  "action": {
+                    "kind": "select",
+                    "keys": [
+                      "row:index-tests"
+                    ]
+                  },
+                  "text": "Tests of the index",
+                  "children": [
+                    {
+                      "kind": "Cell",
+                      "key": "tests/by-row/row/index-tests/set/component",
+                      "tone": "test-set-component",
+                      "subject": "tests:index-tests/component",
+                      "action": {
+                        "kind": "select",
+                        "keys": [
+                          "tests:index-tests/component"
+                        ]
+                      },
+                      "text": "component",
+                      "children": [
+                        {
+                          "kind": "Pill",
+                          "key": "tests/by-row/row/index-tests/set/component/worst",
+                          "state": "planned",
+                          "text": "not run yet",
+                          "glyph": "…"
+                        },
+                        {
+                          "kind": "Text",
+                          "key": "tests/by-row/row/index-tests/set/component/count",
+                          "text": "1 class · 3 tests"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Cell",
+                      "key": "tests/by-row/row/index-tests/end",
+                      "text": "Linked",
+                      "children": [
+                        {
+                          "kind": "Text",
+                          "key": "tests/by-row/row/index-tests/end/words",
+                          "text": "1 class"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "Text",
+                  "key": "tests/by-row/group/Documents",
+                  "text": "Documents",
+                  "role": "heading"
+                },
+                {
+                  "kind": "Row",
+                  "key": "tests/by-row/row/index-guide",
+                  "tone": "system-1",
+                  "subject": "row:index-guide",
+                  "action": {
+                    "kind": "select",
+                    "keys": [
+                      "row:index-guide"
+                    ]
+                  },
+                  "text": "The guide to the index",
+                  "children": [
+                    {
+                      "kind": "Cell",
+                      "key": "tests/by-row/row/index-guide/end",
+                      "text": "Linked",
+                      "children": [
+                        {
+                          "kind": "Text",
+                          "key": "tests/by-row/row/index-guide/end/words",
+                          "text": "none linked"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "Text",
+                  "key": "tests/by-row/group/Release",
+                  "text": "Release",
+                  "role": "heading"
+                },
+                {
+                  "kind": "Row",
+                  "key": "tests/by-row/row/index-release",
+                  "tone": "system-1",
+                  "subject": "row:index-release",
+                  "action": {
+                    "kind": "select",
+                    "keys": [
+                      "row:index-release"
+                    ]
+                  },
+                  "text": "The next version",
+                  "children": [
+                    {
+                      "kind": "Cell",
+                      "key": "tests/by-row/row/index-release/end",
+                      "text": "Linked",
+                      "children": [
+                        {
+                          "kind": "Text",
+                          "key": "tests/by-row/row/index-release/end/words",
+                          "text": "none linked"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "Group",
+                  "key": "tests/by-row/facts",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Text",
+                      "key": "tests/by-row/facts/classes",
+                      "text": "3 classes recorded · 3 linked to a Row"
+                    },
+                    {
+                      "kind": "Text",
+                      "key": "tests/by-row/facts/rows",
+                      "text": "Code Rows with a linked class: 2 of 2"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Legend",
+                  "key": "tests/by-row/legend/systems",
+                  "text": "Systems",
+                  "children": [
+                    {
+                      "kind": "Group",
+                      "key": "tests/by-row/legend/systems/system-1",
+                      "place": {
+                        "kind": "wrap"
+                      },
+                      "children": [
+                        {
+                          "kind": "Box",
+                          "key": "tests/by-row/legend/systems/system-1/sample",
+                          "tone": "system-1"
+                        },
+                        {
+                          "kind": "Text",
+                          "key": "tests/by-row/legend/systems/system-1/words",
+                          "text": "Vault",
+                          "role": "label"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "Legend",
+                  "key": "tests/by-row/legend/sets",
+                  "text": "Test sets",
+                  "children": [
+                    {
+                      "kind": "Group",
+                      "key": "tests/by-row/legend/sets/gating",
+                      "place": {
+                        "kind": "wrap"
+                      },
+                      "children": [
+                        {
+                          "kind": "Box",
+                          "key": "tests/by-row/legend/sets/gating/sample",
+                          "tone": "test-set-gating"
+                        },
+                        {
+                          "kind": "Text",
+                          "key": "tests/by-row/legend/sets/gating/words",
+                          "text": "gating",
+                          "role": "label"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Group",
+                      "key": "tests/by-row/legend/sets/component",
+                      "place": {
+                        "kind": "wrap"
+                      },
+                      "children": [
+                        {
+                          "kind": "Box",
+                          "key": "tests/by-row/legend/sets/component/sample",
+                          "tone": "test-set-component"
+                        },
+                        {
+                          "kind": "Text",
+                          "key": "tests/by-row/legend/sets/component/words",
+                          "text": "component",
+                          "role": "label"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "Legend",
+                  "key": "tests/by-row/legend/results",
+                  "text": "Latest results",
+                  "children": [
+                    {
+                      "kind": "Group",
+                      "key": "tests/by-row/legend/results/failed",
+                      "place": {
+                        "kind": "wrap"
+                      },
+                      "children": [
+                        {
+                          "kind": "Box",
+                          "key": "tests/by-row/legend/results/failed/sample",
+                          "tone": "critical"
+                        },
+                        {
+                          "kind": "Text",
+                          "key": "tests/by-row/legend/results/failed/words",
+                          "text": "✕ failed, its latest run failed",
+                          "role": "label"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Group",
+                      "key": "tests/by-row/legend/results/not-run",
+                      "place": {
+                        "kind": "wrap"
+                      },
+                      "children": [
+                        {
+                          "kind": "Box",
+                          "key": "tests/by-row/legend/results/not-run/sample",
+                          "state": "planned"
+                        },
+                        {
+                          "kind": "Text",
+                          "key": "tests/by-row/legend/results/not-run/words",
+                          "text": "… not run yet, no result recorded yet (pending)",
+                          "role": "label"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "Legend",
+                  "key": "tests/by-row/legend/linked",
+                  "text": "Rows and their classes",
+                  "children": [
+                    {
+                      "kind": "Group",
+                      "key": "tests/by-row/legend/linked/cell",
+                      "place": {
+                        "kind": "wrap"
+                      },
+                      "children": [
+                        {
+                          "kind": "Text",
+                          "key": "tests/by-row/legend/linked/cell/words",
+                          "text": "a Cell: the classes of that test set linked to the Row, their tests, and the worst latest result among them",
+                          "role": "label"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Group",
+                      "key": "tests/by-row/legend/linked/none",
+                      "place": {
+                        "kind": "wrap"
+                      },
+                      "children": [
+                        {
+                          "kind": "Text",
+                          "key": "tests/by-row/legend/linked/none/words",
+                          "text": "none linked, no class names this Row: not a failed test, and nothing pending",
+                          "role": "label"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "Tab",
+              "key": "tab/tests/added",
+              "text": "Added 2",
+              "children": [
+                {
+                  "kind": "Group",
+                  "key": "tests/added/set/gating",
+                  "children": [
+                    {
+                      "kind": "Text",
+                      "key": "tests/added/set/gating/head",
+                      "text": "gating · 1 class · 6 tests",
+                      "role": "heading"
+                    },
+                    {
+                      "kind": "Card",
+                      "key": "tests/added/class/vault/vault.index.KeyFormTest/",
+                      "tone": "test-set-gating",
+                      "subject": "test:added/vault/vault.index.KeyFormTest/",
+                      "action": {
+                        "kind": "select",
+                        "keys": [
+                          "test:added/vault/vault.index.KeyFormTest/"
+                        ]
+                      },
+                      "text": "KeyFormTest",
+                      "children": [
+                        {
+                          "kind": "Pill",
+                          "key": "tests/added/class/vault/vault.index.KeyFormTest//result",
+                          "tone": "critical",
+                          "text": "failed · 4 passed, 2 failed",
+                          "glyph": "✕"
+                        },
+                        {
+                          "kind": "Text",
+                          "key": "tests/added/class/vault/vault.index.KeyFormTest//folder",
+                          "text": "vault.index",
+                          "role": "caption"
+                        },
+                        {
+                          "kind": "Text",
+                          "key": "tests/added/class/vault/vault.index.KeyFormTest//facts",
+                          "text": "vault · 6 tests · stage S1 · Quality Review 1",
+                          "role": "caption"
+                        },
+                        {
+                          "kind": "Group",
+                          "key": "tests/added/class/vault/vault.index.KeyFormTest//note",
+                          "place": {
+                            "kind": "wrap"
+                          },
+                          "children": [
+                            {
+                              "kind": "CodeLabel",
+                              "key": "tests/added/class/vault/vault.index.KeyFormTest//note/1",
+                              "text": "a-b"
+                            },
+                            {
+                              "kind": "Text",
+                              "key": "tests/added/class/vault/vault.index.KeyFormTest//note/2",
+                              "text": "with"
+                            },
+                            {
+                              "kind": "CodeLabel",
+                              "key": "tests/added/class/vault/vault.index.KeyFormTest//note/3",
+                              "text": "c"
+                            },
+                            {
+                              "kind": "Text",
+                              "key": "tests/added/class/vault/vault.index.KeyFormTest//note/4",
+                              "text": "reads as"
+                            },
+                            {
+                              "kind": "CodeLabel",
+                              "key": "tests/added/class/vault/vault.index.KeyFormTest//note/5",
+                              "text": "a"
+                            },
+                            {
+                              "kind": "Text",
+                              "key": "tests/added/class/vault/vault.index.KeyFormTest//note/6",
+                              "text": "with"
+                            },
+                            {
+                              "kind": "CodeLabel",
+                              "key": "tests/added/class/vault/vault.index.KeyFormTest//note/7",
+                              "text": "b-c"
+                            },
+                            {
+                              "kind": "Text",
+                              "key": "tests/added/class/vault/vault.index.KeyFormTest//note/8",
+                              "text": "."
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "Group",
+                          "key": "tests/added/class/vault/vault.index.KeyFormTest//rows",
+                          "place": {
+                            "kind": "wrap"
+                          },
+                          "children": [
+                            {
+                              "kind": "Text",
+                              "key": "tests/added/class/vault/vault.index.KeyFormTest//rows/words",
+                              "text": "verifies"
+                            },
+                            {
+                              "kind": "Text",
+                              "key": "tests/added/class/vault/vault.index.KeyFormTest//rows/row/key-form",
+                              "subject": "row:key-form",
+                              "action": {
+                                "kind": "select",
+                                "keys": [
+                                  "row:key-form"
+                                ]
+                              },
+                              "text": "The form of a key"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "Group",
+                  "key": "tests/added/set/component",
+                  "children": [
+                    {
+                      "kind": "Text",
+                      "key": "tests/added/set/component/head",
+                      "text": "component · 1 class · 3 tests",
+                      "role": "heading"
+                    },
+                    {
+                      "kind": "Card",
+                      "key": "tests/added/class/vault/vault.index.RebuildTest/",
+                      "tone": "test-set-component",
+                      "subject": "test:added/vault/vault.index.RebuildTest/",
+                      "action": {
+                        "kind": "select",
+                        "keys": [
+                          "test:added/vault/vault.index.RebuildTest/"
+                        ]
+                      },
+                      "text": "RebuildTest",
+                      "children": [
+                        {
+                          "kind": "Pill",
+                          "key": "tests/added/class/vault/vault.index.RebuildTest//result",
+                          "state": "planned",
+                          "text": "not run yet",
+                          "glyph": "…"
+                        },
+                        {
+                          "kind": "Text",
+                          "key": "tests/added/class/vault/vault.index.RebuildTest//folder",
+                          "text": "vault.index",
+                          "role": "caption"
+                        },
+                        {
+                          "kind": "Text",
+                          "key": "tests/added/class/vault/vault.index.RebuildTest//facts",
+                          "text": "vault · 3 tests · stage S2",
+                          "role": "caption"
+                        },
+                        {
+                          "kind": "Group",
+                          "key": "tests/added/class/vault/vault.index.RebuildTest//rows",
+                          "place": {
+                            "kind": "wrap"
+                          },
+                          "children": [
+                            {
+                              "kind": "Text",
+                              "key": "tests/added/class/vault/vault.index.RebuildTest//rows/words",
+                              "text": "verifies"
+                            },
+                            {
+                              "kind": "Text",
+                              "key": "tests/added/class/vault/vault.index.RebuildTest//rows/row/rebuild",
+                              "subject": "row:rebuild",
+                              "action": {
+                                "kind": "select",
+                                "keys": [
+                                  "row:rebuild"
+                                ]
+                              },
+                              "text": "Making the index again"
+                            },
+                            {
+                              "kind": "Text",
+                              "key": "tests/added/class/vault/vault.index.RebuildTest//rows/row/index-tests",
+                              "subject": "row:index-tests",
+                              "action": {
+                                "kind": "select",
+                                "keys": [
+                                  "row:index-tests"
+                                ]
+                              },
+                              "text": "Tests of the index"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "Legend",
+                  "key": "tests/added/legend/sets",
+                  "text": "Test sets",
+                  "children": [
+                    {
+                      "kind": "Group",
+                      "key": "tests/added/legend/sets/gating",
+                      "place": {
+                        "kind": "wrap"
+                      },
+                      "children": [
+                        {
+                          "kind": "Box",
+                          "key": "tests/added/legend/sets/gating/sample",
+                          "tone": "test-set-gating"
+                        },
+                        {
+                          "kind": "Text",
+                          "key": "tests/added/legend/sets/gating/words",
+                          "text": "gating",
+                          "role": "label"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Group",
+                      "key": "tests/added/legend/sets/component",
+                      "place": {
+                        "kind": "wrap"
+                      },
+                      "children": [
+                        {
+                          "kind": "Box",
+                          "key": "tests/added/legend/sets/component/sample",
+                          "tone": "test-set-component"
+                        },
+                        {
+                          "kind": "Text",
+                          "key": "tests/added/legend/sets/component/words",
+                          "text": "component",
+                          "role": "label"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "Legend",
+                  "key": "tests/added/legend/results",
+                  "text": "Latest results",
+                  "children": [
+                    {
+                      "kind": "Group",
+                      "key": "tests/added/legend/results/failed",
+                      "place": {
+                        "kind": "wrap"
+                      },
+                      "children": [
+                        {
+                          "kind": "Box",
+                          "key": "tests/added/legend/results/failed/sample",
+                          "tone": "critical"
+                        },
+                        {
+                          "kind": "Text",
+                          "key": "tests/added/legend/results/failed/words",
+                          "text": "✕ failed, its latest run failed",
+                          "role": "label"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Group",
+                      "key": "tests/added/legend/results/not-run",
+                      "place": {
+                        "kind": "wrap"
+                      },
+                      "children": [
+                        {
+                          "kind": "Box",
+                          "key": "tests/added/legend/results/not-run/sample",
+                          "state": "planned"
+                        },
+                        {
+                          "kind": "Text",
+                          "key": "tests/added/legend/results/not-run/words",
+                          "text": "… not run yet, no result recorded yet (pending)",
+                          "role": "label"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "Tab",
+              "key": "tab/tests/amended",
+              "text": "Amended 1",
+              "children": [
+                {
+                  "kind": "Group",
+                  "key": "tests/amended/set/gating",
+                  "children": [
+                    {
+                      "kind": "Text",
+                      "key": "tests/amended/set/gating/head",
+                      "text": "gating · 1 class · 10 tests",
+                      "role": "heading"
+                    },
+                    {
+                      "kind": "Card",
+                      "key": "tests/amended/class/vault/vault.record.FormTest/",
+                      "tone": "test-set-gating",
+                      "subject": "test:amended/vault/vault.record.FormTest/",
+                      "action": {
+                        "kind": "select",
+                        "keys": [
+                          "test:amended/vault/vault.record.FormTest/"
+                        ]
+                      },
+                      "text": "FormTest",
+                      "children": [
+                        {
+                          "kind": "Pill",
+                          "key": "tests/amended/class/vault/vault.record.FormTest//result",
+                          "tone": "good",
+                          "text": "passed",
+                          "glyph": "✓"
+                        },
+                        {
+                          "kind": "Text",
+                          "key": "tests/amended/class/vault/vault.record.FormTest//folder",
+                          "text": "vault.record",
+                          "role": "caption"
+                        },
+                        {
+                          "kind": "Text",
+                          "key": "tests/amended/class/vault/vault.record.FormTest//facts",
+                          "text": "vault · 10 tests · stage S1 · Quality Review 1",
+                          "role": "caption"
+                        },
+                        {
+                          "kind": "Group",
+                          "key": "tests/amended/class/vault/vault.record.FormTest//rows",
+                          "place": {
+                            "kind": "wrap"
+                          },
+                          "children": [
+                            {
+                              "kind": "Text",
+                              "key": "tests/amended/class/vault/vault.record.FormTest//rows/words",
+                              "text": "verifies"
+                            },
+                            {
+                              "kind": "Text",
+                              "key": "tests/amended/class/vault/vault.record.FormTest//rows/row/key-form",
+                              "subject": "row:key-form",
+                              "action": {
+                                "kind": "select",
+                                "keys": [
+                                  "row:key-form"
+                                ]
+                              },
+                              "text": "The form of a key"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "Legend",
+                  "key": "tests/amended/legend/sets",
+                  "text": "Test sets",
+                  "children": [
+                    {
+                      "kind": "Group",
+                      "key": "tests/amended/legend/sets/gating",
+                      "place": {
+                        "kind": "wrap"
+                      },
+                      "children": [
+                        {
+                          "kind": "Box",
+                          "key": "tests/amended/legend/sets/gating/sample",
+                          "tone": "test-set-gating"
+                        },
+                        {
+                          "kind": "Text",
+                          "key": "tests/amended/legend/sets/gating/words",
+                          "text": "gating",
+                          "role": "label"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "Legend",
+                  "key": "tests/amended/legend/results",
+                  "text": "Latest results",
+                  "children": [
+                    {
+                      "kind": "Group",
+                      "key": "tests/amended/legend/results/passed",
+                      "place": {
+                        "kind": "wrap"
+                      },
+                      "children": [
+                        {
+                          "kind": "Box",
+                          "key": "tests/amended/legend/results/passed/sample",
+                          "tone": "good"
+                        },
+                        {
+                          "kind": "Text",
+                          "key": "tests/amended/legend/results/passed/words",
+                          "text": "✓ passed, its latest run passed",
+                          "role": "label"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "Tab",
+              "key": "tab/tests/relevant",
+              "text": "Relevant 0",
+              "children": [
+                {
+                  "kind": "Text",
+                  "key": "tests/relevant/none",
+                  "text": "Nothing recorded yet: Relevant arrives with each review, the tests it ran beyond Added and Amended."
+                }
+              ]
+            },
+            {
+              "kind": "Tab",
+              "key": "tab/tests/other",
+              "text": "Other 0",
+              "children": [
+                {
+                  "kind": "Text",
+                  "key": "tests/other/none",
+                  "text": "Not counted yet: every other test, per module and test set, is counted with the review."
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ],
   "inspector": [
@@ -4689,6 +7716,94 @@
               ]
             }
           ]
+        },
+        {
+          "kind": "Disclosure",
+          "key": "about/row/key-form/stages",
+          "text": "Its stages · 0",
+          "open": true,
+          "children": [
+            {
+              "kind": "Text",
+              "key": "about/row/key-form/stages/none",
+              "text": "No implementation stage is recorded yet: the run's stages reach the board with its stage reports, and each Row is then drawn against them here."
+            }
+          ]
+        },
+        {
+          "kind": "Disclosure",
+          "key": "about/row/key-form/classes",
+          "text": "Its test classes · 2",
+          "open": true,
+          "children": [
+            {
+              "kind": "Group",
+              "key": "about/row/key-form/classes/set/gating",
+              "children": [
+                {
+                  "kind": "Label",
+                  "key": "about/row/key-form/classes/set/gating/label",
+                  "text": "gating"
+                },
+                {
+                  "kind": "Group",
+                  "key": "about/row/key-form/classes/set/gating/class/vault/vault.index.KeyFormTest/",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Text",
+                      "key": "about/row/key-form/classes/set/gating/class/vault/vault.index.KeyFormTest//name",
+                      "subject": "test:added/vault/vault.index.KeyFormTest/",
+                      "action": {
+                        "kind": "select",
+                        "keys": [
+                          "test:added/vault/vault.index.KeyFormTest/"
+                        ]
+                      },
+                      "text": "KeyFormTest"
+                    },
+                    {
+                      "kind": "Pill",
+                      "key": "about/row/key-form/classes/set/gating/class/vault/vault.index.KeyFormTest//result",
+                      "tone": "critical",
+                      "text": "failed",
+                      "glyph": "✕"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Group",
+                  "key": "about/row/key-form/classes/set/gating/class/vault/vault.record.FormTest/",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Text",
+                      "key": "about/row/key-form/classes/set/gating/class/vault/vault.record.FormTest//name",
+                      "subject": "test:amended/vault/vault.record.FormTest/",
+                      "action": {
+                        "kind": "select",
+                        "keys": [
+                          "test:amended/vault/vault.record.FormTest/"
+                        ]
+                      },
+                      "text": "FormTest"
+                    },
+                    {
+                      "kind": "Pill",
+                      "key": "about/row/key-form/classes/set/gating/class/vault/vault.record.FormTest//result",
+                      "tone": "good",
+                      "text": "passed",
+                      "glyph": "✓"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -4811,6 +7926,66 @@
               "role": "caption"
             }
           ]
+        },
+        {
+          "kind": "Disclosure",
+          "key": "about/row/rebuild/stages",
+          "text": "Its stages · 0",
+          "open": true,
+          "children": [
+            {
+              "kind": "Text",
+              "key": "about/row/rebuild/stages/none",
+              "text": "No implementation stage is recorded yet: the run's stages reach the board with its stage reports, and each Row is then drawn against them here."
+            }
+          ]
+        },
+        {
+          "kind": "Disclosure",
+          "key": "about/row/rebuild/classes",
+          "text": "Its test classes · 1",
+          "open": true,
+          "children": [
+            {
+              "kind": "Group",
+              "key": "about/row/rebuild/classes/set/component",
+              "children": [
+                {
+                  "kind": "Label",
+                  "key": "about/row/rebuild/classes/set/component/label",
+                  "text": "component"
+                },
+                {
+                  "kind": "Group",
+                  "key": "about/row/rebuild/classes/set/component/class/vault/vault.index.RebuildTest/",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Text",
+                      "key": "about/row/rebuild/classes/set/component/class/vault/vault.index.RebuildTest//name",
+                      "subject": "test:added/vault/vault.index.RebuildTest/",
+                      "action": {
+                        "kind": "select",
+                        "keys": [
+                          "test:added/vault/vault.index.RebuildTest/"
+                        ]
+                      },
+                      "text": "RebuildTest"
+                    },
+                    {
+                      "kind": "Pill",
+                      "key": "about/row/rebuild/classes/set/component/class/vault/vault.index.RebuildTest//result",
+                      "state": "planned",
+                      "text": "not run yet",
+                      "glyph": "…"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -4922,6 +8097,66 @@
               "kind": "Text",
               "key": "about/row/index-tests/built/text",
               "text": "Not built yet."
+            }
+          ]
+        },
+        {
+          "kind": "Disclosure",
+          "key": "about/row/index-tests/stages",
+          "text": "Its stages · 0",
+          "open": true,
+          "children": [
+            {
+              "kind": "Text",
+              "key": "about/row/index-tests/stages/none",
+              "text": "No implementation stage is recorded yet: the run's stages reach the board with its stage reports, and each Row is then drawn against them here."
+            }
+          ]
+        },
+        {
+          "kind": "Disclosure",
+          "key": "about/row/index-tests/classes",
+          "text": "Its test classes · 1",
+          "open": true,
+          "children": [
+            {
+              "kind": "Group",
+              "key": "about/row/index-tests/classes/set/component",
+              "children": [
+                {
+                  "kind": "Label",
+                  "key": "about/row/index-tests/classes/set/component/label",
+                  "text": "component"
+                },
+                {
+                  "kind": "Group",
+                  "key": "about/row/index-tests/classes/set/component/class/vault/vault.index.RebuildTest/",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Text",
+                      "key": "about/row/index-tests/classes/set/component/class/vault/vault.index.RebuildTest//name",
+                      "subject": "test:added/vault/vault.index.RebuildTest/",
+                      "action": {
+                        "kind": "select",
+                        "keys": [
+                          "test:added/vault/vault.index.RebuildTest/"
+                        ]
+                      },
+                      "text": "RebuildTest"
+                    },
+                    {
+                      "kind": "Pill",
+                      "key": "about/row/index-tests/classes/set/component/class/vault/vault.index.RebuildTest//result",
+                      "state": "planned",
+                      "text": "not run yet",
+                      "glyph": "…"
+                    }
+                  ]
+                }
+              ]
             }
           ]
         }
@@ -5037,6 +8272,32 @@
               "text": "Not built yet."
             }
           ]
+        },
+        {
+          "kind": "Disclosure",
+          "key": "about/row/index-guide/stages",
+          "text": "Its stages · 0",
+          "open": true,
+          "children": [
+            {
+              "kind": "Text",
+              "key": "about/row/index-guide/stages/none",
+              "text": "No implementation stage is recorded yet: the run's stages reach the board with its stage reports, and each Row is then drawn against them here."
+            }
+          ]
+        },
+        {
+          "kind": "Disclosure",
+          "key": "about/row/index-guide/classes",
+          "text": "Its test classes · 0",
+          "open": true,
+          "children": [
+            {
+              "kind": "Text",
+              "key": "about/row/index-guide/classes/none",
+              "text": "No test class names this Row."
+            }
+          ]
         }
       ]
     },
@@ -5148,6 +8409,32 @@
               "kind": "Text",
               "key": "about/row/index-release/built/text",
               "text": "Not built yet."
+            }
+          ]
+        },
+        {
+          "kind": "Disclosure",
+          "key": "about/row/index-release/stages",
+          "text": "Its stages · 0",
+          "open": true,
+          "children": [
+            {
+              "kind": "Text",
+              "key": "about/row/index-release/stages/none",
+              "text": "No implementation stage is recorded yet: the run's stages reach the board with its stage reports, and each Row is then drawn against them here."
+            }
+          ]
+        },
+        {
+          "kind": "Disclosure",
+          "key": "about/row/index-release/classes",
+          "text": "Its test classes · 0",
+          "open": true,
+          "children": [
+            {
+              "kind": "Text",
+              "key": "about/row/index-release/classes/none",
+              "text": "No test class names this Row."
             }
           ]
         }
@@ -5348,6 +8635,1243 @@
           ]
         }
       ]
+    },
+    {
+      "subject": "consequence:downstream/1",
+      "text": "Programs that look a record up",
+      "children": [
+        {
+          "kind": "Text",
+          "key": "about/consequence/downstream/1/section",
+          "text": "Downstream effects",
+          "role": "caption"
+        },
+        {
+          "kind": "Group",
+          "key": "about/consequence/downstream/1/line",
+          "place": {
+            "kind": "wrap"
+          },
+          "children": [
+            {
+              "kind": "Tag",
+              "key": "about/consequence/downstream/1/line/kind",
+              "text": "consumer"
+            },
+            {
+              "kind": "Pill",
+              "key": "about/consequence/downstream/1/line/effect",
+              "text": "additive",
+              "glyph": "+"
+            }
+          ]
+        },
+        {
+          "kind": "Group",
+          "key": "about/consequence/downstream/1/text",
+          "place": {
+            "kind": "wrap"
+          },
+          "children": [
+            {
+              "kind": "CodeLabel",
+              "key": "about/consequence/downstream/1/text/1",
+              "text": "index.find()"
+            },
+            {
+              "kind": "Text",
+              "key": "about/consequence/downstream/1/text/2",
+              "text": "answers at once."
+            }
+          ]
+        },
+        {
+          "kind": "Group",
+          "key": "about/consequence/downstream/1/system",
+          "place": {
+            "kind": "wrap"
+          },
+          "children": [
+            {
+              "kind": "Label",
+              "key": "about/consequence/downstream/1/system/label",
+              "text": "system"
+            },
+            {
+              "kind": "Label",
+              "key": "about/consequence/downstream/1/system/name",
+              "tone": "system-1",
+              "text": "index"
+            }
+          ]
+        },
+        {
+          "kind": "Group",
+          "key": "about/consequence/downstream/1/source",
+          "place": {
+            "kind": "wrap"
+          },
+          "children": [
+            {
+              "kind": "Label",
+              "key": "about/consequence/downstream/1/source/label",
+              "text": "source"
+            },
+            {
+              "kind": "CodeLabel",
+              "key": "about/consequence/downstream/1/source/ref",
+              "action": {
+                "kind": "openFile",
+                "path": "docs/plans/10-vault/12-index/plan.md"
+              },
+              "text": "plan.md"
+            }
+          ]
+        },
+        {
+          "kind": "Group",
+          "key": "about/consequence/downstream/1/link",
+          "place": {
+            "kind": "wrap"
+          },
+          "children": [
+            {
+              "kind": "Label",
+              "key": "about/consequence/downstream/1/link/label",
+              "text": "detail"
+            },
+            {
+              "kind": "CodeLabel",
+              "key": "about/consequence/downstream/1/link/ref",
+              "action": {
+                "kind": "openFile",
+                "path": "docs/plans/10-vault/12-index/plan.md"
+              },
+              "text": "plan.md#4-consequences"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "subject": "consequence:adaptation/1",
+      "text": "Programs that look a record up",
+      "children": [
+        {
+          "kind": "Text",
+          "key": "about/consequence/adaptation/1/section",
+          "text": "Adaptation requirements",
+          "role": "caption"
+        },
+        {
+          "kind": "Group",
+          "key": "about/consequence/adaptation/1/line",
+          "place": {
+            "kind": "wrap"
+          },
+          "children": [
+            {
+              "kind": "Pill",
+              "key": "about/consequence/adaptation/1/line/need",
+              "text": "optional change",
+              "glyph": "◇"
+            }
+          ]
+        },
+        {
+          "kind": "Group",
+          "key": "about/consequence/adaptation/1/text",
+          "place": {
+            "kind": "wrap"
+          },
+          "children": [
+            {
+              "kind": "Text",
+              "key": "about/consequence/adaptation/1/text/1",
+              "text": "Ask the index in place of the reader."
+            }
+          ]
+        },
+        {
+          "kind": "Group",
+          "key": "about/consequence/adaptation/1/system",
+          "place": {
+            "kind": "wrap"
+          },
+          "children": [
+            {
+              "kind": "Label",
+              "key": "about/consequence/adaptation/1/system/label",
+              "text": "system"
+            },
+            {
+              "kind": "Label",
+              "key": "about/consequence/adaptation/1/system/name",
+              "tone": "system-1",
+              "text": "index"
+            }
+          ]
+        },
+        {
+          "kind": "Group",
+          "key": "about/consequence/adaptation/1/source",
+          "place": {
+            "kind": "wrap"
+          },
+          "children": [
+            {
+              "kind": "Label",
+              "key": "about/consequence/adaptation/1/source/label",
+              "text": "source"
+            },
+            {
+              "kind": "CodeLabel",
+              "key": "about/consequence/adaptation/1/source/ref",
+              "action": {
+                "kind": "openFile",
+                "path": "docs/plans/10-vault/12-index/plan.md"
+              },
+              "text": "plan.md"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "subject": "consequence:api/1",
+      "text": "Index.find",
+      "children": [
+        {
+          "kind": "Text",
+          "key": "about/consequence/api/1/section",
+          "text": "API changes",
+          "role": "caption"
+        },
+        {
+          "kind": "Group",
+          "key": "about/consequence/api/1/line",
+          "place": {
+            "kind": "wrap"
+          },
+          "children": [
+            {
+              "kind": "Pill",
+              "key": "about/consequence/api/1/line/change",
+              "text": "added",
+              "glyph": "+"
+            },
+            {
+              "kind": "Badge",
+              "key": "about/consequence/api/1/line/call",
+              "text": "call · Experimental"
+            },
+            {
+              "kind": "Badge",
+              "key": "about/consequence/api/1/line/implement",
+              "text": "implement · Experimental"
+            }
+          ]
+        },
+        {
+          "kind": "Group",
+          "key": "about/consequence/api/1/text",
+          "place": {
+            "kind": "wrap"
+          },
+          "children": [
+            {
+              "kind": "Text",
+              "key": "about/consequence/api/1/text/1",
+              "text": "One record by its key."
+            }
+          ]
+        },
+        {
+          "kind": "Group",
+          "key": "about/consequence/api/1/system",
+          "place": {
+            "kind": "wrap"
+          },
+          "children": [
+            {
+              "kind": "Label",
+              "key": "about/consequence/api/1/system/label",
+              "text": "system"
+            },
+            {
+              "kind": "Label",
+              "key": "about/consequence/api/1/system/name",
+              "tone": "system-1",
+              "text": "index"
+            }
+          ]
+        },
+        {
+          "kind": "Group",
+          "key": "about/consequence/api/1/source",
+          "place": {
+            "kind": "wrap"
+          },
+          "children": [
+            {
+              "kind": "Label",
+              "key": "about/consequence/api/1/source/label",
+              "text": "source"
+            },
+            {
+              "kind": "CodeLabel",
+              "key": "about/consequence/api/1/source/ref",
+              "action": {
+                "kind": "openFile",
+                "path": "docs/plans/10-vault/12-index/plan.md"
+              },
+              "text": "plan.md"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "subject": "consequence:api/2",
+      "text": "Index.lines",
+      "children": [
+        {
+          "kind": "Text",
+          "key": "about/consequence/api/2/section",
+          "text": "API changes",
+          "role": "caption"
+        },
+        {
+          "kind": "Group",
+          "key": "about/consequence/api/2/line",
+          "place": {
+            "kind": "wrap"
+          },
+          "children": [
+            {
+              "kind": "Pill",
+              "key": "about/consequence/api/2/line/change",
+              "text": "removed",
+              "glyph": "✕"
+            },
+            {
+              "kind": "Badge",
+              "key": "about/consequence/api/2/line/call",
+              "text": "call · Experimental"
+            },
+            {
+              "kind": "Badge",
+              "key": "about/consequence/api/2/line/implement",
+              "text": "implement · not stated ?"
+            }
+          ]
+        },
+        {
+          "kind": "Group",
+          "key": "about/consequence/api/2/text",
+          "place": {
+            "kind": "wrap"
+          },
+          "children": [
+            {
+              "kind": "Text",
+              "key": "about/consequence/api/2/text/1",
+              "text": "It stood on the branch alone."
+            }
+          ]
+        },
+        {
+          "kind": "Group",
+          "key": "about/consequence/api/2/system",
+          "place": {
+            "kind": "wrap"
+          },
+          "children": [
+            {
+              "kind": "Label",
+              "key": "about/consequence/api/2/system/label",
+              "text": "system"
+            },
+            {
+              "kind": "Label",
+              "key": "about/consequence/api/2/system/name",
+              "tone": "system-1",
+              "text": "index"
+            }
+          ]
+        },
+        {
+          "kind": "Group",
+          "key": "about/consequence/api/2/source",
+          "place": {
+            "kind": "wrap"
+          },
+          "children": [
+            {
+              "kind": "Label",
+              "key": "about/consequence/api/2/source/label",
+              "text": "source"
+            },
+            {
+              "kind": "CodeLabel",
+              "key": "about/consequence/api/2/source/ref",
+              "action": {
+                "kind": "openFile",
+                "path": "docs/plans/10-vault/12-index/plan.md"
+              },
+              "text": "plan.md"
+            }
+          ]
+        },
+        {
+          "kind": "Group",
+          "key": "about/consequence/api/2/changes",
+          "children": [
+            {
+              "kind": "Label",
+              "key": "about/consequence/api/2/changes/label",
+              "text": "Changed since the plan"
+            },
+            {
+              "kind": "Group",
+              "key": "about/consequence/api/2/changes/1",
+              "children": [
+                {
+                  "kind": "Group",
+                  "key": "about/consequence/api/2/changes/1/what",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "CodeLabel",
+                      "key": "about/consequence/api/2/changes/1/what/1",
+                      "text": "Index.lines"
+                    },
+                    {
+                      "kind": "Text",
+                      "key": "about/consequence/api/2/changes/1/what/2",
+                      "text": "is gone"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Group",
+                  "key": "about/consequence/api/2/changes/1/why",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Text",
+                      "key": "about/consequence/api/2/changes/1/why/1",
+                      "text": "The first review found that nothing calls it"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Group",
+                  "key": "about/consequence/api/2/changes/1/facts",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Text",
+                      "key": "about/consequence/api/2/changes/1/facts/when",
+                      "text": "Quality Review 1"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "subject": "test:added/vault/vault.index.KeyFormTest/",
+      "text": "KeyFormTest",
+      "children": [
+        {
+          "kind": "CodeLabel",
+          "key": "about/test/added/vault/vault.index.KeyFormTest//name",
+          "text": "vault.index.KeyFormTest"
+        },
+        {
+          "kind": "Group",
+          "key": "about/test/added/vault/vault.index.KeyFormTest//line",
+          "place": {
+            "kind": "wrap"
+          },
+          "children": [
+            {
+              "kind": "Text",
+              "key": "about/test/added/vault/vault.index.KeyFormTest//line/list",
+              "text": "Added",
+              "role": "caption"
+            },
+            {
+              "kind": "Label",
+              "key": "about/test/added/vault/vault.index.KeyFormTest//line/set",
+              "tone": "test-set-gating",
+              "text": "gating"
+            },
+            {
+              "kind": "Pill",
+              "key": "about/test/added/vault/vault.index.KeyFormTest//line/result",
+              "tone": "critical",
+              "text": "failed",
+              "glyph": "✕"
+            }
+          ]
+        },
+        {
+          "kind": "Group",
+          "key": "about/test/added/vault/vault.index.KeyFormTest//path",
+          "place": {
+            "kind": "wrap"
+          },
+          "children": [
+            {
+              "kind": "Label",
+              "key": "about/test/added/vault/vault.index.KeyFormTest//path/label",
+              "text": "path"
+            },
+            {
+              "kind": "CodeLabel",
+              "key": "about/test/added/vault/vault.index.KeyFormTest//path/code",
+              "text": "vault/src/test/index/KeyFormTest.txt"
+            }
+          ]
+        },
+        {
+          "kind": "Group",
+          "key": "about/test/added/vault/vault.index.KeyFormTest//module",
+          "place": {
+            "kind": "wrap"
+          },
+          "children": [
+            {
+              "kind": "Label",
+              "key": "about/test/added/vault/vault.index.KeyFormTest//module/label",
+              "text": "module"
+            },
+            {
+              "kind": "CodeLabel",
+              "key": "about/test/added/vault/vault.index.KeyFormTest//module/code",
+              "text": "vault"
+            }
+          ]
+        },
+        {
+          "kind": "Group",
+          "key": "about/test/added/vault/vault.index.KeyFormTest//tests",
+          "place": {
+            "kind": "wrap"
+          },
+          "children": [
+            {
+              "kind": "Label",
+              "key": "about/test/added/vault/vault.index.KeyFormTest//tests/label",
+              "text": "tests"
+            },
+            {
+              "kind": "Text",
+              "key": "about/test/added/vault/vault.index.KeyFormTest//tests/count",
+              "text": "6"
+            }
+          ]
+        },
+        {
+          "kind": "Group",
+          "key": "about/test/added/vault/vault.index.KeyFormTest//latest",
+          "place": {
+            "kind": "wrap"
+          },
+          "children": [
+            {
+              "kind": "Label",
+              "key": "about/test/added/vault/vault.index.KeyFormTest//latest/label",
+              "text": "latest result"
+            },
+            {
+              "kind": "Text",
+              "key": "about/test/added/vault/vault.index.KeyFormTest//latest/words",
+              "text": "failed · 4 passed, 2 failed"
+            },
+            {
+              "kind": "Text",
+              "key": "about/test/added/vault/vault.index.KeyFormTest//latest/review",
+              "text": "Quality Review 1"
+            },
+            {
+              "kind": "Text",
+              "key": "about/test/added/vault/vault.index.KeyFormTest//latest/at",
+              "time": "2027-03-12T07:30:00Z"
+            }
+          ]
+        },
+        {
+          "kind": "Group",
+          "key": "about/test/added/vault/vault.index.KeyFormTest//note",
+          "place": {
+            "kind": "wrap"
+          },
+          "children": [
+            {
+              "kind": "CodeLabel",
+              "key": "about/test/added/vault/vault.index.KeyFormTest//note/1",
+              "text": "a-b"
+            },
+            {
+              "kind": "Text",
+              "key": "about/test/added/vault/vault.index.KeyFormTest//note/2",
+              "text": "with"
+            },
+            {
+              "kind": "CodeLabel",
+              "key": "about/test/added/vault/vault.index.KeyFormTest//note/3",
+              "text": "c"
+            },
+            {
+              "kind": "Text",
+              "key": "about/test/added/vault/vault.index.KeyFormTest//note/4",
+              "text": "reads as"
+            },
+            {
+              "kind": "CodeLabel",
+              "key": "about/test/added/vault/vault.index.KeyFormTest//note/5",
+              "text": "a"
+            },
+            {
+              "kind": "Text",
+              "key": "about/test/added/vault/vault.index.KeyFormTest//note/6",
+              "text": "with"
+            },
+            {
+              "kind": "CodeLabel",
+              "key": "about/test/added/vault/vault.index.KeyFormTest//note/7",
+              "text": "b-c"
+            },
+            {
+              "kind": "Text",
+              "key": "about/test/added/vault/vault.index.KeyFormTest//note/8",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "kind": "Group",
+          "key": "about/test/added/vault/vault.index.KeyFormTest//rows",
+          "children": [
+            {
+              "kind": "Label",
+              "key": "about/test/added/vault/vault.index.KeyFormTest//rows/label",
+              "text": "Board Rows it verifies"
+            },
+            {
+              "kind": "Group",
+              "key": "about/test/added/vault/vault.index.KeyFormTest//rows/line",
+              "place": {
+                "kind": "wrap"
+              },
+              "children": [
+                {
+                  "kind": "Text",
+                  "key": "about/test/added/vault/vault.index.KeyFormTest//rows/line/words",
+                  "text": "verifies"
+                },
+                {
+                  "kind": "Text",
+                  "key": "about/test/added/vault/vault.index.KeyFormTest//rows/line/row/key-form",
+                  "subject": "row:key-form",
+                  "action": {
+                    "kind": "select",
+                    "keys": [
+                      "row:key-form"
+                    ]
+                  },
+                  "text": "The form of a key"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "Group",
+          "key": "about/test/added/vault/vault.index.KeyFormTest//stage",
+          "place": {
+            "kind": "wrap"
+          },
+          "children": [
+            {
+              "kind": "Label",
+              "key": "about/test/added/vault/vault.index.KeyFormTest//stage/label",
+              "text": "stage"
+            },
+            {
+              "kind": "Text",
+              "key": "about/test/added/vault/vault.index.KeyFormTest//stage/name",
+              "text": "S1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "subject": "test:added/vault/vault.index.RebuildTest/",
+      "text": "RebuildTest",
+      "children": [
+        {
+          "kind": "CodeLabel",
+          "key": "about/test/added/vault/vault.index.RebuildTest//name",
+          "text": "vault.index.RebuildTest"
+        },
+        {
+          "kind": "Group",
+          "key": "about/test/added/vault/vault.index.RebuildTest//line",
+          "place": {
+            "kind": "wrap"
+          },
+          "children": [
+            {
+              "kind": "Text",
+              "key": "about/test/added/vault/vault.index.RebuildTest//line/list",
+              "text": "Added",
+              "role": "caption"
+            },
+            {
+              "kind": "Label",
+              "key": "about/test/added/vault/vault.index.RebuildTest//line/set",
+              "tone": "test-set-component",
+              "text": "component"
+            },
+            {
+              "kind": "Pill",
+              "key": "about/test/added/vault/vault.index.RebuildTest//line/result",
+              "state": "planned",
+              "text": "not run yet",
+              "glyph": "…"
+            }
+          ]
+        },
+        {
+          "kind": "Group",
+          "key": "about/test/added/vault/vault.index.RebuildTest//path",
+          "place": {
+            "kind": "wrap"
+          },
+          "children": [
+            {
+              "kind": "Label",
+              "key": "about/test/added/vault/vault.index.RebuildTest//path/label",
+              "text": "path"
+            },
+            {
+              "kind": "CodeLabel",
+              "key": "about/test/added/vault/vault.index.RebuildTest//path/code",
+              "text": "vault/src/test/index/RebuildTest.txt"
+            }
+          ]
+        },
+        {
+          "kind": "Group",
+          "key": "about/test/added/vault/vault.index.RebuildTest//module",
+          "place": {
+            "kind": "wrap"
+          },
+          "children": [
+            {
+              "kind": "Label",
+              "key": "about/test/added/vault/vault.index.RebuildTest//module/label",
+              "text": "module"
+            },
+            {
+              "kind": "CodeLabel",
+              "key": "about/test/added/vault/vault.index.RebuildTest//module/code",
+              "text": "vault"
+            }
+          ]
+        },
+        {
+          "kind": "Group",
+          "key": "about/test/added/vault/vault.index.RebuildTest//tests",
+          "place": {
+            "kind": "wrap"
+          },
+          "children": [
+            {
+              "kind": "Label",
+              "key": "about/test/added/vault/vault.index.RebuildTest//tests/label",
+              "text": "tests"
+            },
+            {
+              "kind": "Text",
+              "key": "about/test/added/vault/vault.index.RebuildTest//tests/count",
+              "text": "3"
+            }
+          ]
+        },
+        {
+          "kind": "Group",
+          "key": "about/test/added/vault/vault.index.RebuildTest//latest",
+          "place": {
+            "kind": "wrap"
+          },
+          "children": [
+            {
+              "kind": "Label",
+              "key": "about/test/added/vault/vault.index.RebuildTest//latest/label",
+              "text": "latest result"
+            },
+            {
+              "kind": "Text",
+              "key": "about/test/added/vault/vault.index.RebuildTest//latest/words",
+              "text": "not run yet"
+            }
+          ]
+        },
+        {
+          "kind": "Group",
+          "key": "about/test/added/vault/vault.index.RebuildTest//rows",
+          "children": [
+            {
+              "kind": "Label",
+              "key": "about/test/added/vault/vault.index.RebuildTest//rows/label",
+              "text": "Board Rows it verifies"
+            },
+            {
+              "kind": "Group",
+              "key": "about/test/added/vault/vault.index.RebuildTest//rows/line",
+              "place": {
+                "kind": "wrap"
+              },
+              "children": [
+                {
+                  "kind": "Text",
+                  "key": "about/test/added/vault/vault.index.RebuildTest//rows/line/words",
+                  "text": "verifies"
+                },
+                {
+                  "kind": "Text",
+                  "key": "about/test/added/vault/vault.index.RebuildTest//rows/line/row/rebuild",
+                  "subject": "row:rebuild",
+                  "action": {
+                    "kind": "select",
+                    "keys": [
+                      "row:rebuild"
+                    ]
+                  },
+                  "text": "Making the index again"
+                },
+                {
+                  "kind": "Text",
+                  "key": "about/test/added/vault/vault.index.RebuildTest//rows/line/row/index-tests",
+                  "subject": "row:index-tests",
+                  "action": {
+                    "kind": "select",
+                    "keys": [
+                      "row:index-tests"
+                    ]
+                  },
+                  "text": "Tests of the index"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "Group",
+          "key": "about/test/added/vault/vault.index.RebuildTest//stage",
+          "place": {
+            "kind": "wrap"
+          },
+          "children": [
+            {
+              "kind": "Label",
+              "key": "about/test/added/vault/vault.index.RebuildTest//stage/label",
+              "text": "stage"
+            },
+            {
+              "kind": "Text",
+              "key": "about/test/added/vault/vault.index.RebuildTest//stage/name",
+              "text": "S2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "subject": "test:amended/vault/vault.record.FormTest/",
+      "text": "FormTest",
+      "children": [
+        {
+          "kind": "CodeLabel",
+          "key": "about/test/amended/vault/vault.record.FormTest//name",
+          "text": "vault.record.FormTest"
+        },
+        {
+          "kind": "Group",
+          "key": "about/test/amended/vault/vault.record.FormTest//line",
+          "place": {
+            "kind": "wrap"
+          },
+          "children": [
+            {
+              "kind": "Text",
+              "key": "about/test/amended/vault/vault.record.FormTest//line/list",
+              "text": "Amended",
+              "role": "caption"
+            },
+            {
+              "kind": "Label",
+              "key": "about/test/amended/vault/vault.record.FormTest//line/set",
+              "tone": "test-set-gating",
+              "text": "gating"
+            },
+            {
+              "kind": "Pill",
+              "key": "about/test/amended/vault/vault.record.FormTest//line/result",
+              "tone": "good",
+              "text": "passed",
+              "glyph": "✓"
+            }
+          ]
+        },
+        {
+          "kind": "Group",
+          "key": "about/test/amended/vault/vault.record.FormTest//path",
+          "place": {
+            "kind": "wrap"
+          },
+          "children": [
+            {
+              "kind": "Label",
+              "key": "about/test/amended/vault/vault.record.FormTest//path/label",
+              "text": "path"
+            },
+            {
+              "kind": "CodeLabel",
+              "key": "about/test/amended/vault/vault.record.FormTest//path/code",
+              "text": "vault/src/test/record/FormTest.txt"
+            }
+          ]
+        },
+        {
+          "kind": "Group",
+          "key": "about/test/amended/vault/vault.record.FormTest//module",
+          "place": {
+            "kind": "wrap"
+          },
+          "children": [
+            {
+              "kind": "Label",
+              "key": "about/test/amended/vault/vault.record.FormTest//module/label",
+              "text": "module"
+            },
+            {
+              "kind": "CodeLabel",
+              "key": "about/test/amended/vault/vault.record.FormTest//module/code",
+              "text": "vault"
+            }
+          ]
+        },
+        {
+          "kind": "Group",
+          "key": "about/test/amended/vault/vault.record.FormTest//tests",
+          "place": {
+            "kind": "wrap"
+          },
+          "children": [
+            {
+              "kind": "Label",
+              "key": "about/test/amended/vault/vault.record.FormTest//tests/label",
+              "text": "tests"
+            },
+            {
+              "kind": "Text",
+              "key": "about/test/amended/vault/vault.record.FormTest//tests/count",
+              "text": "10"
+            }
+          ]
+        },
+        {
+          "kind": "Group",
+          "key": "about/test/amended/vault/vault.record.FormTest//latest",
+          "place": {
+            "kind": "wrap"
+          },
+          "children": [
+            {
+              "kind": "Label",
+              "key": "about/test/amended/vault/vault.record.FormTest//latest/label",
+              "text": "latest result"
+            },
+            {
+              "kind": "Text",
+              "key": "about/test/amended/vault/vault.record.FormTest//latest/words",
+              "text": "passed"
+            },
+            {
+              "kind": "Text",
+              "key": "about/test/amended/vault/vault.record.FormTest//latest/review",
+              "text": "Quality Review 1"
+            },
+            {
+              "kind": "Text",
+              "key": "about/test/amended/vault/vault.record.FormTest//latest/at",
+              "time": "2027-03-12T07:30:00Z"
+            }
+          ]
+        },
+        {
+          "kind": "Group",
+          "key": "about/test/amended/vault/vault.record.FormTest//rows",
+          "children": [
+            {
+              "kind": "Label",
+              "key": "about/test/amended/vault/vault.record.FormTest//rows/label",
+              "text": "Board Rows it verifies"
+            },
+            {
+              "kind": "Group",
+              "key": "about/test/amended/vault/vault.record.FormTest//rows/line",
+              "place": {
+                "kind": "wrap"
+              },
+              "children": [
+                {
+                  "kind": "Text",
+                  "key": "about/test/amended/vault/vault.record.FormTest//rows/line/words",
+                  "text": "verifies"
+                },
+                {
+                  "kind": "Text",
+                  "key": "about/test/amended/vault/vault.record.FormTest//rows/line/row/key-form",
+                  "subject": "row:key-form",
+                  "action": {
+                    "kind": "select",
+                    "keys": [
+                      "row:key-form"
+                    ]
+                  },
+                  "text": "The form of a key"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "Group",
+          "key": "about/test/amended/vault/vault.record.FormTest//stage",
+          "place": {
+            "kind": "wrap"
+          },
+          "children": [
+            {
+              "kind": "Label",
+              "key": "about/test/amended/vault/vault.record.FormTest//stage/label",
+              "text": "stage"
+            },
+            {
+              "kind": "Text",
+              "key": "about/test/amended/vault/vault.record.FormTest//stage/name",
+              "text": "S1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "subject": "tests:key-form/gating",
+      "text": "The form of a key · gating",
+      "children": [
+        {
+          "kind": "Pill",
+          "key": "about/tests/key-form/gating/worst",
+          "tone": "critical",
+          "text": "failed",
+          "glyph": "✕"
+        },
+        {
+          "kind": "Text",
+          "key": "about/tests/key-form/gating/words",
+          "text": "2 classes of this test set linked to this Row, 16 tests in all; the state above is the worst latest result among them."
+        },
+        {
+          "kind": "Group",
+          "key": "about/tests/key-form/gating/class/vault/vault.index.KeyFormTest/",
+          "place": {
+            "kind": "wrap"
+          },
+          "children": [
+            {
+              "kind": "Text",
+              "key": "about/tests/key-form/gating/class/vault/vault.index.KeyFormTest//name",
+              "subject": "test:added/vault/vault.index.KeyFormTest/",
+              "action": {
+                "kind": "select",
+                "keys": [
+                  "test:added/vault/vault.index.KeyFormTest/"
+                ]
+              },
+              "text": "KeyFormTest"
+            },
+            {
+              "kind": "Pill",
+              "key": "about/tests/key-form/gating/class/vault/vault.index.KeyFormTest//result",
+              "tone": "critical",
+              "text": "failed",
+              "glyph": "✕"
+            },
+            {
+              "kind": "Text",
+              "key": "about/tests/key-form/gating/class/vault/vault.index.KeyFormTest//facts",
+              "text": "6 tests · vault",
+              "role": "caption"
+            }
+          ]
+        },
+        {
+          "kind": "Group",
+          "key": "about/tests/key-form/gating/class/vault/vault.record.FormTest/",
+          "place": {
+            "kind": "wrap"
+          },
+          "children": [
+            {
+              "kind": "Text",
+              "key": "about/tests/key-form/gating/class/vault/vault.record.FormTest//name",
+              "subject": "test:amended/vault/vault.record.FormTest/",
+              "action": {
+                "kind": "select",
+                "keys": [
+                  "test:amended/vault/vault.record.FormTest/"
+                ]
+              },
+              "text": "FormTest"
+            },
+            {
+              "kind": "Pill",
+              "key": "about/tests/key-form/gating/class/vault/vault.record.FormTest//result",
+              "tone": "good",
+              "text": "passed",
+              "glyph": "✓"
+            },
+            {
+              "kind": "Text",
+              "key": "about/tests/key-form/gating/class/vault/vault.record.FormTest//facts",
+              "text": "10 tests · vault",
+              "role": "caption"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "subject": "tests:rebuild/component",
+      "text": "Making the index again · component",
+      "children": [
+        {
+          "kind": "Pill",
+          "key": "about/tests/rebuild/component/worst",
+          "state": "planned",
+          "text": "not run yet",
+          "glyph": "…"
+        },
+        {
+          "kind": "Text",
+          "key": "about/tests/rebuild/component/words",
+          "text": "1 class of this test set linked to this Row, 3 tests in all; the state above is the worst latest result among them."
+        },
+        {
+          "kind": "Group",
+          "key": "about/tests/rebuild/component/class/vault/vault.index.RebuildTest/",
+          "place": {
+            "kind": "wrap"
+          },
+          "children": [
+            {
+              "kind": "Text",
+              "key": "about/tests/rebuild/component/class/vault/vault.index.RebuildTest//name",
+              "subject": "test:added/vault/vault.index.RebuildTest/",
+              "action": {
+                "kind": "select",
+                "keys": [
+                  "test:added/vault/vault.index.RebuildTest/"
+                ]
+              },
+              "text": "RebuildTest"
+            },
+            {
+              "kind": "Pill",
+              "key": "about/tests/rebuild/component/class/vault/vault.index.RebuildTest//result",
+              "state": "planned",
+              "text": "not run yet",
+              "glyph": "…"
+            },
+            {
+              "kind": "Text",
+              "key": "about/tests/rebuild/component/class/vault/vault.index.RebuildTest//facts",
+              "text": "3 tests · vault",
+              "role": "caption"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "subject": "tests:index-tests/component",
+      "text": "Tests of the index · component",
+      "children": [
+        {
+          "kind": "Pill",
+          "key": "about/tests/index-tests/component/worst",
+          "state": "planned",
+          "text": "not run yet",
+          "glyph": "…"
+        },
+        {
+          "kind": "Text",
+          "key": "about/tests/index-tests/component/words",
+          "text": "1 class of this test set linked to this Row, 3 tests in all; the state above is the worst latest result among them."
+        },
+        {
+          "kind": "Group",
+          "key": "about/tests/index-tests/component/class/vault/vault.index.RebuildTest/",
+          "place": {
+            "kind": "wrap"
+          },
+          "children": [
+            {
+              "kind": "Text",
+              "key": "about/tests/index-tests/component/class/vault/vault.index.RebuildTest//name",
+              "subject": "test:added/vault/vault.index.RebuildTest/",
+              "action": {
+                "kind": "select",
+                "keys": [
+                  "test:added/vault/vault.index.RebuildTest/"
+                ]
+              },
+              "text": "RebuildTest"
+            },
+            {
+              "kind": "Pill",
+              "key": "about/tests/index-tests/component/class/vault/vault.index.RebuildTest//result",
+              "state": "planned",
+              "text": "not run yet",
+              "glyph": "…"
+            },
+            {
+              "kind": "Text",
+              "key": "about/tests/index-tests/component/class/vault/vault.index.RebuildTest//facts",
+              "text": "3 tests · vault",
+              "role": "caption"
+            }
+          ]
+        }
+      ]
     }
   ],
   "legends": [
@@ -5380,6 +9904,221 @@
     }
   ],
   "footer": [
+    {
+      "kind": "Panel",
+      "key": "context",
+      "text": "Context",
+      "children": [
+        {
+          "kind": "Group",
+          "key": "context/cards",
+          "place": {
+            "kind": "grid",
+            "columns": 3
+          },
+          "children": [
+            {
+              "kind": "Card",
+              "key": "context/roadmap",
+              "text": "Roadmap",
+              "children": [
+                {
+                  "kind": "Group",
+                  "key": "context/roadmap/words",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Text",
+                      "key": "context/roadmap/words/before",
+                      "text": "#12 is a unit of the tracking issue"
+                    },
+                    {
+                      "kind": "Chip",
+                      "key": "context/roadmap/words/parent",
+                      "action": {
+                        "kind": "openBoard",
+                        "board": "other-owner/!.example-boards/docs/plans/10-vault/plan.json"
+                      },
+                      "text": "#10"
+                    },
+                    {
+                      "kind": "Text",
+                      "key": "context/roadmap/words/middle",
+                      "text": ": its tracking board lists its roadmap item and units, and the"
+                    },
+                    {
+                      "kind": "Text",
+                      "key": "context/roadmap/words/work-board",
+                      "text": "repository work board"
+                    },
+                    {
+                      "kind": "Text",
+                      "key": "context/roadmap/words/after",
+                      "text": "the roadmap."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "Card",
+              "key": "context/follow-ups",
+              "text": "Follow-ups and related issues",
+              "children": [
+                {
+                  "kind": "Group",
+                  "key": "context/follow-ups/count",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Text",
+                      "key": "context/follow-ups/count/words",
+                      "text": "0",
+                      "role": "caption"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Text",
+                  "key": "context/follow-ups/none",
+                  "text": "None recorded."
+                }
+              ]
+            },
+            {
+              "kind": "Card",
+              "key": "context/trail",
+              "text": "Trail",
+              "children": [
+                {
+                  "kind": "Group",
+                  "key": "context/trail/count",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Text",
+                      "key": "context/trail/count/words",
+                      "text": "0 events",
+                      "role": "caption"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Text",
+                  "key": "context/trail/none",
+                  "text": "No dated events yet."
+                }
+              ]
+            },
+            {
+              "kind": "Card",
+              "key": "context/documents",
+              "text": "Plans and documents",
+              "children": [
+                {
+                  "kind": "Group",
+                  "key": "context/documents/work-board",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Text",
+                      "key": "context/documents/work-board/name",
+                      "text": "Repository work board"
+                    },
+                    {
+                      "kind": "Text",
+                      "key": "context/documents/work-board/words",
+                      "text": "every run in the repository",
+                      "role": "caption"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Group",
+                  "key": "context/documents/state-board",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Text",
+                      "key": "context/documents/state-board/name",
+                      "text": "Repository state board"
+                    },
+                    {
+                      "kind": "Text",
+                      "key": "context/documents/state-board/words",
+                      "text": "the repository as built",
+                      "role": "caption"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Group",
+                  "key": "context/documents/system/vault-index",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Label",
+                      "key": "context/documents/system/vault-index/name",
+                      "tone": "system-1",
+                      "action": {
+                        "kind": "openFile",
+                        "path": "docs/dashboards/vault-index/index.html"
+                      },
+                      "text": "index"
+                    },
+                    {
+                      "kind": "Text",
+                      "key": "context/documents/system/vault-index/words",
+                      "text": "its system board",
+                      "role": "caption"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "Legend",
+          "key": "context/legend/systems",
+          "text": "Systems",
+          "children": [
+            {
+              "kind": "Group",
+              "key": "context/legend/systems/system-1",
+              "place": {
+                "kind": "wrap"
+              },
+              "children": [
+                {
+                  "kind": "Box",
+                  "key": "context/legend/systems/system-1/sample",
+                  "tone": "system-1"
+                },
+                {
+                  "kind": "Text",
+                  "key": "context/legend/systems/system-1/words",
+                  "text": "Vault",
+                  "role": "label"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
     {
       "kind": "Group",
       "key": "footer/line",

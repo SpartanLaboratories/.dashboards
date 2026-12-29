@@ -2103,6 +2103,3486 @@
           ]
         }
       ]
+    },
+    {
+      "kind": "Tab",
+      "key": "tab/decisions",
+      "text": "Decisions",
+      "children": [
+        {
+          "kind": "Text",
+          "key": "decisions/lede",
+          "text": "Declined options stay on record: a later plan argues against them before reopening a question."
+        },
+        {
+          "kind": "Group",
+          "key": "decisions/shown",
+          "children": [
+            {
+              "kind": "Tab",
+              "key": "decisions/shown/all",
+              "text": "all 1",
+              "children": [
+                {
+                  "kind": "Row",
+                  "key": "decisions/shown/all/option/cache/in-memory",
+                  "tone": "system-2",
+                  "subject": "option:cache/in-memory",
+                  "action": {
+                    "kind": "select",
+                    "keys": [
+                      "option:cache/in-memory"
+                    ]
+                  },
+                  "text": "A cache in memory",
+                  "children": [
+                    {
+                      "kind": "Cell",
+                      "key": "decisions/shown/all/option/cache/in-memory/row",
+                      "text": "Row",
+                      "children": [
+                        {
+                          "kind": "Text",
+                          "key": "decisions/shown/all/option/cache/in-memory/row/name",
+                          "text": "The cache"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Cell",
+                      "key": "decisions/shown/all/option/cache/in-memory/option",
+                      "text": "Option",
+                      "children": [
+                        {
+                          "kind": "Group",
+                          "key": "decisions/shown/all/option/cache/in-memory/option/name",
+                          "place": {
+                            "kind": "wrap"
+                          },
+                          "children": [
+                            {
+                              "kind": "Text",
+                              "key": "decisions/shown/all/option/cache/in-memory/option/name/1",
+                              "text": "A cache in memory"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Cell",
+                      "key": "decisions/shown/all/option/cache/in-memory/verdict",
+                      "text": "Verdict",
+                      "children": [
+                        {
+                          "kind": "Pill",
+                          "key": "decisions/shown/all/option/cache/in-memory/verdict/pill",
+                          "tone": "good",
+                          "text": "accepted",
+                          "glyph": "✓"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Cell",
+                      "key": "decisions/shown/all/option/cache/in-memory/why",
+                      "text": "Why",
+                      "children": [
+                        {
+                          "kind": "Group",
+                          "key": "decisions/shown/all/option/cache/in-memory/why/text",
+                          "place": {
+                            "kind": "wrap"
+                          },
+                          "children": [
+                            {
+                              "kind": "Text",
+                              "key": "decisions/shown/all/option/cache/in-memory/why/text/1",
+                              "text": "It needs no file."
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "Tab",
+              "key": "decisions/shown/accepted",
+              "text": "accepted 1",
+              "children": [
+                {
+                  "kind": "Row",
+                  "key": "decisions/shown/accepted/option/cache/in-memory",
+                  "tone": "system-2",
+                  "subject": "option:cache/in-memory",
+                  "action": {
+                    "kind": "select",
+                    "keys": [
+                      "option:cache/in-memory"
+                    ]
+                  },
+                  "text": "A cache in memory",
+                  "children": [
+                    {
+                      "kind": "Cell",
+                      "key": "decisions/shown/accepted/option/cache/in-memory/row",
+                      "text": "Row",
+                      "children": [
+                        {
+                          "kind": "Text",
+                          "key": "decisions/shown/accepted/option/cache/in-memory/row/name",
+                          "text": "The cache"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Cell",
+                      "key": "decisions/shown/accepted/option/cache/in-memory/option",
+                      "text": "Option",
+                      "children": [
+                        {
+                          "kind": "Group",
+                          "key": "decisions/shown/accepted/option/cache/in-memory/option/name",
+                          "place": {
+                            "kind": "wrap"
+                          },
+                          "children": [
+                            {
+                              "kind": "Text",
+                              "key": "decisions/shown/accepted/option/cache/in-memory/option/name/1",
+                              "text": "A cache in memory"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Cell",
+                      "key": "decisions/shown/accepted/option/cache/in-memory/verdict",
+                      "text": "Verdict",
+                      "children": [
+                        {
+                          "kind": "Pill",
+                          "key": "decisions/shown/accepted/option/cache/in-memory/verdict/pill",
+                          "tone": "good",
+                          "text": "accepted",
+                          "glyph": "✓"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Cell",
+                      "key": "decisions/shown/accepted/option/cache/in-memory/why",
+                      "text": "Why",
+                      "children": [
+                        {
+                          "kind": "Group",
+                          "key": "decisions/shown/accepted/option/cache/in-memory/why/text",
+                          "place": {
+                            "kind": "wrap"
+                          },
+                          "children": [
+                            {
+                              "kind": "Text",
+                              "key": "decisions/shown/accepted/option/cache/in-memory/why/text/1",
+                              "text": "It needs no file."
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "Legend",
+          "key": "decisions/legend/systems",
+          "text": "Systems",
+          "children": [
+            {
+              "kind": "Group",
+              "key": "decisions/legend/systems/system-2",
+              "place": {
+                "kind": "wrap"
+              },
+              "children": [
+                {
+                  "kind": "Box",
+                  "key": "decisions/legend/systems/system-2/sample",
+                  "tone": "system-2"
+                },
+                {
+                  "kind": "Text",
+                  "key": "decisions/legend/systems/system-2/words",
+                  "text": "Reader",
+                  "role": "label"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "Legend",
+          "key": "decisions/legend/options",
+          "text": "Options",
+          "children": [
+            {
+              "kind": "Group",
+              "key": "decisions/legend/options/accepted",
+              "place": {
+                "kind": "wrap"
+              },
+              "children": [
+                {
+                  "kind": "Box",
+                  "key": "decisions/legend/options/accepted/sample",
+                  "tone": "good"
+                },
+                {
+                  "kind": "Text",
+                  "key": "decisions/legend/options/accepted/words",
+                  "text": "✓ accepted, the option the verdict took",
+                  "role": "label"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "Tab",
+      "key": "tab/as-built",
+      "text": "As built",
+      "children": [
+        {
+          "kind": "Tab",
+          "key": "tab/as-built/final",
+          "text": "Final state",
+          "children": [
+            {
+              "kind": "Text",
+              "key": "final/lede",
+              "text": "The verdict is never edited to match what was built: every difference lives here."
+            },
+            {
+              "kind": "Group",
+              "key": "final/shown",
+              "children": [
+                {
+                  "kind": "Tab",
+                  "key": "final/shown/all",
+                  "text": "all 2",
+                  "children": [
+                    {
+                      "kind": "Card",
+                      "key": "final/shown/all/row/cache",
+                      "tone": "system-2",
+                      "subject": "other-owner/.example-boards#35",
+                      "action": {
+                        "kind": "select",
+                        "keys": [
+                          "other-owner/.example-boards#35"
+                        ]
+                      },
+                      "text": "1 · The cache",
+                      "children": [
+                        {
+                          "kind": "Group",
+                          "key": "final/shown/all/row/cache/state",
+                          "place": {
+                            "kind": "wrap"
+                          },
+                          "children": [
+                            {
+                              "kind": "Pill",
+                              "key": "final/shown/all/row/cache/state/pill",
+                              "tone": "good",
+                              "text": "landed",
+                              "glyph": "✓"
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "Group",
+                          "key": "final/shown/all/row/cache/issue",
+                          "place": {
+                            "kind": "wrap"
+                          },
+                          "children": [
+                            {
+                              "kind": "Label",
+                              "key": "final/shown/all/row/cache/issue/label",
+                              "text": "issue"
+                            },
+                            {
+                              "kind": "Chip",
+                              "key": "final/shown/all/row/cache/issue/chip",
+                              "action": {
+                                "kind": "openLink",
+                                "href": "https://github.com/other-owner/.example-boards/issues/35"
+                              },
+                              "text": "#35"
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "Group",
+                          "key": "final/shown/all/row/cache/landing",
+                          "place": {
+                            "kind": "wrap"
+                          },
+                          "children": [
+                            {
+                              "kind": "Chip",
+                              "key": "final/shown/all/row/cache/landing/pull-request",
+                              "action": {
+                                "kind": "openLink",
+                                "href": "https://github.com/other-owner/.example-boards/pull/39"
+                              },
+                              "text": "PR #39"
+                            },
+                            {
+                              "kind": "Chip",
+                              "key": "final/shown/all/row/cache/landing/merge",
+                              "action": {
+                                "kind": "openLink",
+                                "href": "https://github.com/other-owner/.example-boards/commit/3d4e5f6"
+                              },
+                              "text": "merge 3d4e5f6"
+                            },
+                            {
+                              "kind": "Group",
+                              "key": "final/shown/all/row/cache/landing/with",
+                              "place": {
+                                "kind": "wrap"
+                              },
+                              "children": [
+                                {
+                                  "kind": "Label",
+                                  "key": "final/shown/all/row/cache/landing/with/label",
+                                  "text": "landed together with"
+                                },
+                                {
+                                  "kind": "Chip",
+                                  "key": "final/shown/all/row/cache/landing/with/#38",
+                                  "action": {
+                                    "kind": "openLink",
+                                    "href": "https://github.com/other-owner/.example-boards/issues/38"
+                                  },
+                                  "text": "#38"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "Group",
+                          "key": "final/shown/all/row/cache/text",
+                          "place": {
+                            "kind": "wrap"
+                          },
+                          "children": [
+                            {
+                              "kind": "Text",
+                              "key": "final/shown/all/row/cache/text/1",
+                              "text": "The last hundred records are kept."
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Card",
+                      "key": "final/shown/all/row/limits",
+                      "subject": "other-owner/example-lib#36",
+                      "action": {
+                        "kind": "select",
+                        "keys": [
+                          "other-owner/example-lib#36"
+                        ]
+                      },
+                      "text": "2 · Its limits",
+                      "children": [
+                        {
+                          "kind": "Group",
+                          "key": "final/shown/all/row/limits/state",
+                          "place": {
+                            "kind": "wrap"
+                          },
+                          "children": [
+                            {
+                              "kind": "Pill",
+                              "key": "final/shown/all/row/limits/state/pill",
+                              "tone": "good",
+                              "text": "landed",
+                              "glyph": "✓"
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "Group",
+                          "key": "final/shown/all/row/limits/issue",
+                          "place": {
+                            "kind": "wrap"
+                          },
+                          "children": [
+                            {
+                              "kind": "Label",
+                              "key": "final/shown/all/row/limits/issue/label",
+                              "text": "issue"
+                            },
+                            {
+                              "kind": "Chip",
+                              "key": "final/shown/all/row/limits/issue/chip",
+                              "action": {
+                                "kind": "openLink",
+                                "href": "https://github.com/other-owner/example-lib/issues/36"
+                              },
+                              "text": "example-lib#36"
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "Group",
+                          "key": "final/shown/all/row/limits/landing",
+                          "place": {
+                            "kind": "wrap"
+                          },
+                          "children": [
+                            {
+                              "kind": "Chip",
+                              "key": "final/shown/all/row/limits/landing/pull-request",
+                              "action": {
+                                "kind": "openLink",
+                                "href": "https://github.com/other-owner/example-lib/pull/37"
+                              },
+                              "text": "PR #37"
+                            },
+                            {
+                              "kind": "Chip",
+                              "key": "final/shown/all/row/limits/landing/merge",
+                              "action": {
+                                "kind": "openLink",
+                                "href": "https://github.com/other-owner/example-lib/commit/4e5f6a7"
+                              },
+                              "text": "merge 4e5f6a7"
+                            },
+                            {
+                              "kind": "Group",
+                              "key": "final/shown/all/row/limits/landing/with",
+                              "place": {
+                                "kind": "wrap"
+                              },
+                              "children": [
+                                {
+                                  "kind": "Label",
+                                  "key": "final/shown/all/row/limits/landing/with/label",
+                                  "text": "landed together with"
+                                },
+                                {
+                                  "kind": "Chip",
+                                  "key": "final/shown/all/row/limits/landing/with/other-owner/example-lib#33",
+                                  "action": {
+                                    "kind": "openLink",
+                                    "href": "https://github.com/other-owner/example-lib/issues/33"
+                                  },
+                                  "text": "example-lib#33"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "Group",
+                          "key": "final/shown/all/row/limits/text",
+                          "place": {
+                            "kind": "wrap"
+                          },
+                          "children": [
+                            {
+                              "kind": "Text",
+                              "key": "final/shown/all/row/limits/text/1",
+                              "text": "A cache takes its bound from its caller."
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "Tab",
+                  "key": "final/shown/landed",
+                  "text": "landed 2",
+                  "children": [
+                    {
+                      "kind": "Card",
+                      "key": "final/shown/landed/row/cache",
+                      "tone": "system-2",
+                      "subject": "other-owner/.example-boards#35",
+                      "action": {
+                        "kind": "select",
+                        "keys": [
+                          "other-owner/.example-boards#35"
+                        ]
+                      },
+                      "text": "1 · The cache",
+                      "children": [
+                        {
+                          "kind": "Group",
+                          "key": "final/shown/landed/row/cache/state",
+                          "place": {
+                            "kind": "wrap"
+                          },
+                          "children": [
+                            {
+                              "kind": "Pill",
+                              "key": "final/shown/landed/row/cache/state/pill",
+                              "tone": "good",
+                              "text": "landed",
+                              "glyph": "✓"
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "Group",
+                          "key": "final/shown/landed/row/cache/issue",
+                          "place": {
+                            "kind": "wrap"
+                          },
+                          "children": [
+                            {
+                              "kind": "Label",
+                              "key": "final/shown/landed/row/cache/issue/label",
+                              "text": "issue"
+                            },
+                            {
+                              "kind": "Chip",
+                              "key": "final/shown/landed/row/cache/issue/chip",
+                              "action": {
+                                "kind": "openLink",
+                                "href": "https://github.com/other-owner/.example-boards/issues/35"
+                              },
+                              "text": "#35"
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "Group",
+                          "key": "final/shown/landed/row/cache/landing",
+                          "place": {
+                            "kind": "wrap"
+                          },
+                          "children": [
+                            {
+                              "kind": "Chip",
+                              "key": "final/shown/landed/row/cache/landing/pull-request",
+                              "action": {
+                                "kind": "openLink",
+                                "href": "https://github.com/other-owner/.example-boards/pull/39"
+                              },
+                              "text": "PR #39"
+                            },
+                            {
+                              "kind": "Chip",
+                              "key": "final/shown/landed/row/cache/landing/merge",
+                              "action": {
+                                "kind": "openLink",
+                                "href": "https://github.com/other-owner/.example-boards/commit/3d4e5f6"
+                              },
+                              "text": "merge 3d4e5f6"
+                            },
+                            {
+                              "kind": "Group",
+                              "key": "final/shown/landed/row/cache/landing/with",
+                              "place": {
+                                "kind": "wrap"
+                              },
+                              "children": [
+                                {
+                                  "kind": "Label",
+                                  "key": "final/shown/landed/row/cache/landing/with/label",
+                                  "text": "landed together with"
+                                },
+                                {
+                                  "kind": "Chip",
+                                  "key": "final/shown/landed/row/cache/landing/with/#38",
+                                  "action": {
+                                    "kind": "openLink",
+                                    "href": "https://github.com/other-owner/.example-boards/issues/38"
+                                  },
+                                  "text": "#38"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "Group",
+                          "key": "final/shown/landed/row/cache/text",
+                          "place": {
+                            "kind": "wrap"
+                          },
+                          "children": [
+                            {
+                              "kind": "Text",
+                              "key": "final/shown/landed/row/cache/text/1",
+                              "text": "The last hundred records are kept."
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Card",
+                      "key": "final/shown/landed/row/limits",
+                      "subject": "other-owner/example-lib#36",
+                      "action": {
+                        "kind": "select",
+                        "keys": [
+                          "other-owner/example-lib#36"
+                        ]
+                      },
+                      "text": "2 · Its limits",
+                      "children": [
+                        {
+                          "kind": "Group",
+                          "key": "final/shown/landed/row/limits/state",
+                          "place": {
+                            "kind": "wrap"
+                          },
+                          "children": [
+                            {
+                              "kind": "Pill",
+                              "key": "final/shown/landed/row/limits/state/pill",
+                              "tone": "good",
+                              "text": "landed",
+                              "glyph": "✓"
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "Group",
+                          "key": "final/shown/landed/row/limits/issue",
+                          "place": {
+                            "kind": "wrap"
+                          },
+                          "children": [
+                            {
+                              "kind": "Label",
+                              "key": "final/shown/landed/row/limits/issue/label",
+                              "text": "issue"
+                            },
+                            {
+                              "kind": "Chip",
+                              "key": "final/shown/landed/row/limits/issue/chip",
+                              "action": {
+                                "kind": "openLink",
+                                "href": "https://github.com/other-owner/example-lib/issues/36"
+                              },
+                              "text": "example-lib#36"
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "Group",
+                          "key": "final/shown/landed/row/limits/landing",
+                          "place": {
+                            "kind": "wrap"
+                          },
+                          "children": [
+                            {
+                              "kind": "Chip",
+                              "key": "final/shown/landed/row/limits/landing/pull-request",
+                              "action": {
+                                "kind": "openLink",
+                                "href": "https://github.com/other-owner/example-lib/pull/37"
+                              },
+                              "text": "PR #37"
+                            },
+                            {
+                              "kind": "Chip",
+                              "key": "final/shown/landed/row/limits/landing/merge",
+                              "action": {
+                                "kind": "openLink",
+                                "href": "https://github.com/other-owner/example-lib/commit/4e5f6a7"
+                              },
+                              "text": "merge 4e5f6a7"
+                            },
+                            {
+                              "kind": "Group",
+                              "key": "final/shown/landed/row/limits/landing/with",
+                              "place": {
+                                "kind": "wrap"
+                              },
+                              "children": [
+                                {
+                                  "kind": "Label",
+                                  "key": "final/shown/landed/row/limits/landing/with/label",
+                                  "text": "landed together with"
+                                },
+                                {
+                                  "kind": "Chip",
+                                  "key": "final/shown/landed/row/limits/landing/with/other-owner/example-lib#33",
+                                  "action": {
+                                    "kind": "openLink",
+                                    "href": "https://github.com/other-owner/example-lib/issues/33"
+                                  },
+                                  "text": "example-lib#33"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "Group",
+                          "key": "final/shown/landed/row/limits/text",
+                          "place": {
+                            "kind": "wrap"
+                          },
+                          "children": [
+                            {
+                              "kind": "Text",
+                              "key": "final/shown/landed/row/limits/text/1",
+                              "text": "A cache takes its bound from its caller."
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "Panel",
+              "key": "final/changes",
+              "text": "Consequences: changes from the plan · 0",
+              "children": [
+                {
+                  "kind": "Text",
+                  "key": "final/changes/lede",
+                  "text": "How the consequences differed from the plan; Consequences shows them as they now stand."
+                },
+                {
+                  "kind": "Group",
+                  "key": "final/changes/state",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Pill",
+                      "key": "final/changes/state/pill",
+                      "tone": "good",
+                      "text": "as built",
+                      "glyph": "✓"
+                    },
+                    {
+                      "kind": "Text",
+                      "key": "final/changes/state/words",
+                      "text": "Reconciled with the build."
+                    }
+                  ]
+                },
+                {
+                  "kind": "Group",
+                  "key": "final/changes/own",
+                  "children": [
+                    {
+                      "kind": "Label",
+                      "key": "final/changes/own/label",
+                      "text": "The initiative"
+                    },
+                    {
+                      "kind": "Group",
+                      "key": "final/changes/own/none",
+                      "place": {
+                        "kind": "wrap"
+                      },
+                      "children": [
+                        {
+                          "kind": "Text",
+                          "key": "final/changes/own/none/words",
+                          "text": "None: the impact as built is the impact the plan recorded."
+                        },
+                        {
+                          "kind": "Text",
+                          "key": "final/changes/own/none/source",
+                          "text": "Source"
+                        },
+                        {
+                          "kind": "CodeLabel",
+                          "key": "final/changes/own/none/ref",
+                          "action": {
+                            "kind": "openFile",
+                            "path": "docs/plans/18-reader-cache/impact.md"
+                          },
+                          "text": "impact.md"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Group",
+                      "key": "final/changes/own/missing",
+                      "state": "planned",
+                      "place": {
+                        "kind": "wrap"
+                      },
+                      "children": [
+                        {
+                          "kind": "Text",
+                          "key": "final/changes/own/missing/before",
+                          "text": "Not recorded yet:"
+                        },
+                        {
+                          "kind": "Text",
+                          "key": "final/changes/own/missing/unit/cache",
+                          "subject": "other-owner/.example-boards#35",
+                          "action": {
+                            "kind": "select",
+                            "keys": [
+                              "other-owner/.example-boards#35"
+                            ]
+                          },
+                          "text": "1. The cache"
+                        },
+                        {
+                          "kind": "Text",
+                          "key": "final/changes/own/missing/unit/limits",
+                          "subject": "other-owner/example-lib#36",
+                          "action": {
+                            "kind": "select",
+                            "keys": [
+                              "other-owner/example-lib#36"
+                            ]
+                          },
+                          "text": "2. Its limits"
+                        },
+                        {
+                          "kind": "Text",
+                          "key": "final/changes/own/missing/after",
+                          "text": "have landed, and their effect on the initiative's impact is not recorded."
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "Group",
+                  "key": "final/changes/units",
+                  "children": [
+                    {
+                      "kind": "Label",
+                      "key": "final/changes/units/label",
+                      "text": "Units"
+                    },
+                    {
+                      "kind": "Group",
+                      "key": "final/changes/units/none",
+                      "place": {
+                        "kind": "wrap"
+                      },
+                      "children": [
+                        {
+                          "kind": "Text",
+                          "key": "final/changes/units/none/words",
+                          "text": "Reconciled with no change from the planned impact:"
+                        },
+                        {
+                          "kind": "Text",
+                          "key": "final/changes/units/none/unit/cache",
+                          "subject": "other-owner/.example-boards#35",
+                          "action": {
+                            "kind": "select",
+                            "keys": [
+                              "other-owner/.example-boards#35"
+                            ]
+                          },
+                          "text": "1. The cache"
+                        },
+                        {
+                          "kind": "Text",
+                          "key": "final/changes/units/none/unit/limits",
+                          "subject": "other-owner/example-lib#36",
+                          "action": {
+                            "kind": "select",
+                            "keys": [
+                              "other-owner/example-lib#36"
+                            ]
+                          },
+                          "text": "2. Its limits"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "Legend",
+              "key": "final/legend/systems",
+              "text": "Systems",
+              "children": [
+                {
+                  "kind": "Group",
+                  "key": "final/legend/systems/system-2",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Box",
+                      "key": "final/legend/systems/system-2/sample",
+                      "tone": "system-2"
+                    },
+                    {
+                      "kind": "Text",
+                      "key": "final/legend/systems/system-2/words",
+                      "text": "Reader",
+                      "role": "label"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Group",
+                  "key": "final/legend/systems/neutral",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Box",
+                      "key": "final/legend/systems/neutral/sample"
+                    },
+                    {
+                      "kind": "Text",
+                      "key": "final/legend/systems/neutral/words",
+                      "text": "no system colour",
+                      "role": "label"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "Legend",
+              "key": "final/legend/reconciliation",
+              "text": "The consequences",
+              "children": [
+                {
+                  "kind": "Group",
+                  "key": "final/legend/reconciliation/as-built",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Box",
+                      "key": "final/legend/reconciliation/as-built/sample",
+                      "tone": "good"
+                    },
+                    {
+                      "kind": "Text",
+                      "key": "final/legend/reconciliation/as-built/words",
+                      "text": "✓ as built, impact as built: reconciled with the build",
+                      "role": "label"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Group",
+                  "key": "final/legend/reconciliation/missing",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Box",
+                      "key": "final/legend/reconciliation/missing/sample",
+                      "state": "planned"
+                    },
+                    {
+                      "kind": "Text",
+                      "key": "final/legend/reconciliation/missing/words",
+                      "text": "a landed unit whose effect on the impact is not recorded yet",
+                      "role": "label"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "Legend",
+              "key": "final/legend/states",
+              "text": "States",
+              "children": [
+                {
+                  "kind": "Group",
+                  "key": "final/legend/states/landed",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Box",
+                      "key": "final/legend/states/landed/sample",
+                      "tone": "good"
+                    },
+                    {
+                      "kind": "Text",
+                      "key": "final/legend/states/landed/words",
+                      "text": "✓ landed, merged into the default branch",
+                      "role": "label"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "Tab",
+          "key": "tab/as-built/who",
+          "text": "Who feels it",
+          "children": [
+            {
+              "kind": "Text",
+              "key": "who/lede",
+              "text": "Each party Orbit is a kind of party further from the change."
+            },
+            {
+              "kind": "Group",
+              "key": "who/summary",
+              "place": {
+                "kind": "wrap"
+              },
+              "children": [
+                {
+                  "kind": "Text",
+                  "key": "who/summary/1",
+                  "text": "A second read costs nothing, and a cache never grows past its bound."
+                }
+              ]
+            },
+            {
+              "kind": "Group",
+              "key": "who/board",
+              "place": {
+                "kind": "grid",
+                "columns": 2
+              },
+              "children": [
+                {
+                  "kind": "Group",
+                  "key": "who/reach",
+                  "children": [
+                    {
+                      "kind": "Orbit",
+                      "key": "who/orbit",
+                      "text": "#18",
+                      "children": [
+                        {
+                          "kind": "Group",
+                          "key": "who/orbit/systems",
+                          "children": []
+                        },
+                        {
+                          "kind": "Group",
+                          "key": "who/orbit/artifacts",
+                          "children": []
+                        },
+                        {
+                          "kind": "Group",
+                          "key": "who/orbit/others",
+                          "children": [
+                            {
+                              "kind": "Chip",
+                              "key": "who/orbit/others/1",
+                              "tone": "system-2",
+                              "subject": "consequence:downstream/1",
+                              "action": {
+                                "kind": "select",
+                                "keys": [
+                                  "consequence:downstream/1"
+                                ]
+                              },
+                              "text": "1"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Text",
+                      "key": "who/tracks",
+                      "text": "From the change outwards: systems; published artifacts; repositories, consumers, operators.",
+                      "role": "caption"
+                    },
+                    {
+                      "kind": "Group",
+                      "key": "who/release",
+                      "children": [
+                        {
+                          "kind": "Badge",
+                          "key": "who/release/badge",
+                          "text": "version · feat · a feature release · reader 0.3.0"
+                        },
+                        {
+                          "kind": "Group",
+                          "key": "who/release/note",
+                          "place": {
+                            "kind": "wrap"
+                          },
+                          "children": [
+                            {
+                              "kind": "Text",
+                              "key": "who/release/note/1",
+                              "text": "Both units go out in one release."
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "Group",
+                  "key": "who/list",
+                  "children": [
+                    {
+                      "kind": "Row",
+                      "key": "who/list/1",
+                      "tone": "system-2",
+                      "subject": "consequence:downstream/1",
+                      "action": {
+                        "kind": "select",
+                        "keys": [
+                          "consequence:downstream/1"
+                        ]
+                      },
+                      "text": "1 · Programs that read a file twice",
+                      "children": [
+                        {
+                          "kind": "Cell",
+                          "key": "who/list/1/kind",
+                          "text": "Kind",
+                          "children": [
+                            {
+                              "kind": "Tag",
+                              "key": "who/list/1/kind/tag",
+                              "text": "consumer"
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "Cell",
+                          "key": "who/list/1/effect",
+                          "text": "Effect",
+                          "children": [
+                            {
+                              "kind": "Pill",
+                              "key": "who/list/1/effect/pill",
+                              "text": "additive",
+                              "glyph": "+"
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "Cell",
+                          "key": "who/list/1/what",
+                          "text": "What it is",
+                          "children": [
+                            {
+                              "kind": "Group",
+                              "key": "who/list/1/what/text",
+                              "place": {
+                                "kind": "wrap"
+                              },
+                              "children": [
+                                {
+                                  "kind": "Text",
+                                  "key": "who/list/1/what/text/1",
+                                  "text": "The second read is fast."
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "Legend",
+              "key": "who/legend/parties",
+              "text": "The Orbit",
+              "children": [
+                {
+                  "kind": "Group",
+                  "key": "who/legend/parties/centre",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Box",
+                      "key": "who/legend/parties/centre/sample",
+                      "corners": "round"
+                    },
+                    {
+                      "kind": "Text",
+                      "key": "who/legend/parties/centre/words",
+                      "text": "the change, at the centre",
+                      "role": "label"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Group",
+                  "key": "who/legend/parties/track",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Text",
+                      "key": "who/legend/parties/track/words",
+                      "text": "a party Orbit: one kind of party, further from the change outwards",
+                      "role": "label"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "Legend",
+              "key": "who/legend/systems",
+              "text": "Systems",
+              "children": [
+                {
+                  "kind": "Group",
+                  "key": "who/legend/systems/system-2",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Box",
+                      "key": "who/legend/systems/system-2/sample",
+                      "tone": "system-2"
+                    },
+                    {
+                      "kind": "Text",
+                      "key": "who/legend/systems/system-2/words",
+                      "text": "Reader",
+                      "role": "label"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "Legend",
+              "key": "who/legend/effects",
+              "text": "Effects downstream",
+              "children": [
+                {
+                  "kind": "Group",
+                  "key": "who/legend/effects/additive",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Box",
+                      "key": "who/legend/effects/additive/sample"
+                    },
+                    {
+                      "kind": "Text",
+                      "key": "who/legend/effects/additive/words",
+                      "text": "+ additive, effect downstream",
+                      "role": "label"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "Legend",
+              "key": "who/legend/release",
+              "text": "The release",
+              "children": [
+                {
+                  "kind": "Group",
+                  "key": "who/legend/release/version",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Text",
+                      "key": "who/legend/release/version/words",
+                      "text": "version · …, the release this change takes",
+                      "role": "label"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "Tab",
+          "key": "tab/as-built/consequences",
+          "text": "Consequences",
+          "children": [
+            {
+              "kind": "Text",
+              "key": "consequences/lede",
+              "text": "The change's impact as best known now. How it differed from the plan is under Final state."
+            },
+            {
+              "kind": "Group",
+              "key": "consequences/head",
+              "place": {
+                "kind": "wrap"
+              },
+              "children": [
+                {
+                  "kind": "Badge",
+                  "key": "consequences/head/release",
+                  "text": "version · feat · a feature release · reader 0.3.0"
+                },
+                {
+                  "kind": "Group",
+                  "key": "consequences/head/note",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Text",
+                      "key": "consequences/head/note/1",
+                      "text": "Both units go out in one release."
+                    }
+                  ]
+                },
+                {
+                  "kind": "Group",
+                  "key": "consequences/head/source",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Label",
+                      "key": "consequences/head/source/label",
+                      "text": "source"
+                    },
+                    {
+                      "kind": "CodeLabel",
+                      "key": "consequences/head/source/ref",
+                      "action": {
+                        "kind": "openFile",
+                        "path": "docs/plans/18-reader-cache/impact.md"
+                      },
+                      "text": "impact.md"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Group",
+                  "key": "consequences/head/link",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Label",
+                      "key": "consequences/head/link/label",
+                      "text": "detail"
+                    },
+                    {
+                      "kind": "CodeLabel",
+                      "key": "consequences/head/link/ref",
+                      "action": {
+                        "kind": "openFile",
+                        "path": "docs/plans/18-reader-cache/impact.md"
+                      },
+                      "text": "impact.md"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "Group",
+              "key": "consequences/summary",
+              "place": {
+                "kind": "wrap"
+              },
+              "children": [
+                {
+                  "kind": "Text",
+                  "key": "consequences/summary/1",
+                  "text": "A second read costs nothing, and a cache never grows past its bound."
+                }
+              ]
+            },
+            {
+              "kind": "Panel",
+              "key": "consequences/downstream",
+              "text": "Downstream effects · 1",
+              "children": [
+                {
+                  "kind": "Text",
+                  "key": "consequences/downstream/question",
+                  "text": "Who or what downstream is affected: consumers, other systems and repositories, published artifacts.",
+                  "role": "caption"
+                },
+                {
+                  "kind": "Card",
+                  "key": "consequences/downstream/1",
+                  "tone": "system-2",
+                  "subject": "consequence:downstream/1",
+                  "action": {
+                    "kind": "select",
+                    "keys": [
+                      "consequence:downstream/1"
+                    ]
+                  },
+                  "text": "Programs that read a file twice",
+                  "children": [
+                    {
+                      "kind": "Group",
+                      "key": "consequences/downstream/1/line",
+                      "place": {
+                        "kind": "wrap"
+                      },
+                      "children": [
+                        {
+                          "kind": "Tag",
+                          "key": "consequences/downstream/1/line/kind",
+                          "text": "consumer"
+                        },
+                        {
+                          "kind": "Pill",
+                          "key": "consequences/downstream/1/line/effect",
+                          "text": "additive",
+                          "glyph": "+"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Group",
+                      "key": "consequences/downstream/1/text",
+                      "place": {
+                        "kind": "wrap"
+                      },
+                      "children": [
+                        {
+                          "kind": "Text",
+                          "key": "consequences/downstream/1/text/1",
+                          "text": "The second read is fast."
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Group",
+                      "key": "consequences/downstream/1/link",
+                      "place": {
+                        "kind": "wrap"
+                      },
+                      "children": [
+                        {
+                          "kind": "Label",
+                          "key": "consequences/downstream/1/link/label",
+                          "text": "detail"
+                        },
+                        {
+                          "kind": "CodeLabel",
+                          "key": "consequences/downstream/1/link/ref",
+                          "action": {
+                            "kind": "openFile",
+                            "path": "docs/plans/18-reader-cache/impact.md"
+                          },
+                          "text": "impact.md"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "Panel",
+              "key": "consequences/adaptation",
+              "text": "Adaptation requirements · 0",
+              "children": [
+                {
+                  "kind": "Text",
+                  "key": "consequences/adaptation/question",
+                  "text": "What a consumer or another system must change to adopt it.",
+                  "role": "caption"
+                },
+                {
+                  "kind": "Text",
+                  "key": "consequences/adaptation/none",
+                  "text": "None recorded."
+                }
+              ]
+            },
+            {
+              "kind": "Panel",
+              "key": "consequences/api",
+              "text": "API changes · 0",
+              "children": [
+                {
+                  "kind": "Text",
+                  "key": "consequences/api/question",
+                  "text": "Public surface added, changed, deprecated or removed, with its stability tier where known.",
+                  "role": "caption"
+                },
+                {
+                  "kind": "Text",
+                  "key": "consequences/api/none",
+                  "text": "None recorded."
+                }
+              ]
+            },
+            {
+              "kind": "Panel",
+              "key": "consequences/conversion",
+              "text": "Conversion steps · 0",
+              "children": [
+                {
+                  "kind": "Text",
+                  "key": "consequences/conversion/question",
+                  "text": "The ordered migration steps a consumer follows.",
+                  "role": "caption"
+                },
+                {
+                  "kind": "Text",
+                  "key": "consequences/conversion/none",
+                  "text": "None recorded."
+                }
+              ]
+            },
+            {
+              "kind": "Panel",
+              "key": "consequences/units",
+              "text": "Units · 2 of 2 recorded",
+              "children": [
+                {
+                  "kind": "Text",
+                  "key": "consequences/units/question",
+                  "text": "Each unit's own impact in a sentence or two; its board holds the rest.",
+                  "role": "caption"
+                },
+                {
+                  "kind": "Card",
+                  "key": "consequences/units/unit/cache",
+                  "tone": "system-2",
+                  "subject": "other-owner/.example-boards#35",
+                  "action": {
+                    "kind": "select",
+                    "keys": [
+                      "other-owner/.example-boards#35"
+                    ]
+                  },
+                  "text": "1. cache",
+                  "children": [
+                    {
+                      "kind": "Group",
+                      "key": "consequences/units/unit/cache/line",
+                      "place": {
+                        "kind": "wrap"
+                      },
+                      "children": [
+                        {
+                          "kind": "Badge",
+                          "key": "consequences/units/unit/cache/line/release",
+                          "text": "version · feat · a feature release · new, unreleased · reader-cache 0.1.0"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Group",
+                      "key": "consequences/units/unit/cache/text",
+                      "place": {
+                        "kind": "wrap"
+                      },
+                      "children": [
+                        {
+                          "kind": "Text",
+                          "key": "consequences/units/unit/cache/text/1",
+                          "text": "The reader gains a cache of a hundred records."
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Group",
+                      "key": "consequences/units/unit/cache/link",
+                      "place": {
+                        "kind": "wrap"
+                      },
+                      "children": [
+                        {
+                          "kind": "Label",
+                          "key": "consequences/units/unit/cache/link/label",
+                          "text": "detail"
+                        },
+                        {
+                          "kind": "CodeLabel",
+                          "key": "consequences/units/unit/cache/link/ref",
+                          "action": {
+                            "kind": "openFile",
+                            "path": "docs/plans/18-reader-cache/35-cache/impact.md"
+                          },
+                          "text": "35-cache/impact.md"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "Card",
+                  "key": "consequences/units/unit/limits",
+                  "subject": "other-owner/example-lib#36",
+                  "action": {
+                    "kind": "select",
+                    "keys": [
+                      "other-owner/example-lib#36"
+                    ]
+                  },
+                  "text": "2. limits",
+                  "children": [
+                    {
+                      "kind": "Group",
+                      "key": "consequences/units/unit/limits/line",
+                      "place": {
+                        "kind": "wrap"
+                      },
+                      "children": [
+                        {
+                          "kind": "Badge",
+                          "key": "consequences/units/unit/limits/line/release",
+                          "text": "version · no version moves · nothing published"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Group",
+                      "key": "consequences/units/unit/limits/text",
+                      "place": {
+                        "kind": "wrap"
+                      },
+                      "children": [
+                        {
+                          "kind": "Text",
+                          "key": "consequences/units/unit/limits/text/1",
+                          "text": "The bound is a number its caller gives."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "Legend",
+              "key": "consequences/legend/systems",
+              "text": "Systems",
+              "children": [
+                {
+                  "kind": "Group",
+                  "key": "consequences/legend/systems/system-2",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Box",
+                      "key": "consequences/legend/systems/system-2/sample",
+                      "tone": "system-2"
+                    },
+                    {
+                      "kind": "Text",
+                      "key": "consequences/legend/systems/system-2/words",
+                      "text": "Reader",
+                      "role": "label"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Group",
+                  "key": "consequences/legend/systems/neutral",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Box",
+                      "key": "consequences/legend/systems/neutral/sample"
+                    },
+                    {
+                      "kind": "Text",
+                      "key": "consequences/legend/systems/neutral/words",
+                      "text": "outside this repository's systems",
+                      "role": "label"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "Legend",
+              "key": "consequences/legend/effects",
+              "text": "Effects downstream",
+              "children": [
+                {
+                  "kind": "Group",
+                  "key": "consequences/legend/effects/additive",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Box",
+                      "key": "consequences/legend/effects/additive/sample"
+                    },
+                    {
+                      "kind": "Text",
+                      "key": "consequences/legend/effects/additive/words",
+                      "text": "+ additive, effect downstream",
+                      "role": "label"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "Legend",
+              "key": "consequences/legend/release",
+              "text": "The release",
+              "children": [
+                {
+                  "kind": "Group",
+                  "key": "consequences/legend/release/version",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Text",
+                      "key": "consequences/legend/release/version/words",
+                      "text": "version · …, the release this change takes; new, unreleased: the artifact has no release yet, so no existing version moves; nothing published: the change touches no published artifact, so no version moves",
+                      "role": "label"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "Tab",
+      "key": "tab/tests",
+      "text": "Tests",
+      "children": [
+        {
+          "kind": "Text",
+          "key": "tests/lede",
+          "text": "Every unit's tests, summed."
+        },
+        {
+          "kind": "Group",
+          "key": "tests/lists",
+          "children": [
+            {
+              "kind": "Tab",
+              "key": "tab/tests/added",
+              "text": "Added 0",
+              "children": [
+                {
+                  "kind": "Group",
+                  "key": "tests/added/units",
+                  "children": [
+                    {
+                      "kind": "Group",
+                      "key": "tests/added/units/rest",
+                      "place": {
+                        "kind": "wrap"
+                      },
+                      "children": [
+                        {
+                          "kind": "Text",
+                          "key": "tests/added/units/rest/words",
+                          "text": "No unit records any tests yet:"
+                        },
+                        {
+                          "kind": "Chip",
+                          "key": "tests/added/units/rest/unit/cache",
+                          "action": {
+                            "kind": "openLink",
+                            "href": "https://github.com/other-owner/.example-boards/issues/35"
+                          },
+                          "text": "#35"
+                        },
+                        {
+                          "kind": "Chip",
+                          "key": "tests/added/units/rest/unit/limits",
+                          "action": {
+                            "kind": "openLink",
+                            "href": "https://github.com/other-owner/example-lib/issues/36"
+                          },
+                          "text": "example-lib#36"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "Text",
+                  "key": "tests/added/none",
+                  "text": "None recorded on its units' boards."
+                }
+              ]
+            },
+            {
+              "kind": "Tab",
+              "key": "tab/tests/amended",
+              "text": "Amended 0",
+              "children": [
+                {
+                  "kind": "Group",
+                  "key": "tests/amended/units",
+                  "children": [
+                    {
+                      "kind": "Group",
+                      "key": "tests/amended/units/rest",
+                      "place": {
+                        "kind": "wrap"
+                      },
+                      "children": [
+                        {
+                          "kind": "Text",
+                          "key": "tests/amended/units/rest/words",
+                          "text": "No unit records any tests yet:"
+                        },
+                        {
+                          "kind": "Chip",
+                          "key": "tests/amended/units/rest/unit/cache",
+                          "action": {
+                            "kind": "openLink",
+                            "href": "https://github.com/other-owner/.example-boards/issues/35"
+                          },
+                          "text": "#35"
+                        },
+                        {
+                          "kind": "Chip",
+                          "key": "tests/amended/units/rest/unit/limits",
+                          "action": {
+                            "kind": "openLink",
+                            "href": "https://github.com/other-owner/example-lib/issues/36"
+                          },
+                          "text": "example-lib#36"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "Text",
+                  "key": "tests/amended/none",
+                  "text": "None recorded on its units' boards."
+                }
+              ]
+            },
+            {
+              "kind": "Tab",
+              "key": "tab/tests/relevant",
+              "text": "Relevant 0",
+              "children": [
+                {
+                  "kind": "Group",
+                  "key": "tests/relevant/units",
+                  "children": [
+                    {
+                      "kind": "Group",
+                      "key": "tests/relevant/units/rest",
+                      "place": {
+                        "kind": "wrap"
+                      },
+                      "children": [
+                        {
+                          "kind": "Text",
+                          "key": "tests/relevant/units/rest/words",
+                          "text": "No unit records any tests yet:"
+                        },
+                        {
+                          "kind": "Chip",
+                          "key": "tests/relevant/units/rest/unit/cache",
+                          "action": {
+                            "kind": "openLink",
+                            "href": "https://github.com/other-owner/.example-boards/issues/35"
+                          },
+                          "text": "#35"
+                        },
+                        {
+                          "kind": "Chip",
+                          "key": "tests/relevant/units/rest/unit/limits",
+                          "action": {
+                            "kind": "openLink",
+                            "href": "https://github.com/other-owner/example-lib/issues/36"
+                          },
+                          "text": "example-lib#36"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "Text",
+                  "key": "tests/relevant/none",
+                  "text": "None recorded on its units' boards."
+                }
+              ]
+            },
+            {
+              "kind": "Tab",
+              "key": "tab/tests/other",
+              "text": "Other 0",
+              "children": [
+                {
+                  "kind": "Group",
+                  "key": "tests/other/units",
+                  "children": [
+                    {
+                      "kind": "Group",
+                      "key": "tests/other/units/rest",
+                      "place": {
+                        "kind": "wrap"
+                      },
+                      "children": [
+                        {
+                          "kind": "Text",
+                          "key": "tests/other/units/rest/words",
+                          "text": "No unit records any tests yet:"
+                        },
+                        {
+                          "kind": "Chip",
+                          "key": "tests/other/units/rest/unit/cache",
+                          "action": {
+                            "kind": "openLink",
+                            "href": "https://github.com/other-owner/.example-boards/issues/35"
+                          },
+                          "text": "#35"
+                        },
+                        {
+                          "kind": "Chip",
+                          "key": "tests/other/units/rest/unit/limits",
+                          "action": {
+                            "kind": "openLink",
+                            "href": "https://github.com/other-owner/example-lib/issues/36"
+                          },
+                          "text": "example-lib#36"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "Text",
+                  "key": "tests/other/none",
+                  "text": "None recorded on its units' boards."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "Tab",
+      "key": "tab/landing-order",
+      "text": "Landing Order",
+      "children": [
+        {
+          "kind": "Text",
+          "key": "landing-order/lede",
+          "text": "Columns are the earliest a unit can start."
+        },
+        {
+          "kind": "Group",
+          "key": "landing-order/columns",
+          "place": {
+            "kind": "grid",
+            "columns": 2
+          },
+          "children": [
+            {
+              "kind": "Group",
+              "key": "landing-order/column/1",
+              "children": [
+                {
+                  "kind": "Card",
+                  "key": "landing-order/unit/cache",
+                  "tone": "system-2",
+                  "subject": "other-owner/.example-boards#35",
+                  "marks": [
+                    {
+                      "kind": "Arrow",
+                      "to": "landing-order/unit/limits",
+                      "tone": "neutral"
+                    }
+                  ],
+                  "action": {
+                    "kind": "select",
+                    "keys": [
+                      "other-owner/.example-boards#35"
+                    ]
+                  },
+                  "text": "1 · cache",
+                  "children": [
+                    {
+                      "kind": "Chip",
+                      "key": "landing-order/unit/cache/issue",
+                      "action": {
+                        "kind": "openLink",
+                        "href": "https://github.com/other-owner/.example-boards/issues/35"
+                      },
+                      "text": "#35"
+                    },
+                    {
+                      "kind": "Group",
+                      "key": "landing-order/unit/cache/state",
+                      "place": {
+                        "kind": "wrap"
+                      },
+                      "children": [
+                        {
+                          "kind": "Pill",
+                          "key": "landing-order/unit/cache/state/pill",
+                          "tone": "good",
+                          "text": "landed",
+                          "glyph": "✓"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "Group",
+              "key": "landing-order/column/2",
+              "children": [
+                {
+                  "kind": "Card",
+                  "key": "landing-order/unit/limits",
+                  "subject": "other-owner/example-lib#36",
+                  "action": {
+                    "kind": "select",
+                    "keys": [
+                      "other-owner/example-lib#36"
+                    ]
+                  },
+                  "text": "2 · limits",
+                  "children": [
+                    {
+                      "kind": "Chip",
+                      "key": "landing-order/unit/limits/issue",
+                      "action": {
+                        "kind": "openLink",
+                        "href": "https://github.com/other-owner/example-lib/issues/36"
+                      },
+                      "text": "example-lib#36"
+                    },
+                    {
+                      "kind": "Group",
+                      "key": "landing-order/unit/limits/state",
+                      "place": {
+                        "kind": "wrap"
+                      },
+                      "children": [
+                        {
+                          "kind": "Pill",
+                          "key": "landing-order/unit/limits/state/pill",
+                          "tone": "good",
+                          "text": "landed",
+                          "glyph": "✓"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "Legend",
+          "key": "landing-order/legend/systems",
+          "text": "Systems",
+          "children": [
+            {
+              "kind": "Group",
+              "key": "landing-order/legend/systems/system-2",
+              "place": {
+                "kind": "wrap"
+              },
+              "children": [
+                {
+                  "kind": "Box",
+                  "key": "landing-order/legend/systems/system-2/sample",
+                  "tone": "system-2"
+                },
+                {
+                  "kind": "Text",
+                  "key": "landing-order/legend/systems/system-2/words",
+                  "text": "Reader",
+                  "role": "label"
+                }
+              ]
+            },
+            {
+              "kind": "Group",
+              "key": "landing-order/legend/systems/neutral",
+              "place": {
+                "kind": "wrap"
+              },
+              "children": [
+                {
+                  "kind": "Box",
+                  "key": "landing-order/legend/systems/neutral/sample"
+                },
+                {
+                  "kind": "Text",
+                  "key": "landing-order/legend/systems/neutral/words",
+                  "text": "no system colour",
+                  "role": "label"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "Legend",
+          "key": "landing-order/legend/states",
+          "text": "States",
+          "children": [
+            {
+              "kind": "Group",
+              "key": "landing-order/legend/states/landed",
+              "place": {
+                "kind": "wrap"
+              },
+              "children": [
+                {
+                  "kind": "Box",
+                  "key": "landing-order/legend/states/landed/sample",
+                  "tone": "good"
+                },
+                {
+                  "kind": "Text",
+                  "key": "landing-order/legend/states/landed/words",
+                  "text": "✓ landed, merged into the default branch",
+                  "role": "label"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "Legend",
+          "key": "landing-order/legend/blocks",
+          "text": "What blocks what",
+          "children": [
+            {
+              "kind": "Group",
+              "key": "landing-order/legend/blocks/landed",
+              "place": {
+                "kind": "wrap"
+              },
+              "children": [
+                {
+                  "kind": "Line",
+                  "key": "landing-order/legend/blocks/landed/sample",
+                  "heads": "end"
+                },
+                {
+                  "kind": "Text",
+                  "key": "landing-order/legend/blocks/landed/words",
+                  "text": "an Arrow: from a unit to one it blocks; it has landed",
+                  "role": "label"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "Tab",
+      "key": "tab/record",
+      "text": "Run record",
+      "children": [
+        {
+          "kind": "Text",
+          "key": "record/lede",
+          "text": "2 landed runs, a Row each: grouped by the issue each is part of, in the order they landed."
+        },
+        {
+          "kind": "Switch",
+          "key": "record/scale",
+          "text": "Timelines in hours on one scale",
+          "offChildren": [
+            {
+              "kind": "Group",
+              "key": "record/shares/group/own",
+              "children": [
+                {
+                  "kind": "Group",
+                  "key": "record/shares/group/own/title",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Chip",
+                      "key": "record/shares/group/own/title/number",
+                      "action": {
+                        "kind": "openLink",
+                        "href": "https://github.com/other-owner/.example-boards/issues/18"
+                      },
+                      "text": "#18"
+                    },
+                    {
+                      "kind": "Text",
+                      "key": "record/shares/group/own/title/title",
+                      "text": "Reader: a first cache, replaced",
+                      "role": "heading"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Text",
+                  "key": "record/shares/group/own/note",
+                  "text": "its units' runs",
+                  "role": "caption"
+                },
+                {
+                  "kind": "Text",
+                  "key": "record/shares/group/own/count",
+                  "text": "2 landed runs",
+                  "role": "caption"
+                },
+                {
+                  "kind": "Row",
+                  "key": "record/shares/#35",
+                  "subject": "other-owner/.example-boards#35",
+                  "action": {
+                    "kind": "select",
+                    "keys": [
+                      "other-owner/.example-boards#35"
+                    ]
+                  },
+                  "text": "#35 The cache",
+                  "children": [
+                    {
+                      "kind": "Cell",
+                      "key": "record/shares/#35/rows",
+                      "text": "Rows",
+                      "children": [
+                        {
+                          "kind": "Text",
+                          "key": "record/shares/#35/rows/count",
+                          "text": "4"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Cell",
+                      "key": "record/shares/#35/landed",
+                      "text": "Landed",
+                      "children": [
+                        {
+                          "kind": "Text",
+                          "key": "record/shares/#35/landed/day",
+                          "time": "2027-01-22T14:20:00Z"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Cell",
+                      "key": "record/shares/#35/timeline",
+                      "text": "Timeline · active time",
+                      "children": [
+                        {
+                          "kind": "Timeline",
+                          "key": "record/shares/#35/timeline/bar",
+                          "parts": [
+                            {
+                              "key": "record/shares/#35/timeline/bar/research/2027-01-21T09:30:00Z",
+                              "value": 5400,
+                              "text": "Research (planning): 1 h 30 min",
+                              "tone": "work-planning-b"
+                            },
+                            {
+                              "key": "record/shares/#35/timeline/bar/plan/2027-01-21T11:00:00Z",
+                              "value": 5400,
+                              "text": "Plan (planning): 1 h 30 min",
+                              "tone": "work-planning-b"
+                            },
+                            {
+                              "key": "record/shares/#35/timeline/bar/branch/2027-01-21T12:30:00Z",
+                              "value": 0,
+                              "text": "Branch (build): under 1 min",
+                              "tone": "work-build-a"
+                            },
+                            {
+                              "key": "record/shares/#35/timeline/bar/implementation/2027-01-22T08:00:00Z",
+                              "value": 18000,
+                              "text": "Implementation (build): 5 h",
+                              "tone": "work-build-b"
+                            },
+                            {
+                              "key": "record/shares/#35/timeline/bar/qa/2027-01-22T13:00:00Z",
+                              "value": 2400,
+                              "text": "Quality Review 1 (checking): 40 min",
+                              "tone": "work-checking-a"
+                            },
+                            {
+                              "key": "record/shares/#35/timeline/bar/document/2027-01-22T13:40:00Z",
+                              "value": 1800,
+                              "text": "Document (landing): 30 min",
+                              "tone": "work-landing-a"
+                            },
+                            {
+                              "key": "record/shares/#35/timeline/bar/merge/2027-01-22T14:10:00Z",
+                              "value": 600,
+                              "text": "Merge (landing): 10 min",
+                              "tone": "work-landing-b"
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "Text",
+                          "key": "record/shares/#35/timeline/span",
+                          "text": "9 h 20 min"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Cell",
+                      "key": "record/shares/#35/as-built",
+                      "text": "As built",
+                      "children": [
+                        {
+                          "kind": "ShareBar",
+                          "key": "record/shares/#35/as-built/bar",
+                          "parts": [
+                            {
+                              "key": "record/shares/#35/as-built/bar/as-planned",
+                              "value": 3,
+                              "text": "3 as planned",
+                              "tone": "good"
+                            },
+                            {
+                              "key": "record/shares/#35/as-built/bar/amended",
+                              "value": 1,
+                              "text": "1 amended",
+                              "tone": "warning"
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "Text",
+                          "key": "record/shares/#35/as-built/counts",
+                          "text": "3 ✓ · 1 +"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Cell",
+                      "key": "record/shares/#35/reviews",
+                      "text": "Quality Reviews · findings",
+                      "children": [
+                        {
+                          "kind": "SlotBar",
+                          "key": "record/shares/#35/reviews/bar",
+                          "max": 1,
+                          "slots": [
+                            {
+                              "key": "record/shares/#35/reviews/bar/1",
+                              "text": "Quality Review 1: passed",
+                              "tone": "good"
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "Text",
+                          "key": "record/shares/#35/reviews/1",
+                          "text": "Quality Review 1: 0 findings",
+                          "role": "caption"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "Row",
+                  "key": "record/shares/other-owner/example-lib#36",
+                  "subject": "other-owner/example-lib#36",
+                  "action": {
+                    "kind": "select",
+                    "keys": [
+                      "other-owner/example-lib#36"
+                    ]
+                  },
+                  "text": "example-lib#36 Its limits",
+                  "children": [
+                    {
+                      "kind": "Cell",
+                      "key": "record/shares/other-owner/example-lib#36/rows",
+                      "text": "Rows",
+                      "children": [
+                        {
+                          "kind": "Text",
+                          "key": "record/shares/other-owner/example-lib#36/rows/count",
+                          "text": "2"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Cell",
+                      "key": "record/shares/other-owner/example-lib#36/landed",
+                      "text": "Landed",
+                      "children": [
+                        {
+                          "kind": "Text",
+                          "key": "record/shares/other-owner/example-lib#36/landed/day",
+                          "time": "2027-02-05T15:30:00Z"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Cell",
+                      "key": "record/shares/other-owner/example-lib#36/timeline",
+                      "text": "Timeline · active time",
+                      "children": [
+                        {
+                          "kind": "Text",
+                          "key": "record/shares/other-owner/example-lib#36/timeline/none",
+                          "text": "no step times recorded"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Cell",
+                      "key": "record/shares/other-owner/example-lib#36/as-built",
+                      "text": "As built",
+                      "children": [
+                        {
+                          "kind": "ShareBar",
+                          "key": "record/shares/other-owner/example-lib#36/as-built/bar",
+                          "parts": [
+                            {
+                              "key": "record/shares/other-owner/example-lib#36/as-built/bar/as-planned",
+                              "value": 2,
+                              "text": "2 as planned",
+                              "tone": "good"
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "Text",
+                          "key": "record/shares/other-owner/example-lib#36/as-built/counts",
+                          "text": "2 ✓"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Cell",
+                      "key": "record/shares/other-owner/example-lib#36/reviews",
+                      "text": "Quality Reviews · findings",
+                      "children": [
+                        {
+                          "kind": "Text",
+                          "key": "record/shares/other-owner/example-lib#36/reviews/none",
+                          "text": "no review recorded"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "onChildren": [
+            {
+              "kind": "Group",
+              "key": "record/hours/group/own",
+              "children": [
+                {
+                  "kind": "Group",
+                  "key": "record/hours/group/own/title",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Chip",
+                      "key": "record/hours/group/own/title/number",
+                      "action": {
+                        "kind": "openLink",
+                        "href": "https://github.com/other-owner/.example-boards/issues/18"
+                      },
+                      "text": "#18"
+                    },
+                    {
+                      "kind": "Text",
+                      "key": "record/hours/group/own/title/title",
+                      "text": "Reader: a first cache, replaced",
+                      "role": "heading"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Text",
+                  "key": "record/hours/group/own/note",
+                  "text": "its units' runs",
+                  "role": "caption"
+                },
+                {
+                  "kind": "Text",
+                  "key": "record/hours/group/own/count",
+                  "text": "2 landed runs",
+                  "role": "caption"
+                },
+                {
+                  "kind": "Row",
+                  "key": "record/hours/#35",
+                  "subject": "other-owner/.example-boards#35",
+                  "action": {
+                    "kind": "select",
+                    "keys": [
+                      "other-owner/.example-boards#35"
+                    ]
+                  },
+                  "text": "#35 The cache",
+                  "children": [
+                    {
+                      "kind": "Cell",
+                      "key": "record/hours/#35/rows",
+                      "text": "Rows",
+                      "children": [
+                        {
+                          "kind": "Text",
+                          "key": "record/hours/#35/rows/count",
+                          "text": "4"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Cell",
+                      "key": "record/hours/#35/landed",
+                      "text": "Landed",
+                      "children": [
+                        {
+                          "kind": "Text",
+                          "key": "record/hours/#35/landed/day",
+                          "time": "2027-01-22T14:20:00Z"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Cell",
+                      "key": "record/hours/#35/timeline",
+                      "text": "Timeline · active time",
+                      "children": [
+                        {
+                          "kind": "Bar",
+                          "key": "record/hours/#35/timeline/bar",
+                          "parts": [
+                            {
+                              "key": "record/hours/#35/timeline/bar/research/2027-01-21T09:30:00Z",
+                              "value": 5400,
+                              "text": "Research (planning): 1 h 30 min",
+                              "tone": "work-planning-b"
+                            },
+                            {
+                              "key": "record/hours/#35/timeline/bar/plan/2027-01-21T11:00:00Z",
+                              "value": 5400,
+                              "text": "Plan (planning): 1 h 30 min",
+                              "tone": "work-planning-b"
+                            },
+                            {
+                              "key": "record/hours/#35/timeline/bar/branch/2027-01-21T12:30:00Z",
+                              "value": 0,
+                              "text": "Branch (build): under 1 min",
+                              "tone": "work-build-a"
+                            },
+                            {
+                              "key": "record/hours/#35/timeline/bar/implementation/2027-01-22T08:00:00Z",
+                              "value": 18000,
+                              "text": "Implementation (build): 5 h",
+                              "tone": "work-build-b"
+                            },
+                            {
+                              "key": "record/hours/#35/timeline/bar/qa/2027-01-22T13:00:00Z",
+                              "value": 2400,
+                              "text": "Quality Review 1 (checking): 40 min",
+                              "tone": "work-checking-a"
+                            },
+                            {
+                              "key": "record/hours/#35/timeline/bar/document/2027-01-22T13:40:00Z",
+                              "value": 1800,
+                              "text": "Document (landing): 30 min",
+                              "tone": "work-landing-a"
+                            },
+                            {
+                              "key": "record/hours/#35/timeline/bar/merge/2027-01-22T14:10:00Z",
+                              "value": 600,
+                              "text": "Merge (landing): 10 min",
+                              "tone": "work-landing-b"
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "Text",
+                          "key": "record/hours/#35/timeline/span",
+                          "text": "9 h 20 min"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Cell",
+                      "key": "record/hours/#35/as-built",
+                      "text": "As built",
+                      "children": [
+                        {
+                          "kind": "ShareBar",
+                          "key": "record/hours/#35/as-built/bar",
+                          "parts": [
+                            {
+                              "key": "record/hours/#35/as-built/bar/as-planned",
+                              "value": 3,
+                              "text": "3 as planned",
+                              "tone": "good"
+                            },
+                            {
+                              "key": "record/hours/#35/as-built/bar/amended",
+                              "value": 1,
+                              "text": "1 amended",
+                              "tone": "warning"
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "Text",
+                          "key": "record/hours/#35/as-built/counts",
+                          "text": "3 ✓ · 1 +"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Cell",
+                      "key": "record/hours/#35/reviews",
+                      "text": "Quality Reviews · findings",
+                      "children": [
+                        {
+                          "kind": "SlotBar",
+                          "key": "record/hours/#35/reviews/bar",
+                          "max": 1,
+                          "slots": [
+                            {
+                              "key": "record/hours/#35/reviews/bar/1",
+                              "text": "Quality Review 1: passed",
+                              "tone": "good"
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "Text",
+                          "key": "record/hours/#35/reviews/1",
+                          "text": "Quality Review 1: 0 findings",
+                          "role": "caption"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "Row",
+                  "key": "record/hours/other-owner/example-lib#36",
+                  "subject": "other-owner/example-lib#36",
+                  "action": {
+                    "kind": "select",
+                    "keys": [
+                      "other-owner/example-lib#36"
+                    ]
+                  },
+                  "text": "example-lib#36 Its limits",
+                  "children": [
+                    {
+                      "kind": "Cell",
+                      "key": "record/hours/other-owner/example-lib#36/rows",
+                      "text": "Rows",
+                      "children": [
+                        {
+                          "kind": "Text",
+                          "key": "record/hours/other-owner/example-lib#36/rows/count",
+                          "text": "2"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Cell",
+                      "key": "record/hours/other-owner/example-lib#36/landed",
+                      "text": "Landed",
+                      "children": [
+                        {
+                          "kind": "Text",
+                          "key": "record/hours/other-owner/example-lib#36/landed/day",
+                          "time": "2027-02-05T15:30:00Z"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Cell",
+                      "key": "record/hours/other-owner/example-lib#36/timeline",
+                      "text": "Timeline · active time",
+                      "children": [
+                        {
+                          "kind": "Text",
+                          "key": "record/hours/other-owner/example-lib#36/timeline/none",
+                          "text": "no step times recorded"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Cell",
+                      "key": "record/hours/other-owner/example-lib#36/as-built",
+                      "text": "As built",
+                      "children": [
+                        {
+                          "kind": "ShareBar",
+                          "key": "record/hours/other-owner/example-lib#36/as-built/bar",
+                          "parts": [
+                            {
+                              "key": "record/hours/other-owner/example-lib#36/as-built/bar/as-planned",
+                              "value": 2,
+                              "text": "2 as planned",
+                              "tone": "good"
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "Text",
+                          "key": "record/hours/other-owner/example-lib#36/as-built/counts",
+                          "text": "2 ✓"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Cell",
+                      "key": "record/hours/other-owner/example-lib#36/reviews",
+                      "text": "Quality Reviews · findings",
+                      "children": [
+                        {
+                          "kind": "Text",
+                          "key": "record/hours/other-owner/example-lib#36/reviews/none",
+                          "text": "no review recorded"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "Text",
+          "key": "record/note",
+          "text": "Off: each Timeline at its full width, its mix compared. On: hours on one scale, the longest run setting the width.",
+          "role": "caption"
+        },
+        {
+          "kind": "Legend",
+          "key": "record/legend",
+          "children": [
+            {
+              "kind": "Group",
+              "key": "record/legend/kind-planning",
+              "place": {
+                "kind": "wrap"
+              },
+              "children": [
+                {
+                  "kind": "Box",
+                  "key": "record/legend/kind-planning/b",
+                  "tone": "work-planning-b"
+                },
+                {
+                  "kind": "Text",
+                  "key": "record/legend/kind-planning/words",
+                  "text": "planning",
+                  "role": "label"
+                }
+              ]
+            },
+            {
+              "kind": "Group",
+              "key": "record/legend/kind-build",
+              "place": {
+                "kind": "wrap"
+              },
+              "children": [
+                {
+                  "kind": "Box",
+                  "key": "record/legend/kind-build/a",
+                  "tone": "work-build-a"
+                },
+                {
+                  "kind": "Box",
+                  "key": "record/legend/kind-build/b",
+                  "tone": "work-build-b"
+                },
+                {
+                  "kind": "Text",
+                  "key": "record/legend/kind-build/words",
+                  "text": "build",
+                  "role": "label"
+                }
+              ]
+            },
+            {
+              "kind": "Group",
+              "key": "record/legend/kind-checking",
+              "place": {
+                "kind": "wrap"
+              },
+              "children": [
+                {
+                  "kind": "Box",
+                  "key": "record/legend/kind-checking/a",
+                  "tone": "work-checking-a"
+                },
+                {
+                  "kind": "Text",
+                  "key": "record/legend/kind-checking/words",
+                  "text": "checking",
+                  "role": "label"
+                }
+              ]
+            },
+            {
+              "kind": "Group",
+              "key": "record/legend/kind-landing",
+              "place": {
+                "kind": "wrap"
+              },
+              "children": [
+                {
+                  "kind": "Box",
+                  "key": "record/legend/kind-landing/a",
+                  "tone": "work-landing-a"
+                },
+                {
+                  "kind": "Box",
+                  "key": "record/legend/kind-landing/b",
+                  "tone": "work-landing-b"
+                },
+                {
+                  "kind": "Text",
+                  "key": "record/legend/kind-landing/words",
+                  "text": "landing",
+                  "role": "label"
+                }
+              ]
+            },
+            {
+              "kind": "Group",
+              "key": "record/legend/timeline",
+              "place": {
+                "kind": "wrap"
+              },
+              "children": [
+                {
+                  "kind": "Text",
+                  "key": "record/legend/timeline/words",
+                  "text": "a Timeline: the run's timed step visits in order, each in its kind of work's colour at its step's shade, as on its issue board's Timeline Tile; its figure their sum",
+                  "role": "label"
+                }
+              ]
+            },
+            {
+              "kind": "Group",
+              "key": "record/legend/no-times",
+              "place": {
+                "kind": "wrap"
+              },
+              "children": [
+                {
+                  "kind": "Text",
+                  "key": "record/legend/no-times/words",
+                  "text": "\"no step times recorded\": the run's board records no times for its steps, so no bar is drawn",
+                  "role": "label"
+                }
+              ]
+            },
+            {
+              "kind": "Group",
+              "key": "record/legend/as-built-as-planned",
+              "place": {
+                "kind": "wrap"
+              },
+              "children": [
+                {
+                  "kind": "Box",
+                  "key": "record/legend/as-built-as-planned/sample",
+                  "tone": "good"
+                },
+                {
+                  "kind": "Text",
+                  "key": "record/legend/as-built-as-planned/words",
+                  "text": "✓ as planned: the run's Rows in that as-built state, counted under the ShareBar",
+                  "role": "label"
+                }
+              ]
+            },
+            {
+              "kind": "Group",
+              "key": "record/legend/as-built-amended",
+              "place": {
+                "kind": "wrap"
+              },
+              "children": [
+                {
+                  "kind": "Box",
+                  "key": "record/legend/as-built-amended/sample",
+                  "tone": "warning"
+                },
+                {
+                  "kind": "Text",
+                  "key": "record/legend/as-built-amended/words",
+                  "text": "+ amended: the run's Rows in that as-built state, counted under the ShareBar",
+                  "role": "label"
+                }
+              ]
+            },
+            {
+              "kind": "Group",
+              "key": "record/legend/verdict-pass",
+              "place": {
+                "kind": "wrap"
+              },
+              "children": [
+                {
+                  "kind": "Box",
+                  "key": "record/legend/verdict-pass/sample",
+                  "tone": "good"
+                },
+                {
+                  "kind": "Text",
+                  "key": "record/legend/verdict-pass/words",
+                  "text": "✓ passed: a review's result, by its Quality Review number",
+                  "role": "label"
+                }
+              ]
+            },
+            {
+              "kind": "Group",
+              "key": "record/legend/switch",
+              "place": {
+                "kind": "wrap"
+              },
+              "children": [
+                {
+                  "kind": "Text",
+                  "key": "record/legend/switch/words",
+                  "text": "the Switch: shares, each Timeline full width and its mix compared, or hours on one scale, the longest run setting the width",
+                  "role": "label"
+                }
+              ]
+            },
+            {
+              "kind": "Group",
+              "key": "record/legend/grouped",
+              "place": {
+                "kind": "wrap"
+              },
+              "children": [
+                {
+                  "kind": "Text",
+                  "key": "record/legend/grouped/words",
+                  "text": "the Rows grouped by the issue each run is part of, in the order they landed; never sorted by a figure",
+                  "role": "label"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "Group",
+          "key": "clock",
+          "children": [
+            {
+              "kind": "Text",
+              "key": "clock/lede",
+              "text": "Its units' runs on one clock, a bar each, a segment per visit; where no run was active the clock is cut for every bar alike."
+            },
+            {
+              "kind": "Group",
+              "key": "clock/windows",
+              "children": [
+                {
+                  "kind": "Tab",
+                  "key": "clock/all",
+                  "text": "Whole record",
+                  "children": [
+                    {
+                      "kind": "Group",
+                      "key": "clock/all/axis",
+                      "children": [
+                        {
+                          "kind": "Bar",
+                          "key": "clock/all/axis/bar",
+                          "parts": [
+                            {
+                              "key": "clock/all/axis/2027-01-21T09:15:00Z",
+                              "value": 12600,
+                              "text": "1"
+                            },
+                            {
+                              "key": "clock/all/axis/2027-01-22T07:45:00Z",
+                              "value": 24600,
+                              "text": "2",
+                              "tone": "strong-neutral"
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "Disclosure",
+                          "key": "clock/all/axis/pieces",
+                          "text": "When each piece begins and ends (2 pieces)",
+                          "children": [
+                            {
+                              "kind": "Row",
+                              "key": "clock/all/axis/pieces/2027-01-21T09:15:00Z",
+                              "text": "1",
+                              "children": [
+                                {
+                                  "kind": "Cell",
+                                  "key": "clock/all/axis/pieces/2027-01-21T09:15:00Z/from",
+                                  "text": "From",
+                                  "children": [
+                                    {
+                                      "kind": "Text",
+                                      "key": "clock/all/axis/pieces/2027-01-21T09:15:00Z/from/time",
+                                      "time": "2027-01-21T09:15:00Z"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "kind": "Cell",
+                                  "key": "clock/all/axis/pieces/2027-01-21T09:15:00Z/to",
+                                  "text": "To",
+                                  "children": [
+                                    {
+                                      "kind": "Text",
+                                      "key": "clock/all/axis/pieces/2027-01-21T09:15:00Z/to/time",
+                                      "time": "2027-01-21T12:45:00Z"
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "Row",
+                              "key": "clock/all/axis/pieces/2027-01-22T07:45:00Z",
+                              "text": "2",
+                              "children": [
+                                {
+                                  "kind": "Cell",
+                                  "key": "clock/all/axis/pieces/2027-01-22T07:45:00Z/from",
+                                  "text": "From",
+                                  "children": [
+                                    {
+                                      "kind": "Text",
+                                      "key": "clock/all/axis/pieces/2027-01-22T07:45:00Z/from/time",
+                                      "time": "2027-01-22T07:45:00Z"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "kind": "Cell",
+                                  "key": "clock/all/axis/pieces/2027-01-22T07:45:00Z/to",
+                                  "text": "To",
+                                  "children": [
+                                    {
+                                      "kind": "Text",
+                                      "key": "clock/all/axis/pieces/2027-01-22T07:45:00Z/to/time",
+                                      "time": "2027-01-22T14:35:00Z"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Row",
+                      "key": "clock/all/#35",
+                      "subject": "other-owner/.example-boards#35",
+                      "action": {
+                        "kind": "select",
+                        "keys": [
+                          "other-owner/.example-boards#35"
+                        ]
+                      },
+                      "text": "#35 The cache",
+                      "children": [
+                        {
+                          "kind": "Cell",
+                          "key": "clock/all/#35/active",
+                          "text": "Active",
+                          "children": [
+                            {
+                              "kind": "Text",
+                              "key": "clock/all/#35/active/span",
+                              "text": "9 h 20 min active"
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "Cell",
+                          "key": "clock/all/#35/on-the-clock",
+                          "text": "On the clock",
+                          "children": [
+                            {
+                              "kind": "Bar",
+                              "key": "clock/all/#35/on-the-clock/bar",
+                              "parts": [
+                                {
+                                  "key": "clock/all/#35/on-the-clock/bar/before",
+                                  "value": 900,
+                                  "tone": "background"
+                                },
+                                {
+                                  "key": "clock/all/#35/on-the-clock/bar/research/2027-01-21T09:30:00Z",
+                                  "value": 5400,
+                                  "text": "Research: 1 h 30 min",
+                                  "tone": "work-planning-b"
+                                },
+                                {
+                                  "key": "clock/all/#35/on-the-clock/bar/plan/2027-01-21T11:00:00Z",
+                                  "value": 5400,
+                                  "text": "Plan: 1 h 30 min",
+                                  "tone": "work-planning-b"
+                                },
+                                {
+                                  "key": "clock/all/#35/on-the-clock/bar/branch/2027-01-21T12:30:00Z",
+                                  "value": 0,
+                                  "text": "Branch: under 1 min",
+                                  "tone": "work-build-a"
+                                },
+                                {
+                                  "key": "clock/all/#35/on-the-clock/bar/branch/2027-01-21T12:30:00Z/after",
+                                  "value": 1800,
+                                  "tone": "background"
+                                },
+                                {
+                                  "key": "clock/all/#35/on-the-clock/bar/implementation/2027-01-22T08:00:00Z",
+                                  "value": 18000,
+                                  "text": "Implementation: 5 h",
+                                  "tone": "work-build-b"
+                                },
+                                {
+                                  "key": "clock/all/#35/on-the-clock/bar/qa/2027-01-22T13:00:00Z",
+                                  "value": 2400,
+                                  "text": "Quality Review 1: 40 min",
+                                  "tone": "work-checking-a"
+                                },
+                                {
+                                  "key": "clock/all/#35/on-the-clock/bar/document/2027-01-22T13:40:00Z",
+                                  "value": 1800,
+                                  "text": "Document: 30 min",
+                                  "tone": "work-landing-a"
+                                },
+                                {
+                                  "key": "clock/all/#35/on-the-clock/bar/merge/2027-01-22T14:10:00Z",
+                                  "value": 600,
+                                  "text": "Merge: 10 min",
+                                  "tone": "work-landing-b"
+                                },
+                                {
+                                  "key": "clock/all/#35/on-the-clock/bar/merge/2027-01-22T14:10:00Z/after",
+                                  "value": 900,
+                                  "tone": "background"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Row",
+                      "key": "clock/all/other-owner/example-lib#36",
+                      "subject": "other-owner/example-lib#36",
+                      "action": {
+                        "kind": "select",
+                        "keys": [
+                          "other-owner/example-lib#36"
+                        ]
+                      },
+                      "text": "example-lib#36 Its limits",
+                      "children": [
+                        {
+                          "kind": "Cell",
+                          "key": "clock/all/other-owner/example-lib#36/on-the-clock",
+                          "text": "On the clock",
+                          "children": [
+                            {
+                              "kind": "Text",
+                              "key": "clock/all/other-owner/example-lib#36/on-the-clock/none",
+                              "text": "landed 5 Feb · no step times recorded"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "Tab",
+                  "key": "clock/days14",
+                  "text": "Last 14 days",
+                  "children": [
+                    {
+                      "kind": "Row",
+                      "key": "clock/days14/other-owner/example-lib#36",
+                      "subject": "other-owner/example-lib#36",
+                      "action": {
+                        "kind": "select",
+                        "keys": [
+                          "other-owner/example-lib#36"
+                        ]
+                      },
+                      "text": "example-lib#36 Its limits",
+                      "children": [
+                        {
+                          "kind": "Cell",
+                          "key": "clock/days14/other-owner/example-lib#36/on-the-clock",
+                          "text": "On the clock",
+                          "children": [
+                            {
+                              "kind": "Text",
+                              "key": "clock/days14/other-owner/example-lib#36/on-the-clock/none",
+                              "text": "landed 5 Feb · no step times recorded"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Text",
+                      "key": "clock/days14/outside",
+                      "text": "1 run outside this window",
+                      "role": "caption"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "Legend",
+              "key": "clock/legend",
+              "children": [
+                {
+                  "kind": "Group",
+                  "key": "clock/legend/kind-planning",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Box",
+                      "key": "clock/legend/kind-planning/b",
+                      "tone": "work-planning-b"
+                    },
+                    {
+                      "kind": "Text",
+                      "key": "clock/legend/kind-planning/words",
+                      "text": "planning",
+                      "role": "label"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Group",
+                  "key": "clock/legend/kind-build",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Box",
+                      "key": "clock/legend/kind-build/a",
+                      "tone": "work-build-a"
+                    },
+                    {
+                      "kind": "Box",
+                      "key": "clock/legend/kind-build/b",
+                      "tone": "work-build-b"
+                    },
+                    {
+                      "kind": "Text",
+                      "key": "clock/legend/kind-build/words",
+                      "text": "building",
+                      "role": "label"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Group",
+                  "key": "clock/legend/kind-checking",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Box",
+                      "key": "clock/legend/kind-checking/a",
+                      "tone": "work-checking-a"
+                    },
+                    {
+                      "kind": "Text",
+                      "key": "clock/legend/kind-checking/words",
+                      "text": "checking",
+                      "role": "label"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Group",
+                  "key": "clock/legend/kind-landing",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Box",
+                      "key": "clock/legend/kind-landing/a",
+                      "tone": "work-landing-a"
+                    },
+                    {
+                      "kind": "Box",
+                      "key": "clock/legend/kind-landing/b",
+                      "tone": "work-landing-b"
+                    },
+                    {
+                      "kind": "Text",
+                      "key": "clock/legend/kind-landing/words",
+                      "text": "landing",
+                      "role": "label"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Group",
+                  "key": "clock/legend/segment",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Text",
+                      "key": "clock/legend/segment/words",
+                      "text": "a segment: one visit to a step, at its step's shade within its kind of work",
+                      "role": "label"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Group",
+                  "key": "clock/legend/blank",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Text",
+                      "key": "clock/legend/blank/words",
+                      "text": "a blank stretch within a bar: no visit of that run active; nothing is drawn there",
+                      "role": "label"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Group",
+                  "key": "clock/legend/cut",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Text",
+                      "key": "clock/legend/cut/words",
+                      "text": "the clock cut where no run was active, for every bar alike",
+                      "role": "label"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Group",
+                  "key": "clock/legend/no-times",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Text",
+                      "key": "clock/legend/no-times/words",
+                      "text": "a run with no step times: its landing day only",
+                      "role": "label"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "Group",
+          "key": "flow",
+          "children": [
+            {
+              "kind": "Text",
+              "key": "flow/none",
+              "text": "No unit on this board has a filing date mirrored from the repository work board: there is nothing to draw yet. 2 units with no recorded filing date, not drawn."
+            }
+          ]
+        }
+      ]
     }
   ],
   "inspector": [
@@ -2428,6 +5908,677 @@
                   "text": "Not recorded for this unit."
                 }
               ]
+            }
+          ]
+        },
+        {
+          "kind": "Disclosure",
+          "key": "about/row/cache/consequences",
+          "text": "Its consequences",
+          "open": true,
+          "children": [
+            {
+              "kind": "Group",
+              "key": "about/row/cache/consequences/text",
+              "place": {
+                "kind": "wrap"
+              },
+              "children": [
+                {
+                  "kind": "Text",
+                  "key": "about/row/cache/consequences/text/1",
+                  "text": "The reader gains a cache of a hundred records."
+                }
+              ]
+            },
+            {
+              "kind": "Group",
+              "key": "about/row/cache/consequences/version",
+              "place": {
+                "kind": "wrap"
+              },
+              "children": [
+                {
+                  "kind": "Label",
+                  "key": "about/row/cache/consequences/version/label",
+                  "text": "version"
+                },
+                {
+                  "kind": "Text",
+                  "key": "about/row/cache/consequences/version/words",
+                  "text": "feat · a feature release · new, unreleased: its first release is its own · reader-cache 0.1.0"
+                }
+              ]
+            },
+            {
+              "kind": "Group",
+              "key": "about/row/cache/consequences/source",
+              "place": {
+                "kind": "wrap"
+              },
+              "children": [
+                {
+                  "kind": "Label",
+                  "key": "about/row/cache/consequences/source/label",
+                  "text": "source"
+                },
+                {
+                  "kind": "CodeLabel",
+                  "key": "about/row/cache/consequences/source/ref",
+                  "action": {
+                    "kind": "openFile",
+                    "path": "docs/plans/18-reader-cache/35-cache/impact.md"
+                  },
+                  "text": "35-cache/impact.md"
+                }
+              ]
+            },
+            {
+              "kind": "Group",
+              "key": "about/row/cache/consequences/link",
+              "place": {
+                "kind": "wrap"
+              },
+              "children": [
+                {
+                  "kind": "Label",
+                  "key": "about/row/cache/consequences/link/label",
+                  "text": "detail"
+                },
+                {
+                  "kind": "CodeLabel",
+                  "key": "about/row/cache/consequences/link/ref",
+                  "action": {
+                    "kind": "openFile",
+                    "path": "docs/plans/18-reader-cache/35-cache/impact.md"
+                  },
+                  "text": "35-cache/impact.md"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "Disclosure",
+          "key": "about/row/cache/waits",
+          "text": "What waits on it",
+          "open": true,
+          "children": [
+            {
+              "kind": "Text",
+              "key": "about/row/cache/waits/words",
+              "text": "1 unit waits on it, directly or through others; the longest chain is 1 wait."
+            },
+            {
+              "kind": "Orbit",
+              "key": "about/row/cache/waits/orbit",
+              "subject": "other-owner/.example-boards#35",
+              "action": {
+                "kind": "select",
+                "keys": [
+                  "other-owner/.example-boards#35"
+                ]
+              },
+              "text": "#35",
+              "children": [
+                {
+                  "kind": "Group",
+                  "key": "about/row/cache/waits/orbit/1",
+                  "children": [
+                    {
+                      "kind": "Chip",
+                      "key": "about/row/cache/waits/orbit/unit/limits",
+                      "tone": "good",
+                      "subject": "other-owner/example-lib#36",
+                      "action": {
+                        "kind": "select",
+                        "keys": [
+                          "other-owner/example-lib#36"
+                        ]
+                      },
+                      "text": "example-lib#36"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "Row",
+              "key": "about/row/cache/waits/list/unit/limits",
+              "tone": "good",
+              "subject": "other-owner/example-lib#36",
+              "action": {
+                "kind": "select",
+                "keys": [
+                  "other-owner/example-lib#36"
+                ]
+              },
+              "text": "2 · limits · example-lib#36",
+              "children": [
+                {
+                  "kind": "Cell",
+                  "key": "about/row/cache/waits/list/unit/limits/state",
+                  "text": "State",
+                  "children": [
+                    {
+                      "kind": "Text",
+                      "key": "about/row/cache/waits/list/unit/limits/state/word",
+                      "text": "landed"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Cell",
+                  "key": "about/row/cache/waits/list/unit/limits/waits",
+                  "text": "Waits",
+                  "children": [
+                    {
+                      "kind": "Text",
+                      "key": "about/row/cache/waits/list/unit/limits/waits/words",
+                      "text": "waits on #35 directly"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "Legend",
+              "key": "about/row/cache/waits/legend",
+              "children": [
+                {
+                  "kind": "Group",
+                  "key": "about/row/cache/waits/legend/centre",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Box",
+                      "key": "about/row/cache/waits/legend/centre/sample",
+                      "corners": "round"
+                    },
+                    {
+                      "kind": "Text",
+                      "key": "about/row/cache/waits/legend/centre/words",
+                      "text": "at the centre: the unit whose waits are drawn",
+                      "role": "label"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Group",
+                  "key": "about/row/cache/waits/legend/rings",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Text",
+                      "key": "about/row/cache/waits/legend/rings/words",
+                      "text": "round it: what waits on it that many waits away, by its longest chain of waits; nearer first",
+                      "role": "label"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Group",
+                  "key": "about/row/cache/waits/legend/landed",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Box",
+                      "key": "about/row/cache/waits/legend/landed/sample",
+                      "tone": "good"
+                    },
+                    {
+                      "kind": "Text",
+                      "key": "about/row/cache/waits/legend/landed/words",
+                      "text": "landed",
+                      "role": "label"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "Disclosure",
+          "key": "about/row/cache/record",
+          "text": "Its run, as its board records it",
+          "open": true,
+          "children": [
+            {
+              "kind": "Group",
+              "key": "about/row/cache/record/landed",
+              "place": {
+                "kind": "wrap"
+              },
+              "children": [
+                {
+                  "kind": "Text",
+                  "key": "about/row/cache/record/landed/words",
+                  "text": "landed"
+                },
+                {
+                  "kind": "Text",
+                  "key": "about/row/cache/record/landed/at",
+                  "time": "2027-01-22T14:20:00Z"
+                },
+                {
+                  "kind": "Text",
+                  "key": "about/row/cache/record/landed/rows",
+                  "text": "4 Rows"
+                }
+              ]
+            },
+            {
+              "kind": "Text",
+              "key": "about/row/cache/record/active",
+              "text": "9 h 20 min active over 7 timed visits."
+            },
+            {
+              "kind": "Timeline",
+              "key": "about/row/cache/record/timeline",
+              "parts": [
+                {
+                  "key": "about/row/cache/record/timeline/research/2027-01-21T09:30:00Z",
+                  "value": 5400,
+                  "text": "Research (planning): 1 h 30 min",
+                  "tone": "work-planning-b"
+                },
+                {
+                  "key": "about/row/cache/record/timeline/plan/2027-01-21T11:00:00Z",
+                  "value": 5400,
+                  "text": "Plan (planning): 1 h 30 min",
+                  "tone": "work-planning-b"
+                },
+                {
+                  "key": "about/row/cache/record/timeline/branch/2027-01-21T12:30:00Z",
+                  "value": 0,
+                  "text": "Branch (build): under 1 min",
+                  "tone": "work-build-a"
+                },
+                {
+                  "key": "about/row/cache/record/timeline/implementation/2027-01-22T08:00:00Z",
+                  "value": 18000,
+                  "text": "Implementation (build): 5 h",
+                  "tone": "work-build-b"
+                },
+                {
+                  "key": "about/row/cache/record/timeline/qa/2027-01-22T13:00:00Z",
+                  "value": 2400,
+                  "text": "Quality Review 1 (checking): 40 min",
+                  "tone": "work-checking-a"
+                },
+                {
+                  "key": "about/row/cache/record/timeline/document/2027-01-22T13:40:00Z",
+                  "value": 1800,
+                  "text": "Document (landing): 30 min",
+                  "tone": "work-landing-a"
+                },
+                {
+                  "key": "about/row/cache/record/timeline/merge/2027-01-22T14:10:00Z",
+                  "value": 600,
+                  "text": "Merge (landing): 10 min",
+                  "tone": "work-landing-b"
+                }
+              ]
+            },
+            {
+              "kind": "Text",
+              "key": "about/row/cache/record/kinds",
+              "text": "planning 3 h (32 %), building 5 h (54 %), checking 40 min (7 %), landing 40 min (7 %)"
+            },
+            {
+              "kind": "Row",
+              "key": "about/row/cache/record/visits/research/2027-01-21T09:30:00Z",
+              "tone": "work-planning-b",
+              "text": "Research",
+              "children": [
+                {
+                  "kind": "Cell",
+                  "key": "about/row/cache/record/visits/research/2027-01-21T09:30:00Z/from",
+                  "text": "From",
+                  "children": [
+                    {
+                      "kind": "Text",
+                      "key": "about/row/cache/record/visits/research/2027-01-21T09:30:00Z/from/at",
+                      "time": "2027-01-21T09:30:00Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Cell",
+                  "key": "about/row/cache/record/visits/research/2027-01-21T09:30:00Z/to",
+                  "text": "To",
+                  "children": [
+                    {
+                      "kind": "Text",
+                      "key": "about/row/cache/record/visits/research/2027-01-21T09:30:00Z/to/at",
+                      "time": "2027-01-21T11:00:00Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Cell",
+                  "key": "about/row/cache/record/visits/research/2027-01-21T09:30:00Z/time",
+                  "text": "Time",
+                  "children": [
+                    {
+                      "kind": "Text",
+                      "key": "about/row/cache/record/visits/research/2027-01-21T09:30:00Z/time/at",
+                      "text": "1 h 30 min"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "Row",
+              "key": "about/row/cache/record/visits/plan/2027-01-21T11:00:00Z",
+              "tone": "work-planning-b",
+              "text": "Plan",
+              "children": [
+                {
+                  "kind": "Cell",
+                  "key": "about/row/cache/record/visits/plan/2027-01-21T11:00:00Z/from",
+                  "text": "From",
+                  "children": [
+                    {
+                      "kind": "Text",
+                      "key": "about/row/cache/record/visits/plan/2027-01-21T11:00:00Z/from/at",
+                      "time": "2027-01-21T11:00:00Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Cell",
+                  "key": "about/row/cache/record/visits/plan/2027-01-21T11:00:00Z/to",
+                  "text": "To",
+                  "children": [
+                    {
+                      "kind": "Text",
+                      "key": "about/row/cache/record/visits/plan/2027-01-21T11:00:00Z/to/at",
+                      "time": "2027-01-21T12:30:00Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Cell",
+                  "key": "about/row/cache/record/visits/plan/2027-01-21T11:00:00Z/time",
+                  "text": "Time",
+                  "children": [
+                    {
+                      "kind": "Text",
+                      "key": "about/row/cache/record/visits/plan/2027-01-21T11:00:00Z/time/at",
+                      "text": "1 h 30 min"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "Row",
+              "key": "about/row/cache/record/visits/branch/2027-01-21T12:30:00Z",
+              "tone": "work-build-a",
+              "text": "Branch",
+              "children": [
+                {
+                  "kind": "Cell",
+                  "key": "about/row/cache/record/visits/branch/2027-01-21T12:30:00Z/from",
+                  "text": "From",
+                  "children": [
+                    {
+                      "kind": "Text",
+                      "key": "about/row/cache/record/visits/branch/2027-01-21T12:30:00Z/from/at",
+                      "time": "2027-01-21T12:30:00Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Cell",
+                  "key": "about/row/cache/record/visits/branch/2027-01-21T12:30:00Z/to",
+                  "text": "To",
+                  "children": [
+                    {
+                      "kind": "Text",
+                      "key": "about/row/cache/record/visits/branch/2027-01-21T12:30:00Z/to/at",
+                      "time": "2027-01-21T12:30:00Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Cell",
+                  "key": "about/row/cache/record/visits/branch/2027-01-21T12:30:00Z/time",
+                  "text": "Time",
+                  "children": [
+                    {
+                      "kind": "Text",
+                      "key": "about/row/cache/record/visits/branch/2027-01-21T12:30:00Z/time/at",
+                      "text": "under 1 min"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "Row",
+              "key": "about/row/cache/record/visits/implementation/2027-01-22T08:00:00Z",
+              "tone": "work-build-b",
+              "text": "Implementation",
+              "children": [
+                {
+                  "kind": "Cell",
+                  "key": "about/row/cache/record/visits/implementation/2027-01-22T08:00:00Z/from",
+                  "text": "From",
+                  "children": [
+                    {
+                      "kind": "Text",
+                      "key": "about/row/cache/record/visits/implementation/2027-01-22T08:00:00Z/from/at",
+                      "time": "2027-01-22T08:00:00Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Cell",
+                  "key": "about/row/cache/record/visits/implementation/2027-01-22T08:00:00Z/to",
+                  "text": "To",
+                  "children": [
+                    {
+                      "kind": "Text",
+                      "key": "about/row/cache/record/visits/implementation/2027-01-22T08:00:00Z/to/at",
+                      "time": "2027-01-22T13:00:00Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Cell",
+                  "key": "about/row/cache/record/visits/implementation/2027-01-22T08:00:00Z/time",
+                  "text": "Time",
+                  "children": [
+                    {
+                      "kind": "Text",
+                      "key": "about/row/cache/record/visits/implementation/2027-01-22T08:00:00Z/time/at",
+                      "text": "5 h"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "Row",
+              "key": "about/row/cache/record/visits/qa/2027-01-22T13:00:00Z",
+              "tone": "work-checking-a",
+              "text": "Quality Review 1",
+              "children": [
+                {
+                  "kind": "Cell",
+                  "key": "about/row/cache/record/visits/qa/2027-01-22T13:00:00Z/from",
+                  "text": "From",
+                  "children": [
+                    {
+                      "kind": "Text",
+                      "key": "about/row/cache/record/visits/qa/2027-01-22T13:00:00Z/from/at",
+                      "time": "2027-01-22T13:00:00Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Cell",
+                  "key": "about/row/cache/record/visits/qa/2027-01-22T13:00:00Z/to",
+                  "text": "To",
+                  "children": [
+                    {
+                      "kind": "Text",
+                      "key": "about/row/cache/record/visits/qa/2027-01-22T13:00:00Z/to/at",
+                      "time": "2027-01-22T13:40:00Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Cell",
+                  "key": "about/row/cache/record/visits/qa/2027-01-22T13:00:00Z/time",
+                  "text": "Time",
+                  "children": [
+                    {
+                      "kind": "Text",
+                      "key": "about/row/cache/record/visits/qa/2027-01-22T13:00:00Z/time/at",
+                      "text": "40 min"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "Row",
+              "key": "about/row/cache/record/visits/document/2027-01-22T13:40:00Z",
+              "tone": "work-landing-a",
+              "text": "Document",
+              "children": [
+                {
+                  "kind": "Cell",
+                  "key": "about/row/cache/record/visits/document/2027-01-22T13:40:00Z/from",
+                  "text": "From",
+                  "children": [
+                    {
+                      "kind": "Text",
+                      "key": "about/row/cache/record/visits/document/2027-01-22T13:40:00Z/from/at",
+                      "time": "2027-01-22T13:40:00Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Cell",
+                  "key": "about/row/cache/record/visits/document/2027-01-22T13:40:00Z/to",
+                  "text": "To",
+                  "children": [
+                    {
+                      "kind": "Text",
+                      "key": "about/row/cache/record/visits/document/2027-01-22T13:40:00Z/to/at",
+                      "time": "2027-01-22T14:10:00Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Cell",
+                  "key": "about/row/cache/record/visits/document/2027-01-22T13:40:00Z/time",
+                  "text": "Time",
+                  "children": [
+                    {
+                      "kind": "Text",
+                      "key": "about/row/cache/record/visits/document/2027-01-22T13:40:00Z/time/at",
+                      "text": "30 min"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "Row",
+              "key": "about/row/cache/record/visits/merge/2027-01-22T14:10:00Z",
+              "tone": "work-landing-b",
+              "text": "Merge",
+              "children": [
+                {
+                  "kind": "Cell",
+                  "key": "about/row/cache/record/visits/merge/2027-01-22T14:10:00Z/from",
+                  "text": "From",
+                  "children": [
+                    {
+                      "kind": "Text",
+                      "key": "about/row/cache/record/visits/merge/2027-01-22T14:10:00Z/from/at",
+                      "time": "2027-01-22T14:10:00Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Cell",
+                  "key": "about/row/cache/record/visits/merge/2027-01-22T14:10:00Z/to",
+                  "text": "To",
+                  "children": [
+                    {
+                      "kind": "Text",
+                      "key": "about/row/cache/record/visits/merge/2027-01-22T14:10:00Z/to/at",
+                      "time": "2027-01-22T14:20:00Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Cell",
+                  "key": "about/row/cache/record/visits/merge/2027-01-22T14:10:00Z/time",
+                  "text": "Time",
+                  "children": [
+                    {
+                      "kind": "Text",
+                      "key": "about/row/cache/record/visits/merge/2027-01-22T14:10:00Z/time/at",
+                      "text": "10 min"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "ShareBar",
+              "key": "about/row/cache/record/as-built",
+              "parts": [
+                {
+                  "key": "about/row/cache/record/as-built/bar/as-planned",
+                  "value": 3,
+                  "text": "3 as planned",
+                  "tone": "good"
+                },
+                {
+                  "key": "about/row/cache/record/as-built/bar/amended",
+                  "value": 1,
+                  "text": "1 amended",
+                  "tone": "warning"
+                }
+              ]
+            },
+            {
+              "kind": "Text",
+              "key": "about/row/cache/record/as-built/counts",
+              "text": "3 as planned · 1 amended"
+            },
+            {
+              "kind": "SlotBar",
+              "key": "about/row/cache/record/reviews",
+              "max": 1,
+              "slots": [
+                {
+                  "key": "about/row/cache/record/reviews/bar/1",
+                  "text": "Quality Review 1: passed",
+                  "tone": "good"
+                }
+              ]
+            },
+            {
+              "kind": "Text",
+              "key": "about/row/cache/record/reviews/1",
+              "text": "Quality Review 1: passed · 0 findings"
             }
           ]
         }
@@ -2760,6 +6911,137 @@
               ]
             }
           ]
+        },
+        {
+          "kind": "Disclosure",
+          "key": "about/row/limits/consequences",
+          "text": "Its consequences",
+          "open": true,
+          "children": [
+            {
+              "kind": "Group",
+              "key": "about/row/limits/consequences/text",
+              "place": {
+                "kind": "wrap"
+              },
+              "children": [
+                {
+                  "kind": "Text",
+                  "key": "about/row/limits/consequences/text/1",
+                  "text": "The bound is a number its caller gives."
+                }
+              ]
+            },
+            {
+              "kind": "Group",
+              "key": "about/row/limits/consequences/version",
+              "place": {
+                "kind": "wrap"
+              },
+              "children": [
+                {
+                  "kind": "Label",
+                  "key": "about/row/limits/consequences/version/label",
+                  "text": "version"
+                },
+                {
+                  "kind": "Text",
+                  "key": "about/row/limits/consequences/version/words",
+                  "text": "no version moves · nothing published"
+                }
+              ]
+            },
+            {
+              "kind": "Group",
+              "key": "about/row/limits/consequences/source",
+              "place": {
+                "kind": "wrap"
+              },
+              "children": [
+                {
+                  "kind": "Label",
+                  "key": "about/row/limits/consequences/source/label",
+                  "text": "source"
+                },
+                {
+                  "kind": "CodeLabel",
+                  "key": "about/row/limits/consequences/source/ref",
+                  "action": {
+                    "kind": "openFile",
+                    "path": "docs/plans/18-reader-cache/impact.md"
+                  },
+                  "text": "impact.md"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "Disclosure",
+          "key": "about/row/limits/waits",
+          "text": "What waits on it",
+          "open": true,
+          "children": [
+            {
+              "kind": "Text",
+              "key": "about/row/limits/waits/words",
+              "text": "Nothing on this board waits on unit 2."
+            }
+          ]
+        },
+        {
+          "kind": "Disclosure",
+          "key": "about/row/limits/record",
+          "text": "Its run, as its board records it",
+          "open": true,
+          "children": [
+            {
+              "kind": "Group",
+              "key": "about/row/limits/record/landed",
+              "place": {
+                "kind": "wrap"
+              },
+              "children": [
+                {
+                  "kind": "Text",
+                  "key": "about/row/limits/record/landed/words",
+                  "text": "landed"
+                },
+                {
+                  "kind": "Text",
+                  "key": "about/row/limits/record/landed/at",
+                  "time": "2027-02-05T15:30:00Z"
+                },
+                {
+                  "kind": "Text",
+                  "key": "about/row/limits/record/landed/rows",
+                  "text": "2 Rows"
+                }
+              ]
+            },
+            {
+              "kind": "Text",
+              "key": "about/row/limits/record/no-times",
+              "text": "no step times recorded"
+            },
+            {
+              "kind": "ShareBar",
+              "key": "about/row/limits/record/as-built",
+              "parts": [
+                {
+                  "key": "about/row/limits/record/as-built/bar/as-planned",
+                  "value": 2,
+                  "text": "2 as planned",
+                  "tone": "good"
+                }
+              ]
+            },
+            {
+              "kind": "Text",
+              "key": "about/row/limits/record/as-built/counts",
+              "text": "2 as planned"
+            }
+          ]
         }
       ]
     },
@@ -2821,6 +7103,118 @@
           ]
         }
       ]
+    },
+    {
+      "subject": "consequence:downstream/1",
+      "text": "Programs that read a file twice",
+      "children": [
+        {
+          "kind": "Text",
+          "key": "about/consequence/downstream/1/section",
+          "text": "Downstream effects",
+          "role": "caption"
+        },
+        {
+          "kind": "Group",
+          "key": "about/consequence/downstream/1/line",
+          "place": {
+            "kind": "wrap"
+          },
+          "children": [
+            {
+              "kind": "Tag",
+              "key": "about/consequence/downstream/1/line/kind",
+              "text": "consumer"
+            },
+            {
+              "kind": "Pill",
+              "key": "about/consequence/downstream/1/line/effect",
+              "text": "additive",
+              "glyph": "+"
+            }
+          ]
+        },
+        {
+          "kind": "Group",
+          "key": "about/consequence/downstream/1/text",
+          "place": {
+            "kind": "wrap"
+          },
+          "children": [
+            {
+              "kind": "Text",
+              "key": "about/consequence/downstream/1/text/1",
+              "text": "The second read is fast."
+            }
+          ]
+        },
+        {
+          "kind": "Group",
+          "key": "about/consequence/downstream/1/system",
+          "place": {
+            "kind": "wrap"
+          },
+          "children": [
+            {
+              "kind": "Label",
+              "key": "about/consequence/downstream/1/system/label",
+              "text": "system"
+            },
+            {
+              "kind": "Label",
+              "key": "about/consequence/downstream/1/system/name",
+              "tone": "system-2",
+              "text": "Reader"
+            }
+          ]
+        },
+        {
+          "kind": "Group",
+          "key": "about/consequence/downstream/1/source",
+          "place": {
+            "kind": "wrap"
+          },
+          "children": [
+            {
+              "kind": "Label",
+              "key": "about/consequence/downstream/1/source/label",
+              "text": "source"
+            },
+            {
+              "kind": "CodeLabel",
+              "key": "about/consequence/downstream/1/source/ref",
+              "action": {
+                "kind": "openFile",
+                "path": "docs/plans/18-reader-cache/impact.md"
+              },
+              "text": "impact.md"
+            }
+          ]
+        },
+        {
+          "kind": "Group",
+          "key": "about/consequence/downstream/1/link",
+          "place": {
+            "kind": "wrap"
+          },
+          "children": [
+            {
+              "kind": "Label",
+              "key": "about/consequence/downstream/1/link/label",
+              "text": "detail"
+            },
+            {
+              "kind": "CodeLabel",
+              "key": "about/consequence/downstream/1/link/ref",
+              "action": {
+                "kind": "openFile",
+                "path": "docs/plans/18-reader-cache/impact.md"
+              },
+              "text": "impact.md"
+            }
+          ]
+        }
+      ]
     }
   ],
   "legends": [
@@ -2872,6 +7266,305 @@
     }
   ],
   "footer": [
+    {
+      "kind": "Panel",
+      "key": "context",
+      "text": "Context",
+      "children": [
+        {
+          "kind": "Group",
+          "key": "context/cards",
+          "place": {
+            "kind": "grid",
+            "columns": 3
+          },
+          "children": [
+            {
+              "kind": "Card",
+              "key": "context/roadmap",
+              "text": "Roadmap",
+              "children": [
+                {
+                  "kind": "Group",
+                  "key": "context/roadmap/count",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Text",
+                      "key": "context/roadmap/count/words",
+                      "text": "#18 · 2 units",
+                      "role": "caption"
+                    },
+                    {
+                      "kind": "Text",
+                      "key": "context/roadmap/count/at",
+                      "time": "2027-02-05T16:00:00Z",
+                      "role": "caption"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Group",
+                  "key": "context/roadmap/unit/cache",
+                  "children": [
+                    {
+                      "kind": "Group",
+                      "key": "context/roadmap/unit/cache/line",
+                      "place": {
+                        "kind": "wrap"
+                      },
+                      "children": [
+                        {
+                          "kind": "Text",
+                          "key": "context/roadmap/unit/cache/line/number",
+                          "text": "1."
+                        },
+                        {
+                          "kind": "Group",
+                          "key": "context/roadmap/unit/cache/line/issue",
+                          "place": {
+                            "kind": "wrap"
+                          },
+                          "children": [
+                            {
+                              "kind": "Chip",
+                              "key": "context/roadmap/unit/cache/line/issue/number",
+                              "action": {
+                                "kind": "openLink",
+                                "href": "https://github.com/other-owner/.example-boards/issues/35"
+                              },
+                              "text": "#35"
+                            },
+                            {
+                              "kind": "Text",
+                              "key": "context/roadmap/unit/cache/line/issue/title",
+                              "text": "The cache"
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "Group",
+                          "key": "context/roadmap/unit/cache/line/state",
+                          "place": {
+                            "kind": "wrap"
+                          },
+                          "children": [
+                            {
+                              "kind": "Pill",
+                              "key": "context/roadmap/unit/cache/line/state/pill",
+                              "tone": "good",
+                              "text": "landed",
+                              "glyph": "✓"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "Group",
+                  "key": "context/roadmap/unit/limits",
+                  "children": [
+                    {
+                      "kind": "Group",
+                      "key": "context/roadmap/unit/limits/line",
+                      "place": {
+                        "kind": "wrap"
+                      },
+                      "children": [
+                        {
+                          "kind": "Text",
+                          "key": "context/roadmap/unit/limits/line/number",
+                          "text": "2."
+                        },
+                        {
+                          "kind": "Group",
+                          "key": "context/roadmap/unit/limits/line/issue",
+                          "place": {
+                            "kind": "wrap"
+                          },
+                          "children": [
+                            {
+                              "kind": "Chip",
+                              "key": "context/roadmap/unit/limits/line/issue/number",
+                              "action": {
+                                "kind": "openLink",
+                                "href": "https://github.com/other-owner/example-lib/issues/36"
+                              },
+                              "text": "example-lib#36"
+                            },
+                            {
+                              "kind": "Text",
+                              "key": "context/roadmap/unit/limits/line/issue/title",
+                              "text": "Its limits"
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "Group",
+                          "key": "context/roadmap/unit/limits/line/state",
+                          "place": {
+                            "kind": "wrap"
+                          },
+                          "children": [
+                            {
+                              "kind": "Pill",
+                              "key": "context/roadmap/unit/limits/line/state/pill",
+                              "tone": "good",
+                              "text": "landed",
+                              "glyph": "✓"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "Card",
+              "key": "context/follow-ups",
+              "text": "Follow-ups and related issues",
+              "children": [
+                {
+                  "kind": "Group",
+                  "key": "context/follow-ups/count",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Text",
+                      "key": "context/follow-ups/count/words",
+                      "text": "0",
+                      "role": "caption"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Text",
+                  "key": "context/follow-ups/none",
+                  "text": "None recorded."
+                }
+              ]
+            },
+            {
+              "kind": "Card",
+              "key": "context/trail",
+              "text": "Trail",
+              "children": [
+                {
+                  "kind": "Group",
+                  "key": "context/trail/count",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Text",
+                      "key": "context/trail/count/words",
+                      "text": "0 events",
+                      "role": "caption"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Text",
+                  "key": "context/trail/none",
+                  "text": "No dated events yet."
+                }
+              ]
+            },
+            {
+              "kind": "Card",
+              "key": "context/documents",
+              "text": "Plans and documents",
+              "children": [
+                {
+                  "kind": "Group",
+                  "key": "context/documents/work-board",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Text",
+                      "key": "context/documents/work-board/name",
+                      "action": {
+                        "kind": "openBoard",
+                        "board": "other-owner/!.example-boards/docs/plans/board.json"
+                      },
+                      "text": "Repository work board"
+                    },
+                    {
+                      "kind": "Text",
+                      "key": "context/documents/work-board/words",
+                      "text": "every run in the repository",
+                      "role": "caption"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Group",
+                  "key": "context/documents/state-board",
+                  "place": {
+                    "kind": "wrap"
+                  },
+                  "children": [
+                    {
+                      "kind": "Text",
+                      "key": "context/documents/state-board/name",
+                      "action": {
+                        "kind": "openFile",
+                        "path": "docs/dashboards/index.html"
+                      },
+                      "text": "Repository state board"
+                    },
+                    {
+                      "kind": "Text",
+                      "key": "context/documents/state-board/words",
+                      "text": "the repository as built",
+                      "role": "caption"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "Legend",
+          "key": "context/legend/states",
+          "text": "States",
+          "children": [
+            {
+              "kind": "Group",
+              "key": "context/legend/states/landed",
+              "place": {
+                "kind": "wrap"
+              },
+              "children": [
+                {
+                  "kind": "Box",
+                  "key": "context/legend/states/landed/sample",
+                  "tone": "good"
+                },
+                {
+                  "kind": "Text",
+                  "key": "context/legend/states/landed/words",
+                  "text": "✓ landed, merged into the default branch",
+                  "role": "label"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
     {
       "kind": "Group",
       "key": "footer/line",

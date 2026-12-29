@@ -4,8 +4,11 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import {
   builtWords,
+  changeLines,
   dumpWords,
+  heldLines,
   landingChips,
+  numberedName,
   optionLine,
   runLine,
   sectionLabel,
@@ -13,6 +16,7 @@ import {
   stateMeaning,
   statementList,
   systemLabel,
+  unitChoice,
   unitLine,
 } from "../../../../src/boards/plan-board/row-parts.js";
 import { at, keys, lines, wordsOf } from "../trees.js";
@@ -174,6 +178,47 @@ describe("src/boards/plan-board/row-parts.js", () => {
     assert.deepEqual(said([{ id: "a", unit: { n: 1, issue: 5 } }]), []);
   });
 
+  it("says what holds a unit back and what is read of it, whatever its run", () => {
+    const wip = { step: "implementation", current: ["a.asBuilt"] };
+    const reading = { status: "building", step: "plan", asOf: STAMP };
+    const live = { step: "plan", updated: STAMP };
+    const rows = [
+      { id: "a", unit: { n: 1, issue: 5, live, reading, needs: [{ artifact: "core", version: "1.2" }], after: [2] } },
+      { id: "b", unit: { n: 2, issue: 2 } },
+    ];
+    /** @param {object} fields */
+    const held = (fields) => {
+      const board = boardOf({ kind: "tracking", rows, ...fields });
+      return heldLines("k", rowIn(board), board);
+    };
+    // Called by itself it draws the second half of a run's line, though the unit's run is mirrored.
+    const mirrored = held({ wip });
+    assert.deepEqual(mirrored.map(wordsOf), [`in o/r: in progress (Plan) as of ${STAMP}`]);
+    assert.deepEqual(
+      mirrored.map(({ key }) => key),
+      ["k/reading"],
+    );
+    // On a roadmap, a unit not started: the versions it waits for, the units it comes after, and what is read of it.
+    const waiting = [
+      { ...rows[0], unit: { ...rows[0]?.unit, live: undefined, reading: { unread: true } } },
+      { id: "b", unit: { n: 2, issue: 2 } },
+    ];
+    const board = boardOf({ kind: "tracking", spans: "repos", rows: waiting });
+    const lines = heldLines("k", rowIn(board), board);
+    assert.deepEqual(
+      lines.map(({ key }) => key),
+      ["k/held/need/1", "k/held/after", "k/reading"],
+    );
+    assert.deepEqual(lines.map(wordsOf), [
+      "held: waits for core:1.2 to be published",
+      "comes after #2",
+      "its progress is not read on this board: o/r's own work board has it",
+    ]);
+    // A run's line goes on calling it for a unit with no mirror.
+    assert.deepEqual(runLine("k", rowIn(board), board), lines);
+    assert.deepEqual(heldLines("k", rowIn(board, "b"), board), []);
+  });
+
   it("writes a dump in words", () => {
     const dump = {
       dumps: 1,
@@ -241,5 +286,50 @@ describe("src/boards/plan-board/row-parts.js", () => {
       "merged into the branch x; a unit with no branch named, into the default branch",
     );
     assert.equal(landed(undefined), "merged into the default branch");
+  });
+
+  it("draws changes, each numbered under its key", () => {
+    const changes = [
+      { what: "The `form` grew", why: "It was asked.", when: "in review", ref: "abcdef1", link: "plan.md#2" },
+      { why: "alone" },
+      {},
+    ];
+    const { board, row } = drawn({ asBuilt: { changes } });
+    const lines = changeLines("k", row.asBuilt?.changes ?? [], board);
+    assert.deepEqual(
+      lines.map((line) => [line.kind, line.key, wordsOf(line)]),
+      [
+        ["Group", "k/1", "The form grew It was asked. in review abcdef1 the reason plan.md#2"],
+        ["Group", "k/2", "alone"],
+        ["Group", "k/3", ""],
+      ],
+    );
+    assert.deepEqual(keys(lines[0]), ["k/1/what", "k/1/why", "k/1/facts"]);
+    assert.deepEqual(keys(at("k/1/facts", ...lines)), ["k/1/facts/when", "k/1/facts/ref", "k/1/facts/link"]);
+    assert.deepEqual(keys(at("k/1/facts/link", ...lines)), ["k/1/facts/link/label", "k/1/facts/link/ref"]);
+    assert.deepEqual(changeLines("k", [], board), []);
+    // A change of the consequences has no reason's link, and is drawn alike.
+    const impact = { changes: [{ what: "w", why: "y", when: "later", ref: "PR #4" }] };
+    const weighed = boardOf({ impact });
+    const [change] = changeLines("k", weighed.model.impact?.changes ?? [], weighed);
+    assert.equal(change === undefined ? "" : wordsOf(change), "w y later PR #4");
+  });
+
+  it("names a unit by its number and its name, which chooses it", () => {
+    const rows = [
+      { id: "a", name: "The `reader`", unit: { n: 3, issue: 5 } },
+      { id: "b", unit: { n: 4 } },
+      { id: "c", name: "Third", unit: {} },
+    ];
+    const board = boardOf({ kind: "tracking", rows });
+    assert.equal(numberedName(rowIn(board, "a")), "3. The reader");
+    assert.equal(numberedName(rowIn(board, "b")), "4. b");
+    assert.equal(numberedName(rowIn(board, "c")), "Third");
+    const choice = unitChoice("k", rowIn(board, "a"), board);
+    assert.deepEqual(
+      [choice.kind, choice.key, choice.text, choice.subject, choice.action],
+      ["Text", "k", "3. The reader", "o/r#5", { kind: "select", keys: ["o/r#5"] }],
+    );
+    assert.equal(unitChoice("k", rowIn(board, "b"), board).subject, "row:b");
   });
 });
