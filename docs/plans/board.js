@@ -3,11 +3,11 @@ window.dashboardLive&&window.dashboardLive("board",
 {
   "schema": "work-board/1",
   "repo": "SpartanLaboratories/.dashboards",
-  "generated": "2026-12-29T08:41:26Z",
+  "generated": "2026-12-29T09:02:05Z",
   "asOf": "2026-12-29",
   "tree": {
     "ref": "main",
-    "sha": "a4c63f1"
+    "sha": "1e91d67"
   },
   "links": {
     "repoBoard": "../dashboards/index.html"
@@ -1526,7 +1526,9 @@ window.dashboardLive&&window.dashboardLive("board",
         },
         {
           "issue": 12,
-          "state": "OPEN",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-29T08:52:31Z",
           "hold": "enables"
         },
         {
@@ -2597,7 +2599,8 @@ window.dashboardLive&&window.dashboardLive("board",
     {
       "issue": 12,
       "title": "The tooling and the built file",
-      "state": "OPEN",
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
       "created": "2026-12-20",
       "parent": 1,
       "waitsOn": [
@@ -2614,7 +2617,7 @@ window.dashboardLive&&window.dashboardLive("board",
         {
           "issue": 13,
           "state": "OPEN",
-          "hold": "blocks"
+          "hold": "enables"
         }
       ],
       "board": "1-contract-and-dashboards-js/12-js-tooling/dashboard.html",
@@ -2622,9 +2625,9 @@ window.dashboardLive&&window.dashboardLive("board",
       "branch": "feat/issue-12-js-tooling",
       "system": "dashboards-js-tooling",
       "step": "document",
-      "detail": "Document: 5 of 6 stages done; Document commit current.",
+      "detail": "Document: 6 of 6 stages done; every stage done.",
       "since": "2026-12-29T07:21:07Z",
-      "updated": "2026-12-29T08:41:12Z",
+      "updated": "2026-12-29T08:44:23Z",
       "qa": [
         {
           "pass": 1,
@@ -2850,8 +2853,10 @@ window.dashboardLive&&window.dashboardLive("board",
       "waitsOn": [
         {
           "issue": 12,
-          "state": "OPEN",
-          "build": "blocking",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-29T08:52:31Z",
+          "build": "clear",
           "locality": "local-repository"
         },
         {
@@ -2986,7 +2991,8 @@ window.dashboardLive&&window.dashboardLive("board",
         {
           "issue": 12,
           "title": "The tooling and the built file",
-          "state": "OPEN"
+          "state": "CLOSED",
+          "stateReason": "COMPLETED"
         },
         {
           "issue": 13,
