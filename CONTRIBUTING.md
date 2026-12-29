@@ -72,9 +72,9 @@ their first unit on. Neither starts the other.
   file it reads.
 - The tests of the fixture boards read them once, in `test/gating/boards/support.js`. An expected document is written by
   `node test/gating/boards/write-expected.js`, run from `dashboards-js/`, then drawn with the preview and read through
-  in a browser before it is committed. Only where no browser is at hand may that reading wait, until before the package's
-  first release at the latest: the document is then read through as text before it is committed, and the record of the
-  change names it among the readings still owed.
+  in a browser before it is committed. Only where no browser is at hand may that reading wait, until before the
+  package's first release at the latest: the document is then read through as text before it is committed, and the
+  record of the change names it among the readings still owed.
 - The test sets are `gating`, `component`, `integration`, `deterministic`, `e2e` and `nonfunctional`. uat is an
   assessment, not a test the runner runs, and has no folder.
 - `test/` holds the six set folders and no other folder, and no test file outside them. Each set runs through its own

@@ -176,9 +176,9 @@ implied between the two: an element that both shows a key and chooses it carries
 `section:<path>#<anchor>`, the statements of an as-built state `statements:<state>`, a stage's `stage:<id>`, or
 `stage:at/<n>` for one with no id, a Row at a stage `cell:<row>/<stage>`, the test classes of one set linked to a Row
 `tests:<row>/<set>`, a test class's `test:<list>/<what it is known by>`, an entry of the consequences
-`consequence:<section>/<n>`, a new interface of an ABI dump `seam:<dump>/<name>`, or `seam:at/<n>/<name>` for one of a
-dump with no path, a folder's `folder:<path>` and a file's `file:<path>`, a day's `day:<date>`, or, on a board of
-several repositories, a repository's day `day:<owner>/<name>:<date>` or its week
+`consequence:<section>/<n>`, a new interface or abstract class of an ABI dump `seam:<dump>/<name>`, or
+`seam:at/<n>/<name>` for one of a dump with no path, a folder's `folder:<path>` and a file's `file:<path>`, a day's
+`day:<date>`, or, on a board of several repositories, a repository's day `day:<owner>/<name>:<date>` or its week
 `week:<owner>/<name>:<YYYY>-W<ww>`; the schema holds it only to a string with a character other than white space, so
 that a board may add a form of key without a new major.
 

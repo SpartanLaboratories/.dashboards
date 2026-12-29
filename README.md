@@ -178,10 +178,10 @@ was weighed, the verdict and what was built; the Tab `Timeline`, with the time e
 `Decisions`, every option by the verdict it got; the Tab `As built`, with what was built and every difference from the
 plan, who feels it, its consequences, and how it was built, stage by stage and folder by folder; and the Tab `Tests`,
 the test classes by what the change did to them and by Row. A tracking issue's board has a Row for each unit, their
-chain, a Card for each unit at work, the Tab `Landing Order` and, once a unit has a run or a filing day, the Tab `Run
-record`. The board's Context stands at its foot, with the roadmap, the follow-ups, the trail, the documents and the
-notes, and the inspector has an entry for everything that can be chosen. The HTML board's Tab `Source` has no
-counterpart here. From `dashboards-js/`, this module runs as written:
+chain, a Card for each unit at work, the Tab `Landing Order` and, once a landed run is recorded, a run has a timed
+visit or a unit that counts has a filing day, the Tab `Run record`. The board's Context stands at its foot, with the
+roadmap, the follow-ups, the trail, the documents and the notes, and the inspector has an entry for everything that can
+be chosen. The HTML board's Tab `Source` has no counterpart here. From `dashboards-js/`, this module runs as written:
 
 ```js
 import { readFileSync } from "node:fs";

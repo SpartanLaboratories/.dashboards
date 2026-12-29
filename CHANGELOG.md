@@ -68,8 +68,8 @@ organization's [versioning rule](https://github.com/SpartanLaboratories/.github/
   foot, and the inspector has an entry for everything these choose. The contract gains two fixture boards, their index's
   entries and their expected documents, for cases that real boards hold; the expected documents of the other sixteen
   show the new Tabs. It names nine more forms of selection key: an as-built state's statements, a stage, a Row at a
-  stage, the test classes of one set linked to a Row, a test class, an entry of the consequences, a new interface of an
-  ABI dump, a folder and a file.
+  stage, the test classes of one set linked to a Row, a test class, an entry of the consequences, a new interface or
+  abstract class of an ABI dump, a folder and a file.
 
 ### Changed
 
