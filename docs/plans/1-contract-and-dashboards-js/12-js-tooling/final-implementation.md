@@ -11,35 +11,35 @@ None.
 ## The run over real boards
 
 [The run the plan asks for](plan.md#the-run-over-real-boards), made on 2026-12-29 on Linux with Node 22.24.0, by the
-built file (1,284,099 bytes, SHA-256 `b2b37b6f4c3eb9b16da6b45ef7ceadb5acb6eca8f956b6d2252d375f0ed2d0f2`), alone in a
+built file (1,284,109 bytes, SHA-256 `d5fc5b4a9977526c43138631c2261fc241c5e7b9c3b74b909737dc66daf5146c`), alone in a
 temporary folder outside every checkout, which is deleted since.
 
 Sixty files, as many as at the baseline: 58 give a document, and `preview` writes the page of each of the 58 with exit
 code 0 and nothing on standard error. The other two are refused with exit code 1 and nothing written. The pages were not
 looked at in a browser.
 
-**This repository's own boards**, at `7cd9f11`. The two codes are those of `elements` and of `preview`; sizes are in
+**This repository's own boards**, at `3f394ca`. The two codes are those of `elements` and of `preview`; sizes are in
 bytes, and each time is that of a whole process.
 
 | File | Schema | Codes | Data | Document | HTML file | Time |
 |---|---|---|---|---|---|---|
-| `docs/plans/1-contract-and-dashboards-js/plan.json` | `plan-board/1` | 0, 0 | 516,408 | 5,330,801 | 9,445,150 | 389 ms, 372 ms |
-| `docs/plans/1-contract-and-dashboards-js/4-repository-foundation/plan.json` | `plan-board/1` | 0, 0 | 193,288 | 1,601,075 | 3,397,543 | 240 ms, 192 ms |
-| `docs/plans/1-contract-and-dashboards-js/5-contract/plan.json` | `plan-board/1` | 0, 0 | 287,285 | 2,376,344 | 4,832,746 | 295 ms, 239 ms |
-| `docs/plans/1-contract-and-dashboards-js/6-js-elements/plan.json` | `plan-board/1` | 0, 0 | 243,037 | 2,393,338 | 4,918,332 | 283 ms, 237 ms |
-| `docs/plans/1-contract-and-dashboards-js/7-js-preview/plan.json` | `plan-board/1` | 0, 0 | 216,464 | 1,738,395 | 3,589,874 | 245 ms, 197 ms |
-| `docs/plans/1-contract-and-dashboards-js/8-js-work-board/plan.json` | `plan-board/1` | 0, 0 | 198,290 | 1,961,217 | 3,922,816 | 257 ms, 203 ms |
-| `docs/plans/1-contract-and-dashboards-js/9-js-org-work-board/plan.json` | `plan-board/1` | 0, 0 | 179,696 | 1,707,026 | 3,384,418 | 222 ms, 181 ms |
-| `docs/plans/1-contract-and-dashboards-js/10-js-plan-board-core/plan.json` | `plan-board/1` | 0, 0 | 284,782 | 2,838,321 | 5,497,569 | 308 ms, 272 ms |
-| `docs/plans/1-contract-and-dashboards-js/11-js-plan-board-tabs/plan.json` | `plan-board/1` | 0, 0 | 405,145 | 2,962,321 | 5,824,026 | 324 ms, 293 ms |
-| `docs/plans/board.json` | `work-board/1` | 0, 0 | 91,240 | 441,618 | 1,140,528 | 114 ms, 94 ms |
+| `docs/plans/1-contract-and-dashboards-js/plan.json` | `plan-board/1` | 0, 0 | 516,408 | 5,330,801 | 9,445,150 | 394 ms, 396 ms |
+| `docs/plans/1-contract-and-dashboards-js/4-repository-foundation/plan.json` | `plan-board/1` | 0, 0 | 193,288 | 1,601,075 | 3,397,543 | 233 ms, 189 ms |
+| `docs/plans/1-contract-and-dashboards-js/5-contract/plan.json` | `plan-board/1` | 0, 0 | 287,285 | 2,376,344 | 4,832,746 | 294 ms, 246 ms |
+| `docs/plans/1-contract-and-dashboards-js/6-js-elements/plan.json` | `plan-board/1` | 0, 0 | 243,037 | 2,393,338 | 4,918,332 | 294 ms, 250 ms |
+| `docs/plans/1-contract-and-dashboards-js/7-js-preview/plan.json` | `plan-board/1` | 0, 0 | 216,464 | 1,738,395 | 3,589,874 | 253 ms, 190 ms |
+| `docs/plans/1-contract-and-dashboards-js/8-js-work-board/plan.json` | `plan-board/1` | 0, 0 | 198,290 | 1,961,217 | 3,922,816 | 253 ms, 207 ms |
+| `docs/plans/1-contract-and-dashboards-js/9-js-org-work-board/plan.json` | `plan-board/1` | 0, 0 | 179,696 | 1,707,026 | 3,384,418 | 222 ms, 186 ms |
+| `docs/plans/1-contract-and-dashboards-js/10-js-plan-board-core/plan.json` | `plan-board/1` | 0, 0 | 284,782 | 2,838,321 | 5,497,569 | 307 ms, 273 ms |
+| `docs/plans/1-contract-and-dashboards-js/11-js-plan-board-tabs/plan.json` | `plan-board/1` | 0, 0 | 405,145 | 2,962,321 | 5,824,026 | 322 ms, 291 ms |
+| `docs/plans/board.json` | `work-board/1` | 0, 0 | 91,240 | 441,618 | 1,140,528 | 116 ms, 94 ms |
 
 **The organization's rules repository**, `SpartanLaboratories/.github`, at `c8f64ca`:
 
 | File | Schema | Codes | Data | Document | HTML file | Time |
 |---|---|---|---|---|---|---|
-| `docs/plans/36-release-process/plan.json` | `plan-board/1` | 0, 0 | 44,111 | 306,109 | 718,946 | 113 ms, 87 ms |
-| `docs/plans/board.json` | `work-board/1` | 0, 0 | 10,881 | 54,880 | 167,013 | 67 ms, 60 ms |
+| `docs/plans/36-release-process/plan.json` | `plan-board/1` | 0, 0 | 44,111 | 306,109 | 718,946 | 114 ms, 85 ms |
+| `docs/plans/board.json` | `work-board/1` | 0, 0 | 10,881 | 54,880 | 167,013 | 65 ms, 56 ms |
 
 **The dashboards skill's repository**, which is private, by counts alone:
 
