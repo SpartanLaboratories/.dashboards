@@ -10,7 +10,7 @@ window.dashboardLive&&window.dashboardLive("plan",
   "title": "Board words",
   "issueTitle": "Some words of the issue boards' kind say what the data does not",
   "function": "Corrects five wordings in the documents that the issue boards' kind of `dashboards-js` makes, each of which says something its board's data does not bear out, and the expected documents that change with them. It is a bug fix: no element, state or field is added. The first release of `dashboards-js` (#13) waits for it, and the kind in Kotlin (#20, #21) then does the same.",
-  "status": "building",
+  "status": "built",
   "sized": "2026-12-29T17:30:28Z",
   "parent": null,
   "fixOf": null,
@@ -20,7 +20,790 @@ window.dashboardLive&&window.dashboardLive("plan",
     "sha": "a2e0643c13d4049b2b2d214cc04969db2289a38c",
     "date": "2026-12-29"
   },
-  "asBuilt": null,
+  "asBuilt": {
+    "sha": "9ada63b361331e73b5d8c55160a49ee975e09c14",
+    "merge": "9ada63b361331e73b5d8c55160a49ee975e09c14",
+    "pr": 75,
+    "date": "2026-12-29",
+    "at": "2026-12-29T19:11:47Z",
+    "commits": [
+      {
+        "sha": "586a8ad",
+        "at": "2026-12-29T18:06:42Z",
+        "step": "plan"
+      },
+      {
+        "sha": "f12077b",
+        "at": "2026-12-29T18:07:18Z",
+        "step": "plan"
+      }
+    ],
+    "footprint": {
+      "computed": {
+        "base": "2024bc9",
+        "merge": "9ada63b",
+        "from": "git diff --numstat --no-renames"
+      },
+      "totals": {
+        "files": 66,
+        "add": 17684,
+        "del": 4810,
+        "byKind": {
+          "code": {
+            "files": 19,
+            "add": 100,
+            "del": 372
+          },
+          "tests": {
+            "files": 10,
+            "add": 129,
+            "del": 29
+          },
+          "documents": {
+            "files": 8,
+            "add": 861,
+            "del": 4
+          },
+          "boards": {
+            "files": 29,
+            "add": 16594,
+            "del": 4405
+          }
+        }
+      },
+      "tree": [
+        {
+          "path": "docs/",
+          "files": 36,
+          "add": 17445,
+          "del": 4409,
+          "kinds": {
+            "documents": 855,
+            "boards": 20999
+          },
+          "system": null,
+          "children": [
+            {
+              "path": "docs/plans/",
+              "files": 19,
+              "add": 16721,
+              "del": 4191,
+              "kinds": {
+                "documents": 855,
+                "boards": 20057
+              },
+              "system": null,
+              "children": [
+                {
+                  "path": "docs/plans/69-board-words/",
+                  "files": 5,
+                  "add": 11594,
+                  "del": 0,
+                  "kinds": {
+                    "documents": 822,
+                    "boards": 10772
+                  },
+                  "system": null
+                },
+                {
+                  "path": "docs/plans/1-contract-and-dashboards-js/",
+                  "files": 11,
+                  "add": 4548,
+                  "del": 4080,
+                  "kinds": {
+                    "documents": 33,
+                    "boards": 8595
+                  },
+                  "system": null,
+                  "children": [
+                    {
+                      "path": "docs/plans/1-contract-and-dashboards-js/12-js-tooling/",
+                      "files": 3,
+                      "add": 4213,
+                      "del": 1167,
+                      "kinds": {
+                        "boards": 5380
+                      },
+                      "system": null
+                    },
+                    {
+                      "path": "docs/plans/1-contract-and-dashboards-js/11-js-plan-board-tabs/",
+                      "files": 2,
+                      "add": 15,
+                      "del": 1,
+                      "kinds": {
+                        "documents": 16
+                      },
+                      "system": null
+                    },
+                    {
+                      "path": "docs/plans/1-contract-and-dashboards-js/10-js-plan-board-core/",
+                      "files": 1,
+                      "add": 8,
+                      "del": 1,
+                      "kinds": {
+                        "documents": 9
+                      },
+                      "system": null
+                    },
+                    {
+                      "path": "docs/plans/1-contract-and-dashboards-js/8-js-work-board/",
+                      "files": 1,
+                      "add": 4,
+                      "del": 1,
+                      "kinds": {
+                        "documents": 5
+                      },
+                      "system": null
+                    },
+                    {
+                      "path": "docs/plans/1-contract-and-dashboards-js/9-js-org-work-board/",
+                      "files": 1,
+                      "add": 2,
+                      "del": 1,
+                      "kinds": {
+                        "documents": 3
+                      },
+                      "system": null
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "path": "docs/dashboards/",
+              "files": 17,
+              "add": 724,
+              "del": 218,
+              "kinds": {
+                "boards": 942
+              },
+              "system": null,
+              "children": [
+                {
+                  "path": "docs/dashboards/dashboards-js-board-definitions/",
+                  "files": 4,
+                  "add": 204,
+                  "del": 54,
+                  "kinds": {
+                    "boards": 258
+                  },
+                  "system": null
+                },
+                {
+                  "path": "docs/dashboards/dashboards-js-preview/",
+                  "files": 2,
+                  "add": 140,
+                  "del": 40,
+                  "kinds": {
+                    "boards": 180
+                  },
+                  "system": null
+                },
+                {
+                  "path": "docs/dashboards/dashboards-js-elements/",
+                  "files": 2,
+                  "add": 84,
+                  "del": 36,
+                  "kinds": {
+                    "boards": 120
+                  },
+                  "system": null
+                },
+                {
+                  "path": "docs/dashboards/dashboards-js-board-kinds/",
+                  "files": 2,
+                  "add": 30,
+                  "del": 26,
+                  "kinds": {
+                    "boards": 56
+                  },
+                  "system": null
+                },
+                {
+                  "path": "docs/dashboards/dashboards-js-tooling/",
+                  "files": 2,
+                  "add": 16,
+                  "del": 14,
+                  "kinds": {
+                    "boards": 30
+                  },
+                  "system": null
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "path": "contract/",
+          "files": 12,
+          "add": 37,
+          "del": 351,
+          "kinds": {
+            "code": 388
+          },
+          "system": "contract",
+          "children": [
+            {
+              "path": "contract/fixtures/",
+              "files": 12,
+              "add": 37,
+              "del": 351,
+              "kinds": {
+                "code": 388
+              },
+              "system": "contract",
+              "children": [
+                {
+                  "path": "contract/fixtures/expected/",
+                  "files": 12,
+                  "add": 37,
+                  "del": 351,
+                  "kinds": {
+                    "code": 388
+                  },
+                  "system": "contract",
+                  "children": [
+                    {
+                      "path": "contract/fixtures/expected/other-owner/",
+                      "files": 10,
+                      "add": 33,
+                      "del": 347,
+                      "kinds": {
+                        "code": 380
+                      },
+                      "system": "contract"
+                    },
+                    {
+                      "path": "contract/fixtures/expected/example-owner/",
+                      "files": 2,
+                      "add": 4,
+                      "del": 4,
+                      "kinds": {
+                        "code": 8
+                      },
+                      "system": "contract"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "path": "dashboards-js/",
+          "files": 17,
+          "add": 192,
+          "del": 50,
+          "kinds": {
+            "code": 84,
+            "tests": 158
+          },
+          "system": null,
+          "systems": 2,
+          "children": [
+            {
+              "path": "dashboards-js/test/",
+              "files": 10,
+              "add": 129,
+              "del": 29,
+              "kinds": {
+                "tests": 158
+              },
+              "system": "dashboards-js",
+              "children": [
+                {
+                  "path": "dashboards-js/test/component/",
+                  "files": 9,
+                  "add": 121,
+                  "del": 27,
+                  "kinds": {
+                    "tests": 148
+                  },
+                  "system": "dashboards-js",
+                  "children": [
+                    {
+                      "path": "dashboards-js/test/component/boards/",
+                      "files": 9,
+                      "add": 121,
+                      "del": 27,
+                      "kinds": {
+                        "tests": 148
+                      },
+                      "system": "dashboards-js"
+                    }
+                  ]
+                },
+                {
+                  "path": "dashboards-js/test/gating/",
+                  "files": 1,
+                  "add": 8,
+                  "del": 2,
+                  "kinds": {
+                    "tests": 10
+                  },
+                  "system": "dashboards-js",
+                  "children": [
+                    {
+                      "path": "dashboards-js/test/gating/boards/",
+                      "files": 1,
+                      "add": 8,
+                      "del": 2,
+                      "kinds": {
+                        "tests": 10
+                      },
+                      "system": "dashboards-js"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "path": "dashboards-js/src/",
+              "files": 7,
+              "add": 63,
+              "del": 21,
+              "kinds": {
+                "code": 84
+              },
+              "system": "dashboards-js-board-definitions",
+              "children": [
+                {
+                  "path": "dashboards-js/src/boards/",
+                  "files": 7,
+                  "add": 63,
+                  "del": 21,
+                  "kinds": {
+                    "code": 84
+                  },
+                  "system": "dashboards-js-board-definitions",
+                  "children": [
+                    {
+                      "path": "dashboards-js/src/boards/plan-board/",
+                      "files": 6,
+                      "add": 49,
+                      "del": 20,
+                      "kinds": {
+                        "code": 69
+                      },
+                      "system": "dashboards-js-board-definitions"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "largest": [
+        {
+          "path": "docs/plans/69-board-words/dashboard.html",
+          "add": 7407,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-contract-and-dashboards-js/12-js-tooling/dashboard.html",
+          "add": 1409,
+          "del": 391,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-contract-and-dashboards-js/12-js-tooling/plan.js",
+          "add": 1402,
+          "del": 388,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-contract-and-dashboards-js/12-js-tooling/plan.json",
+          "add": 1402,
+          "del": 388,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/69-board-words/plan.js",
+          "add": 1684,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/69-board-words/plan.json",
+          "add": 1681,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-contract-and-dashboards-js/dashboard.html",
+          "add": 106,
+          "del": 971,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-contract-and-dashboards-js/plan.js",
+          "add": 100,
+          "del": 969,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-contract-and-dashboards-js/plan.json",
+          "add": 100,
+          "del": 969,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/69-board-words/plan.md",
+          "add": 770,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/plans/board.js",
+          "add": 193,
+          "del": 37,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/board.json",
+          "add": 193,
+          "del": 37,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/index.html",
+          "add": 193,
+          "del": 37,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "contract/fixtures/expected/other-owner/example-plans/docs/plans/60-one-reader/plan.json",
+          "add": 4,
+          "del": 219,
+          "bin": false,
+          "kind": "code",
+          "system": "contract"
+        },
+        {
+          "path": "docs/dashboards/index.html",
+          "add": 125,
+          "del": 24,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/dashboards-js-board-definitions/index.html",
+          "add": 102,
+          "del": 27,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/content.json",
+          "add": 113,
+          "del": 12,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/dashboards-js-board-definitions/content.json",
+          "add": 97,
+          "del": 22,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "contract/fixtures/expected/other-owner/example-plans/docs/plans/70-every-step/plan.json",
+          "add": 1,
+          "del": 100,
+          "bin": false,
+          "kind": "code",
+          "system": "contract"
+        },
+        {
+          "path": "docs/dashboards/dashboards-js-preview/content.json",
+          "add": 70,
+          "del": 20,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/dashboards-js-preview/index.html",
+          "add": 70,
+          "del": 20,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/dashboards-js-elements/content.json",
+          "add": 42,
+          "del": 18,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/dashboards-js-elements/index.html",
+          "add": 42,
+          "del": 18,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "dashboards-js/test/component/boards/plan-board/tiles.test.js",
+          "add": 48,
+          "del": 7,
+          "bin": false,
+          "kind": "tests",
+          "system": "dashboards-js"
+        },
+        {
+          "path": "docs/plans/69-board-words/final-implementation.md",
+          "add": 52,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "dashboards-js/test/component/boards/clock.test.js",
+          "add": 36,
+          "del": 1,
+          "bin": false,
+          "kind": "tests",
+          "system": "dashboards-js"
+        },
+        {
+          "path": "docs/dashboards/dashboards-js-board-kinds/content.json",
+          "add": 15,
+          "del": 13,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/dashboards-js-board-kinds/index.html",
+          "add": 15,
+          "del": 13,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "contract/fixtures/expected/other-owner/example-books/docs/plans/2-page-reader/plan.json",
+          "add": 11,
+          "del": 11,
+          "bin": false,
+          "kind": "code",
+          "system": "contract"
+        },
+        {
+          "path": "dashboards-js/src/boards/plan-board/tiles.js",
+          "add": 17,
+          "del": 1,
+          "bin": false,
+          "kind": "code",
+          "system": "dashboards-js-board-definitions"
+        },
+        {
+          "path": "dashboards-js/src/boards/clock.js",
+          "add": 14,
+          "del": 1,
+          "bin": false,
+          "kind": "code",
+          "system": "dashboards-js-board-definitions"
+        },
+        {
+          "path": "docs/dashboards/dashboards-js-tooling/content.json",
+          "add": 8,
+          "del": 7,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/dashboards-js-tooling/index.html",
+          "add": 8,
+          "del": 7,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "dashboards-js/src/boards/plan-board/row-entry.js",
+          "add": 10,
+          "del": 4,
+          "bin": false,
+          "kind": "code",
+          "system": "dashboards-js-board-definitions"
+        },
+        {
+          "path": "dashboards-js/test/component/boards/plan-board/legends.test.js",
+          "add": 7,
+          "del": 7,
+          "bin": false,
+          "kind": "tests",
+          "system": "dashboards-js"
+        },
+        {
+          "path": "dashboards-js/src/boards/plan-board/dumps.js",
+          "add": 7,
+          "del": 6,
+          "bin": false,
+          "kind": "code",
+          "system": "dashboards-js-board-definitions"
+        },
+        {
+          "path": "dashboards-js/test/component/boards/plan-board/dumps.test.js",
+          "add": 6,
+          "del": 6,
+          "bin": false,
+          "kind": "tests",
+          "system": "dashboards-js"
+        },
+        {
+          "path": "docs/plans/1-contract-and-dashboards-js/11-js-plan-board-tabs/plan.md",
+          "add": 11,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "CHANGELOG.md",
+          "add": 10,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "dashboards-js/src/boards/plan-board/legends.js",
+          "add": 7,
+          "del": 3,
+          "bin": false,
+          "kind": "code",
+          "system": "dashboards-js-board-definitions"
+        },
+        {
+          "path": "dashboards-js/src/boards/plan-board/standing.js",
+          "add": 6,
+          "del": 4,
+          "bin": false,
+          "kind": "code",
+          "system": "dashboards-js-board-definitions"
+        },
+        {
+          "path": "dashboards-js/test/gating/boards/plan-board/kind.test.js",
+          "add": 8,
+          "del": 2,
+          "bin": false,
+          "kind": "tests",
+          "system": "dashboards-js"
+        },
+        {
+          "path": "docs/dashboards/systems.json",
+          "add": 5,
+          "del": 5,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "dashboards-js/test/component/boards/plan-board/standing.test.js",
+          "add": 7,
+          "del": 2,
+          "bin": false,
+          "kind": "tests",
+          "system": "dashboards-js"
+        },
+        {
+          "path": "docs/plans/1-contract-and-dashboards-js/10-js-plan-board-core/consequences.md",
+          "add": 8,
+          "del": 1,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "contract/fixtures/expected/other-owner/!.example-boards/docs/plans/10-vault/11-record-form/plan.json",
+          "add": 4,
+          "del": 4,
+          "bin": false,
+          "kind": "code",
+          "system": "contract"
+        },
+        {
+          "path": "contract/fixtures/expected/other-owner/!.example-boards/docs/plans/10-vault/13-writing/plan.json",
+          "add": 4,
+          "del": 4,
+          "bin": false,
+          "kind": "code",
+          "system": "contract"
+        },
+        {
+          "path": "dashboards-js/test/component/boards/plan-board/row-entry.test.js",
+          "add": 7,
+          "del": 1,
+          "bin": false,
+          "kind": "tests",
+          "system": "dashboards-js"
+        },
+        {
+          "path": "docs/dashboards/dashboards-js-board-definitions/state.json",
+          "add": 4,
+          "del": 4,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/state.json",
+          "add": 4,
+          "del": 4,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        }
+      ],
+      "rest": {
+        "files": 16,
+        "add": 39,
+        "del": 25
+      }
+    }
+  },
   "systems": [
     {
       "slug": "dashboards-js-board-definitions",
@@ -48,10 +831,10 @@ window.dashboardLive&&window.dashboardLive("plan",
     }
   ],
   "wip": {
-    "step": "document",
-    "since": "2026-12-29T18:28:30Z",
-    "updated": "2026-12-29T19:04:04Z",
-    "detail": "Document: 6 of 6 stages done; every stage done.",
+    "step": "landed",
+    "since": "2026-12-29T19:15:41Z",
+    "updated": "2026-12-29T19:15:41Z",
+    "detail": "Landed in PR #75.",
     "steps": [
       "sizing",
       "plan",
@@ -64,9 +847,7 @@ window.dashboardLive&&window.dashboardLive("plan",
       "merge",
       "landed"
     ],
-    "current": [
-      "built"
-    ],
+    "current": [],
     "questions": [],
     "research": null,
     "interview": [],
@@ -78,9 +859,8 @@ window.dashboardLive&&window.dashboardLive("plan",
     },
     "open": [],
     "event": {
-      "name": "document",
-      "at": "2026-12-29T19:04:04Z",
-      "note": "6 of 6 stages done"
+      "name": "landed",
+      "at": "2026-12-29T19:15:41Z"
     },
     "history": {
       "sizing": [
@@ -202,6 +982,91 @@ window.dashboardLive&&window.dashboardLive("plan",
             }
           ]
         }
+      ],
+      "document": [
+        {
+          "since": "2026-12-29T18:28:30Z",
+          "ended": "2026-12-29T19:06:21Z",
+          "endedBy": "landing",
+          "to": "landing",
+          "event": {
+            "name": "document",
+            "at": "2026-12-29T19:04:04Z",
+            "note": "6 of 6 stages done"
+          },
+          "detail": "Document: 6 of 6 stages done; every stage done.",
+          "document": {
+            "tasks": [
+              {
+                "id": "documentation-review",
+                "name": "Documentation review",
+                "state": "done",
+                "started": "2026-12-29T18:28:30Z",
+                "finished": "2026-12-29T18:32:41Z"
+              },
+              {
+                "id": "reconcile-documentation",
+                "name": "Reconcile documentation",
+                "state": "done",
+                "started": "2026-12-29T18:32:41Z",
+                "finished": "2026-12-29T18:39:40Z"
+              },
+              {
+                "id": "reconcile-plan",
+                "name": "Reconcile the plan",
+                "state": "done",
+                "finished": "2026-12-29T18:39:40Z"
+              },
+              {
+                "id": "readme-changelog",
+                "name": "README and CHANGELOG",
+                "state": "done",
+                "finished": "2026-12-29T18:39:40Z"
+              },
+              {
+                "id": "state-boards",
+                "name": "State boards",
+                "state": "done",
+                "started": "2026-12-29T18:39:40Z",
+                "finished": "2026-12-29T18:57:20Z"
+              },
+              {
+                "id": "document-landing",
+                "name": "Document commit",
+                "state": "done",
+                "started": "2026-12-29T18:57:20Z",
+                "finished": "2026-12-29T19:04:04Z"
+              }
+            ]
+          }
+        }
+      ],
+      "landing": [
+        {
+          "since": "2026-12-29T19:06:21Z",
+          "ended": "2026-12-29T19:06:54Z",
+          "endedBy": "merge",
+          "to": "merge",
+          "event": {
+            "name": "landing",
+            "at": "2026-12-29T19:06:21Z",
+            "note": "land accepted"
+          },
+          "detail": "Landing: the land accepted; the branch carries the code, the version bump, the reconciled documents and the state boards."
+        }
+      ],
+      "merge": [
+        {
+          "since": "2026-12-29T19:06:54Z",
+          "ended": "2026-12-29T19:15:41Z",
+          "endedBy": "landed",
+          "to": "landed",
+          "event": {
+            "name": "landed",
+            "at": "2026-12-29T19:12:58Z"
+          },
+          "detail": "Landed in PR #75."
+        }
       ]
     },
     "next": null,
@@ -297,6 +1162,13 @@ window.dashboardLive&&window.dashboardLive("plan",
       "date": "2026-12-29",
       "ref": "plan.md",
       "note": "the five wordings corrected in place, sixteen failing cases first, and twelve expected documents rewritten; no stage table, and no version moves"
+    },
+    {
+      "column": "built",
+      "label": "Merged",
+      "date": "2026-12-29",
+      "ref": "PR #75",
+      "note": "merged as 9ada63b"
     }
   ],
   "trail": [
@@ -354,6 +1226,22 @@ window.dashboardLive&&window.dashboardLive("plan",
       "date": "2026-12-29",
       "column": "built",
       "label": "Document: every stage done"
+    },
+    {
+      "date": "2026-12-29",
+      "column": "built",
+      "label": "Landing: the land accepted"
+    },
+    {
+      "date": "2026-12-29",
+      "column": "built",
+      "label": "Merge: merging it"
+    },
+    {
+      "date": "2026-12-29",
+      "column": "built",
+      "label": "Landed in PR #75, merge 9ada63b",
+      "ref": "PR #75"
     }
   ],
   "rows": [
@@ -374,29 +1262,6 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "#69, item 1",
         "link": "https://github.com/SpartanLaboratories/.dashboards/issues/69"
-      },
-      "asBuilt": {
-        "state": "as-planned",
-        "statements": [
-          {
-            "state": "as-planned",
-            "text": "On a tracking board's classes after each merge, the part that stayed of a unit's base was worded `<n> kept from the unit's base`, and its Legend `classes kept from the unit's base`."
-          },
-          {
-            "state": "as-planned",
-            "text": "A dump's members Bar was worded `<n> kept from the base`, and its Legend `members kept from the base`."
-          }
-        ],
-        "files": [
-          "dashboards-js/src/boards/plan-board/dumps.js",
-          "dashboards-js/src/boards/plan-board/legends.js",
-          "dashboards-js/test/component/boards/plan-board/dumps.test.js",
-          "dashboards-js/test/component/boards/plan-board/legends.test.js"
-        ],
-        "commits": [
-          "f7a385e",
-          "11fcadd"
-        ]
       },
       "options": [
         {
@@ -478,6 +1343,29 @@ window.dashboardLive&&window.dashboardLive("plan",
         "risks": [],
         "source": "plan.md, Fix 1 and Considerations 1",
         "link": "plan.md#1-what-stayed-of-the-base"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "statements": [
+          {
+            "state": "as-planned",
+            "text": "On a tracking board's classes after each merge, the part that stayed of a unit's base was worded `<n> kept from the unit's base`, and its Legend `classes kept from the unit's base`."
+          },
+          {
+            "state": "as-planned",
+            "text": "A dump's members Bar was worded `<n> kept from the base`, and its Legend `members kept from the base`."
+          }
+        ],
+        "files": [
+          "dashboards-js/src/boards/plan-board/dumps.js",
+          "dashboards-js/src/boards/plan-board/legends.js",
+          "dashboards-js/test/component/boards/plan-board/dumps.test.js",
+          "dashboards-js/test/component/boards/plan-board/legends.test.js"
+        ],
+        "commits": [
+          "f7a385e",
+          "11fcadd"
+        ]
       }
     },
     {
@@ -497,57 +1385,6 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "#69, item 2",
         "link": "https://github.com/SpartanLaboratories/.dashboards/issues/69"
-      },
-      "asBuilt": {
-        "state": "amended",
-        "statements": [
-          {
-            "state": "amended",
-            "text": "A Tile with no visit of its steps kept `not yet` only where its run was not over and one of those steps was at or after the step the run stood at. The new case of `tiles.test.js` was made to hold two more details of it than planned.",
-            "ref": "final-implementation.md#d1-three-more-assertions-in-the-new-case-of-the-tracers-words",
-            "excerpt": {
-              "ref": "final-implementation.md#d1-three-more-assertions-in-the-new-case-of-the-tracers-words",
-              "heading": "D1. Three more assertions in the new case of the Tracers' words",
-              "paragraph": "Plan: Regression test, the new case of `plan-board/tiles.test.js`. · Built: the case holds too that the step a run not yet started is about to take reads `not yet`, that a run whose list holds one of a Tile's two steps reads `not yet` short of it, and that a step the list does not hold reads `not recorded` before the run starts. · Why: the case as planned held none of these edges of the rule.",
-              "hash": "ce3637ff009d"
-            }
-          },
-          {
-            "state": "amended",
-            "text": "Everywhere else the Tile was made to say `not recorded`. The new case holds one more detail of that than planned: a step the run's list does not hold, before the run starts.",
-            "ref": "final-implementation.md#d1-three-more-assertions-in-the-new-case-of-the-tracers-words",
-            "excerpt": {
-              "ref": "final-implementation.md#d1-three-more-assertions-in-the-new-case-of-the-tracers-words",
-              "heading": "D1. Three more assertions in the new case of the Tracers' words",
-              "paragraph": "Plan: Regression test, the new case of `plan-board/tiles.test.js`. · Built: the case holds too that the step a run not yet started is about to take reads `not yet`, that a run whose list holds one of a Tile's two steps reads `not yet` short of it, and that a step the list does not hold reads `not recorded` before the run starts. · Why: the case as planned held none of these edges of the rule.",
-              "hash": "ce3637ff009d"
-            }
-          }
-        ],
-        "files": [
-          "dashboards-js/src/boards/plan-board/tiles.js",
-          "dashboards-js/test/component/boards/plan-board/tiles.test.js"
-        ],
-        "commits": [
-          "f7a385e",
-          "11fcadd"
-        ],
-        "changes": [
-          {
-            "what": "The new case of `tiles.test.js` holds three assertions more than the plan's: the step a run is about to take, a run whose list holds one of a Tile's two steps, and a step the list does not hold before the run starts.",
-            "why": "The review found that no case held these three details of the rule.",
-            "when": "Correction of Quality Review 1",
-            "ref": "f7a385e",
-            "link": "final-implementation.md#d1-three-more-assertions-in-the-new-case-of-the-tracers-words"
-          },
-          {
-            "what": "Two rare cases say less than they could, and the code keeps both. A halted or escalated run that records neither the step it goes back to nor its last one reads `not yet` of every step its list holds. A tracking board whose data names no steps takes the order of an issue's run, so while its plan lands the Tile `As built` reads `not recorded` of an implementation still to come.",
-            "why": "The review met the second. Every fixture tracking board names its steps, and that board's steps line and Timeline take the same order. Both are known gaps in the consequences of #10.",
-            "when": "Correction of Quality Review 1",
-            "ref": "f7a385e",
-            "link": "../1-contract-and-dashboards-js/10-js-plan-board-core/consequences.md#7-known-gaps"
-          }
-        ]
       },
       "options": [
         {
@@ -620,6 +1457,57 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md, Fix 2 and Risks",
         "link": "plan.md#2-not-yet-and-not-recorded"
+      },
+      "asBuilt": {
+        "state": "amended",
+        "statements": [
+          {
+            "state": "amended",
+            "text": "A Tile with no visit of its steps kept `not yet` only where its run was not over and one of those steps was at or after the step the run stood at. The new case of `tiles.test.js` was made to hold two more details of it than planned.",
+            "ref": "final-implementation.md#d1-three-more-assertions-in-the-new-case-of-the-tracers-words",
+            "excerpt": {
+              "ref": "final-implementation.md#d1-three-more-assertions-in-the-new-case-of-the-tracers-words",
+              "heading": "D1. Three more assertions in the new case of the Tracers' words",
+              "paragraph": "Plan: Regression test, the new case of `plan-board/tiles.test.js`. · Built: the case holds too that the step a run not yet started is about to take reads `not yet`, that a run whose list holds one of a Tile's two steps reads `not yet` short of it, and that a step the list does not hold reads `not recorded` before the run starts. · Why: the case as planned held none of these edges of the rule.",
+              "hash": "ce3637ff009d"
+            }
+          },
+          {
+            "state": "amended",
+            "text": "Everywhere else the Tile was made to say `not recorded`. The new case holds one more detail of that than planned: a step the run's list does not hold, before the run starts.",
+            "ref": "final-implementation.md#d1-three-more-assertions-in-the-new-case-of-the-tracers-words",
+            "excerpt": {
+              "ref": "final-implementation.md#d1-three-more-assertions-in-the-new-case-of-the-tracers-words",
+              "heading": "D1. Three more assertions in the new case of the Tracers' words",
+              "paragraph": "Plan: Regression test, the new case of `plan-board/tiles.test.js`. · Built: the case holds too that the step a run not yet started is about to take reads `not yet`, that a run whose list holds one of a Tile's two steps reads `not yet` short of it, and that a step the list does not hold reads `not recorded` before the run starts. · Why: the case as planned held none of these edges of the rule.",
+              "hash": "ce3637ff009d"
+            }
+          }
+        ],
+        "files": [
+          "dashboards-js/src/boards/plan-board/tiles.js",
+          "dashboards-js/test/component/boards/plan-board/tiles.test.js"
+        ],
+        "commits": [
+          "f7a385e",
+          "11fcadd"
+        ],
+        "changes": [
+          {
+            "what": "The new case of `tiles.test.js` holds three assertions more than the plan's: the step a run is about to take, a run whose list holds one of a Tile's two steps, and a step the list does not hold before the run starts.",
+            "why": "The review found that no case held these three details of the rule.",
+            "when": "Correction of Quality Review 1",
+            "ref": "f7a385e",
+            "link": "final-implementation.md#d1-three-more-assertions-in-the-new-case-of-the-tracers-words"
+          },
+          {
+            "what": "Two rare cases say less than they could, and the code keeps both. A halted or escalated run that records neither the step it goes back to nor its last one reads `not yet` of every step its list holds. A tracking board whose data names no steps takes the order of an issue's run, so while its plan lands the Tile `As built` reads `not recorded` of an implementation still to come.",
+            "why": "The review met the second. Every fixture tracking board names its steps, and that board's steps line and Timeline take the same order. Both are known gaps in the consequences of #10.",
+            "when": "Correction of Quality Review 1",
+            "ref": "f7a385e",
+            "link": "../1-contract-and-dashboards-js/10-js-plan-board-core/consequences.md#7-known-gaps"
+          }
+        ]
       }
     },
     {
@@ -640,30 +1528,6 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "#69, item 3",
         "link": "https://github.com/SpartanLaboratories/.dashboards/issues/69"
-      },
-      "asBuilt": {
-        "state": "as-planned",
-        "statements": [
-          {
-            "state": "as-planned",
-            "text": "The `minor` review result was worded `minor findings only, or an on-the-spot fix` wherever it is named."
-          },
-          {
-            "state": "as-planned",
-            "text": "The rule that gives the result, and its tone, were left as they were."
-          }
-        ],
-        "files": [
-          "dashboards-js/src/boards/plan-board/states.js",
-          "dashboards-js/test/component/boards/plan-board/tiles.test.js",
-          "dashboards-js/test/component/boards/plan-board/record-tab.test.js",
-          "dashboards-js/test/component/boards/plan-board/states.test.js",
-          "dashboards-js/test/gating/boards/plan-board/kind.test.js"
-        ],
-        "commits": [
-          "f7a385e",
-          "11fcadd"
-        ]
       },
       "options": [
         {
@@ -740,6 +1604,30 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md, Fix 3 and Risks",
         "link": "plan.md#3-the-word-of-a-minor-result"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "statements": [
+          {
+            "state": "as-planned",
+            "text": "The `minor` review result was worded `minor findings only, or an on-the-spot fix` wherever it is named."
+          },
+          {
+            "state": "as-planned",
+            "text": "The rule that gives the result, and its tone, were left as they were."
+          }
+        ],
+        "files": [
+          "dashboards-js/src/boards/plan-board/states.js",
+          "dashboards-js/test/component/boards/plan-board/tiles.test.js",
+          "dashboards-js/test/component/boards/plan-board/record-tab.test.js",
+          "dashboards-js/test/component/boards/plan-board/states.test.js",
+          "dashboards-js/test/gating/boards/plan-board/kind.test.js"
+        ],
+        "commits": [
+          "f7a385e",
+          "11fcadd"
+        ]
       }
     },
     {
@@ -761,38 +1649,6 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "#69, item 4",
         "link": "https://github.com/SpartanLaboratories/.dashboards/issues/69"
-      },
-      "asBuilt": {
-        "state": "as-planned",
-        "statements": [
-          {
-            "state": "as-planned",
-            "text": "A dropped unit was left out of what blocks a unit up next."
-          },
-          {
-            "state": "as-planned",
-            "text": "A dropped unit's own entry was drawn with no `blocks · enables`."
-          },
-          {
-            "state": "as-planned",
-            "text": "A dropped unit's dumps were made to read `Not recorded: the unit was dropped.`"
-          },
-          {
-            "state": "as-planned",
-            "text": "A deferred unit, one left for later and one whose run was cancelled were kept as blockers."
-          }
-        ],
-        "files": [
-          "dashboards-js/src/boards/plan-board/standing.js",
-          "dashboards-js/src/boards/plan-board/row-entry.js",
-          "dashboards-js/test/component/boards/plan-board/standing.test.js",
-          "dashboards-js/test/component/boards/plan-board/wip.test.js",
-          "dashboards-js/test/component/boards/plan-board/row-entry.test.js"
-        ],
-        "commits": [
-          "f7a385e",
-          "11fcadd"
-        ]
       },
       "options": [
         {
@@ -906,6 +1762,38 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md, Fix 4, Risks and Considerations 2",
         "link": "plan.md#4-a-dropped-unit"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "statements": [
+          {
+            "state": "as-planned",
+            "text": "A dropped unit was left out of what blocks a unit up next."
+          },
+          {
+            "state": "as-planned",
+            "text": "A dropped unit's own entry was drawn with no `blocks · enables`."
+          },
+          {
+            "state": "as-planned",
+            "text": "A dropped unit's dumps were made to read `Not recorded: the unit was dropped.`"
+          },
+          {
+            "state": "as-planned",
+            "text": "A deferred unit, one left for later and one whose run was cancelled were kept as blockers."
+          }
+        ],
+        "files": [
+          "dashboards-js/src/boards/plan-board/standing.js",
+          "dashboards-js/src/boards/plan-board/row-entry.js",
+          "dashboards-js/test/component/boards/plan-board/standing.test.js",
+          "dashboards-js/test/component/boards/plan-board/wip.test.js",
+          "dashboards-js/test/component/boards/plan-board/row-entry.test.js"
+        ],
+        "commits": [
+          "f7a385e",
+          "11fcadd"
+        ]
       }
     },
     {
@@ -926,27 +1814,6 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "#69, item 5",
         "link": "https://github.com/SpartanLaboratories/.dashboards/issues/69"
-      },
-      "asBuilt": {
-        "state": "as-planned",
-        "statements": [
-          {
-            "state": "as-planned",
-            "text": "A visit that the clock's window cuts was worded `<part> of <whole> in this window`, on every board that draws the clock."
-          },
-          {
-            "state": "as-planned",
-            "text": "Where the two lengths read alike, the whole length was left to stand alone."
-          }
-        ],
-        "files": [
-          "dashboards-js/src/boards/clock.js",
-          "dashboards-js/test/component/boards/clock.test.js"
-        ],
-        "commits": [
-          "f7a385e",
-          "11fcadd"
-        ]
       },
       "options": [
         {
@@ -1019,6 +1886,27 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md, Fix 5 and Risks",
         "link": "plan.md#5-a-visit-the-window-cuts"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "statements": [
+          {
+            "state": "as-planned",
+            "text": "A visit that the clock's window cuts was worded `<part> of <whole> in this window`, on every board that draws the clock."
+          },
+          {
+            "state": "as-planned",
+            "text": "Where the two lengths read alike, the whole length was left to stand alone."
+          }
+        ],
+        "files": [
+          "dashboards-js/src/boards/clock.js",
+          "dashboards-js/test/component/boards/clock.test.js"
+        ],
+        "commits": [
+          "f7a385e",
+          "11fcadd"
+        ]
       }
     },
     {
@@ -1039,36 +1927,6 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "#69, Proposed fix",
         "link": "https://github.com/SpartanLaboratories/.dashboards/issues/69"
-      },
-      "asBuilt": {
-        "state": "as-planned",
-        "statements": [
-          {
-            "state": "as-planned",
-            "text": "Twelve expected documents were rewritten, and those of the two work boards stayed as they were."
-          },
-          {
-            "state": "as-planned",
-            "text": "The twelve changed documents were read in Chromium, and the console stayed empty."
-          }
-        ],
-        "files": [
-          "contract/fixtures/expected/example-owner/example-app/docs/plans/36-greeting-checks/38-empty-greeting/plan.json",
-          "contract/fixtures/expected/example-owner/example-repo/docs/plans/38-empty-greeting/plan.json",
-          "contract/fixtures/expected/other-owner/!.example-boards/docs/plans/10-vault/11-record-form/plan.json",
-          "contract/fixtures/expected/other-owner/!.example-boards/docs/plans/10-vault/12-index/plan.json",
-          "contract/fixtures/expected/other-owner/!.example-boards/docs/plans/10-vault/13-writing/plan.json",
-          "contract/fixtures/expected/other-owner/!.example-boards/docs/plans/10-vault/15-export/plan.json",
-          "contract/fixtures/expected/other-owner/!.example-boards/docs/plans/10-vault/16-old-format/plan.json",
-          "contract/fixtures/expected/other-owner/!.example-boards/docs/plans/18-reader-cache/plan.json",
-          "contract/fixtures/expected/other-owner/example-books/docs/plans/2-page-reader/plan.json",
-          "contract/fixtures/expected/other-owner/example-parts/docs/plans/3-parts-form/plan.json",
-          "contract/fixtures/expected/other-owner/example-plans/docs/plans/60-one-reader/plan.json",
-          "contract/fixtures/expected/other-owner/example-plans/docs/plans/70-every-step/plan.json"
-        ],
-        "commits": [
-          "f7a385e"
-        ]
       },
       "options": [
         {
@@ -1130,6 +1988,36 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md, The expected documents and Risks",
         "link": "plan.md#the-expected-documents"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "statements": [
+          {
+            "state": "as-planned",
+            "text": "Twelve expected documents were rewritten, and those of the two work boards stayed as they were."
+          },
+          {
+            "state": "as-planned",
+            "text": "The twelve changed documents were read in Chromium, and the console stayed empty."
+          }
+        ],
+        "files": [
+          "contract/fixtures/expected/example-owner/example-app/docs/plans/36-greeting-checks/38-empty-greeting/plan.json",
+          "contract/fixtures/expected/example-owner/example-repo/docs/plans/38-empty-greeting/plan.json",
+          "contract/fixtures/expected/other-owner/!.example-boards/docs/plans/10-vault/11-record-form/plan.json",
+          "contract/fixtures/expected/other-owner/!.example-boards/docs/plans/10-vault/12-index/plan.json",
+          "contract/fixtures/expected/other-owner/!.example-boards/docs/plans/10-vault/13-writing/plan.json",
+          "contract/fixtures/expected/other-owner/!.example-boards/docs/plans/10-vault/15-export/plan.json",
+          "contract/fixtures/expected/other-owner/!.example-boards/docs/plans/10-vault/16-old-format/plan.json",
+          "contract/fixtures/expected/other-owner/!.example-boards/docs/plans/18-reader-cache/plan.json",
+          "contract/fixtures/expected/other-owner/example-books/docs/plans/2-page-reader/plan.json",
+          "contract/fixtures/expected/other-owner/example-parts/docs/plans/3-parts-form/plan.json",
+          "contract/fixtures/expected/other-owner/example-plans/docs/plans/60-one-reader/plan.json",
+          "contract/fixtures/expected/other-owner/example-plans/docs/plans/70-every-step/plan.json"
+        ],
+        "commits": [
+          "f7a385e"
+        ]
       }
     },
     {
@@ -1324,7 +2212,7 @@ window.dashboardLive&&window.dashboardLive("plan",
     }
   ],
   "impact": {
-    "basis": "plan",
+    "basis": "as-built",
     "none": null,
     "summary": "The documents of the issue and tracking boards say in words what their data says. Only words change, and two tracking boards' documents lose the elements of a blocker that is none. No schema, token, tone, export or stored value changes. Nothing is published yet: the corrections are part of the first release of `dashboards-js` (#13).",
     "release": {
@@ -1346,7 +2234,7 @@ window.dashboardLive&&window.dashboardLive("plan",
         "kind": "system",
         "system": null,
         "effect": "additive",
-        "summary": "It waits for this change and carries it. The change lands before the release, with no version and no tag of its own.",
+        "summary": "It carries this change, which landed before it with no version and no tag of its own.",
         "link": "plan.md#version-control"
       },
       {
@@ -1363,15 +2251,15 @@ window.dashboardLive&&window.dashboardLive("plan",
         "system": null,
         "effect": "additive",
         "summary": "They draw the same clock, and their fixtures cut no visit, so no expected document holds the words of a cut visit for them.",
-        "link": "plan.md#risks"
+        "link": "../1-contract-and-dashboards-js/8-js-work-board/consequences.md#6-follow-ups-this-unit-leaves"
       },
       {
         "who": "The HTML board's template",
         "kind": "system",
         "system": null,
         "effect": "none",
-        "summary": "It is not touched here. It goes on saying `not yet` and `minor findings only`, and until it follows the two differ.",
-        "link": "plan.md#the-changelog-and-the-earlier-plan"
+        "summary": "It was not touched. The note in the plan of #11 lists where its words now differ from the documents'. `not yet` and `minor findings only` follow there in a change of their own.",
+        "link": "../1-contract-and-dashboards-js/11-js-plan-board-tabs/plan.md#what-is-left-to-a-renderer-what-is-left-out-and-what-is-said-otherwise"
       }
     ],
     "adaptation": [
@@ -1380,7 +2268,7 @@ window.dashboardLive&&window.dashboardLive("plan",
         "system": null,
         "need": "required",
         "summary": "Each needs a case of its own for a visit that the clock's window cuts, since no fixture shows one.",
-        "link": "plan.md#risks"
+        "link": "../1-contract-and-dashboards-js/8-js-work-board/consequences.md#6-follow-ups-this-unit-leaves"
       },
       {
         "who": "The HTML board's template",
@@ -1408,8 +2296,16 @@ window.dashboardLive&&window.dashboardLive("plan",
         "link": "../1-contract-and-dashboards-js/10-js-plan-board-core/consequences.md#7-known-gaps"
       }
     ],
-    "source": "plan.md",
-    "link": "plan.md#requirements"
+    "source": "final-implementation.md",
+    "link": "final-implementation.md#acceptance",
+    "dump": {
+      "computed": {
+        "base": "2024bc9",
+        "merge": "9ada63b",
+        "from": "git"
+      },
+      "dumps": []
+    }
   },
   "tests": {
     "updated": "2026-12-29T18:25:15Z",
@@ -1678,7 +2574,8 @@ window.dashboardLive&&window.dashboardLive("plan",
     "8": "../1-contract-and-dashboards-js/8-js-work-board/dashboard.html",
     "9": "../1-contract-and-dashboards-js/9-js-org-work-board/dashboard.html",
     "10": "../1-contract-and-dashboards-js/10-js-plan-board-core/dashboard.html",
-    "11": "../1-contract-and-dashboards-js/11-js-plan-board-tabs/dashboard.html"
+    "11": "../1-contract-and-dashboards-js/11-js-plan-board-tabs/dashboard.html",
+    "13": "../1-contract-and-dashboards-js/13-js-first-release/dashboard.html"
   }
 }
 );

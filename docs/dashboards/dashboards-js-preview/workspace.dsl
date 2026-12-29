@@ -1,5 +1,5 @@
 // dashboards-js-preview — C4 model as code (Structurizr DSL). Source of truth for the structure shown on the board beside it.
-// As-is at .dashboards feat/issue-7-js-preview 7aa0eee (2026-12-25), the Preview inside dashboards-js 0.1.0-SNAPSHOT (private, unreleased). Code is authoritative on any conflict.
+// As-is at .dashboards feat/issue-13-js-first-release 0dd3d82 (2026-12-29), the Preview inside dashboards-js 0.1.0 (private, unreleased). Code is authoritative on any conflict.
 workspace ".dashboards" "One repository for dashboards, apart from any one way of drawing them; the Preview is part of its JavaScript package, dashboards-js." {
 
     !identifiers hierarchical

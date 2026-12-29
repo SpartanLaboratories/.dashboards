@@ -974,9 +974,9 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             "h": 386,
             "container": true,
             "t": "dashboards-js",
-            "s": "built · 138 source files · 0.1.0-SNAPSHOT",
+            "s": "built · 138 source files · 0.1.0",
             "d": {
-              "role": "Module 1, the abstractions of dashboards in JavaScript. Built: a private package with one entry point, src/index.js, that exports 59 values and 74 types; Elements and Board kinds behind it, with the definitions of the three kinds of board in the registry it exports; the Preview, which the Tooling's preview command reaches; the Tooling, which runs them from the command line and makes the package into one file; 1,488 test cases in 208 test files; a type check of its JSDoc with TypeScript 7.1.2; and a job in continuous integration on Linux and Windows at Node 22.12.0."
+              "role": "Module 1, the abstractions of dashboards in JavaScript. Built: a private package with one entry point, src/index.js, that exports 59 values and 74 types; Elements and Board kinds behind it, with the definitions of the three kinds of board in the registry it exports; the Preview, which the Tooling's preview command reaches; the Tooling, which runs them from the command line and makes the package into one file; 1,489 test cases in 208 test files; a type check of its JSDoc with TypeScript 7.1.2; and a job in continuous integration on Linux and Windows at Node 22.12.0."
             }
           },
           {
@@ -1107,7 +1107,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
           "sys": "dashboards-js",
           "kind": "process",
           "created": "by node --test, once per test file a test script matches: npm test for all six sets, npm run test:<set> for one, after npm ci",
-          "runs": "one test file's cases, with Node's own modules, the package's own files and, in the contract's tests, Ajv 8.20.0: the gating set's 33 files hold 186 cases, the component set's 120 hold 1,101, the integration set's four hold 28, the deterministic set's 39 hold 112, the e2e set's five hold 17 and the nonfunctional set's seven hold 44.",
+          "runs": "one test file's cases, with Node's own modules, the package's own files and, in the contract's tests, Ajv 8.20.0: the gating set's 33 files hold 187 cases, the component set's 120 hold 1,101, the integration set's four hold 28, the deterministic set's 39 hold 112, the e2e set's five hold 17 and the nonfunctional set's seven hold 44.",
           "note": "The contract's tests, the Preview's and the Board definitions' each share helper modules, support.js or models.js in the folders of their tests, which no set runs as a test, as none runs write-expected.js, which writes the trees expected of the fixture boards. The e2e cases start the program, the build and the built file as processes of their own. One integration case reads a SpartanUI checkout where one stands beside this one, or where SPARTAN_CHECKOUT_SPARTANUI names one, and is skipped with its reason otherwise.",
           "short": "one per test file a test script matches: node --test runs each file in a process of its own, after npm ci",
           "shown": "test files {kind|process}"
@@ -1118,7 +1118,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
           "kind": "process",
           "created": "by GitHub Actions for every push and pull request to main, and by hand; a newer push to a pull request cancels the run before it",
           "runs": "the job dashboards-js on a fresh ubuntu-latest and a fresh windows-latest runner at Node 22.12.0: in both runs the install from the lock file, the test sets, then the built file; on Windows the type check once the install has passed. Both runs always finish, and the job stops after 15 minutes.",
-          "note": "The workflow has run twenty-six times, on thirteen pull requests and on main after each merge, all passing; it has not run on the code of the elements command and the built file yet. A second workflow, post-footer.yml, tidies the text of issues and pull requests and checks nothing of the code.",
+          "note": "The workflow has run forty-two times, on twenty-one pull requests and on main after each merge, all passing; it has not run on the package at 0.1.0 yet. A second workflow, post-footer.yml, tidies the text of issues and pull requests and checks nothing of the code.",
           "short": "the job dashboards-js on a fresh Linux and a fresh Windows runner, for every push and pull request to main: the install, the test sets, then the built file",
           "shown": "two runs {kind|process}"
         },
@@ -1178,7 +1178,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
               "id": "tests",
               "when": {"check": "tests"},
               "path": ["IN", "I", "Q", "T"],
-              "outcome": "Both runs, Linux and Windows, install from the lock file with npm ci, then run npm test: the six test sets, 1,488 cases. The integration set's comparison with a SpartanUI checkout is skipped in both, since none stands beside the repository, and so is a case made for the other system alone: one on Linux, two on Windows, each with its reason.",
+              "outcome": "Both runs, Linux and Windows, install from the lock file with npm ci, then run npm test: the six test sets, 1,489 cases. The integration set's comparison with a SpartanUI checkout is skipped in both, since none stands beside the repository, and so is a case made for the other system alone: one on Linux, two on Windows, each with its reason.",
               "irrelevant": ["run"]
             },
             {
@@ -1311,7 +1311,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             "to": "dashboards-js",
             "label": "npm test",
             "self": true,
-            "n": "Both runs run the six test sets: 142 cases of Elements, 28 of Board kinds, 916 of Board definitions, 235 of the Preview, 91 of the Tooling, 44 of the contract, 31 of the package and its entry point, and the comparison with a SpartanUI checkout. That one is skipped with its reason, as is a case made for the other system alone, one on Linux and two on Windows."
+            "n": "Both runs run the six test sets: 142 cases of Elements, 28 of Board kinds, 916 of Board definitions, 235 of the Preview, 91 of the Tooling, 44 of the contract, 32 of the package and its entry point, and the comparison with a SpartanUI checkout. That one is skipped with its reason, as is a case made for the other system alone, one on Linux and two on Windows."
           },
           {
             "id": "reads-schemas-tokens-documents-copy",
@@ -1342,7 +1342,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             "to": "github-actions",
             "label": "two checks",
             "ret": true,
-            "n": "Each run reports its own check, dashboards-js (Linux) and dashboards-js (Windows); both passed on each of the workflow's thirty-six runs so far, none of them on the corrected words of the Board definitions."
+            "n": "Each run reports its own check, dashboards-js (Linux) and dashboards-js (Windows); both passed on each of the workflow's forty-two runs so far, none of them on the package at `0.1.0`."
           }
         ],
         "phases": [
@@ -1379,7 +1379,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             {
               "id": "nothing-is-released-yet-package",
               "kind": "note",
-              "text": "**Nothing is released yet** — the package is private, and no workflow publishes or tags anything; continuous integration only checks a push or a pull request to main (`.github/workflows/ci.yml`). The contract's first content is released with module 1's first release.",
+              "text": "**Nothing is released yet** — the package is at `0.1.0` and private, no release and no tag stands for it, and no workflow publishes or tags anything: a release is made by hand; continuous integration only checks a push or a pull request to main (`.github/workflows/ci.yml`). The contract's first content is released with module 1's first release.",
               "phase": "stop"
             }
           ]
@@ -1400,8 +1400,8 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
                   "id": "dashboards-js",
                   "cells": [
                     "{swatch system=dashboards-js|}dashboards-js",
-                    "`0.1.0-SNAPSHOT`",
-                    "at its first release to `0.1.0`, tagged `dashboards-js-<version>`; a fix moves the minor number, never a trailing letter (`CONTRIBUTING.md`); its code systems carry the package's version"
+                    "`0.1.0`, not released",
+                    "with the change a consumer sees, as it lands; one that lands while the version is not released yet moves none, and is released with it; a fix moves the minor number, never a trailing letter; a release is tagged `dashboards-js-<version>` (`CONTRIBUTING.md`); its code systems carry the package's version"
                   ]
                 },
                 {
@@ -1507,7 +1507,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
               "system": "dashboards-js",
               "cells": [
                 {"text": "dashboards-js", "head": true},
-                "one, in Board kinds; the entry point exports 59 values and 74 types, and the command line and the one built file stand beside it, all Experimental until its first release"
+                "one, in Board kinds; the entry point exports 59 values and 74 types, and the command line and the one built file stand beside it, all Experimental: the constructors, `validate` and the forms are Stable Core from `1.0.0`, and before it a breaking change is a feature release"
               ]
             },
             {
@@ -1557,7 +1557,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
     {
       "id": "test-sets",
       "title": "Test sets",
-      "sub": "208 test files · 1,488 cases",
+      "sub": "208 test files · 1,489 cases",
       "body": [
         {
           "id": "table",
@@ -1689,7 +1689,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
               "system": "dashboards-js",
               "cells": [
                 {"text": "dashboards-js", "head": true},
-                "`0.1.0-SNAPSHOT` · private, nothing published · Node 22.12.0 or later · the gating set holds the version's form, the exact pins and the entry point's list of names"
+                "`0.1.0` · private, nothing published · Node 22.12.0 or later · the gating set holds the version's form, plain and never `-SNAPSHOT`, in the manifest and the lock file alike, the exact pins and the entry point's list of names"
               ]
             },
             {
@@ -1721,7 +1721,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
               "system": "dashboards-js-preview",
               "cells": [
                 {"text": "dashboards-js-preview", "head": true},
-                "the package's version · reads `board-elements/1`, a newer document by the contract's rule · a page needs a browser of 2024 or later, checked by hand in Edge 159 and Chrome 159"
+                "the package's version · reads `board-elements/1`, a newer document by the contract's rule · a page needs a browser of 2024 or later, checked by hand in Edge 159 and Chrome 159, and by a script in Firefox 155 and WebKit 26.6"
               ]
             },
             {
@@ -1913,7 +1913,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
                   {"name": "The issue and tracking boards in JavaScript: the board itself", "state": "done"},
                   {"name": "The issue and tracking boards in JavaScript: the remaining Tabs", "state": "done"},
                   {"name": "The tooling and the built file", "state": "done"},
-                  {"name": "Module 1's first release", "state": "todo"}
+                  {"name": "Module 1's first release", "state": "current"}
                 ]
               },
               "badges": [{"id": "open", "text": "open"}],
@@ -2251,12 +2251,126 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
     {
       "id": "unscheduled-issues",
       "title": "Unscheduled issues",
-      "sub": "20 open · 2026-12-29",
+      "sub": "31 open · 2026-12-29",
       "body": [
         {
           "id": "issues",
           "kind": "issues",
           "rows": [
+            {
+              "id": "dashboards-89",
+              "issue": 89,
+              "repo": "SpartanLaboratories/.dashboards",
+              "title": "In the preview an Orbit's numbers stand off their circle where an item has a line of its choice below it",
+              "board": true,
+              "badges": [{"id": "dashboards-js-preview", "text": "Preview", "system": "dashboards-js-preview"}, {"id": "open", "text": "open"}]
+            },
+            {
+              "id": "dashboards-88",
+              "issue": 88,
+              "repo": "SpartanLaboratories/.dashboards",
+              "title": "Four real boards have paths longer than the contract's 160 characters of a document key",
+              "board": true,
+              "badges": [{"id": "contract", "text": "the contract", "system": "contract"}, {"id": "open", "text": "open"}]
+            },
+            {
+              "id": "dashboards-87",
+              "issue": 87,
+              "repo": "SpartanLaboratories/.dashboards",
+              "title": "Words of the boards that read false or unclear on real boards' data",
+              "board": true,
+              "badges": [
+                {"id": "dashboards-js-board-definitions", "text": "Board definitions", "system": "dashboards-js-board-definitions"},
+                {"id": "open", "text": "open"}
+              ]
+            },
+            {
+              "id": "dashboards-86",
+              "issue": 86,
+              "repo": "SpartanLaboratories/.dashboards",
+              "title": "The issue boards' kind shows backticks, links and bold of the data's Markdown as characters",
+              "board": true,
+              "badges": [
+                {"id": "dashboards-js-board-definitions", "text": "Board definitions", "system": "dashboards-js-board-definitions"},
+                {"id": "open", "text": "open"}
+              ]
+            },
+            {
+              "id": "dashboards-85",
+              "issue": 85,
+              "repo": "SpartanLaboratories/.dashboards",
+              "title": "A Row's evidence written as code with a line number keeps a lone backtick and is placed in the wrong folder",
+              "board": true,
+              "badges": [
+                {"id": "dashboards-js-board-definitions", "text": "Board definitions", "system": "dashboards-js-board-definitions"},
+                {"id": "open", "text": "open"}
+              ]
+            },
+            {
+              "id": "dashboards-83",
+              "issue": 83,
+              "repo": "SpartanLaboratories/.dashboards",
+              "title": "A Row's evidence written as a short path is said to stand under the plan's own folder",
+              "board": true,
+              "badges": [
+                {"id": "dashboards-js-board-definitions", "text": "Board definitions", "system": "dashboards-js-board-definitions"},
+                {"id": "open", "text": "open"}
+              ]
+            },
+            {
+              "id": "dashboards-82",
+              "issue": 82,
+              "repo": "SpartanLaboratories/.dashboards",
+              "title": "Small things the issue boards' documents leave out or say loosely, against their HTML boards",
+              "board": true,
+              "badges": [
+                {"id": "dashboards-js-board-definitions", "text": "Board definitions", "system": "dashboards-js-board-definitions"},
+                {"id": "open", "text": "open"}
+              ]
+            },
+            {
+              "id": "dashboards-81",
+              "issue": 81,
+              "repo": "SpartanLaboratories/.dashboards",
+              "title": "The Timeline's Legend leaves out the kinds of work whose steps have no time, though their tones are drawn",
+              "board": true,
+              "badges": [
+                {"id": "dashboards-js-board-definitions", "text": "Board definitions", "system": "dashboards-js-board-definitions"},
+                {"id": "open", "text": "open"}
+              ]
+            },
+            {
+              "id": "dashboards-80",
+              "issue": 80,
+              "repo": "SpartanLaboratories/.dashboards",
+              "title": "A bar's part cannot say that it is planned, so what is still to come is drawn as solid as what is done",
+              "board": true,
+              "badges": [{"id": "contract", "text": "the contract", "system": "contract"}, {"id": "open", "text": "open"}]
+            },
+            {
+              "id": "dashboards-79",
+              "issue": 79,
+              "repo": "SpartanLaboratories/.dashboards",
+              "title": "The preview shows raw keys as words, cuts a step's first letter and leaves holes after a Chip",
+              "board": true,
+              "badges": [{"id": "dashboards-js-preview", "text": "Preview", "system": "dashboards-js-preview"}, {"id": "open", "text": "open"}]
+            },
+            {
+              "id": "dashboards-78",
+              "issue": 78,
+              "repo": "SpartanLaboratories/.dashboards",
+              "title": "One wide drawing makes the whole preview page wider than the window",
+              "board": true,
+              "badges": [{"id": "dashboards-js-preview", "text": "Preview", "system": "dashboards-js-preview"}, {"id": "open", "text": "open"}]
+            },
+            {
+              "id": "dashboards-77",
+              "issue": 77,
+              "repo": "SpartanLaboratories/.dashboards",
+              "title": "The preview's Arrow between two neighbours runs across the words of the one it points at",
+              "board": true,
+              "badges": [{"id": "dashboards-js-preview", "text": "Preview", "system": "dashboards-js-preview"}, {"id": "open", "text": "open"}]
+            },
             {
               "id": "dashboards-74",
               "issue": 74,
@@ -2288,17 +2402,6 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
               "badges": [
                 {"id": "dashboards-js-board-definitions", "text": "Board definitions", "system": "dashboards-js-board-definitions"},
                 {"id": "bug", "text": "bug", "kind": "bug"},
-                {"id": "open", "text": "open"}
-              ]
-            },
-            {
-              "id": "dashboards-69",
-              "issue": 69,
-              "repo": "SpartanLaboratories/.dashboards",
-              "title": "Some words of the issue boards' kind say what the data does not",
-              "board": true,
-              "badges": [
-                {"id": "dashboards-js-board-definitions", "text": "Board definitions", "system": "dashboards-js-board-definitions"},
                 {"id": "open", "text": "open"}
               ]
             },
@@ -2506,6 +2609,10 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
               "text": "[#12](https://github.com/SpartanLaboratories/.dashboards/issues/12) [The tooling and the built file](board:12) — the issue board that built the Tooling's elements command, the program's name and the build of the one file that carries the package; [as built](file:docs/plans/1-contract-and-dashboards-js/12-js-tooling/final-implementation.md), [its consequences and known gaps](file:docs/plans/1-contract-and-dashboards-js/12-js-tooling/consequences.md)"
             },
             {
+              "id": "13-first-release",
+              "text": "[#13](https://github.com/SpartanLaboratories/.dashboards/issues/13) [Module 1's first release](board:13) — the issue board that took dashboards-js to `0.1.0`, its first version, and records what was read, run and measured before a release; [as built](file:docs/plans/1-contract-and-dashboards-js/13-js-first-release/final-implementation.md), [its consequences and known gaps](file:docs/plans/1-contract-and-dashboards-js/13-js-first-release/consequences.md)"
+            },
+            {
               "id": "69-board-words",
               "text": "[#69](https://github.com/SpartanLaboratories/.dashboards/issues/69) [Some words of the issue boards' kind say what the data does not](board:69) — the issue board that corrected five wordings of the Board definitions, and with them twelve of the contract's expected documents; [as built](file:docs/plans/69-board-words/final-implementation.md)"
             },
@@ -2536,6 +2643,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
       "10": "at:docs/plans/1-contract-and-dashboards-js/10-js-plan-board-core",
       "11": "at:docs/plans/1-contract-and-dashboards-js/11-js-plan-board-tabs",
       "12": "at:docs/plans/1-contract-and-dashboards-js/12-js-tooling",
+      "13": "at:docs/plans/1-contract-and-dashboards-js/13-js-first-release",
       "69": "at:docs/plans/69-board-words"
     }
   }
@@ -2559,8 +2667,8 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
         "."
       ],
       "version": null,
-      "asIs": {"ref": "fix/issue-69-board-words", "sha": "f7a385e", "date": "2026-12-29T18:25:09Z"},
-      "lastAmended": {"issue": 69, "sha": "f7a385e"},
+      "asIs": {"ref": "feat/issue-13-js-first-release", "sha": "0dd3d82", "date": "2026-12-29T20:39:59Z"},
+      "lastAmended": {"issue": 13, "sha": "0dd3d82"},
       "board": "index.html",
       "dsl": "workspace.dsl",
       "partPaths": {
@@ -2606,7 +2714,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
       "paths": [
         "dashboards-js/"
       ],
-      "version": "0.1.0-SNAPSHOT",
+      "version": "0.1.0",
       "plannedBy": {
         "issue": 1,
         "architecture": "docs/plans/1-contract-and-dashboards-js/architecture.md"
@@ -2614,8 +2722,8 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
       "c4": {
         "workspace.dsl": "repo.js"
       },
-      "asIs": {"ref": "feat/issue-12-js-tooling", "sha": "0a0f9b1", "date": "2026-12-29T07:09:08Z"},
-      "lastAmended": {"issue": 12, "sha": "0a0f9b1"}
+      "asIs": {"ref": "feat/issue-13-js-first-release", "sha": "0dd3d82", "date": "2026-12-29T20:39:59Z"},
+      "lastAmended": {"issue": 13, "sha": "0dd3d82"}
     },
     {
       "slug": "contract",
@@ -2649,7 +2757,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
       "paths": [
         "dashboards-js/src/elements/"
       ],
-      "version": "0.1.0-SNAPSHOT",
+      "version": "0.1.0",
       "plannedBy": {
         "issue": 1,
         "architecture": "docs/plans/1-contract-and-dashboards-js/architecture.md"
@@ -2660,8 +2768,8 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
         "dashboards-js-elements/workspace.dsl": "repo.elements",
         "workspace.dsl": "repo.js.elements"
       },
-      "asIs": {"ref": "feat/issue-6-js-elements", "sha": "0752932", "date": "2026-12-22T17:43:25Z"},
-      "lastAmended": {"issue": 6, "sha": "0752932"}
+      "asIs": {"ref": "feat/issue-13-js-first-release", "sha": "0dd3d82", "date": "2026-12-29T20:39:59Z"},
+      "lastAmended": {"issue": 13, "sha": "0dd3d82"}
     },
     {
       "slug": "dashboards-js-board-kinds",
@@ -2673,7 +2781,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
       "paths": [
         "dashboards-js/src/kinds/"
       ],
-      "version": "0.1.0-SNAPSHOT",
+      "version": "0.1.0",
       "plannedBy": {
         "issue": 1,
         "architecture": "docs/plans/1-contract-and-dashboards-js/architecture.md"
@@ -2684,8 +2792,8 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
         "dashboards-js-board-kinds/workspace.dsl": "repo.kinds",
         "workspace.dsl": "repo.js.kinds"
       },
-      "asIs": {"ref": "feat/issue-10-js-plan-board-core", "sha": "8dff0e3", "date": "2026-12-27T14:46:26Z"},
-      "lastAmended": {"issue": 10, "sha": "8dff0e3"}
+      "asIs": {"ref": "feat/issue-13-js-first-release", "sha": "0dd3d82", "date": "2026-12-29T20:39:59Z"},
+      "lastAmended": {"issue": 13, "sha": "0dd3d82"}
     },
     {
       "slug": "dashboards-js-preview",
@@ -2697,7 +2805,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
       "paths": [
         "dashboards-js/src/preview/"
       ],
-      "version": "0.1.0-SNAPSHOT",
+      "version": "0.1.0",
       "plannedBy": {
         "issue": 1,
         "architecture": "docs/plans/1-contract-and-dashboards-js/architecture.md"
@@ -2708,8 +2816,8 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
         "dashboards-js-preview/workspace.dsl": "repo.preview",
         "workspace.dsl": "repo.js.preview"
       },
-      "asIs": {"ref": "feat/issue-7-js-preview", "sha": "7aa0eee", "date": "2026-12-25T09:06:57Z"},
-      "lastAmended": {"issue": 7, "sha": "7aa0eee"}
+      "asIs": {"ref": "feat/issue-13-js-first-release", "sha": "0dd3d82", "date": "2026-12-29T20:39:59Z"},
+      "lastAmended": {"issue": 13, "sha": "0dd3d82"}
     },
     {
       "slug": "dashboards-js-tooling",
@@ -2723,7 +2831,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
         "dashboards-js/bin/",
         "dashboards-js/scripts/"
       ],
-      "version": "0.1.0-SNAPSHOT",
+      "version": "0.1.0",
       "plannedBy": {
         "issue": 1,
         "architecture": "docs/plans/1-contract-and-dashboards-js/architecture.md"
@@ -2734,8 +2842,8 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
         "dashboards-js-tooling/workspace.dsl": "repo.tooling",
         "workspace.dsl": "repo.js.tooling"
       },
-      "asIs": {"ref": "feat/issue-12-js-tooling", "sha": "0a0f9b1", "date": "2026-12-29T07:09:08Z"},
-      "lastAmended": {"issue": 12, "sha": "0a0f9b1"}
+      "asIs": {"ref": "feat/issue-13-js-first-release", "sha": "0dd3d82", "date": "2026-12-29T20:39:59Z"},
+      "lastAmended": {"issue": 13, "sha": "0dd3d82"}
     },
     {
       "slug": "dashboards-js-board-definitions",
@@ -2747,7 +2855,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
       "paths": [
         "dashboards-js/src/boards/"
       ],
-      "version": "0.1.0-SNAPSHOT",
+      "version": "0.1.0",
       "plannedBy": {
         "issue": 1,
         "architecture": "docs/plans/1-contract-and-dashboards-js/architecture.md"
@@ -2758,8 +2866,8 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
         "dashboards-js-board-definitions/workspace.dsl": "repo.boards",
         "workspace.dsl": "repo.js.boards"
       },
-      "asIs": {"ref": "fix/issue-69-board-words", "sha": "f7a385e", "date": "2026-12-29T18:25:09Z"},
-      "lastAmended": {"issue": 69, "sha": "f7a385e"}
+      "asIs": {"ref": "feat/issue-13-js-first-release", "sha": "0dd3d82", "date": "2026-12-29T20:39:59Z"},
+      "lastAmended": {"issue": 13, "sha": "0dd3d82"}
     }
   ]
 }
@@ -2771,17 +2879,17 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
 {
   "slug": "dashboards",
   "version": null,
-  "asIs": {"ref": "fix/issue-69-board-words", "sha": "f7a385e", "date": "2026-12-29T18:25:09Z"},
-  "lastAmended": {"issue": 69, "title": "Some words of the issue boards' kind say what the data does not", "sha": "f7a385e"},
-  "written": {"sha": "f7a385efd71ff5ef4add645147859fc227bb7586"},
-  "consumers": {"computed": {"sha": "f7a385e", "from": "git and the sibling checkouts"}, "checkedAt": "2026-12-29T18:54:27Z", "scanned": {"read": 13, "noCheckout": 0, "noCheckoutPublic": []}, "systems": []}
+  "asIs": {"ref": "feat/issue-13-js-first-release", "sha": "0dd3d82", "date": "2026-12-29T20:39:59Z"},
+  "lastAmended": {"issue": 13, "title": "Module 1's first release", "sha": "0dd3d82"},
+  "written": {"sha": "0dd3d82c73c50a5edaedbaae233d06cd4b14c5d7"},
+  "consumers": {"computed": {"sha": "0dd3d82", "from": "git and the sibling checkouts"}, "checkedAt": "2026-12-29T21:22:09Z", "scanned": {"read": 13, "noCheckout": 0, "noCheckoutPublic": []}, "systems": []}
 }
 </script>
 
 <!-- A verbatim copy of workspace.dsl (scripts/embed.js … dsl). -->
 <script type="text/plain" id="dsl">
 // .dashboards — C4 model as code (Structurizr DSL): the systems and how they interact. Source of truth for the board beside it.
-// As-is at .dashboards fix/issue-69-board-words f7a385e (2026-12-29). dashboards-js is built as a package with its five code systems, Elements, Board kinds, Board definitions with those of the three kinds of board, the Preview and the Tooling with its two commands and the build of the one built file, its test sets, its type check and its job in continuous integration; the contract is built as data. Code is authoritative on any conflict.
+// As-is at .dashboards feat/issue-13-js-first-release 0dd3d82 (2026-12-29). dashboards-js is built as a package with its five code systems, Elements, Board kinds, Board definitions with those of the three kinds of board, the Preview and the Tooling with its two commands and the build of the one built file, its test sets, its type check and its job in continuous integration; the contract is built as data. Code is authoritative on any conflict.
 workspace ".dashboards" "One repository for dashboards, apart from any one way of drawing them: the contract and the five code systems of the JavaScript package are built, with three kinds of board, a repository's work board, an organization's and an issue's; the other modules' code is planned." {
 
     !identifiers hierarchical
@@ -2793,9 +2901,9 @@ workspace ".dashboards" "One repository for dashboards, apart from any one way o
         gha = softwareSystem "GitHub Actions" "Runs the repository's workflow on a fresh Linux runner and a fresh Windows runner." "External"
         spartanui = softwareSystem "SpartanUI" "The organization's repository whose docs/nomenclature/ui.md names the elements of the boards." "External"
         repo = softwareSystem ".dashboards" "One repository for dashboards, apart from any one way of drawing them." {
-            js = container "dashboards-js" "Module 1: the abstractions of dashboards in JavaScript. Built so far: Elements and Board kinds behind one entry point, the definitions of the three kinds of board in the registry it exports, the Preview, reached by the Tooling's preview command, and the Tooling, in a private package with six test sets, a type check over JSDoc and a job in continuous integration." "JavaScript (ES modules) · Node 22.12.0 or later · 0.1.0-SNAPSHOT" {
+            js = container "dashboards-js" "Module 1: the abstractions of dashboards in JavaScript. Built so far: Elements and Board kinds behind one entry point, the definitions of the three kinds of board in the registry it exports, the Preview, reached by the Tooling's preview command, and the Tooling, in a private package with six test sets, a type check over JSDoc and a job in continuous integration." "JavaScript (ES modules) · Node 22.12.0 or later · 0.1.0" {
                 manifest = component "Package manifest" "package.json and its lock file: the package @spartanlaboratories/dashboards, private, ES modules, one export path, src/index.js, no dependency at run time, the program's name, the test scripts, the typecheck script and the build script; three development dependencies pinned exactly, TypeScript 7.1.2, @types/node 22.20.8 and Ajv 8.20.0, nine packages in all once installed." "npm package · lockfileVersion 3" "Internal"
-                sets = component "Test sets" "Six folders under test/, each run by its own script and all six by npm test, after npm ci: 208 test files, 1,488 cases. gating holds 33 files, component 120, integration four, one of which reads a SpartanUI checkout where one stands, deterministic 39, e2e five, which run the program and the built file, and nonfunctional seven." "node --test · Ajv 8.20.0" "Internal"
+                sets = component "Test sets" "Six folders under test/, each run by its own script and all six by npm test, after npm ci: 208 test files, 1,489 cases. gating holds 33 files, component 120, integration four, one of which reads a SpartanUI checkout where one stands, deterministic 39, e2e five, which run the program and the built file, and nonfunctional seven." "node --test · Ajv 8.20.0" "Internal"
                 typecheck = component "Type check" "tsconfig.json: TypeScript checks the JSDoc of src/, bin/, scripts/ and test/ strictly and emits nothing; run by npm run typecheck after npm ci." "TypeScript 7.1.2 · tsc -p ." "Internal"
                 ci = component "Continuous integration job" ".github/workflows/ci.yml: the job dashboards-js in two runs, Linux and Windows, at Node 22.12.0, on every push and pull request to main; the install, the test sets and the built file in both, the type check on Windows once the install has passed." "GitHub Actions workflow" "Internal"
                 elements = component "Elements" "Builds a board's elements as frozen plain values and checks a parsed document of them against the contract. The constructors, validate and ruleProblem are public; the forms and the builder are not." "src/elements/ · 16 files" "Public"

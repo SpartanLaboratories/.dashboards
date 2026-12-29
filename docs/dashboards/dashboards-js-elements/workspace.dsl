@@ -1,5 +1,5 @@
 // dashboards-js-elements — C4 model as code (Structurizr DSL). Source of truth for the structure shown on the board beside it.
-// As-is at .dashboards feat/issue-6-js-elements 0752932 (2026-12-22), Elements inside dashboards-js 0.1.0-SNAPSHOT (private, unreleased). Code is authoritative on any conflict.
+// As-is at .dashboards feat/issue-13-js-first-release 0dd3d82 (2026-12-29), Elements inside dashboards-js 0.1.0 (private, unreleased). Code is authoritative on any conflict.
 workspace ".dashboards" "One repository for dashboards, apart from any one way of drawing them; Elements is part of its JavaScript package, dashboards-js." {
 
     !identifiers hierarchical
@@ -23,10 +23,10 @@ workspace ".dashboards" "One repository for dashboards, apart from any one way o
             }
             kinds = container "Board kinds" "The registry a kind of board is added to, the three board kind ids, and the outcome a kind's code returns." "dashboards-js · src/kinds/ · JavaScript" "Public"
             contract = container "The contract" "The form of the documents, as data: board-elements/1, its rules beyond the schema and the documents to test against." "JSON Schema 2020-12 · data only" "Public"
-            // ---- planned, not built: the systems of dashboards-js that will use Elements ----
-            boards = container "Board definitions" "Each will turn one kind of board's data into its elements." "planned · dashboards-js" "Planned"
-            preview = container "Preview" "Will draw any board's elements as one plain HTML file." "planned · dashboards-js" "Planned"
-            tooling = container "Tooling" "Will run the module's systems from the command line." "planned · dashboards-js" "Planned"
+            // ---- the systems of dashboards-js that use Elements ----
+            boards = container "Board definitions" "Turns one kind of board's data into its elements, one definition for each kind: the repository work board, the org work board and the issue board." "dashboards-js · src/boards/ · JavaScript" "Internal"
+            preview = container "Preview" "Draws any valid board-elements/1 document as one HTML file to look at, each element by its kind alone." "dashboards-js · src/preview/ · JavaScript" "Internal"
+            tooling = container "Tooling" "Runs the module's systems from the command line: a board's data made into its document, and a document drawn as a page." "dashboards-js · src/cli/, bin/, scripts/ · JavaScript" "Public"
         }
         caller -> repo.elements.ctors "Builds values with"
         caller -> repo.elements.validation "Checks a parsed document with"
@@ -49,11 +49,14 @@ workspace ".dashboards" "One repository for dashboards, apart from any one way o
         repo.kinds -> repo.elements.problems "Checks a problem's place with"
         repo.kinds -> repo.elements.refusals "Words its TypeErrors with"
         repo.kinds -> repo.elements.types "Types a kind's outcome with"
-        // ---- planned: every relationship below has a planned end ----
-        repo.boards -> repo.elements.ctors "Will build elements with"
-        repo.boards -> repo.elements.problems "Will report wrong data with"
-        repo.preview -> repo.elements.types "Will draw the values of"
-        repo.tooling -> repo.elements.validation "Will check what it writes with"
+        repo.boards -> repo.elements.ctors "Builds elements with"
+        repo.boards -> repo.elements.problems "Reports wrong data with"
+        repo.boards -> repo.elements.order "Orders the problems of a board's data with"
+        repo.boards -> repo.elements.refusals "Words what it received with"
+        repo.boards -> repo.elements.forms "Checks addresses, paths and document keys by the patterns of"
+        repo.preview -> repo.elements.reading "Reads every element of a document, in order, with"
+        repo.preview -> repo.elements.forms "Reads the forms of the kinds and the named values from"
+        repo.tooling -> repo.elements.validation "Validates each document with"
     }
 
     views {
@@ -61,11 +64,11 @@ workspace ".dashboards" "One repository for dashboards, apart from any one way o
             include *
             autoLayout lr
         }
-        container repo "Containers" "Elements, the board kinds and the contract it copies, built; the systems that will use it, dashed." {
+        container repo "Containers" "Elements, the board kinds, the contract it copies and the systems that use it." {
             include *
             autoLayout lr
         }
-        component repo.elements "Components" "Elements as built; the planned systems that will use it are drawn dashed." {
+        component repo.elements "Components" "Elements as built, with the systems that use it." {
             include *
             autoLayout tb
         }

@@ -1842,8 +1842,8 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
   "wip": {
     "step": "implementation",
     "since": "2026-12-20T01:34:57Z",
-    "updated": "2026-12-29T08:57:06Z",
-    "detail": "9 of 10 units landed; #13 up next.",
+    "updated": "2026-12-29T20:35:21Z",
+    "detail": "9 of 10 units landed; #13 complete, awaiting its landing.",
     "steps": [
       "sizing",
       "interview",
@@ -1856,7 +1856,9 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "implementation",
       "landed"
     ],
-    "current": [],
+    "current": [
+      "js-first-release.built"
+    ],
     "questions": [],
     "research": null,
     "interview": [],
@@ -1866,7 +1868,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
     "open": [],
     "event": null,
     "history": {},
-    "next": "js-first-release",
+    "next": null,
     "qa": [],
     "qaMax": 3,
     "waitingOn": null,
@@ -2017,6 +2019,16 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "date": "2026-12-29",
       "column": "built",
       "label": "#12 landed"
+    },
+    {
+      "date": "2026-12-29",
+      "column": "built",
+      "label": "#13 started"
+    },
+    {
+      "date": "2026-12-29",
+      "column": "built",
+      "label": "#13 complete: the review approved"
     }
   ],
   "rows": [
@@ -11308,13 +11320,897 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
           12
         ],
         "branch": null,
-        "folder": null,
-        "board": null,
+        "folder": "13-js-first-release/",
+        "board": "13-js-first-release/dashboard.html",
         "dates": {
           "created": "2026-12-20",
           "landed": null
         },
-        "versions": "dashboards-js 0.1.0 (first release)"
+        "versions": "dashboards-js 0.1.0 (first release)",
+        "live": {
+          "step": "document",
+          "since": "2026-12-29T20:35:21Z",
+          "updated": "2026-12-29T21:33:21Z",
+          "detail": "Document: 6 of 6 stages done; every stage done.",
+          "steps": [
+            "sizing",
+            "interview",
+            "research",
+            "plan",
+            "branch",
+            "implementation",
+            "qa",
+            "remediation",
+            "document",
+            "landing",
+            "merge",
+            "landed"
+          ],
+          "waitingOn": null,
+          "resume": null,
+          "qa": [
+            {
+              "pass": 1,
+              "verdict": "changes-requested",
+              "date": "2026-12-29",
+              "at": "2026-12-29T20:14:04Z",
+              "findings": {},
+              "severity": {
+                "minor": 3,
+                "other": 1
+              },
+              "route": "remediation",
+              "note": "The code and the tests pass. Changes requested, with four findings, three of them minor, all in the records: they said that the pages of the real boards were looked at, where only the tops of three were, and three smaller statements of what was read were too strong. The answer is the looking itself and the records put right; no file under `dashboards-js/` changes, so the built file's size and SHA-256 stand."
+            },
+            {
+              "pass": 2,
+              "verdict": "changes-requested",
+              "date": "2026-12-29",
+              "at": "2026-12-29T20:34:19Z",
+              "findings": {
+                "code": 7
+              },
+              "severity": {
+                "minor": 3,
+                "other": 4
+              },
+              "route": "remediation",
+              "note": "The code, the tests and the figures hold. Changes requested, with seven findings, three of them minor: wordings that still said more than the evidence. The look at the real boards had left out one work board's sheet and the head of the Tab Final state; the rest are loose words, two of them in the texts of #85 and #89, which stay as they are for now. The answer is a look at the parts left out, 133 pictures more with nothing new found, and the records held to the evidence. Only documents change."
+            },
+            {
+              "pass": 3,
+              "verdict": "approved",
+              "date": "2026-12-29",
+              "at": "2026-12-29T20:35:21Z",
+              "findings": {},
+              "note": "Approved: the records say no more than the evidence supports, and nothing outside the documents changed since Quality Review 1. Two loose wordings are left, both in the texts of issues and not in the records: #85 counts 106 boards where 108 were taken, and #89 says that every real board with an Orbit shows its fault."
+            }
+          ],
+          "qaMax": 3,
+          "status": "building",
+          "branch": "feat/issue-13-js-first-release",
+          "event": {
+            "name": "document",
+            "at": "2026-12-29T21:33:21Z",
+            "note": "6 of 6 stages done"
+          },
+          "stages": [
+            {
+              "id": "S1",
+              "name": "The version",
+              "state": "done",
+              "rows": [
+                "version"
+              ],
+              "brief": "`dashboards-js` set to 0.1.0 in the three places that hold it, with tests that keep them one and refuse a snapshot",
+              "kind": "work",
+              "steps": [
+                {
+                  "id": "version",
+                  "name": "The version in its three places",
+                  "state": "done",
+                  "finished": "2026-12-29T19:55:18Z"
+                },
+                {
+                  "id": "guards",
+                  "name": "The tests of the manifest and of the lock file",
+                  "state": "done",
+                  "finished": "2026-12-29T19:55:19Z"
+                },
+                {
+                  "id": "tiers",
+                  "name": "The entry point's words on what is stable",
+                  "state": "done",
+                  "finished": "2026-12-29T19:55:19Z"
+                }
+              ],
+              "started": "2026-12-29T19:24:50Z",
+              "finished": "2026-12-29T19:26:20Z",
+              "report": "The version is 0.1.0 in its three places, and two tests hold it there: each was seen failing for the wrong versions the plan names."
+            },
+            {
+              "id": "S2",
+              "name": "The readings",
+              "state": "done",
+              "rows": [
+                "browser-look",
+                "real-boards"
+              ],
+              "brief": "The pages of the boards read in a browser and the real boards run through both commands, with what was found",
+              "kind": "check",
+              "steps": [
+                {
+                  "id": "reading",
+                  "name": "The expected documents beside their HTML boards",
+                  "state": "done",
+                  "finished": "2026-12-29T19:56:42Z"
+                },
+                {
+                  "id": "browsers",
+                  "name": "The preview in Firefox and WebKit",
+                  "state": "done",
+                  "finished": "2026-12-29T19:55:20Z"
+                },
+                {
+                  "id": "boards",
+                  "name": "The real boards through both commands",
+                  "state": "done",
+                  "finished": "2026-12-29T19:56:42Z"
+                }
+              ],
+              "started": "2026-12-29T19:26:20Z",
+              "finished": "2026-12-29T19:56:42Z",
+              "report": "Every picture of the nineteen documents' pages was looked at beside their HTML boards, what is right of the window compared as text, with no wrong state or number found; the preview passes its eight steps in Firefox and WebKit but for WebKit's reload, which cleared the checkbox's tick; and 108 of the 110 public boards make a document and a page; the two refusals were known, and what else was found is filed.",
+              "result": "passed"
+            },
+            {
+              "id": "S3",
+              "name": "The documents",
+              "state": "done",
+              "rows": [
+                "browser-look",
+                "real-boards",
+                "readme",
+                "changelog",
+                "version",
+                "release"
+              ],
+              "brief": "What the first version holds, where a release is found, how one is made, and what the earlier records say of it",
+              "kind": "work",
+              "steps": [
+                {
+                  "id": "readme",
+                  "name": "The README",
+                  "state": "done",
+                  "finished": "2026-12-29T19:59:40Z"
+                },
+                {
+                  "id": "changelog",
+                  "name": "The CHANGELOG's section",
+                  "state": "done",
+                  "finished": "2026-12-29T19:59:40Z"
+                },
+                {
+                  "id": "contributing",
+                  "name": "CONTRIBUTING.md",
+                  "state": "done",
+                  "finished": "2026-12-29T19:59:40Z"
+                },
+                {
+                  "id": "landed",
+                  "name": "Notes in the earlier records",
+                  "state": "done",
+                  "finished": "2026-12-29T19:59:40Z"
+                }
+              ],
+              "started": "2026-12-29T19:56:42Z",
+              "finished": "2026-12-29T19:59:40Z",
+              "report": "The README, the CHANGELOG's section for 0.1.0 and CONTRIBUTING.md say what the first version holds and how it is released, and the records of six earlier units say what this change settles."
+            },
+            {
+              "id": "S4",
+              "name": "The checks",
+              "state": "done",
+              "rows": [
+                "acceptance",
+                "readme"
+              ],
+              "brief": "The whole change shown to hold, and the file's size and SHA-256 written down",
+              "kind": "check",
+              "steps": [
+                {
+                  "id": "planted",
+                  "name": "Each case seen failing once",
+                  "state": "done",
+                  "finished": "2026-12-29T20:06:14Z"
+                },
+                {
+                  "id": "clean",
+                  "name": "A clean copy",
+                  "state": "done",
+                  "finished": "2026-12-29T20:06:14Z"
+                },
+                {
+                  "id": "figures",
+                  "name": "The file's size and SHA-256",
+                  "state": "done",
+                  "finished": "2026-12-29T20:06:14Z"
+                },
+                {
+                  "id": "wording",
+                  "name": "Words, links and what must not change",
+                  "state": "done",
+                  "finished": "2026-12-29T20:06:14Z"
+                }
+              ],
+              "started": "2026-12-29T19:59:40Z",
+              "finished": "2026-12-29T20:06:14Z",
+              "report": "From a clean copy the file builds to the same bytes with nothing installed, on Node 22.12.0 too, 1,488 of 1,489 cases pass with one that only Windows runs, the type check is clean, and every link of the changed documents resolves.",
+              "result": "passed"
+            }
+          ],
+          "document": {
+            "tasks": [
+              {
+                "id": "documentation-review",
+                "name": "Documentation review",
+                "state": "done",
+                "started": "2026-12-29T20:36:27Z",
+                "finished": "2026-12-29T20:47:16Z"
+              },
+              {
+                "id": "reconcile-documentation",
+                "name": "Reconcile documentation",
+                "state": "done",
+                "started": "2026-12-29T20:47:16Z",
+                "finished": "2026-12-29T20:54:53Z"
+              },
+              {
+                "id": "reconcile-plan",
+                "name": "Reconcile plan",
+                "state": "done",
+                "started": "2026-12-29T20:54:53Z",
+                "finished": "2026-12-29T21:07:02Z"
+              },
+              {
+                "id": "readme-changelog",
+                "name": "README and CHANGELOG",
+                "state": "done",
+                "finished": "2026-12-29T21:07:02Z"
+              },
+              {
+                "id": "state-boards",
+                "name": "State boards",
+                "state": "done",
+                "started": "2026-12-29T21:07:02Z",
+                "finished": "2026-12-29T21:24:59Z"
+              },
+              {
+                "id": "document-landing",
+                "name": "Document commit",
+                "state": "done",
+                "started": "2026-12-29T21:24:59Z",
+                "finished": "2026-12-29T21:33:21Z"
+              }
+            ]
+          },
+          "history": {
+            "sizing": [
+              {
+                "since": null,
+                "ended": "2026-12-29T16:02:25Z",
+                "endedBy": "sized",
+                "to": "interview"
+              }
+            ],
+            "interview": [
+              {
+                "since": "2026-12-29T16:02:25Z",
+                "ended": "2026-12-29T17:07:04Z",
+                "endedBy": "researched",
+                "to": "plan",
+                "event": {
+                  "name": "sized",
+                  "at": "2026-12-29T16:02:25Z"
+                },
+                "detail": "Sized: the first release of dashboards-js, 0.1.0, with the one built file for Node. A file that a web page can load comes in a later release."
+              }
+            ],
+            "plan": [
+              {
+                "since": "2026-12-29T17:07:04Z",
+                "ended": "2026-12-29T17:45:13Z",
+                "endedBy": "plan-accepted",
+                "to": "branch",
+                "event": {
+                  "name": "plan-stage",
+                  "at": "2026-12-29T17:45:11Z"
+                },
+                "detail": "consequences.md holds what the landing and the release each change, the open defects that 0.1.0 may carry, ten follow-ups and six known gaps.",
+                "plan": {
+                  "state": "re-pass",
+                  "from": "parent",
+                  "since": "2026-12-29T17:07:04Z",
+                  "stages": [
+                    {
+                      "id": "re-pass",
+                      "state": "done",
+                      "started": "2026-12-29T17:07:04Z",
+                      "finished": "2026-12-29T17:07:30Z",
+                      "report": "The slice holds as the design has it. The version stands in three places and nothing compares them; a release is made by hand after the change lands; the landed units leave two checks to this one: the pages read in a browser, and the organization's other boards run through both commands."
+                    },
+                    {
+                      "id": "write",
+                      "state": "done",
+                      "started": "2026-12-29T17:07:30Z",
+                      "finished": "2026-12-29T17:23:16Z",
+                      "report": "The plan is written: one version in three places, the documents, the readings in a browser and a release made by hand, which waits for issue 69."
+                    },
+                    {
+                      "id": "check",
+                      "state": "done",
+                      "started": "2026-12-29T17:23:16Z",
+                      "finished": "2026-12-29T17:45:11Z",
+                      "report": "The check accepts the plan, with its figures for the real boards, its words on the open defects and its steps for a release that goes wrong corrected.",
+                      "result": "accepted"
+                    },
+                    {
+                      "id": "consequences",
+                      "state": "done",
+                      "started": "2026-12-29T17:45:11Z",
+                      "finished": "2026-12-29T17:45:11Z",
+                      "report": "consequences.md holds what the landing and the release each change, the open defects that 0.1.0 may carry, ten follow-ups and six known gaps."
+                    },
+                    {
+                      "id": "report",
+                      "state": "done",
+                      "started": "2026-12-29T17:45:11Z",
+                      "finished": "2026-12-29T17:45:13Z",
+                      "report": "The plan is complete with no open consideration: the version is set at the landing, and the release is made by hand once issue 69 is mended and the maintainer says so."
+                    }
+                  ]
+                }
+              }
+            ],
+            "branch": [
+              {
+                "since": "2026-12-29T17:45:13Z",
+                "ended": "2026-12-29T19:24:50Z",
+                "endedBy": "branch-cut",
+                "to": "implementation",
+                "event": {
+                  "name": "plan-accepted",
+                  "at": "2026-12-29T17:45:13Z"
+                },
+                "detail": "The plan is complete with no open consideration: the version is set at the landing, and the release is made by hand once issue 69 is mended and the maintainer says so.",
+                "branch": "feat/issue-13-js-first-release"
+              }
+            ],
+            "implementation": [
+              {
+                "since": "2026-12-29T19:24:50Z",
+                "ended": "2026-12-29T20:06:14Z",
+                "endedBy": "qa-pass",
+                "to": "qa",
+                "event": {
+                  "name": "implementation-stage",
+                  "at": "2026-12-29T20:06:14Z",
+                  "note": "S4 reported done; Quality Review next"
+                },
+                "detail": "From a clean copy the file builds to the same bytes with nothing installed, on Node 22.12.0 too, 1,488 of 1,489 cases pass with one that only Windows runs, the type check is clean, and every link of the changed documents resolves.",
+                "stages": [
+                  {
+                    "id": "S1",
+                    "name": "The version",
+                    "state": "done",
+                    "rows": [
+                      "version"
+                    ],
+                    "brief": "`dashboards-js` set to 0.1.0 in the three places that hold it, with tests that keep them one and refuse a snapshot",
+                    "kind": "work",
+                    "steps": [
+                      {
+                        "id": "version",
+                        "name": "The version in its three places",
+                        "state": "done",
+                        "finished": "2026-12-29T19:55:18Z"
+                      },
+                      {
+                        "id": "guards",
+                        "name": "The tests of the manifest and of the lock file",
+                        "state": "done",
+                        "finished": "2026-12-29T19:55:19Z"
+                      },
+                      {
+                        "id": "tiers",
+                        "name": "The entry point's words on what is stable",
+                        "state": "done",
+                        "finished": "2026-12-29T19:55:19Z"
+                      }
+                    ],
+                    "started": "2026-12-29T19:24:50Z",
+                    "finished": "2026-12-29T19:26:20Z",
+                    "report": "The version is 0.1.0 in its three places, and two tests hold it there: each was seen failing for the wrong versions the plan names."
+                  },
+                  {
+                    "id": "S2",
+                    "name": "The readings",
+                    "state": "done",
+                    "rows": [
+                      "browser-look",
+                      "real-boards"
+                    ],
+                    "brief": "The pages of the boards read in a browser and the real boards run through both commands, with what was found",
+                    "kind": "check",
+                    "steps": [
+                      {
+                        "id": "reading",
+                        "name": "The expected documents beside their HTML boards",
+                        "state": "done",
+                        "finished": "2026-12-29T19:56:42Z"
+                      },
+                      {
+                        "id": "browsers",
+                        "name": "The preview in Firefox and WebKit",
+                        "state": "done",
+                        "finished": "2026-12-29T19:55:20Z"
+                      },
+                      {
+                        "id": "boards",
+                        "name": "The real boards through both commands",
+                        "state": "done",
+                        "finished": "2026-12-29T19:56:42Z"
+                      }
+                    ],
+                    "started": "2026-12-29T19:26:20Z",
+                    "finished": "2026-12-29T19:56:42Z",
+                    "report": "Every picture of the nineteen documents' pages was looked at beside their HTML boards, what is right of the window compared as text, with no wrong state or number found; the preview passes its eight steps in Firefox and WebKit but for WebKit's reload, which cleared the checkbox's tick; and 108 of the 110 public boards make a document and a page; the two refusals were known, and what else was found is filed.",
+                    "result": "passed"
+                  },
+                  {
+                    "id": "S3",
+                    "name": "The documents",
+                    "state": "done",
+                    "rows": [
+                      "browser-look",
+                      "real-boards",
+                      "readme",
+                      "changelog",
+                      "version",
+                      "release"
+                    ],
+                    "brief": "What the first version holds, where a release is found, how one is made, and what the earlier records say of it",
+                    "kind": "work",
+                    "steps": [
+                      {
+                        "id": "readme",
+                        "name": "The README",
+                        "state": "done",
+                        "finished": "2026-12-29T19:59:40Z"
+                      },
+                      {
+                        "id": "changelog",
+                        "name": "The CHANGELOG's section",
+                        "state": "done",
+                        "finished": "2026-12-29T19:59:40Z"
+                      },
+                      {
+                        "id": "contributing",
+                        "name": "CONTRIBUTING.md",
+                        "state": "done",
+                        "finished": "2026-12-29T19:59:40Z"
+                      },
+                      {
+                        "id": "landed",
+                        "name": "Notes in the earlier records",
+                        "state": "done",
+                        "finished": "2026-12-29T19:59:40Z"
+                      }
+                    ],
+                    "started": "2026-12-29T19:56:42Z",
+                    "finished": "2026-12-29T19:59:40Z",
+                    "report": "The README, the CHANGELOG's section for 0.1.0 and CONTRIBUTING.md say what the first version holds and how it is released, and the records of six earlier units say what this change settles."
+                  },
+                  {
+                    "id": "S4",
+                    "name": "The checks",
+                    "state": "done",
+                    "rows": [
+                      "acceptance",
+                      "readme"
+                    ],
+                    "brief": "The whole change shown to hold, and the file's size and SHA-256 written down",
+                    "kind": "check",
+                    "steps": [
+                      {
+                        "id": "planted",
+                        "name": "Each case seen failing once",
+                        "state": "done",
+                        "finished": "2026-12-29T20:06:14Z"
+                      },
+                      {
+                        "id": "clean",
+                        "name": "A clean copy",
+                        "state": "done",
+                        "finished": "2026-12-29T20:06:14Z"
+                      },
+                      {
+                        "id": "figures",
+                        "name": "The file's size and SHA-256",
+                        "state": "done",
+                        "finished": "2026-12-29T20:06:14Z"
+                      },
+                      {
+                        "id": "wording",
+                        "name": "Words, links and what must not change",
+                        "state": "done",
+                        "finished": "2026-12-29T20:06:14Z"
+                      }
+                    ],
+                    "started": "2026-12-29T19:59:40Z",
+                    "finished": "2026-12-29T20:06:14Z",
+                    "report": "From a clean copy the file builds to the same bytes with nothing installed, on Node 22.12.0 too, 1,488 of 1,489 cases pass with one that only Windows runs, the type check is clean, and every link of the changed documents resolves.",
+                    "result": "passed"
+                  }
+                ]
+              }
+            ],
+            "qa": [
+              {
+                "since": "2026-12-29T20:06:14Z",
+                "ended": "2026-12-29T20:14:04Z",
+                "endedBy": "qa-pass",
+                "to": "remediation",
+                "event": {
+                  "name": "qa-pass",
+                  "at": "2026-12-29T20:06:14Z",
+                  "note": "Quality Review 1: running"
+                },
+                "detail": "Quality Review 1 running.",
+                "qa": [
+                  {
+                    "pass": 1,
+                    "verdict": "changes-requested",
+                    "date": "2026-12-29",
+                    "at": "2026-12-29T20:14:04Z",
+                    "findings": {},
+                    "severity": {
+                      "minor": 3,
+                      "other": 1
+                    },
+                    "route": "remediation",
+                    "note": "The code and the tests pass. Changes requested, with four findings, three of them minor, all in the records: they said that the pages of the real boards were looked at, where only the tops of three were, and three smaller statements of what was read were too strong. The answer is the looking itself and the records put right; no file under `dashboards-js/` changes, so the built file's size and SHA-256 stand."
+                  }
+                ]
+              },
+              {
+                "since": "2026-12-29T20:31:03Z",
+                "ended": "2026-12-29T20:34:19Z",
+                "endedBy": "qa-pass",
+                "to": "remediation",
+                "event": {
+                  "name": "qa-pass",
+                  "at": "2026-12-29T20:31:03Z",
+                  "note": "Quality Review 2: running"
+                },
+                "detail": "All 108 pages of real boards were looked at, each in part: the first screen of its head and of its main Tabs. Five new issues were filed, #85 to #89, none on a wrong state or number, and the records now say what was seen and what was not.",
+                "qa": [
+                  {
+                    "pass": 2,
+                    "verdict": "changes-requested",
+                    "date": "2026-12-29",
+                    "at": "2026-12-29T20:34:19Z",
+                    "findings": {
+                      "code": 7
+                    },
+                    "severity": {
+                      "minor": 3,
+                      "other": 4
+                    },
+                    "route": "remediation",
+                    "note": "The code, the tests and the figures hold. Changes requested, with seven findings, three of them minor: wordings that still said more than the evidence. The look at the real boards had left out one work board's sheet and the head of the Tab Final state; the rest are loose words, two of them in the texts of #85 and #89, which stay as they are for now. The answer is a look at the parts left out, 133 pictures more with nothing new found, and the records held to the evidence. Only documents change."
+                  }
+                ]
+              },
+              {
+                "since": "2026-12-29T20:34:27Z",
+                "ended": "2026-12-29T20:35:21Z",
+                "endedBy": "qa-pass",
+                "to": "document",
+                "event": {
+                  "name": "qa-pass",
+                  "at": "2026-12-29T20:34:27Z",
+                  "note": "Quality Review 3: running"
+                },
+                "detail": "The parts left out were looked at, 133 pictures more, with nothing new found, and the wordings are held to the evidence.",
+                "qa": [
+                  {
+                    "pass": 3,
+                    "verdict": "approved",
+                    "date": "2026-12-29",
+                    "at": "2026-12-29T20:35:21Z",
+                    "findings": {},
+                    "note": "Approved: the records say no more than the evidence supports, and nothing outside the documents changed since Quality Review 1. Two loose wordings are left, both in the texts of issues and not in the records: #85 counts 106 boards where 108 were taken, and #89 says that every real board with an Orbit shows its fault."
+                  }
+                ]
+              }
+            ],
+            "remediation": [
+              {
+                "since": "2026-12-29T20:14:04Z",
+                "ended": "2026-12-29T20:31:03Z",
+                "endedBy": "qa-pass",
+                "to": "qa",
+                "event": {
+                  "name": "qa-pass",
+                  "at": "2026-12-29T20:14:04Z",
+                  "note": "Quality Review 1: changes-requested"
+                },
+                "detail": "The code and the tests pass; the records said that the real boards' pages were looked at, where only the tops of three were, and three smaller statements of what was read were too strong.",
+                "remediation": {
+                  "pass": 1,
+                  "route": "remediation"
+                },
+                "qa": [
+                  {
+                    "pass": 1,
+                    "verdict": "changes-requested",
+                    "date": "2026-12-29",
+                    "at": "2026-12-29T20:14:04Z",
+                    "findings": {},
+                    "severity": {
+                      "minor": 3,
+                      "other": 1
+                    },
+                    "route": "remediation",
+                    "note": "The code and the tests pass. Changes requested, with four findings, three of them minor, all in the records: they said that the pages of the real boards were looked at, where only the tops of three were, and three smaller statements of what was read were too strong. The answer is the looking itself and the records put right; no file under `dashboards-js/` changes, so the built file's size and SHA-256 stand."
+                  }
+                ]
+              },
+              {
+                "since": "2026-12-29T20:34:19Z",
+                "ended": "2026-12-29T20:34:27Z",
+                "endedBy": "qa-pass",
+                "to": "qa",
+                "event": {
+                  "name": "qa-pass",
+                  "at": "2026-12-29T20:34:19Z",
+                  "note": "Quality Review 2: changes-requested"
+                },
+                "detail": "The code, the tests and the figures hold. Seven wordings still said more than the evidence: one work board's sheet and the head of the Tab Final state had been left out of the look, and the rest are loose words.",
+                "remediation": {
+                  "pass": 2,
+                  "route": "remediation"
+                },
+                "qa": [
+                  {
+                    "pass": 2,
+                    "verdict": "changes-requested",
+                    "date": "2026-12-29",
+                    "at": "2026-12-29T20:34:19Z",
+                    "findings": {
+                      "code": 7
+                    },
+                    "severity": {
+                      "minor": 3,
+                      "other": 4
+                    },
+                    "route": "remediation",
+                    "note": "The code, the tests and the figures hold. Changes requested, with seven findings, three of them minor: wordings that still said more than the evidence. The look at the real boards had left out one work board's sheet and the head of the Tab Final state; the rest are loose words, two of them in the texts of #85 and #89, which stay as they are for now. The answer is a look at the parts left out, 133 pictures more with nothing new found, and the records held to the evidence. Only documents change."
+                  }
+                ]
+              }
+            ]
+          },
+          "rowNames": {
+            "acceptance": "The design's acceptance, for module 1",
+            "real-boards": "The organization's other boards, run through both commands",
+            "browser-look": "A board looked at in a browser",
+            "readme": "The README's account of module 1 and its tooling",
+            "changelog": "The CHANGELOG's section for the version",
+            "version": "The version `0.1.0`",
+            "release": "The release, with the built file attached"
+          },
+          "recon": {
+            "research": {
+              "reconstructed": true,
+              "ended": "2026-12-29",
+              "trail": [
+                {
+                  "date": "2026-12-29",
+                  "label": "Nothing to research; the plan next"
+                }
+              ],
+              "milestones": [
+                {
+                  "date": "2026-12-29",
+                  "label": "Gap from the design",
+                  "ref": "../architecture.md#11-decomposition",
+                  "note": "unit 10's gaps, from the design's acceptance, its rules for the first releases and its decomposition, and from what the landings of #4 to #12 leave this unit"
+                }
+              ]
+            }
+          }
+        },
+        "tests": {
+          "base": "1d84956",
+          "updated": "2026-12-29T20:31:03Z",
+          "added": [],
+          "amended": [
+            {
+              "class": "package.test.js",
+              "module": "dashboards-js",
+              "testSet": "gating",
+              "path": "dashboards-js/test/gating/package.test.js",
+              "tests": 12,
+              "rows": [
+                "version"
+              ],
+              "stage": "S1",
+              "result": {
+                "state": "passed",
+                "passed": 12,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 2,
+                "at": "2026-12-29T20:31:03Z"
+              }
+            },
+            {
+              "class": "package-lock.test.js",
+              "module": "dashboards-js",
+              "testSet": "gating",
+              "path": "dashboards-js/test/gating/package-lock.test.js",
+              "tests": 2,
+              "rows": [
+                "version"
+              ],
+              "stage": "S1",
+              "result": {
+                "state": "passed",
+                "passed": 2,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 2,
+                "at": "2026-12-29T20:31:03Z"
+              }
+            }
+          ],
+          "relevant": [],
+          "rowNames": {
+            "version": "The version `0.1.0`"
+          }
+        },
+        "run": {
+          "visits": [
+            {
+              "step": "interview",
+              "label": "Interview",
+              "family": "planning",
+              "shade": 33,
+              "from": "2026-12-29T16:02:25Z",
+              "to": "2026-12-29T17:07:04Z",
+              "ms": 3879000
+            },
+            {
+              "step": "research",
+              "label": "Research",
+              "family": "planning",
+              "shade": 67,
+              "from": "2026-12-29T17:07:04Z",
+              "to": "2026-12-29T17:07:04Z",
+              "ms": 0
+            },
+            {
+              "step": "plan",
+              "label": "Plan",
+              "family": "planning",
+              "shade": 100,
+              "from": "2026-12-29T17:07:04Z",
+              "to": "2026-12-29T17:45:13Z",
+              "ms": 2289000
+            },
+            {
+              "step": "branch",
+              "label": "Branch",
+              "family": "build",
+              "shade": 0,
+              "from": "2026-12-29T17:45:13Z",
+              "to": "2026-12-29T19:24:50Z",
+              "ms": 5977000
+            },
+            {
+              "step": "implementation",
+              "label": "Implementation",
+              "family": "build",
+              "shade": 100,
+              "from": "2026-12-29T19:24:50Z",
+              "to": "2026-12-29T20:06:14Z",
+              "ms": 2484000
+            },
+            {
+              "step": "qa",
+              "label": "Quality Review 1",
+              "family": "checking",
+              "shade": 0,
+              "from": "2026-12-29T20:06:14Z",
+              "to": "2026-12-29T20:14:04Z",
+              "ms": 470000
+            },
+            {
+              "step": "remediation",
+              "label": "Correction",
+              "family": "checking",
+              "shade": 100,
+              "from": "2026-12-29T20:14:04Z",
+              "to": "2026-12-29T20:31:03Z",
+              "ms": 1019000
+            },
+            {
+              "step": "qa",
+              "label": "Quality Review 2",
+              "family": "checking",
+              "shade": 0,
+              "from": "2026-12-29T20:31:03Z",
+              "to": "2026-12-29T20:34:19Z",
+              "ms": 196000
+            },
+            {
+              "step": "remediation",
+              "label": "Correction of Quality Review 2",
+              "family": "checking",
+              "shade": 100,
+              "from": "2026-12-29T20:34:19Z",
+              "to": "2026-12-29T20:34:27Z",
+              "ms": 8000
+            },
+            {
+              "step": "qa",
+              "label": "Quality Review 3",
+              "family": "checking",
+              "shade": 0,
+              "from": "2026-12-29T20:34:27Z",
+              "to": "2026-12-29T20:35:21Z",
+              "ms": 54000
+            }
+          ],
+          "activeMs": 16376000,
+          "untimed": 1,
+          "rows": 9,
+          "asBuilt": {
+            "as-planned": 3,
+            "amended": 3,
+            "partially-built": 1,
+            "pending": 2
+          },
+          "qa": [
+            {
+              "pass": 1,
+              "verdict": "changes-requested",
+              "at": "2026-12-29T20:14:04Z",
+              "findings": {},
+              "route": "remediation"
+            },
+            {
+              "pass": 2,
+              "verdict": "changes-requested",
+              "at": "2026-12-29T20:34:19Z",
+              "findings": {
+                "code": 7
+              },
+              "route": "remediation"
+            },
+            {
+              "pass": 3,
+              "verdict": "approved",
+              "at": "2026-12-29T20:35:21Z",
+              "findings": {},
+              "route": null
+            }
+          ],
+          "sized": "2026-12-29T16:02:25Z",
+          "merged": null
+        }
       },
       "gap": {
         "kind": "missing",
@@ -11391,8 +12287,8 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         ]
       },
       "asBuilt": {
-        "state": "pending",
-        "summary": "Filed as #13; its run has not started."
+        "state": "complete",
+        "summary": "#13's run: the review approved; it is not merged yet."
       }
     }
   ],
@@ -11726,6 +12622,17 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
             "ref": "12-js-tooling/consequences.md#6-follow-ups"
           }
         ]
+      },
+      {
+        "unit": "js-first-release",
+        "basis": "plan",
+        "summary": "The version line of `dashboards-js` moves from `0.1.0-SNAPSHOT` to `0.1.0` with the landing, which publishes nothing. #69, which the release waited for, has landed, so the release follows by hand when the maintainer says so: the repository's first, with the one built file under the tag `dashboards-js-0.1.0`, all of it Experimental. The exports, the commands and the contract do not change. From then on the version moves with each change that a consumer sees. The landing waits for the organization's CHANGELOG rule to allow the version's section, and this tracking issue closes after the release.",
+        "release": {
+          "bump": "none",
+          "unreleased": true
+        },
+        "source": "13-js-first-release/consequences.md",
+        "link": "13-js-first-release/consequences.md#1-published-artifacts"
       }
     ],
     "changes": [
@@ -11843,6 +12750,9 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "dashboards-js-tooling": "../../dashboards/dashboards-js-tooling/index.html",
       "dashboards-js-board-definitions": "../../dashboards/dashboards-js-board-definitions/index.html"
     }
+  },
+  "issueBoards": {
+    "69": "../69-board-words/dashboard.html"
   }
 }
 </script>
