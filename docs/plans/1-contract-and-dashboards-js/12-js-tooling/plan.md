@@ -11,8 +11,8 @@ Architecture: [`../architecture.md`](../architecture.md), unit `js-tooling`; it 
 [8.8](../architecture.md#88-the-organizations-rules), [9](../architecture.md#9-extension-and-stability),
 [11](../architecture.md#11-decomposition) and [12](../architecture.md#12-risks-at-the-systems-level).
 
-Branch: `feat/issue-12-js-tooling`. At `9c68b05` it holds this unit's code as [an earlier form of this
-plan](superseded/plan-2026-12-29.md) has it; [Edits to the code as it stands](#edits-to-the-code-as-it-stands) brings it
+Branch: `feat/issue-12-js-tooling`. At `3706632` it holds this unit's code as [an earlier form of this
+plan](superseded/plan-2026-12-29-2.md) has it; [Edits to the code at `3706632`](#edits-to-the-code-at-3706632) brings it
 to this one.
 
 Research: none. The unit rests on the design, the package's code and what [Current state](#current-state) gives; the one
@@ -288,7 +288,8 @@ module's function:
 - an import is a `const` of the same names on the same lines, taken from the object the other module returned, or from
   `$require("node:…")` for one of Node's own;
 - a name passed on is declared nowhere, as in the source: the function returns it straight from the other module's
-  object, and the statement leaves its lines empty;
+  object, and an empty statement stands on the same lines, whose semicolon keeps a statement above that ends in none
+  apart from the one below;
 - the word `export` before a declaration is gone;
 - every other character is the source's, line ends aside and the program's first line, which is left empty.
 
@@ -315,7 +316,7 @@ const one = sep;
 return { one };
 })();
 $modules["src/index.js"] = (function () {
-
+;
 
 return { one: $modules["src/a.js"].one };
 })();
@@ -336,6 +337,9 @@ Why this form:
   at its top level the file declares only `$modules` and `$require`. A `const` for each of the entry point's names there
   would take the place of a global of the same name, such as `Number` or `Map`, in every module, and a `const` for a
   name passed on would do so in its own; the build would say nothing.
+- Statements that the source keeps apart stay apart, also where no semicolon ends the first. The empty statement sees to
+  it for a name passed on. Everywhere else the build leaves `const`, `function`, `return` or a closing brace after
+  code, none of which continues a statement, and an import ends in its semicolon.
 - `$require` is Node's `require` by a name that no module has, so that a module may have a `require` of its own.
 - `"use strict"` and a plain call give the code what a module gives it: strict code and no `this`.
 - `exports.<name> = …;` is what Node's analysis finds for an `import` by name. It declares nothing, so an entry point
@@ -730,8 +734,8 @@ function namesIn(list) {
 
 /**
  * A module in the built file's form. What it imports from another is a const of the same names on the same lines. What
- * it passes on from another it does not declare, as in the source, and the statement leaves its lines empty. The word
- * export before a declaration goes. All else stands as it is, on the line it had. Pure but for what valueOf does.
+ * it passes on from another it does not declare, as in the source: an empty statement stands on the same lines. The
+ * word export before a declaration goes. All else stands as it is, on the line it had. Pure but for what valueOf does.
  * @param {string} path  the module's path, for a refusal
  * @param {string} text  its text, its lines ended by line feeds
  * @param {(specifier: string, asked: readonly string[]) => string} valueOf  the code whose value is the module a
@@ -756,7 +760,8 @@ function builtModule(path, text, valueOf) {
       const taken = namesIn(list);
       const value = valueOf(specifier, taken.map(({ exported }) => exported));
       if (word === "export") {
-        code += "\n".repeat(whole.split("\n").length - 1);
+        // The semicolon stays: without it, a statement above that ends in none would join the one below.
+        code += `;${"\n".repeat(whole.split("\n").length - 1)}`;
         for (const { exported, local } of taken) {
           names.set(local, `${value}.${exported}`);
         }
@@ -977,10 +982,11 @@ the words of [Documentation impact](#documentation-impact).
 
 (Rows `elements-command`, `document-written`, `built-file`, `tests`, `documents`.)
 
-At `9c68b05` the branch holds this unit's code, tests and words as [an earlier form of this
-plan](superseded/plan-2026-12-29.md) has them. The edits below, to nine files, bring them to this plan. No exit code
-changes, and of what the commands print only the help of `elements`. Paths in this section are from the repository's
-root.
+At `9c68b05` the branch held this unit's code, tests and words as [an earlier form of this
+plan](superseded/plan-2026-12-29.md) has them. The edits below, to nine files, brought them to [the form after
+it](superseded/plan-2026-12-29-2.md), which the branch holds at `3706632`; the edits from there are in [the next
+section](#edits-to-the-code-at-3706632). No exit code changed, and of what the commands print only the help of
+`elements`. Paths in this section are from the repository's root.
 
 | What the edits bring | Where |
 |---|---|
@@ -993,8 +999,9 @@ root.
 | `include` is held to the four globs and no other | `dashboards-js/test/gating/tsconfig.test.js`, `CONTRIBUTING.md` |
 | The rule on imports and exports says what may stand in braces, and what no check refuses | `CONTRIBUTING.md` |
 
-`dashboards-js/scripts/built-file.js` becomes [the text above](#scriptsbuilt-filejs-new), whole. Each other file takes
-one of the changes below, which `git apply` takes as they stand.
+`dashboards-js/scripts/built-file.js` becomes [the text the later form
+has](superseded/plan-2026-12-29-2.md#scriptsbuilt-filejs-new), whole. Each other file takes one of the changes below,
+which `git apply` takes as they stand.
 
 ```diff
 --- a/dashboards-js/src/cli/elements.js
@@ -1452,7 +1459,7 @@ one of the changes below, which `git apply` takes as they stand.
  - The contract's stamp now refuses a time that names no instant: a month or a day that does not exist, 29 February of
 ````
 
-**After them**, from `dashboards-js/`:
+**After them**, at `3706632`, from `dashboards-js/`:
 
 1. `npm run build` prints the line below. The same source gives the same bytes on every system, so another size or hash
    means that the source is not as above.
@@ -1466,6 +1473,105 @@ one of the changes below, which `git apply` takes as they stand.
 3. What is [run by hand](#what-cannot-be-automated) is run again: both commands over every real board, the README's
    commands and the installed command `dashboards`. `final-implementation.md` then holds this file's size, hash and run
    in place of the former's.
+
+## Edits to the code at `3706632`
+
+(Rows `built-file`, `tests`.)
+
+At `3706632` the branch holds this unit's code, tests and words as [an earlier form of this
+plan](superseded/plan-2026-12-29-2.md) has them. The two edits below bring them to this plan; no other file changes.
+Paths in this section are from the repository's root.
+
+Where the source passes a name on, that form of the built file has nothing but the statement's line feeds, without the
+semicolon that ended it. Code above that ends in no semicolon then joins code below that begins with `(`, `[` or a
+template:
+
+```js
+export const one = Number
+export { b } from "./b.js";
+("1")
+```
+
+Here `one` is `Number` in the source and `Number("1")` in the built file, and the build says nothing. With the edits [an
+empty statement](#the-built-file) keeps the two apart. No line of the source is of that kind, so the file does what it
+did; its bytes change by one semicolon for each of the ten statements by which `src/index.js` passes names on.
+
+Each file takes its change below, which `git apply` takes as it stands.
+
+```diff
+--- a/dashboards-js/scripts/built-file.js
++++ b/dashboards-js/scripts/built-file.js
+@@ -60,8 +60,8 @@
+
+ /**
+  * A module in the built file's form. What it imports from another is a const of the same names on the same lines. What
+- * it passes on from another it does not declare, as in the source, and the statement leaves its lines empty. The word
+- * export before a declaration goes. All else stands as it is, on the line it had. Pure but for what valueOf does.
++ * it passes on from another it does not declare, as in the source: an empty statement stands on the same lines. The
++ * word export before a declaration goes. All else stands as it is, on the line it had. Pure but for what valueOf does.
+  * @param {string} path  the module's path, for a refusal
+  * @param {string} text  its text, its lines ended by line feeds
+  * @param {(specifier: string, asked: readonly string[]) => string} valueOf  the code whose value is the module a
+@@ -86,7 +86,8 @@
+       const taken = namesIn(list);
+       const value = valueOf(specifier, taken.map(({ exported }) => exported));
+       if (word === "export") {
+-        code += "\n".repeat(whole.split("\n").length - 1);
++        // The semicolon stays: without it, a statement above that ends in none would join the one below.
++        code += `;${"\n".repeat(whole.split("\n").length - 1)}`;
+         for (const { exported, local } of taken) {
+           names.set(local, `${value}.${exported}`);
+         }
+```
+
+```diff
+--- a/dashboards-js/test/component/scripts/built-file.test.js
++++ b/dashboards-js/test/component/scripts/built-file.test.js
+@@ -46,7 +46,7 @@
+ return { one };
+ })();
+ $modules["src/index.js"] = (function () {
+-
++;
+
+ return { one: $modules["src/a.js"].one };
+ })();
+@@ -159,8 +159,18 @@
+       "src/b.js": 'export const Number = "own";\nexport const base = 40;\n',
+     });
+     assert.deepEqual({ ...moduleOf(text).exports }, { Number: "own", base: 40, one: 41, start: 40 });
+-    // The five lines of the statement stay, empty.
+-    assert.ok(text.includes('const { base } = $modules["src/b.js"];\n\n\n\n\n\nconst one ='), text);
++    // An empty statement stands on the five lines.
++    assert.ok(text.includes('const { base } = $modules["src/b.js"];\n;\n\n\n\n\nconst one ='), text);
++  });
++
++  it("keeps the statements above and below a name passed on apart, where no semicolon ends the first", () => {
++    const files = {
++      ...LEAST,
++      "src/a.js": 'export const one = Number\nexport { b } from "./b.js";\n("1")\n',
++      "src/b.js": "export const b = 2;\n",
++    };
++    // The two joined would call it: Number("1").
++    assert.equal(moduleOf(builtOf(files)).exports["one"], Number);
+   });
+
+   it("takes a name of any letters, and one that is the word as itself", () => {
+```
+
+**After them**, from `dashboards-js/`:
+
+1. `npm run build` prints the line below; another size or hash means that the source is not as above.
+
+   ```text
+   wrote dist/dashboards-js.cjs: 1284109 bytes, SHA-256 d5fc5b4a9977526c43138631c2261fc241c5e7b9c3b74b909737dc66daf5146c
+   ```
+
+2. The [Runs](#runs) pass, and the planted changes that [Each case seen failing once](#each-case-seen-failing-once) has
+   for a name passed on are seen to fail.
+3. What is [run by hand](#what-cannot-be-automated) is run again, since the file's bytes change: both commands over
+   every real board, the README's commands and the installed command `dashboards`. `final-implementation.md` then holds
+   this file's size, hash and run in place of the former's.
 
 ## Documentation impact
 
@@ -1705,7 +1811,8 @@ manifest of name `@x/y`, version `1.2.3`, licence `Apache-2.0` and `engines.node
 | keeps two modules' equal names apart | `hidden` in two modules: `sep` holds both values |
 | keeps a function's text | The text holds `function two() {\n  return join("a", "b");\n}` |
 | keeps what a name means | An entry point that gives `Number`, `exports`, `module` and `require`, each a constant of `src/b.js`, beside `one`, which `src/a.js` makes by `Number("1")`: `one` is 1, and the four are what `src/b.js` has |
-| declares nothing for a name passed on | `src/a.js` imports `base` from `src/b.js`, passes on `Number`, `base` and `base as start` from it over five lines, and calls `Number("1")`: the exports are `Number` = `"own"`, `base` = 40, `one` = 41 and `start` = 40, and the five lines stand empty |
+| declares nothing for a name passed on | `src/a.js` imports `base` from `src/b.js`, passes on `Number`, `base` and `base as start` from it over five lines, and calls `Number("1")`: the exports are `Number` = `"own"`, `base` = 40, `one` = 41 and `start` = 40, and an empty statement stands on the five lines |
+| keeps the statements above and below a name passed on apart | `src/a.js` has `export const one = Number` with no semicolon, a line that passes on `b` from `src/b.js`, and `("1")`: `one` is `Number` itself, not the 1 that the two joined would give |
 | takes a name of any letters, and one that is `as` itself | `import { as, as as b, café, café as é } from "./b.js";`: each has its value |
 | takes Node's modules by Node's `require` | `src/a.js` has a function `require` of its own, imports `join` and passes on `sep` from `node:path`: `one` = `join("a", "own")`, and `sep` is Node's |
 | reads CRLF as line feeds | `` export const one = `a\r\nb`;\r\n `` gives `"a\nb"`, and the text holds no `\r` |
@@ -1788,7 +1895,7 @@ Each change is planted, seen to fail, and undone; none is committed. A path is u
 | a `//` comment, a `/** */` comment or `"use strict"` taken out of the built text | `component/scripts/built-file.test.js` |
 | the entry point's names made `const`s at the file's top level, or in a block there | `component/scripts/built-file.test.js` |
 | the exports set by `Object.assign` | `component/scripts/built-file.test.js`, `e2e/scripts/build.test.js`, the import by name |
-| a name passed on made a `const` of its module, or its statement's lines dropped | `component/scripts/built-file.test.js` |
+| a name passed on made a `const` of its module, or the semicolon or the lines of its statement left out | `component/scripts/built-file.test.js` |
 | one of Node's modules taken by `require` | `component/scripts/built-file.test.js` |
 | `default`, or anything but names, let into a list | `component/scripts/built-file.test.js` |
 | the look-behind of `AS` taken out | `component/scripts/built-file.test.js` |
