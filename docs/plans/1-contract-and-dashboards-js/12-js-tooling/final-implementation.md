@@ -31,7 +31,8 @@ what [Deviations](#deviations) names.
 - **Tests:** 50 new cases, component 22, integration 11, e2e 9, gating 6 and deterministic 2;
   [`consequences.md`](consequences.md#2-blast-radius-in-this-repository) gives the files by set.
 - **Documents:** `README.md`, `CONTRIBUTING.md` and `CHANGELOG.md` hold the words of
-  [Documentation impact](plan.md#documentation-impact).
+  [Documentation impact](plan.md#documentation-impact), save one sentence of `CONTRIBUTING.md`
+  ([D2](#d2-the-builders-comments-and-its-errors-for-a-manifest-at-fault)).
 
 ## Acceptance
 
@@ -142,8 +143,8 @@ and host, Node 22.24.0 with npm 10.9.9:
 ## Deviations
 
 Each states the plan section the build departs from, what was built, why, and what that part of the plan rests on. All
-four are of comments or follow from them: the code, the manifest, the documents' words and the tests' cases are the
-plan's.
+four are of comments or follow from them: the code, the manifest, the tests' cases and, save one sentence that says what
+a comment of D2 says, the documents' words are the plan's.
 
 ### D1. The comments on what a command throws, and that it blocks
 
@@ -180,6 +181,8 @@ plan's.
   - Two regions, `One module` and `The whole file`, group the functions, and three lines more say why the two
     expressions are given a `lastIndex`, why the line feeds of a statement stay, and what the colon in a list stands
     for.
+  - `CONTRIBUTING.md`, whose sentence on the built file has "its imports and exports aside" in the plan, names the same
+    three things as the opening comment.
 - **Why:** by [The built file](plan.md#the-built-file) itself the program stands in a block, line ends become line feeds
   and the program's first line is left empty, which the plan's comment leaves out. The manifest is no module, and Node's
   own errors for one at fault name no file. A long file is grouped by regions, by level 1 of

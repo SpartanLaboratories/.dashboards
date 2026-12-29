@@ -27,7 +27,9 @@ their first unit on. Neither starts the other.
 - The code is plain JavaScript in ES modules. A relative import carries its `.js` extension, which `nodenext`
   resolution requires.
 - Types are written as JSDoc and checked by the type check, which emits nothing. No tool rewrites the source: the one
-  file made from it, `dist/dashboards-js.cjs`, holds each module's text as it stands, its imports and exports aside.
+  file made from it, `dist/dashboards-js.cjs`, holds each module's text as it stands, save for three things: its
+  imports and exports take the built file's form, each CRLF becomes a line feed, and a first line that begins with `#!`
+  is left empty.
 - In `src/` and `bin/` an import or an export takes one of three forms, each beginning its line:
   `import { … } from "…";`, on one line or several; `export const <name>` or `export function <name>`, one name to a
   declaration; and `export { … } from "…";`. In braces stand names alone, with an `as` where one is renamed: no comment
