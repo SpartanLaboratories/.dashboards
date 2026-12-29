@@ -1,7 +1,8 @@
 // Holds src/boards/work-board/runs.js: what the Tab Runs holds and in which order.
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { flowModel } from "../../../../src/boards/runs/flow.js";
+import { flowModel } from "../../../../src/boards/flow.js";
+import { flowItems } from "../../../../src/boards/runs/items.js";
 import { runsTab } from "../../../../src/boards/work-board/runs.js";
 import { boardOf } from "../runs/models.js";
 import { at, elementsOf, keys, lines, wordsOf } from "../trees.js";
@@ -9,7 +10,7 @@ import { at, elementsOf, keys, lines, wordsOf } from "../trees.js";
 /** @param {object} [fields] */
 function tabOf(fields) {
   const { model, forest, place } = boardOf(fields);
-  return runsTab(model, forest, flowModel(model.rows, model.generated?.day ?? model.asOf?.day), place);
+  return runsTab(model, forest, flowModel(flowItems(model.rows), model.generated?.day ?? model.asOf?.day), place);
 }
 
 describe("src/boards/work-board/runs.js", () => {

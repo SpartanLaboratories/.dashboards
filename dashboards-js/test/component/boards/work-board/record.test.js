@@ -28,7 +28,7 @@ const landed = (issue, fields) => ({ issue, status: "landed", run: {}, ...fields
 /** @param {object} fields */
 const order = (fields) =>
   landedRuns(modelOf(fields)).groups.map(
-    ({ parent, entries }) => `${parent ?? "none"}: ${entries.map(({ row }) => row.issue).join(" ")}`,
+    ({ key, entries }) => `${key.replace("#", "")}: ${entries.map(({ number }) => number).join(" ")}`,
   );
 
 describe("src/boards/work-board/record.js", () => {
@@ -105,6 +105,13 @@ describe("src/boards/work-board/record.js", () => {
     ]);
     const title = at("record/shares/group/#9/title/title", shares);
     assert.equal("role" in title && title.role, "heading");
+    // An issue that is its own parent is said to be part of nothing.
+    const own = tabOf({ rows: [landed(1, { parent: 9 }), { issue: 9, parent: 9, status: "building" }] });
+    assert.deepEqual(keys(at("record/shares/group/#9", own)), [
+      "record/shares/group/#9/title",
+      "record/shares/group/#9/count",
+      "record/shares/#1",
+    ]);
   });
 
   it("shows each run on both scales, its bar in hours as long as the longest run", () => {

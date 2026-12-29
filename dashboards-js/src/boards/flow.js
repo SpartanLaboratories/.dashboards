@@ -1,36 +1,44 @@
-// The cumulative flow of a repository's runs: its issues filed and landed, day by day, as two step lines with the work
-// still open between them, drawn on a canvas in whole numbers, with its Legend, what it leaves undrawn and every day as
-// a list. Its keys, its size, its axis and its words are its setting's, so that one board can hold the flows of several
-// repositories. A day is a day in UTC. Every function here is pure, and the drawing costs no more than its days and its
-// labels, however many days lie between them.
-import { select } from "../../elements/actions.js";
-import { Box, Disclosure, Group, Line, Row, Text } from "../../elements/elements.js";
-import { canvas } from "../../elements/placements.js";
-import { dateOfDay, dayNumber, dayWords, formatDay, shortDayWords, weekdayOfDay } from "../calendar.js";
-import { selectionKey } from "../links.js";
-import { captionOf, cellOf, chipsOf, kept, legendEntry, legendOf, sampleBox } from "../parts.js";
-import { counted } from "../words.js";
-import { asIssue } from "./row.js";
-import { rowStatus } from "./states.js";
+// The cumulative flow of some work: the issues or the units of a board filed and landed, day by day, as two step lines
+// with the work still open between them, drawn on a canvas in whole numbers, with its Legend, what it leaves undrawn
+// and every day as a list. Its keys, its size, its axis and its words are its setting's, so that one board can hold
+// several flows and each kind of board names what it counts. A day is a day in UTC. Every function here is pure, and
+// the drawing costs no more than its days and its labels, however many days lie between them.
+import { select } from "../elements/actions.js";
+import { Box, Disclosure, Group, Line, Row, Text } from "../elements/elements.js";
+import { canvas } from "../elements/placements.js";
+import { dateOfDay, dayNumber, dayWords, formatDay, shortDayWords, weekdayOfDay } from "./calendar.js";
+import { selectionKey } from "./links.js";
+import { captionOf, cellOf, chipsOf, kept, legendEntry, legendOf, sampleBox } from "./parts.js";
+import { counted } from "./words.js";
 
-/** @import { Action, BoardElement, GroupElement, Point, Tone } from "../../elements/types.js" */
-/** @import { Place } from "../parts.js" */
-/** @import { Row as Issue } from "./types.js" */
+/** @import { Action, BoardElement, GroupElement, Point, Tone } from "../elements/types.js" */
+/** @import { Issue, Place } from "./parts.js" */
+/** @import { Moment } from "./reading.js" */
 
 //region The model
 /**
- * A day something was filed or landed on, by its number: the issues of each, and the totals filed and landed to its
+ * What the flow counts: an issue; filed and landed, the days it was filed and landed on; isLanded, whether it has
+ * landed; and isClosed, whether it is closed without landing, so that it is out of the figure whatever its days.
+ * @typedef {Issue & {
+ *   readonly filed?: Moment | undefined;
+ *   readonly landed?: Moment | undefined;
+ *   readonly isLanded: boolean;
+ *   readonly isClosed: boolean;
+ * }} FlowItem
+ */
+/**
+ * A day something was filed or landed on, by its number: the items of each, and the totals filed and landed to its
  * end.
  * @typedef {{
  *   readonly day: number;
- *   readonly filed: readonly Issue[];
- *   readonly landed: readonly Issue[];
+ *   readonly filed: readonly FlowItem[];
+ *   readonly landed: readonly FlowItem[];
  *   readonly filedTotal: number;
  *   readonly landedTotal: number;
  * }} FlowDay
  */
 /**
- * What the flow draws: its days, in order; end, the last day drawn; and how many issues it leaves out, or draws as open
+ * What the flow draws: its days, in order; end, the last day drawn; and how many items it leaves out, or draws as open
  * though they landed.
  * @typedef {{
  *   readonly days: readonly FlowDay[];
@@ -49,8 +57,10 @@ import { rowStatus } from "./states.js";
 /**
  * What one figure is drawn with: key, what its elements' keys begin with; about, what the keys of its days' entries in
  * the inspector begin with; dayKey, a day's selection key; frame; span, the first and the last day of its axis, where
- * several figures share one; lede; none, what stands where nothing can be drawn; and kicker, the first line of a day's
- * entry in the inspector.
+ * several figures share one; lede; none, what stands where nothing can be drawn; kicker, the first line of a day's
+ * entry in the inspector; words, what the figure calls what it counts: one, the noun of a count, its plural with an s,
+ * opened, what its Legend says is filed, and closed, what the note on those closed says after their count; and until,
+ * the caption of the figure's end, by the last day of its axis.
  * @typedef {Readonly<{
  *   key: string,
  *   about: string,
@@ -60,6 +70,8 @@ import { rowStatus } from "./states.js";
  *   lede: (flow: Flow) => string,
  *   none: string,
  *   kicker: string,
+ *   words: Readonly<{ one: string, opened: string, closed: string }>,
+ *   until: (end: number) => string,
  * }>} FlowSetting
  */
 
@@ -68,17 +80,15 @@ export const LARGE_FRAME = Object.freeze({ width: 640, height: 196, right: 554, 
 /** The size of a figure that stands among several. @type {FlowFrame} */
 export const SMALL_FRAME = Object.freeze({ width: 640, height: 118, right: 570, foot: 98, open: false });
 
-const CLOSED = Object.freeze(["abandoned", "not-planned", "duplicate"]);
-
 /**
- * The flow of a repository's Rows.
- * @param {readonly Issue[]} rows
+ * The flow of some issues or units: those filed and those landed on each day.
+ * @param {readonly FlowItem[]} items
  * @param {number} [boardDay]  the day the board shows, by its number. The flow ends on it, or on the last day recorded
  *   where that is later or boardDay is left out
  * @returns {Flow}  its days empty where no issue has a filing day
  */
-export function flowModel(rows, boardDay) {
-  /** @type {Map<number, { readonly filed: Issue[]; readonly landed: Issue[] }>} */
+export function flowModel(items, boardDay) {
+  /** @type {Map<number, { readonly filed: FlowItem[]; readonly landed: FlowItem[] }>} */
   const byDay = new Map();
   /** @param {number} day */
   const dayOf = (day) => {
@@ -87,20 +97,19 @@ export function flowModel(rows, boardDay) {
     return held;
   };
   let [unfiled, undated, early, closed] = [0, 0, 0, 0];
-  for (const row of rows) {
-    const status = rowStatus(row);
-    const filedOn = row.created?.day;
-    const landedOn = row.landed?.date?.day;
-    // An issue is counted once: as closed without landing, whatever its dates; else as unfiled, with no filing day;
-    // else it is drawn on its filing day. A landing with no day, or with one before the filing, leaves its issue drawn
+  for (const item of items) {
+    const filedOn = item.filed?.day;
+    const landedOn = item.landed?.day;
+    // An item is counted once: as closed without landing, whatever its dates; else as unfiled, with no filing day;
+    // else it is drawn on its filing day. A landing with no day, or with one before the filing, leaves its item drawn
     // as open.
-    if (row.closed || CLOSED.includes(status)) {
+    if (item.isClosed) {
       closed += 1;
     } else if (filedOn === undefined) {
       unfiled += 1;
     } else {
-      dayOf(filedOn).filed.push(row);
-      if (status !== "landed") {
+      dayOf(filedOn).filed.push(item);
+      if (!item.isLanded) {
         continue;
       }
       if (landedOn === undefined) {
@@ -108,7 +117,7 @@ export function flowModel(rows, boardDay) {
       } else if (landedOn < filedOn) {
         early += 1;
       } else {
-        dayOf(landedOn).landed.push(row);
+        dayOf(landedOn).landed.push(item);
       }
     }
   }
@@ -128,16 +137,16 @@ export function flowModel(rows, boardDay) {
 /**
  * What the flow leaves undrawn, in words, each by its name.
  * @param {Flow} args  the flow, which gives unfiled, undated, early and closed
+ * @param {FlowSetting["words"]} words  which gives one, the noun of what is counted, and closed
  * @returns {readonly (readonly [string, string])[]}  those whose count is over 0
  */
-function notesOf({ unfiled, undated, early, closed }) {
-  const why = "(cancelled, not planned, a duplicate, or a tracking issue closed with no merge of its own)";
+function notesOf({ unfiled, undated, early, closed }, { one, closed: closedWords }) {
   /** @type {readonly (readonly [string, number, string, string])[]} */
   const notes = [
-    ["unfiled", unfiled, "issue", "with no recorded filing date"],
+    ["unfiled", unfiled, one, "with no recorded filing date"],
     ["undated", undated, "landing", "with no recorded date"],
-    ["early", early, "landing", "dated before the issue's filing"],
-    ["closed", closed, "issue", `closed without landing ${why}`],
+    ["early", early, "landing", `dated before the ${one}'s filing`],
+    ["closed", closed, one, closedWords],
   ];
   return notes.flatMap(([name, count, noun, words]) =>
     count > 0 ? [/** @type {const} */ ([name, `${counted(count, noun)} ${words}, not drawn`])] : [],
@@ -156,12 +165,12 @@ export function dayKey(day) {
 /**
  * The action that selects a day and its issues, those filed first, each once.
  * @param {FlowDay} args  the day, which gives day, filed and landed
- * @param {string} repo  the repository of its issues
+ * @param {string} own  the repository of an issue that names none
  * @param {FlowSetting["dayKey"]} dayKey
  * @returns {Action}
  */
-function selectDay({ day, filed, landed }, repo, dayKey) {
-  const issues = new Set([...filed, ...landed].map(({ issue }) => selectionKey(repo, issue)));
+function selectDay({ day, filed, landed }, own, dayKey) {
+  const issues = new Set([...filed, ...landed].map(({ number, repo }) => selectionKey(repo ?? own, number)));
   return select({ keys: [dayKey(day), ...issues] });
 }
 //endregion
@@ -269,7 +278,7 @@ function stepPoints(days, total, x, y, frame) {
  * filings and landings.
  * @param {Flow} args  the flow, one with a day, which gives days and end
  * @param {FlowSetting} setting
- * @param {string} repo  the repository of its issues
+ * @param {string} repo  the repository of an issue that names none
  * @returns {GroupElement}
  */
 function drawingOf({ days, end }, setting, repo) {
@@ -374,22 +383,27 @@ function drawingOf({ days, end }, setting, repo) {
 /**
  * The Legend of the drawing.
  * @param {string} key
+ * @param {FlowSetting["words"]} words  which gives one, the noun of what is counted, and opened
  * @returns {BoardElement | undefined}
  */
-function flowLegend(key) {
+function flowLegend(key, { one, opened }) {
   /** @type {readonly (readonly [string, (key: string) => BoardElement, string])[]} */
   const entries = [
     [
       "opened",
       (sample) => Line({ key: sample, tone: "strong-neutral" }),
-      "opened: the issues on this board, by the day each was filed",
+      `opened: ${opened}, by the day each was filed`,
     ],
     ["landed", (sample) => Line({ key: sample, tone: "plain" }), "landed: by the day each landed"],
-    ["band", (sample) => sampleBox(sample, "neutral"), "the band between the lines: issues on this board still open"],
+    [
+      "band",
+      (sample) => sampleBox(sample, "neutral"),
+      `the band between the lines: ${one}s on this board still open`,
+    ],
     [
       "point",
       (sample) => sampleBox(sample, "strong-neutral", { corners: "round" }),
-      "a point: a day something was filed or landed; select it for that day's issues",
+      `a point: a day something was filed or landed; select it for that day's ${one}s`,
     ],
   ];
   return legendOf(
@@ -417,8 +431,8 @@ function daysList(days, setting, place) {
       action: selectDay(flowDay, place.repo, setting.dayKey),
       text: dayWords(day),
       children: kept([
-        cellOf(`${key}/filed`, "Filed", chipsOf(`${key}/filed`, filed.map(asIssue), place)),
-        cellOf(`${key}/landed`, "Landed", chipsOf(`${key}/landed`, landed.map(asIssue), place)),
+        cellOf(`${key}/filed`, "Filed", chipsOf(`${key}/filed`, filed, place)),
+        cellOf(`${key}/landed`, "Landed", chipsOf(`${key}/landed`, landed, place)),
         cellOf(`${key}/open`, "Open", [Text({ key: `${key}/open/count`, text: String(filedTotal - landedTotal) })]),
       ]),
     });
@@ -435,12 +449,12 @@ function daysList(days, setting, place) {
  * The cumulative flow as a figure.
  * @param {Flow} flow
  * @param {FlowSetting} setting
- * @param {Place} place  the repository's own
- * @returns {GroupElement}  a Group of one line of words where no issue has a filing day
+ * @param {Place} place  the place of its issues: one that names no repository is of the place's
+ * @returns {GroupElement}  a Group of one line of words where nothing has a filing day
  */
 export function flowOf(flow, setting, place) {
   const { key } = setting;
-  const notes = notesOf(flow);
+  const notes = notesOf(flow, setting.words);
   if (flow.days.length === 0) {
     const text = notes.length === 0 ? setting.none : `${setting.none} ${notes.map(([, words]) => words).join("; ")}.`;
     return Group({ key, children: [Text({ key: `${key}/none`, text })] });
@@ -451,9 +465,9 @@ export function flowOf(flow, setting, place) {
     children: kept([
       Text({ key: `${key}/lede`, text: setting.lede(flow) }),
       drawingOf(flow, setting, place.repo),
-      flowLegend(`${key}/legend`),
+      flowLegend(`${key}/legend`, setting.words),
       ...notes.map(([name, words]) => captionOf(`${key}/notes/${name}`, words)),
-      captionOf(`${key}/until`, `no projection: the lines stop at the board's date, ${dayWords(last)}`),
+      captionOf(`${key}/until`, setting.until(last)),
       daysList(flow.days, setting, place),
     ]),
   });

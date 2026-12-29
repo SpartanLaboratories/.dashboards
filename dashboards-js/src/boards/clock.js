@@ -1,22 +1,21 @@
-// The runs of one repository or of several on one clock: a bar each, a segment per visit, in windows of the whole
-// record, of its last fourteen days and of the days around the moment most runs were at work at once, the runs of each
-// repository together. The clock of a window is cut where no run was at work, for every bar alike, so every bar of a
-// window has one length. A day is a day in UTC. Every function here is pure.
-import { select } from "../../elements/actions.js";
-import { Bar, Disclosure, Group, Row, Tab, Text } from "../../elements/elements.js";
-import { DAY_SECONDS, MAX_SECOND, MIN_SECOND, dayOfSecond, formatStamp, shortDayWords } from "../calendar.js";
-import { issueIdentity, selectionKey } from "../links.js";
-import { workLabel, workTone } from "../names.js";
-import { captionOf, cellOf, kept, legendEntry, legendOf } from "../parts.js";
-import { kindEntries, visitIdentity, visitWords } from "../visits.js";
-import { counted, spanWords } from "../words.js";
-import { issueWords } from "./row.js";
+// The runs of some groups on one clock: a bar each, a segment per visit, in windows of the whole record, of its last
+// fourteen days and of the days around the moment most runs were at work at once, the runs of each group together. The
+// clock of a window is cut where no run of any group was at work, for every bar alike, so every bar of a window has one
+// length. A day is a day in UTC. Every function here is pure.
+import { select } from "../elements/actions.js";
+import { Bar, Disclosure, Group, Row, Tab, Text } from "../elements/elements.js";
+import { DAY_SECONDS, MAX_SECOND, MIN_SECOND, dayOfSecond, formatStamp, shortDayWords } from "./calendar.js";
+import { issueIdentity, selectionKey } from "./links.js";
+import { workLabel, workTone } from "./names.js";
+import { captionOf, cellOf, kept, legendEntry, legendOf, titleWords } from "./parts.js";
 import { activeWords, timeOf, visitsOf } from "./run.js";
-import { rowStatus } from "./states.js";
+import { kindEntries, visitIdentity, visitWords } from "./visits.js";
+import { counted, spanWords } from "./words.js";
 
-/** @import { BoardElement, Part, TabElement, Tone } from "../../elements/types.js" */
-/** @import { Place } from "../parts.js" */
-/** @import { Row as Issue, Visit, WorkBoard } from "./types.js" */
+/** @import { BoardElement, Part, TabElement, Tone } from "../elements/types.js" */
+/** @import { Issue, Place } from "./parts.js" */
+/** @import { Moment } from "./reading.js" */
+/** @import { Run, Visit } from "./types.js" */
 
 const NOON = DAY_SECONDS / 2;
 // Visits no farther apart than JOIN_SECONDS stand on one piece of the clock, which reaches PAD_SECONDS past them.
@@ -25,11 +24,40 @@ const PAD_SECONDS = 15 * 60;
 
 //region The runs
 /**
- * A run on the clock: repo, its repository; its visits, by start; and from and to, its first start and its last end, or
- * for a run with no visit the moment it landed.
+ * What a board places on the clock: the issue a run is of; label, what the board writes for the issue's number before
+ * its title; the run, where the board records one; landed, the day of its landing, which the item carries only where
+ * the work is over; and isOpen, whether the run is still under way.
+ * @typedef {Issue & {
+ *   readonly label: string;
+ *   readonly run?: Run | undefined;
+ *   readonly landed?: Moment | undefined;
+ *   readonly isOpen: boolean;
+ * }} ClockItem
+ */
+/**
+ * The items that stand together on the clock: key, what follows clock/<window>/ in the key of its heading, and what
+ * its runs are told by; heading, the words over its runs, left out for a group with none; and its items.
  * @typedef {{
- *   readonly row: Issue;
- *   readonly repo: string;
+ *   readonly key: string;
+ *   readonly heading?: string | undefined;
+ *   readonly items: readonly ClockItem[];
+ * }} ClockGroup
+ */
+/**
+ * What a board says of its clock: lede, its first line; none, what stands where no run can be placed; and opensOnMost,
+ * whether the window of the most runs at once stands first, where there is one.
+ * @typedef {{
+ *   readonly lede: string;
+ *   readonly none: string;
+ *   readonly opensOnMost: boolean;
+ * }} ClockSetting
+ */
+/**
+ * A run on the clock: its item and its group; its visits, by start; and from and to, its first start and its last end,
+ * or for a run with no visit the moment it landed.
+ * @typedef {{
+ *   readonly item: ClockItem;
+ *   readonly group: ClockGroup;
  *   readonly visits: readonly Visit[];
  *   readonly from: number;
  *   readonly to: number;
@@ -38,25 +66,12 @@ const PAD_SECONDS = 15 * 60;
 
 /**
  * When a run with no timed visit landed.
- * @param {Issue} row
+ * @param {Pick<ClockItem, "run" | "landed">} item
  * @returns {number | undefined}  whole seconds from 1970, noon for a day alone; undefined where it is not recorded
  */
-export function landedAt(row) {
-  const isOver = ["landed", "merged"].includes(rowStatus(row));
-  return timeOf(row.run?.merged, NOON) ?? (isOver ? timeOf(row.landed?.date, NOON) : undefined);
+export function landedAt({ run, landed }) {
+  return timeOf(run?.merged, NOON) ?? timeOf(landed, NOON);
 }
-
-/**
- * What a board says of its clock: lede, its first line; none, what stands where no run can be placed; opensOnMost,
- * whether the window of the most runs at once stands first, where there is one; and headingOf, the words of a
- * repository's heading over its runs, left out for a clock with no headings.
- * @typedef {{
- *   readonly lede: string;
- *   readonly none: string;
- *   readonly opensOnMost: boolean;
- *   readonly headingOf?: (repo: string) => string;
- * }} ClockWords
- */
 
 /**
  * The most runs at work at once: the first moment their count is highest, a run whose own visits overlap counted once.
@@ -93,31 +108,25 @@ function peakOf(runs) {
 }
 
 /**
- * The runs of the clock: the repositories in the order given, the runs of each in the order they started.
- * @param {readonly WorkBoard[]} models  each repository's
+ * The runs of the clock: the groups in the order given, the runs of each in the order they started.
+ * @param {readonly ClockGroup[]} groups  each with the items that are to be placed
  * @returns {{
  *   readonly runs: readonly ClockRun[];
  *   readonly unplaced: number;
  *   readonly peak: { readonly count: number; readonly at: number };
  * }}  unplaced, how many have neither a timed visit nor a landing day; peak, the most at work at once and when
  */
-export function clockRuns(models) {
+export function clockRuns(groups) {
   let unplaced = 0;
-  const runs = models.flatMap(({ repo, rows }) => {
-    const candidates = rows.filter(
-      (row) =>
-        row.chain === undefined &&
-        (row.run !== undefined ||
-          (["landed", "merged"].includes(rowStatus(row)) && row.landed?.date !== undefined)),
-    );
-    const placed = candidates.flatMap((row) => {
-      const visits = visitsOf(row.run);
-      const from = visits[0]?.from ?? landedAt(row);
+  const runs = groups.flatMap((group) => {
+    const placed = group.items.flatMap((item) => {
+      const visits = visitsOf(item.run);
+      const from = visits[0]?.from ?? landedAt(item);
       return from === undefined
         ? []
-        : [{ row, repo, visits, from, to: visits.reduce((last, { to }) => Math.max(last, to), from) }];
+        : [{ item, group, visits, from, to: visits.reduce((last, { to }) => Math.max(last, to), from) }];
     });
-    unplaced += candidates.length - placed.length;
+    unplaced += group.items.length - placed.length;
     return placed.sort((a, b) => a.from - b.from);
   });
   return { runs, unplaced, peak: peakOf(runs) };
@@ -296,9 +305,11 @@ function axisOf(key, pieces) {
  * @returns {BoardElement}
  */
 function runRow(run, window, pieces, place) {
-  const { row, repo, visits, from } = run;
-  const key = `clock/${window.name}/${issueIdentity(row.issue, repo, place.repo)}`;
-  const subject = selectionKey(repo, row.issue);
+  const { item, visits, from } = run;
+  const { number, repo, title, label } = item;
+  const key = `clock/${window.name}/${issueIdentity(number, repo, place.repo)}`;
+  const subject = selectionKey(repo ?? place.repo, number);
+  const text = [label, titleWords(title)].filter((part) => part !== undefined).join(" ");
   const bar = `${key}/on-the-clock`;
   const cells =
     visits.length === 0
@@ -312,31 +323,31 @@ function runRow(run, window, pieces, place) {
         ]
       : [
           cellOf(`${key}/active`, "Active", [
-            Text({ key: `${key}/active/span`, text: activeWords(row.run, rowStatus(row)) }),
+            Text({ key: `${key}/active/span`, text: activeWords(item.run, item.isOpen) }),
           ]),
           cellOf(bar, "On the clock", [Bar({ key: `${bar}/bar`, parts: barParts(run, window, pieces, `${bar}/bar`) })]),
         ];
-  return Row({ key, subject, action: select({ keys: [subject] }), text: issueWords(row), children: kept(cells) });
+  return Row({ key, subject, action: select({ keys: [subject] }), text, children: kept(cells) });
 }
 
 /**
- * The Tab of a window: its axis, a Row for each run in it, under the heading of the run's repository where the clock
- * has headings, and how many runs stand outside it.
+ * The Tab of a window: its axis, a Row for each run in it, the first of a group under that group's heading where it
+ * has one, and how many runs stand outside it.
  * @param {Window} window
  * @param {readonly ClockRun[]} inside  the runs in the window
  * @param {readonly Span[]} pieces
  * @param {number} outside  how many runs are not in it
  * @param {Place} place
- * @param {ClockWords["headingOf"]} headingOf
  * @returns {TabElement}
  */
-function windowTab(window, inside, pieces, outside, place, headingOf) {
+function windowTab(window, inside, pieces, outside, place) {
   const key = `clock/${window.name}`;
   const rows = inside.flatMap((run, index) => {
     const row = runRow(run, window, pieces, place);
-    return headingOf === undefined || run.repo === inside[index - 1]?.repo
+    const { key: group, heading } = run.group;
+    return heading === undefined || run.group === inside[index - 1]?.group
       ? [row]
-      : [Text({ key: `${key}/repository/${run.repo}`, text: headingOf(run.repo), role: "heading" }), row];
+      : [Text({ key: `${key}/${group}`, text: heading, role: "heading" }), row];
   });
   return Tab({
     key,
@@ -380,14 +391,14 @@ function clockLegend(runs, isCut) {
 }
 
 /**
- * The runs on one clock.
- * @param {readonly WorkBoard[]} models  each repository's, in the board's order
+ * The runs of some groups on one clock, in the windows it has.
+ * @param {readonly ClockGroup[]} groups  in the board's order, each with the items that are to be placed
  * @param {Place} place
- * @param {ClockWords} words
+ * @param {ClockSetting} setting
  * @returns {BoardElement}  a Group of one line of words where no run can be placed
  */
-export function clockOf(models, place, { lede, none, opensOnMost, headingOf }) {
-  const clock = clockRuns(models);
+export function clockOf(groups, place, { lede, none, opensOnMost }) {
+  const clock = clockRuns(groups);
   const { runs, unplaced } = clock;
   const note =
     unplaced === 0 ? undefined : `${counted(unplaced, "run")} with no step times and no landing date, not drawn`;
@@ -413,7 +424,7 @@ export function clockOf(models, place, { lede, none, opensOnMost, headingOf }) {
       Group({
         key: "clock/windows",
         children: windows.map(({ window, inside, pieces }) =>
-          windowTab(window, inside, pieces, runs.length - inside.length, place, headingOf),
+          windowTab(window, inside, pieces, runs.length - inside.length, place),
         ),
       }),
       clockLegend(runs, windows.some(({ pieces }) => pieces.length > 1)),

@@ -106,14 +106,7 @@
 /**
  * The record of an issue's run: its timed visits to its steps, how many have no time, its Rows and their as-built
  * states, its Quality Reviews and when it merged.
- * @typedef {{
- *   readonly visits: readonly Visit[];
- *   readonly untimed: number;
- *   readonly rows?: number;
- *   readonly asBuilt: Counts;
- *   readonly qa: readonly Review[];
- *   readonly merged?: Moment;
- * }} Run
+ * @typedef {import("../types.js").Run} Run
  */
 /**
  * A visit to a step: from and to in whole seconds from 1970, to not before from.

@@ -1,7 +1,9 @@
 // The types that the boards of runs and the issue board share: the systems of a repository, what names an issue or a
-// unit, what waits on what, a review, a tracking issue's units and a visit to a step. Types alone: the module exports
-// no value. Every value of a model is frozen, and a repo stands only where it is another repository than the model's
-// own.
+// unit, what waits on what, a review, a tracking issue's units, a visit to a step and the record of a run. Types alone:
+// the module exports no value. Every value of a model is frozen, and a repo stands only where it is another repository
+// than the model's own.
+
+/** @typedef {import("./reading.js").Moment} Moment */
 
 /**
  * Names with their counts, the names the board knows first, in its order, then the others in the order of the names.
@@ -106,6 +108,18 @@
  *   readonly from: number;
  *   readonly to: number;
  * }} Visit
+ */
+/**
+ * The record of a run: its timed visits to its steps, how many have no time, its Rows and their as-built states, its
+ * Quality Reviews and when it merged.
+ * @typedef {{
+ *   readonly visits: readonly Visit[];
+ *   readonly untimed: number;
+ *   readonly rows?: number;
+ *   readonly asBuilt: Counts;
+ *   readonly qa: readonly Review[];
+ *   readonly merged?: Moment;
+ * }} Run
  */
 
 export {};

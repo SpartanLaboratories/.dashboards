@@ -1,7 +1,8 @@
 // The Tab Run record of an org work board: the runs of every repository on one clock, and their landings by week. Every
 // function here is pure.
 import { Tab } from "../../elements/elements.js";
-import { clockOf } from "../runs/clock.js";
+import { clockOf } from "../clock.js";
+import { clockItems } from "../runs/items.js";
 import { shownState } from "../runs/states.js";
 import { repositoriesOf, shownName } from "./places.js";
 import { weeksOf } from "./weeks.js";
@@ -40,13 +41,16 @@ export function recordTab(model, boards, weeks, place) {
   const names = new Map(
     repositoriesOf(model).map((repository) => [repository.repo, shownName(repository, model.organization)]),
   );
-  /** @param {string} repo */
-  const headingOf = (repo) => names.get(repo) ?? repo;
+  const groups = models.map((own) => ({
+    key: `repository/${own.repo}`,
+    heading: names.get(own.repo) ?? own.repo,
+    items: clockItems(own, own.repo),
+  }));
   return Tab({
     key: "tab/record",
     text: "Run record",
     children: [
-      clockOf(models, place, { lede: LEDE, none: NONE, opensOnMost: true, headingOf }),
+      clockOf(groups, place, { lede: LEDE, none: NONE, opensOnMost: true }),
       weeksOf(weeks, model.organization, place),
     ],
   });

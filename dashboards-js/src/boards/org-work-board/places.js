@@ -2,12 +2,13 @@
 // them, and what each repository with work-board data of its own is drawn from, its place, its flow and its flow's
 // figure. Every function here is pure.
 import { formatDay } from "../calendar.js";
+import { SMALL_FRAME, flowModel } from "../flow.js";
 import { boardLink, selectionKey } from "../links.js";
-import { SMALL_FRAME, flowModel } from "../runs/flow.js";
+import { ISSUE_FLOW, flowItems } from "../runs/items.js";
 
 /** @import { Action } from "../../elements/types.js" */
+/** @import { Flow, FlowSetting } from "../flow.js" */
 /** @import { Place } from "../parts.js" */
-/** @import { Flow, FlowSetting } from "../runs/flow.js" */
 /** @import { Inspected } from "../runs/inspector.js" */
 /** @import { OrgWorkBoard, Repository } from "./types.js" */
 
@@ -80,6 +81,7 @@ function settingOf({ name, repo }, span) {
     },
     none: "No issue on this repository's work board has a recorded filing date: there is nothing to draw yet.",
     kicker: `${name} · issues on its work board · one day`,
+    ...ISSUE_FLOW,
   });
 }
 
@@ -112,7 +114,7 @@ export function boardsOf(model, place) {
     // read. One with a later day recorded runs to that day.
     return board === undefined
       ? []
-      : [{ repository, ...board, flow: flowModel(board.model.rows, model.generated?.day) }];
+      : [{ repository, ...board, flow: flowModel(flowItems(board.model.rows), model.generated?.day) }];
   });
   const span = spanOf(read.map(({ flow }) => flow));
   return new Map(

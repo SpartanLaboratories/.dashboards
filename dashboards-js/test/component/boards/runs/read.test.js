@@ -710,6 +710,13 @@ describe("src/boards/runs/read.js", () => {
     );
   });
 
+  it("gives a run's fault at its place in the Row", () => {
+    const visit = { from: "2027-01-01T00:00:00Z", to: "2027-01-01T01:00:00Z" };
+    assert.deepEqual(faults({ rows: [{ issue: 1, run: { visits: [visit] } }] }), [
+      "field-required at /rows/0/run/visits/0",
+    ]);
+  });
+
   it("gives every problem, in the order of the document", () => {
     const document = {
       rows: [{ run: { visits: [{ from: 5, step: "x y", to: "x" }] }, title: 5, issue: 0 }],
