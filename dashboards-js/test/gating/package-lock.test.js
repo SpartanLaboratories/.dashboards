@@ -25,6 +25,7 @@ describe("package-lock.json", () => {
   it("carries the manifest's version in both its places", () => {
     /** @type {{ version?: string }} */
     const manifest = JSON.parse(readFileSync(new URL("../../package.json", import.meta.url), "utf8"));
+    // The entry under the empty key is the package itself; every other key is a path under node_modules.
     assert.deepEqual(
       [lock.version, lock.packages[""]?.version],
       [manifest.version, manifest.version],

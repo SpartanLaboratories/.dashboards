@@ -10,9 +10,9 @@
 //
 // Every export is pure: none reads a file, the clock or the network, and none keeps state between calls. The
 // constructors, validate and the forms of a tree and of a problem are closed: plain immutable values in and out,
-// Stable Core from this module's 1.0.0 and Experimental until then. The registry is open: a kind of board is added to
-// it. It is Experimental, as the contract this module writes is. Before 1.0.0 a breaking change is a feature release.
-// Nothing else of src/ is reachable from outside the package.
+// Stable Core from this module's 1.0.0 and Experimental until then. The registry is open, since a kind of board is
+// added to it, and the registry is Experimental, as the contract this module writes is. Before 1.0.0 a breaking change
+// is a feature release. Nothing else of src/ is reachable from outside the package.
 
 export {
   Badge,
