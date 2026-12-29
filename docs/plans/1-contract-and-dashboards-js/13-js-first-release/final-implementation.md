@@ -68,7 +68,7 @@ what they reported to the code, and the faults of the pages were also measured b
 |---|---|---|---|---|
 | The eighteen expected documents of the issue board | Every picture looked at | The HTML board of the same data, and the lists of what is left out and said otherwise in the plans of [#10](../10-js-plan-board-core/plan.md) and [#11](../11-js-plan-board-tabs/plan.md) | No state or number wrong; words left out or said loosely; one place said wrong, a Row's evidence given as a short path | [#74][i74], [#80][i80], [#81][i81], [#82][i82], [#83][i83] |
 | The work board's `other-owner/!.example-boards` | Every picture looked at | Its HTML board, and the list in [#8's plan](../8-js-work-board/plan.md) | Says the same, but for what that plan decides | None |
-| The pages of these nineteen, as pages | The same pictures | What can be read with ease | Hard to read where a drawing is wide or Arrows, Tracers and words lie over one another | [#63][i63], [#65][i65] to [#68][i68], [#77][i77], [#78][i78], [#79][i79] |
+| The pages of these nineteen, as pages | The same pictures | What can be read with ease | Hard to read where a drawing is wide or Arrows, Tracers and words lie over one another | [#63][i63], [#65][i65], [#66][i66], [#67][i67], [#68][i68], [#77][i77], [#78][i78], [#79][i79] |
 
 **Not seen, or in part:**
 
@@ -112,9 +112,26 @@ no element of an unknown kind, every connector drawn.
 - `OrganizationPage`, `docs/plans/org-work-board`: rule `entry-once`, since the data names a unit's blockers twice, a
   defect of what writes the data. A copy without the four repeats passes both commands.
 
-**Looked at by eye** were the tops of three pages: the org work board's, from that copy, this repository's tracking
-board's and its work board's. They show [#63][i63], [#65][i65], [#78][i78] and [#79][i79]. The other pages were opened
-and measured, not looked at: 62 of the 108 are wider than the window, the widest 5,062 px.
+**Looked at by eye:** all 108 pages, each in part. Four AI agents looked at one sheet of pictures for each page, 1,385
+pictures in all: the first 1,280 by 1,100 px of its head, of each main Tab, of the inspector, of the Legends and of the
+footer, drawn at half size, with some of them opened at full size. That is about a fifteenth of the pages' length. What
+they reported was looked up in the code and, where it could be counted, in the documents.
+
+| What was found | Issue |
+|---|---|
+| Evidence written as code with a line keeps a lone backtick and is placed in the wrong folder: 814 references on 55 boards | [#85][i85] |
+| Backticks, links and bold of the data shown as characters | [#86][i86] |
+| Words that read false or unclear: one name for several colours, a count over its limit, days that end early, and five more | [#87][i87] |
+| Four boards of `KotlinBottools` have paths too long for a document's key, so a link to them opens a file | [#88][i88] |
+| An Orbit's numbers stand off their circle | [#89][i89] |
+
+The faults filed before show here too, most of all [#65][i65], [#66][i66] and [#78][i78]: 62 of the 108 pages are wider
+than the window, the widest 5,062 px. Faults that the HTML boards' template shares, and wrong data of three
+repositories' boards, are filed in the template's repository.
+
+**Not looked at:** what stands below the first screen of each Tab, the panels of most steps of a run, the inspector past
+its beginning, and what a wide page holds right of 1,280 px. It was opened and measured by script alone
+([follow-ups](consequences.md#6-follow-ups)).
 
 The boards of the organization's private repositories were not run ([follow-ups](consequences.md#6-follow-ups)).
 
@@ -122,7 +139,7 @@ The boards of the organization's private repositories were not run ([follow-ups]
 
 The eight steps of [`CONTRIBUTING.md`](../../../../CONTRIBUTING.md#checking-the-preview-in-a-browser), in Firefox 155.0
 and WebKit 26.6, driven by a script on the five pages and the page of deep nesting, served by a local HTTP server that
-sends no policy of its own. **Every step passes in both,** save the reload named below.
+sends no policy of its own. **Every step passes in both,** save WebKit's reload, named below, and what was not seen.
 
 - **Lines and circles:** every connector ends on the drawn edge, at most 0.14 px off, at 1,280 and 400 px, with the
   checkbox ticked, after a reload, back in history and after printing, at a root font size of 24 and 32 px. An Orbit's
@@ -151,6 +168,13 @@ None in the code or the tests. In the checks and the documents:
 - **The real boards are 110, not the plan's 109,** and 108 are taken, not 107: they were run as they stood on the day.
 - **The CHANGELOG** also holds issue 69's entry, under `### Fixed` of the `0.1.0` section, moved there by hand as the
   plan's [risks](plan.md#risks--edge-cases) foresee.
+- **The nineteen documents were not each read whole by eye,** as the plan asks. Every picture of their pages was looked
+  at, but what stands right of 1,280 px was compared as text, some 14 kB of one document's inspector entries were seen
+  in pictures alone, and the HTML boards' inspector was not opened: the pictures were taken at the window's width, and
+  the script compared the Tabs' texts.
+- **The real boards' pages were looked at in part,** as above: together they are 23.5 million pixels long.
+- **Page zoom, the text size setting and the print preview's window** were not seen in Firefox and WebKit, which a
+  script drove; WebKit's reload cleared the checkbox's tick.
 - **`consequences.md`, section 5,** names the issues filed since the plan was written.
 
 [i62]: https://github.com/SpartanLaboratories/.dashboards/issues/62
@@ -168,3 +192,8 @@ None in the code or the tests. In the checks and the documents:
 [i81]: https://github.com/SpartanLaboratories/.dashboards/issues/81
 [i82]: https://github.com/SpartanLaboratories/.dashboards/issues/82
 [i83]: https://github.com/SpartanLaboratories/.dashboards/issues/83
+[i85]: https://github.com/SpartanLaboratories/.dashboards/issues/85
+[i86]: https://github.com/SpartanLaboratories/.dashboards/issues/86
+[i87]: https://github.com/SpartanLaboratories/.dashboards/issues/87
+[i88]: https://github.com/SpartanLaboratories/.dashboards/issues/88
+[i89]: https://github.com/SpartanLaboratories/.dashboards/issues/89

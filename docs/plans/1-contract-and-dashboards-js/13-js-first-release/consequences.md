@@ -73,15 +73,20 @@ versions alone from this change on. Of the later units:
     from its own repository still stands among the blockers; [#74][i74], words of a finished board still say "yet";
     [#80][i80], a bar's part cannot say that it is planned, which is the contract's to add; [#81][i81], the Timeline's
     Legend leaves out kinds of work with no time; [#82][i82], small things left out or said loosely; [#83][i83], the
-    place of a Row's evidence given as a short path;
+    place of a Row's evidence given as a short path; [#85][i85], evidence written as code with a line keeps a lone
+    backtick and is placed in the wrong folder; [#86][i86], backticks, links and bold are shown as characters;
+    [#87][i87], words that read false or unclear on real boards' data;
+  - of the contract: [#88][i88], four real boards have paths longer than a document's key may be;
   - of the preview: [#63][i63], words cover the figure of issues filed and landed; [#65][i65], a list beside a wide
     drawing is squeezed; [#66][i66], the texts of Tracers lie over one another; [#67][i67], bars of one scale differ in
     width; [#68][i68], a bar's values stand twice, and the run clock's durations are bare seconds;
     [#77][i77], an Arrow between near neighbours runs across its target; [#78][i78], one wide drawing widens the whole
-    page; [#79][i79], raw keys stand as words, a step's first letter is cut and a Chip leaves a hole after it.
+    page; [#79][i79], raw keys stand as words, a step's first letter is cut and a Chip leaves a hole after it;
+    [#89][i89], an Orbit's numbers stand off their circle.
 
   #77 to #83 come of this change's readings
-  ([`final-implementation.md`](final-implementation.md#the-readings-in-a-browser)).
+  ([`final-implementation.md`](final-implementation.md#the-readings-in-a-browser)), and #85 to #89 of the look at the
+  [real boards' pages](final-implementation.md#the-real-boards-through-both-commands).
 - **[#43][i43]**, open, an addition to the design: a repository keeps its boards' data, and a released version draws
   them. `0.1.0` is the first version it can name.
 - **Outside this repository:** the organization's CHANGELOG rule changes before this lands
@@ -97,8 +102,8 @@ versions alone from this change on. Of the later units:
 |---|---|---|
 | [#4](../4-repository-foundation/consequences.md#6-follow-ups-this-unit-leaves) | How the move to the Node 24 line stands to the first release | It comes after `0.1.0`, as below |
 | [#7](../7-js-preview/consequences.md#6-follow-ups-this-unit-leaves) | The preview in Firefox and in Safari | In part: Firefox, and WebKit, the engine of Safari; Safari itself is below |
-| [#9](../9-js-org-work-board/consequences.md#6-follow-ups-this-unit-leaves), [#10](../10-js-plan-board-core/consequences.md#6-follow-ups-this-unit-leaves), [#11](../11-js-plan-board-tabs/consequences.md#6-follow-ups), [#12](../12-js-tooling/consequences.md#6-follow-ups) | The organization's own org work board and the boards of its other repositories, through both commands, with their pages looked at | For the public repositories; the private ones are below |
-| [#11](../11-js-plan-board-tabs/consequences.md#6-follow-ups) | The eighteen expected documents of the issue board read whole, each beside its HTML board | Read, each defect with an issue of its own |
+| [#9](../9-js-org-work-board/consequences.md#6-follow-ups-this-unit-leaves), [#10](../10-js-plan-board-core/consequences.md#6-follow-ups-this-unit-leaves), [#11](../11-js-plan-board-tabs/consequences.md#6-follow-ups), [#12](../12-js-tooling/consequences.md#6-follow-ups) | The organization's own org work board and the boards of its other repositories, through both commands, with their pages looked at | For the public repositories: all run, and of each page the first screen of its head and of its main Tabs looked at. The rest of the pages and the private repositories are below |
+| [#11](../11-js-plan-board-tabs/consequences.md#6-follow-ups) | The eighteen expected documents of the issue board read whole, each beside its HTML board | Every picture of the pages looked at, each defect with an issue of its own. In part: what stands right of 1,280 px was compared as text, some 14 kB of one document's inspector entries were seen in pictures alone, and the HTML boards' inspector was not opened ([the readings](final-implementation.md#the-readings-in-a-browser)) |
 | [#6](../6-js-elements/consequences.md#6-follow-ups-this-unit-leaves), [#12](../12-js-tooling/consequences.md#6-follow-ups) | The first release of module 1; the built file attached to a release | By the release, not by the landing |
 
 **Left by this unit:**
@@ -111,6 +116,7 @@ versions alone from this change on. Of the later units:
 | The Node 24 line: `engines.node` and its test, `@types/node`, both runs of continuous integration | A change with a version of its own, before 2027-04-30, when Node 22 leaves maintenance | Module 1 on a maintained line |
 | The preview in Safari itself | The next change to the preview on a machine that has it | What its engine alone does not show (section 7) |
 | The boards of the organization's private repositories through both commands, and their pages looked at | By hand, on a machine that has their checkouts. A form refused or a page that is wrong gets an issue here that names no private repository | The forms of the data shown on every board of the organization |
+| The pages of the public repositories' real boards below each Tab's first screen, looked at | By hand, a page whole where a change touches what it draws, or before `1.0.0` | Faults of the drawing that stand further down a long page |
 | The open defects of module 1, issue 69 apart (section 5) | Each its own change | Documents and pages without them |
 | The blockers that the org work board's data names twice | What writes that data, the dashboards skill, whose repository is private and has an issue for it | The organization's own board taken by both commands |
 | The dashboards skill takes the file: its scripts' rules on the boards' data become calls into it | The design's follow-up F2, in the skill's repository, from the release on | One source for the boards' data rules |
@@ -128,6 +134,7 @@ later change or a consumer can run into:
 | No test reads the steps of a release in `CONTRIBUTING.md`, and no workflow makes one | Each step gives an answer to compare before the next | A step goes out of date unseen until the next release |
 | While immutable releases are off, the file of a release can be replaced | The SHA-256 in the release's record | A download is not the file that was checked |
 | The boards of the private repositories are not run with this version | A refusal names the rule and the place | A board there is refused, or its page is wrong, and no issue says so |
+| Of the real boards' pages, what stands below each Tab's first screen was not looked at | Every page was opened in two browsers with no message, no unknown element and every connector drawn; the eighteen expected documents of the issue board were looked at in every picture | A page of a real board is drawn wrong further down, and no issue says so |
 | Safari itself has shown no page. WebKit, its engine, opens a large page from a server and fails on it at a `file:` address, and whether Safari does so too is not known | Chromium opens the same pages from disk, and Safari can be given them by a server | A page made for a reader with Safari does not open from disk |
 
 ## 8. The plan's assumptions and follow-ups
@@ -179,4 +186,9 @@ The plan's [follow-ups](plan.md#sequencing--follow-ups) stand in section 6.
 [i81]: https://github.com/SpartanLaboratories/.dashboards/issues/81
 [i82]: https://github.com/SpartanLaboratories/.dashboards/issues/82
 [i83]: https://github.com/SpartanLaboratories/.dashboards/issues/83
+[i85]: https://github.com/SpartanLaboratories/.dashboards/issues/85
+[i86]: https://github.com/SpartanLaboratories/.dashboards/issues/86
+[i87]: https://github.com/SpartanLaboratories/.dashboards/issues/87
+[i88]: https://github.com/SpartanLaboratories/.dashboards/issues/88
+[i89]: https://github.com/SpartanLaboratories/.dashboards/issues/89
 [pr75]: https://github.com/SpartanLaboratories/.dashboards/pull/75

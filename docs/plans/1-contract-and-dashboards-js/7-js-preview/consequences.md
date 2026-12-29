@@ -149,7 +149,7 @@ later unit is pinned to the architecture's slice. The values fixed at each seam 
 | The repository's state boards, which show `dashboards-js` with two systems and no command | The landing, which refreshes them | The state boards show the Preview system and the first command of the Tooling system |
 | **Closed** ([issue 8][i8]): the three expected documents, read through in the preview. The first expected document read through in the preview | [#8][i8] | A document seen before it is committed |
 | **Closed** ([issue 12][i12]). The `elements` command beside `preview`, and the one built file with the page's script unchanged | [#12][i12] | A data file's document written, and the tool as one file |
-| **Noted 2026-12-29 ([issue 13][i13]):** the eight steps pass in Firefox 155 and in WebKit 26.6, the engine of Safari ([the readings](../13-js-first-release/final-implementation.md#the-preview-in-firefox-and-webkit)); Safari itself stays open. The preview checked in Firefox and in Safari, where neither is at hand when this lands | The first change to the preview on a machine that has them; the first release, [#13][i13], at the latest | The page shown in the two browsers it was not run in ([`plan.md`, Assumptions](plan.md#assumptions), A1) |
+| **Noted 2026-12-29 ([issue 13][i13]):** the eight steps, driven by a script, pass in Firefox 155 and in WebKit 26.6, the engine of Safari, but for WebKit's reload, which cleared the checkbox's tick; the browsers' own page zoom and text size setting and the print preview's window were not seen ([the readings](../13-js-first-release/final-implementation.md#the-preview-in-firefox-and-webkit)). Safari itself stays open. The preview checked in Firefox and in Safari, where neither is at hand when this lands | The first change to the preview on a machine that has them; the first release, [#13][i13], at the latest | The page shown in the two browsers it was not run in ([`plan.md`, Assumptions](plan.md#assumptions), A1) |
 | **Noted 2026-12-29 ([issue 13][i13]):** the reload that keeps the checkbox ticked is seen in Firefox; WebKit's reload, made by a script, cleared it. The print preview's window and a contrast theme of the system stay open. Three parts of the check by hand, not seen in Edge or Chrome: a reload that keeps the checkbox ticked, the print preview's own window, the page having been printed to PDF, and a contrast theme of the system itself, forced colours having been seen by the browsers' own switch ([`final-implementation.md`, The browser checks](final-implementation.md#the-browser-checks)) | The next check of the preview by hand | Steps 4, 5 and 6 of the check seen whole |
 
 ## 7. Known gaps
@@ -202,7 +202,7 @@ built file is [#12][i12]'s.
   caller of `previewPage`, which only parses. Another caller has [#41][i41] to mind.
 - **A6, the page is opened from disk or from a server with no stricter policy of its own: held** from disk, in both
   browsers. No server was tried. **Noted 2026-12-29 ([issue 13][i13]):** in Firefox and WebKit the pages were served
-  by a local server, and every step passed.
+  by a local server that sends no policy, and every step passed but WebKit's reload, which cleared the checkbox's tick.
 - **A7, no other program's file begins with `PAGE_START`: as assumed.** No such file is known, and no test looks for
   one.
 
