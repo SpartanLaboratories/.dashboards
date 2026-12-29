@@ -1,11 +1,11 @@
 {
   "schema": "work-board/1",
   "repo": "SpartanLaboratories/.dashboards",
-  "generated": "2026-12-29T15:03:18Z",
+  "generated": "2026-12-29T16:24:37Z",
   "asOf": "2026-12-29",
   "tree": {
     "ref": "main",
-    "sha": "ea616cf"
+    "sha": "1d84956"
   },
   "links": {
     "repoBoard": "../dashboards/index.html"
@@ -3135,6 +3135,41 @@
     }
   ],
   "unscheduled": [
+    {
+      "issue": 69,
+      "title": "Some words of the issue boards' kind say what the data does not",
+      "labels": [],
+      "created": "2026-12-29",
+      "system": "dashboards-js-board-definitions"
+    },
+    {
+      "issue": 68,
+      "title": "The preview writes a bar's values twice, and the run clock's durations as bare seconds",
+      "labels": [],
+      "created": "2026-12-29",
+      "system": "dashboards-js-preview"
+    },
+    {
+      "issue": 67,
+      "title": "The preview draws bars of one scale at different widths, so a tracking board's units cannot be compared",
+      "labels": [],
+      "created": "2026-12-29",
+      "system": "dashboards-js-preview"
+    },
+    {
+      "issue": 66,
+      "title": "The preview writes the texts of Tracers over one another on the Timeline Tab",
+      "labels": [],
+      "created": "2026-12-29",
+      "system": "dashboards-js-preview"
+    },
+    {
+      "issue": 65,
+      "title": "The preview squeezes a list beside a wide drawing until it cannot be read",
+      "labels": [],
+      "created": "2026-12-29",
+      "system": "dashboards-js-preview"
+    },
     {
       "issue": 63,
       "title": "The preview's figure of issues filed and landed is covered by the words of its points",
