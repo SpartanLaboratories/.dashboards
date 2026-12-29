@@ -57,8 +57,8 @@ versions alone from this change on. Of the later units:
 ## 5. Neighbouring issues
 
 - **[#1][i1]**, the tracking issue: it is done when `0.1.0` is released with its file, so it closes after this issue.
-- **[#69][i69]**, open, five wordings that the data does not bear out: it holds the release and not the landing, and
-  its change best lands before the readings ([`plan.md`, Sequencing](plan.md#sequencing--follow-ups)).
+- **[#69][i69]**, closed: five wordings that the data does not bear out, which held the release. Its change landed by
+  [pull request 75][pr75], before the readings, and is in `0.1.0`.
 - **The other open defects of module 1** hold nothing. Each that is still open at the release is in `0.1.0` and has a
   line in its notes:
   - of what `validate` and the constructors take: [#40][i40], a file's path may name a Windows drive; [#41][i41],
@@ -69,10 +69,19 @@ versions alone from this change on. Of the later units:
     [#53][i53], a Row of a live work board that is read from the default branch opens no board; [#54][i54], two forms of
     review data are misread; [#55][i55], a roadmap whose unit waits for work outside it is refused whole, and such work
     still holds a unit up once it is closed; [#62][i62], a tracking board whose unit needs one that is not filed yet is
-    refused whole;
+    refused whole; [#71][i71], the org work board links a repository's name to GitHub; [#73][i73], a unit read as landed
+    from its own repository still stands among the blockers; [#74][i74], words of a finished board still say "yet";
+    [#80][i80], a bar's part cannot say that it is planned, which is the contract's to add; [#81][i81], the Timeline's
+    Legend leaves out kinds of work with no time; [#82][i82], small things left out or said loosely; [#83][i83], the
+    place of a Row's evidence given as a short path;
   - of the preview: [#63][i63], words cover the figure of issues filed and landed; [#65][i65], a list beside a wide
     drawing is squeezed; [#66][i66], the texts of Tracers lie over one another; [#67][i67], bars of one scale differ in
-    width; [#68][i68], a bar's values stand twice, and the run clock's durations are bare seconds.
+    width; [#68][i68], a bar's values stand twice, and the run clock's durations are bare seconds;
+    [#77][i77], an Arrow between near neighbours runs across its target; [#78][i78], one wide drawing widens the whole
+    page; [#79][i79], raw keys stand as words, a step's first letter is cut and a Chip leaves a hole after it.
+
+  #77 to #83 come of this change's readings
+  ([`final-implementation.md`](final-implementation.md#the-readings-in-a-browser)).
 - **[#43][i43]**, open, an addition to the design: a repository keeps its boards' data, and a released version draws
   them. `0.1.0` is the first version it can name.
 - **Outside this repository:** the organization's CHANGELOG rule changes before this lands
@@ -103,7 +112,7 @@ versions alone from this change on. Of the later units:
 | The preview in Safari itself | The next change to the preview on a machine that has it | What its engine alone does not show (section 7) |
 | The boards of the organization's private repositories through both commands, and their pages looked at | By hand, on a machine that has their checkouts. A form refused or a page that is wrong gets an issue here that names no private repository | The forms of the data shown on every board of the organization |
 | The open defects of module 1, issue 69 apart (section 5) | Each its own change | Documents and pages without them |
-| The blockers that the org work board's data names twice | What writes that data, under an issue of its own | The organization's own board taken by both commands |
+| The blockers that the org work board's data names twice | What writes that data, the dashboards skill, whose repository is private and has an issue for it | The organization's own board taken by both commands |
 | The dashboards skill takes the file: its scripts' rules on the boards' data become calls into it | The design's follow-up F2, in the skill's repository, from the release on | One source for the boards' data rules |
 | Immutable releases, and the rules for `main` that `CONTRIBUTING.md` names | The repository's settings, by hand | A release that nobody can change, and checks that gate every merge |
 
@@ -160,3 +169,14 @@ The plan's [follow-ups](plan.md#sequencing--follow-ups) stand in section 6.
 [i67]: https://github.com/SpartanLaboratories/.dashboards/issues/67
 [i68]: https://github.com/SpartanLaboratories/.dashboards/issues/68
 [i69]: https://github.com/SpartanLaboratories/.dashboards/issues/69
+[i71]: https://github.com/SpartanLaboratories/.dashboards/issues/71
+[i73]: https://github.com/SpartanLaboratories/.dashboards/issues/73
+[i74]: https://github.com/SpartanLaboratories/.dashboards/issues/74
+[i77]: https://github.com/SpartanLaboratories/.dashboards/issues/77
+[i78]: https://github.com/SpartanLaboratories/.dashboards/issues/78
+[i79]: https://github.com/SpartanLaboratories/.dashboards/issues/79
+[i80]: https://github.com/SpartanLaboratories/.dashboards/issues/80
+[i81]: https://github.com/SpartanLaboratories/.dashboards/issues/81
+[i82]: https://github.com/SpartanLaboratories/.dashboards/issues/82
+[i83]: https://github.com/SpartanLaboratories/.dashboards/issues/83
+[pr75]: https://github.com/SpartanLaboratories/.dashboards/pull/75
