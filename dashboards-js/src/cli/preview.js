@@ -48,7 +48,8 @@ function run(args) {
 /**
  * The preview command. Its exit codes: 0 when the page is written, or for help; 1 for a document that cannot be read or
  * has problems, or a page that cannot be written or is another's file; 2 for a command line it does not take. It
- * throws for a defect of the program, and for a page longer than the longest string.
+ * blocks until the files are read and written. It throws for a defect of the program, and for a page longer than the
+ * longest string.
  * @type {Command}
  */
 export const previewCommand = Object.freeze({ name: "preview", usage: USAGE, about: ABOUT, run });

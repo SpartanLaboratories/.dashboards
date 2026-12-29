@@ -42,6 +42,8 @@ function node(...args) {
     cwd: alone,
     encoding: "utf8",
     env,
+    // Node ends a child that writes more than this on either output. Its default, 1 MiB, is less than the documents of
+    // every fixture board together, and no case writes as much as is set here.
     maxBuffer: 64 * 1024 * 1024,
   });
   assert.equal(error, undefined);
@@ -112,6 +114,7 @@ describe("scripts/build.js", () => {
     const boards = boardKinds.kinds.flatMap((kind) => fixtureBoards(kind.id));
     // As many as the contract's index names, of every kind.
     assert.equal(boards.length, 23);
+    //language=JavaScript
     const script = `
       const { readFileSync } = require("node:fs");
       const { boardKindOfDocument, boardKinds } = require("./dashboards-js.cjs");
@@ -132,6 +135,7 @@ describe("scripts/build.js", () => {
     const names = Object.keys(entry).toSorted();
     const required = node(
       "-e",
+      //language=JavaScript
       `const given = require("./dashboards-js.cjs");
       console.log(JSON.stringify([Object.keys(given).sort(), Object.isFrozen(given)]));`,
     );
@@ -139,6 +143,7 @@ describe("scripts/build.js", () => {
     const imported = node(
       "--input-type=module",
       "-e",
+      //language=JavaScript
       `import { ${names.join(", ")} } from "./dashboards-js.cjs";
       console.log([${names.join(", ")}].filter((one) => one !== undefined).length);`,
     );

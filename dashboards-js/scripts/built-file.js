@@ -42,6 +42,7 @@ const AS = /(?<=[\p{ID_Continue}$])\s+as\s+/gu;
 //language=RegExp
 const INTERPRETER = /^#!.*/u;
 
+//region One module
 /**
  * The names of a list in braces, in its order: each as its own module exports it, and as the list has it, which an as
  * renames.
@@ -90,6 +91,7 @@ function builtModule(path, text, valueOf) {
       const value = valueOf(specifier, taken.map(({ exported }) => exported));
       if (word === "export") {
         // The semicolon stays: without it, a statement above that ends in none would join the one below.
+        // The line feeds keep each later line of the module where the source has it.
         code += `;${"\n".repeat(whole.split("\n").length - 1)}`;
         for (const { exported, local } of taken) {
           names.set(local, `${value}.${exported}`);
@@ -110,7 +112,9 @@ function builtModule(path, text, valueOf) {
   }
   return { code: code + text.slice(end), names };
 }
+//endregion
 
+//region The whole file
 /**
  * The modules that some modules reach by their imports, those among them, in the order Node runs them: each once,
  * after every module it imports.
@@ -205,3 +209,4 @@ if (require.main === module) {
 ${/** @type {BuiltModule} */ (modules.get(PROGRAM)).code}}
 `;
 }
+//endregion

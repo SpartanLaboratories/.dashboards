@@ -69,8 +69,9 @@ function run(registry, args) {
 /**
  * The elements command over a registry of board kinds: its exit codes are 0 when the document is written, or for help;
  * 1 for data that cannot be read, names no schema of the registry or has problems, for a document made that breaks the
- * contract, or for a file that cannot be written or is another's; 2 for a command line it does not take. It throws for
- * a defect of the program, and for a document longer than the longest string.
+ * contract, or for a file that cannot be written or is another's; 2 for a command line it does not take. It blocks
+ * until the files are read and written. It throws for a defect of the program, and for a document longer than the
+ * longest string.
  * @param {BoardKinds} registry
  * @returns {Command}
  */

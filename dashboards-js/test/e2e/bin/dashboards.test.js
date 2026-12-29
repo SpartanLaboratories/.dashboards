@@ -26,6 +26,8 @@ function program(...args) {
   const { status, stdout, stderr, error } = spawnSync(process.execPath, [PROGRAM, ...args], {
     cwd: folder,
     encoding: "utf8",
+    // Node ends a child that writes more than this on either output, by default more than 1 MiB. No case writes as much
+    // as is set here.
     maxBuffer: 64 * 1024 * 1024,
   });
   assert.equal(error, undefined);

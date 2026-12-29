@@ -123,6 +123,8 @@ describe("scripts/built-file.js", () => {
   });
 
   it("runs each module once, after every module it imports", () => {
+    // Each module but the program is run by a statement that begins a line with its place in $modules, so the paths in
+    // those lines, read from the top of the built text, are the order in which the modules run.
     //language=RegExp
     const order = [...builtOf(FORMS).matchAll(/^\$modules\["([^"]+)"\] =/gmu)].map((match) => match[1]);
     assert.deepEqual(order, ["src/b/shared.js", "src/a.js", "src/b/c.js", "src/index.js"]);

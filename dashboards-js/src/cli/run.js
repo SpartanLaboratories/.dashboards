@@ -18,7 +18,7 @@ export const COMMANDS = Object.freeze([elementsCommand, previewCommand]);
  * caller writes the result out.
  * @param {readonly string[]} args  the command line after the program
  * @returns {CommandResult}
- * @throws {Error} for a defect of the program alone.
+ * @throws {Error} for a defect of the program, and for a document or a page longer than the longest string.
  */
 export function run(args) {
   const [name, ...rest] = args;

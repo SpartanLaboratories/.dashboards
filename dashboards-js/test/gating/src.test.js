@@ -11,6 +11,7 @@ import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
 
+//region What the code is held to
 // The folders of src/ whose code is pure.
 const PURE_FOLDERS = ["boards", "elements", "kinds", "preview"];
 const SRC = new URL("../../src/", import.meta.url);
@@ -55,9 +56,11 @@ const FORBIDDEN = [
   //language=RegExp
   /\bsetInterval\b/u,
 ];
+//endregion
 
+//region Reading the code
 /**
- * The JavaScript files of a folder of src/, and of the folders below it, as addresses.
+ * The JavaScript files of a folder of the package, and of the folders below it, as addresses.
  * @param {URL} folder
  * @returns {readonly URL[]}
  */
@@ -176,16 +179,21 @@ function codeOf(file) {
  */
 function specifiersOf(code) {
   const fixed = [
+    // An import or an export with a from, over one line or several, and the specifier in quotes after it.
     //language=RegExp
     ...code.matchAll(/\b(?:import|export)\b[^;"'`]*?\bfrom\s*(["'])([^"']*)\1/gu),
+    // An import with no from: the specifier in quotes stands right after the word.
     //language=RegExp
     ...code.matchAll(/\bimport\s*(["'])([^"']*)\1/gu),
   ].map((match) => /** @type {string} */ (match[2]));
+  // An import that is called, import(…), and its argument, up to the first closing parenthesis.
   //language=RegExp
   const dynamic = [...code.matchAll(/\bimport\s*\(\s*([^)]*)\)/gu)].map((match) => /** @type {string} */ (match[1]));
   return { fixed, dynamic };
 }
+//endregion
 
+//region The faults of its imports
 /**
  * The faults of a pure module's imports: each specifier, static or dynamic, that is no relative specifier, does not end
  * in .js, or names no file of src/, and that no allowance of the module's names.
@@ -256,7 +264,9 @@ function packageFaults(code) {
   //language=RegExp
   return [...fixed, ...quoted].filter((specifier) => !/^(?:\.{1,2}\/|node:)/u.test(specifier));
 }
+//endregion
 
+//region The cases
 describe("src/", () => {
   const files = PURE_FOLDERS.flatMap((folder) => filesIn(new URL(`${folder}/`, SRC)));
 
@@ -361,3 +371,4 @@ describe("src/", () => {
     assert.ok(!/Date|process|fetch|gone/u.test(stripped), stripped);
   });
 });
+//endregion
